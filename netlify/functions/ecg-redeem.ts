@@ -11,18 +11,39 @@ type Code = { code: string; plan: 'student' | 'pro'; until: string };
 const RANK = { free: 0, student: 1, pro: 2 } as const;
 const MAX_TRIES = 8, WINDOW_MS = 60 * 60 * 1000; // wrong codes per account per hour
 
-function codes(): Code[] {
-  return (process.env.ECG_ACCESS_CODES || '').split(',').map(s => s.trim()).filter(Boolean).flatMap(s => {
-    const [code, plan, until] = s.split(':').map(x => (x || '').trim());
-    if (!code || (plan !== 'student' && plan !== 'pro') || !/^\d{4}-\d{2}-\d{2}$/.test(until)) return [];
-    return [{ code: code.toUpperCase(), plan, until: `${until}T23:59:59.000Z` }];
-  });
+/** Reads ECG_ACCESS_CODES, forgiving the usual typing differences: surrounding quotes, spaces, capital letters,
+ *  commas / semicolons / new lines between entries, and dates written YYYY-MM-DD, DD-MM-YYYY or DD/MM/YYYY. */
+function parseCodes() {
+  const raw = (process.env.ECG_ACCESS_CODES || '').trim().replace(/^["']|["']$/g, '');
+  const valid: Code[] = []; let invalid = 0;
+  for (const entry of raw.split(/[,;\n]/).map(s => s.trim().replace(/^["']|["']$/g, '')).filter(Boolean)) {
+    const [code = '', planRaw = '', dateRaw = ''] = entry.split(':').map(x => x.trim());
+    const plan = planRaw.toLowerCase();
+    let d = dateRaw; const m = /^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/.exec(d);
+    if (m) d = `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+    if (!code || (plan !== 'student' && plan !== 'pro') || !/^\d{4}-\d{2}-\d{2}$/.test(d) || isNaN(Date.parse(d))) { invalid++; continue; }
+    valid.push({ code: code.toUpperCase(), plan, until: `${d}T23:59:59.000Z` });
+  }
+  return { valid, invalid, present: !!raw };
+}
+const codes = () => parseCodes().valid;
+/** Why codes are off, for the person setting them up (never reveals a code). */
+function setupProblem(): string | null {
+  const sa = process.env.FIREBASE_SERVICE_ACCOUNT;
+  if (!sa) return 'FIREBASE_SERVICE_ACCOUNT is not set for Functions in Netlify.';
+  try { const j = JSON.parse(sa); if (!j.private_key || !j.client_email) return 'FIREBASE_SERVICE_ACCOUNT is not the full service-account file.'; }
+  catch { return 'FIREBASE_SERVICE_ACCOUNT is not valid JSON: paste the whole downloaded file, including the { and }.'; }
+  const c = parseCodes();
+  if (!c.present) return 'ECG_ACCESS_CODES is not set for Functions in Netlify.';
+  if (!c.valid.length) return `ECG_ACCESS_CODES has no entry in the form CODE:pro:2027-01-31 (${c.invalid} could not be read).`;
+  return null;
 }
 const same = (a: string, b: string) => { const x = Buffer.from(a), y = Buffer.from(b); return x.length === y.length && timingSafeEqual(x, y); };
 
 export default async (req: Request) => {
   if (req.method !== 'POST') return json({ error: 'POST only' }, 405);
-  if (!process.env.FIREBASE_SERVICE_ACCOUNT || !codes().length) return json({ error: 'Access codes are not switched on.' }, 501);
+  const problem = setupProblem();
+  if (problem) { console.error('ecg-redeem setup:', problem); return json({ error: 'Access codes are not switched on.', setup: problem }, 501); }
   const uid = await uidFrom(req); if (!uid) return json({ error: 'Sign in with a verified email first.' }, 401);
   const { code } = await req.json().catch(() => ({})) as { code?: string };
   const entered = String(code || '').trim().toUpperCase().slice(0, 64);

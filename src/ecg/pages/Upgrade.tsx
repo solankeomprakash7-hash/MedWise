@@ -105,7 +105,7 @@ function AccessCode({ initial }: { initial?: string }) {
     try {
       const r = await fetch('/.netlify/functions/ecg-redeem', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${await auth.currentUser!.getIdToken()}` }, body: JSON.stringify({ code }) });
       const d = await r.json().catch(() => ({}));
-      if (r.status === 501) setRes({ ok: false, text: 'Access codes are not switched on yet.' });
+      if (r.status === 501) setRes({ ok: false, text: `Access codes are not switched on yet.${d.setup ? ` Setup: ${d.setup}` : ''}` });
       else if (!r.ok) setRes({ ok: false, text: d.error || 'The code could not be checked. Please try again.' });
       else {
         const until = d.until ? new Date(d.until).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
