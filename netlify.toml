@@ -2,6 +2,13 @@
   command = "npm run build"
   publish = "dist"
 
+# Netlify's secret scan flags the Firebase web API key as a "likely secret". It is public by design: every Firebase web
+# app sends it to the browser (firebase-applet-config.json, public/landing.js), and the data is protected by
+# firestore.rules, not by hiding this key. Real secrets (service account, Razorpay, access codes) stay in Netlify's
+# environment variables and are still scanned for.
+[build.environment]
+  SECRETS_SCAN_SMART_DETECTION_OMIT_VALUES = "AIzaSyDokxhZi3IFo94JabdMAnv7DFQxBsBwFSo"
+
 [functions]
   node_bundler = "esbuild"
 
