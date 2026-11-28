@@ -122,7 +122,7 @@ function AccessCode({ initial }: { initial?: string }) {
         <p className="text-sm text-muted mt-0.5">From a pilot, your college or your hospital. {user ? '' : 'Sign in first, with a verified email.'}{plan !== 'free' && user ? ` You are on ${plan === 'pro' ? 'Pro' : 'Student'} now.` : ''}</p>
       </div>
       <label className="sr-only" htmlFor="access-code">Access code</label>
-      <input id="access-code" className="input !w-56 font-mono uppercase" value={code} onChange={e => setCode(e.target.value)} placeholder="e.g. MEDWISE-PILOT" autoComplete="off" spellCheck={false} />
+      <input id="access-code" className="input !w-56 font-mono uppercase" value={code} onChange={e => setCode(e.target.value)} placeholder="Your code" autoComplete="off" spellCheck={false} />
       <button className="btn-primary" disabled={busy}>{busy ? 'Checking…' : user ? 'Unlock' : 'Sign in to unlock'}</button>
       {res && <p role="status" className={`w-full text-sm ${res.ok ? 'text-ok' : 'text-bad'}`}>{res.text}</p>}
     </form>

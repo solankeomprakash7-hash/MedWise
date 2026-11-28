@@ -1,7 +1,8 @@
 // Redeems a pilot or institution access code: unlocks a plan until the code's end date, with no payment.
 // Codes live only in the Netlify environment variable ECG_ACCESS_CODES, never in the browser:
 //   ECG_ACCESS_CODES = CODE:plan:YYYY-MM-DD[,CODE:plan:YYYY-MM-DD...]
-//   e.g. MEDWISE-PILOT:pro:2027-01-31,GMC-INTERNS:student:2027-06-30
+//   (CODE is your own unguessable word, e.g. letters and digits; never write a real code in this repository:
+//   Netlify's secret scan stops the deploy if an environment variable's value appears in the code)
 // Needs FIREBASE_SERVICE_ACCOUNT as well. Each redemption is recorded in Firestore `redemptions/{uid}` (server only).
 import { timingSafeEqual } from 'node:crypto';
 import { admin, json, uidFrom } from './_ecgShared';

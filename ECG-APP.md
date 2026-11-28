@@ -59,8 +59,10 @@ Gating is in the browser, like the rest of the plan limits; the stand-alone `/ec
 ## Access codes (pilots, colleges, hospitals)
 
 Set `ECG_ACCESS_CODES` in Netlify (plus `FIREBASE_SERVICE_ACCOUNT`), then redeploy. Format: `CODE:plan:YYYY-MM-DD`, several
-separated by commas, e.g. `MEDWISE-PILOT:pro:2027-01-31,GMC-INTERNS:student:2027-06-30`. A signed-in learner with a verified
-email enters the code on the Plans page (or opens `/ecg#/upgrade/MEDWISE-PILOT`, which fills it in); `ecg-redeem.ts` checks it on
+separated by commas, e.g. `<CODE1>:pro:2027-01-31,<CODE2>:student:2027-06-30` with your own unguessable codes.
+Never write a real code in this repository: Netlify's secret scan stops the deploy when an environment variable's value
+appears in the code, and anyone could read it. A signed-in learner with a verified
+email enters the code on the Plans page (or opens `/ecg#/upgrade/<CODE>`, which fills it in); `ecg-redeem.ts` checks it on
 the server and sets `plan` and `planUntil` on `users/{uid}`. It never downgrades a better or longer plan, allows 8 wrong codes
 per account per hour, and records each redemption in `redemptions/{uid}`. To end a code early, remove it and redeploy; people who
 already redeemed keep access until their date (edit `planUntil` in Firestore to cut it short).
