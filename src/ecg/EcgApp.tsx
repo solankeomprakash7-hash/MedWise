@@ -13,6 +13,7 @@ import Upgrade from './pages/Upgrade';
 import Emergency from './pages/Emergency';
 import Exam from './pages/Exam';
 import Legal, { LEGAL_LINKS } from './pages/Legal';
+import About from './pages/About';
 import Lab from './pages/Lab';
 import LabModule from './pages/LabModule';
 import Library from './pages/Library';
@@ -77,7 +78,7 @@ export default function EcgApp() {
 
   const [page, arg] = r;
   // Five places: Home, Course (lab modules), Library (look-up, plus revision notes), Practise (reads, daily, emergency, exam), Me.
-  const SECTION: Record<string, string> = { lab: 'lab', library: 'library', learn: 'library', unit: 'library', practice: 'practice', emergency: 'practice', exam: 'practice', placement: 'practice', me: 'me', upgrade: 'me', legal: 'me' };
+  const SECTION: Record<string, string> = { lab: 'lab', library: 'library', learn: 'library', unit: 'library', practice: 'practice', emergency: 'practice', exam: 'practice', placement: 'practice', me: 'me', upgrade: 'me', legal: 'me', about: 'me' };
   const active = (h: string) => (SECTION[page] ?? 'home') === h;
   const nav: [string, string, React.ElementType][] = [['home', 'Home', HomeIcon], ['lab', 'Course', FlaskConical], ['library', 'Library', LibraryIcon], ['practice', 'Practise', Activity], ['me', 'Me', UserRound]];
   return (
@@ -116,12 +117,12 @@ export default function EcgApp() {
           </nav>}
           {page === 'placement' ? <Placement /> : page === 'learn' ? <Learn /> : page === 'unit' ? <UnitPage id={arg} />
             : page === 'practice' ? <Practice mode={arg === 'daily' ? 'daily' : 'practice'} topic={arg && arg.startsWith('u-') ? arg.slice(2) : undefined} key={arg || 'p'} />
-            : page === 'emergency' ? <Emergency /> : page === 'exam' ? <Exam /> : page === 'legal' ? <Legal doc={arg} /> : page === 'upgrade' ? <Upgrade code={arg} /> : page === 'library' ? (arg ? <LibraryTopic slug={arg} /> : <Library />) : page === 'me' ? <Me /> : page === 'lab' ? (arg ? <LabModule id={arg} /> : <Lab />) : <Home />}
+            : page === 'emergency' ? <Emergency /> : page === 'exam' ? <Exam /> : page === 'legal' ? <Legal doc={arg} /> : page === 'upgrade' ? <Upgrade code={arg} /> : page === 'library' ? (arg ? <LibraryTopic slug={arg} /> : <Library />) : page === 'me' ? <Me /> : page === 'about' ? <About /> : page === 'lab' ? (arg ? <LabModule id={arg} /> : <Lab />) : <Home />}
         </main>
         <footer className="max-w-6xl mx-auto px-4 mt-20 pt-6 border-t border-line text-[13px] text-muted leading-relaxed">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-3">
             <a href="/" className="flex items-center gap-2" aria-label="MedWise home"><img src="/brand/logo-mark.png" alt="" className="h-6 w-auto" /><span className="text-ink font-medium">MedWise</span></a>
-            <nav className="flex flex-wrap gap-x-5 gap-y-1" aria-label="Policies">{LEGAL_LINKS.map(([k, l]) => <a key={k} href={`#/legal/${k}`} className="hover:text-ink underline-offset-4 hover:underline">{l}</a>)}</nav>
+            <nav className="flex flex-wrap gap-x-5 gap-y-1" aria-label="Policies"><a href="#/about" className="hover:text-ink underline-offset-4 hover:underline">About us</a>{LEGAL_LINKS.map(([k, l]) => <a key={k} href={`#/legal/${k}`} className="hover:text-ink underline-offset-4 hover:underline">{l}</a>)}</nav>
           </div>
           <p>© 2026 MedWise, operated by Dr Omprakash Solanke. For education only, not for clinical decisions. Real ECGs from PTB-XL and the Chapman–Shaoxing database (CC BY 4.0, via PhysioNet), measurements from PTB-XL+. Animated tracings are teaching models.</p>
         </footer>

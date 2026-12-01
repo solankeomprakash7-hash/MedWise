@@ -192,6 +192,12 @@ export default function Home() {
 
       <Community />
 
+      <a href="#/about" className="card p-5 flex gap-4 items-center group">
+        <span className="w-11 h-11 rounded-full bg-ink text-white flex items-center justify-center font-display shrink-0" aria-hidden="true">OS</span>
+        <span className="flex-1 min-w-0"><span className="text-lg font-medium block">Why I built MedWise</span>
+          <span className="text-sm text-muted">A note from Dr Omprakash, a resident building the ECG course he wished he'd had.</span></span>
+      </a>
+
       <div className="grid lg:grid-cols-2 gap-4">
         <div className="card p-5 md:p-6">
           <h2 className="text-xl mb-4">Your reading skills</h2>

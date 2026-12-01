@@ -6,7 +6,7 @@ import { RolePicker } from '../components/RolePath';
 import { LAB_MODULES, moduleStatus } from '../data/labModules';
 import { roleBy } from '../data/roles';
 import Community from '../components/Community';
-import { BookOpen, CreditCard, LogIn, LogOut, FileText, Check } from 'lucide-react';
+import { BookOpen, HeartHandshake, CreditCard, LogIn, LogOut, FileText, Check } from 'lucide-react';
 
 /** Me: who I am (changes the suggested path), my plan, my progress, my account. */
 export default function Me() {
@@ -36,7 +36,7 @@ export default function Me() {
       <Community compact />
 
       <div className="card overflow-hidden">
-        {([['#/upgrade', CreditCard, plan === 'free' ? 'Plans and access codes' : 'Your plan'], ['#/learn', BookOpen, 'Revision notes (24 short units)'], ['#/legal/terms', FileText, 'Terms, privacy and refunds']] as const).map(([h, Icon, t]) =>
+        {([['#/upgrade', CreditCard, plan === 'free' ? 'Plans and access codes' : 'Your plan'], ['#/learn', BookOpen, 'Revision notes (24 short units)'], ['#/about', HeartHandshake, 'About MedWise: why I built this'], ['#/legal/terms', FileText, 'Terms, privacy and refunds']] as const).map(([h, Icon, t]) =>
           <a key={h} href={h} className="flex items-center gap-3 px-5 py-3.5 border-t border-line first:border-t-0 hover:bg-surface"><Icon size={18} className="text-accent-ink" />{t}</a>)}
         {user ? <button onClick={() => signOut(auth)} className="w-full flex items-center gap-3 px-5 py-3.5 border-t border-line hover:bg-surface text-left"><LogOut size={18} className="text-muted" />Sign out</button>
           : <button onClick={signIn} className="w-full flex items-center gap-3 px-5 py-3.5 border-t border-line hover:bg-surface text-left"><LogIn size={18} className="text-accent-ink" />Sign in to keep your progress on every device</button>}
