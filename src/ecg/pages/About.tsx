@@ -12,10 +12,10 @@ export default function About() {
 
       <div className="card p-5 md:p-7 flex flex-col gap-4 text-[17px] leading-relaxed">
         <div className="flex items-center gap-4">
-          <span className="w-14 h-14 rounded-full bg-ink text-white flex items-center justify-center font-display text-xl shrink-0" aria-hidden="true">OS</span>
-          <div><p className="text-lg font-medium">{BUSINESS.legalName}</p><p className="text-sm text-muted">Resident doctor · founder of MedWise</p></div>
+          <img src="/brand/founder.webp" alt={`${BUSINESS.legalName}, smiling, in a white coat with a stethoscope`} width={480} height={480} className="w-20 h-20 md:w-24 md:h-24 rounded-full object-cover shrink-0 ring-4 ring-accent-soft" />
+          <div><p className="text-lg font-medium">{BUSINESS.legalName}</p><p className="text-sm text-muted">DNB Medicine resident · founder of MedWise</p></div>
         </div>
-        <p>Hi, I'm Omprakash. I'm a resident, and I build the learning tools I wished I'd had.</p>
+        <p>Hi, I'm Omprakash. I'm a DNB Medicine resident, and I build the learning tools I wished I'd had.</p>
         <p>Like most of us, I learnt ECGs from thick textbooks, blurry photocopies and a senior's quick "it's obviously an inferior MI" during a busy night. I could recite criteria for an exam, but standing next to a sick patient with a fresh tracing in my hand, my mind would go blank.</p>
         <p>What finally helped was understanding <em>why</em> each wave looks the way it does: the heart firing, the current spreading, every lead watching it from its own angle. Once that clicked, the ECG stopped being a list of patterns to memorise and became something I could reason through, calmly, one step at a time.</p>
         <p>MedWise ECG is my attempt to give you that click sooner. A moving heart you can slow down and step through, real 12-lead ECGs to practise on, and short lessons that tell you what to do next, not just what it's called. It's built around how we actually work: on a phone, between duties, with ten minutes to spare.</p>
