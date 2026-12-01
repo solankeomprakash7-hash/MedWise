@@ -3,7 +3,7 @@ import { LAB_MODULES } from './labModules';
 
 export type PaidPlan = 'student' | 'pro';
 export type Period = 'month' | 'year';
-export const PRICE: Record<PaidPlan, Record<Period, number>> = { student: { month: 199, year: 1499 }, pro: { month: 299, year: 2999 } };
+export const PRICE: Record<PaidPlan, Record<Period, number>> = { student: { month: 199, year: 1499 }, pro: { month: 299, year: 1999 } };
 /** How much the yearly price saves against 12 monthly payments, in whole percent. */
 export const yearSave = (k: PaidPlan) => Math.round(100 * (1 - PRICE[k].year / (PRICE[k].month * 12)));
 export const inr = (n: number) => `₹${n.toLocaleString('en-IN')}`;
