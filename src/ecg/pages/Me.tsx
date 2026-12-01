@@ -5,6 +5,7 @@ import { useApp } from '../EcgApp';
 import { RolePicker } from '../components/RolePath';
 import { LAB_MODULES, moduleStatus } from '../data/labModules';
 import { roleBy } from '../data/roles';
+import Community from '../components/Community';
 import { BookOpen, CreditCard, LogIn, LogOut, FileText, Check } from 'lucide-react';
 
 /** Me: who I am (changes the suggested path), my plan, my progress, my account. */
@@ -31,6 +32,8 @@ export default function Me() {
         <div className="card p-4"><p className="text-xs text-muted">Modules complete</p><p className="font-mono text-xl mt-1 tabular-nums">{done}/{LAB_MODULES.length}</p></div>
         <div className="card p-4"><p className="text-xs text-muted">Real ECGs read</p><p className="font-mono text-xl mt-1 tabular-nums">{reads}</p></div>
       </div>
+
+      <Community compact />
 
       <div className="card overflow-hidden">
         {([['#/upgrade', CreditCard, plan === 'free' ? 'Plans and access codes' : 'Your plan'], ['#/learn', BookOpen, 'Revision notes (24 short units)'], ['#/legal/terms', FileText, 'Terms, privacy and refunds']] as const).map(([h, Icon, t]) =>
