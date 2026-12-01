@@ -2,7 +2,7 @@ import * as React from 'react';
 import { onAuthStateChanged, signOut, type User } from 'firebase/auth';
 import { auth } from '../lib/firebase';
 import AuthScreen from '../components/AuthScreen';
-import { Activity, LogOut, BookOpen, Timer, GraduationCap, FlaskConical, House as HomeIcon } from 'lucide-react';
+import { Activity, LogOut, FlaskConical, House as HomeIcon, Library as LibraryIcon, UserRound, Search } from 'lucide-react';
 import { type Plan, type Progress, cloudLoad, cloudSave, empty, localLoad, localSave, merge, watchPlan } from './lib/progress';
 import Home from './pages/Home';
 import Placement from './pages/Placement';
@@ -15,6 +15,9 @@ import Exam from './pages/Exam';
 import Legal, { LEGAL_LINKS } from './pages/Legal';
 import Lab from './pages/Lab';
 import LabModule from './pages/LabModule';
+import Library from './pages/Library';
+import LibraryTopic from './pages/LibraryTopic';
+import Me from './pages/Me';
 
 type Ctx = { p: Progress; update: (fn: (p: Progress) => Progress) => void; plan: Plan; user: User | null; go: (h: string) => void; signIn: () => void; syncNote: string };
 export const AppCtx = React.createContext<Ctx>(null as unknown as Ctx);
@@ -73,8 +76,10 @@ export default function EcgApp() {
   if (wantAuth && !user) return <AuthScreen subtitle="ECG course" onBack={() => setWantAuth(false)} />;
 
   const [page, arg] = r;
-  const active = (h: string) => page === h || (h === 'learn' && page === 'unit');
-  const nav: [string, string, React.ElementType][] = [['home', 'Home', HomeIcon], ['learn', 'Learn', BookOpen], ['lab', 'Lab', FlaskConical], ['practice', 'Practise', Activity], ['emergency', 'Emergency', Timer], ['exam', 'Exam', GraduationCap]];
+  // Five places: Home, Course (lab modules), Library (look-up, plus revision notes), Practise (reads, daily, emergency, exam), Me.
+  const SECTION: Record<string, string> = { lab: 'lab', library: 'library', learn: 'library', unit: 'library', practice: 'practice', emergency: 'practice', exam: 'practice', placement: 'practice', me: 'me', upgrade: 'me', legal: 'me' };
+  const active = (h: string) => (SECTION[page] ?? 'home') === h;
+  const nav: [string, string, React.ElementType][] = [['home', 'Home', HomeIcon], ['lab', 'Course', FlaskConical], ['library', 'Library', LibraryIcon], ['practice', 'Practise', Activity], ['me', 'Me', UserRound]];
   return (
     <AppCtx.Provider value={{ p, update, plan, user, go, signIn: () => setWantAuth(true), syncNote }}>
       <div className="min-h-screen bg-surface pb-24 md:pb-16">
@@ -93,6 +98,7 @@ export default function EcgApp() {
                 className={`h-9 px-3 inline-flex items-center rounded-sm text-[15px] font-medium transition-colors ${active(h) ? 'bg-ink/[.06] text-ink' : 'text-muted hover:text-ink hover:bg-ink/[.04]'}`}>{l}</a>)}
             </nav>
             <div className="flex items-center gap-2">
+              <a href="#/library" className="btn-secondary !h-9 !px-3" aria-label="Search the ECG Library" title="Search the ECG Library"><Search size={16} /></a>
               <a href="#/upgrade" className={plan === 'free' ? 'chip-gold' : 'chip'}>{plan === 'free' ? 'Upgrade' : plan === 'pro' ? 'Pro' : 'Student'}</a>
               {user ? <>
                 <span className="hidden lg:inline text-sm text-muted max-w-40 truncate">{user.displayName || user.email}</span>
@@ -103,9 +109,14 @@ export default function EcgApp() {
         </header>
         {syncNote && <p className="max-w-6xl mx-auto px-4 pt-3 text-sm text-[#8a5a0a]">{syncNote}</p>}
         <main id="main" className="max-w-6xl mx-auto px-4 pt-8 md:pt-10">
+          {SECTION[page] === 'practice' && page !== 'placement' && <nav className="flex gap-1 overflow-x-auto -mx-1 px-1 pb-1 mb-6" aria-label="Practise">
+            {([['practice', 'Real ECGs'], ['practice/daily', "Today's ECG"], ['emergency', 'Emergency'], ['exam', 'Exam']] as const).map(([h, l]) => {
+              const on = (page + (arg === 'daily' ? '/daily' : '')) === h;
+              return <a key={h} href={`#/${h}`} aria-current={on ? 'page' : undefined} className={`h-9 px-4 shrink-0 inline-flex items-center rounded-full text-sm font-medium border transition-colors ${on ? 'bg-ink text-white border-ink' : 'bg-card border-line-strong text-ink hover:border-ink/40'}`}>{l}</a>; })}
+          </nav>}
           {page === 'placement' ? <Placement /> : page === 'learn' ? <Learn /> : page === 'unit' ? <UnitPage id={arg} />
             : page === 'practice' ? <Practice mode={arg === 'daily' ? 'daily' : 'practice'} topic={arg && arg.startsWith('u-') ? arg.slice(2) : undefined} key={arg || 'p'} />
-            : page === 'emergency' ? <Emergency /> : page === 'exam' ? <Exam /> : page === 'legal' ? <Legal doc={arg} /> : page === 'upgrade' ? <Upgrade code={arg} /> : page === 'lab' ? (arg ? <LabModule id={arg} /> : <Lab />) : <Home />}
+            : page === 'emergency' ? <Emergency /> : page === 'exam' ? <Exam /> : page === 'legal' ? <Legal doc={arg} /> : page === 'upgrade' ? <Upgrade code={arg} /> : page === 'library' ? (arg ? <LibraryTopic slug={arg} /> : <Library />) : page === 'me' ? <Me /> : page === 'lab' ? (arg ? <LabModule id={arg} /> : <Lab />) : <Home />}
         </main>
         <footer className="max-w-6xl mx-auto px-4 mt-20 pt-6 border-t border-line text-[13px] text-muted leading-relaxed">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-3">
@@ -114,7 +125,7 @@ export default function EcgApp() {
           </div>
           <p>© 2026 MedWise, operated by Dr Omprakash Solanke. For education only, not for clinical decisions. Real ECGs from PTB-XL and the Chapman–Shaoxing database (CC BY 4.0, via PhysioNet), measurements from PTB-XL+. Animated tracings are teaching models.</p>
         </footer>
-        <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-card/95 backdrop-blur border-t border-line grid grid-cols-6" style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }} aria-label="Main">
+        <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-card/95 backdrop-blur border-t border-line grid grid-cols-5" style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }} aria-label="Main">
           {nav.map(([h, l, Icon]) => <a key={h} href={`#/${h}`} aria-current={active(h) ? 'page' : undefined}
             className={`flex flex-col items-center justify-center gap-1 h-16 text-[10.5px] font-medium ${active(h) ? 'text-ink' : 'text-muted'}`}>
             <span className={`w-11 h-7 rounded-full flex items-center justify-center ${active(h) ? 'bg-accent-soft text-accent-ink' : ''}`}><Icon size={20} /></span>{l}</a>)}

@@ -7,6 +7,7 @@ export type Card = { box: number; due: string; seen: number; right: number };
 export type Progress = {
   v: 1;
   level: number | null;               // starting level from placement (null = not placed)
+  role?: 'student' | 'intern' | 'resident' | 'physician' | 'other'; // asked on the first visit
   placement?: { sec: number[]; total: number; at: string };
   units: Record<string, { done: boolean; score: number; at: string }>;
   cards: Record<string, Card>;        // spaced repetition, keyed by real-ECG id
@@ -35,6 +36,7 @@ const ref = (uid: string) => doc(db, 'users', uid, 'ecg', 'progress');
 export function merge(a: Progress, b: Progress): Progress {
   const out = empty();
   out.level = Math.max(a.level ?? 0, b.level ?? 0) || null;
+  const role = b.role ?? a.role; if (role) out.role = role; // b is the device copy: the latest choice
   out.placement = (a.placement?.at ?? '') > (b.placement?.at ?? '') ? a.placement : b.placement;
   out.units = { ...a.units };
   for (const [k, v] of Object.entries(b.units)) if (!out.units[k] || v.score > out.units[k].score) out.units[k] = v;
