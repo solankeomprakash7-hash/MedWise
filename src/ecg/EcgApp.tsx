@@ -14,6 +14,7 @@ import Emergency from './pages/Emergency';
 import Exam from './pages/Exam';
 import Legal, { LEGAL_LINKS } from './pages/Legal';
 import About from './pages/About';
+import { FounderAvatar } from './components/Founder';
 import Lab from './pages/Lab';
 import LabModule from './pages/LabModule';
 import Library from './pages/Library';
@@ -99,6 +100,7 @@ export default function EcgApp() {
                 className={`h-9 px-3 inline-flex items-center rounded-sm text-[15px] font-medium transition-colors ${active(h) ? 'bg-ink/[.06] text-ink' : 'text-muted hover:text-ink hover:bg-ink/[.04]'}`}>{l}</a>)}
             </nav>
             <div className="flex items-center gap-2">
+              <FounderAvatar />
               <a href="#/library" className="btn-secondary !h-9 !px-3" aria-label="Search the ECG Library" title="Search the ECG Library"><Search size={16} /></a>
               <a href="#/upgrade" className={plan === 'free' ? 'chip-gold' : 'chip'}>{plan === 'free' ? 'Upgrade' : plan === 'pro' ? 'Pro' : 'Student'}</a>
               {user ? <>

@@ -3,6 +3,7 @@ import { useApp } from '../EcgApp';
 import { ROLES, roleBy, type Role } from '../data/roles';
 import { LAB_MODULES, labOpen, moduleStatus, TIER_LABEL } from '../data/labModules';
 import ProgressRing from './ProgressRing';
+import { FounderNote } from './Founder';
 import { Check, ChevronRight, Lock, Stethoscope, GraduationCap, Hospital, UserRound, HeartPulse } from 'lucide-react';
 
 const ICON: Record<Role, React.ElementType> = { student: GraduationCap, intern: Stethoscope, resident: Hospital, physician: UserRound, other: HeartPulse };
@@ -35,6 +36,7 @@ export function RoleWelcome() {
         <h1 className="text-3xl md:text-[42px] leading-tight">Welcome to MedWise ECG</h1>
         <p className="text-lg text-muted max-w-xl">Read ECGs calmly and confidently, from the first P wave to the bedside. <b className="text-ink font-medium">Who are you?</b> We will suggest where to start.</p>
       </div>
+      <FounderNote first />
       <RolePicker />
       <p className="text-center text-sm text-muted">You can change this any time under <b>Me</b>. <button className="link" onClick={() => update(pr => ({ ...pr, role: 'student' }))}>Not sure? Start from the basics</button></p>
     </section>

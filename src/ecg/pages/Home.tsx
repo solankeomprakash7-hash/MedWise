@@ -8,6 +8,7 @@ import { LAB_MODULES, labOpen, moduleStatus } from '../data/labModules';
 import { RoleWelcome, YourPath } from '../components/RolePath';
 import { roleBy } from '../data/roles';
 import Community from '../components/Community';
+import { FounderNote } from '../components/Founder';
 import { Flame, BookOpen, Activity, Target, Check, Timer, GraduationCap, CalendarCheck, Repeat, FlaskConical } from 'lucide-react';
 
 const SKILLS: [string, string][] = [['rate', 'Rate'], ['rhythm', 'Rhythm'], ['axis', 'Axis'], ['pr', 'PR'], ['qrs', 'QRS'], ['qt', 'QT'], ['tags', 'ST–T'], ['dx', 'Diagnosis'], ['act', 'Next step']];
@@ -147,6 +148,8 @@ export default function Home() {
         <InstallButton />
       </div>
 
+      <FounderNote />
+
       <YourPath />
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -191,12 +194,6 @@ export default function Home() {
       </div>
 
       <Community />
-
-      <a href="#/about" className="card p-5 flex gap-4 items-center group">
-        <img src="/brand/founder.webp" alt="" width={480} height={480} loading="lazy" className="w-12 h-12 rounded-full object-cover shrink-0" />
-        <span className="flex-1 min-w-0"><span className="text-lg font-medium block">Why I built MedWise</span>
-          <span className="text-sm text-muted">A note from Dr Omprakash, a DNB Medicine resident building the ECG course he wished he'd had.</span></span>
-      </a>
 
       <div className="grid lg:grid-cols-2 gap-4">
         <div className="card p-5 md:p-6">
