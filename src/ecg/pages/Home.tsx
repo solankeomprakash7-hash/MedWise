@@ -1,10 +1,12 @@
 import * as React from 'react';
 import { useApp } from '../EcgApp';
 import { LEVELS, UNITS, unitsFor } from '../data/curriculum';
-import { ECGS, dailyEcg, dueCards, imgOf, nextUnit, readsLeft, skillPct } from '../lib/logic';
+import { ECGS, dailyEcg, dueCards, imgOf, readsLeft, skillPct } from '../lib/logic';
 import { today } from '../lib/progress';
 import Monitor from '../components/Monitor';
 import { LAB_MODULES, labOpen, moduleStatus } from '../data/labModules';
+import { RoleWelcome, YourPath } from '../components/RolePath';
+import { roleBy } from '../data/roles';
 import { Flame, BookOpen, Activity, Target, Check, Timer, GraduationCap, CalendarCheck, Repeat, FlaskConical } from 'lucide-react';
 
 const SKILLS: [string, string][] = [['rate', 'Rate'], ['rhythm', 'Rhythm'], ['axis', 'Axis'], ['pr', 'PR'], ['qrs', 'QRS'], ['qt', 'QT'], ['tags', 'ST–T'], ['dx', 'Diagnosis'], ['act', 'Next step']];
@@ -125,11 +127,12 @@ function Stat({ icon: Icon, n, l, children }: { icon: React.ElementType; n: Reac
 
 export default function Home() {
   const { p, plan, user } = useApp();
-  if (p.level == null) return <Welcome />;
+  // First visit: ask who they are, then show their path. (The old marketing welcome lives on the landing page.)
+  if (!p.role) return <RoleWelcome />;
 
-  const nu = nextUnit(p), due = dueCards(p).length, daily = dailyEcg(p), doneToday = p.daily.last === today();
-  const left = readsLeft(plan, p), lvl = LEVELS[(p.level ?? 1) - 1];
-  const done = UNITS.filter(u => p.units[u.id]?.done).length;
+  const due = dueCards(p).length, daily = dailyEcg(p), doneToday = p.daily.last === today();
+  const left = readsLeft(plan, p), lvl = p.level ? LEVELS[p.level - 1] : null;
+  const done = LAB_MODULES.filter(m => moduleStatus(m, p.lab?.[m.id]).done).length;
   const reads = Object.values(p.cards).reduce((s, c) => s + c.seen, 0);
   const sk = Object.values(p.skills).reduce((a, [r, t]) => [a[0] + r, a[1] + t], [0, 0]);
   const acc = sk[1] ? Math.round(100 * sk[0] / sk[1]) : null;
@@ -137,16 +140,18 @@ export default function Home() {
     <section className="flex flex-col gap-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-2">
-          <span className="chip-accent self-start">Level {lvl.n} · {lvl.name}</span>
+          <span className="flex flex-wrap gap-2"><span className="chip-accent">{roleBy(p.role)?.label}</span>{lvl && <span className="chip">Level {lvl.n} · {lvl.name}</span>}</span>
           <h1 className="text-3xl md:text-[44px] leading-tight">{user?.displayName ? `Welcome back, ${user.displayName.split(' ')[0]}` : 'Welcome back'}</h1>
         </div>
         <InstallButton />
       </div>
 
+      <YourPath />
+
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <Stat icon={Flame} n={p.daily.streak} l="Day streak"><span className="text-xs text-muted">Best {p.daily.best}</span></Stat>
-        <Stat icon={BookOpen} n={<>{done}<span className="text-muted text-xl">/{UNITS.length}</span></>} l="Units done">
-          <span className="h-1.5 rounded-full bg-line overflow-hidden"><span className="block h-full bg-accent rounded-full" style={{ width: `${100 * done / UNITS.length}%` }} /></span></Stat>
+        <Stat icon={BookOpen} n={<>{done}<span className="text-muted text-xl">/{LAB_MODULES.length}</span></>} l="Modules done">
+          <span className="h-1.5 rounded-full bg-line overflow-hidden"><span className="block h-full bg-accent rounded-full" style={{ width: `${100 * done / LAB_MODULES.length}%` }} /></span></Stat>
         <Stat icon={Activity} n={reads} l="ECGs read"><span className="text-xs text-muted">{due ? `${due} due for review` : 'Nothing due today'}</span></Stat>
         <Stat icon={Target} n={acc == null ? '—' : `${acc}%`} l="Step accuracy"><span className="text-xs text-muted">Across all graded steps</span></Stat>
       </div>
@@ -162,10 +167,10 @@ export default function Home() {
           </div>
         </a>
         <div className="grid gap-4">
-          <a href={nu ? `#/unit/${nu.id}` : '#/learn'} className="card p-5 flex flex-col gap-1.5">
-            <p className="eyebrow flex items-center gap-2"><BookOpen size={14} />Continue learning</p>
-            <h2 className="text-xl">{nu ? nu.title : 'Every unit done'}</h2>
-            <p className="text-sm text-muted">{nu ? `Level ${nu.level} · ${nu.minutes} min · ends with real ECGs on the topic` : 'Keep sharp with practice and exam papers.'}</p>
+          <a href="#/library" className="card p-5 flex flex-col gap-1.5">
+            <p className="eyebrow flex items-center gap-2"><BookOpen size={14} />ECG Library</p>
+            <h2 className="text-xl">Look up any finding</h2>
+            <p className="text-sm text-muted">Waves, intervals and an A–Z of diagnoses, with real ECG examples.</p>
           </a>
           <a href="#/practice" className="card p-5 flex flex-col gap-1.5">
             <p className="eyebrow flex items-center gap-2"><Repeat size={14} />Practise reading</p>

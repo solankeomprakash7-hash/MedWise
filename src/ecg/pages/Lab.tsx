@@ -22,7 +22,7 @@ export default function Lab() {
     <section className="flex flex-col gap-10">
       <div className="grid lg:grid-cols-[1.3fr_1fr] gap-6 items-end">
         <div className="flex flex-col gap-3 max-w-2xl">
-          <p className="eyebrow eyebrow-dot">Interactive lab</p>
+          <p className="eyebrow eyebrow-dot">Course · 12 modules</p>
           <h1 className="text-3xl md:text-[44px] leading-tight">Watch the heart write its own ECG</h1>
           <p className="text-muted">{LAB_MODULES.length} modules, from the first P wave to bedside cases. Each module runs a live heart model: the conduction system fires, the vector swings, and all twelve leads draw it in step. Slow it down, step 20 ms at a time, measure with calipers, then test yourself.</p>
           <div className="flex flex-wrap gap-3 pt-1">

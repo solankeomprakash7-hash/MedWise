@@ -1,0 +1,1945 @@
+{
+ "sc": [
+  {
+   "id": "normal",
+   "group": "Foundations",
+   "name": "Normal sinus rhythm",
+   "sub": "The reference tracing. Every other pattern is a departure from this one.",
+   "find": [
+    {
+     "text": "P before every QRS, upright in I and II, inverted in aVR",
+     "leads": [
+      "I",
+      "II",
+      "aVR"
+     ]
+    },
+    {
+     "text": "PR 120–200 ms, QRS under 120 ms, QTc under 450 ms",
+     "leads": [
+      "II"
+     ]
+    },
+    {
+     "text": "Small septal q waves (under 40 ms)",
+     "leads": [
+      "I",
+      "aVL",
+      "V6"
+     ]
+    },
+    {
+     "text": "R grows from V1 to V6; transition (R = S) around V3–V4",
+     "leads": [
+      "V1",
+      "V3",
+      "V6"
+     ]
+    },
+    {
+     "text": "T upright in I, II, V3–V6; inverted in aVR, may be inverted in V1",
+     "leads": [
+      "aVR",
+      "V1"
+     ]
+    }
+   ],
+   "mech": "The SA node fires and the wavefront crosses the atria (P). It pauses in the AV node (PR segment), then races down the His–Purkinje system to activate both ventricles almost together (QRS). The septum depolarises first, left to right, so V1 starts with a small r and V6 with a small q. During the plateau the whole ventricle is depolarised and no current flows, so the ST segment is flat. Repolarisation runs from epicardium to endocardium, the reverse of depolarisation, so the T wave points the same way as the QRS.",
+   "bed": "Read every ECG in the same order: rate, rhythm, axis, intervals, P, QRS, ST, T. Check the calibration pulse (10 mm = 1 mV) and paper speed (25 mm/s) before trusting any voltage or interval. Quick rate: 300 ÷ big squares between R waves, or count QRS in 10 s × 6."
+  },
+  {
+   "id": "sinus_brady",
+   "group": "Rhythm",
+   "name": "Sinus bradycardia",
+   "sub": "Sinus rhythm below 60 per minute.",
+   "find": [
+    {
+     "text": "Normal P before each QRS, rate under 60/min",
+     "leads": [
+      "II"
+     ]
+    },
+    {
+     "text": "PR, QRS and T otherwise normal",
+     "leads": [
+      "II",
+      "V5"
+     ]
+    },
+    {
+     "text": "Long TP segment; U waves easier to see",
+     "leads": [
+      "V2",
+      "V3"
+     ]
+    }
+   ],
+   "mech": "The SA node is firing slowly: high vagal tone, drugs that slow pacemaker automaticity, or sinus node disease. Conduction below the node is normal, so each beat looks normal. Only the spacing changes.",
+   "bed": "Normal in athletes and during sleep. Otherwise check beta-blockers, calcium-channel blockers, digoxin, ivabradine, hypothyroidism, hypothermia, raised ICP and inferior MI. Symptoms and blood pressure decide urgency, not the number. Atropine first if unstable."
+  },
+  {
+   "id": "sinus_tachy",
+   "group": "Rhythm",
+   "name": "Sinus tachycardia",
+   "sub": "Over 100 per minute. A response, not a diagnosis.",
+   "find": [
+    {
+     "text": "Upright P before each QRS in II, rate over 100/min",
+     "leads": [
+      "II"
+     ]
+    },
+    {
+     "text": "P may sit on the preceding T at fast rates",
+     "leads": [
+      "II",
+      "V1"
+     ]
+    },
+    {
+     "text": "QT shortens with rate; always use the corrected QTc",
+     "leads": [
+      "II"
+     ]
+    }
+   ],
+   "mech": "Sympathetic drive and catecholamines steepen phase 4 depolarisation in SA node cells, so they reach threshold sooner. The activation sequence itself is unchanged.",
+   "bed": "Find the cause: fever, pain, hypovolaemia, sepsis, anaemia, hypoxia, PE, thyrotoxicosis, withdrawal. Slowing a compensatory tachycardia can be dangerous. A rate fixed near 150 should make you think of flutter with 2:1 block."
+  },
+  {
+   "id": "af",
+   "group": "Rhythm",
+   "name": "Atrial fibrillation",
+   "sub": "Irregularly irregular, no P waves.",
+   "find": [
+    {
+     "text": "No P waves; fine fibrillatory baseline",
+     "leads": [
+      "V1",
+      "II"
+     ]
+    },
+    {
+     "text": "RR intervals irregularly irregular",
+     "leads": [
+      "II"
+     ]
+    },
+    {
+     "text": "Narrow QRS unless there is a pre-existing bundle branch block",
+     "leads": [
+      "V1",
+      "V6"
+     ]
+    }
+   ],
+   "mech": "Multiple wandering re-entrant wavelets, often triggered from the pulmonary veins, activate the atria at 350–600/min. With no organised atrial depolarisation there is no P wave. The AV node is bombarded with impulses and conducts them at random, so the ventricular response is irregular.",
+   "bed": "Stable: rate control (beta-blocker or diltiazem; digoxin in heart failure) and look for triggers such as sepsis, thyrotoxicosis, alcohol and mitral valve disease. Assess stroke risk (CHA₂DS₂-VA) and bleeding risk for anticoagulation. Unstable: synchronised DC cardioversion. A very fast, wide, bizarre irregular rhythm may be AF with WPW: avoid AV-nodal blockers."
+  },
+  {
+   "id": "flutter",
+   "group": "Rhythm",
+   "name": "Atrial flutter, 2:1",
+   "sub": "Sawtooth F waves at 300 per minute.",
+   "find": [
+    {
+     "text": "Sawtooth F waves, best seen in the inferior leads",
+     "leads": [
+      "II",
+      "III",
+      "aVF"
+     ]
+    },
+    {
+     "text": "Atrial rate about 300/min, ventricular rate 150/min (2:1)",
+     "leads": [
+      "II"
+     ]
+    },
+    {
+     "text": "Discrete F waves in V1 can be mistaken for P waves",
+     "leads": [
+      "V1"
+     ]
+    }
+   ],
+   "mech": "A single macro-re-entrant circuit runs counter-clockwise around the tricuspid annulus through the cavotricuspid isthmus. The wavefront climbs the interatrial septum away from the inferior leads, giving the negative sawtooth in II, III and aVF. The AV node conducts every second wave.",
+   "bed": "A regular narrow-complex tachycardia at 150 is flutter until proven otherwise. Vagal manoeuvres or adenosine briefly increase the block and unmask the F waves. Anticoagulation follows AF rules; cavotricuspid isthmus ablation is usually curative."
+  },
+  {
+   "id": "svt",
+   "group": "Rhythm",
+   "name": "AV nodal re-entry (AVNRT)",
+   "sub": "Regular narrow tachycardia, P hidden.",
+   "find": [
+    {
+     "text": "Regular narrow QRS at 150–250/min",
+     "leads": [
+      "II"
+     ]
+    },
+    {
+     "text": "No visible P before the QRS",
+     "leads": [
+      "II"
+     ]
+    },
+    {
+     "text": "Retrograde P as a pseudo-r′ in V1 or pseudo-S in the inferior leads",
+     "leads": [
+      "V1",
+      "II",
+      "III"
+     ]
+    }
+   ],
+   "mech": "Two pathways inside the AV node (slow and fast) form a tiny circuit. Each turn activates the ventricles down the His bundle and the atria backwards at almost the same moment, so the retrograde P is buried in, or just after, the QRS.",
+   "bed": "Modified Valsalva first (strain, then lie flat with legs raised). Then adenosine as a rapid push with a saline flush. Unstable: synchronised cardioversion. Recurrent episodes: refer for slow-pathway ablation."
+  },
+  {
+   "id": "pvc",
+   "group": "Rhythm",
+   "name": "Ventricular bigeminy",
+   "sub": "Every second beat is a premature ventricular complex.",
+   "find": [
+    {
+     "text": "Wide, bizarre premature QRS with no preceding P",
+     "leads": [
+      "II",
+      "V1"
+     ]
+    },
+    {
+     "text": "ST–T points opposite to the QRS (discordant)",
+     "leads": [
+      "V1",
+      "V6"
+     ]
+    },
+    {
+     "text": "Full compensatory pause: sinus rhythm resumes on schedule",
+     "leads": [
+      "II"
+     ]
+    }
+   ],
+   "mech": "An ectopic focus, here in the RV outflow tract, fires before the next sinus beat. The impulse spreads cell-to-cell through working myocardium instead of the Purkinje system, so the QRS is wide. The next sinus P arrives while the ventricles are refractory and is not conducted, giving the compensatory pause.",
+   "bed": "Check K⁺, Mg²⁺, ischaemia, drugs (digoxin) and an echo. Frequent PVCs (over 10% of beats) can cause cardiomyopathy. Inferior-axis, LBBB-shaped PVCs usually come from the RV outflow tract and are often benign."
+  },
+  {
+   "id": "vt",
+   "group": "Rhythm",
+   "name": "Monomorphic VT",
+   "sub": "Wide-complex tachycardia: VT until proven otherwise.",
+   "find": [
+    {
+     "text": "Regular wide QRS (over 140 ms) at about 170/min",
+     "leads": [
+      "V1",
+      "II"
+     ]
+    },
+    {
+     "text": "Extreme (north-west) axis: negative in I and aVF",
+     "leads": [
+      "I",
+      "aVF"
+     ]
+    },
+    {
+     "text": "AV dissociation: P waves march through at a slower rate",
+     "leads": [
+      "II"
+     ]
+    }
+   ],
+   "mech": "Re-entry around scar, often an old infarct, drives the ventricles from one site. Activation does not use the Purkinje network, so the QRS is wide. The atria stay under sinus control: independent P waves (AV dissociation), fusion and capture beats prove the ventricular origin.",
+   "bed": "With a pulse but unstable: synchronised DC cardioversion. Stable: amiodarone or procainamide, correct K⁺ and Mg²⁺, treat ischaemia. Pulseless: defibrillate per ACLS. Never give verapamil to a wide-complex tachycardia."
+  },
+  {
+   "id": "vf",
+   "group": "Rhythm",
+   "name": "Ventricular fibrillation",
+   "sub": "No QRS, no cardiac output.",
+   "find": [
+    {
+     "text": "Chaotic undulations; no identifiable QRS, ST or T",
+     "leads": [
+      "II"
+     ]
+    },
+    {
+     "text": "Amplitude and frequency vary continuously",
+     "leads": [
+      "II",
+      "V1"
+     ]
+    }
+   ],
+   "mech": "Many simultaneous re-entrant wavelets break up across the ventricles. Myocytes contract in fragments, so there is no coordinated contraction and no cardiac output.",
+   "bed": "Cardiac arrest. Start CPR and defibrillate immediately. Look for reversible causes (the 4 Hs and 4 Ts). Check leads and gain only once compressions are under way."
+  },
+  {
+   "id": "avb1",
+   "group": "Conduction",
+   "name": "First-degree AV block",
+   "sub": "PR over 200 ms, every P conducted.",
+   "find": [
+    {
+     "text": "PR constant and over 200 ms (here about 290 ms)",
+     "leads": [
+      "II"
+     ]
+    },
+    {
+     "text": "Every P followed by a QRS",
+     "leads": [
+      "II"
+     ]
+    }
+   ],
+   "mech": "Conduction through the AV node is slowed but never fails. Atria and ventricles activate normally; only the delay between them lengthens.",
+   "bed": "Usually benign: vagal tone, beta-blockers, calcium-channel blockers, digoxin, inferior MI, rheumatic carditis. A long PR together with a new bundle branch block deserves monitoring."
+  },
+  {
+   "id": "mobitz1",
+   "group": "Conduction",
+   "name": "Mobitz I (Wenckebach)",
+   "sub": "PR lengthens until a beat drops.",
+   "find": [
+    {
+     "text": "PR prolongs beat by beat, then one P is not conducted",
+     "leads": [
+      "II"
+     ]
+    },
+    {
+     "text": "Grouped beats; RR shortens before the pause",
+     "leads": [
+      "II"
+     ]
+    },
+    {
+     "text": "Narrow QRS: the block is in the AV node",
+     "leads": [
+      "V1"
+     ]
+    }
+   ],
+   "mech": "AV nodal cells recover less fully between impulses (decremental conduction), so each P takes longer to cross until one meets refractory tissue and is blocked. The pause lets the node recover and the cycle restarts.",
+   "bed": "Usually nodal and benign: athletes, sleep, inferior MI, AV-nodal drugs. Review drugs and treat symptoms; permanent pacing is rarely needed."
+  },
+  {
+   "id": "mobitz2",
+   "group": "Conduction",
+   "name": "Mobitz II",
+   "sub": "Constant PR, then a sudden dropped beat.",
+   "find": [
+    {
+     "text": "PR constant before and after the dropped beat",
+     "leads": [
+      "II"
+     ]
+    },
+    {
+     "text": "Intermittent non-conducted P waves",
+     "leads": [
+      "II"
+     ]
+    },
+    {
+     "text": "Often wide QRS (here RBBB): disease below the AV node",
+     "leads": [
+      "V1",
+      "V6"
+     ]
+    }
+   ],
+   "mech": "The block is in the His–Purkinje system. Those cells conduct all-or-none, so the PR does not lengthen first; conduction simply fails. Associated bundle branch disease is common.",
+   "bed": "High risk of sudden complete heart block. Admit to monitoring with transcutaneous pacing pads on; a permanent pacemaker is indicated. Atropine is unreliable at this level."
+  },
+  {
+   "id": "chb",
+   "group": "Conduction",
+   "name": "Complete heart block",
+   "sub": "Atria and ventricles beat independently.",
+   "find": [
+    {
+     "text": "P waves regular at their own rate; QRS regular at a slower rate",
+     "leads": [
+      "II"
+     ]
+    },
+    {
+     "text": "No relationship between P and QRS; P falls anywhere, even inside QRS or T",
+     "leads": [
+      "II",
+      "V1"
+     ]
+    },
+    {
+     "text": "Wide escape rhythm at about 36/min: ventricular escape",
+     "leads": [
+      "V1",
+      "V6"
+     ]
+    }
+   ],
+   "mech": "No atrial impulse reaches the ventricles. A subsidiary pacemaker takes over: junctional (narrow QRS, 40–60/min) if the block is in the node, ventricular (wide QRS, 20–40/min) if it is below.",
+   "bed": "Check haemodynamics, K⁺, digoxin, beta-blockers and look for inferior MI. Atropine may help a junctional escape; prepare transcutaneous or transvenous pacing. Most patients need a permanent pacemaker."
+  },
+  {
+   "id": "rbbb",
+   "group": "Conduction",
+   "name": "Right bundle branch block",
+   "sub": "rSR′ in V1, wide S in V6.",
+   "find": [
+    {
+     "text": "QRS 120 ms or more",
+     "leads": [
+      "V1"
+     ]
+    },
+    {
+     "text": "rSR′ (“M” shape) in V1–V2",
+     "leads": [
+      "V1",
+      "V2"
+     ]
+    },
+    {
+     "text": "Wide, slurred S in I and V6",
+     "leads": [
+      "I",
+      "V6"
+     ]
+    },
+    {
+     "text": "Secondary T inversion in V1–V3",
+     "leads": [
+      "V1",
+      "V2"
+     ]
+    }
+   ],
+   "mech": "The septum and LV activate normally, so the first part of the QRS is normal. The RV is then activated late, cell-to-cell from the left side. That late rightward and anterior force produces the R′ in V1 and the terminal S in the lateral leads.",
+   "bed": "Common and often benign. A new RBBB with chest pain or breathlessness: think PE, anterior MI or myocarditis. RBBB does not hide the ST elevation of an MI."
+  },
+  {
+   "id": "lbbb",
+   "group": "Conduction",
+   "name": "Left bundle branch block",
+   "sub": "Broad notched R in V6, deep QS in V1.",
+   "find": [
+    {
+     "text": "QRS 120 ms or more",
+     "leads": [
+      "V6"
+     ]
+    },
+    {
+     "text": "Broad notched R in I, aVL, V5–V6 with no septal q",
+     "leads": [
+      "I",
+      "aVL",
+      "V6"
+     ]
+    },
+    {
+     "text": "QS or rS in V1–V3",
+     "leads": [
+      "V1",
+      "V2"
+     ]
+    },
+    {
+     "text": "ST–T discordant (opposite) to the QRS",
+     "leads": [
+      "V1",
+      "V6"
+     ]
+    }
+   ],
+   "mech": "The septum is activated from the right side (right to left), so septal q waves disappear. The LV is then activated slowly, cell-to-cell from the RV, producing a broad, notched, leftward and posterior force.",
+   "bed": "Look for disease: hypertension, cardiomyopathy, aortic stenosis, ischaemia. LBBB masks ischaemic ST change; use Sgarbossa criteria (concordant ST elevation of 1 mm or more is highly specific). With suspected MI and instability, treat as a STEMI equivalent."
+  },
+  {
+   "id": "lafb",
+   "group": "Conduction",
+   "name": "Left anterior fascicular block",
+   "sub": "Left axis deviation beyond −45°.",
+   "find": [
+    {
+     "text": "Axis between −45° and −90°",
+     "leads": [
+      "I",
+      "aVF"
+     ]
+    },
+    {
+     "text": "qR in I and aVL",
+     "leads": [
+      "I",
+      "aVL"
+     ]
+    },
+    {
+     "text": "rS in II, III and aVF",
+     "leads": [
+      "II",
+      "III",
+      "aVF"
+     ]
+    },
+    {
+     "text": "QRS under 120 ms",
+     "leads": [
+      "II"
+     ]
+    }
+   ],
+   "mech": "The anterior fascicle supplies the anterosuperior LV. With it blocked, activation starts in the posteroinferior wall (small r inferiorly) and then sweeps up and to the left, giving a dominant superior vector.",
+   "bed": "Common with hypertension and ischaemic heart disease. LAFB plus RBBB is bifascicular block; add a long PR and watch for higher-grade block."
+  },
+  {
+   "id": "wpw",
+   "group": "Conduction",
+   "name": "Wolff–Parkinson–White",
+   "sub": "Short PR and a delta wave.",
+   "find": [
+    {
+     "text": "PR under 120 ms",
+     "leads": [
+      "II"
+     ]
+    },
+    {
+     "text": "Slurred QRS upstroke: the delta wave",
+     "leads": [
+      "II",
+      "V1",
+      "V5"
+     ]
+    },
+    {
+     "text": "Broad QRS with secondary ST–T change",
+     "leads": [
+      "V2",
+      "V6"
+     ]
+    },
+    {
+     "text": "Positive delta wave in V1 points to a left-sided pathway",
+     "leads": [
+      "V1"
+     ]
+    }
+   ],
+   "mech": "An accessory pathway (bundle of Kent) bypasses the AV node. Part of the ventricle starts depolarising early and slowly, cell-to-cell (the delta wave); the rest is activated normally through the AV node, so the QRS is a fusion.",
+   "bed": "Pre-excited AF is dangerous: AV-nodal blockers (adenosine, verapamil, digoxin, beta-blockers) can speed conduction down the pathway and trigger VF. Use procainamide or cardioversion. Refer for ablation."
+  },
+  {
+   "id": "stemi_ant",
+   "group": "Ischaemia",
+   "name": "Anterior STEMI (LAD)",
+   "sub": "ST elevation V1–V4 with reciprocal inferior change.",
+   "find": [
+    {
+     "text": "ST elevation V1–V4, also I and aVL (proximal LAD)",
+     "leads": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "aVL"
+     ]
+    },
+    {
+     "text": "Reciprocal ST depression in III and aVF",
+     "leads": [
+      "III",
+      "aVF"
+     ]
+    },
+    {
+     "text": "Loss of R, QS in V1–V3 as necrosis develops",
+     "leads": [
+      "V1",
+      "V2",
+      "V3"
+     ]
+    },
+    {
+     "text": "Tall, broad hyperacute T waves",
+     "leads": [
+      "V2",
+      "V3"
+     ]
+    }
+   ],
+   "mech": "Ischaemic myocytes cannot hold a normal resting potential or full plateau. The voltage difference between injured and healthy tissue creates a current of injury pointing toward the anterior wall, so leads facing it show ST elevation and leads opposite show depression. Dead muscle is an electrical window: leads look through it at the far wall moving away, which records as Q waves.",
+   "bed": "Time is myocardium. Activate the cath lab for primary PCI. If PCI is not achievable in time, thrombolyse (for example tenecteplase) and transfer for a pharmaco-invasive strategy. Repeat the ECG every 15–30 minutes if the first is equivocal."
+  },
+  {
+   "id": "stemi_inf",
+   "group": "Ischaemia",
+   "name": "Inferior STEMI (RCA)",
+   "sub": "ST elevation II, III, aVF with reciprocal aVL.",
+   "find": [
+    {
+     "text": "ST elevation in II, III, aVF; III greater than II suggests RCA",
+     "leads": [
+      "II",
+      "III",
+      "aVF"
+     ]
+    },
+    {
+     "text": "Reciprocal ST depression in I and aVL",
+     "leads": [
+      "I",
+      "aVL"
+     ]
+    },
+    {
+     "text": "Watch for bradycardia and AV block",
+     "leads": [
+      "II"
+     ]
+    }
+   ],
+   "mech": "The current of injury points downward and slightly to the right, toward lead III. aVL looks at the heart from the opposite direction and shows the mirror image, often the earliest sign.",
+   "bed": "Record right-sided leads: ST elevation in V4R means RV infarction, so avoid nitrates and diuretics and give fluids if hypotensive. The RCA supplies the AV node in most people; monitor for heart block. Primary PCI."
+  },
+  {
+   "id": "stemi_post",
+   "group": "Ischaemia",
+   "name": "Posterior MI",
+   "sub": "Anterior ST depression is the mirror image.",
+   "find": [
+    {
+     "text": "Horizontal ST depression in V1–V3",
+     "leads": [
+      "V1",
+      "V2",
+      "V3"
+     ]
+    },
+    {
+     "text": "Tall, broad R in V1–V2 (R/S over 1)",
+     "leads": [
+      "V1",
+      "V2"
+     ]
+    },
+    {
+     "text": "Upright T waves in V1–V3",
+     "leads": [
+      "V2",
+      "V3"
+     ]
+    }
+   ],
+   "mech": "No standard lead faces the posterior wall. V1–V3 view it from the front, so they show everything in reverse: ST elevation appears as depression and posterior Q waves appear as tall R waves.",
+   "bed": "Record V7–V9 on the back: ST elevation of 0.5 mm or more confirms it. Treat as a STEMI equivalent; usually circumflex or RCA occlusion, often with inferior or lateral involvement."
+  },
+  {
+   "id": "old_inf",
+   "group": "Ischaemia",
+   "name": "Old inferior MI",
+   "sub": "Pathological Q waves remain after the infarct.",
+   "find": [
+    {
+     "text": "Q waves of 40 ms or more (or over 25% of the R) in II, III, aVF",
+     "leads": [
+      "II",
+      "III",
+      "aVF"
+     ]
+    },
+    {
+     "text": "ST back to baseline",
+     "leads": [
+      "III"
+     ]
+    },
+    {
+     "text": "T inversion may persist",
+     "leads": [
+      "III",
+      "aVF"
+     ]
+    }
+   ],
+   "mech": "Infarcted myocardium is electrically silent. The inferior leads look through the scar and record the opposite wall depolarising away from them, an initial negative deflection.",
+   "bed": "A small isolated Q in III is normal. Pathological Q waves in two contiguous leads mean prior infarction; confirm the wall motion on echo and optimise secondary prevention."
+  },
+  {
+   "id": "nste_avr",
+   "group": "Ischaemia",
+   "name": "Diffuse ST depression, aVR elevation",
+   "sub": "Global subendocardial ischaemia.",
+   "find": [
+    {
+     "text": "ST depression in six or more leads (I, II, V4–V6)",
+     "leads": [
+      "I",
+      "II",
+      "V4",
+      "V5",
+      "V6"
+     ]
+    },
+    {
+     "text": "ST elevation in aVR (and often V1)",
+     "leads": [
+      "aVR",
+      "V1"
+     ]
+    },
+    {
+     "text": "Sinus tachycardia",
+     "leads": [
+      "II"
+     ]
+    }
+   ],
+   "mech": "When the whole subendocardium is ischaemic, the injury current points from the epicardium toward the cavity, which is up and to the right. Almost every lead sees ST depression; only aVR, looking down into the cavity, sees elevation.",
+   "bed": "With chest pain this suggests left main, proximal LAD or three-vessel disease: a high-risk NSTE-ACS that needs urgent angiography. The same pattern appears with tachyarrhythmia, severe anaemia, shock or sepsis (demand ischaemia)."
+  },
+  {
+   "id": "lvh",
+   "group": "Chambers",
+   "name": "LV hypertrophy with strain",
+   "sub": "Tall voltages with a lateral strain pattern.",
+   "find": [
+    {
+     "text": "S V1 + R V5 or V6 of 35 mm or more (Sokolow–Lyon)",
+     "leads": [
+      "V1",
+      "V5"
+     ]
+    },
+    {
+     "text": "R aVL + S V3 over 28 mm in men, 20 mm in women (Cornell)",
+     "leads": [
+      "aVL",
+      "V3"
+     ]
+    },
+    {
+     "text": "Downsloping ST depression with asymmetric T inversion",
+     "leads": [
+      "V5",
+      "V6",
+      "I",
+      "aVL"
+     ]
+    },
+    {
+     "text": "Broad, notched P in II; deep terminal P in V1 (left atrial enlargement)",
+     "leads": [
+      "II",
+      "V1"
+     ]
+    }
+   ],
+   "mech": "More muscle generates a larger leftward and posterior vector. Thick walls take longer to activate, and repolarisation is altered and partly ischaemic in the subendocardium, so the ST–T turns opposite to the QRS in the lateral leads.",
+   "bed": "Voltage criteria are specific but insensitive; echo is the test. Causes: hypertension, aortic stenosis, hypertrophic cardiomyopathy. Young, thin patients often have high voltage without LVH."
+  },
+  {
+   "id": "rvh",
+   "group": "Chambers",
+   "name": "Right ventricular hypertrophy",
+   "sub": "Right axis and a dominant R in V1.",
+   "find": [
+    {
+     "text": "Right axis deviation (beyond +110°)",
+     "leads": [
+      "I",
+      "aVF"
+     ]
+    },
+    {
+     "text": "Dominant R in V1 (R/S over 1)",
+     "leads": [
+      "V1"
+     ]
+    },
+    {
+     "text": "Deep S in V5–V6",
+     "leads": [
+      "V5",
+      "V6"
+     ]
+    },
+    {
+     "text": "T inversion V1–V3 (RV strain); tall peaked P in II (P pulmonale)",
+     "leads": [
+      "V1",
+      "V2",
+      "II"
+     ]
+    }
+   ],
+   "mech": "A thick RV overcomes the normally dominant LV force and swings the mean vector rightward and anteriorly, toward V1.",
+   "bed": "Think pulmonary hypertension, mitral stenosis (still common in India), chronic lung disease and congenital heart disease. Exclude posterior MI, RBBB and WPW as other causes of a tall R in V1."
+  },
+  {
+   "id": "pe",
+   "group": "Chambers",
+   "name": "Pulmonary embolism",
+   "sub": "Acute right heart strain.",
+   "find": [
+    {
+     "text": "Sinus tachycardia, the most common finding",
+     "leads": [
+      "II"
+     ]
+    },
+    {
+     "text": "S1Q3T3: S in I, Q and inverted T in III",
+     "leads": [
+      "I",
+      "III"
+     ]
+    },
+    {
+     "text": "T inversion V1–V3 (RV strain)",
+     "leads": [
+      "V1",
+      "V2",
+      "V3"
+     ]
+    },
+    {
+     "text": "Incomplete RBBB with a rightward shift",
+     "leads": [
+      "V1"
+     ]
+    }
+   ],
+   "mech": "A sudden rise in pulmonary pressure dilates and strains the RV. The rightward shift of forces and RV ischaemia produce the strain pattern and right-sided conduction delay.",
+   "bed": "The ECG cannot rule PE in or out; S1Q3T3 is insensitive. Use a clinical probability score, D-dimer and CTPA. T inversion in V1–V4 together with inferior T inversion suggests a large clot burden."
+  },
+  {
+   "id": "hyperk",
+   "group": "Metabolic",
+   "name": "Hyperkalaemia",
+   "sub": "Peaked T waves, then a widening QRS.",
+   "find": [
+    {
+     "text": "Tall, narrow, peaked (tented) T waves",
+     "leads": [
+      "V2",
+      "V3",
+      "V4"
+     ]
+    },
+    {
+     "text": "Flattened P and long PR",
+     "leads": [
+      "II"
+     ]
+    },
+    {
+     "text": "QRS widening (a late sign)",
+     "leads": [
+      "V1",
+      "V6"
+     ]
+    },
+    {
+     "text": "Can progress to a sine wave, VF or asystole",
+     "leads": [
+      "II"
+     ]
+    }
+   ],
+   "mech": "High extracellular K⁺ speeds repolarisation (peaked T) and partly depolarises the resting membrane, inactivating sodium channels. Conduction slows, in the atria first (P flattens), then in the ventricles (QRS widens).",
+   "bed": "ECG changes make this an emergency. IV calcium gluconate to stabilise the membrane; insulin with dextrose and nebulised salbutamol to shift K⁺ into cells; then remove it (binders, diuretics, dialysis). Stop ACE inhibitors, ARBs and spironolactone. Common in CKD and missed dialysis."
+  },
+  {
+   "id": "hypok",
+   "group": "Metabolic",
+   "name": "Hypokalaemia",
+   "sub": "Flat T waves and a prominent U wave.",
+   "find": [
+    {
+     "text": "Flattened T waves",
+     "leads": [
+      "V2",
+      "V3",
+      "II"
+     ]
+    },
+    {
+     "text": "Prominent U waves (over 1 mm)",
+     "leads": [
+      "V2",
+      "V3"
+     ]
+    },
+    {
+     "text": "ST depression; apparent long QT that is really a QU interval",
+     "leads": [
+      "V4",
+      "V5"
+     ]
+    }
+   ],
+   "mech": "Low extracellular K⁺ delays and prolongs ventricular repolarisation. The T wave flattens while the U wave, which reflects late repolarisation, grows.",
+   "bed": "Replace K⁺ and check Mg²⁺; low magnesium makes K⁺ hard to correct. Hypokalaemia raises the risk of digoxin toxicity and torsades. Causes: diuretics, vomiting, diarrhoea, insulin treatment of DKA."
+  },
+  {
+   "id": "longqt",
+   "group": "Metabolic",
+   "name": "Long QT",
+   "sub": "QTc over 470 ms in men, over 480 ms in women.",
+   "find": [
+    {
+     "text": "QT clearly prolonged (QTc about 560 ms here)",
+     "leads": [
+      "II",
+      "V5"
+     ]
+    },
+    {
+     "text": "Broad T wave",
+     "leads": [
+      "V3"
+     ]
+    },
+    {
+     "text": "At normal rates, a QT longer than half the RR is long",
+     "leads": [
+      "II"
+     ]
+    }
+   ],
+   "mech": "Blocked potassium (IKr) channels or inherited channel defects prolong phase 3 repolarisation. Early after-depolarisations can trigger torsades de pointes.",
+   "bed": "QTc of 500 ms or more is high risk. Stop QT-prolonging drugs (macrolides, fluoroquinolones, ondansetron, haloperidol, antiarrhythmics) and correct K⁺, Mg²⁺ and Ca²⁺. Torsades: IV magnesium."
+  },
+  {
+   "id": "pericarditis",
+   "group": "Must-not-miss",
+   "name": "Acute pericarditis",
+   "sub": "Diffuse concave ST elevation with PR depression.",
+   "find": [
+    {
+     "text": "Concave ST elevation in most leads",
+     "leads": [
+      "I",
+      "II",
+      "V3",
+      "V4",
+      "V5",
+      "V6"
+     ]
+    },
+    {
+     "text": "PR depression in II; PR elevation in aVR",
+     "leads": [
+      "II",
+      "aVR"
+     ]
+    },
+    {
+     "text": "ST depression only in aVR (and V1); no reciprocal change elsewhere",
+     "leads": [
+      "aVR"
+     ]
+    },
+    {
+     "text": "Sinus tachycardia is common",
+     "leads": [
+      "II"
+     ]
+    }
+   ],
+   "mech": "Inflammation injures the epicardium globally. The injury current points toward the apex, so it is seen across many territories rather than in one coronary distribution. Atrial epicardial injury shifts the PR segment.",
+   "bed": "Pleuritic pain eased by sitting forward, friction rub. Echo for effusion. NSAID or aspirin with colchicine. Localised ST elevation with reciprocal depression is MI, not pericarditis."
+  },
+  {
+   "id": "brugada",
+   "group": "Must-not-miss",
+   "name": "Brugada pattern, type 1",
+   "sub": "Coved ST elevation in V1–V2.",
+   "find": [
+    {
+     "text": "Coved ST elevation of 2 mm or more in V1–V2",
+     "leads": [
+      "V1",
+      "V2"
+     ]
+    },
+    {
+     "text": "Followed by a negative T wave",
+     "leads": [
+      "V1",
+      "V2"
+     ]
+    },
+    {
+     "text": "Other leads unremarkable",
+     "leads": [
+      "V5",
+      "II"
+     ]
+    }
+   ],
+   "mech": "A sodium-channel defect (often SCN5A) creates a voltage gradient across the wall of the RV outflow tract. The change is local, so only leads over the RVOT show it. It is added as a local signal here; the heart vector does not draw it.",
+   "bed": "Linked to syncope and sudden death, often at night or with fever. Treat fever aggressively, avoid sodium-channel blockers (see brugadadrugs.org) and refer to electrophysiology; an ICD for high-risk patients."
+  },
+  {
+   "id": "lead_rev",
+   "group": "Must-not-miss",
+   "name": "Limb lead reversal (LA–RA)",
+   "sub": "The heart is normal. The cables are not.",
+   "find": [
+    {
+     "text": "Lead I fully inverted: negative P, QRS and T",
+     "leads": [
+      "I"
+     ]
+    },
+    {
+     "text": "aVR upright, aVL inverted (swapped)",
+     "leads": [
+      "aVR",
+      "aVL"
+     ]
+    },
+    {
+     "text": "II and III swapped",
+     "leads": [
+      "II",
+      "III"
+     ]
+    },
+    {
+     "text": "Precordial leads normal, unlike dextrocardia",
+     "leads": [
+      "V1",
+      "V6"
+     ]
+    }
+   ],
+   "mech": "Swapping the left and right arm electrodes reverses lead I and exchanges the other limb leads. The heart vector is unchanged; only its projection is relabelled. The vector wheels show the true heart.",
+   "bed": "An inverted P in lead I with normal R progression means reversed electrodes. Dextrocardia also inverts lead I but loses R progression across V1–V6. Re-site the electrodes and repeat before making a diagnosis."
+  },
+  {
+   "id": "af_rvr",
+   "group": "Rhythm",
+   "name": "AF with rapid ventricular response",
+   "sub": "Irregularly irregular at 130–160 per minute.",
+   "find": [
+    {
+     "text": "No P waves; irregularly irregular RR",
+     "leads": [
+      "II",
+      "V1"
+     ]
+    },
+    {
+     "text": "Ventricular rate over 110/min",
+     "leads": [
+      "II"
+     ]
+    },
+    {
+     "text": "Mild rate-related ST depression is common and does not by itself mean an infarct",
+     "leads": [
+      "V5",
+      "V6"
+     ]
+    }
+   ],
+   "mech": "Same fibrillating atria as controlled AF, but the AV node is conducting a large share of the impulses, because of high sympathetic drive, fever, sepsis, thyrotoxicosis, or simply no rate-control drug on board.",
+   "bed": "First ask why the rate is fast: sepsis, hypovolaemia, pain, thyrotoxicosis, alcohol withdrawal and heart failure often drive it, and the rate settles when the cause is treated. Unstable: synchronised cardioversion. Stable: beta-blocker or diltiazem (digoxin or amiodarone with poor LV function). Wide, very fast and irregular: think pre-excited AF and avoid AV-nodal blockers."
+  },
+  {
+   "id": "junctional",
+   "group": "Rhythm",
+   "name": "Junctional rhythm",
+   "sub": "Narrow QRS at 40–60 per minute, P inverted or hidden.",
+   "find": [
+    {
+     "text": "Narrow, regular QRS at 40–60/min",
+     "leads": [
+      "II"
+     ]
+    },
+    {
+     "text": "P inverted in II, III and aVF (retrograde)",
+     "leads": [
+      "II",
+      "III",
+      "aVF"
+     ]
+    },
+    {
+     "text": "PR under 120 ms, or the P hides in or just after the QRS",
+     "leads": [
+      "II"
+     ]
+    }
+   ],
+   "mech": "When the SA node slows or fails, cells around the AV node and His bundle take over at their own intrinsic rate of 40–60/min. The atria are activated from below, upwards, so the P wave points away from the inferior leads and sits close to the QRS.",
+   "bed": "Look for the reason the sinus node is quiet: beta-blockers, calcium-channel blockers, digoxin toxicity, inferior MI, hypothermia, sick sinus syndrome, after cardiac surgery. Well-perfused patients need only the cause treated; hypotension calls for atropine and pacing readiness. An accelerated junctional rhythm (60–100/min) in a patient on digoxin is toxicity until proven otherwise."
+  },
+  {
+   "id": "tdp",
+   "group": "Rhythm",
+   "name": "Torsades de pointes",
+   "sub": "Polymorphic VT that twists around the baseline.",
+   "find": [
+    {
+     "text": "Long QT on the sinus beats before the run",
+     "leads": [
+      "II"
+     ]
+    },
+    {
+     "text": "Short–long–short trigger: an early beat lands on the T wave",
+     "leads": [
+      "II"
+     ]
+    },
+    {
+     "text": "Wide complexes at 200–250/min whose height waxes and wanes, twisting around the baseline",
+     "leads": [
+      "II",
+      "V2"
+     ]
+    }
+   ],
+   "mech": "A long QT lets early after-depolarisations fire during phase 3. One lands on the T wave of the previous beat and starts a re-entrant wave whose path rotates around the ventricles, so the QRS axis turns through 180° every few seconds: the \"twisting of the points\".",
+   "bed": "Pulseless or degenerating to VF: defibrillate. Otherwise IV magnesium sulphate 2 g over a few minutes even if the Mg²⁺ is normal, correct K⁺ to over 4.5, stop every QT-prolonging drug. Recurrent episodes with bradycardia: isoprenaline or overdrive pacing. Never give amiodarone or sotalol here; they prolong the QT further."
+  },
+  {
+   "id": "paced",
+   "group": "Conduction",
+   "name": "Ventricular paced rhythm",
+   "sub": "Pacing spike, then a broad LBBB-like QRS.",
+   "find": [
+    {
+     "text": "Sharp pacing spike just before every QRS",
+     "leads": [
+      "II",
+      "V3"
+     ]
+    },
+    {
+     "text": "QRS 140 ms or more with an LBBB-like shape (QS in V1–V3)",
+     "leads": [
+      "V1",
+      "V2",
+      "V6"
+     ]
+    },
+    {
+     "text": "Superior axis from apical pacing; discordant ST–T is expected",
+     "leads": [
+      "II",
+      "aVF"
+     ]
+    }
+   ],
+   "mech": "The pacing electrode sits at the right ventricular apex. Each spike depolarises the muscle around it and the wave crawls cell-to-cell, right to left and apex to base, so the QRS is wide, looks like LBBB and points upward and leftward.",
+   "bed": "Check that every spike captures (spike followed by a wide QRS) and that the pacemaker senses intrinsic beats. A spike with no QRS is failure to capture; spikes landing on T waves suggest under-sensing. Ischaemia is hard to read on paced beats; use Sgarbossa criteria as in LBBB. Bring the pacemaker card and arrange a device check."
+  },
+  {
+   "id": "wellens",
+   "group": "Ischaemia",
+   "name": "Wellens syndrome",
+   "sub": "Deep symmetrical T inversion in V2–V3, pain-free.",
+   "find": [
+    {
+     "text": "Deep, symmetrical T inversion in V2–V3 (often V1–V4)",
+     "leads": [
+      "V2",
+      "V3",
+      "V4"
+     ]
+    },
+    {
+     "text": "Little or no ST elevation and no Q waves",
+     "leads": [
+      "V2",
+      "V3"
+     ]
+    },
+    {
+     "text": "R progression preserved",
+     "leads": [
+      "V1",
+      "V3",
+      "V5"
+     ]
+    }
+   ],
+   "mech": "A critical proximal LAD stenosis briefly occluded and re-opened. The anterior wall has been stunned and reperfused, and its repolarisation now runs in reverse, giving deep symmetrical T inversion. The tracing is recorded when the pain has gone, which is why it is easy to miss.",
+   "bed": "A pre-infarction state: many go on to an extensive anterior MI within days. Admit, treat as high-risk NSTE-ACS (antiplatelets, anticoagulation) and arrange early angiography. Avoid stress testing; it can precipitate occlusion. Type A Wellens shows biphasic T waves (up then down) in V2–V3."
+  },
+  {
+   "id": "dewinter",
+   "group": "Ischaemia",
+   "name": "De Winter T waves",
+   "sub": "Upsloping ST depression into tall T waves: a STEMI equivalent.",
+   "find": [
+    {
+     "text": "1–3 mm upsloping ST depression at the J point in V1–V6",
+     "leads": [
+      "V2",
+      "V3",
+      "V4"
+     ]
+    },
+    {
+     "text": "Tall, symmetrical, prominent T waves in the same leads",
+     "leads": [
+      "V2",
+      "V3",
+      "V4"
+     ]
+    },
+    {
+     "text": "Often 1–2 mm ST elevation in aVR; no classic ST elevation in the chest leads",
+     "leads": [
+      "aVR"
+     ]
+    }
+   ],
+   "mech": "Seen in about 2% of acute proximal LAD occlusions. The reason the ST segment does not lift is debated (subendocardial-predominant injury or an anatomical variant of the Purkinje network), but the artery is shut just as in an anterior STEMI.",
+   "bed": "Treat as an anterior STEMI: activate the cath lab. It does not meet ST-elevation criteria, so it is missed when people wait for the numbers. Repeat the ECG; some evolve into classic anterior ST elevation."
+  },
+  {
+   "id": "hypothermia",
+   "group": "Metabolic",
+   "name": "Hypothermia",
+   "sub": "Osborn (J) waves, bradycardia and a long QT.",
+   "find": [
+    {
+     "text": "Positive hump at the J point: the Osborn wave, best in the inferior and lateral leads",
+     "leads": [
+      "II",
+      "V4",
+      "V5"
+     ]
+    },
+    {
+     "text": "Sinus bradycardia, long PR and long QT",
+     "leads": [
+      "II"
+     ]
+    },
+    {
+     "text": "Shivering artefact and AF are common as the temperature falls",
+     "leads": [
+      "II"
+     ]
+    }
+   ],
+   "mech": "Cooling exaggerates the transient outward potassium current (Ito) in the epicardium but not the endocardium. The voltage gradient during early repolarisation appears as a positive deflection at the end of the QRS. Its height increases roughly as the core temperature falls.",
+   "bed": "Measure the core temperature with a low-reading thermometer. Rewarm, handle the patient gently and avoid unnecessary procedures: the cold heart fibrillates easily. Bradycardia usually needs only rewarming, not atropine or pacing. Also think of hypothyroidism and sepsis in the elderly."
+  },
+  {
+   "id": "digoxin",
+   "group": "Metabolic",
+   "name": "Digoxin effect",
+   "sub": "“Reverse tick” ST sagging and a short QT.",
+   "find": [
+    {
+     "text": "Sagging, scooped ST depression (“reverse tick” or “Salvador Dalí moustache”)",
+     "leads": [
+      "V5",
+      "V6",
+      "II"
+     ]
+    },
+    {
+     "text": "Flattened or slightly inverted T, short QT",
+     "leads": [
+      "V5",
+      "V6"
+     ]
+    },
+    {
+     "text": "PR at the upper limit or prolonged",
+     "leads": [
+      "II"
+     ]
+    }
+   ],
+   "mech": "Digoxin inhibits the Na⁺/K⁺ pump, raising intracellular calcium and shortening the ventricular action potential plateau, which scoops the ST segment and shortens the QT. Its vagal action slows the sinus node and AV node.",
+   "bed": "This is the effect of the drug, not toxicity, and needs no treatment by itself. Toxicity shows as new arrhythmias: frequent PVCs and bigeminy, AV block, accelerated junctional rhythm, atrial tachycardia with block, bidirectional VT, together with nausea, visual change or confusion. Check the level, K⁺ (low K⁺ worsens toxicity), Mg²⁺ and renal function; Digibind for dangerous arrhythmias."
+  }
+ ],
+ "waves": [
+  {
+   "id": "overview",
+   "letter": "A",
+   "name": "A beat, letter by letter",
+   "sub": "What each deflection is called and why the letters matter.",
+   "what": "Every beat is written in the same order: P for the atria, then the QRS for the ventricles, then T (and sometimes U) as the ventricles recover. Inside the QRS the letters are assigned by direction, not by anatomy: Q is any downward deflection before the first upward one, R is the first upward deflection, S is the first downward deflection after R. A second upward deflection is R′. A complex that is entirely negative is QS. Capitals mean big (5 mm or more), lower case means small.",
+   "best": [
+    {
+     "lead": "II",
+     "why": "Shows every wave clearly; the default rhythm strip"
+    },
+    {
+     "lead": "V1",
+     "why": "Best single lead for atrial activity and bundle branch shape"
+    },
+    {
+     "lead": "V5",
+     "why": "Lateral view: septal q, tall R, upright T"
+    }
+   ],
+   "normal": [
+    {
+     "k": "Paper speed",
+     "v": "25 mm/s: 1 small square = 40 ms, 1 big square = 200 ms"
+    },
+    {
+     "k": "Calibration",
+     "v": "10 mm = 1 mV"
+    },
+    {
+     "k": "PR interval",
+     "v": "120–200 ms"
+    },
+    {
+     "k": "QRS",
+     "v": "under 120 ms"
+    },
+    {
+     "k": "QTc",
+     "v": "under 450 ms (men), 460 ms (women)"
+    }
+   ],
+   "forms": [
+    {
+     "name": "qR",
+     "lead": "aVL / I",
+     "crit": "Small q, tall R.",
+     "why": "Lateral leads see the septum move away first (q), then the LV wall move toward them (R).",
+     "link": null
+    },
+    {
+     "name": "rS",
+     "lead": "V1",
+     "crit": "Small r, deep S.",
+     "why": "V1 sees the septum come toward it (r), then the large LV force move away (S).",
+     "link": null
+    },
+    {
+     "name": "RS",
+     "lead": "V3",
+     "crit": "R and S about equal.",
+     "why": "The transition zone: the mean force runs nearly at right angles to this lead.",
+     "link": null
+    },
+    {
+     "name": "qRs",
+     "lead": "V5",
+     "crit": "Septal q, dominant R, small s.",
+     "why": "The classic left-sided complex.",
+     "link": null
+    },
+    {
+     "name": "QS",
+     "lead": "aVR",
+     "crit": "Entirely negative.",
+     "why": "Normal in aVR, which looks into the cavity. In V1–V3 or inferior leads it suggests old infarction.",
+     "link": null
+    },
+    {
+     "name": "rSR′",
+     "lead": "V1 in RBBB",
+     "crit": "Two upward deflections: the second is R′.",
+     "why": "The late R′ is the right ventricle activating late.",
+     "link": "rbbb"
+    }
+   ]
+  },
+  {
+   "id": "P",
+   "letter": "P",
+   "name": "P wave",
+   "sub": "Atrial depolarisation.",
+   "what": "The SA node fires and the wavefront crosses the right atrium first, then the left. The early part of the P wave is mostly right atrium, the late part mostly left atrium. Atrial repolarisation (the Ta wave) is small and hidden inside the QRS.",
+   "best": [
+    {
+     "lead": "II",
+     "why": "Lies almost parallel to the atrial vector (about +60°), so P is tallest and clearest here"
+    },
+    {
+     "lead": "V1",
+     "why": "Sits over the right atrium: the first half (RA) points up, the second half (LA) points down, so it separates the two atria"
+    },
+    {
+     "lead": "aVR",
+     "why": "Looks opposite to II: a sinus P is always inverted here"
+    }
+   ],
+   "normal": [
+    {
+     "k": "Duration",
+     "v": "under 120 ms (3 small squares)"
+    },
+    {
+     "k": "Height in II",
+     "v": "under 2.5 mm"
+    },
+    {
+     "k": "Initial P in V1",
+     "v": "under 1.5 mm"
+    },
+    {
+     "k": "Terminal P in V1",
+     "v": "under 1 small square deep and wide"
+    },
+    {
+     "k": "Direction",
+     "v": "upright in I, II, aVF; inverted in aVR"
+    },
+    {
+     "k": "Axis",
+     "v": "0° to +75°"
+    }
+   ],
+   "forms": [
+    {
+     "name": "Normal P",
+     "lead": "II",
+     "crit": "Smooth, rounded, under 2.5 mm and 120 ms.",
+     "why": "Reference shape.",
+     "link": null
+    },
+    {
+     "name": "P pulmonale",
+     "lead": "II",
+     "crit": "Tall, peaked P of 2.5 mm or more in II, III, aVF.",
+     "why": "Right atrial enlargement: COPD, pulmonary hypertension, tricuspid disease, congenital heart disease.",
+     "link": "rvh"
+    },
+    {
+     "name": "P mitrale",
+     "lead": "II",
+     "crit": "Broad (over 120 ms), notched “M” P with humps over 40 ms apart.",
+     "why": "Left atrial enlargement: mitral stenosis or regurgitation, hypertension with LVH.",
+     "link": "lvh"
+    },
+    {
+     "name": "Deep terminal P in V1",
+     "lead": "V1",
+     "crit": "Negative terminal part at least 1 small square deep and wide (Morris index).",
+     "why": "The most sensitive sign of left atrial enlargement.",
+     "link": "lvh"
+    },
+    {
+     "name": "Inverted P with short PR",
+     "lead": "II",
+     "crit": "Negative P in II, III, aVF; PR under 120 ms.",
+     "why": "Atria activated backwards from a low atrial or junctional focus: junctional rhythm, ectopic atrial rhythm.",
+     "link": null
+    },
+    {
+     "name": "No P, fibrillatory baseline",
+     "lead": "V1",
+     "crit": "No P waves; irregular RR; fine or coarse f waves, best in V1.",
+     "why": "Atrial fibrillation.",
+     "link": "af"
+    },
+    {
+     "name": "Sawtooth F waves",
+     "lead": "II",
+     "crit": "Regular negative sawtooth at about 300/min in II, III, aVF; no flat baseline.",
+     "why": "Atrial flutter, usually with 2:1 block.",
+     "link": "flutter"
+    },
+    {
+     "name": "P without a QRS",
+     "lead": "II",
+     "crit": "A P wave that is not followed by a QRS.",
+     "why": "Second-degree AV block (Mobitz I or II) or a blocked premature atrial beat.",
+     "link": "mobitz2"
+    },
+    {
+     "name": "Flat, broad P",
+     "lead": "II",
+     "crit": "Low, wide P that can disappear; tall peaked T.",
+     "why": "Hyperkalaemia slows atrial conduction first.",
+     "link": "hyperk"
+    },
+    {
+     "name": "Inverted P in lead I",
+     "lead": "I",
+     "crit": "P, QRS and T all inverted in I; upright aVR.",
+     "why": "Left–right arm electrode reversal; dextrocardia if R progression is also lost.",
+     "link": "lead_rev"
+    }
+   ]
+  },
+  {
+   "id": "Q",
+   "letter": "Q",
+   "name": "Q wave",
+   "sub": "Septal depolarisation, and the marker of dead muscle.",
+   "what": "The septum depolarises first, from left to right. Leads that look at the heart from the left (I, aVL, V5, V6) see this small force move away and record a small, narrow q. A large Q appears when a lead looks through electrically dead muscle at the far wall depolarising away from it.",
+   "best": [
+    {
+     "lead": "I, aVL, V5, V6",
+     "why": "Normal septal q waves live here"
+    },
+    {
+     "lead": "III",
+     "why": "A small Q can be normal and may vanish on deep inspiration"
+    },
+    {
+     "lead": "aVR",
+     "why": "A deep Q or QS is normal: it looks into the ventricular cavity"
+    },
+    {
+     "lead": "V1–V3",
+     "why": "Any q here is abnormal in adults"
+    }
+   ],
+   "normal": [
+    {
+     "k": "Width",
+     "v": "under 40 ms (1 small square)"
+    },
+    {
+     "k": "Depth",
+     "v": "under 25% of the following R"
+    },
+    {
+     "k": "Where",
+     "v": "I, aVL, V5, V6, sometimes II, III, aVF"
+    },
+    {
+     "k": "Never",
+     "v": "in V1–V3 (except QS in V1 alone)"
+    }
+   ],
+   "forms": [
+    {
+     "name": "Normal septal q",
+     "lead": "V5",
+     "crit": "Narrow (under 40 ms) and shallow.",
+     "why": "Septum activating left to right.",
+     "link": null
+    },
+    {
+     "name": "Pathological Q",
+     "lead": "III",
+     "crit": "40 ms or wider, or deeper than 25% of R, in two contiguous leads.",
+     "why": "Old myocardial infarction: the lead looks through the scar.",
+     "link": "old_inf"
+    },
+    {
+     "name": "QS in V1–V3",
+     "lead": "V2",
+     "crit": "No R wave at all across V1–V3.",
+     "why": "Old anterior or septal infarct. Also LBBB, LVH or high lead placement.",
+     "link": "stemi_ant"
+    },
+    {
+     "name": "Lost septal q",
+     "lead": "V6",
+     "crit": "No q in I, aVL, V5, V6; broad notched R.",
+     "why": "LBBB: the septum is activated right to left.",
+     "link": "lbbb"
+    },
+    {
+     "name": "Q in III with S in I",
+     "lead": "III",
+     "crit": "S1Q3T3: S in I, Q and T inversion in III.",
+     "why": "Acute right heart strain, as in pulmonary embolism. Insensitive but classic.",
+     "link": "pe"
+    },
+    {
+     "name": "Narrow “dagger” Q",
+     "lead": "V5",
+     "crit": "Deep but narrow Q in lateral or inferior leads.",
+     "why": "Septal hypertrophy in hypertrophic cardiomyopathy. Narrow width separates it from infarct Q.",
+     "link": null
+    },
+    {
+     "name": "Pseudo-Q from a delta wave",
+     "lead": "III",
+     "crit": "Short PR; negative slurred start of the QRS.",
+     "why": "WPW with a pathway whose delta wave points away from the lead mimics an infarct.",
+     "link": "wpw"
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "letter": "R",
+   "name": "R wave",
+   "sub": "Main ventricular depolarisation toward the lead.",
+   "what": "After the septum, the thick left ventricular free wall depolarises from endocardium to epicardium. Its large leftward force produces the dominant R in the lateral leads. Across the chest leads the R should grow steadily from V1 to V5: that is R progression.",
+   "best": [
+    {
+     "lead": "V4–V5",
+     "why": "Tallest R in a normal heart"
+    },
+    {
+     "lead": "I, aVL",
+     "why": "Lateral limb leads; used in voltage criteria"
+    },
+    {
+     "lead": "V1 → V6 together",
+     "why": "R progression and the transition zone can only be judged across all six"
+    }
+   ],
+   "normal": [
+    {
+     "k": "V1",
+     "v": "small r, R/S under 1 in adults"
+    },
+    {
+     "k": "Transition",
+     "v": "R = S around V3–V4"
+    },
+    {
+     "k": "R in V5–V6",
+     "v": "under 25 mm"
+    },
+    {
+     "k": "R in aVL",
+     "v": "under 11 mm"
+    },
+    {
+     "k": "Upstroke",
+     "v": "sharp, not slurred"
+    }
+   ],
+   "forms": [
+    {
+     "name": "Normal R progression",
+     "lead": "V1–V6",
+     "crit": "R grows, S shrinks; transition at V3–V4.",
+     "why": "The mean force points left and slightly back.",
+     "link": null
+    },
+    {
+     "name": "Poor R progression",
+     "lead": "V1–V6",
+     "crit": "R under 3 mm in V3; transition late (V5 or later).",
+     "why": "Old anterior MI, LVH, LBBB, COPD, or electrodes placed too high.",
+     "link": "stemi_ant"
+    },
+    {
+     "name": "Dominant R in V1",
+     "lead": "V1",
+     "crit": "R/S over 1 in V1.",
+     "why": "RVH, posterior MI, RBBB, left-sided WPW, HCM, dextrocardia; normal in children.",
+     "link": "rvh"
+    },
+    {
+     "name": "High lateral voltage",
+     "lead": "V5",
+     "crit": "R V5 or V6 over 25 mm; S V1 + R V5 of 35 mm or more.",
+     "why": "LV hypertrophy, often with a strain pattern.",
+     "link": "lvh"
+    },
+    {
+     "name": "rSR′ (“M” shape)",
+     "lead": "V1",
+     "crit": "Second R after an S; QRS 120 ms or more.",
+     "why": "Right bundle branch block. With QRS under 120 ms: incomplete RBBB.",
+     "link": "rbbb"
+    },
+    {
+     "name": "Slurred upstroke (delta)",
+     "lead": "V5",
+     "crit": "Short PR and a slow, slurred start to the R.",
+     "why": "Pre-excitation through an accessory pathway (WPW).",
+     "link": "wpw"
+    },
+    {
+     "name": "Low voltage",
+     "lead": "II",
+     "crit": "All limb-lead QRS under 5 mm (precordial under 10 mm).",
+     "why": "Pericardial effusion, obesity, COPD, hypothyroidism, infiltrative disease such as amyloid.",
+     "link": null
+    },
+    {
+     "name": "Electrical alternans",
+     "lead": "II",
+     "crit": "QRS height alternates from beat to beat.",
+     "why": "A large pericardial effusion: the heart swings within it. With tachycardia and low voltage, think tamponade.",
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "S",
+   "letter": "S",
+   "name": "S wave",
+   "sub": "Late depolarisation moving away from the lead.",
+   "what": "The last part of the QRS comes from the base of the LV, the posterior wall and the RV outflow tract. Leads facing away from these late forces record an S. In V1–V2 the S is deep because the big LV force moves away from them.",
+   "best": [
+    {
+     "lead": "V1–V2",
+     "why": "Deep S is normal here; used in LVH criteria"
+    },
+    {
+     "lead": "I and V6",
+     "why": "A terminal S is small and narrow; a wide one means late right-sided activation"
+    },
+    {
+     "lead": "II, III, aVF",
+     "why": "A dominant S here signals a superior axis"
+    }
+   ],
+   "normal": [
+    {
+     "k": "V1–V2",
+     "v": "deep S, larger than R"
+    },
+    {
+     "k": "V5–V6",
+     "v": "small or absent"
+    },
+    {
+     "k": "I, V6",
+     "v": "narrow s under 40 ms"
+    },
+    {
+     "k": "S V1 + R V5",
+     "v": "under 35 mm"
+    }
+   ],
+   "forms": [
+    {
+     "name": "Normal deep S in V1",
+     "lead": "V1",
+     "crit": "rS: S deeper than r.",
+     "why": "Reference shape.",
+     "link": null
+    },
+    {
+     "name": "Very deep S in V1–V2",
+     "lead": "V1",
+     "crit": "S V1 + R V5 or V6 of 35 mm or more (Sokolow–Lyon).",
+     "why": "LV hypertrophy.",
+     "link": "lvh"
+    },
+    {
+     "name": "Wide slurred S",
+     "lead": "V6",
+     "crit": "Terminal S of 40 ms or more in I and V6.",
+     "why": "RBBB: the RV is activated late and away from the lateral leads.",
+     "link": "rbbb"
+    },
+    {
+     "name": "Deep S in lead I",
+     "lead": "I",
+     "crit": "S larger than R in I: right axis deviation.",
+     "why": "RVH, acute PE (S1Q3T3), left posterior fascicular block, lateral MI.",
+     "link": "pe"
+    },
+    {
+     "name": "Deep S in V5–V6",
+     "lead": "V6",
+     "crit": "S equal to or larger than R in V5–V6.",
+     "why": "RVH, COPD (clockwise rotation).",
+     "link": "rvh"
+    },
+    {
+     "name": "rS in the inferior leads",
+     "lead": "II",
+     "crit": "Small r, deep S in II, III, aVF; axis beyond −45°.",
+     "why": "Left anterior fascicular block.",
+     "link": "lafb"
+    },
+    {
+     "name": "Persistent S to V6",
+     "lead": "V1–V6",
+     "crit": "S still prominent in V5–V6; late transition.",
+     "why": "Clockwise rotation: COPD, RVH, chest-wall shape.",
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "T",
+   "letter": "T",
+   "name": "T wave",
+   "sub": "Ventricular repolarisation.",
+   "what": "Repolarisation (phase 3) starts in the epicardium, which has the shortest action potentials, and ends in the endocardium. Because it runs the opposite way to depolarisation and carries the opposite charge, the T wave normally points the same way as the QRS. It is the most sensitive and least specific wave on the ECG.",
+   "best": [
+    {
+     "lead": "V2–V4",
+     "why": "Largest T waves; best for peaking, hyperacute and ischaemic changes"
+    },
+    {
+     "lead": "II",
+     "why": "End of T is clearest here for measuring QT"
+    },
+    {
+     "lead": "V5–V6, I, aVL",
+     "why": "Lateral strain and secondary changes"
+    }
+   ],
+   "normal": [
+    {
+     "k": "Shape",
+     "v": "asymmetric: gentle upstroke, steeper downstroke"
+    },
+    {
+     "k": "Height",
+     "v": "under 5 mm (limb), under 10 mm (chest)"
+    },
+    {
+     "k": "Upright",
+     "v": "I, II, V3–V6"
+    },
+    {
+     "k": "Inverted",
+     "v": "aVR always; III, aVL, aVF and V1 can be alone"
+    },
+    {
+     "k": "Normal variant",
+     "v": "T inversion in V1–V3 in children and some young adults (juvenile pattern)"
+    }
+   ],
+   "forms": [
+    {
+     "name": "Normal T",
+     "lead": "V3",
+     "crit": "Asymmetric and concordant with the QRS.",
+     "why": "Reference shape.",
+     "link": null
+    },
+    {
+     "name": "Peaked (tented) T",
+     "lead": "V3",
+     "crit": "Tall, narrow, symmetrical, pointed T with a narrow base.",
+     "why": "Hyperkalaemia: the earliest ECG sign.",
+     "link": "hyperk"
+    },
+    {
+     "name": "Hyperacute T",
+     "lead": "V2",
+     "crit": "Broad-based, bulky T, often with straightening of the ST segment.",
+     "why": "The first minutes of a STEMI. Repeat the ECG in 15–30 minutes.",
+     "link": "stemi_ant"
+    },
+    {
+     "name": "Symmetrical deep inversion",
+     "lead": "V2",
+     "crit": "Deep, symmetrical, arrow-head T inversion.",
+     "why": "Ischaemia. In V2–V3 with a pain-free patient, Wellens type B: critical proximal LAD stenosis.",
+     "link": null
+    },
+    {
+     "name": "Biphasic T (up, then down)",
+     "lead": "V2",
+     "crit": "Initial positive then terminal negative T in V2–V3.",
+     "why": "Wellens type A: proximal LAD lesion. Avoid stress testing; refer for angiography.",
+     "link": null
+    },
+    {
+     "name": "Strain pattern",
+     "lead": "V5",
+     "crit": "Downsloping ST depression into an asymmetric inverted T.",
+     "why": "Secondary change from LVH; similar discordant T in LBBB.",
+     "link": "lvh"
+    },
+    {
+     "name": "Flat T",
+     "lead": "V3",
+     "crit": "Low or flat T, often with a prominent U.",
+     "why": "Hypokalaemia, ischaemia, hypothyroidism, drugs.",
+     "link": "hypok"
+    },
+    {
+     "name": "Broad T, long QT",
+     "lead": "II",
+     "crit": "T ends more than halfway to the next QRS; QTc over 470–480 ms.",
+     "why": "Drugs, low K⁺/Mg²⁺/Ca²⁺, congenital long QT syndromes.",
+     "link": "longqt"
+    },
+    {
+     "name": "Giant T inversion",
+     "lead": "V4",
+     "crit": "Very deep, wide T inversion with a long QT.",
+     "why": "Raised intracranial pressure or subarachnoid haemorrhage, apical HCM, takotsubo.",
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "U",
+   "letter": "U",
+   "name": "U wave",
+   "sub": "A small wave after T.",
+   "what": "The U wave follows the T wave and points the same way. Its origin is debated: late repolarisation of Purkinje fibres or mid-myocardial cells, or after-potentials from ventricular stretch. It is easiest to see at slow heart rates.",
+   "best": [
+    {
+     "lead": "V2–V3",
+     "why": "Closest to the ventricles; U waves show here first"
+    },
+    {
+     "lead": "II",
+     "why": "Check for T–U fusion before measuring QT"
+    }
+   ],
+   "normal": [
+    {
+     "k": "Height",
+     "v": "under 25% of the T, usually under 1.5 mm"
+    },
+    {
+     "k": "Direction",
+     "v": "same as the T wave"
+    },
+    {
+     "k": "Gap",
+     "v": "a small isoelectric gap separates it from T"
+    },
+    {
+     "k": "More visible",
+     "v": "with bradycardia"
+    }
+   ],
+   "forms": [
+    {
+     "name": "Normal U",
+     "lead": "V2",
+     "crit": "Small, upright, separate from T.",
+     "why": "Reference shape.",
+     "link": null
+    },
+    {
+     "name": "Prominent U",
+     "lead": "V3",
+     "crit": "U taller than 1.5 mm or taller than the T.",
+     "why": "Hypokalaemia; also bradycardia, digoxin, class Ia and III antiarrhythmics.",
+     "link": "hypok"
+    },
+    {
+     "name": "Inverted U",
+     "lead": "V3",
+     "crit": "Negative U after an upright T.",
+     "why": "A specific sign of ischaemia (often LAD) or of hypertension with LVH.",
+     "link": null
+    },
+    {
+     "name": "T–U fusion",
+     "lead": "II",
+     "crit": "T and U merge into a camel-hump wave.",
+     "why": "Hypokalaemia. Measure the QT to the end of the T (tangent method), not to the end of the U.",
+     "link": "hypok"
+    }
+   ]
+  }
+ ]
+}
