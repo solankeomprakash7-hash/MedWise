@@ -7,6 +7,7 @@ import Monitor from '../components/Monitor';
 import { LAB_MODULES, labOpen, moduleStatus } from '../data/labModules';
 import { RoleWelcome, YourPath } from '../components/RolePath';
 import { roleBy } from '../data/roles';
+import Community from '../components/Community';
 import { Flame, BookOpen, Activity, Target, Check, Timer, GraduationCap, CalendarCheck, Repeat, FlaskConical } from 'lucide-react';
 
 const SKILLS: [string, string][] = [['rate', 'Rate'], ['rhythm', 'Rhythm'], ['axis', 'Axis'], ['pr', 'PR'], ['qrs', 'QRS'], ['qt', 'QT'], ['tags', 'ST–T'], ['dx', 'Diagnosis'], ['act', 'Next step']];
@@ -188,6 +189,8 @@ export default function Home() {
         <a href="#/exam" className="card p-5 flex gap-4 items-center"><span className="w-11 h-11 rounded-md bg-ink/[.06] text-ink flex items-center justify-center shrink-0"><GraduationCap size={22} /></span>
           <span><span className="text-lg font-medium block">Exam mode</span><span className="text-sm text-muted">A timed paper of ECG and theory questions.</span></span></a>
       </div>
+
+      <Community />
 
       <div className="grid lg:grid-cols-2 gap-4">
         <div className="card p-5 md:p-6">

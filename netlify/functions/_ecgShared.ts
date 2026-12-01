@@ -8,7 +8,7 @@ import { getAuth } from 'firebase-admin/auth';
 import { getFirestore } from 'firebase-admin/firestore';
 import firebaseConfig from '../../firebase-applet-config.json';
 
-export const PRICES: Record<string, Record<string, number>> = { student: { month: 19900, year: 149900 }, pro: { month: 49900, year: 299900 } }; // paise
+export const PRICES: Record<string, Record<string, number>> = { student: { month: 19900, year: 149900 }, pro: { month: 29900, year: 199900 } }; // paise
 export const configured = () => !!(process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET && process.env.FIREBASE_SERVICE_ACCOUNT);
 
 export function admin() {
