@@ -2,7 +2,7 @@ import * as React from 'react';
 import { useApp } from '../EcgApp';
 import { auth } from '../../lib/firebase';
 import { Check, Minus, KeyRound } from 'lucide-react';
-import { COMPARE, FEATS, PRICE, inr, type PaidPlan as PlanKey, type Period } from '../data/plans';
+import { COMPARE, FEATS, PRICE, inr, yearSave, type PaidPlan as PlanKey, type Period } from '../data/plans';
 
 declare global { interface Window { Razorpay?: new (o: object) => { open: () => void } } }
 const loadCheckout = () => new Promise<void>((res, rej) => {
@@ -13,7 +13,7 @@ const loadCheckout = () => new Promise<void>((res, rej) => {
 
 export default function Upgrade({ code }: { code?: string }) {
   const { plan, user, signIn } = useApp();
-  const [period, setPeriod] = React.useState<Period>('year');
+  const [period, setPeriod] = React.useState<Period>('month');
   const [busy, setBusy] = React.useState<PlanKey | null>(null);
   const [msg, setMsg] = React.useState('');
 
@@ -41,7 +41,7 @@ export default function Upgrade({ code }: { code?: string }) {
     setBusy(null);
   }
 
-  const perMonth = (k: PlanKey) => period === 'year' ? `about ${inr(Math.round(PRICE[k].year / 12))} a month, paid once for 12 months` : 'paid once for 1 month';
+  const perMonth = (k: PlanKey) => period === 'year' ? `about ${inr(Math.round(PRICE[k].year / 12))} a month, paid once for 12 months (saves ${yearSave(k)}%)` : 'paid once for 1 month';
   const Card = ({ k, title, price, who }: { k: 'free' | PlanKey; title: string; price: string; who: string }) => (
     <div className={`card p-5 flex flex-col gap-3 ${k === 'student' ? 'border-ink shadow-[inset_0_3px_0_var(--color-accent)]' : 'border-line'}`}>
       <div className="flex items-start justify-between gap-2"><p className="font-display text-xl text-ink">{title}</p>{k === 'student' && <span className="chip-accent">Best for students</span>}</div>
@@ -58,7 +58,7 @@ export default function Upgrade({ code }: { code?: string }) {
       <div className="flex flex-wrap justify-between items-end gap-4">
         <div><p className="eyebrow eyebrow-dot">Plans</p><h1 className="text-3xl md:text-4xl font-display mt-1">Start free. Subscribe when you need more.</h1><p className="text-muted mt-1">Prices in Indian rupees, including taxes. Pay by UPI, card or net banking.</p></div>
         <div className="inline-flex border border-line rounded-sm overflow-hidden text-sm font-medium bg-card" role="group" aria-label="Billing period">
-          {(['month', 'year'] as Period[]).map(x => <button key={x} aria-pressed={period === x} onClick={() => setPeriod(x)} className={`px-4 py-2 ${period === x ? 'bg-ink text-white' : 'bg-white text-ink'}`}>{x === 'month' ? 'Monthly' : 'Yearly · save ~40%'}</button>)}
+          {(['month', 'year'] as Period[]).map(x => <button key={x} aria-pressed={period === x} onClick={() => setPeriod(x)} className={`px-4 py-2 ${period === x ? 'bg-ink text-white' : 'bg-white text-ink'}`}>{x === 'month' ? 'Monthly' : `Yearly · save up to ${Math.max(yearSave('student'), yearSave('pro'))}%`}</button>)}
         </div>
       </div>
       <div className="grid md:grid-cols-3 gap-4">
