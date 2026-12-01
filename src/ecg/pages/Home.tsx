@@ -8,7 +8,6 @@ import { LAB_MODULES, labOpen, moduleStatus } from '../data/labModules';
 import { RoleWelcome, YourPath } from '../components/RolePath';
 import { roleBy } from '../data/roles';
 import Community from '../components/Community';
-import { FounderNote } from '../components/Founder';
 import { Flame, BookOpen, Activity, Target, Check, Timer, GraduationCap, CalendarCheck, Repeat, FlaskConical } from 'lucide-react';
 
 const SKILLS: [string, string][] = [['rate', 'Rate'], ['rhythm', 'Rhythm'], ['axis', 'Axis'], ['pr', 'PR'], ['qrs', 'QRS'], ['qt', 'QT'], ['tags', 'ST–T'], ['dx', 'Diagnosis'], ['act', 'Next step']];
@@ -147,8 +146,6 @@ export default function Home() {
         </div>
         <InstallButton />
       </div>
-
-      <FounderNote />
 
       <YourPath />
 

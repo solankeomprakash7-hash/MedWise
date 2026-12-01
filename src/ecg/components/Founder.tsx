@@ -3,15 +3,6 @@ import { ArrowRight, MessageCircle } from 'lucide-react';
 
 export const FOUNDER_PHOTO = '/brand/founder.webp';
 
-/** Small round photo of the founder; links to the About page. Used in the header on every screen. */
-export function FounderAvatar() {
-  return (
-    <a href="#/about" className="relative shrink-0 rounded-full ring-2 ring-accent-soft hover:ring-accent transition-shadow" aria-label="About MedWise: meet Dr Omprakash" title="Meet the founder">
-      <img src={FOUNDER_PHOTO} alt="" width={480} height={480} className="w-9 h-9 rounded-full object-cover" />
-    </a>
-  );
-}
-
 /** A personal note from the founder, shown at the top of Home and on the first-visit welcome. */
 export function FounderNote({ first }: { first?: boolean }) {
   return (
