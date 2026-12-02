@@ -1,10 +1,10 @@
 // Verifies the Razorpay signature and activates the plan on users/{uid}.
 import { createHmac, timingSafeEqual } from 'node:crypto';
-import { activate, configured, json, rzp, uidFrom } from './_ecgShared';
+import { activate, configured, json, missingSettings, rzp, uidFrom } from './_ecgShared';
 
 export default async (req: Request) => {
   if (req.method !== 'POST') return json({ error: 'POST only' }, 405);
-  if (!configured()) return json({ error: 'Payments are not configured' }, 501);
+  if (!configured()) { console.error('Payments off; missing', missingSettings()); return json({ error: 'Payments are not configured', missing: missingSettings() }, 501); }
   const uid = await uidFrom(req); if (!uid) return json({ error: 'Sign in first' }, 401);
   const b = await req.json().catch(() => ({}));
   const { razorpay_order_id: oid, razorpay_payment_id: pid, razorpay_signature: sig } = b;

@@ -12,7 +12,10 @@ export const PRICES: Record<string, Record<string, number>> = { student: { month
 // Keys as pasted into Netlify, without stray spaces, line breaks or quotes around them (a common copy-paste slip).
 const clean = (v?: string) => (v ?? '').trim().replace(/^['"]|['"]$/g, '').trim();
 export const rzp = () => ({ keyId: clean(process.env.RAZORPAY_KEY_ID), secret: clean(process.env.RAZORPAY_KEY_SECRET), webhookSecret: clean(process.env.RAZORPAY_WEBHOOK_SECRET) });
-export const configured = () => !!(rzp().keyId && rzp().secret && process.env.FIREBASE_SERVICE_ACCOUNT);
+/** Names (never values) of the payment settings Netlify's functions cannot see. Empty when payments can run. */
+export const missingSettings = () => { const k = rzp();
+  return [!k.keyId && 'RAZORPAY_KEY_ID', !k.secret && 'RAZORPAY_KEY_SECRET', !process.env.FIREBASE_SERVICE_ACCOUNT?.trim() && 'FIREBASE_SERVICE_ACCOUNT'].filter(Boolean) as string[]; };
+export const configured = () => missingSettings().length === 0;
 
 export function admin() {
   if (!getApps().length) initializeApp({ credential: cert(JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT!)) });
