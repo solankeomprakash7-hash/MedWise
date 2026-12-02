@@ -67,6 +67,8 @@ h3 { font-size: 22px; font-weight: 500; letter-spacing: -.015em; line-height: 1.
 h1 em, h2 em { font-style: normal; font-weight: 400; background: linear-gradient(100deg, var(--teal), var(--lit-b) 55%, var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 p { margin: 0; text-wrap: pretty; }
 .lede { font-size: clamp(17px, 1.5vw, 20px); color: var(--ink-soft); max-width: 52ch; }
+.lede__big { display: block; margin-bottom: .55em; color: var(--ink); font-weight: 500; font-size: 1.08em; line-height: 1.4; }
+.lede__note { display: block; margin-top: .55em; font-size: .88em; }
 .small { font-size: 14px; color: var(--ink-soft); }
 .label { font-family: var(--f-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
 .mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
