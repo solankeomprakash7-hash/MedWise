@@ -4,11 +4,11 @@
 //   Secret any long random text; put the same text in Netlify as RAZORPAY_WEBHOOK_SECRET
 //   Events order.paid
 import { createHmac, timingSafeEqual } from 'node:crypto';
-import { activate, json } from './_ecgShared';
+import { activate, json, rzp } from './_ecgShared';
 
 export default async (req: Request) => {
   if (req.method !== 'POST') return json({ error: 'POST only' }, 405);
-  const secret = process.env.RAZORPAY_WEBHOOK_SECRET;
+  const secret = rzp().webhookSecret;
   if (!secret || !process.env.FIREBASE_SERVICE_ACCOUNT) return json({ error: 'Webhook not configured' }, 501);
   const raw = await req.text(); // the signature covers the exact bytes Razorpay sent
   const sig = req.headers.get('x-razorpay-signature') || '';

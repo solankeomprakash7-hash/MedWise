@@ -24,7 +24,8 @@ export default function Upgrade({ code }: { code?: string }) {
     try {
       const token = await auth.currentUser!.getIdToken();
       const r = await fetch('/.netlify/functions/ecg-order', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify({ plan: k, period }) });
-      if (r.status === 501) throw new Error('Payments are not switched on yet. Your account stays on the free plan for now.');
+      if (r.status === 501) { const d = await r.json().catch(() => ({})) as { missing?: string[] };
+        throw new Error(`Payments are not switched on yet. Your account stays on the free plan for now.${d.missing?.length ? ` (Setup: ${d.missing.join(', ')} not found.)` : ''}`); }
       if (!r.ok) { const e = await r.json().catch(() => ({})) as { code?: string };
         throw new Error(e.code === 'razorpay_auth' ? 'Payments are being set up. Please try again later, or write to us.' : 'Could not start the payment. Please try again.'); }
       const o = await r.json();
