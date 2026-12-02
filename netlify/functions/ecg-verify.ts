@@ -1,6 +1,6 @@
 // Verifies the Razorpay signature and activates the plan on users/{uid}.
 import { createHmac, timingSafeEqual } from 'node:crypto';
-import { activate, configured, json, uidFrom } from './_ecgShared';
+import { activate, configured, json, rzp, uidFrom } from './_ecgShared';
 
 export default async (req: Request) => {
   if (req.method !== 'POST') return json({ error: 'POST only' }, 405);
@@ -9,7 +9,7 @@ export default async (req: Request) => {
   const b = await req.json().catch(() => ({}));
   const { razorpay_order_id: oid, razorpay_payment_id: pid, razorpay_signature: sig } = b;
   if (!oid || !pid || !sig) return json({ error: 'Missing payment fields' }, 400);
-  const want = createHmac('sha256', process.env.RAZORPAY_KEY_SECRET!).update(`${oid}|${pid}`).digest('hex');
+  const want = createHmac('sha256', rzp().secret).update(`${oid}|${pid}`).digest('hex');
   if (want.length !== sig.length || !timingSafeEqual(Buffer.from(want), Buffer.from(sig))) return json({ error: 'Bad signature' }, 400);
   if (!(await activate(oid, pid, { uid, via: 'browser' }))) return json({ error: 'Unknown order' }, 400);
   return json({ ok: true });
