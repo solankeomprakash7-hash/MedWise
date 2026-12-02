@@ -2,7 +2,7 @@ import * as React from 'react';
 import { onAuthStateChanged, signOut, type User } from 'firebase/auth';
 import { auth } from '../lib/firebase';
 import AuthScreen from '../components/AuthScreen';
-import { Activity, LogOut, FlaskConical, House as HomeIcon, Library as LibraryIcon, UserRound, Search } from 'lucide-react';
+import { Activity, LogOut, FlaskConical, House as HomeIcon, Library as LibraryIcon, UserRound, Search, Info } from 'lucide-react';
 import { type Plan, type Progress, cloudLoad, cloudSave, empty, localLoad, localSave, merge, watchPlan } from './lib/progress';
 import Home from './pages/Home';
 import Placement from './pages/Placement';
@@ -78,9 +78,9 @@ export default function EcgApp() {
 
   const [page, arg] = r;
   // Five places: Home, Course (lab modules), Library (look-up, plus revision notes), Practise (reads, daily, emergency, exam), Me.
-  const SECTION: Record<string, string> = { lab: 'lab', library: 'library', learn: 'library', unit: 'library', practice: 'practice', emergency: 'practice', exam: 'practice', placement: 'practice', me: 'me', upgrade: 'me', legal: 'me', about: 'me' };
+  const SECTION: Record<string, string> = { lab: 'lab', library: 'library', learn: 'library', unit: 'library', practice: 'practice', emergency: 'practice', exam: 'practice', placement: 'practice', me: 'me', upgrade: 'me', legal: 'me', about: 'about' };
   const active = (h: string) => (SECTION[page] ?? 'home') === h;
-  const nav: [string, string, React.ElementType][] = [['home', 'Home', HomeIcon], ['lab', 'Course', FlaskConical], ['library', 'Library', LibraryIcon], ['practice', 'Practise', Activity], ['me', 'Me', UserRound]];
+  const nav: [string, string, React.ElementType][] = [['home', 'Home', HomeIcon], ['lab', 'Course', FlaskConical], ['library', 'Library', LibraryIcon], ['practice', 'Practise', Activity], ['me', 'Me', UserRound], ['about', 'About us', Info]];
   return (
     <AppCtx.Provider value={{ p, update, plan, user, go, signIn: () => setWantAuth(true), syncNote }}>
       <div className="min-h-screen bg-surface pb-24 md:pb-16">
@@ -126,7 +126,7 @@ export default function EcgApp() {
           </div>
           <p>© 2026 MedWise, operated by Dr Omprakash Solanke. For education only, not for clinical decisions. Real ECGs from PTB-XL and the Chapman–Shaoxing database (CC BY 4.0, via PhysioNet), measurements from PTB-XL+. Animated tracings are teaching models.</p>
         </footer>
-        <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-card/95 backdrop-blur border-t border-line grid grid-cols-5" style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }} aria-label="Main">
+        <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-card/95 backdrop-blur border-t border-line grid grid-cols-6" style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }} aria-label="Main">
           {nav.map(([h, l, Icon]) => <a key={h} href={`#/${h}`} aria-current={active(h) ? 'page' : undefined}
             className={`flex flex-col items-center justify-center gap-1 h-16 text-[10.5px] font-medium ${active(h) ? 'text-ink' : 'text-muted'}`}>
             <span className={`w-11 h-7 rounded-full flex items-center justify-center ${active(h) ? 'bg-accent-soft text-accent-ink' : ''}`}><Icon size={20} /></span>{l}</a>)}
