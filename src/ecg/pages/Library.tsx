@@ -1,3 +1,4 @@
+import { track } from '../lib/track';
 import * as React from 'react';
 import { TOPICS, search, type Topic } from '../data/library';
 import { Search, X, ChevronRight, BookOpen, Activity, Timer, GraduationCap, CalendarCheck, Scale } from 'lucide-react';
@@ -7,6 +8,8 @@ const FAMILIES = ['All', 'Rhythm', 'Conduction', 'Ischaemia', 'Chambers', 'Elect
 /** The ECG Library: look anything up. Search, basics, an A–Z of diagnoses, and "tell them apart" pages. */
 export default function Library() {
   const [q, setQ] = React.useState('');
+  // analytics: what people search for, once they pause typing
+  React.useEffect(() => { const t = q.trim(); if (t.length < 2) return; const id = setTimeout(() => track('search', { search_term: t.toLowerCase().slice(0, 60) }), 1200); return () => clearTimeout(id); }, [q]);
   const [fam, setFam] = React.useState('All');
   const hits = React.useMemo(() => search(q), [q]);
   const basics = TOPICS.filter(t => t.kind === 'basic'), compares = TOPICS.filter(t => t.kind === 'compare');

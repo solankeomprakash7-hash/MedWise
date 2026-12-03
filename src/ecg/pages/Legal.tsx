@@ -22,9 +22,10 @@ const DOCS: Record<string, Doc> = {
   privacy: { title: 'Privacy policy', body: [
     ['What we collect', ['Account: your name and email address (or Google profile name and email) when you sign in.',
       'Learning data: placement result, units completed, quiz scores, ECGs read, answers and review schedule.',
-      'Payments: plan, amount, date and Razorpay order and payment references. Card, UPI and bank details are handled by Razorpay; we never see or store them.']],
+      'Payments: plan, amount, date and Razorpay order and payment references. Card, UPI and bank details are handled by Razorpay; we never see or store them.',
+      'Usage analytics: which pages are opened and key steps (for example a module started or finished, an ECG read, a plan chosen), with device type and approximate location, through Google Analytics for Firebase. It uses a cookie and is not linked to your name or email.']],
     ['Why', ['To run your account and save progress, to show your skills and schedule reviews, to give access to the plan you bought, and to improve the course using totals across learners.']],
-    ['Where it is stored', ['Account and learning data are stored in Google Firebase (Authentication and Cloud Firestore). Before you sign in, progress is kept only in your browser\'s storage on your device.']],
+    ['Where it is stored', ['Account and learning data are stored in Google Firebase (Authentication and Cloud Firestore); usage analytics in Google Analytics. Before you sign in, progress is kept only in your browser\'s storage on your device.']],
     ['Sharing', ['We do not sell your data. We share it only with the services that run the product (Google Firebase, Razorpay, our hosting provider) and when the law requires it.']],
     ['Your choices', [`You can ask to see, correct or delete your account and learning data at any time. ${reach} Deleting the account removes your progress; payment records are kept as tax law requires.`]],
     ['Children', ['The service is for adults in medical education and is not directed at children under 18.']],
