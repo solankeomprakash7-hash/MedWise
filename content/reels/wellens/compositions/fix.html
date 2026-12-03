@@ -1,0 +1,95 @@
+<template>
+  <style>
+    @font-face { font-family: "Chivo"; font-weight: 400; src: url("assets/fonts/chivo-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 600; src: url("assets/fonts/chivo-latin-600-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 700; src: url("assets/fonts/chivo-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 800; src: url("assets/fonts/chivo-latin-800-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo Mono"; font-weight: 500; src: url("assets/fonts/chivo-mono-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo Mono"; font-weight: 600; src: url("assets/fonts/chivo-mono-latin-600-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; font-family: "Chivo", sans-serif; color: #fff; }
+    .row { position: absolute; left: 120px; width: 660px; text-align: center; }
+    .pill { display: inline-block; padding: 16px 34px; border-radius: 999px; background: rgba(38, 42, 85, 0.94);
+      border: 1.5px solid rgba(255, 255, 255, 0.14); font-size: 46px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; }
+    .pill.red { color: #ff8f80; border-color: rgba(192, 61, 43, 0.7); }
+    .pill.gold { color: #f1c477; border-color: rgba(226, 169, 70, 0.6); }
+    .pill.teal { color: #6fe0cf; border-color: rgba(24, 171, 151, 0.6); }
+    .pill.green { color: #7fe0ad; border-color: rgba(29, 127, 85, 0.8); }
+    .act { position: absolute; left: 120px; top: 300px; font-family: "Chivo Mono", monospace; font-weight: 600; font-size: 34px;
+      letter-spacing: 0.18em; color: #e2a946; }
+    .card { position: absolute; left: 120px; width: 660px; border-radius: 28px; overflow: hidden;
+      background-color: rgba(30, 33, 74, 0.94); border: 1.5px solid rgba(255, 255, 255, 0.10);
+      background-image: linear-gradient(rgba(24, 171, 151, 0.10) 1px, transparent 1px), linear-gradient(90deg, rgba(24, 171, 151, 0.10) 1px, transparent 1px);
+      background-size: 40px 40px; background-position: 30px 0; }
+    .card .lead { position: absolute; left: 24px; top: 16px; font-family: "Chivo Mono", monospace; font-weight: 600; font-size: 38px; color: #c7cbdb; }
+    .card .tag { position: absolute; right: 22px; top: 22px; font-family: "Chivo Mono", monospace; font-size: 28px; color: rgba(255, 255, 255, 0.55); }
+    .card svg { position: absolute; left: 20px; overflow: visible; }
+    .trace { fill: none; stroke: #effffc; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round;
+      filter: drop-shadow(0 0 9px rgba(24, 171, 151, 0.85)); }
+    .trace.red { filter: drop-shadow(0 0 10px rgba(255, 80, 60, 0.9)); }
+    .mono { font-family: "Chivo Mono", monospace; }
+
+    #fx-wrap { position: absolute; inset: 0; }
+    #fx-a1, #fx-a2, #fx-a3, #fx-stent, #fx-p1, #fx-real-t, #fx-paper, #fx-credit, #fx-p2, #fx-t1, #fx-t2, #fx-t3, #fx-src { opacity: 0; }
+    #fx-flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+    #fx-so { position: absolute; left: 120px; top: 300px; font-size: 84px; font-weight: 800; letter-spacing: -0.03em; }
+    #fx-stent { position: absolute; left: 540px; top: 470px; }
+    #fx-real-t { position: absolute; left: 120px; top: 300px; width: 768px; font-size: 76px; font-weight: 800; letter-spacing: -0.03em; }
+    #fx-paper { position: absolute; left: 120px; top: 410px; width: 768px; height: 303px; border-radius: 18px; overflow: hidden; background: #fff; }
+    #fx-img { position: absolute; left: 0; top: 0; width: 768px; height: 303px; }
+    #fx-credit { position: absolute; left: 120px; top: 726px; font-family: "Chivo Mono", monospace; font-size: 28px; color: rgba(255,255,255,0.6); }
+    #fx-take { position: absolute; left: 120px; top: 310px; width: 768px; }
+    #fx-t1 { font-size: 96px; font-weight: 800; letter-spacing: -0.035em; line-height: 1; }
+    #fx-t2 { margin-top: 24px; font-size: 62px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.08; color: #f1c477; }
+    #fx-t3 { margin-top: 30px; font-size: 136px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: #6fe0cf; }
+    #fx-src { position: absolute; left: 120px; top: 920px; width: 660px; font-family: "Chivo Mono", monospace; font-size: 28px; line-height: 1.5; color: rgba(255,255,255,0.62); }
+  </style>
+  <div id="root" data-composition-id="fix" data-width="1080" data-height="1920">
+    <div id="fx-clip" class="clip" data-start="0" data-duration="13" data-layout-allow-overlap>
+      <div id="fx-wrap">
+        <div id="fx-so">So instead:</div>
+        <div id="fx-a1" class="row" style="top:918px"><span class="pill teal" style="font-size:42px;padding:12px 28px">Admit</span></div>
+        <div id="fx-a2" class="row" style="top:1000px"><span class="pill teal" style="font-size:42px;padding:12px 28px">DAPT + anticoagulant</span></div>
+        <div id="fx-a3" class="row" style="top:1082px"><span class="pill teal" style="font-size:42px;padding:12px 28px">Early angiogram</span></div>
+        <div id="fx-stent"><span class="pill green">Stent</span></div>
+        <div id="fx-p1" class="row" style="top:1164px"><span class="pill red" style="font-size:42px;padding:12px 28px">No stress test</span></div>
+        <div id="fx-real-t">Now a real one.</div>
+        <div id="fx-paper"><img id="fx-img" src="assets/real-wellens.jpg" alt="Real 12-lead ECG with deep symmetrical T inversion in V2 to V6" /></div>
+        <div id="fx-credit">Real 12-lead ECG</div>
+        <div id="fx-p2" class="row" style="top:775px"><span class="pill red" style="font-size:42px">Deep · symmetrical · V2–V6</span></div>
+        <div id="fx-take">
+          <div id="fx-t1">Pain gone</div>
+          <div id="fx-t2">+ deep T inversion<br />in V2–V3</div>
+          <div id="fx-t3">= Admit.</div>
+        </div>
+        <div id="fx-src">de Zwaan, Bär, Wellens<br />Am Heart J 1982<br />ESC ACS Guidelines 2023</div>
+        <div id="fx-flash"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const M = window.MW;
+    const tl = gsap.timeline({ paused: true });
+    const pop = (s, t) => tl.fromTo(s, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: 'back.out(1.6)' }, t);
+    // 0: rewind flash
+    tl.fromTo('#fx-flash', { opacity: 0.35 }, { opacity: 0, duration: 0.35, ease: 'power2.out' }, 0);
+    tl.fromTo('#fx-so', { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35, ease: 'power3.out' }, 0.1);
+    pop('#fx-a1', 1.5); pop('#fx-a2', 2.2); pop('#fx-a3', 2.9);
+    tl.fromTo('#fx-stent', { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.35, ease: 'back.out(1.6)' }, 3.8);
+    pop('#fx-p1', 4.5);
+    tl.to('#fx-a1, #fx-a2, #fx-a3, #fx-so, #fx-p1, #fx-stent', { opacity: 0, duration: 0.25 }, 6.0);
+    // 6.3: the real ECG
+    tl.fromTo('#fx-real-t', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power3.out' }, 6.3);
+    tl.fromTo('#fx-paper', { opacity: 0, y: 60, rotation: -2 }, { opacity: 1, y: 0, rotation: 0, duration: 0.5, ease: 'power3.out' }, 6.35);
+    tl.to('#fx-credit', { opacity: 1, duration: 0.3 }, 6.6);
+    tl.fromTo('#fx-img', { scale: 1, x: 0 }, { scale: 1.75, x: 0, transformOrigin: '100% 50%', duration: 0.9, ease: 'power2.inOut' }, 7.0);
+    pop('#fx-p2', 7.4);
+    // 9.7: takeaway
+    tl.to('#fx-real-t, #fx-paper, #fx-credit, #fx-p2', { opacity: 0, duration: 0.25 }, 9.4);
+    tl.fromTo('#fx-t1', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power3.out' }, 9.7);
+    tl.fromTo('#fx-t2', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power3.out' }, 10.0);
+    tl.fromTo('#fx-t3', { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, transformOrigin: '0% 50%', duration: 0.4, ease: 'back.out(1.8)' }, 10.35);
+    tl.fromTo('#fx-src', { opacity: 0 }, { opacity: 1, duration: 0.4 }, 10.0);
+    tl.to('#fx-take, #fx-src', { opacity: 0, duration: 0.2 }, 12.78);
+    window.__timelines["fix"] = tl;
+  </script>
+</template>

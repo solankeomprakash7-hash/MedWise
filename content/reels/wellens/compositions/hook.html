@@ -1,0 +1,97 @@
+<template>
+  <style>
+    @font-face { font-family: "Chivo"; font-weight: 400; src: url("assets/fonts/chivo-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 600; src: url("assets/fonts/chivo-latin-600-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 700; src: url("assets/fonts/chivo-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 800; src: url("assets/fonts/chivo-latin-800-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo Mono"; font-weight: 500; src: url("assets/fonts/chivo-mono-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo Mono"; font-weight: 600; src: url("assets/fonts/chivo-mono-latin-600-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; font-family: "Chivo", sans-serif; color: #fff; }
+    .row { position: absolute; left: 120px; width: 660px; text-align: center; }
+    .pill { display: inline-block; padding: 16px 34px; border-radius: 999px; background: rgba(38, 42, 85, 0.94);
+      border: 1.5px solid rgba(255, 255, 255, 0.14); font-size: 46px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; }
+    .pill.red { color: #ff8f80; border-color: rgba(192, 61, 43, 0.7); }
+    .pill.gold { color: #f1c477; border-color: rgba(226, 169, 70, 0.6); }
+    .pill.teal { color: #6fe0cf; border-color: rgba(24, 171, 151, 0.6); }
+    .pill.green { color: #7fe0ad; border-color: rgba(29, 127, 85, 0.8); }
+    .act { position: absolute; left: 120px; top: 300px; font-family: "Chivo Mono", monospace; font-weight: 600; font-size: 34px;
+      letter-spacing: 0.18em; color: #e2a946; }
+    .card { position: absolute; left: 120px; width: 660px; border-radius: 28px; overflow: hidden;
+      background-color: rgba(30, 33, 74, 0.94); border: 1.5px solid rgba(255, 255, 255, 0.10);
+      background-image: linear-gradient(rgba(24, 171, 151, 0.10) 1px, transparent 1px), linear-gradient(90deg, rgba(24, 171, 151, 0.10) 1px, transparent 1px);
+      background-size: 40px 40px; background-position: 30px 0; }
+    .card .lead { position: absolute; left: 24px; top: 16px; font-family: "Chivo Mono", monospace; font-weight: 600; font-size: 38px; color: #c7cbdb; }
+    .card .tag { position: absolute; right: 22px; top: 22px; font-family: "Chivo Mono", monospace; font-size: 28px; color: rgba(255, 255, 255, 0.55); }
+    .card svg { position: absolute; left: 20px; overflow: visible; }
+    .trace { fill: none; stroke: #effffc; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round;
+      filter: drop-shadow(0 0 9px rgba(24, 171, 151, 0.85)); }
+    .trace.red { filter: drop-shadow(0 0 10px rgba(255, 80, 60, 0.9)); }
+    .mono { font-family: "Chivo Mono", monospace; }
+
+    #hk-wrap { position: absolute; inset: 0; }
+    #hk-l1 { position: absolute; left: 120px; top: 300px; width: 768px; font-size: 68px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+    #hk-l2 { position: absolute; left: 120px; top: 382px; width: 768px; font-size: 68px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: #9aa0c4; }
+    .vit { position: absolute; top: 476px; padding: 10px 20px; border-radius: 16px; background: rgba(38, 42, 85, 0.94);
+      border: 1.5px solid rgba(255, 255, 255, 0.14); font-family: "Chivo Mono", monospace; font-weight: 600; font-size: 32px; color: #dfe2f0; }
+    #hk-card { top: 560px; width: 768px; height: 265px; }
+    #hk-card .hr { position: absolute; right: 24px; top: 10px; font-family: "Chivo Mono", monospace; font-size: 30px; color: #6fe0cf; }
+    #hk-card .hr b { font-size: 48px; font-weight: 600; margin-left: 8px; }
+    #hk-card .tag { right: auto; left: 210px; top: 24px; }
+    #hk-lead2 { opacity: 0; color: #f1c477 !important; }
+    .band { fill: rgba(192, 61, 43, 0.38); }
+    #hk-q { position: absolute; left: 120px; top: 900px; width: 660px; text-align: center; font-size: 84px; font-weight: 800; letter-spacing: -0.03em; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hk-clip" class="clip" data-start="0" data-duration="6"><div id="hk-wrap">
+      <div id="hk-l1">Chest pain yesterday.</div>
+      <div id="hk-l2">Fine today.</div>
+      <div id="hk-v1" class="vit" style="left:120px">BP 132/82</div>
+      <div id="hk-v2" class="vit" style="left:376px">HR 72</div>
+      <div id="hk-v3" class="vit" style="left:556px">Pain-free</div>
+      <div id="hk-card" class="card">
+        <div id="hk-lead1" class="lead">II</div>
+        <div id="hk-lead2" class="lead">V2 · V3</div>
+        <div class="hr">HR<b>72</b></div>
+        <svg width="728" height="190" viewBox="0 0 800 210" style="top:62px">
+          <defs>
+            <clipPath id="hk-cA"><rect id="hk-rA" x="0" y="-60" width="0" height="420" /></clipPath>
+            <clipPath id="hk-cB"><rect id="hk-rB" x="0" y="-60" width="0" height="420" /></clipPath>
+          </defs>
+          <g id="hk-gB" clip-path="url(#hk-cB)">
+            <rect class="band" x="84" y="-5" width="91" height="200" />
+            <rect class="band" x="306" y="-5" width="91" height="200" />
+            <rect class="band" x="528" y="-5" width="91" height="200" />
+            <rect class="band" x="750" y="-5" width="50" height="200" />
+          </g>
+          <path id="hk-pA" class="trace" clip-path="url(#hk-cA)" />
+          <path id="hk-pB" class="trace" clip-path="url(#hk-cB)" />
+        </svg>
+        <div class="tag">teaching model</div>
+      </div>
+      <div id="hk-q">Send him home?</div>
+    </div></div>
+  </div>
+  <script>
+    const M = window.MW;
+    document.getElementById('hk-pA').setAttribute('d', M.d(M.pts('normal', 'II', 0, 3000), 800, 140, 110));
+    document.getElementById('hk-pB').setAttribute('d', M.d(M.pts('wellens', 'V2', 0, 3000), 800, 72, 105));
+    const tl = gsap.timeline({ paused: true });
+    // Frame 0 already shows the first line (thumbnail); it settles in place.
+    tl.fromTo('#hk-l1', { y: 14 }, { y: 0, duration: 0.8, ease: 'power3.out' }, 0);
+    tl.fromTo('#hk-card', { y: 20 }, { y: 0, duration: 0.6, ease: 'power3.out' }, 0);
+    tl.fromTo('#hk-rA', { attr: { width: 150 } }, { attr: { width: 800 }, duration: 3, ease: 'none' }, 0);
+    tl.fromTo('#hk-l2', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power3.out' }, 1.0);
+    ['#hk-v1', '#hk-v2', '#hk-v3'].forEach((s, i) => tl.fromTo(s, { opacity: 0, y: 16, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: 'back.out(1.8)' }, 1.8 + i * 0.25));
+    // 3.0 s: switch to V2 — the old trace fades, the new one writes with deep T inversion.
+    tl.to('#hk-pA', { opacity: 0, duration: 0.25 }, 3.0);
+    tl.to('#hk-lead1', { opacity: 0, duration: 0.2 }, 3.0);
+    tl.to('#hk-lead2', { opacity: 1, duration: 0.2 }, 3.0);
+    tl.fromTo('#hk-rB', { attr: { width: 0 } }, { attr: { width: 800 }, duration: 2.7, ease: 'none' }, 3.0);
+    tl.fromTo('#hk-card', { borderColor: 'rgba(255,255,255,0.10)' }, { borderColor: 'rgba(226,169,70,0.75)', duration: 0.4 }, 3.0);
+    tl.fromTo('#hk-q', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }, 4.5);
+    tl.fromTo('#hk-q', { x: 0 }, { x: 10, duration: 0.06, repeat: 5, yoyo: true, ease: 'none' }, 4.95);
+    // Push toward the heart.
+    tl.to('#hk-wrap', { scale: 1.25, opacity: 0, duration: 0.35, ease: 'power2.in', transformOrigin: '50% 40%' }, 5.62);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

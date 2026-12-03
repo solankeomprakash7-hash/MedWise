@@ -1,0 +1,99 @@
+<template>
+  <style>
+/*SHARED*/
+    #ht-g { position: absolute; inset: 0; }
+    #ht-svg { position: absolute; left: 190px; top: 350px; width: 525px; height: 560px; overflow: visible; }
+    #ht-legend { position: absolute; left: 120px; top: 296px; display: flex; gap: 24px; padding: 12px 24px; border-radius: 999px;
+      background: rgba(38, 42, 85, 0.94); border: 1.5px solid rgba(255, 255, 255, 0.14); font-size: 30px; font-weight: 600; opacity: 0; }
+    #ht-legend i { display: inline-block; width: 22px; height: 22px; border-radius: 50%; margin-right: 10px; vertical-align: -1px; }
+    #ht-lad { position: absolute; left: 520px; top: 600px; opacity: 0; }
+    #ht-narrow, #ht-clot, #ht-stent, #ht-cars, #ht-plaque { opacity: 0; }
+    #ht-lad .pill { font-size: 44px; padding: 10px 26px; }
+  </style>
+  <div id="root" data-composition-id="heart" data-width="1080" data-height="1920">
+    <div id="ht-clip" class="clip" data-start="0" data-duration="42.5" data-layout-allow-overlap>
+      <div id="ht-g">
+        <svg id="ht-svg" viewBox="0 0 600 640">
+          <defs>
+            <pattern id="ht-mesh" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="10" height="10" fill="none" /><path d="M0 0 L0 10 M0 0 L10 0" stroke="#3fd18b" stroke-width="2.5" />
+            </pattern>
+          </defs>
+          <path d="M250 150 C 245 62, 300 28, 346 52 C 382 72, 388 112, 382 150" fill="none" stroke="#2c3068" stroke-width="48" stroke-linecap="round" />
+          <path d="M330 160 C 342 104, 382 86, 418 98" fill="none" stroke="#343a74" stroke-width="40" stroke-linecap="round" />
+          <path d="M300 120 C 380 90, 470 110, 500 190 C 545 300, 500 420, 410 510 C 360 560, 320 600, 290 622 C 250 585, 170 520, 120 440 C 70 360, 70 250, 130 190 C 180 140, 250 130, 300 120 Z"
+            fill="#23275c" stroke="rgba(255,255,255,0.16)" stroke-width="2" />
+          <path id="ht-wall" d="M300 150 C 395 205 390 430 292 615 C 205 455 210 240 300 150 Z" fill="#18ab97" opacity="0.22" />
+          <path d="M300 150 C 360 150 430 175 472 232" fill="none" stroke="#3a3f7a" stroke-width="12" stroke-linecap="round" />
+          <path d="M268 150 C 190 160 132 222 120 302" fill="none" stroke="#3a3f7a" stroke-width="12" stroke-linecap="round" />
+          <path id="ht-road" pathLength="1" d="M300 150 C 300 240, 295 330, 280 430 C 272 500, 285 570, 290 612" fill="none" stroke="#18ab97" stroke-width="26" stroke-linecap="round" />
+          <path id="ht-cars" d="M300 150 C 300 240, 295 330, 280 430 C 272 500, 285 570, 290 612" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="8" stroke-linecap="round" stroke-dasharray="8 26" />
+          <g id="ht-plaque"><ellipse cx="285" cy="205" rx="13" ry="30" fill="#e2a946" /><ellipse cx="315" cy="205" rx="13" ry="30" fill="#e2a946" /></g>
+          <g id="ht-clot"><circle cx="300" cy="205" r="17" fill="#c03d2b" /><circle cx="296" cy="200" r="6" fill="#7a1f14" /></g>
+          <rect id="ht-stent" x="284" y="170" width="32" height="72" rx="8" fill="url(#ht-mesh)" stroke="#3fd18b" stroke-width="4" />
+        </svg>
+        <div id="ht-legend"><span><i style="background:#18ab97"></i>open</span><span><i style="background:#e2a946"></i>narrowed</span><span><i style="background:#c03d2b"></i>shut</span></div>
+        <div id="ht-lad"><span class="pill teal">LAD</span></div>
+        <div id="ht-narrow" class="row" style="top:960px"><span class="pill gold">Critical narrowing</span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = { teal: '#18ab97', gold: '#e2a946', red: '#c03d2b', green: '#3fd18b', stun: '#8d7ff0' };
+    const svgEl = document.getElementById('ht-svg');
+    // Initial states
+    // 0: push in from the monitor
+    tl.fromTo('#ht-g', { scale: 0.35, y: 380, opacity: 0, transformOrigin: '50% 30%' }, { scale: 1, y: 0, opacity: 1, duration: 1.4, ease: 'power2.inOut' }, 0);
+    // 1.5: the LAD lights up as a road, traffic starts
+    tl.fromTo('#ht-road', { strokeDasharray: '1 1', strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.0, ease: 'power2.inOut' }, 1.3);
+    tl.to('#ht-cars', { opacity: 1, duration: 0.3 }, 2.2);
+    tl.fromTo('#ht-lad', { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.35, ease: 'back.out(1.6)' }, 1.5);
+    // cars: distance per segment sets the speed; stops while the road is shut
+    const cars = [[0, 6, 0, -360], [9, 26.5, -360, -1235], [26.5, 28.3, -1235, -1595], [35, 39, -1595, -1675], [39, 42.4, -1675, -1885]];
+    cars.forEach(([a, b, f, t]) => tl.fromTo('#ht-cars', { strokeDashoffset: f }, { strokeDashoffset: t, duration: b - a, ease: 'none', immediateRender: false }, a));
+    tl.fromTo('#ht-legend', { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.35 }, 3.0);
+    // 4.5: critical narrowing
+    tl.fromTo('#ht-plaque', { scale: 0, opacity: 0, svgOrigin: '300 205' }, { scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(1.7)' }, 4.5);
+    tl.to('#ht-road', { stroke: T.gold, duration: 0.4 }, 4.5);
+    tl.fromTo('#ht-narrow', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: 'back.out(1.6)' }, 4.6);
+    tl.to('#ht-legend, #ht-lad, #ht-narrow', { opacity: 0, duration: 0.3 }, 5.8);
+    // 6 (12 s): yesterday — clot shuts the road
+    tl.fromTo('#ht-clot', { opacity: 0, scale: 0.3, svgOrigin: '300 205' }, { opacity: 1, scale: 1, duration: 0.3, ease: 'back.out(2)' }, 6.0);
+    tl.to('#ht-cars', { opacity: 0.35, duration: 0.3 }, 6.0);
+    tl.to('#ht-road', { stroke: T.red, duration: 0.3 }, 6.0);
+    tl.to('#ht-wall', { attr: { fill: T.red }, opacity: 0.6, duration: 0.5 }, 6.1);
+    // 9 (15 s): reopened, still narrowed
+    tl.to('#ht-clot', { opacity: 0, scale: 0.2, duration: 0.5, ease: 'power2.in' }, 9.0);
+    tl.to('#ht-cars', { opacity: 1, duration: 0.3 }, 9.0);
+    tl.to('#ht-road', { stroke: T.gold, duration: 0.4 }, 9.0);
+    tl.to('#ht-wall', { attr: { fill: T.teal }, opacity: 0.22, duration: 0.8 }, 9.2);
+    // 12.5 (18.5 s): wall stunned — flickers
+    tl.to('#ht-wall', { attr: { fill: T.stun }, opacity: 0.5, duration: 0.4 }, 12.5);
+    tl.fromTo('#ht-wall', { opacity: 0.5 }, { opacity: 0.18, duration: 0.35, repeat: 7, yoyo: true, ease: 'sine.inOut', immediateRender: false }, 12.9);
+    // 16.3 (22.3 s): out for the close-up strips; 25 (31 s): back
+    tl.to('#ht-g', { opacity: 0, scale: 0.9, duration: 0.4, ease: 'power2.in' }, 16.3);
+    tl.set('#ht-wall', { attr: { fill: T.gold }, opacity: 0.3 }, 20);
+    tl.to('#ht-g', { opacity: 1, scale: 1, duration: 0.6, ease: 'power2.out' }, 25.0);
+    tl.fromTo('#ht-road', { strokeWidth: 26 }, { strokeWidth: 32, duration: 0.3, repeat: 3, yoyo: true, ease: 'sine.inOut', immediateRender: false }, 25.6);
+    // 28.3 (34.3 s): rush hour → shut → anterior wall red
+    tl.fromTo('#ht-clot', { opacity: 0, scale: 0.3, svgOrigin: '300 205' }, { opacity: 1, scale: 1, duration: 0.3, ease: 'back.out(2)', immediateRender: false }, 28.3);
+    tl.to('#ht-cars', { opacity: 0.35, duration: 0.3 }, 28.3);
+    tl.to('#ht-road', { stroke: T.red, duration: 0.3 }, 28.4);
+    tl.to('#ht-wall', { attr: { fill: T.red }, opacity: 0.75, duration: 0.6 }, 28.5);
+    tl.to('#ht-g', { opacity: 0.18, duration: 0.4 }, 31.3);
+    // 35 (41 s): rewind
+    tl.to('#ht-g', { opacity: 1, duration: 0.3 }, 35.0);
+    tl.to('#ht-clot', { opacity: 0, scale: 0.2, duration: 0.3 }, 35.0);
+    tl.to('#ht-cars', { opacity: 1, duration: 0.2 }, 35.0);
+    tl.to('#ht-road', { stroke: T.gold, duration: 0.3 }, 35.0);
+    tl.to('#ht-wall', { attr: { fill: T.gold }, opacity: 0.3, duration: 0.3 }, 35.0);
+    // 39 (45 s): stent opens the road
+    tl.fromTo('#ht-stent', { opacity: 0, scaleY: 0, svgOrigin: '300 206' }, { opacity: 1, scaleY: 1, duration: 0.5, ease: 'power3.out' }, 39.0);
+    tl.to('#ht-plaque', { scale: 0.45, duration: 0.5, ease: 'power2.out' }, 39.2);
+    tl.to('#ht-road', { stroke: T.green, duration: 0.4 }, 39.3);
+    tl.to('#ht-wall', { attr: { fill: T.teal }, opacity: 0.3, duration: 0.6 }, 39.4);
+    tl.to('#ht-g', { opacity: 0, duration: 0.3 }, 42.1);
+    window.__timelines["heart"] = tl;
+  </script>
+</template>

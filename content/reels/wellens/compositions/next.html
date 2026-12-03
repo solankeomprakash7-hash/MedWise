@@ -1,0 +1,78 @@
+<template>
+  <style>
+    @font-face { font-family: "Chivo"; font-weight: 400; src: url("assets/fonts/chivo-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 600; src: url("assets/fonts/chivo-latin-600-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 700; src: url("assets/fonts/chivo-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 800; src: url("assets/fonts/chivo-latin-800-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo Mono"; font-weight: 500; src: url("assets/fonts/chivo-mono-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo Mono"; font-weight: 600; src: url("assets/fonts/chivo-mono-latin-600-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; font-family: "Chivo", sans-serif; color: #fff; }
+    .row { position: absolute; left: 120px; width: 660px; text-align: center; }
+    .pill { display: inline-block; padding: 16px 34px; border-radius: 999px; background: rgba(38, 42, 85, 0.94);
+      border: 1.5px solid rgba(255, 255, 255, 0.14); font-size: 46px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; }
+    .pill.red { color: #ff8f80; border-color: rgba(192, 61, 43, 0.7); }
+    .pill.gold { color: #f1c477; border-color: rgba(226, 169, 70, 0.6); }
+    .pill.teal { color: #6fe0cf; border-color: rgba(24, 171, 151, 0.6); }
+    .pill.green { color: #7fe0ad; border-color: rgba(29, 127, 85, 0.8); }
+    .act { position: absolute; left: 120px; top: 300px; font-family: "Chivo Mono", monospace; font-weight: 600; font-size: 34px;
+      letter-spacing: 0.18em; color: #e2a946; }
+    .card { position: absolute; left: 120px; width: 660px; border-radius: 28px; overflow: hidden;
+      background-color: rgba(30, 33, 74, 0.94); border: 1.5px solid rgba(255, 255, 255, 0.10);
+      background-image: linear-gradient(rgba(24, 171, 151, 0.10) 1px, transparent 1px), linear-gradient(90deg, rgba(24, 171, 151, 0.10) 1px, transparent 1px);
+      background-size: 40px 40px; background-position: 30px 0; }
+    .card .lead { position: absolute; left: 24px; top: 16px; font-family: "Chivo Mono", monospace; font-weight: 600; font-size: 38px; color: #c7cbdb; }
+    .card .tag { position: absolute; right: 22px; top: 22px; font-family: "Chivo Mono", monospace; font-size: 28px; color: rgba(255, 255, 255, 0.55); }
+    .card svg { position: absolute; left: 20px; overflow: visible; }
+    .trace { fill: none; stroke: #effffc; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round;
+      filter: drop-shadow(0 0 9px rgba(24, 171, 151, 0.85)); }
+    .trace.red { filter: drop-shadow(0 0 10px rgba(255, 80, 60, 0.9)); }
+    .mono { font-family: "Chivo Mono", monospace; }
+
+    #nx-wrap { position: absolute; inset: 0; }
+    #nx-p2, #nx-big, #nx-l1, #nx-l2 { opacity: 0; }
+    #nx-card { top: 925px; height: 225px; }
+    #nx-num { position: absolute; left: 120px; width: 768px; top: 330px; text-align: center; }
+    #nx-big { font-size: 150px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; color: #ff8f80; }
+    #nx-l1 { margin-top: 24px; font-size: 46px; font-weight: 700; line-height: 1.15; }
+    #nx-l2 { margin-top: 28px; font-family: "Chivo Mono", monospace; font-weight: 600; font-size: 32px; color: #e2a946; }
+  </style>
+  <div id="root" data-composition-id="next" data-width="1080" data-height="1920">
+    <div id="nx-clip" class="clip" data-start="0" data-duration="10" data-layout-allow-overlap>
+      <div id="nx-wrap">
+        <div id="nx-act" class="act">IF HE GOES HOME</div>
+        <div id="nx-card" class="card">
+          <div class="lead">V2</div>
+          <svg width="620" height="190" viewBox="0 0 620 190" style="top:30px"><path id="nx-tr" class="trace" /></svg>
+          <div class="tag">teaching model</div>
+        </div>
+        <div id="nx-p1" class="row" style="top:1158px"><span class="pill gold">Stress test = rush hour</span></div>
+        <div id="nx-p2" class="row" style="top:1158px"><span class="pill red">Anterior STEMI</span></div>
+        <div id="nx-num">
+          <div id="nx-big">12 of 16</div>
+          <div id="nx-l1">treated with medicines alone<br />had a large anterior MI</div>
+          <div id="nx-l2">within weeks · de Zwaan 1982</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const M = window.MW;
+    const tr = document.getElementById('nx-tr');
+    const set = M.morph(tr, M.pts('wellens', 'V2', 0, 2200), M.pts('stemi_ant', 'V2', 0, 2200), 620, 100, 64);
+    const tl = gsap.timeline({ paused: true });
+    const k = { v: 0 };
+    tl.fromTo('#nx-act', { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3 }, 0);
+    tl.fromTo('#nx-card', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }, 0.2);
+    tl.fromTo('#nx-p1', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: 'back.out(1.6)' }, 1.5);
+    tl.to('#nx-p1', { opacity: 0, duration: 0.2 }, 3.3);
+    tl.fromTo(k, { v: 0 }, { v: 1, duration: 0.7, ease: 'power2.out', onUpdate: () => set(k.v) }, 4.5);
+    tl.to(tr, { stroke: '#ffd9d3', duration: 0.3 }, 4.5);
+    tl.fromTo('#nx-p2', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: 'back.out(1.6)' }, 4.5);
+    tl.to('#nx-card, #nx-p2, #nx-act', { opacity: 0, duration: 0.3 }, 6.2);
+    tl.fromTo('#nx-big', { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'power3.out' }, 6.5);
+    tl.fromTo('#nx-l1', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35 }, 7.0);
+    tl.fromTo('#nx-l2', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3 }, 7.5);
+    tl.to('#nx-num', { opacity: 0, duration: 0.25 }, 9.7);
+    window.__timelines["next"] = tl;
+  </script>
+</template>

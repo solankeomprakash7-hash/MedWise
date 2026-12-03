@@ -1,0 +1,51 @@
+<template>
+  <style>
+/*SHARED*/
+    #nx-wrap { position: absolute; inset: 0; }
+    #nx-p2, #nx-big, #nx-l1, #nx-l2 { opacity: 0; }
+    #nx-card { top: 925px; height: 225px; }
+    #nx-num { position: absolute; left: 120px; width: 768px; top: 330px; text-align: center; }
+    #nx-big { font-size: 150px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; color: #ff8f80; }
+    #nx-l1 { margin-top: 24px; font-size: 46px; font-weight: 700; line-height: 1.15; }
+    #nx-l2 { margin-top: 28px; font-family: "Chivo Mono", monospace; font-weight: 600; font-size: 32px; color: #e2a946; }
+  </style>
+  <div id="root" data-composition-id="next" data-width="1080" data-height="1920">
+    <div id="nx-clip" class="clip" data-start="0" data-duration="10" data-layout-allow-overlap>
+      <div id="nx-wrap">
+        <div id="nx-act" class="act">IF HE GOES HOME</div>
+        <div id="nx-card" class="card">
+          <div class="lead">V2</div>
+          <svg width="620" height="190" viewBox="0 0 620 190" style="top:30px"><path id="nx-tr" class="trace" /></svg>
+          <div class="tag">teaching model</div>
+        </div>
+        <div id="nx-p1" class="row" style="top:1158px"><span class="pill gold">Stress test = rush hour</span></div>
+        <div id="nx-p2" class="row" style="top:1158px"><span class="pill red">Anterior STEMI</span></div>
+        <div id="nx-num">
+          <div id="nx-big">12 of 16</div>
+          <div id="nx-l1">treated with medicines alone<br />had a large anterior MI</div>
+          <div id="nx-l2">within weeks · de Zwaan 1982</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const M = window.MW;
+    const tr = document.getElementById('nx-tr');
+    const set = M.morph(tr, M.pts('wellens', 'V2', 0, 2200), M.pts('stemi_ant', 'V2', 0, 2200), 620, 100, 64);
+    const tl = gsap.timeline({ paused: true });
+    const k = { v: 0 };
+    tl.fromTo('#nx-act', { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3 }, 0);
+    tl.fromTo('#nx-card', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }, 0.2);
+    tl.fromTo('#nx-p1', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: 'back.out(1.6)' }, 1.5);
+    tl.to('#nx-p1', { opacity: 0, duration: 0.2 }, 3.3);
+    tl.fromTo(k, { v: 0 }, { v: 1, duration: 0.7, ease: 'power2.out', onUpdate: () => set(k.v) }, 4.5);
+    tl.to(tr, { stroke: '#ffd9d3', duration: 0.3 }, 4.5);
+    tl.fromTo('#nx-p2', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: 'back.out(1.6)' }, 4.5);
+    tl.to('#nx-card, #nx-p2, #nx-act', { opacity: 0, duration: 0.3 }, 6.2);
+    tl.fromTo('#nx-big', { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'power3.out' }, 6.5);
+    tl.fromTo('#nx-l1', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35 }, 7.0);
+    tl.fromTo('#nx-l2', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3 }, 7.5);
+    tl.to('#nx-num', { opacity: 0, duration: 0.25 }, 9.7);
+    window.__timelines["next"] = tl;
+  </script>
+</template>

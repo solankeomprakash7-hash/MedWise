@@ -1,0 +1,27 @@
+    @font-face { font-family: "Chivo"; font-weight: 400; src: url("assets/fonts/chivo-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 600; src: url("assets/fonts/chivo-latin-600-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 700; src: url("assets/fonts/chivo-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 800; src: url("assets/fonts/chivo-latin-800-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo Mono"; font-weight: 500; src: url("assets/fonts/chivo-mono-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo Mono"; font-weight: 600; src: url("assets/fonts/chivo-mono-latin-600-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; font-family: "Chivo", sans-serif; color: #fff; }
+    .row { position: absolute; left: 120px; width: 660px; text-align: center; }
+    .pill { display: inline-block; padding: 16px 34px; border-radius: 999px; background: rgba(38, 42, 85, 0.94);
+      border: 1.5px solid rgba(255, 255, 255, 0.14); font-size: 46px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; }
+    .pill.red { color: #ff8f80; border-color: rgba(192, 61, 43, 0.7); }
+    .pill.gold { color: #f1c477; border-color: rgba(226, 169, 70, 0.6); }
+    .pill.teal { color: #6fe0cf; border-color: rgba(24, 171, 151, 0.6); }
+    .pill.green { color: #7fe0ad; border-color: rgba(29, 127, 85, 0.8); }
+    .act { position: absolute; left: 120px; top: 300px; font-family: "Chivo Mono", monospace; font-weight: 600; font-size: 34px;
+      letter-spacing: 0.18em; color: #e2a946; }
+    .card { position: absolute; left: 120px; width: 660px; border-radius: 28px; overflow: hidden;
+      background-color: rgba(30, 33, 74, 0.94); border: 1.5px solid rgba(255, 255, 255, 0.10);
+      background-image: linear-gradient(rgba(24, 171, 151, 0.10) 1px, transparent 1px), linear-gradient(90deg, rgba(24, 171, 151, 0.10) 1px, transparent 1px);
+      background-size: 40px 40px; background-position: 30px 0; }
+    .card .lead { position: absolute; left: 24px; top: 16px; font-family: "Chivo Mono", monospace; font-weight: 600; font-size: 38px; color: #c7cbdb; }
+    .card .tag { position: absolute; right: 22px; top: 22px; font-family: "Chivo Mono", monospace; font-size: 28px; color: rgba(255, 255, 255, 0.55); }
+    .card svg { position: absolute; left: 20px; overflow: visible; }
+    .trace { fill: none; stroke: #effffc; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round;
+      filter: drop-shadow(0 0 9px rgba(24, 171, 151, 0.85)); }
+    .trace.red { filter: drop-shadow(0 0 10px rgba(255, 80, 60, 0.9)); }
+    .mono { font-family: "Chivo Mono", monospace; }

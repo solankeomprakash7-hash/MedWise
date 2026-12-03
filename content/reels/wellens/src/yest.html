@@ -1,0 +1,43 @@
+<template>
+  <style>
+/*SHARED*/
+    #ye-wrap { position: absolute; inset: 0; }
+    #ye-p2, #ye-p3, #ye-p4 { opacity: 0; }
+    #ye-card { top: 925px; height: 225px; }
+  </style>
+  <div id="root" data-composition-id="yest" data-width="1080" data-height="1920">
+    <div id="ye-clip" class="clip" data-start="0" data-duration="6" data-layout-allow-overlap>
+      <div id="ye-wrap">
+        <div id="ye-act" class="act">YESTERDAY</div>
+        <div id="ye-p1" class="row" style="top:1158px"><span class="pill red">Road shut</span></div>
+        <div id="ye-card" class="card">
+          <div class="lead">V2</div>
+          <svg width="620" height="190" viewBox="0 0 620 190" style="top:30px"><path id="ye-tr" class="trace" /></svg>
+          <div class="tag">teaching model</div>
+        </div>
+        <div id="ye-p2" class="row" style="top:1158px"><span class="pill red">ST up = pain</span></div>
+        <div id="ye-p3" class="row" style="top:1158px"><span class="pill teal">Reopened</span></div>
+        <div id="ye-p4" class="row" style="top:1158px"><span class="pill teal">Pain gone</span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const M = window.MW;
+    const set = M.morph(document.getElementById('ye-tr'), M.pts('normal', 'V2', 0, 2200), M.pts('stemi_ant', 'V2', 0, 2200), 620, 100, 64);
+    const tl = gsap.timeline({ paused: true });
+    const k = { v: 0 };
+    tl.fromTo('#ye-act', { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3 }, 0);
+    tl.fromTo('#ye-p1', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: 'back.out(1.6)' }, 0.1);
+    tl.fromTo('#ye-card', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }, 1.2);
+    tl.to('#ye-p1', { opacity: 0, duration: 0.2 }, 1.3);
+    tl.fromTo(k, { v: 0 }, { v: 1, duration: 0.8, ease: 'power2.out', onUpdate: () => set(k.v) }, 1.5);
+    tl.fromTo('#ye-p2', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: 'back.out(1.6)' }, 1.5);
+    tl.to('#ye-p2', { opacity: 0, duration: 0.2 }, 2.9);
+    tl.fromTo('#ye-p3', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: 'back.out(1.6)' }, 3.0);
+    tl.to(k, { v: 0, duration: 1.6, ease: 'power1.inOut', onUpdate: () => set(k.v) }, 3.2);
+    tl.to('#ye-p3', { opacity: 0, duration: 0.2 }, 4.8);
+    tl.fromTo('#ye-p4', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: 'back.out(1.6)' }, 5.0);
+    tl.to('#ye-act', { opacity: 0, duration: 0.2 }, 5.75);
+    window.__timelines["yest"] = tl;
+  </script>
+</template>

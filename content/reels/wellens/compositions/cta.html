@@ -1,0 +1,66 @@
+<template>
+  <style>
+    @font-face { font-family: "Chivo"; font-weight: 400; src: url("assets/fonts/chivo-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 600; src: url("assets/fonts/chivo-latin-600-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 700; src: url("assets/fonts/chivo-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 800; src: url("assets/fonts/chivo-latin-800-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo Mono"; font-weight: 500; src: url("assets/fonts/chivo-mono-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo Mono"; font-weight: 600; src: url("assets/fonts/chivo-mono-latin-600-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; font-family: "Chivo", sans-serif; color: #fff; }
+    .row { position: absolute; left: 120px; width: 660px; text-align: center; }
+    .pill { display: inline-block; padding: 16px 34px; border-radius: 999px; background: rgba(38, 42, 85, 0.94);
+      border: 1.5px solid rgba(255, 255, 255, 0.14); font-size: 46px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; }
+    .pill.red { color: #ff8f80; border-color: rgba(192, 61, 43, 0.7); }
+    .pill.gold { color: #f1c477; border-color: rgba(226, 169, 70, 0.6); }
+    .pill.teal { color: #6fe0cf; border-color: rgba(24, 171, 151, 0.6); }
+    .pill.green { color: #7fe0ad; border-color: rgba(29, 127, 85, 0.8); }
+    .act { position: absolute; left: 120px; top: 300px; font-family: "Chivo Mono", monospace; font-weight: 600; font-size: 34px;
+      letter-spacing: 0.18em; color: #e2a946; }
+    .card { position: absolute; left: 120px; width: 660px; border-radius: 28px; overflow: hidden;
+      background-color: rgba(30, 33, 74, 0.94); border: 1.5px solid rgba(255, 255, 255, 0.10);
+      background-image: linear-gradient(rgba(24, 171, 151, 0.10) 1px, transparent 1px), linear-gradient(90deg, rgba(24, 171, 151, 0.10) 1px, transparent 1px);
+      background-size: 40px 40px; background-position: 30px 0; }
+    .card .lead { position: absolute; left: 24px; top: 16px; font-family: "Chivo Mono", monospace; font-weight: 600; font-size: 38px; color: #c7cbdb; }
+    .card .tag { position: absolute; right: 22px; top: 22px; font-family: "Chivo Mono", monospace; font-size: 28px; color: rgba(255, 255, 255, 0.55); }
+    .card svg { position: absolute; left: 20px; overflow: visible; }
+    .trace { fill: none; stroke: #effffc; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round;
+      filter: drop-shadow(0 0 9px rgba(24, 171, 151, 0.85)); }
+    .trace.red { filter: drop-shadow(0 0 10px rgba(255, 80, 60, 0.9)); }
+    .mono { font-family: "Chivo Mono", monospace; }
+
+    #ct-wrap { position: absolute; inset: 0; }
+    #ct-save { position: absolute; left: 120px; top: 310px; font-size: 108px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+    #ct-save svg { vertical-align: -8px; margin-right: 24px; }
+    #ct-send { position: absolute; left: 120px; top: 460px; width: 768px; font-size: 58px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; color: #c7cbdb; }
+    #ct-send svg { vertical-align: -6px; margin-right: 18px; }
+    #ct-logo { position: absolute; left: 260px; top: 640px; width: 380px; height: 300px; border-radius: 32px; background: #fff;
+      display: flex; align-items: center; justify-content: center; }
+    #ct-logo img { width: 270px; height: auto; }
+    #ct-lab { position: absolute; left: 120px; top: 985px; width: 660px; text-align: center; font-size: 46px; font-weight: 700; line-height: 1.15; }
+    #ct-bio { position: absolute; left: 120px; top: 1130px; width: 660px; text-align: center; font-family: "Chivo Mono", monospace; font-weight: 600; font-size: 38px; color: #e2a946; }
+    #ct-loop { position: absolute; left: 120px; top: 300px; width: 768px; font-size: 68px; opacity: 0; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+  </style>
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920">
+    <div id="ct-clip" class="clip" data-start="0" data-duration="6" data-layout-allow-overlap>
+      <div id="ct-wrap">
+        <div id="ct-save"><svg width="84" height="104" viewBox="0 0 24 30"><path d="M3 2 H21 V28 L12 21 L3 28 Z" fill="#18ab97" /></svg>Save it.</div>
+        <div id="ct-send"><svg width="62" height="62" viewBox="0 0 24 24"><path d="M2 11 L22 2 L15 22 L11 13 Z" fill="none" stroke="#c7cbdb" stroke-width="2.2" stroke-linejoin="round" /></svg>Send it to the intern<br />on nights.</div>
+        <div id="ct-logo"><img src="assets/logo-full.png" alt="MedWise" /></div>
+        <div id="ct-lab">Practise Wellens in the<br />MedWise ECG lab</div>
+        <div id="ct-bio">link in bio</div>
+        <div id="ct-loop">Chest pain yesterday.</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#ct-save', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: 'back.out(1.6)' }, 0.0);
+    tl.fromTo('#ct-send', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power3.out' }, 1.0);
+    tl.fromTo('#ct-logo', { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.45, ease: 'power3.out' }, 2.0);
+    tl.fromTo('#ct-lab', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35 }, 2.2);
+    tl.fromTo('#ct-bio', { opacity: 0 }, { opacity: 1, duration: 0.3 }, 2.4);
+    tl.to('#ct-save, #ct-send, #ct-logo, #ct-lab, #ct-bio', { opacity: 0, duration: 0.25 }, 5.15);
+    tl.to('#ct-loop', { opacity: 1, duration: 0.3 }, 5.45);
+    window.__timelines["cta"] = tl;
+  </script>
+</template>

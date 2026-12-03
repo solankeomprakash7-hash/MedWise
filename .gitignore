@@ -9,3 +9,9 @@ coverage/
 .taste-skill/
 shots/
 __pycache__/
+
+# Reel renders and tool caches
+content/reels/*/renders/
+content/reels/*/.hyperframes/
+# Real ECG image: usage rights not yet confirmed
+content/reels/wellens/assets/real-wellens.jpg

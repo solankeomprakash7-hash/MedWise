@@ -1,0 +1,39 @@
+<template>
+  <style>
+/*SHARED*/
+    #ct-wrap { position: absolute; inset: 0; }
+    #ct-save { position: absolute; left: 120px; top: 310px; font-size: 108px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+    #ct-save svg { vertical-align: -8px; margin-right: 24px; }
+    #ct-send { position: absolute; left: 120px; top: 460px; width: 768px; font-size: 58px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; color: #c7cbdb; }
+    #ct-send svg { vertical-align: -6px; margin-right: 18px; }
+    #ct-logo { position: absolute; left: 260px; top: 640px; width: 380px; height: 300px; border-radius: 32px; background: #fff;
+      display: flex; align-items: center; justify-content: center; }
+    #ct-logo img { width: 270px; height: auto; }
+    #ct-lab { position: absolute; left: 120px; top: 985px; width: 660px; text-align: center; font-size: 46px; font-weight: 700; line-height: 1.15; }
+    #ct-bio { position: absolute; left: 120px; top: 1130px; width: 660px; text-align: center; font-family: "Chivo Mono", monospace; font-weight: 600; font-size: 38px; color: #e2a946; }
+    #ct-loop { position: absolute; left: 120px; top: 300px; width: 768px; font-size: 68px; opacity: 0; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+  </style>
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920">
+    <div id="ct-clip" class="clip" data-start="0" data-duration="6" data-layout-allow-overlap>
+      <div id="ct-wrap">
+        <div id="ct-save"><svg width="84" height="104" viewBox="0 0 24 30"><path d="M3 2 H21 V28 L12 21 L3 28 Z" fill="#18ab97" /></svg>Save it.</div>
+        <div id="ct-send"><svg width="62" height="62" viewBox="0 0 24 24"><path d="M2 11 L22 2 L15 22 L11 13 Z" fill="none" stroke="#c7cbdb" stroke-width="2.2" stroke-linejoin="round" /></svg>Send it to the intern<br />on nights.</div>
+        <div id="ct-logo"><img src="assets/logo-full.png" alt="MedWise" /></div>
+        <div id="ct-lab">Practise Wellens in the<br />MedWise ECG lab</div>
+        <div id="ct-bio">link in bio</div>
+        <div id="ct-loop">Chest pain yesterday.</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#ct-save', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: 'back.out(1.6)' }, 0.0);
+    tl.fromTo('#ct-send', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power3.out' }, 1.0);
+    tl.fromTo('#ct-logo', { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.45, ease: 'power3.out' }, 2.0);
+    tl.fromTo('#ct-lab', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35 }, 2.2);
+    tl.fromTo('#ct-bio', { opacity: 0 }, { opacity: 1, duration: 0.3 }, 2.4);
+    tl.to('#ct-save, #ct-send, #ct-logo, #ct-lab, #ct-bio', { opacity: 0, duration: 0.25 }, 5.15);
+    tl.to('#ct-loop', { opacity: 1, duration: 0.3 }, 5.45);
+    window.__timelines["cta"] = tl;
+  </script>
+</template>
