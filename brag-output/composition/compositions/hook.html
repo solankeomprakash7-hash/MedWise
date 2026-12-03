@@ -1,0 +1,41 @@
+<template>
+  <style>
+    @font-face { font-family: "Chivo"; font-weight: 400; src: url("assets/fonts/chivo-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 600; src: url("assets/fonts/chivo-latin-600-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 700; src: url("assets/fonts/chivo-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 800; src: url("assets/fonts/chivo-latin-800-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo Mono"; font-weight: 500; src: url("assets/fonts/chivo-mono-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo Mono"; font-weight: 600; src: url("assets/fonts/chivo-mono-latin-600-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; font-family: "Chivo", sans-serif; color: #fff; }
+    .mono { font-family: "Chivo Mono", monospace; }
+    #hk-w { position: absolute; inset: 0; }
+    #hk-t1 { position: absolute; left: 120px; top: 300px; width: 760px; font-size: 74px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+    #hk-cd { position: absolute; left: 120px; top: 400px; height: 130px; width: 400px; font-family: "Chivo Mono", monospace; font-weight: 600; font-size: 110px; color: #e2a946; }
+    #hk-cd span { position: absolute; left: 0; top: 0; opacity: 0; }
+    #hk-cd #hk-c0 { opacity: 1; }
+    #hk-ecg { position: absolute; left: 40px; top: 570px; width: 1000px; height: 497px; border-radius: 22px; overflow: hidden; background: #fff;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.45); }
+    #hk-img { position: absolute; left: 10px; top: 10px; width: 980px; height: 477px; }
+    #hk-t2 { position: absolute; left: 120px; top: 1150px; width: 660px; font-size: 72px; font-weight: 800; letter-spacing: -0.03em; color: #6fe0cf; opacity: 0; }
+    #hk-cr { position: absolute; left: 120px; top: 1084px; font-family: "Chivo Mono", monospace; font-size: 28px; color: rgba(255,255,255,0.6); }
+    #hk-dip { position: absolute; inset: 0; background: #0d0f2a; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hk-clip" class="clip" data-start="0" data-duration="4.632" data-layout-allow-overlap><div id="hk-w">
+      <div id="hk-t1">You have 30 seconds.</div>
+      <div id="hk-cd"><span id="hk-c0">0:30</span><span id="hk-c1">0:29</span><span id="hk-c2">0:28</span><span id="hk-c3">0:27</span><span id="hk-c4">0:26</span></div>
+      <div id="hk-ecg"><img id="hk-img" src="assets/ptbxl-11944.webp" alt="Real 12-lead ECG, anterior STEMI" /></div>
+      <div id="hk-cr">Real ECG · PTB-XL (CC BY 4.0)</div>
+      <div id="hk-t2">Can you read it?</div>
+      <div id="hk-dip"></div>
+    </div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#hk-ecg', { scale: 1.0, y: 10 }, { scale: 1.07, y: 0, duration: 4.6, ease: 'none' }, 0);
+    for (let i = 1; i <= 4; i++) { tl.to('#hk-c' + (i - 1), { opacity: 0, duration: 0.05 }, i); tl.fromTo('#hk-c' + i, { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.18, ease: 'power3.out' }, i); }
+    tl.fromTo('#hk-t2', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power3.out' }, 1.9);
+    tl.to('#hk-dip', { opacity: 1, duration: 0.22, ease: 'power1.in' }, 4.4);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

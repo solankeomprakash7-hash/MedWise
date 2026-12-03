@@ -1,0 +1,67 @@
+<template>
+  <style>
+    @font-face { font-family: "Chivo"; font-weight: 400; src: url("assets/fonts/chivo-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 600; src: url("assets/fonts/chivo-latin-600-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 700; src: url("assets/fonts/chivo-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 800; src: url("assets/fonts/chivo-latin-800-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo Mono"; font-weight: 500; src: url("assets/fonts/chivo-mono-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo Mono"; font-weight: 600; src: url("assets/fonts/chivo-mono-latin-600-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; font-family: "Chivo", sans-serif; color: #fff; }
+    .mono { font-family: "Chivo Mono", monospace; }
+    #ph-bezel { position: absolute; left: 290px; top: 520px; width: 500px; height: 1050px; border-radius: 66px; background: #06071a;
+      box-shadow: 0 40px 120px rgba(0,0,0,0.55), inset 0 0 0 2px rgba(255,255,255,0.10); }
+    #ph-scr { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: contain; }
+    #ph-over { position: absolute; inset: 0; pointer-events: none; }
+    #ph-dip { position: absolute; left: 304px; top: 534px; width: 472px; height: 1022px; border-radius: 52px; background: #06071a; opacity: 0; }
+    #ph-in { position: absolute; left: 280px; top: 510px; width: 520px; height: 1070px; background: #14163d; border-radius: 70px; }
+    .hd { position: absolute; left: 120px; top: 296px; width: 768px; }
+    .h1 { font-size: 60px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.02; opacity: 0; }
+    .h2 { margin-top: 12px; font-size: 34px; font-weight: 600; color: #6fe0cf; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="phone" data-width="1080" data-height="1920">
+    <div id="ph-bezel" class="clip" data-start="0" data-duration="39.285" data-track-index="1"></div>
+    <video id="ph-scr" class="clip" data-start="0" data-duration="39.285" data-track-index="2" muted playsinline src="assets/clips/screen.webm"></video>
+    <div id="ph-over" class="clip" data-start="0" data-duration="39.285" data-track-index="4" data-layout-allow-overlap><div id="ph-dip"></div><div id="ph-in"></div></div>
+    <div id="ph-texts" class="clip" data-start="0" data-duration="39.285" data-track-index="5" data-layout-allow-overlap>
+      <div id="ph-h-home" class="hd"><div class="h1">Meet MedWise ECG.</div><div class="h2">From the first P wave to the bedside.</div></div>
+      <div id="ph-h-placement" class="hd"><div class="h1">Find your level.</div><div class="h2">12 questions · about 10 minutes</div></div>
+      <div id="ph-h-learn" class="hd"><div class="h1">Four levels. 24 short units.</div><div class="h2">10–15 minutes each</div></div>
+      <div id="ph-h-lab" class="hd"><div class="h1">Watch the heart write its own ECG.</div><div class="h2">12 lab modules · live heart model</div></div>
+      <div id="ph-h-drill" class="hd"><div class="h1">Read real 12-leads.</div><div class="h2">242 reviewed ECGs · graded step by step</div></div>
+      <div id="ph-h-emergency" class="hd"><div class="h1">30 seconds per ECG.</div><div class="h2">Emergency mode</div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#ph-in', { opacity: 1, y: 0 }, { opacity: 0, y: 140, duration: 0.55, ease: 'power3.out' }, 0);
+    tl.fromTo('#ph-h-home .h1', { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, 0.05);
+    tl.fromTo('#ph-h-home .h2', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }, 0.32);
+    tl.to('#ph-h-home', { opacity: 0, y: -16, duration: 0.2, ease: 'power2.in' }, 4.125);
+    tl.fromTo('#ph-h-placement .h1', { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, 4.415);
+    tl.fromTo('#ph-h-placement .h2', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }, 4.6850000000000005);
+    tl.to('#ph-h-placement', { opacity: 0, y: -16, duration: 0.2, ease: 'power2.in' }, 10.672);
+    tl.fromTo('#ph-dip', { opacity: 0 }, { opacity: 1, duration: 0.12, ease: 'power1.in', immediateRender: false }, 4.245);
+    tl.to('#ph-dip', { opacity: 0, duration: 0.18, ease: 'power1.out' }, 4.365);
+    tl.fromTo('#ph-h-learn .h1', { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, 10.962000000000002);
+    tl.fromTo('#ph-h-learn .h2', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }, 11.232000000000001);
+    tl.to('#ph-h-learn', { opacity: 0, y: -16, duration: 0.2, ease: 'power2.in' }, 17.22);
+    tl.fromTo('#ph-dip', { opacity: 0 }, { opacity: 1, duration: 0.12, ease: 'power1.in', immediateRender: false }, 10.792);
+    tl.to('#ph-dip', { opacity: 0, duration: 0.18, ease: 'power1.out' }, 10.912);
+    tl.fromTo('#ph-h-lab .h1', { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, 17.51);
+    tl.fromTo('#ph-h-lab .h2', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }, 17.78);
+    tl.to('#ph-h-lab', { opacity: 0, y: -16, duration: 0.2, ease: 'power2.in' }, 25.95);
+    tl.fromTo('#ph-dip', { opacity: 0 }, { opacity: 1, duration: 0.12, ease: 'power1.in', immediateRender: false }, 17.34);
+    tl.to('#ph-dip', { opacity: 0, duration: 0.18, ease: 'power1.out' }, 17.46);
+    tl.fromTo('#ph-h-drill .h1', { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, 26.240000000000002);
+    tl.fromTo('#ph-h-drill .h2', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }, 26.51);
+    tl.to('#ph-h-drill', { opacity: 0, y: -16, duration: 0.2, ease: 'power2.in' }, 32.498);
+    tl.fromTo('#ph-dip', { opacity: 0 }, { opacity: 1, duration: 0.12, ease: 'power1.in', immediateRender: false }, 26.07);
+    tl.to('#ph-dip', { opacity: 0, duration: 0.18, ease: 'power1.out' }, 26.19);
+    tl.fromTo('#ph-h-emergency .h1', { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, 32.788);
+    tl.fromTo('#ph-h-emergency .h2', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }, 33.058);
+    tl.to('#ph-h-emergency', { opacity: 0, y: -16, duration: 0.2, ease: 'power2.in' }, 39.045);
+    tl.fromTo('#ph-dip', { opacity: 0 }, { opacity: 1, duration: 0.12, ease: 'power1.in', immediateRender: false }, 32.618);
+    tl.to('#ph-dip', { opacity: 0, duration: 0.18, ease: 'power1.out' }, 32.738);
+    window.__timelines["phone"] = tl;
+  </script>
+</template>

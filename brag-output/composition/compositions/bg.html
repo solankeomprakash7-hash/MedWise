@@ -1,0 +1,23 @@
+<template>
+  <style>
+    @font-face { font-family: "Chivo"; font-weight: 400; src: url("assets/fonts/chivo-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 600; src: url("assets/fonts/chivo-latin-600-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 700; src: url("assets/fonts/chivo-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 800; src: url("assets/fonts/chivo-latin-800-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo Mono"; font-weight: 500; src: url("assets/fonts/chivo-mono-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo Mono"; font-weight: 600; src: url("assets/fonts/chivo-mono-latin-600-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; font-family: "Chivo", sans-serif; color: #fff; }
+    .mono { font-family: "Chivo Mono", monospace; }
+    #root { background: radial-gradient(120% 75% at 50% 40%, #22265c 0%, #14163d 55%, #0b0c24 100%); }
+    #bg-glow { position: absolute; left: -200px; top: 300px; width: 1480px; height: 1300px; opacity: 0.8;
+      background: radial-gradient(closest-side, rgba(24, 171, 151, 0.22), rgba(24, 171, 151, 0)); }
+  </style>
+  <div id="root" data-composition-id="bg" data-width="1080" data-height="1920">
+    <div id="bg-clip" class="clip" data-start="0" data-duration="60" data-layout-ignore><div id="bg-glow"></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#bg-glow', { x: -60, y: 0 }, { x: 60, y: -80, duration: 60, ease: 'sine.inOut' }, 0);
+    window.__timelines["bg"] = tl;
+  </script>
+</template>
