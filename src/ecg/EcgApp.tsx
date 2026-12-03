@@ -19,6 +19,7 @@ import LabModule from './pages/LabModule';
 import Library from './pages/Library';
 import LibraryTopic from './pages/LibraryTopic';
 import Me from './pages/Me';
+import { pageView, progressEvents, setUser as setGaUser, track } from './lib/track';
 
 type Ctx = { p: Progress; update: (fn: (p: Progress) => Progress) => void; plan: Plan; user: User | null; go: (h: string) => void; signIn: () => void; syncNote: string };
 export const AppCtx = React.createContext<Ctx>(null as unknown as Ctx);
@@ -54,11 +55,16 @@ export default function EcgApp() {
     }
   }), []);
   React.useEffect(() => (user ? watchPlan(user.uid, setPlan) : (setPlan('free'), undefined)), [user]);
+  // Analytics: one page view per screen, plus who the learner is (role, plan), for breakdowns in the reports.
+  const routeKey = r.join('/');
+  React.useEffect(() => { pageView(r); }, [routeKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  React.useEffect(() => { setGaUser({ plan, signed_in: !!user, ...(p.role ? { role: p.role } : {}) }); }, [plan, user, p.role]);
+  React.useEffect(() => { if (user) track('login', { method: user.providerData[0]?.providerId || 'password' }); }, [user?.uid]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const timer = React.useRef<number | undefined>(undefined);
   const update = React.useCallback((fn: (p: Progress) => Progress) => {
     setP(prev => {
-      const next = fn(prev); localSave(next);
+      const next = fn(prev); localSave(next); progressEvents(prev, next);
       if (user && cloudOk.current) { clearTimeout(timer.current); timer.current = window.setTimeout(() => cloudSave(user.uid, next).catch(() => setSyncNote('Last change saved on this device only.')), 600); }
       return next;
     });

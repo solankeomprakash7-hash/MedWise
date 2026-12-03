@@ -2,6 +2,7 @@ import * as React from 'react';
 import { useApp } from '../EcgApp';
 import { auth } from '../../lib/firebase';
 import { Check, Minus, KeyRound } from 'lucide-react';
+import { track } from '../lib/track';
 import { COMPARE, FEATS, PRICE, inr, yearSave, type PaidPlan as PlanKey, type Period } from '../data/plans';
 
 type RzpFailure = { error?: { description?: string; reason?: string } };
@@ -19,6 +20,7 @@ export default function Upgrade({ code }: { code?: string }) {
   const [msg, setMsg] = React.useState('');
 
   async function buy(k: PlanKey) {
+    track('select_plan', { plan: k, period, signed_in: !!user });
     if (!user) { signIn(); return; }
     setBusy(k); setMsg('');
     try {
@@ -29,6 +31,8 @@ export default function Upgrade({ code }: { code?: string }) {
       if (!r.ok) { const e = await r.json().catch(() => ({})) as { code?: string };
         throw new Error(e.code === 'razorpay_auth' ? 'Payments are being set up. Please try again later, or write to us.' : 'Could not start the payment. Please try again.'); }
       const o = await r.json();
+      const item = { item_id: `${k}-${period}`, item_name: `${k === 'pro' ? 'Pro' : 'Student'} ${period}ly`, price: o.amount / 100 };
+      track('begin_checkout', { currency: 'INR', value: o.amount / 100, items: [item] });
       await loadCheckout();
       const rzp = new window.Razorpay!({
         key: o.keyId, order_id: o.orderId, amount: o.amount, currency: 'INR', name: 'MedWise ECG',
@@ -36,12 +40,13 @@ export default function Upgrade({ code }: { code?: string }) {
         theme: { color: '#1a1c49' },
         handler: async (resp: Record<string, string>) => {
           const v = await fetch('/.netlify/functions/ecg-verify', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${await auth.currentUser!.getIdToken()}` }, body: JSON.stringify(resp) });
+          if (v.ok) track('purchase', { currency: 'INR', value: o.amount / 100, transaction_id: o.orderId, plan: k, period });
           setMsg(v.ok ? 'Payment received. Your plan is active.' : 'Payment received but not yet confirmed. It will activate within a few minutes; contact us if it does not.');
         },
         modal: { ondismiss: () => { setBusy(null); setMsg(m => m || 'Payment cancelled. You have not been charged.'); } },
       });
       // a failed attempt (declined card, UPI timeout): Razorpay keeps the window open so they can retry
-      rzp.on('payment.failed', f => setMsg(`Payment failed: ${f.error?.description || 'please try again or use another method'}. You have not been charged.`));
+      rzp.on('payment.failed', f => (track('payment_failed', { plan: k, period, reason: f.error?.reason || '' }), setMsg(`Payment failed: ${f.error?.description || 'please try again or use another method'}. You have not been charged.`)));
       rzp.open();
     } catch (e) { setMsg((e as Error).message); }
     setBusy(null);
