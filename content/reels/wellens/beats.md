@@ -10,7 +10,7 @@
 - **Source line on screen:** "de Zwaan, Bär, Wellens. Am Heart J 1982 · ESC ACS Guidelines 2023"
 - **Lab module for CTA:** Module 9 "Ischaemia and infarction" → station "Wellens syndrome" (`wellens`), case c16
 - **Length:** 60 s
-- **ECGs used:** Lab teaching model only (`ecg-lab.html#wellens`, `#normal`, `#stemi_ant`). None of the 216 real ECGs is a Wellens tracing, so no real-ECG beat; every strip carries the "teaching model" tag.
+- **ECGs used:** Lab teaching model for the animated strips (`ecg-lab.html#wellens`, `#normal`, `#stemi_ant`), each tagged "teaching model". One real 12-lead supplied by the user (`assets/real-wellens.jpg`): deep symmetrical T inversion V2–V6 plus I and aVL, no precordial Q waves, R progression preserved, little ST elevation: Wellens type B pattern. **Source and usage rights pending; not to be published until confirmed.**
 
 ## Beats (no gap > 3 s)
 
@@ -45,7 +45,8 @@
 | 42.5 | 6 Fix | Three pills stack: Admit · Antiplatelets + anticoagulant · Early angiogram | | tick ×3 |
 | 45.0 | 6 Fix | Catheter enters road, stent opens it: green; cars flow | "Stent" | click + release |
 | 47.0 | 6 Fix | Strip: T waves slowly upright over time; glow teal | "No stress test" with ✗ | |
-| 48.5 | 6 Payoff | Compare strips: top "Looks like" (pain-free, normal vitals) vs bottom "Actually" (critical LAD) | "Looks fine · Isn't" | |
+| 48.5 | 6 Payoff | **Real ECG** (`assets/real-wellens.jpg`) slides in on ecg-paper; camera pans I → aVL → V2–V6, red band on each deep symmetrical inverted T | "Now a real one." | paper rustle |
+| 50.0 | 6 Payoff | Bracket over V2–V6, small credit line under the ECG | "Deep · symmetrical · V2–V6" | tick |
 | 51.0 | 6 Payoff | Takeaway card, big | "Pain gone + deep T inversion V2–V3 = admit." | hit |
 | 53.0 | 6 Payoff | Source line under it | "de Zwaan et al, Am Heart J 1982 · ESC ACS 2023" | |
 | 54.0 | 7 CTA | Bookmark + send icons | "Save it. Send it to the intern on nights." | tick |
@@ -72,5 +73,5 @@ Persistent: handle bottom centre; "teaching model" tag under every strip from 3.
 
 - [ ] Every number checked against a source above (esp. 12/16 and "90 %")
 - [ ] Case marked as a teaching composite in the caption
-- [ ] Model ECGs tagged; real ECGs credited (none used)
+- [ ] Model ECGs tagged; real ECG credited (source of `real-wellens.jpg`: ______; rights to use in a commercial reel: yes / no)
 - [ ] Signed off by: ______, ______
