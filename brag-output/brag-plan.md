@@ -1,30 +1,28 @@
-# /brag plan: MedWise ECG
+# /brag plan: MedWise ECG, 60 s vertical (v2: "from basics to the bedside")
 
-- **Format:** vertical 1080×1920, 30 fps, **60 s** (asked for explicitly; overrides the 15–25 s default).
-- **Tone:** `polished` with app-store feature cards: calm, exact, clinical voice (PRODUCT.md: "plain, clinical and exact … without hype").
-- **What it is:** a phone-first ECG course that takes medical students, interns and residents from the first P wave to reading emergency ECGs.
-- **For whom:** medical students, interns and residents (mainly India), studying in short sessions between duties and before exams.
-- **What sets it apart:** an animated heart model that draws its own ECG; 242 real, reviewed 12-lead ECGs graded step by step; a 30-second emergency mode.
-- **Most impressive claim (from the app's own copy):** "Watch the heart write its own ECG."
-- **Visual hook:** a real anterior STEMI 12-lead (PTB-XL, CC BY 4.0) and a 30-second countdown: "Can you read it?"
-- **Real UI shown:** home with its own opening animation, placement test answering, learning path, live ECG lab, real-ECG drill (typing the rate, choosing rhythm), emergency mode countdown. Recorded from the running app (`npm run dev`) as a guest; no personal data appears.
-- **Share caption:** see `share-copy.txt`.
-- **Identity:** ward-navy background (#1a1c49 → #0d0f2a), monitor-teal #18ab97, chart-gold #e2a946, white; Chivo / Chivo Mono (DESIGN.md). App UI stays light inside a dark phone.
-- **Music:** "Happy Beats / Business Moves Vol. 10" by Sascha Ende (ende.app, CC BY 4.0), bundled with /brag. Exactly 60.0 s, 110 BPM: bars at 0.267 + 2.1825·n s. Every cut lands on a bar line. Credit in the share copy.
-- **SFX:** Kenney (CC0), soft impacts on cuts, a tick on each countdown second, one bong on the logo.
+- **Audience:** medical students, interns, residents and doctors.
+- **Message:** you can start with zero ECG knowledge and reach bedside reading, in one app.
+- **Authenticity rules:** every claim, number and line comes from the app itself; footage is the real app, recorded live; ECGs are the lab's own model or a real, reviewed record.
+- **Format:** 1080×1920, 30 fps, 60 s, music bed (Sascha Ende, ende.app, CC BY 4.0, 110 BPM; cuts on bar lines t = 0.267 + 2.1825·n).
 
-## Storyboard (cuts on bars)
+## Storyboard
 
-| # | Time (s) | Scene | On screen |
-|---|---|---|---|
-| 1 | 0.00–4.63 | Hook | "You have 30 seconds." · real 12-lead pushes in · mono countdown 0:30→0:26 · "Can you read it?" · small dataset credit |
-| 2 | 4.63–9.00 | Reveal | Phone rises with the app's own splash (logo halves join) into Home · "Meet MedWise ECG." / "From the first P wave to the bedside." |
-| 3 | 9.00–15.55 | Placement | Placement test, an answer tapped and graded · "Find your level." / "12 questions · about 10 minutes" |
-| 4 | 15.55–22.09 | Learn | Learning path scrolls · "Four levels. 24 short units." / "10–15 minutes each" |
-| 5 | 22.09–30.82 | Lab | Live heart model + monitor (anterior STEMI) · "Watch the heart write its own ECG." / "12 lab modules · live heart model" |
-| 6 | 30.82–37.37 | Drill | Real 12-lead; rate typed, rhythm chosen · "Read real 12-leads." / "242 reviewed ECGs · graded step by step" |
-| 7 | 37.37–43.92 | Emergency | Start tapped, countdown running · "30 seconds per ECG." / "Emergency mode" |
-| 8 | 43.92–50.47 | Why it works | Four checks, one per beat, from the app's home page: Answer keys reviewed by a doctor · Works on your phone, even offline · No account needed to start · Student plan from ₹199 a month |
-| 9 | 50.47–60.00 | Outro | Logo card · "MedWise ECG" · "Read ECGs calmly and confidently." · "Start free · link in bio" · @medwisee; music ends |
+| Time (s) | Scene | On screen | Source |
+| --- | --- | --- | --- |
+| 0–6.8 | Hook | "Never read an ECG?" / "Start with one heartbeat." Two beats draw at real speed on paper scaled to 25 mm/s, 10 mm/mV; P, QRS, T labelled. "MedWise ECG takes you from here…" | Lab engine, normal lead II (`ECG.build`, 70/min) |
+| 6.8–11.2 | Promise | "…to reading this / at the bedside." Real 12-lead, tags "Anterior STEMI" · "Reperfuse now" | `ptbxl-11944`, reviewed key and teaching line in `realEcgs.json` |
+| 11.2–15.5 | Who it's for | "Tell it who you are." Home role picker scrolls: MBBS student, Intern, Resident, Physician, Other | `roles.ts`, Home page |
+| 15.5–26.5 | Level 1 · Foundations | "Name every wave. Measure every interval." / "For students and anyone starting from zero". Lab: P wave text → heart depolarising → lead II drawn step by step | `LEVELS[0]`, `ecg-lab.html#wave-P` |
+| 26.5–33.0 | Level 2 · Reading | "Read an unknown ECG in order, unaided." / "For final-year students and interns". Practice: rate, rhythm, axis on a real 12-lead | `LEVELS[1]`, `#/practice` |
+| 33.0–39.6 | Level 3 · Emergencies | "The right action in 30 seconds." / "The ECGs that kill · for interns and residents". Emergency mode with timer | `LEVELS[2]`, `#/emergency` |
+| 39.6–43.9 | Level 4 · Advanced | "Mimics, pacing and pre-excitation." / "For residents and exam aspirants". Level 4 unit list | `LEVELS[3]`, `#/learn` |
+| 43.9–50.5 | Founder | "I built MedWise ECG because I wished I'd had it when ECGs scared me." Dr Omprakash, DNB Medicine resident, founder of MedWise (text only) | `Founder.tsx`, `About.tsx` |
+| 50.5–54.8 | Inside the app | 4 levels · 24 units · 12 lab modules; 242 real ECGs, doctor-reviewed answer keys; free to start, works offline | `curriculum.ts`, `labModules.ts`, `realEcgs.json`, Home |
+| 54.8–60 | Outro | Logo, "MedWise ECG", "From basics to the bedside.", "Start free · link in bio", @medwisee | Splash tagline |
 
-Durations sum to 60.0 s.
+Poster (frame 0): the finished hook at 6.3 s, labelled heartbeat with "Never read an ECG?".
+
+## Build
+
+- `scripts/record-app.cjs` (run with the dev server up; writes `rec2/*.webm`, copy them to `work/rec2/`) records the app at 472×1022 (the phone screen size, so no scaling); `scripts/build-screen.py` (run from `brag-output/`) cuts the recordings into one transparent full-frame `composition/assets/clips/screen.webm`. (HyperFrames draws a `<video>` best at full-frame size.)
+- `composition/gen.py` writes `index.html` and `compositions/*.html`.
