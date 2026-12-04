@@ -1,5 +1,5 @@
-# Generates index.html and compositions/*.html for the MedWise ECG video (v2: "from basics to the bedside").
-# Run: python3 gen.py   Plan: ../brag-plan.md. Phone footage is pre-composited by ../work/build-screen.py.
+# Generates index.html and compositions/*.html for the MedWise ECG video (v3: "watch the heart write the ECG").
+# Run: python3 gen.py   Plan: ../brag-plan.md. Tablet footage: ../scripts/record-tablet.cjs, ../scripts/build-tablet.py.
 import os, json
 os.makedirs('compositions', exist_ok=True)
 FONTS = '''
@@ -11,8 +11,8 @@ FONTS = '''
     @font-face { font-family: "Chivo Mono"; font-weight: 600; src: url("assets/fonts/chivo-mono-latin-600-normal.woff2") format("woff2"); }
     #root { position: absolute; inset: 0; font-family: "Chivo", sans-serif; color: #fff; }'''
 B = lambda n: round(0.267 + 2.1825 * n, 3)  # bar lines of the 110 BPM track
-# scene boundaries: hook | promise | who | L1 | L2 | L3 | L4 | quote | inside | outro
-CUTS = [0, B(3), B(5), B(7), B(12), B(15), B(18), B(20), B(23), B(25), 60]
+# scene boundaries: hook | tablet (normal beat, bridge, STEMI) | real ECG | what you get | offer | outro
+CUTS = [0, B(2), B(16), B(18), B(21), B(24), 60]
 def scene(cid, css, body, js):
     return f'''<template>
   <style>{FONTS}
@@ -38,180 +38,195 @@ W('bg', '''    #root { background: radial-gradient(120% 75% at 50% 40%, #22265c 
 '''    <div id="bg-clip" class="clip" data-start="0" data-duration="60" data-layout-ignore><div id="bg-glow"></div></div>''',
 '''    tl.fromTo('#bg-glow', { x: -60, y: 0 }, { x: 60, y: -80, duration: 60, ease: 'sine.inOut' }, 0);''')
 
-# ---------- hook: one real-speed heartbeat from the lab model, on correctly scaled ECG paper (20 px = 1 mm)
-bt = json.load(open('assets/beat.json')); beat = bt['beat'] * 2; dt = bt['dt']
-MM = 20; PXMS = MM * 25 / 1000; X0, Y0, GAIN = 20, 300, MM * 10   # 25 mm/s, 10 mm/mV
-pts = [(X0 + i * dt * PXMS, Y0 - v * GAIN) for i, v in enumerate(beat)]
-path = 'M' + ' L'.join(f'{x:.1f} {y:.1f}' for x, y in pts)
-lx = lambda i: X0 + i * dt * PXMS
+# ---------- hook: the pain
 HD = CUTS[1]
-W('hook', f'''    #hk-w {{ position: absolute; inset: 0; }}
-    #hk-t1 {{ position: absolute; left: 120px; top: 300px; width: 768px; font-size: 76px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.02; }}
-    #hk-t2 {{ position: absolute; left: 120px; top: 400px; width: 768px; font-size: 52px; font-weight: 700; color: #6fe0cf; opacity: 0; }}
-    #hk-card {{ position: absolute; left: 90px; top: 560px; width: 900px; height: 460px; border-radius: 22px; overflow: hidden; opacity: 0;
-      background-color: #fff6f4; box-shadow: 0 30px 80px rgba(0,0,0,0.45);
-      background-image: linear-gradient(#eba3a3 2px, transparent 2px), linear-gradient(90deg, #eba3a3 2px, transparent 2px),
-        linear-gradient(#f6d3d1 1px, transparent 1px), linear-gradient(90deg, #f6d3d1 1px, transparent 1px);
-      background-size: {MM*5}px {MM*5}px, {MM*5}px {MM*5}px, {MM}px {MM}px, {MM}px {MM}px; background-position: 0 0, 0 0, 0 0, 0 0; }}
-    #hk-svg {{ position: absolute; left: 0; top: 0; }}
-    #hk-trace {{ fill: none; stroke: #1a1c49; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }}
-    .lb {{ position: absolute; font-family: "Chivo Mono", monospace; font-weight: 600; font-size: 40px; color: #c0392b; transform: translateX(-50%); opacity: 0; }}
-    #hk-tag {{ position: absolute; left: 120px; top: 1036px; font-family: "Chivo Mono", monospace; font-size: 28px; color: rgba(255,255,255,0.6); opacity: 0; }}
-    #hk-t3 {{ position: absolute; left: 120px; top: 1120px; width: 660px; font-size: 54px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.08; opacity: 0; }}''',
+W('hook', '''    #hk-w { position: absolute; inset: 0; }
+    #hk-ecg { position: absolute; left: 40px; top: 600px; width: 1000px; height: 497px; border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 30px 80px rgba(0,0,0,0.45); }
+    #hk-img { position: absolute; left: 10px; top: 10px; width: 980px; height: 477px; }
+    #hk-dim { position: absolute; inset: 0; background: #0d0f2a; opacity: 0.25; }
+    #hk-t1 { position: absolute; left: 120px; top: 300px; width: 768px; font-size: 68px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.02; }
+    #hk-t2 { position: absolute; left: 120px; top: 392px; width: 768px; font-size: 60px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; color: #e2a946; opacity: 0; }
+    #hk-cr { position: absolute; left: 120px; top: 1116px; font-family: "Chivo Mono", monospace; font-size: 28px; color: rgba(255,255,255,0.6); }''',
 f'''    <div id="hk-clip" class="clip" data-start="0" data-duration="{HD}" data-layout-allow-overlap><div id="hk-w">
-      <div id="hk-t1">Never read an ECG?</div>
-      <div id="hk-t2">Start with one heartbeat.</div>
-      <div id="hk-card">
-        <svg id="hk-svg" width="900" height="460" viewBox="0 0 900 460"><path id="hk-trace" pathLength="1" d="{path}" /></svg>
-        <div id="hk-lp" class="lb" style="left:{lx(bt['p']):.0f}px; top:{Y0 - beat[bt['p']]*GAIN - 70:.0f}px">P</div>
-        <div id="hk-lq" class="lb" style="left:{lx(bt['r']):.0f}px; top:{Y0 - beat[bt['r']]*GAIN - 62:.0f}px">QRS</div>
-        <div id="hk-lt" class="lb" style="left:{lx(bt['t']):.0f}px; top:{Y0 - beat[bt['t']]*GAIN - 70:.0f}px">T</div>
-      </div>
-      <div id="hk-tag">Lab heart model · lead II · 25 mm/s</div>
-      <div id="hk-t3">MedWise ECG takes you from here…</div>
+      <div id="hk-ecg"><img id="hk-img" src="assets/ptbxl-11944.webp" alt="Real 12-lead ECG" /><div id="hk-dim"></div></div>
+      <div id="hk-cr">Real ECG · PTB-XL (CC BY 4.0)</div>
+      <div id="hk-t1">Memorised the ECG?</div>
+      <div id="hk-t2">Still freeze at a real one?</div>
     </div></div>''',
-f'''    tl.fromTo('#hk-card', {{ opacity: 0, y: 40 }}, {{ opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }}, 0.5);
-{up('#hk-t2', 0.9, 20)}
-    tl.to('#hk-trace', {{ strokeDashoffset: 0, duration: {len(beat) * dt / 1000:.3f}, ease: 'none' }}, 1.25);
-    tl.fromTo('#hk-tag', {{ opacity: 0 }}, {{ opacity: 1, duration: 0.4 }}, 1.4);
-    tl.fromTo('#hk-lp', {{ opacity: 0, y: 14 }}, {{ opacity: 1, y: 0, duration: 0.3, ease: 'back.out(2)' }}, 2.7);
-    tl.fromTo('#hk-lq', {{ opacity: 0, y: 14 }}, {{ opacity: 1, y: 0, duration: 0.3, ease: 'back.out(2)' }}, 2.95);
-    tl.fromTo('#hk-lt', {{ opacity: 0, y: 14 }}, {{ opacity: 1, y: 0, duration: 0.3, ease: 'back.out(2)' }}, 3.2);
-{up('#hk-t3', 3.55, 24)}
+f'''    tl.fromTo('#hk-ecg', {{ scale: 1.0, rotation: -1.5 }}, {{ scale: 1.1, rotation: 0, duration: {HD}, ease: 'none' }}, 0);
+    tl.fromTo('#hk-dim', {{ opacity: 0.0 }}, {{ opacity: 0.45, duration: 1.2, ease: 'none' }}, 1.0);
+{up('#hk-t2', 1.0, 24)}
     tl.to('#hk-w', {{ opacity: 0, duration: 0.22, ease: 'power1.in' }}, {HD - 0.24:.3f});''')
 
-# ---------- promise: the real 12-lead, reviewed key from realEcgs.json (ptbxl-11944)
-PRD = round(CUTS[2] - CUTS[1], 3)
-W('promise', '''    #pr-w { position: absolute; inset: 0; }
-    #pr-t1 { position: absolute; left: 120px; top: 300px; width: 768px; font-size: 76px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.02; opacity: 0; }
-    #pr-t2 { position: absolute; left: 120px; top: 390px; width: 768px; font-size: 52px; font-weight: 700; color: #6fe0cf; opacity: 0; }
-    #pr-ecg { position: absolute; left: 40px; top: 540px; width: 1000px; height: 497px; border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 30px 80px rgba(0,0,0,0.45); opacity: 0; }
-    #pr-img { position: absolute; left: 10px; top: 10px; width: 980px; height: 477px; }
-    #pr-cr { position: absolute; left: 120px; top: 1054px; font-family: "Chivo Mono", monospace; font-size: 28px; color: rgba(255,255,255,0.6); opacity: 0; }
-    #pr-dx { position: absolute; left: 120px; top: 1110px; display: flex; gap: 14px; opacity: 0; }
-    #pr-dx span { padding: 12px 24px; border-radius: 999px; font-size: 36px; font-weight: 800; }
-    #pr-dx .a { background: #e0503f; color: #fff; } #pr-dx .b { background: rgba(255,255,255,0.12); color: #fff; }''',
-f'''    <div id="pr-clip" class="clip" data-start="0" data-duration="{PRD}" data-layout-allow-overlap><div id="pr-w">
-      <div id="pr-t1">…to reading this</div>
-      <div id="pr-t2">at the bedside.</div>
-      <div id="pr-ecg"><img id="pr-img" src="assets/ptbxl-11944.webp" alt="Real 12-lead ECG, anterior STEMI" /></div>
-      <div id="pr-cr">Real ECG · PTB-XL (CC BY 4.0)</div>
-      <div id="pr-dx"><span class="a">Anterior STEMI</span><span class="b">Reperfuse now</span></div>
-    </div></div>''',
-f'''{up('#pr-t1', 0.05)}
-    tl.fromTo('#pr-ecg', {{ opacity: 0, scale: 0.94 }}, {{ opacity: 1, scale: 1, duration: 0.5, ease: 'power3.out' }}, 0.15);
-    tl.fromTo('#pr-ecg', {{ scale: 1 }}, {{ scale: 1.05, duration: {PRD - 0.7:.2f}, ease: 'none', immediateRender: false }}, 0.65);
-    tl.fromTo('#pr-cr', {{ opacity: 0 }}, {{ opacity: 1, duration: 0.4 }}, 0.5);
-{up('#pr-t2', 0.6, 20)}
-    tl.fromTo('#pr-dx', {{ opacity: 0, scale: 0.9 }}, {{ opacity: 1, scale: 1, duration: 0.35, ease: 'back.out(1.8)' }}, 2.0);
-    tl.to('#pr-w', {{ opacity: 0, duration: 0.22 }}, {PRD - 0.24:.3f});''')
-
-# ---------- phone: one pre-composited full-frame video (assets/clips/screen.webm) + headlines
-segs = [('who', "WHO IT'S FOR", 'Tell it who you are.', 'Student, intern, resident or physician: it suggests where to start.'),
-        ('l1', 'LEVEL 1 OF 4 · FOUNDATIONS', 'Name every wave. Measure every interval.', 'For students and anyone starting from zero'),
-        ('l2', 'LEVEL 2 OF 4 · READING', 'Read an unknown ECG in order, unaided.', 'For final-year students and interns'),
-        ('l3', 'LEVEL 3 OF 4 · EMERGENCIES', 'The right action in 30 seconds.', 'The ECGs that kill · for interns and residents'),
-        ('l4', 'LEVEL 4 OF 4 · ADVANCED', 'Mimics, pacing and <span style="white-space: nowrap">pre-excitation.</span>', 'For residents and exam aspirants')]
-P0 = CUTS[2]; PD = round(CUTS[7] - P0, 3)
-heads, js = [], []
-for i, (n, chip, h1, h2) in enumerate(segs):
-    a = round(CUTS[2 + i] - P0, 3); b = round(CUTS[3 + i] - P0, 3)
-    heads.append(f'      <div id="ph-h-{n}" class="hd"><div class="ch">{chip}</div><div class="h1">{h1}</div><div class="h2">{h2}</div></div>')
-    js.append(f"    tl.fromTo('#ph-h-{n} .ch', {{ opacity: 0, x: -20 }}, {{ opacity: 1, x: 0, duration: 0.35, ease: 'power3.out' }}, {a + 0.05:.3f});")
-    js.append(f"    tl.fromTo('#ph-h-{n} .h1', {{ opacity: 0, y: 30 }}, {{ opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }}, {a + 0.2:.3f});")
-    js.append(f"    tl.fromTo('#ph-h-{n} .h2', {{ opacity: 0, y: 18 }}, {{ opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }}, {a + 0.5:.3f});")
-    js.append(f"    tl.fromTo('#ph-rail .s{i}', {{ opacity: 0.18 }}, {{ opacity: 1, duration: 0.3, immediateRender: false }}, {a + 0.05:.3f});" if i else '')
-    if i < len(segs) - 1: js.append(f"    tl.to('#ph-h-{n}', {{ opacity: 0, y: -14, duration: 0.2, ease: 'power2.in' }}, {b - 0.24:.3f});")
-    if i: js.append(f"    tl.fromTo('#ph-dip', {{ opacity: 0 }}, {{ opacity: 1, duration: 0.12, ease: 'power1.in', immediateRender: false }}, {a - 0.12:.3f});\n    tl.to('#ph-dip', {{ opacity: 0, duration: 0.18, ease: 'power1.out' }}, {a:.3f});")
-W('phone', '''    #ph-bezel { position: absolute; left: 290px; top: 540px; width: 500px; height: 1050px; border-radius: 66px; background: #06071a;
+# ---------- tablet: one pre-composited full-frame video (assets/clips/tablet.webm), captions timed to the lab's phase log
+T0 = CUTS[1]; TD = round(CUTS[2] - T0, 3)
+L = lambda v: round(v - T0, 3)   # video time -> scene time
+# phase times in video seconds (from work/rec-tab/lab.json: normal beat recording + 2.297 s, STEMI beat + 3.157 s)
+NP, NAV, NQRS, NST, NT, NEND = 9.607, 11.397, 12.477, 14.507, 16.847, 20.25
+SQRS, SINJ, ST_, SEND = 27.887, 29.887, 33.317, CUTS[2]
+caps = [  # (start, end, tag, text)  in video seconds
+    (T0, NP - 0.15, '', 'Nobody showed you where the waves come from.'),
+    (NP - 0.15, NAV, 'P', 'The atria depolarise'), (NAV, NQRS, 'PR', 'AV delay'), (NQRS, NST, 'QRS', 'Ventricles depolarise'),
+    (NST, NT, 'ST', 'Plateau: no current flows'), (NT, NEND, 'T', 'Ventricles recover'),
+    (NEND, B(11), '', 'Understand normal once…'), (B(11), SINJ, '', '…and abnormal explains itself.'),
+    (SINJ, ST_, 'ST', 'Rises: current of injury'), (ST_, SEND, 'T', 'Hyperacute')]
+chips = [(T0, B(4), 'MEDWISE ECG LAB · ON A TABLET'), (B(4), B(10), 'NORMAL BEAT · LEAD II · 20× SLOWER'), (B(10), B(12), 'SAME HEART · NOW INJURE THE FRONT WALL'), (B(12), SEND, 'ANTERIOR STEMI · LEAD V2 · 20× SLOWER')]
+pills_n = [('P', NP - 0.15), ('PR', NAV), ('QRS', NQRS), ('ST', NST), ('T', NT)]
+pills_s = [('QRS', SQRS), ('ST ↑', SINJ), ('T', ST_)]
+ch_html = '\n'.join(f'      <div id="tb-c{i}" class="chip">{t}</div>' for i, (a, b, t) in enumerate(chips))
+cap_html = '\n'.join(f'      <div id="tb-k{i}" class="cap">' + (f'<span class="tag">{g}</span>' if g else '') + f'<span>{t}</span></div>' for i, (a, b, g, t) in enumerate(caps))
+pn_html = '<div id="tb-pn" class="pills">' + ''.join(f'<span id="tb-pn{i}">{t}</span>' for i, (t, a) in enumerate(pills_n)) + '</div>'
+ps_html = '<div id="tb-ps" class="pills">' + ''.join(f'<span id="tb-ps{i}">{t}</span>' for i, (t, a) in enumerate(pills_s)) + '<em>dashed = normal beat</em></div>'
+js = []
+for i, (a, b, t) in enumerate(chips):
+    js.append(f"    tl.fromTo('#tb-c{i}', {{ opacity: 0, x: -16 }}, {{ opacity: 1, x: 0, duration: 0.3, ease: 'power3.out' }}, {L(a) + 0.05:.3f});")
+    if b < SEND: js.append(f"    tl.to('#tb-c{i}', {{ opacity: 0, duration: 0.15 }}, {L(b) - 0.15:.3f});")
+for i, (a, b, g, t) in enumerate(caps):
+    js.append(f"    tl.fromTo('#tb-k{i}', {{ opacity: 0, y: 22 }}, {{ opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }}, {max(0.1, L(a)):.3f});")
+    if b < SEND: js.append(f"    tl.to('#tb-k{i}', {{ opacity: 0, y: -12, duration: 0.14, ease: 'power2.in' }}, {L(b) - 0.14:.3f});")
+js.append(f"    tl.fromTo('#tb-pn', {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, {L(B(4)):.3f});")
+for i, (t, a) in enumerate(pills_n):
+    js.append(f"    tl.fromTo('#tb-pn{i}', {{ backgroundColor: 'rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.45)', scale: 1 }}, {{ backgroundColor: '#18ab97', color: '#0d0f2a', scale: 1.08, duration: 0.25, ease: 'back.out(2)', immediateRender: false }}, {L(a):.3f});")
+js.append(f"    tl.to('#tb-pn', {{ opacity: 0, duration: 0.2 }}, {L(NEND):.3f});")
+js.append(f"    tl.fromTo('#tb-ps', {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, {L(B(12)):.3f});")
+for i, (t, a) in enumerate(pills_s):
+    col, fg = ('#e0503f', '#fff') if 'ST' in t else ('#18ab97', '#0d0f2a')
+    js.append(f"    tl.fromTo('#tb-ps{i}', {{ backgroundColor: 'rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.45)', scale: 1 }}, {{ backgroundColor: '{col}', color: '{fg}', scale: 1.08, duration: 0.25, ease: 'back.out(2)', immediateRender: false }}, {L(a):.3f});")
+# bridge: dim the tablet while the text carries the turn; dip at the STEMI cut
+js.append(f"    tl.to('#tb-shade', {{ opacity: 0.55, duration: 0.4 }}, {L(NEND):.3f});\n    tl.to('#tb-shade', {{ opacity: 0, duration: 0.35 }}, {L(B(11)):.3f});")
+W('tablet', '''    #tb-bezel { position: absolute; left: 156px; top: 560px; width: 768px; height: 1084px; border-radius: 44px; background: #06071a;
       box-shadow: 0 40px 120px rgba(0,0,0,0.55), inset 0 0 0 2px rgba(255,255,255,0.10); }
-    #ph-scr { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: contain; }
-    #ph-over { position: absolute; inset: 0; }
-    #ph-dip { position: absolute; left: 304px; top: 554px; width: 472px; height: 1022px; border-radius: 52px; background: #06071a; opacity: 0; }
-    #ph-in { position: absolute; left: 280px; top: 530px; width: 520px; height: 1070px; background: #14163d; border-radius: 70px; }
-    #ph-rail { position: absolute; left: 810px; top: 300px; display: flex; flex-direction: column; gap: 10px; }
-    #ph-rail div { width: 10px; height: 40px; border-radius: 6px; background: #18ab97; opacity: 0; }
-    .hd { position: absolute; left: 120px; top: 296px; width: 680px; }
-    .ch { font-family: "Chivo Mono", monospace; font-weight: 600; font-size: 28px; color: #e2a946; letter-spacing: 0.04em; opacity: 0; }
-    .h1 { margin-top: 12px; font-size: 52px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.05; opacity: 0; }
-    .h2 { margin-top: 10px; font-size: 30px; font-weight: 600; color: #6fe0cf; line-height: 1.2; opacity: 0; }''',
-f'''    <div id="ph-bezel" class="clip" data-start="0" data-duration="{PD}" data-track-index="1"></div>
-    <video id="ph-scr" class="clip" data-start="0" data-duration="{PD}" data-track-index="2" muted playsinline src="assets/clips/screen.webm"></video>
-    <div id="ph-over" class="clip" data-start="0" data-duration="{PD}" data-track-index="4" data-layout-allow-overlap><div id="ph-dip"></div><div id="ph-in"></div></div>
-    <div id="ph-texts" class="clip" data-start="0" data-duration="{PD}" data-track-index="5" data-layout-allow-overlap>
-{chr(10).join(heads)}
-      <div id="ph-rail"><div class="s1"></div><div class="s2"></div><div class="s3"></div><div class="s4"></div></div>
+    #tb-scr { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: contain; }
+    #tb-shade { position: absolute; left: 180px; top: 584px; width: 720px; height: 1036px; border-radius: 28px; background: #0d0f2a; opacity: 0; }
+    #tb-in { position: absolute; left: 140px; top: 540px; width: 800px; height: 1124px; background: #14163d; border-radius: 50px; }
+    .chip { position: absolute; left: 120px; top: 296px; font-family: "Chivo Mono", monospace; font-weight: 600; font-size: 28px; color: #e2a946; letter-spacing: 0.04em; opacity: 0; }
+    .cap { position: absolute; left: 120px; top: 340px; width: 768px; display: flex; align-items: baseline; gap: 22px; font-size: 54px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.05; opacity: 0; }
+    .cap .tag { flex: none; font-family: "Chivo Mono", monospace; font-weight: 600; color: #6fe0cf; }
+    .pills { position: absolute; left: 120px; top: 476px; display: flex; gap: 12px; align-items: center; opacity: 0; }
+    .pills span { padding: 6px 20px; border-radius: 999px; font-family: "Chivo Mono", monospace; font-weight: 600; font-size: 30px; background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.45); }
+    .pills em { margin-left: 10px; font-style: normal; font-size: 28px; font-weight: 600; color: #c7cbdb; }''',
+f'''    <div id="tb-bz" class="clip" data-start="0" data-duration="{TD}" data-track-index="1"><div id="tb-bezel"></div></div>
+    <video id="tb-scr" class="clip" data-start="0" data-duration="{TD}" data-track-index="2" muted playsinline src="assets/clips/tablet.webm"></video>
+    <div id="tb-over" class="clip" data-start="0" data-duration="{TD}" data-track-index="4" data-layout-allow-overlap><div id="tb-shade"></div><div id="tb-in"></div></div>
+    <div id="tb-texts" class="clip" data-start="0" data-duration="{TD}" data-track-index="5" data-layout-allow-overlap>
+{ch_html}
+{cap_html}
+      {pn_html}
+      {ps_html}
     </div>''',
-"    tl.fromTo('#ph-in', { opacity: 1, y: 0 }, { opacity: 0, y: 140, duration: 0.55, ease: 'power3.out' }, 0);\n" + '\n'.join(j for j in js if j)
- + f"\n    tl.to('#ph-texts, #ph-bezel, #ph-scr', {{ opacity: 0, duration: 0.22 }}, {PD - 0.24:.3f});")
+"    tl.fromTo('#tb-in', { opacity: 1, y: 0 }, { opacity: 0, y: 160, duration: 0.6, ease: 'power3.out' }, 0);\n" + '\n'.join(js)
+ + f"\n    tl.to('#tb-texts, #tb-bz, #tb-scr', {{ opacity: 0, duration: 0.22 }}, {TD - 0.24:.3f});")
 
-# ---------- quote: the founder's own line from the Home page (src/ecg/components/Founder.tsx), text only
-QD = round(CUTS[8] - CUTS[7], 3)
-lines = ['I built MedWise ECG', 'because I wished', "I'd had it when", 'ECGs scared me.']
-W('quote', '''    #qu-w { position: absolute; inset: 0; transform-origin: 120px 600px; }
-    #qu-m { position: absolute; left: 124px; top: 330px; font-size: 170px; font-weight: 800; color: #e2a946; line-height: 1; opacity: 0; }
-    .ql { position: absolute; left: 120px; width: 768px; font-size: 70px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; opacity: 0; }
-    #qu-by { position: absolute; left: 120px; top: 900px; width: 660px; font-size: 36px; font-weight: 700; color: #6fe0cf; line-height: 1.25; opacity: 0; }
-    #qu-by span { display: block; font-weight: 600; font-size: 30px; color: #c7cbdb; }''',
-f'''    <div id="qu-clip" class="clip" data-start="0" data-duration="{QD}" data-layout-allow-overlap><div id="qu-w">
-      <div id="qu-m">“</div>
-{chr(10).join(f'      <div id="qu-l{i}" class="ql" style="top:{480 + i * 80}px">{t}</div>' for i, t in enumerate(lines))}
-      <div id="qu-by">Dr Omprakash<span>DNB Medicine resident, founder of MedWise</span></div>
+# ---------- real: the same STEMI on a real patient (ptbxl-11944, reviewed key: anterior STEMI, reperfuse now)
+RD = round(CUTS[3] - CUTS[2], 3)
+W('real', '''    #re-w { position: absolute; inset: 0; }
+    #re-t1 { position: absolute; left: 120px; top: 300px; width: 768px; font-size: 70px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.04; opacity: 0; }
+    #re-ecg { position: absolute; left: 40px; top: 540px; width: 1000px; height: 497px; border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 30px 80px rgba(0,0,0,0.45); opacity: 0; }
+    #re-img { position: absolute; left: 10px; top: 10px; width: 980px; height: 477px; }
+    .hl { position: absolute; border: 5px solid #e0503f; background: rgba(224, 80, 63, 0.10); border-radius: 10px; opacity: 0; }
+    #re-cr { position: absolute; left: 120px; top: 1054px; font-family: "Chivo Mono", monospace; font-size: 28px; color: rgba(255,255,255,0.6); opacity: 0; }
+    #re-dx { position: absolute; left: 120px; top: 1110px; display: flex; gap: 14px; opacity: 0; }
+    #re-dx span { padding: 12px 24px; border-radius: 999px; font-size: 36px; font-weight: 800; }
+    #re-dx .a { background: #e0503f; color: #fff; } #re-dx .b { background: rgba(255,255,255,0.12); color: #fff; }''',
+f'''    <div id="re-clip" class="clip" data-start="0" data-duration="{RD}" data-layout-allow-overlap><div id="re-w">
+      <div id="re-t1">Then you spot it on a real patient.</div>
+      <div id="re-ecg"><img id="re-img" src="assets/ptbxl-11944.webp" alt="Real 12-lead ECG, anterior STEMI" />
+        <div id="re-h1" class="hl" style="left: 498px; top: 6px; width: 248px; height: 362px;"></div>
+        <div id="re-h2" class="hl" style="left: 744px; top: 6px; width: 250px; height: 124px;"></div></div>
+      <div id="re-cr">Real ECG · PTB-XL (CC BY 4.0)</div>
+      <div id="re-dx"><span class="a">Anterior STEMI</span><span class="b">Reperfuse now</span></div>
     </div></div>''',
-f'''    tl.fromTo('#qu-m', {{ opacity: 0, y: 30 }}, {{ opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }}, 0.05);
-{chr(10).join(up(f'#qu-l{i}', round(0.25 + i * 0.55, 2), 24) for i in range(4))}
-{up('#qu-by', 2.7, 16)}
-    tl.fromTo('#qu-w', {{ scale: 1 }}, {{ scale: 1.03, duration: {QD:.2f}, ease: 'none', immediateRender: false }}, 0);
-    tl.to('#qu-w', {{ opacity: 0, duration: 0.22 }}, {QD - 0.24:.3f});''')
+f'''{up('#re-t1', 0.05)}
+    tl.fromTo('#re-ecg', {{ opacity: 0, scale: 0.94 }}, {{ opacity: 1, scale: 1, duration: 0.5, ease: 'power3.out' }}, 0.15);
+    tl.fromTo('#re-ecg', {{ scale: 1 }}, {{ scale: 1.04, duration: {RD - 0.7:.2f}, ease: 'none', immediateRender: false }}, 0.65);
+    tl.fromTo('#re-cr', {{ opacity: 0 }}, {{ opacity: 1, duration: 0.4 }}, 0.5);
+    tl.fromTo('.hl', {{ opacity: 0, scale: 1.08 }}, {{ opacity: 1, scale: 1, duration: 0.35, ease: 'power3.out', stagger: 0.15 }}, 1.0);
+    tl.fromTo('#re-dx', {{ opacity: 0, scale: 0.9 }}, {{ opacity: 1, scale: 1, duration: 0.35, ease: 'back.out(1.8)' }}, 1.6);
+    tl.to('#re-w', {{ opacity: 0, duration: 0.22 }}, {RD - 0.24:.3f});''')
 
-# ---------- inside: numbers from the app's own data
-ID = round(CUTS[9] - CUTS[8], 3)
-rows = ['4 levels · 24 units · 12 lab modules', '242 real ECGs, doctor-reviewed answer keys', 'Free to start. Works offline on your phone.']
-W('inside', '''    #in-w { position: absolute; inset: 0; }
-    #in-h { position: absolute; left: 120px; top: 320px; width: 768px; font-size: 66px; font-weight: 800; letter-spacing: -0.03em; opacity: 0; }
-    .row { position: absolute; left: 120px; width: 660px; display: flex; align-items: center; gap: 24px; font-size: 40px; font-weight: 700; line-height: 1.15; opacity: 0; }
-    .row svg { flex: none; }''',
-f'''    <div id="in-clip" class="clip" data-start="0" data-duration="{ID}" data-layout-allow-overlap><div id="in-w">
-      <div id="in-h">Inside the app</div>
-{chr(10).join(f'      <div id="in-r{i}" class="row" style="top:{480 + i * 170}px"><svg width="60" height="60" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#18ab97"/><path d="M6.5 12.5 L10.5 16.5 L17.5 8.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{t}</span></div>' for i, t in enumerate(rows))}
+# ---------- path: what you get (curriculum.ts LEVELS, realEcgs.json, labModules.ts)
+PD = round(CUTS[4] - CUTS[3], 3)
+lv = [('1', 'Foundations', 'Every wave and interval'), ('2', 'Reading', 'Any ECG, in order, unaided'),
+      ('3', 'Emergencies', 'The right action in 30 seconds'), ('4', 'Advanced', 'Mimics, pacing, pre-excitation')]
+W('path', '''    #pa-w { position: absolute; inset: 0; transform-origin: 120px 300px; }
+    #pa-h { position: absolute; left: 120px; top: 300px; width: 768px; font-size: 62px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.04; opacity: 0; }
+    .lv { position: absolute; left: 120px; width: 700px; display: flex; gap: 26px; align-items: center; opacity: 0; }
+    .lv b { flex: none; width: 76px; height: 76px; border-radius: 20px; background: #18ab97; color: #0d0f2a; font-size: 42px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .lv div { font-size: 44px; font-weight: 800; line-height: 1.1; }
+    .lv div span { display: block; font-size: 32px; font-weight: 600; color: #c7cbdb; }
+    #pa-f { position: absolute; left: 120px; top: 1100px; width: 660px; font-family: "Chivo Mono", monospace; font-weight: 600; font-size: 30px; color: #e2a946; line-height: 1.4; opacity: 0; }''',
+f'''    <div id="pa-clip" class="clip" data-start="0" data-duration="{PD}" data-layout-allow-overlap><div id="pa-w">
+      <div id="pa-h">From your first P wave to the bedside.</div>
+{chr(10).join(f'      <div id="pa-l{i}" class="lv" style="top:{490 + i * 150}px"><b>{n}</b><div>{a}<span>{b}</span></div></div>' for i, (n, a, b) in enumerate(lv))}
+      <div id="pa-f">242 real ECGs · 12 lab modules<br />18 clinical cases</div>
     </div></div>''',
-f'''{up('#in-h', 0.05)}
-{chr(10).join(f"    tl.fromTo('#in-r{i}', {{ opacity: 0, x: -40 }}, {{ opacity: 1, x: 0, duration: 0.4, ease: 'power3.out' }}, {0.35 + i * 0.3:.2f});" for i in range(3))}
-    tl.to('#in-w', {{ opacity: 0, duration: 0.22 }}, {ID - 0.24:.3f});''')
+f'''{up('#pa-h', 0.05)}
+{chr(10).join(f"    tl.fromTo('#pa-l{i}', {{ opacity: 0, x: -40 }}, {{ opacity: 1, x: 0, duration: 0.4, ease: 'power3.out' }}, {0.4 + i * 0.3:.2f});" for i in range(4))}
+{up('#pa-f', 1.8, 16)}
+    tl.fromTo('#pa-w', {{ scale: 1 }}, {{ scale: 1.035, duration: {PD - 1.6:.2f}, ease: 'none', immediateRender: false }}, 1.3);
+    tl.to('#pa-w', {{ opacity: 0, duration: 0.22 }}, {PD - 0.24:.3f});''')
+
+# ---------- offer: real plans and prices (src/ecg/data/plans.ts)
+OFD = round(CUTS[5] - CUTS[4], 3)
+plans = [('FREE', '₹0', 'The animated heart · lab modules 1–2 · placement test'),
+         ('STUDENT', '₹199/mo', 'All of Levels 1–2 · unlimited real ECGs'),
+         ('PRO', '₹299/mo', 'Levels 3–4 · all 12 lab modules · 18 cases')]
+W('offer', '''    #of-w { position: absolute; inset: 0; }
+    #of-h { position: absolute; left: 120px; top: 300px; width: 768px; font-size: 64px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.04; opacity: 0; }
+    .pl { position: absolute; left: 120px; width: 660px; padding: 22px 28px; border-radius: 24px; background: rgba(255,255,255,0.07); opacity: 0; }
+    .pl.hi { background: rgba(24,171,151,0.18); box-shadow: inset 0 0 0 3px #18ab97; }
+    .pl .r { display: flex; justify-content: space-between; align-items: baseline; }
+    .pl .n { font-family: "Chivo Mono", monospace; font-weight: 600; font-size: 30px; color: #e2a946; }
+    .pl .p { font-size: 50px; font-weight: 800; }
+    .pl .d { margin-top: 6px; font-size: 30px; font-weight: 600; color: #c7cbdb; line-height: 1.25; }
+    #of-y { position: absolute; left: 120px; top: 1150px; width: 660px; font-size: 30px; font-weight: 600; color: #c7cbdb; opacity: 0; }''',
+f'''    <div id="of-clip" class="clip" data-start="0" data-duration="{OFD}" data-layout-allow-overlap><div id="of-w">
+      <div id="of-h">Start free.<br />Pay when it clicks.</div>
+{chr(10).join(f'      <div id="of-p{i}" class="pl{" hi" if i == 1 else ""}" style="top:{470 + i * 215}px"><div class="r"><span class="n">{n}</span><span class="p">{p}</span></div><div class="d">{d}</div></div>' for i, (n, p, d) in enumerate(plans))}
+      <div id="of-y">Yearly: ₹1,499 Student · ₹1,999 Pro</div>
+    </div></div>''',
+f'''{up('#of-h', 0.05)}
+{chr(10).join(f"    tl.fromTo('#of-p{i}', {{ opacity: 0, y: 30 }}, {{ opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }}, {0.45 + i * 0.3:.2f});" for i in range(3))}
+    tl.fromTo('#of-p1', {{ scale: 1 }}, {{ scale: 1.03, duration: 0.5, ease: 'sine.inOut', yoyo: true, repeat: 3, immediateRender: false }}, 2.2);
+{up('#of-y', 1.6, 12)}
+    tl.to('#of-w', {{ opacity: 0, duration: 0.22 }}, {OFD - 0.24:.3f});''')
 
 # ---------- outro
-OD = round(60 - CUTS[9], 3)
+OD = round(60 - CUTS[5], 3)
 W('outro', '''    #ou-w { position: absolute; inset: 0; transform-origin: 120px 700px; }
     #ou-logo { position: absolute; left: 120px; top: 340px; width: 400px; height: 300px; border-radius: 36px; background: #fff;
       display: flex; align-items: center; justify-content: center; box-shadow: 0 30px 90px rgba(0,0,0,0.45); }
     #ou-logo img { width: 290px; height: auto; }
     #ou-t { position: absolute; left: 120px; top: 690px; width: 760px; font-size: 88px; font-weight: 800; letter-spacing: -0.035em; }
-    #ou-s { position: absolute; left: 120px; top: 810px; width: 560px; font-size: 44px; font-weight: 700; color: #6fe0cf; line-height: 1.2; }
-    #ou-cta { position: absolute; left: 120px; top: 980px; }
+    #ou-s { position: absolute; left: 120px; top: 810px; width: 600px; font-size: 44px; font-weight: 700; color: #6fe0cf; line-height: 1.2; }
+    #ou-cta { position: absolute; left: 120px; top: 950px; }
     #ou-cta span { display: inline-block; padding: 18px 36px; border-radius: 999px; background: #18ab97; font-size: 40px; font-weight: 800; color: #0d0f2a; }
-    #ou-h { position: absolute; left: 120px; top: 1120px; font-family: "Chivo Mono", monospace; font-weight: 600; font-size: 38px; color: #e2a946; }''',
+    #ou-h { position: absolute; left: 120px; top: 1056px; font-family: "Chivo Mono", monospace; font-weight: 600; font-size: 34px; color: #e2a946; }
+    #ou-by { position: absolute; left: 120px; top: 1108px; width: 660px; font-size: 30px; font-weight: 600; color: #c7cbdb; }''',
 f'''    <div id="ou-clip" class="clip" data-start="0" data-duration="{OD}" data-layout-allow-overlap><div id="ou-w">
       <div id="ou-logo"><img src="assets/logo-full.png" alt="MedWise" /></div>
       <div id="ou-t">MedWise ECG</div>
-      <div id="ou-s">From basics to the bedside.</div>
-      <div id="ou-cta"><span>Start free · link in bio</span></div>
+      <div id="ou-s">Watch the heart write the ECG.</div>
+      <div id="ou-cta"><span>Try the heart free · link in bio</span></div>
       <div id="ou-h">@medwisee</div>
+      <div id="ou-by">Built by Dr Omprakash, DNB Medicine resident</div>
     </div></div>''',
 f'''    tl.fromTo('#ou-logo', {{ opacity: 0, scale: 0.86 }}, {{ opacity: 1, scale: 1, duration: 0.6, ease: 'back.out(1.5)' }}, 0.1);
 {up('#ou-t', 0.5)}
 {up('#ou-s', 0.9, 24)}
     tl.fromTo('#ou-cta', {{ opacity: 0, scale: 0.9 }}, {{ opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(1.8)' }}, 1.5);
     tl.fromTo('#ou-h', {{ opacity: 0 }}, {{ opacity: 1, duration: 0.4 }}, 1.9);
-    tl.fromTo('#ou-w', {{ scale: 1 }}, {{ scale: 1.04, duration: {OD - 2.3:.2f}, ease: 'none', immediateRender: false }}, 2.3);
-    tl.fromTo('#ou-cta span', {{ scale: 1 }}, {{ scale: 1.06, duration: 0.55, ease: 'sine.inOut', yoyo: true, repeat: 3, immediateRender: false }}, 2.4);''')
+    tl.fromTo('#ou-by', {{ opacity: 0 }}, {{ opacity: 1, duration: 0.4 }}, 2.3);
+    tl.fromTo('#ou-w', {{ scale: 1 }}, {{ scale: 1.04, duration: {OD - 2.7:.2f}, ease: 'none', immediateRender: false }}, 2.7);
+    tl.fromTo('#ou-cta span', {{ scale: 1 }}, {{ scale: 1.06, duration: 0.55, ease: 'sine.inOut', yoyo: true, repeat: 3, immediateRender: false }}, 2.8);''')
 
 # ---------- index
-hosts = [('bg', 0, 60, 0), ('hook', 0, CUTS[1], 1), ('promise', CUTS[1], PRD, 1), ('phone', CUTS[2], PD, 1),
-         ('quote', CUTS[7], QD, 1), ('inside', CUTS[8], ID, 1), ('outro', CUTS[9], OD, 1)]
+hosts = [('bg', 0, 60, 0), ('hook', 0, HD, 1), ('tablet', T0, TD, 1), ('real', CUTS[2], RD, 1), ('path', CUTS[3], PD, 1), ('offer', CUTS[4], OFD, 1), ('outro', CUTS[5], OD, 1)]
 host_html = '\n'.join(f'      <div id="{h}" data-composition-id="{h}" data-composition-src="compositions/{h}.html" data-start="{a}" data-duration="{d}" data-track-index="{t}" data-track-kind="graphics" data-width="1080" data-height="1920"></div>' for h, a, d, t in hosts)
 IMP = ['impactSoft_medium_001', 'impactSoft_medium_004', 'impactSoft_medium_002']
-sfx = [(c, IMP[i % 3], 0.4) for i, c in enumerate(CUTS[1:10])]
-sfx += [(t, 'click2', 0.35) for t in (2.7, 2.95, 3.2)] + [(round(CUTS[8] + 0.35 + i * 0.3, 3), 'click2', 0.3) for i in range(3)] + [(round(CUTS[9] + 0.12, 3), 'bong_001', 0.5)]
+sfx = [(c, IMP[i % 3], 0.4) for i, c in enumerate(CUTS[1:6] + [B(12)])]
+sfx += [(round(a, 3), 'click2', 0.3) for t, a in pills_n + pills_s]
+sfx += [(round(CUTS[3] + 0.4 + i * 0.3, 3), 'click2', 0.25) for i in range(4)] + [(round(CUTS[5] + 0.12, 3), 'bong_001', 0.5)]
 sfx.sort()
 DUR = {'bong_001': 0.11, 'click2': 0.05, 'impactSoft_medium_001': 0.17, 'impactSoft_medium_002': 0.13, 'impactSoft_medium_004': 0.14}
 aud = ['      <audio id="music" class="clip" src="assets/audio/music.mp3" data-start="0" data-duration="60" data-volume="0.85" data-fade-out="1.5" data-track-index="10"></audio>']
@@ -229,7 +244,7 @@ open('index.html', 'w').write(f'''<!doctype html>
     </style>
   </head>
   <body>
-    <!-- MedWise ECG, 60 s vertical: from basics to the bedside. Plan: ../brag-plan.md. Regenerate with: python3 gen.py -->
+    <!-- MedWise ECG, 60 s vertical: watch the heart write the ECG. Plan: ../brag-plan.md. Regenerate with: python3 gen.py -->
     <div id="root" data-composition-id="main" data-start="0" data-duration="60" data-width="1080" data-height="1920">
 {host_html}
 {chr(10).join(aud)}

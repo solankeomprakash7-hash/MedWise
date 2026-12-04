@@ -1,0 +1,40 @@
+<template>
+  <style>
+    @font-face { font-family: "Chivo"; font-weight: 400; src: url("assets/fonts/chivo-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 600; src: url("assets/fonts/chivo-latin-600-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 700; src: url("assets/fonts/chivo-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 800; src: url("assets/fonts/chivo-latin-800-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo Mono"; font-weight: 500; src: url("assets/fonts/chivo-mono-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo Mono"; font-weight: 600; src: url("assets/fonts/chivo-mono-latin-600-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; font-family: "Chivo", sans-serif; color: #fff; }
+    #pa-w { position: absolute; inset: 0; transform-origin: 120px 300px; }
+    #pa-h { position: absolute; left: 120px; top: 300px; width: 768px; font-size: 62px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.04; opacity: 0; }
+    .lv { position: absolute; left: 120px; width: 700px; display: flex; gap: 26px; align-items: center; opacity: 0; }
+    .lv b { flex: none; width: 76px; height: 76px; border-radius: 20px; background: #18ab97; color: #0d0f2a; font-size: 42px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .lv div { font-size: 44px; font-weight: 800; line-height: 1.1; }
+    .lv div span { display: block; font-size: 32px; font-weight: 600; color: #c7cbdb; }
+    #pa-f { position: absolute; left: 120px; top: 1100px; width: 660px; font-family: "Chivo Mono", monospace; font-weight: 600; font-size: 30px; color: #e2a946; line-height: 1.4; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="path" data-width="1080" data-height="1920">
+    <div id="pa-clip" class="clip" data-start="0" data-duration="6.548" data-layout-allow-overlap><div id="pa-w">
+      <div id="pa-h">From your first P wave to the bedside.</div>
+      <div id="pa-l0" class="lv" style="top:490px"><b>1</b><div>Foundations<span>Every wave and interval</span></div></div>
+      <div id="pa-l1" class="lv" style="top:640px"><b>2</b><div>Reading<span>Any ECG, in order, unaided</span></div></div>
+      <div id="pa-l2" class="lv" style="top:790px"><b>3</b><div>Emergencies<span>The right action in 30 seconds</span></div></div>
+      <div id="pa-l3" class="lv" style="top:940px"><b>4</b><div>Advanced<span>Mimics, pacing, pre-excitation</span></div></div>
+      <div id="pa-f">242 real ECGs · 12 lab modules<br />18 clinical cases</div>
+    </div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#pa-h', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, 0.05);
+    tl.fromTo('#pa-l0', { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.4, ease: 'power3.out' }, 0.40);
+    tl.fromTo('#pa-l1', { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.4, ease: 'power3.out' }, 0.70);
+    tl.fromTo('#pa-l2', { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.4, ease: 'power3.out' }, 1.00);
+    tl.fromTo('#pa-l3', { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.4, ease: 'power3.out' }, 1.30);
+    tl.fromTo('#pa-f', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, 1.8);
+    tl.fromTo('#pa-w', { scale: 1 }, { scale: 1.035, duration: 4.95, ease: 'none', immediateRender: false }, 1.3);
+    tl.to('#pa-w', { opacity: 0, duration: 0.22 }, 6.308);
+    window.__timelines["path"] = tl;
+  </script>
+</template>

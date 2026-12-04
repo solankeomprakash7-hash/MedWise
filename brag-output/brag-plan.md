@@ -1,28 +1,28 @@
-# /brag plan: MedWise ECG, 60 s vertical (v2: "from basics to the bedside")
+# /brag plan: MedWise ECG, 60 s vertical (v3: "watch the heart write the ECG")
 
 - **Audience:** medical students, interns, residents and doctors.
-- **Message:** you can start with zero ECG knowledge and reach bedside reading, in one app.
-- **Authenticity rules:** every claim, number and line comes from the app itself; footage is the real app, recorded live; ECGs are the lab's own model or a real, reviewed record.
+- **Job of the video:** make them want it. Show the one thing textbooks can't: the heart and the ECG forming at the same moment, so normal makes sense, and then abnormal explains itself.
+- **Authenticity rules:** all footage is the real ECG Lab, recorded live on an iPad-portrait viewport (820×1180); captions are timed to the lab's own phase log; numbers and prices come from the app's data files.
 - **Format:** 1080×1920, 30 fps, 60 s, music bed (Sascha Ende, ende.app, CC BY 4.0, 110 BPM; cuts on bar lines t = 0.267 + 2.1825·n).
 
 ## Storyboard
 
 | Time (s) | Scene | On screen | Source |
 | --- | --- | --- | --- |
-| 0–6.8 | Hook | "Never read an ECG?" / "Start with one heartbeat." Two beats draw at real speed on paper scaled to 25 mm/s, 10 mm/mV; P, QRS, T labelled. "MedWise ECG takes you from here…" | Lab engine, normal lead II (`ECG.build`, 70/min) |
-| 6.8–11.2 | Promise | "…to reading this / at the bedside." Real 12-lead, tags "Anterior STEMI" · "Reperfuse now" | `ptbxl-11944`, reviewed key and teaching line in `realEcgs.json` |
-| 11.2–15.5 | Who it's for | "Tell it who you are." Home role picker scrolls: MBBS student, Intern, Resident, Physician, Other | `roles.ts`, Home page |
-| 15.5–26.5 | Level 1 · Foundations | "Name every wave. Measure every interval." / "For students and anyone starting from zero". Lab: P wave text → heart depolarising → lead II drawn step by step | `LEVELS[0]`, `ecg-lab.html#wave-P` |
-| 26.5–33.0 | Level 2 · Reading | "Read an unknown ECG in order, unaided." / "For final-year students and interns". Practice: rate, rhythm, axis on a real 12-lead | `LEVELS[1]`, `#/practice` |
-| 33.0–39.6 | Level 3 · Emergencies | "The right action in 30 seconds." / "The ECGs that kill · for interns and residents". Emergency mode with timer | `LEVELS[2]`, `#/emergency` |
-| 39.6–43.9 | Level 4 · Advanced | "Mimics, pacing and pre-excitation." / "For residents and exam aspirants". Level 4 unit list | `LEVELS[3]`, `#/learn` |
-| 43.9–50.5 | Founder | "I built MedWise ECG because I wished I'd had it when ECGs scared me." Dr Omprakash, DNB Medicine resident, founder of MedWise (text only) | `Founder.tsx`, `About.tsx` |
-| 50.5–54.8 | Inside the app | 4 levels · 24 units · 12 lab modules; 242 real ECGs, doctor-reviewed answer keys; free to start, works offline | `curriculum.ts`, `labModules.ts`, `realEcgs.json`, Home |
-| 54.8–60 | Outro | Logo, "MedWise ECG", "From basics to the bedside.", "Start free · link in bio", @medwisee | Splash tagline |
+| 0–4.6 | Hook (the pain) | "Memorised the ECG?" / "Still freeze at a real one?" over a dimming real 12-lead | `ptbxl-11944` |
+| 4.6–9.3 | Tablet arrives | "Nobody showed you where the waves come from." Lab scrolls to the wave studio | `ecg-lab.html#wave-P` |
+| 9.3–20.3 | Normal beat, lead II, 0.05× (20× slower) | Heart, phase card and trace together. Pills P · PR · QRS · ST · T light as each forms; captions: atria depolarise, AV delay, ventricles depolarise, plateau: no current flows, ventricles recover | Wave studio, phase log in `work/rec-tab/lab.json` |
+| 20.3–26.5 | Bridge | "Understand normal once…" / "…and abnormal explains itself." The tablet switches to Anterior STEMI, lead V2 | Wave studio `stemi` demo |
+| 26.5–35.2 | STEMI beat, V2, 0.05× | "ST rises: current of injury", "T: hyperacute"; "dashed = normal beat" | Wave studio card: "V2 records ST elevation" |
+| 35.2–39.6 | Real patient | "Then you spot it on a real patient." V1–V4 boxed; "Anterior STEMI · Reperfuse now" | `realEcgs.json` reviewed key |
+| 39.6–46.1 | What you get | "From your first P wave to the bedside." Levels 1–4 with outcomes; 242 real ECGs · 12 lab modules · 18 clinical cases | `curriculum.ts`, `labModules.ts`, `plans.ts` |
+| 46.1–52.6 | Offer | "Start free. Pay when it clicks." Free ₹0 (animated heart, lab modules 1–2, placement test); Student ₹199/mo (all of Levels 1–2, unlimited real ECGs); Pro ₹299/mo (Levels 3–4, all 12 modules, 18 cases); yearly ₹1,499 / ₹1,999 | `plans.ts` |
+| 52.6–60 | Outro | Logo, "Watch the heart write the ECG.", "Try the heart free · link in bio", @medwisee, "Built by Dr Omprakash, DNB Medicine resident" | |
 
-Poster (frame 0): the finished hook at 6.3 s, labelled heartbeat with "Never read an ECG?".
+Poster (frame 0): 31.8 s, the STEMI beat with "ST Rises: current of injury".
 
 ## Build
 
-- `scripts/record-app.cjs` (run with the dev server up; writes `rec2/*.webm`, copy them to `work/rec2/`) records the app at 472×1022 (the phone screen size, so no scaling); `scripts/build-screen.py` (run from `brag-output/`) cuts the recordings into one transparent full-frame `composition/assets/clips/screen.webm`. (HyperFrames draws a `<video>` best at full-frame size.)
-- `composition/gen.py` writes `index.html` and `compositions/*.html`.
+1. `node scripts/record-tablet.cjs work/rec-tab` with `npm run dev` running: records `lab.webm` and the phase log `lab.json`.
+2. `python3 scripts/build-tablet.py` (from `brag-output/`): cuts it into the transparent full-frame `composition/assets/clips/tablet.webm`. If you re-record, update the two offsets there and the phase times in `gen.py` from the new `lab.json`.
+3. `cd composition && python3 gen.py && npx hyperframes check && npx hyperframes render -o ../work/render.mp4`.

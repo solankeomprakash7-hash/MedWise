@@ -1,0 +1,90 @@
+<template>
+  <style>
+    @font-face { font-family: "Chivo"; font-weight: 400; src: url("assets/fonts/chivo-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 600; src: url("assets/fonts/chivo-latin-600-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 700; src: url("assets/fonts/chivo-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 800; src: url("assets/fonts/chivo-latin-800-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo Mono"; font-weight: 500; src: url("assets/fonts/chivo-mono-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo Mono"; font-weight: 600; src: url("assets/fonts/chivo-mono-latin-600-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; font-family: "Chivo", sans-serif; color: #fff; }
+    #tb-bezel { position: absolute; left: 156px; top: 560px; width: 768px; height: 1084px; border-radius: 44px; background: #06071a;
+      box-shadow: 0 40px 120px rgba(0,0,0,0.55), inset 0 0 0 2px rgba(255,255,255,0.10); }
+    #tb-scr { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: contain; }
+    #tb-shade { position: absolute; left: 180px; top: 584px; width: 720px; height: 1036px; border-radius: 28px; background: #0d0f2a; opacity: 0; }
+    #tb-in { position: absolute; left: 140px; top: 540px; width: 800px; height: 1124px; background: #14163d; border-radius: 50px; }
+    .chip { position: absolute; left: 120px; top: 296px; font-family: "Chivo Mono", monospace; font-weight: 600; font-size: 28px; color: #e2a946; letter-spacing: 0.04em; opacity: 0; }
+    .cap { position: absolute; left: 120px; top: 340px; width: 768px; display: flex; align-items: baseline; gap: 22px; font-size: 54px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.05; opacity: 0; }
+    .cap .tag { flex: none; font-family: "Chivo Mono", monospace; font-weight: 600; color: #6fe0cf; }
+    .pills { position: absolute; left: 120px; top: 476px; display: flex; gap: 12px; align-items: center; opacity: 0; }
+    .pills span { padding: 6px 20px; border-radius: 999px; font-family: "Chivo Mono", monospace; font-weight: 600; font-size: 30px; background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.45); }
+    .pills em { margin-left: 10px; font-style: normal; font-size: 28px; font-weight: 600; color: #c7cbdb; }
+  </style>
+  <div id="root" data-composition-id="tablet" data-width="1080" data-height="1920">
+    <div id="tb-bz" class="clip" data-start="0" data-duration="30.555" data-track-index="1"><div id="tb-bezel"></div></div>
+    <video id="tb-scr" class="clip" data-start="0" data-duration="30.555" data-track-index="2" muted playsinline src="assets/clips/tablet.webm"></video>
+    <div id="tb-over" class="clip" data-start="0" data-duration="30.555" data-track-index="4" data-layout-allow-overlap><div id="tb-shade"></div><div id="tb-in"></div></div>
+    <div id="tb-texts" class="clip" data-start="0" data-duration="30.555" data-track-index="5" data-layout-allow-overlap>
+      <div id="tb-c0" class="chip">MEDWISE ECG LAB · ON A TABLET</div>
+      <div id="tb-c1" class="chip">NORMAL BEAT · LEAD II · 20× SLOWER</div>
+      <div id="tb-c2" class="chip">SAME HEART · NOW INJURE THE FRONT WALL</div>
+      <div id="tb-c3" class="chip">ANTERIOR STEMI · LEAD V2 · 20× SLOWER</div>
+      <div id="tb-k0" class="cap"><span>Nobody showed you where the waves come from.</span></div>
+      <div id="tb-k1" class="cap"><span class="tag">P</span><span>The atria depolarise</span></div>
+      <div id="tb-k2" class="cap"><span class="tag">PR</span><span>AV delay</span></div>
+      <div id="tb-k3" class="cap"><span class="tag">QRS</span><span>Ventricles depolarise</span></div>
+      <div id="tb-k4" class="cap"><span class="tag">ST</span><span>Plateau: no current flows</span></div>
+      <div id="tb-k5" class="cap"><span class="tag">T</span><span>Ventricles recover</span></div>
+      <div id="tb-k6" class="cap"><span>Understand normal once…</span></div>
+      <div id="tb-k7" class="cap"><span>…and abnormal explains itself.</span></div>
+      <div id="tb-k8" class="cap"><span class="tag">ST</span><span>Rises: current of injury</span></div>
+      <div id="tb-k9" class="cap"><span class="tag">T</span><span>Hyperacute</span></div>
+      <div id="tb-pn" class="pills"><span id="tb-pn0">P</span><span id="tb-pn1">PR</span><span id="tb-pn2">QRS</span><span id="tb-pn3">ST</span><span id="tb-pn4">T</span></div>
+      <div id="tb-ps" class="pills"><span id="tb-ps0">QRS</span><span id="tb-ps1">ST ↑</span><span id="tb-ps2">T</span><em>dashed = normal beat</em></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#tb-in', { opacity: 1, y: 0 }, { opacity: 0, y: 160, duration: 0.6, ease: 'power3.out' }, 0);
+    tl.fromTo('#tb-c0', { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.3, ease: 'power3.out' }, 0.050);
+    tl.to('#tb-c0', { opacity: 0, duration: 0.15 }, 4.215);
+    tl.fromTo('#tb-c1', { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.3, ease: 'power3.out' }, 4.415);
+    tl.to('#tb-c1', { opacity: 0, duration: 0.15 }, 17.310);
+    tl.fromTo('#tb-c2', { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.3, ease: 'power3.out' }, 17.510);
+    tl.to('#tb-c2', { opacity: 0, duration: 0.15 }, 21.675);
+    tl.fromTo('#tb-c3', { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.3, ease: 'power3.out' }, 21.875);
+    tl.fromTo('#tb-k0', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, 0.100);
+    tl.to('#tb-k0', { opacity: 0, y: -12, duration: 0.14, ease: 'power2.in' }, 4.685);
+    tl.fromTo('#tb-k1', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, 4.825);
+    tl.to('#tb-k1', { opacity: 0, y: -12, duration: 0.14, ease: 'power2.in' }, 6.625);
+    tl.fromTo('#tb-k2', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, 6.765);
+    tl.to('#tb-k2', { opacity: 0, y: -12, duration: 0.14, ease: 'power2.in' }, 7.705);
+    tl.fromTo('#tb-k3', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, 7.845);
+    tl.to('#tb-k3', { opacity: 0, y: -12, duration: 0.14, ease: 'power2.in' }, 9.735);
+    tl.fromTo('#tb-k4', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, 9.875);
+    tl.to('#tb-k4', { opacity: 0, y: -12, duration: 0.14, ease: 'power2.in' }, 12.075);
+    tl.fromTo('#tb-k5', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, 12.215);
+    tl.to('#tb-k5', { opacity: 0, y: -12, duration: 0.14, ease: 'power2.in' }, 15.478);
+    tl.fromTo('#tb-k6', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, 15.618);
+    tl.to('#tb-k6', { opacity: 0, y: -12, duration: 0.14, ease: 'power2.in' }, 19.502);
+    tl.fromTo('#tb-k7', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, 19.642);
+    tl.to('#tb-k7', { opacity: 0, y: -12, duration: 0.14, ease: 'power2.in' }, 25.115);
+    tl.fromTo('#tb-k8', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, 25.255);
+    tl.to('#tb-k8', { opacity: 0, y: -12, duration: 0.14, ease: 'power2.in' }, 28.545);
+    tl.fromTo('#tb-k9', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, 28.685);
+    tl.fromTo('#tb-pn', { opacity: 0 }, { opacity: 1, duration: 0.3 }, 4.365);
+    tl.fromTo('#tb-pn0', { backgroundColor: 'rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.45)', scale: 1 }, { backgroundColor: '#18ab97', color: '#0d0f2a', scale: 1.08, duration: 0.25, ease: 'back.out(2)', immediateRender: false }, 4.825);
+    tl.fromTo('#tb-pn1', { backgroundColor: 'rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.45)', scale: 1 }, { backgroundColor: '#18ab97', color: '#0d0f2a', scale: 1.08, duration: 0.25, ease: 'back.out(2)', immediateRender: false }, 6.765);
+    tl.fromTo('#tb-pn2', { backgroundColor: 'rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.45)', scale: 1 }, { backgroundColor: '#18ab97', color: '#0d0f2a', scale: 1.08, duration: 0.25, ease: 'back.out(2)', immediateRender: false }, 7.845);
+    tl.fromTo('#tb-pn3', { backgroundColor: 'rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.45)', scale: 1 }, { backgroundColor: '#18ab97', color: '#0d0f2a', scale: 1.08, duration: 0.25, ease: 'back.out(2)', immediateRender: false }, 9.875);
+    tl.fromTo('#tb-pn4', { backgroundColor: 'rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.45)', scale: 1 }, { backgroundColor: '#18ab97', color: '#0d0f2a', scale: 1.08, duration: 0.25, ease: 'back.out(2)', immediateRender: false }, 12.215);
+    tl.to('#tb-pn', { opacity: 0, duration: 0.2 }, 15.618);
+    tl.fromTo('#tb-ps', { opacity: 0 }, { opacity: 1, duration: 0.3 }, 21.825);
+    tl.fromTo('#tb-ps0', { backgroundColor: 'rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.45)', scale: 1 }, { backgroundColor: '#18ab97', color: '#0d0f2a', scale: 1.08, duration: 0.25, ease: 'back.out(2)', immediateRender: false }, 23.255);
+    tl.fromTo('#tb-ps1', { backgroundColor: 'rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.45)', scale: 1 }, { backgroundColor: '#e0503f', color: '#fff', scale: 1.08, duration: 0.25, ease: 'back.out(2)', immediateRender: false }, 25.255);
+    tl.fromTo('#tb-ps2', { backgroundColor: 'rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.45)', scale: 1 }, { backgroundColor: '#18ab97', color: '#0d0f2a', scale: 1.08, duration: 0.25, ease: 'back.out(2)', immediateRender: false }, 28.685);
+    tl.to('#tb-shade', { opacity: 0.55, duration: 0.4 }, 15.618);
+    tl.to('#tb-shade', { opacity: 0, duration: 0.35 }, 19.642);
+    tl.to('#tb-texts, #tb-bz, #tb-scr', { opacity: 0, duration: 0.22 }, 30.315);
+    window.__timelines["tablet"] = tl;
+  </script>
+</template>

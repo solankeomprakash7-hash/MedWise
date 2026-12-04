@@ -12,18 +12,20 @@
       display: flex; align-items: center; justify-content: center; box-shadow: 0 30px 90px rgba(0,0,0,0.45); }
     #ou-logo img { width: 290px; height: auto; }
     #ou-t { position: absolute; left: 120px; top: 690px; width: 760px; font-size: 88px; font-weight: 800; letter-spacing: -0.035em; }
-    #ou-s { position: absolute; left: 120px; top: 810px; width: 560px; font-size: 44px; font-weight: 700; color: #6fe0cf; line-height: 1.2; }
-    #ou-cta { position: absolute; left: 120px; top: 980px; }
+    #ou-s { position: absolute; left: 120px; top: 810px; width: 600px; font-size: 44px; font-weight: 700; color: #6fe0cf; line-height: 1.2; }
+    #ou-cta { position: absolute; left: 120px; top: 950px; }
     #ou-cta span { display: inline-block; padding: 18px 36px; border-radius: 999px; background: #18ab97; font-size: 40px; font-weight: 800; color: #0d0f2a; }
-    #ou-h { position: absolute; left: 120px; top: 1120px; font-family: "Chivo Mono", monospace; font-weight: 600; font-size: 38px; color: #e2a946; }
+    #ou-h { position: absolute; left: 120px; top: 1056px; font-family: "Chivo Mono", monospace; font-weight: 600; font-size: 34px; color: #e2a946; }
+    #ou-by { position: absolute; left: 120px; top: 1108px; width: 660px; font-size: 30px; font-weight: 600; color: #c7cbdb; }
   </style>
   <div id="root" data-composition-id="outro" data-width="1080" data-height="1920">
-    <div id="ou-clip" class="clip" data-start="0" data-duration="5.17" data-layout-allow-overlap><div id="ou-w">
+    <div id="ou-clip" class="clip" data-start="0" data-duration="7.353" data-layout-allow-overlap><div id="ou-w">
       <div id="ou-logo"><img src="assets/logo-full.png" alt="MedWise" /></div>
       <div id="ou-t">MedWise ECG</div>
-      <div id="ou-s">From basics to the bedside.</div>
-      <div id="ou-cta"><span>Start free · link in bio</span></div>
+      <div id="ou-s">Watch the heart write the ECG.</div>
+      <div id="ou-cta"><span>Try the heart free · link in bio</span></div>
       <div id="ou-h">@medwisee</div>
+      <div id="ou-by">Built by Dr Omprakash, DNB Medicine resident</div>
     </div></div>
   </div>
   <script>
@@ -33,8 +35,9 @@
     tl.fromTo('#ou-s', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, 0.9);
     tl.fromTo('#ou-cta', { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(1.8)' }, 1.5);
     tl.fromTo('#ou-h', { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.9);
-    tl.fromTo('#ou-w', { scale: 1 }, { scale: 1.04, duration: 2.87, ease: 'none', immediateRender: false }, 2.3);
-    tl.fromTo('#ou-cta span', { scale: 1 }, { scale: 1.06, duration: 0.55, ease: 'sine.inOut', yoyo: true, repeat: 3, immediateRender: false }, 2.4);
+    tl.fromTo('#ou-by', { opacity: 0 }, { opacity: 1, duration: 0.4 }, 2.3);
+    tl.fromTo('#ou-w', { scale: 1 }, { scale: 1.04, duration: 4.65, ease: 'none', immediateRender: false }, 2.7);
+    tl.fromTo('#ou-cta span', { scale: 1 }, { scale: 1.06, duration: 0.55, ease: 'sine.inOut', yoyo: true, repeat: 3, immediateRender: false }, 2.8);
     window.__timelines["outro"] = tl;
   </script>
 </template>
