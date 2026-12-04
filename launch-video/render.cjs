@@ -2,15 +2,18 @@
 const { chromium } = require('playwright');
 const { spawn } = require('child_process');
 const path = require('path');
+const FAST = process.env.FAST === '1';
 (async () => {
   const [out, audio, from = 0, to = 1434] = process.argv.slice(2);
   const b = await chromium.launch();
-  const pg = await b.newPage({ viewport: { width: 720, height: 1280 }, deviceScaleFactor: 1.5 });
+  const pg = await b.newPage({ viewport: { width: 720, height: 1280 }, deviceScaleFactor: FAST ? 1 : 1.5 });
+  if (FAST) await pg.addInitScript(() => { window.__PR = 1; });
   await pg.goto('http://127.0.0.1:8123/index.html');
   pg.on('pageerror', e => console.log('ERR', e.message)); await pg.evaluate(() => window.ready);
   // warm every screen into the cache
   const args = ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', '30', '-i', '-'];
   if (audio) args.push('-ss', String(from / 30), '-i', audio, '-map', '0:v', '-map', '1:a', '-c:a', 'aac', '-b:a', '192k', '-shortest');
+  if (FAST) args.push('-vf', 'scale=1080:1920:flags=lanczos');
   args.push('-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out);
   const ff = spawn('ffmpeg', args, { stdio: ['pipe', 'inherit', 'inherit'] });
   for (let n = +from; n < +to; n++) {

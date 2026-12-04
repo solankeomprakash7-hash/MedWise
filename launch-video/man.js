@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
 
 export const DROP = 36.70, FLAT = 34.9, LOOKUP = [35.15, 36.35];
-const W = 720, H = 1280, PR = 1.5;
+const W = 720, H = 1280, PR = window.__PR || 1.5;  // render.cjs FAST=1 draws at 1x and upscales
 const canvas = document.getElementById('gl');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(PR); renderer.setSize(W, H, false);
