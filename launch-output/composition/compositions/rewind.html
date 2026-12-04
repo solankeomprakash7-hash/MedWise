@@ -1,0 +1,35 @@
+<template>
+  <style>
+    @font-face { font-family: "Chivo"; font-weight: 400; src: url("assets/fonts/chivo-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 600; src: url("assets/fonts/chivo-latin-600-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 700; src: url("assets/fonts/chivo-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 800; src: url("assets/fonts/chivo-latin-800-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo Mono"; font-weight: 500; src: url("assets/fonts/chivo-mono-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo Mono"; font-weight: 600; src: url("assets/fonts/chivo-mono-latin-600-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; font-family: "Chivo", sans-serif; color: #fff; }
+    .mono { font-family: "Chivo Mono", monospace; }
+    #rw-w { position: absolute; inset: 0; }
+    #rw-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #rw-tag { position: absolute; left: 120px; top: 110px; font-size: 30px; font-weight: 600; letter-spacing: 0.12em; color: #e2a946; }
+    #rw-dot { position: absolute; left: 146px; top: 526px; width: 28px; height: 28px; border-radius: 50%; background: #18ab97; box-shadow: 0 0 40px #18ab97; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="rewind" data-width="1920" data-height="1080">
+    <div id="rw-clip" class="clip" data-start="0" data-duration="3.941" data-layout-allow-overlap><div id="rw-w">
+      <div id="rw-tag" class="mono">◀◀ REWIND</div>
+      <svg id="rw-svg" viewBox="0 0 1920 1080"><line x1="160" y1="540" x2="1760" y2="540" stroke="rgba(255,255,255,0.18)" stroke-width="3" />
+        <polyline id="rw-line" points="160,540 200,540 215,522 230,540 255,540 262,552 272,390 282,580 290,540 325,540 355,502 385,540 420,540 460,540 500,540 515,522 530,540 555,540 562,552 572,390 582,580 590,540 625,540 655,502 685,540 720,540 760,540 800,540 815,522 830,540 855,540 862,552 872,390 882,580 890,540 925,540 955,502 985,540 1020,540 1060,540 1100,540 1115,522 1130,540 1155,540 1162,552 1172,390 1182,580 1190,540 1225,540 1255,502 1285,540 1320,540 1360,540 1400,540 1415,522 1430,540 1455,540 1462,552 1472,390 1482,580 1490,540 1525,540 1555,502 1585,540 1620,540 1660,540 1700,540 1715,522 1730,540 1755,540 1762,552 1772,390 1782,580 1790,540 1825,540 1855,502 1885,540 1920,540 1760,540" fill="none" stroke="#6fe0cf" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4476" stroke-dashoffset="0" /></svg>
+      <div id="rw-dot"></div>
+    </div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#rw-w', { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0);
+    tl.fromTo('#rw-line', { attr: { 'stroke-dashoffset': 0 } }, { attr: { 'stroke-dashoffset': 4476 }, duration: 2.2, ease: 'power2.in' }, 0.35);
+    tl.fromTo('#rw-tag', { opacity: 0 }, { opacity: 1, duration: 0.25 }, 0.2);
+    tl.to('#rw-tag', { opacity: 0.3, duration: 0.25, yoyo: true, repeat: 3 }, 0.5);
+    tl.fromTo('#rw-dot', { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'back.out(2)' }, 2.941);
+    tl.to('#rw-dot', { scale: 1.5, duration: 0.3, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 3.341);
+    tl.to('#rw-w', { opacity: 0, duration: 0.25, ease: 'power1.in' }, 3.691);
+    window.__timelines["rewind"] = tl;
+  </script>
+</template>

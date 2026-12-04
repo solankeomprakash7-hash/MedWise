@@ -1,0 +1,43 @@
+<template>
+  <style>
+    @font-face { font-family: "Chivo"; font-weight: 400; src: url("assets/fonts/chivo-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 600; src: url("assets/fonts/chivo-latin-600-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 700; src: url("assets/fonts/chivo-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 800; src: url("assets/fonts/chivo-latin-800-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo Mono"; font-weight: 500; src: url("assets/fonts/chivo-mono-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo Mono"; font-weight: 600; src: url("assets/fonts/chivo-mono-latin-600-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; font-family: "Chivo", sans-serif; color: #fff; }
+    .mono { font-family: "Chivo Mono", monospace; }
+    #rt-ecg { position: absolute; left: 260px; top: 150px; width: 1400px; height: 696px; border-radius: 31px; overflow: hidden; background: #fff; box-shadow: 0 40px 110px rgba(0,0,0,0.55); }
+    #rt-img { position: absolute; left: 14px; top: 14px; width: 1372px; height: 668px; }
+    #rt-cr { position: absolute; left: 260px; top: 860px; font-size: 28px; color: rgba(255,255,255,0.55); }
+    #rt-w { position: absolute; inset: 0; }
+    #rt-clock { position: absolute; left: 120px; top: 58px; font-size: 44px; font-weight: 600; color: #e0503f; }
+    #rt-clock span { font-size: 28px; margin-left: 10px; color: rgba(255,255,255,0.6); }
+    .hl { position: absolute; border: 6px solid #e0503f; background: rgba(224, 80, 63, 0.10); border-radius: 12px; opacity: 0; }
+    #rt-cr { display: none; }
+    #rt-dx { position: absolute; left: 260px; top: 886px; display: flex; gap: 16px; opacity: 0; }
+    #rt-dx span { padding: 14px 30px; border-radius: 999px; font-size: 42px; font-weight: 800; }
+    #rt-dx .a { background: #e0503f; color: #fff; } #rt-dx .b { background: rgba(255,255,255,0.14); color: #fff; }
+    #rt-src { position: absolute; left: 1100px; top: 860px; width: 560px; text-align: right; font-size: 28px; color: rgba(255,255,255,0.5); }
+  </style>
+  <div id="root" data-composition-id="ret" data-width="1920" data-height="1080">
+    <div id="rt-clip" class="clip" data-start="0" data-duration="13.839" data-layout-allow-overlap><div id="rt-w">
+      <div id="rt-clock" class="mono">03:07<span>AM</span></div>
+      <div id="rt-ecg"><img id="rt-img" src="assets/ptbxl-11944.webp" alt="Real 12-lead ECG, anterior STEMI" /><div id="rt-h0" class="hl" style="left:697px;top:8px;width:347px;height:507px;"></div><div id="rt-h1" class="hl" style="left:1042px;top:8px;width:350px;height:174px;"></div></div>
+      <div id="rt-src" class="mono">Real ECG · PTB-XL (CC BY 4.0)</div>
+      <div id="rt-dx"><span class="a">Anterior STEMI</span><span class="b">Reperfuse now</span></div>
+    </div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#rt-clock', { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.05);
+    tl.fromTo('#rt-ecg', { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 0.7, ease: 'power3.out' }, 0.1);
+    tl.fromTo('#rt-ecg', { scale: 1 }, { scale: 1.03, duration: 12.84, ease: 'none', immediateRender: false }, 0.8);
+    tl.fromTo('#rt-src', { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.6);
+    tl.fromTo('.hl', { opacity: 0, scale: 1.1 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'power3.out', stagger: 0.2 }, 4.917);
+    tl.fromTo('#rt-dx', { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(1.8)' }, 8.913);
+    tl.to('#rt-w', { opacity: 0, duration: 0.3, ease: 'power1.in' }, 13.539);
+    window.__timelines["ret"] = tl;
+  </script>
+</template>

@@ -1,0 +1,267 @@
+{
+ "marks": {
+  "scroll": 3.37,
+  "normal": 10.46,
+  "stemi": 34.55
+ },
+ "rects": {
+  "normal": {
+   "#stFigF": [
+    31,
+    16,
+    419,
+    430
+   ],
+   "#stFigX": [
+    429,
+    16,
+    789,
+    430
+   ],
+   "#stTrace": [
+    32,
+    891,
+    788,
+    1161
+   ],
+   "#stNow": [
+    31,
+    491,
+    789,
+    743
+   ]
+  },
+  "stemi": {
+   "#stFigF": [
+    31,
+    16,
+    419,
+    430
+   ],
+   "#stFigX": [
+    429,
+    16,
+    789,
+    430
+   ],
+   "#stTrace": [
+    32,
+    891,
+    788,
+    1161
+   ],
+   "#stNow": [
+    31,
+    491,
+    789,
+    743
+   ]
+  }
+ },
+ "phases": [
+  {
+   "t": 12.27,
+   "badge": "Depolarisation",
+   "wave": "P",
+   "label": "Right atrium depolarises"
+  },
+  {
+   "t": 14.11,
+   "badge": "Depolarisation",
+   "wave": "P",
+   "label": "Left atrium depolarises"
+  },
+  {
+   "t": 15.82,
+   "badge": "At rest",
+   "wave": null,
+   "label": "Electrical diastole (TP segment)"
+  },
+  {
+   "t": 16.14,
+   "badge": "Conduction",
+   "wave": null,
+   "label": "AV node delays the impulse"
+  },
+  {
+   "t": 18.76,
+   "badge": "Conduction",
+   "wave": null,
+   "label": "His bundle and bundle branches"
+  },
+  {
+   "t": 19.87,
+   "badge": "Depolarisation",
+   "wave": "QRS",
+   "label": "Septum depolarises, left to right"
+  },
+  {
+   "t": 20.44,
+   "badge": "Depolarisation",
+   "wave": "QRS",
+   "label": "Apex and anterior walls depolarise"
+  },
+  {
+   "t": 21.26,
+   "badge": "Depolarisation",
+   "wave": "QRS",
+   "label": "Left ventricular free wall depolarises"
+  },
+  {
+   "t": 22.62,
+   "badge": "Repolarisation",
+   "wave": null,
+   "label": "Atria repolarise (hidden)"
+  },
+  {
+   "t": 22.69,
+   "badge": "Depolarisation",
+   "wave": "QRS",
+   "label": "Basal walls depolarise last"
+  },
+  {
+   "t": 23.41,
+   "badge": "Repolarisation",
+   "wave": null,
+   "label": "Atria repolarise (hidden)"
+  },
+  {
+   "t": 23.44,
+   "badge": "Plateau",
+   "wave": "ST",
+   "label": "Plateau: the ST segment"
+  },
+  {
+   "t": 25.61,
+   "badge": "Repolarisation",
+   "wave": "T",
+   "label": "Ventricles repolarise"
+  },
+  {
+   "t": 28.34,
+   "badge": "At rest",
+   "wave": null,
+   "label": "Electrical diastole (TP segment)"
+  },
+  {
+   "t": 28.46,
+   "badge": "Repolarisation",
+   "wave": "U",
+   "label": "Late repolarisation: U wave"
+  },
+  {
+   "t": 29.71,
+   "badge": "At rest",
+   "wave": null,
+   "label": "Electrical diastole (TP segment)"
+  },
+  {
+   "t": 33.05,
+   "badge": "Conduction",
+   "wave": null,
+   "label": "SA node fires"
+  },
+  {
+   "t": 34.72,
+   "badge": "Depolarisation",
+   "wave": "P",
+   "label": "Right atrium depolarises"
+  },
+  {
+   "t": 35.09,
+   "badge": "Depolarisation",
+   "wave": "P",
+   "label": "Left atrium depolarises"
+  },
+  {
+   "t": 35.46,
+   "badge": "At rest",
+   "wave": null,
+   "label": "Electrical diastole (TP segment)"
+  },
+  {
+   "t": 35.49,
+   "badge": "Conduction",
+   "wave": null,
+   "label": "AV node delays the impulse"
+  },
+  {
+   "t": 35.82,
+   "badge": "Conduction",
+   "wave": null,
+   "label": "His bundle and bundle branches"
+  },
+  {
+   "t": 35.96,
+   "badge": "Depolarisation",
+   "wave": "QRS",
+   "label": "Septum depolarises, left to right"
+  },
+  {
+   "t": 36.11,
+   "badge": "Depolarisation",
+   "wave": "QRS",
+   "label": "Apex and anterior walls depolarise"
+  },
+  {
+   "t": 36.31,
+   "badge": "Depolarisation",
+   "wave": "QRS",
+   "label": "Left ventricular free wall depolarises"
+  },
+  {
+   "t": 36.64,
+   "badge": "Repolarisation",
+   "wave": null,
+   "label": "Atria repolarise (hidden)"
+  },
+  {
+   "t": 36.66,
+   "badge": "Depolarisation",
+   "wave": "QRS",
+   "label": "Basal walls depolarise last"
+  },
+  {
+   "t": 36.84,
+   "badge": "Injury current",
+   "wave": "ST",
+   "label": "Current of injury"
+  },
+  {
+   "t": 36.86,
+   "badge": "Plateau",
+   "wave": "ST",
+   "label": "Plateau, except in the injured zone"
+  },
+  {
+   "t": 36.91,
+   "badge": "Injury current",
+   "wave": "ST",
+   "label": "Current of injury"
+  },
+  {
+   "t": 39.44,
+   "badge": "Repolarisation",
+   "wave": "T",
+   "label": "Hyperacute repolarisation"
+  },
+  {
+   "t": 39.77,
+   "badge": "Injury current",
+   "wave": "ST",
+   "label": "Current of injury"
+  },
+  {
+   "t": 39.89,
+   "badge": "Repolarisation",
+   "wave": "U",
+   "label": "Late repolarisation: U wave"
+  },
+  {
+   "t": 40.24,
+   "badge": "At rest",
+   "wave": null,
+   "label": "Electrical diastole (TP segment)"
+  }
+ ]
+}

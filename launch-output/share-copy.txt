@@ -1,0 +1,17 @@
+TITLE
+MedWise ECG: from the basics to the bedside
+
+DESCRIPTION
+3:07 AM. A nurse hands you an ECG, and every line looks the same.
+
+MedWise ECG starts where every ECG starts: one heartbeat. Watch the heart fire, and see each wave written as it happens: P, PR, QRS, ST, T. Once you know normal, abnormal makes sense.
+
+Then go level by level, from your first wave to a full diagnosis: 242 real ECGs, 18 clinical cases, 12 lab modules. On your phone, even offline.
+
+Built by Dr Omprakash, DNB Medicine resident, for medical students, residents and doctors.
+
+Try the ECG Lab today: [link]
+@medwisee
+
+Real ECG: PTB-XL (CC BY 4.0). Music: "Inspiring Piano" by NastelBom (Pixabay).
+For education only, not for clinical decisions.

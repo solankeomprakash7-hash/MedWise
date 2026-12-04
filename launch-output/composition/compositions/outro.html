@@ -1,0 +1,44 @@
+<template>
+  <style>
+    @font-face { font-family: "Chivo"; font-weight: 400; src: url("assets/fonts/chivo-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 600; src: url("assets/fonts/chivo-latin-600-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 700; src: url("assets/fonts/chivo-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 800; src: url("assets/fonts/chivo-latin-800-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo Mono"; font-weight: 500; src: url("assets/fonts/chivo-mono-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo Mono"; font-weight: 600; src: url("assets/fonts/chivo-mono-latin-600-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; font-family: "Chivo", sans-serif; color: #fff; }
+    .mono { font-family: "Chivo Mono", monospace; }
+    #ou-w { position: absolute; inset: 0; }
+    #ou-logo { position: absolute; left: 230px; top: 330px; width: 420px; height: 340px; border-radius: 40px; background: #fff;
+      display: flex; align-items: center; justify-content: center; box-shadow: 0 30px 90px rgba(0,0,0,0.45); }
+    #ou-logo img { width: 300px; height: auto; }
+    #ou-t { position: absolute; left: 760px; top: 300px; width: 1000px; font-size: 104px; font-weight: 800; letter-spacing: -0.035em; }
+    #ou-s { position: absolute; left: 760px; top: 430px; width: 1000px; font-size: 50px; font-weight: 700; color: #6fe0cf; }
+    #ou-cta { position: absolute; left: 760px; top: 540px; }
+    #ou-cta span { display: inline-block; padding: 18px 40px; border-radius: 999px; background: #18ab97; font-size: 40px; font-weight: 800; color: #0d0f2a; }
+    #ou-h { position: absolute; left: 760px; top: 660px; font-weight: 600; font-size: 32px; color: #e2a946; }
+    #ou-by { position: absolute; left: 760px; top: 712px; width: 900px; font-size: 28px; font-weight: 600; color: #c7cbdb; }
+  </style>
+  <div id="root" data-composition-id="outro" data-width="1920" data-height="1080">
+    <div id="ou-clip" class="clip" data-start="0" data-duration="8.838" data-layout-allow-overlap><div id="ou-w">
+      <div id="ou-logo"><img src="assets/logo-full.png" alt="MedWise" /></div>
+      <div id="ou-t">MedWise ECG</div>
+      <div id="ou-s">From the basics to the bedside.</div>
+      <div id="ou-cta"><span>Try the ECG Lab today</span></div>
+      <div id="ou-h" class="mono">@medwisee</div>
+      <div id="ou-by">Built by Dr Omprakash, DNB Medicine resident</div>
+    </div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#ou-logo', { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: 0.6, ease: 'back.out(1.5)' }, 0.1);
+    tl.fromTo('#ou-t', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, 0.6);
+    tl.fromTo('#ou-s', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, 1.6);
+    tl.fromTo('#ou-cta', { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(1.8)' }, 4.838);
+    tl.fromTo('#ou-h', { opacity: 0 }, { opacity: 1, duration: 0.4 }, 5.238);
+    tl.fromTo('#ou-by', { opacity: 0 }, { opacity: 1, duration: 0.4 }, 5.638);
+    tl.fromTo('#ou-cta span', { scale: 1 }, { scale: 1.05, duration: 0.6, ease: 'sine.inOut', yoyo: true, repeat: 1, immediateRender: false }, 6.238);
+    tl.to('#ou-w', { opacity: 0, duration: 0.8 }, 7.938);
+    window.__timelines["outro"] = tl;
+  </script>
+</template>

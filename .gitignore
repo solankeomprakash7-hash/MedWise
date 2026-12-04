@@ -18,3 +18,9 @@ content/reels/wellens/assets/real-wellens.jpg
 brag-output/brag.mp4
 brag-output/work/
 brag-output/composition/.hyperframes/
+launch-output/launch.mp4
+launch-output/composition/.hyperframes/
+launch-output/work/render.mp4
+launch-output/work/mix-pre.wav
+launch-output/work/rec/warp.webm
+launch-output/work/*.png

@@ -1,0 +1,30 @@
+<template>
+  <style>
+    @font-face { font-family: "Chivo"; font-weight: 400; src: url("assets/fonts/chivo-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 600; src: url("assets/fonts/chivo-latin-600-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 700; src: url("assets/fonts/chivo-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 800; src: url("assets/fonts/chivo-latin-800-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo Mono"; font-weight: 500; src: url("assets/fonts/chivo-mono-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo Mono"; font-weight: 600; src: url("assets/fonts/chivo-mono-latin-600-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; font-family: "Chivo", sans-serif; color: #fff; }
+    .mono { font-family: "Chivo Mono", monospace; }
+    #root { background: radial-gradient(110% 90% at 50% 45%, #1c2052 0%, #13153a 55%, #0a0b22 100%); }
+    #bg-glow { position: absolute; left: 300px; top: -200px; width: 1400px; height: 1300px; opacity: 0.7;
+      background: radial-gradient(closest-side, rgba(24, 171, 151, 0.18), rgba(24, 171, 151, 0)); }
+    #bg-red { position: absolute; left: 160px; top: 40px; width: 1600px; height: 1000px; opacity: 0;
+      background: radial-gradient(closest-side, rgba(224, 80, 63, 0.22), rgba(224, 80, 63, 0)); }
+  </style>
+  <div id="root" data-composition-id="bg" data-width="1920" data-height="1080">
+    <div id="bg-clip" class="clip" data-start="0" data-duration="84.964" data-layout-ignore><div id="bg-glow"></div><div id="bg-red"></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#bg-glow', { x: -80, y: 0 }, { x: 80, y: 60, duration: 84.964, ease: 'sine.inOut' }, 0);
+    tl.fromTo('#bg-red', { opacity: 0 }, { opacity: 1, duration: 1.6, ease: 'sine.inOut' }, 0.6);
+    tl.to('#bg-red', { opacity: 0.55, duration: 1.1, ease: 'sine.inOut', yoyo: true, repeat: 3 }, 2.2);
+    tl.to('#bg-red', { opacity: 0, duration: 0.8 }, 7.412);
+    tl.fromTo('#bg-red', { opacity: 0 }, { opacity: 1, duration: 0.5, immediateRender: false }, 62.287);
+    tl.to('#bg-red', { opacity: 0, duration: 2.0, ease: 'sine.inOut' }, 71.2);
+    window.__timelines["bg"] = tl;
+  </script>
+</template>

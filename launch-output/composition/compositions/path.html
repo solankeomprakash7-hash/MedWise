@@ -1,0 +1,45 @@
+<template>
+  <style>
+    @font-face { font-family: "Chivo"; font-weight: 400; src: url("assets/fonts/chivo-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 600; src: url("assets/fonts/chivo-latin-600-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 700; src: url("assets/fonts/chivo-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 800; src: url("assets/fonts/chivo-latin-800-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo Mono"; font-weight: 500; src: url("assets/fonts/chivo-mono-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo Mono"; font-weight: 600; src: url("assets/fonts/chivo-mono-latin-600-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; font-family: "Chivo", sans-serif; color: #fff; }
+    .mono { font-family: "Chivo Mono", monospace; }
+    #pa-w { position: absolute; inset: 0; }
+    #pa-h { position: absolute; left: 120px; top: 150px; width: 560px; font-size: 58px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.06; opacity: 0; }
+    #pa-lv { position: absolute; left: 120px; top: 400px; width: 540px; display: flex; flex-wrap: wrap; gap: 12px; opacity: 0; }
+    #pa-lv span { padding: 8px 18px; border-radius: 14px; background: rgba(255,255,255,0.08); font-size: 28px; font-weight: 700; color: #c7cbdb; }
+    #pa-lv b { color: #6fe0cf; margin-right: 8px; }
+    .st { position: absolute; left: 120px; display: flex; align-items: baseline; gap: 18px; opacity: 0; }
+    .st b { font-size: 92px; font-weight: 800; letter-spacing: -0.04em; color: #fff; }
+    .st span { font-size: 34px; font-weight: 700; color: #c7cbdb; }
+    #pa-off { position: absolute; left: 120px; top: 920px; font-size: 34px; font-weight: 700; color: #e2a946; opacity: 0; }
+    #pa-ph { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: contain; }
+  </style>
+  <div id="root" data-composition-id="path" data-width="1920" data-height="1080">
+    <video id="pa-ph" class="clip" data-start="0" data-duration="14.373" data-track-index="1" muted playsinline src="assets/clips/phones.webm"></video>
+    <div id="pa-clip" class="clip" data-start="0" data-duration="14.373" data-track-index="2" data-layout-allow-overlap><div id="pa-w">
+      <div id="pa-h">From your first wave to a full diagnosis.</div>
+      <div id="pa-lv"><span><b class="mono">1</b>Foundations</span><span><b class="mono">2</b>Reading</span><span><b class="mono">3</b>Emergencies</span><span><b class="mono">4</b>Advanced</span></div>
+      <div id="pa-s0" class="st" style="top: 540px;"><b>242</b><span>real ECGs</span></div>
+      <div id="pa-s1" class="st" style="top: 670px;"><b>18</b><span>clinical cases</span></div>
+      <div id="pa-s2" class="st" style="top: 790px;"><b>12</b><span>lab modules</span></div>
+      <div id="pa-off">On your phone, even offline.</div>
+    </div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#pa-ph', { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.1);
+    tl.fromTo('#pa-h', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, 0.3);
+    tl.fromTo('#pa-lv', { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.45, ease: 'power3.out' }, 2.900);
+    tl.fromTo('#pa-s0', { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.4, ease: 'power3.out' }, 6.249);
+    tl.fromTo('#pa-s1', { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.4, ease: 'power3.out' }, 8.698);
+    tl.fromTo('#pa-s2', { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.4, ease: 'power3.out' }, 9.198);
+    tl.fromTo('#pa-off', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, 11.101);
+    tl.to('#pa-w, #pa-ph', { opacity: 0, duration: 0.3, ease: 'power1.in' }, 14.073);
+    window.__timelines["path"] = tl;
+  </script>
+</template>

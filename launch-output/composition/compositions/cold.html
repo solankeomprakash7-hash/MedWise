@@ -1,0 +1,40 @@
+<template>
+  <style>
+    @font-face { font-family: "Chivo"; font-weight: 400; src: url("assets/fonts/chivo-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 600; src: url("assets/fonts/chivo-latin-600-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 700; src: url("assets/fonts/chivo-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo"; font-weight: 800; src: url("assets/fonts/chivo-latin-800-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo Mono"; font-weight: 500; src: url("assets/fonts/chivo-mono-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Chivo Mono"; font-weight: 600; src: url("assets/fonts/chivo-mono-latin-600-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; font-family: "Chivo", sans-serif; color: #fff; }
+    .mono { font-family: "Chivo Mono", monospace; }
+    #co-ecg { position: absolute; left: 340px; top: 250px; width: 1240px; height: 616px; border-radius: 27px; overflow: hidden; background: #fff; box-shadow: 0 40px 110px rgba(0,0,0,0.55); }
+    #co-img { position: absolute; left: 12px; top: 12px; width: 1215px; height: 591px; }
+    #co-cr { position: absolute; left: 340px; top: 880px; font-size: 28px; color: rgba(255,255,255,0.55); }
+    #co-w { position: absolute; inset: 0; }
+    #co-clock { position: absolute; left: 120px; top: 96px; font-size: 64px; font-weight: 600; letter-spacing: 0.02em; color: #e0503f; }
+    #co-clock span { font-size: 30px; margin-left: 12px; color: rgba(255,255,255,0.6); }
+    #co-ward { position: absolute; left: 120px; top: 176px; font-size: 28px; letter-spacing: 0.12em; color: rgba(255,255,255,0.55); }
+    #co-dim { position: absolute; inset: 0; background: #0d0f2a; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="cold" data-width="1920" data-height="1080">
+    <div id="co-clip" class="clip" data-start="0" data-duration="7.412" data-layout-allow-overlap><div id="co-w">
+      <div id="co-clock" class="mono">03:07<span>AM</span></div>
+      <div id="co-ward" class="mono">NIGHT SHIFT · BED 4</div>
+      <div id="co-ecg"><img id="co-img" src="assets/ptbxl-11944.webp" alt="Real 12-lead ECG" /><div id="co-dim"></div></div>
+      <div id="co-cr" class="mono">Real ECG · PTB-XL (CC BY 4.0)</div>
+    </div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#co-clock', { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.2);
+    tl.fromTo('#co-ward', { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.6);
+    tl.fromTo('#co-ecg', { opacity: 0, scale: 0.94, rotation: -1.6 }, { opacity: 1, scale: 1, rotation: -0.6, duration: 0.9, ease: 'power3.out' }, 2.413);
+    tl.fromTo('#co-ecg', { scale: 1, rotation: -0.6 }, { scale: 1.07, rotation: 0, duration: 4.099, ease: 'none', immediateRender: false }, 3.313);
+    tl.fromTo('#co-cr', { opacity: 0 }, { opacity: 1, duration: 0.4 }, 3.013);
+    tl.fromTo('#co-img', { filter: 'blur(0px)' }, { filter: 'blur(2.5px)', duration: 1.4, ease: 'sine.inOut', immediateRender: false }, 4.812);
+    tl.fromTo('#co-dim', { opacity: 0 }, { opacity: 0.35, duration: 1.4, immediateRender: false }, 4.812);
+    tl.to('#co-w', { opacity: 0, duration: 0.3, ease: 'power1.in' }, 7.112);
+    window.__timelines["cold"] = tl;
+  </script>
+</template>
