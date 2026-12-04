@@ -123,15 +123,14 @@ class Actor {
 
 // ───────── timeline: "A beat, letter by letter" ─────────
 const CH = [[5.0, '01', 'A beat, letter by letter'], [35.0, '02', 'Same beat, twelve leads'], [41.8, '03', 'Normal first, then abnormal'], [50.0, '04', 'From basics to bedside']];
-const CH_END = 56.0;
-const WIPES = [5.0, 35.0, 41.8, 50.0, 56.0];
-const SCREENS = [[0, 'home'], [5.0, 'lesson'], [35.0, 'twelve'], [41.8, 'lesson'], [50.0, 'path'], [56.0, 'course']];
+const CH_END = 55.0;
+const WIPES = [5.0, 35.0, 41.8, 50.0, 55.0];
+const SCREENS = [[0, 'home'], [5.0, 'lesson'], [35.0, 'twelve'], [41.8, 'lesson'], [50.0, 'path'], [55.0, 'course']];
 const CAPS = [[.6, 4.7, 'Every ECG is written by the heart.'], [5.6, 8.9, 'Watch it write one beat. Slowly.'],
   [9.8, 13.5, 'The atria fire: P wave.'], [13.7, 17.5, 'The AV node holds it: PR segment.'], [17.8, 22.9, 'The ventricles fire: QRS.'],
   [23.2, 28.7, 'They recover: ST and T wave.'], [29.2, 34.8, "That's normal. Learn it once."],
   [35.4, 41.6, 'Same beat. Twelve angles.'], [43.2, 49.8, 'Break one thing. Now you see it.'],
-  [50.3, 55.8, 'From the first P wave to the bedside.'], [56.2, 57.9, 'Students · nurses · interns · residents · physicians'],
-  [58.0, 60.0, 'MedWise ECG · start free with Module 1', 'medwiseee.netlify.app/ecg']];
+  [50.3, 54.8, 'From the first P wave to the bedside.']];
 const screenAt = t => { let s = SCREENS[0][1]; for (const [a, n] of SCREENS) if (t >= a) s = n; return s; };
 const RB = 41.8;                 // from here the lesson is in "Right bundle branch block · V1"
 const SCROLL = { home: new Track(0), lesson: new Track(0), twelve: new Track(0), path: new Track(0), course: new Track(0) };
@@ -364,11 +363,11 @@ ev(42.5, 'click'); ev(tR(.26) + .25, 'bonk'); ev(tR(.07), 'zap'); for (const [u,
 // path: hop down the four levels
 const lvTop = i => ({ x: 820, y: lvY(i) });
 A.jump(T5.hop0 - .45, T5.hop0, { x: 820, y: -100 }, lvTop(0), 20);
-for (let i = 0; i < 4; i++) { const t0 = T5.hop0 + i * T5.dt; if (i) A.jump(t0 - .4, t0, lvTop(i - 1), lvTop(i), 50); A.stand(t0, i < 3 ? t0 + T5.dt - .4 : 56.0, lvTop(i), { eyes: i === 3 ? 'happy' : 'd', arms: i === 3 ? 'up' : 'down' }); ev(t0 + .02, 'tick', { i: i * 2 + 2 }); }
+for (let i = 0; i < 4; i++) { const t0 = T5.hop0 + i * T5.dt; if (i) A.jump(t0 - .4, t0, lvTop(i - 1), lvTop(i), 50); A.stand(t0, i < 3 ? t0 + T5.dt - .4 : 55.0, lvTop(i), { eyes: i === 3 ? 'happy' : 'd', arms: i === 3 ? 'up' : 'down' }); ev(t0 + .02, 'tick', { i: i * 2 + 2 }); }
 // end: lands on the Start button and falls asleep
 const btnTop = { x: 760, y: CO.btn.y };
-A.jump(56.35, 56.8, { x: 760, y: -100 }, btnTop, 20).stand(56.8, 57.4, btnTop, { eyes: t => t < 57.1 ? 'u' : 'shut' }).stand(57.4, 61, btnTop, { eyes: 'shut', legs: 'sit', still: 1 });
-ev(57.1, 'yawn'); for (let t = 57.8; t < 60; t += 1.0) ev(t, 'snore');
+A.jump(55.3, 55.75, { x: 760, y: -100 }, btnTop, 20).stand(55.75, 61, btnTop, { eyes: t => t < 56.0 ? 'happy' : 'u', arms: 'wave' });
+ev(56.7, 'downbeat'); ev(58.1, 'pop');
 for (const t of WIPES) ev(t - .3, 'wipe');
 ev(8.6, 'whip');
 
@@ -389,7 +388,7 @@ cam(1.6, 540, 620, 1.5); cam(3.5, 540, 760, 1.3); cam(4.6, 540, 870, 1.0);
 cam(5.2, 540, 660, 1.3); cam(8.5, 540, 880, 1.06); cam(13.4, 540, 800, 1.14); cam(17.4, 540, 880, 1.08); cam(28.4, 540, 1000, 1.3); cam(34.6, 540, 870, 1.0);
 cam(35.2, 540, 820, 1.08); cam(41.5, 540, 870, 1.0);
 cam(41.9, 540, 700, 1.28); cam(43.2, 540, 880, 1.06); cam(47.0, 500, 860, 1.14); cam(49.6, 540, 870, 1.0);
-cam(50.2, 540, 820, 1.06); cam(55.7, 540, 870, 1.0); cam(56.2, 540, 860, 1.12); cam(57.2, 540, 900, 1.22, { w: 3.5, z: 1 });
+cam(50.2, 540, 820, 1.06); cam(54.7, 540, 870, 1.0); cam(55.2, 540, 860, 1.1);
 function camAt(t) { const z = Math.max(1, CAM.z.at(t)), hw = 540 / z, hh = 960 / z; return { z, x: clamp(CAM.x.at(t), hw, W - hw), y: clamp(CAM.y.at(t), hh, H - hh) }; }
 
 // ───────── frame ─────────
@@ -410,7 +409,6 @@ function drawWorld(t) {
     if (hold) DOTS(sp.x, sp.y - 100, 5, 1 + ((t * 4) | 0) % 3);
     if (R && t > tR(.26) + .25 && t < tR(.26) + .9) BANG(sp.x + 46, sp.y - 70, 5);
     if (!R && t > tAt(.48) && t < 28.5 && scr === 'lesson') for (let i = 0; i < 2; i++) { const q = ((t - tAt(.48)) * .6 + i / 2) % 1; ZZ(sp.x + 30 + q * 40, sp.y - 80 - q * 70, 4, (1 - q) * .8); }
-    if (t > 57.6) for (let i = 0; i < 3; i++) { const q = ((t - 57.6) * .7 + i / 3) % 1; ZZ(sp.x + 30 + q * 50, sp.y - 90 - q * 90, 4 + i, (1 - q) * .9); }
     if (scr === 'path' && t > T5.hop0 + 3 * T5.dt) HEART(sp.x + 50, sp.y - 76 - 10 * Math.sin(t * 6), 5);
   }
   for (const m of MINI) { const s = m.eval(t); if (s) drawSpark({ ...s, shadow: 0 }); }
@@ -420,7 +418,7 @@ function drawWorld(t) {
   if (sp) for (const j of A.jumps) dust(sp.x, sp.y, seg(t, j.t1, j.t1 + .4), 5);
   g.restore();
   g.restore(); g.restore();
-  const dim = seg(t, 57.5, 58.3);
+  const dim = 0;
   if (dim > 0) { const b = toStage('course', t, CO.btn.x + CO.btn.w / 2, CO.btn.y); const gr = g.createRadialGradient(b.x + 200, b.y - 10, 60, b.x + 200, b.y - 10, 520); gr.addColorStop(0, 'rgba(10,12,35,0)'); gr.addColorStop(1, `rgba(10,12,35,${.62 * dim})`); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
   g.save(); g.translate(WX, WY); rr(0, 0, WW, WH, 26); g.clip(); pixelWipe(t); g.restore();
 }
@@ -433,7 +431,22 @@ function seek(t) {
     g.translate(c.x, c.y); const sc = 1.05 * (1 - .16 * c.press); g.scale(sc, sc); g.fillStyle = '#111'; g.strokeStyle = '#fff'; g.lineWidth = 2.5;
     g.beginPath(); g.moveTo(0, 0); g.lineTo(0, 36); g.lineTo(9, 27); g.lineTo(16, 42); g.lineTo(23, 39); g.lineTo(16, 24); g.lineTo(28, 24); g.closePath(); g.fill(); g.stroke(); g.restore(); }
   g.setTransform(1, 0, 0, 1, 0, 0);
-  chapterPill(t); keyHud(t); captions(t);
+  chapterPill(t); keyHud(t); captions(t); endCard(t);
+}
+// ───────── end card: Meet MedWise ECG + CTA ─────────
+const T6 = { in: 56.3, title: 56.7, sub: 57.2, cta: 58.0, url: 58.4 };
+function endCard(t) {
+  const a = eio(seg(t, T6.in, T6.in + .45)); if (a <= 0) return;
+  g.fillStyle = `rgba(20,23,60,${.97 * a})`; g.fillRect(0, 0, W, H);
+  const show = (t0, fn) => { const k = stepR(t - t0, TXT); if (k <= .01) return; g.save(); g.globalAlpha = k; g.translate(0, (1 - k) * 18); fn(); g.restore(); };
+  show(T6.in + .15, () => { const im = IMG.mark, w = 120, h = w * im.height / im.width; g.fillStyle = '#fff'; rr(540 - 95, 580, 190, 190, 44); g.fill(); g.drawImage(im, 540 - w / 2, 675 - h / 2, w, h); });
+  show(T6.title, () => { text('Meet', 540, 870, 56, { wt: 600, col: C.mint, al: 'center' }); text('MedWise ECG', 540, 960, 92, { wt: 700, col: '#fff', al: 'center' }); });
+  show(T6.sub, () => { text('Learn ECG from the basics', 540, 1050, 42, { wt: 500, col: '#fff', al: 'center' }); text('to the bedside.', 540, 1104, 42, { wt: 500, col: '#fff', al: 'center' });
+    text('Watch the heart write its own ECG.', 540, 1170, 32, { col: '#B9C3E6', al: 'center' }); });
+  const e = stepR(t - T6.cta, { w: 16, z: .6 });
+  if (e > .01) { g.save(); g.translate(540, 1330); g.scale(e, e); g.fillStyle = C.teal; rr(-300, -58, 600, 116, 58); g.fill(); text('Start free · Module 1', 0, 14, 42, { wt: 700, col: '#fff', al: 'center' }); g.restore();
+    drawSpark({ x: 540 + 230, y: 1330 - 58 * e, px: 7, eyes: 'happy', arms: Math.floor(t * 4) % 2 ? 'up' : 'wave', legs: 'stand', op: clamp(e), shadow: 0 }); }
+  show(T6.url, () => mono('MEDWISEEE.NETLIFY.APP/ECG', 540, 1450, 28, C.mint, 'center', 600));
 }
 window.DUR = DUR;
 window.render = t => seek(t);
