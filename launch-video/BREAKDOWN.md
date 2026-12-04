@@ -84,8 +84,21 @@ if you want one for other reference videos; it is not needed to make this one.
 
 - `index.html`: the whole reel as one page; `render(t)` draws any moment. Captions, cuts and app cards are timed to
   the reference (drop at 36.70 s, 1434 frames at 30 fps). Edit the `CAPS` and `SHOTS` tables to change words or screens.
-- `man.js`: an original low-poly doctor sitting in the dark (Three.js), holding a phone that shows the app.
+- `man.js`: an original low-poly doctor sitting in the dark (Three.js), holding a phone.
   He is our own character, not the reference creator's.
+
+### The reveal on the drop (man.js, `update`)
+
+| Time | What happens |
+| --- | --- |
+| 13.2–34.9 | He looks down at the phone. We never see the screen, only its light: a soft panel light on his chest and a narrow cone on his chin, nose and mouth, pulsing on every R wave of the ECG on the phone (72 bpm, rising to 118 under "TAIYAAR?"). Rim lights from behind outline his hair and shoulders; a warm key comes in for "TAIYAAR?". |
+| 34.9–36.7 | Flatline. The room lights die, the phone light turns cold and steady, the beeps become one long tone, and he slowly lifts his eyes to the camera. Only his lower face and the eye glints remain. |
+| 36.70 | The drop: the trace spikes, a short teal flash and bloom, and he snaps the phone round to face us. |
+| 36.75–37.25 | The camera dives into the screen, which now shows the app's home screen. |
+| 37.25–37.77 | The app fills the frame, matched to the dive's last frame, still pushing in. The beat cuts follow. |
+
+`audio/monitor-sfx.wav` holds the monitor beeps (one per R wave from 15 s, louder from 28 s) and the flatline
+(34.9 s to just before the drop), timed to the picture. Lay it under the voiceover and music.
 - `screens/`: phone screenshots of `/ecg` (390×844 at 2×). Retake them after UI changes.
 - `render.cjs`: renders to MP4 at 1080×1920.
 

@@ -14,7 +14,7 @@ const path = require('path');
   args.push('-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out);
   const ff = spawn('ffmpeg', args, { stdio: ['pipe', 'inherit', 'inherit'] });
   for (let n = +from; n < +to; n++) {
-    await pg.evaluate(t => { render(t); return new Promise(r => requestAnimationFrame(() => r())); }, n / 30);
+    await pg.evaluate(t => render(t), n / 30);
     const buf = await pg.screenshot({ type: 'jpeg', quality: 95 });
     if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
     if (n % 150 === 0) console.log('frame', n);

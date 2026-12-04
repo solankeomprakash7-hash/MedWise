@@ -29,6 +29,7 @@ html, body { width: 720px; height: 1280px; overflow: hidden; background: #05070d
 #chips span { font-family: "JetBrains Mono", monospace; font-size: 17px; padding: 6px 12px; border-radius: 6px; border: 1.5px solid; }
 #end { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; opacity: 0; }
 #end img.mark { height: 120px; padding: 18px 20px; background: #fff; border-radius: 26px; box-shadow: 0 0 40px rgba(24,171,151,.45); }
+#full { position: absolute; inset: 0; background-size: 720px auto; background-repeat: no-repeat; background-position: 0 0; opacity: 0; }
 #flash { position: absolute; inset: 0; background: #e9ecef; opacity: 0; }
 </style>
 </head>
@@ -36,6 +37,7 @@ html, body { width: 720px; height: 1280px; overflow: hidden; background: #05070d
 <div id="stage">
   <div id="streaks"></div>
   <canvas id="gl" style="position:absolute;inset:0;width:720px;height:1280px"></canvas>
+  <div id="full"></div>
   <div id="card"></div>
   <div id="tag"></div>
   <div id="chips"></div>
@@ -47,6 +49,7 @@ html, body { width: 720px; height: 1280px; overflow: hidden; background: #05070d
   </div>
   <div id="flash"></div>
 </div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
 <script type="module">
 import * as M from "./man.js"; window.man = M;
 // ---------- timeline (seconds, from the reference reel) ----------
@@ -64,7 +67,6 @@ const CAPS = [
   [25.70, 27.75, 'Real ECGs pe', '', 860, 36],
   [28.20, 30.40, 'Bina 3 ghante ke lecture', '', 860, 34],
   [32.80, 34.90, 'Taiyaar?', 'red', 640, 58],
-  [36.77, 37.77, 'MedWise ECG', 'glow', 640, 92],
   [46.03, 46.60, '216 real ECGs', '', 690, 56],
   [46.97, 47.50, 'Roz ek ECG', 'glow', 660, 104],
 ];
@@ -73,7 +75,7 @@ const EYEBROWS = [[46.97, 47.50, 'WAVE BY WAVE', 585]];
 // (camera, coloured side light, what his phone shows) or an app screen as a card over the dimmed man.
 const R = 0xff3344, B = 0x3b5bd6, G = 0x2ecc71, P = 0x9b5cff, O = 0xff9a3c, T = 0x18ab97;
 const SHOTS = [
-  [36.70, { cam: 'xclose', color: T, screen: 'home' }],
+  [37.25, { full: 'home' }],                 // the dive lands: the app fills the frame
   [37.77, { cam: 'wide', color: B, screen: 'emergency_run' }],
   [38.17, { card: 'emergency_run', tag: 'EMERGENCY · 30 s' }],
   [38.70, { cam: 'right', color: R, screen: 'practice2' }],
@@ -118,7 +120,7 @@ const life = (t, s, e, fi = 0.2, fo = 0.2) => t < s || t > e ? 0 : Math.min(clam
 window.render = function (t) {
   document.getElementById('streaks').style.opacity = t < 13.2 ? 0.9 : 0;
   let cur = null; for (let i = 0; i < SHOTS.length; i++) if (t >= SHOTS[i][0] && t < (SHOTS[i + 1] ? SHOTS[i + 1][0] : END)) cur = { t0: SHOTS[i][0], ...SHOTS[i][1] };
-  if (window.man) { if (!cur) man.update(t, null); else if (cur.text || t >= END) document.getElementById('gl').style.opacity = 0; else man.update(t, cur.card ? { cam: 'wide', dim: true, t0: cur.t0, screen: cur.card } : cur); }
+  if (window.man) { if (!cur) man.update(t, null); else if (cur.text || t >= END) document.getElementById('gl').style.opacity = 0; else if (cur.full) man.update(t, null); else man.update(t, cur.card ? { cam: 'wide', dim: true, t0: cur.t0, screen: cur.card } : cur); }
   CAPS.forEach(([s, e, , cls], i) => {
     let o = life(t, s, e, cls === 'glow' || s > DROP ? 0.07 : 0.2, s > DROP ? 0.07 : 0.2);
     if (s > 30 && s < DROP) o = life(t, s, e, 0.1, 0.35);
@@ -128,8 +130,13 @@ window.render = function (t) {
   EYEBROWS.forEach(([s, e], i) => browEls[i].style.opacity = life(t, s, e, 0.07, 0.07));
   // flash at 13.2 and at the drop
   const f = document.getElementById('flash');
-  f.style.opacity = t >= 13.2 && t < 13.27 ? 0.35 : (t >= DROP && t < DROP + 0.067 ? 0.9 : (t >= DROP + 0.067 && t < DROP + 0.2 ? 0.9 * (1 - (t - DROP - 0.067) / 0.133) : 0));
+  f.style.background = t >= DROP - 1 ? '#bff7ee' : '#e9ecef';
+  f.style.opacity = t >= 13.2 && t < 13.27 ? 0.35 : (t >= DROP && t < DROP + 0.034 ? 0.3 : (t >= DROP + 0.034 && t < DROP + 0.12 ? 0.3 * (1 - (t - DROP - 0.034) / 0.086) : 0));
   // shots after the drop
+  const full = document.getElementById('full');
+  if (cur && cur.full) { const k = clamp((t - cur.t0) / 0.52); full.style.opacity = 1; full.style.backgroundImage = `url(screens/${cur.full}.jpg)`;
+    const w = 847 * (1.0 + 0.05 * k), h = w * 844 / 390; full.style.backgroundSize = w + 'px auto'; full.style.backgroundPosition = `${(720 - w) / 2}px ${(1280 - h) / 2}px`; }
+  else full.style.opacity = 0;
   const card = document.getElementById('card'), tag = document.getElementById('tag');
   if (cur && cur.card) {
     const k = clamp((t - cur.t0) / 0.6), off = cur.off || 0;
@@ -144,7 +151,7 @@ window.render = function (t) {
   [...chips.children].forEach((c, i) => c.style.opacity = t >= 46.03 + i * 0.04 ? 1 : 0);
   document.getElementById('end').style.opacity = t >= END ? clamp((t - END) / 0.1) : 0;
 };
-const names = [...new Set(SHOTS.flatMap(x => [x[1].card, x[1].screen]).concat(['emergency_run','practice2','ecglab']).filter(Boolean))];
+const names = [...new Set(SHOTS.flatMap(x => [x[1].card, x[1].screen]).concat(['emergency_run','practice2','ecglab','home']).filter(Boolean))];
 const pre = names.map(n => { const i = new Image(); i.src = `screens/${n}.jpg`; return i; });
 window.ready = M.preload(names).then(() => document.fonts.ready).then(() => Promise.all([...document.images, ...pre].map(i => i.decode().catch(() => {}))));
 render(0);
