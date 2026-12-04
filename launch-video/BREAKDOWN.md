@@ -79,3 +79,21 @@ MedWise mascot, or an ECG monitor can take its place.
 
 `rea-video` (github.com/JuneYaooo/rea-video) gives a similar shot-by-shot breakdown report automatically
 if you want one for other reference videos; it is not needed to make this one.
+
+## 4. The built version (this folder)
+
+- `index.html`: the whole reel as one page; `render(t)` draws any moment. Captions, cuts and app cards are timed to
+  the reference (drop at 36.70 s, 1434 frames at 30 fps). Edit the `CAPS` and `SHOTS` tables to change words or screens.
+- `man.js`: an original low-poly doctor sitting in the dark (Three.js), holding a phone that shows the app.
+  He is our own character, not the reference creator's.
+- `screens/`: phone screenshots of `/ecg` (390×844 at 2×). Retake them after UI changes.
+- `render.cjs`: renders to MP4 at 1080×1920.
+
+```bash
+cd launch-video && npm install && python3 -m http.server 8123 --bind 127.0.0.1 &
+node render.cjs out/medwise-ecg-reel_no-audio.mp4
+```
+
+Sound: the reference's audio is the other creator's voiceover plus music, so it is only a timing guide.
+For the post, record your own voiceover for 0–36.7 s and lay the same music track under it (find its name on
+the reference reel's audio label and use it from the Instagram/YouTube library or a licence) with its drop at 36.70 s.

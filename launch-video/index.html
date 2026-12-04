@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MedWise ECG launch reel</title>
+<!-- 720x1280 stage, 30 fps, 1434 frames (47.8 s), timed to the reference reel. render(t) draws any moment. -->
+<style>
+@font-face { font-family: Oswald; font-weight: 500; src: url(node_modules/@fontsource/oswald/files/oswald-latin-500-normal.woff2); }
+@font-face { font-family: Oswald; font-weight: 600; src: url(node_modules/@fontsource/oswald/files/oswald-latin-600-normal.woff2); }
+@font-face { font-family: Oswald; font-weight: 700; src: url(node_modules/@fontsource/oswald/files/oswald-latin-700-normal.woff2); }
+* { margin: 0; box-sizing: border-box; }
+html, body { width: 720px; height: 1280px; overflow: hidden; background: #05070d; }
+#stage { position: relative; width: 720px; height: 1280px; overflow: hidden;
+  background: radial-gradient(ellipse 62% 48% at 50% 46%, #141a36 0%, #0a0e1d 55%, #05070d 100%); }
+#streaks { position: absolute; inset: 0;
+  background: repeating-linear-gradient(90deg, transparent 0 70px, rgba(120,150,220,.05) 70px 74px, transparent 74px 150px); }
+#trace { position: absolute; inset: 0; }
+.cap { position: absolute; left: 0; right: 0; text-align: center; font-family: Oswald; font-weight: 600;
+  text-transform: uppercase; color: #f2f4f8; letter-spacing: 1px; opacity: 0; white-space: nowrap; }
+.red { color: #e8344a; font-weight: 600; }
+.glow { color: #f4fffd; font-weight: 600; text-shadow: 0 0 10px rgba(24,171,151,.9), 0 0 28px rgba(24,171,151,.7), 0 0 60px rgba(24,171,151,.45); }
+.eyebrow { font-family: "JetBrains Mono", monospace; font-size: 15px; letter-spacing: 2px; color: #8fb9b2; }
+#card { position: absolute; left: 60px; top: 130px; width: 600px; height: 1000px; border-radius: 28px; overflow: hidden;
+  background-size: 600px auto; background-repeat: no-repeat; background-position: 0 0; opacity: 0;
+  box-shadow: 0 0 0 1px rgba(24,171,151,.45), 0 0 40px rgba(24,171,151,.35), 0 30px 80px rgba(0,0,0,.6); }
+#tag { position: absolute; left: 60px; top: 78px; font-family: "JetBrains Mono", monospace; font-size: 16px; font-weight: 700;
+  letter-spacing: 1px; color: #05070d; background: #18ab97; padding: 5px 10px; border-radius: 6px; opacity: 0; }
+#chips { position: absolute; left: 60px; right: 60px; top: 520px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; opacity: 0; }
+#chips span { font-family: "JetBrains Mono", monospace; font-size: 17px; padding: 6px 12px; border-radius: 6px; border: 1.5px solid; }
+#end { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; opacity: 0; }
+#end img.mark { height: 120px; padding: 18px 20px; background: #fff; border-radius: 26px; box-shadow: 0 0 40px rgba(24,171,151,.45); }
+#flash { position: absolute; inset: 0; background: #e9ecef; opacity: 0; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="streaks"></div>
+  <canvas id="gl" style="position:absolute;inset:0;width:720px;height:1280px"></canvas>
+  <div id="card"></div>
+  <div id="tag"></div>
+  <div id="chips"></div>
+  <div id="caps"></div>
+  <div id="end">
+    <img class="mark" src="../public/brand/logo-mark.png" alt="">
+    <div class="cap glow" style="position:static;opacity:1;font-size:64px;text-transform:none">MedWise ECG</div>
+    <div class="eyebrow" style="color:#e2a946">ECG · STEP BY STEP · WAVE BY WAVE</div>
+  </div>
+  <div id="flash"></div>
+</div>
+<script type="module">
+import * as M from "./man.js"; window.man = M;
+// ---------- timeline (seconds, from the reference reel) ----------
+// [start, end, text, style, y (centre, px), size]
+const CAPS = [
+  [0.70, 2.40, 'ECG ki book sabke paas hai', '', 590, 34],
+  [3.70, 5.40, 'Notes bhi bana liye', '', 590, 34],
+  [6.70, 8.60, '…par ECG samajh nahi aaya', '', 590, 34],
+  [9.50, 10.90, '3 ghante ka lecture khola', '', 590, 34],
+  [11.50, 13.10, '…15 minute mein band', '', 590, 34],
+  [13.27, 15.20, 'Samjhayega kaun?', 'red', 600, 50],
+  [16.20, 19.05, 'Ek app hai', '', 860, 36],
+  [19.70, 22.10, 'Step by step', '', 860, 36],
+  [22.70, 25.10, 'Ek wave · ek step', '', 860, 36],
+  [25.70, 27.75, 'Real ECGs pe', '', 860, 36],
+  [28.20, 30.40, 'Bina 3 ghante ke lecture', '', 860, 34],
+  [32.80, 34.90, 'Taiyaar?', 'red', 640, 58],
+  [36.77, 37.77, 'MedWise ECG', 'glow', 640, 92],
+  [46.03, 46.60, '216 real ECGs', '', 690, 56],
+  [46.97, 47.50, 'Roz ek ECG', 'glow', 660, 104],
+];
+const EYEBROWS = [[46.97, 47.50, 'WAVE BY WAVE', 585]];
+// Hard cuts after the drop, measured frame by frame on the reference. Each shot is either the 3D man
+// (camera, coloured side light, what his phone shows) or an app screen as a card over the dimmed man.
+const R = 0xff3344, B = 0x3b5bd6, G = 0x2ecc71, P = 0x9b5cff, O = 0xff9a3c, T = 0x18ab97;
+const SHOTS = [
+  [36.70, { cam: 'xclose', color: T, screen: 'home' }],
+  [37.77, { cam: 'wide', color: B, screen: 'emergency_run' }],
+  [38.17, { card: 'emergency_run', tag: 'EMERGENCY · 30 s' }],
+  [38.70, { cam: 'right', color: R, screen: 'practice2' }],
+  [39.27, { card: 'practice2', tag: 'STEP 1 · RATE', off: 140 }],
+  [39.63, { cam: 'mid', color: P, screen: 'placement' }],
+  [40.17, { card: 'ecglab', tag: 'ECG LAB · WAVE BY WAVE' }],
+  [40.73, { cam: 'left', color: G, screen: 'lab' }],
+  [41.07, { card: 'placement', tag: 'PLACEMENT TEST' }],
+  [41.63, { cam: 'close', color: R, screen: 'practice' }],
+  [42.17, { card: 'learn', tag: '4 LEVELS · 24 UNITS' }],
+  [42.60, { card: 'exam', tag: 'EXAM MODE' }],
+  [43.10, { cam: 'wide', color: B, screen: 'library' }],
+  [43.67, { card: 'practice', tag: 'READ THIS 12-LEAD' }],
+  [44.07, { card: 'lab', tag: 'COURSE · 12 MODULES' }],
+  [44.57, { cam: 'right', color: O, screen: 'emergency' }],
+  [45.13, { cam: 'phone', color: T, screen: 'practice2' }],
+  [45.47, { cam: 'xclose', color: P, screen: 'practice2' }],
+  [46.03, { text: true }],
+  [46.60, { cam: 'close', color: O, screen: 'ecglab' }],
+  [46.97, { text: true }],
+];
+const FPS = 30, DUR = 1434 / FPS, DROP = 36.70, END = 47.50;
+
+// ---------- build captions ----------
+const capsEl = document.getElementById('caps');
+const capEls = CAPS.map(([s, e, txt, cls, y, size]) => {
+  const d = document.createElement('div'); d.className = 'cap ' + cls; d.textContent = txt;
+  d.style.fontSize = size + 'px'; d.style.top = (y - size * 0.75) + 'px'; capsEl.appendChild(d); return d; });
+const browEls = EYEBROWS.map(([s, e, txt, y]) => {
+  const d = document.createElement('div'); d.className = 'cap eyebrow'; d.textContent = txt; d.style.top = y + 'px'; capsEl.appendChild(d); return d; });
+const chips = document.getElementById('chips');
+[['VT', '#18ab97'], ['VF', '#e8344a'], ['STEMI', '#e2a946'], ['AV BLOCK', '#7fa7ff'], ['TORSADES', '#b48cff'], ['K⁺', '#e2a946'], ['WELLENS', '#18ab97'], ['AF', '#7fa7ff']]
+  .forEach(([t, c]) => { const s = document.createElement('span'); s.textContent = t; s.style.color = c; s.style.borderColor = c; chips.appendChild(s); });
+
+// ---------- helpers ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = x => x * x * (3 - 2 * x);
+// fade in over fi s, hold, fade out over fo s
+const life = (t, s, e, fi = 0.2, fo = 0.2) => t < s || t > e ? 0 : Math.min(clamp((t - s) / fi), clamp((e - t) / fo));
+
+// ---------- render one moment ----------
+window.render = function (t) {
+  document.getElementById('streaks').style.opacity = t < 13.2 ? 0.9 : 0;
+  let cur = null; for (let i = 0; i < SHOTS.length; i++) if (t >= SHOTS[i][0] && t < (SHOTS[i + 1] ? SHOTS[i + 1][0] : END)) cur = { t0: SHOTS[i][0], ...SHOTS[i][1] };
+  if (window.man) { if (!cur) man.update(t, null); else if (cur.text || t >= END) document.getElementById('gl').style.opacity = 0; else man.update(t, cur.card ? { cam: 'wide', dim: true, t0: cur.t0, screen: cur.card } : cur); }
+  CAPS.forEach(([s, e, , cls], i) => {
+    let o = life(t, s, e, cls === 'glow' || s > DROP ? 0.07 : 0.2, s > DROP ? 0.07 : 0.2);
+    if (s > 30 && s < DROP) o = life(t, s, e, 0.1, 0.35);
+    capEls[i].style.opacity = o;
+    capEls[i].style.transform = `translateY(${(1 - clamp((t - s) / 0.35)) * 8}px)`;
+  });
+  EYEBROWS.forEach(([s, e], i) => browEls[i].style.opacity = life(t, s, e, 0.07, 0.07));
+  // flash at 13.2 and at the drop
+  const f = document.getElementById('flash');
+  f.style.opacity = t >= 13.2 && t < 13.27 ? 0.35 : (t >= DROP && t < DROP + 0.067 ? 0.9 : (t >= DROP + 0.067 && t < DROP + 0.2 ? 0.9 * (1 - (t - DROP - 0.067) / 0.133) : 0));
+  // shots after the drop
+  const card = document.getElementById('card'), tag = document.getElementById('tag');
+  if (cur && cur.card) {
+    const k = clamp((t - cur.t0) / 0.6), off = cur.off || 0;
+    card.style.opacity = clamp((t - cur.t0) / 0.067);
+    card.style.backgroundImage = `url(screens/${cur.card}.jpg)`;
+    const w = 600 * (1.06 - 0.06 * ease(k));
+    card.style.backgroundSize = w + 'px auto';
+    card.style.backgroundPosition = `${(600 - w) / 2}px ${-off * (w / 390)}px`;
+    tag.textContent = cur.tag; tag.style.opacity = card.style.opacity;
+  } else { card.style.opacity = 0; tag.style.opacity = 0; }
+  chips.style.opacity = t >= 46.03 && t < 46.60 ? 1 : 0;
+  [...chips.children].forEach((c, i) => c.style.opacity = t >= 46.03 + i * 0.04 ? 1 : 0);
+  document.getElementById('end').style.opacity = t >= END ? clamp((t - END) / 0.1) : 0;
+};
+const names = [...new Set(SHOTS.flatMap(x => [x[1].card, x[1].screen]).concat(['emergency_run','practice2','ecglab']).filter(Boolean))];
+const pre = names.map(n => { const i = new Image(); i.src = `screens/${n}.jpg`; return i; });
+window.ready = M.preload(names).then(() => document.fonts.ready).then(() => Promise.all([...document.images, ...pre].map(i => i.decode().catch(() => {}))));
+render(0);
+</script>
+</body>
+</html>
