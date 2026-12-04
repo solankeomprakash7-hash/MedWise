@@ -1,0 +1,10 @@
+MedWise ECG · "Spark" (Mascot Screencast launch reel)
+
+Product interface: MedWise ECG (medwiseee.netlify.app/ecg), owned by Dr Omprakash Solanke; redrawn in code with the owner's permission. MedWise logo: the owner's.
+Spark: an original pixel character made for this film.
+ECGs on screen: PTB-XL record 10590 and a Spot it ECG from the MedWise ECG lab; PTB-XL (Wagner et al.) via PhysioNet, CC BY 4.0. https://physionet.org/content/ptb-xl/
+Fonts: Chivo and Chivo Mono (Omnibus-Type), SIL Open Font License 1.1. Liberation Serif, SIL Open Font License 1.1.
+Piano: "Salamander Grand Piano V3" by Alexander Holm, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
+Other samples (CC0): FreePats project (freepats.zenvoid.org), VS Chamber Orchestra: Community Edition (Versilian Studios), Versilian Community Sample Library (Versilian Studios).
+Chiptune voice and 8-bit foley: synthesized in sound.py.
+Built with the Lemo-Opuscar toolkit (MIT code). 
