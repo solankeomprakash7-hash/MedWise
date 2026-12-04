@@ -7,33 +7,31 @@
     @font-face { font-family: "Chivo Mono"; font-weight: 500; src: url("assets/fonts/chivo-mono-latin-500-normal.woff2") format("woff2"); }
     @font-face { font-family: "Chivo Mono"; font-weight: 600; src: url("assets/fonts/chivo-mono-latin-600-normal.woff2") format("woff2"); }
     #root { position: absolute; inset: 0; font-family: "Chivo", sans-serif; color: #fff; }
-    #of-w { position: absolute; inset: 0; }
-    #of-h { position: absolute; left: 120px; top: 300px; width: 768px; font-size: 64px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.04; opacity: 0; }
-    .pl { position: absolute; left: 120px; width: 660px; padding: 22px 28px; border-radius: 24px; background: rgba(255,255,255,0.07); opacity: 0; }
-    .pl.hi { background: rgba(24,171,151,0.18); box-shadow: inset 0 0 0 3px #18ab97; }
-    .pl .r { display: flex; justify-content: space-between; align-items: baseline; }
-    .pl .n { font-family: "Chivo Mono", monospace; font-weight: 600; font-size: 30px; color: #e2a946; }
-    .pl .p { font-size: 50px; font-weight: 800; }
-    .pl .d { margin-top: 6px; font-size: 30px; font-weight: 600; color: #c7cbdb; line-height: 1.25; }
-    #of-y { position: absolute; left: 120px; top: 1150px; width: 660px; font-size: 30px; font-weight: 600; color: #c7cbdb; opacity: 0; }
+    #of-w { position: absolute; inset: 0; transform-origin: 120px 300px; }
+    #of-h { position: absolute; left: 120px; top: 300px; width: 768px; font-size: 72px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.04; opacity: 0; }
+    .row { position: absolute; left: 120px; width: 660px; display: flex; align-items: center; gap: 24px; font-size: 42px; font-weight: 700; line-height: 1.15; opacity: 0; }
+    .row svg { flex: none; }
+    #of-f { position: absolute; left: 120px; top: 1110px; width: 660px; font-size: 32px; font-weight: 600; color: #6fe0cf; opacity: 0; }
   </style>
   <div id="root" data-composition-id="offer" data-width="1080" data-height="1920">
     <div id="of-clip" class="clip" data-start="0" data-duration="6.547" data-layout-allow-overlap><div id="of-w">
-      <div id="of-h">Start free.<br />Pay when it clicks.</div>
-      <div id="of-p0" class="pl" style="top:470px"><div class="r"><span class="n">FREE</span><span class="p">₹0</span></div><div class="d">The animated heart · lab modules 1–2 · placement test</div></div>
-      <div id="of-p1" class="pl hi" style="top:685px"><div class="r"><span class="n">STUDENT</span><span class="p">₹199/mo</span></div><div class="d">All of Levels 1–2 · unlimited real ECGs</div></div>
-      <div id="of-p2" class="pl" style="top:900px"><div class="r"><span class="n">PRO</span><span class="p">₹299/mo</span></div><div class="d">Levels 3–4 · all 12 lab modules · 18 cases</div></div>
-      <div id="of-y">Yearly: ₹1,499 Student · ₹1,999 Pro</div>
+      <div id="of-h">See it for yourself.</div>
+      <div id="of-r0" class="row" style="top:470px"><svg width="60" height="60" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#18ab97"/><path d="M6.5 12.5 L10.5 16.5 L17.5 8.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>No account needed to start</span></div>
+      <div id="of-r1" class="row" style="top:620px"><svg width="60" height="60" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#18ab97"/><path d="M6.5 12.5 L10.5 16.5 L17.5 8.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Watch the heart write every wave</span></div>
+      <div id="of-r2" class="row" style="top:770px"><svg width="60" height="60" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#18ab97"/><path d="M6.5 12.5 L10.5 16.5 L17.5 8.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Find your level in about 10 minutes</span></div>
+      <div id="of-r3" class="row" style="top:920px"><svg width="60" height="60" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#18ab97"/><path d="M6.5 12.5 L10.5 16.5 L17.5 8.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Read a real ECG today</span></div>
+      <div id="of-f">Works on your phone, even offline.</div>
     </div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.fromTo('#of-h', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, 0.05);
-    tl.fromTo('#of-p0', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }, 0.45);
-    tl.fromTo('#of-p1', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }, 0.75);
-    tl.fromTo('#of-p2', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }, 1.05);
-    tl.fromTo('#of-p1', { scale: 1 }, { scale: 1.03, duration: 0.5, ease: 'sine.inOut', yoyo: true, repeat: 3, immediateRender: false }, 2.2);
-    tl.fromTo('#of-y', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, 1.6);
+    tl.fromTo('#of-r0', { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.4, ease: 'power3.out' }, 0.40);
+    tl.fromTo('#of-r1', { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.4, ease: 'power3.out' }, 0.75);
+    tl.fromTo('#of-r2', { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.4, ease: 'power3.out' }, 1.10);
+    tl.fromTo('#of-r3', { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.4, ease: 'power3.out' }, 1.45);
+    tl.fromTo('#of-f', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, 2.0);
+    tl.fromTo('#of-w', { scale: 1 }, { scale: 1.035, duration: 3.95, ease: 'none', immediateRender: false }, 2.3);
     tl.to('#of-w', { opacity: 0, duration: 0.22 }, 6.307);
     window.__timelines["offer"] = tl;
   </script>
