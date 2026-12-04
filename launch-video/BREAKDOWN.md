@@ -91,9 +91,9 @@ if you want one for other reference videos; it is not needed to make this one.
 
 | Time | What happens |
 | --- | --- |
-| 13.2–34.9 | He looks down at the phone. We never see the screen, only its light: a soft panel light on his chest and a narrow cone on his chin, nose and mouth, pulsing on every R wave of the ECG on the phone (72 bpm, rising to 118 under "TAIYAAR?"). Rim lights from behind outline his hair and shoulders; a warm key comes in for "TAIYAAR?". |
+| 13.2–34.9 | He looks down at the phone. We never see the screen, only its light: a soft cone from the glass that falls off with distance (bright chin, darker eyes and forehead), pulsing on every R wave of the ECG on the phone (72 bpm, rising to 118 under "TAIYAAR?"). Rim lights from behind outline his hair and shoulders; a warm key comes in for "TAIYAAR?". |
 | 34.9–36.7 | Flatline. The room lights die, the phone light turns cold and steady, the beeps become one long tone, and he slowly lifts his eyes to the camera. Only his lower face and the eye glints remain. |
-| 36.70 | The drop: the trace spikes, a short teal flash and bloom, and he snaps the phone round to face us. |
+| 36.70 | The drop: the trace spikes, a short teal flash, and he snaps the phone round to face us. |
 | 36.75–37.25 | The camera dives into the screen, which now shows the app's home screen. |
 | 37.25–37.77 | The app fills the frame, matched to the dive's last frame, still pushing in. The beat cuts follow. |
 
@@ -110,3 +110,8 @@ node render.cjs out/medwise-ecg-reel_no-audio.mp4
 Sound: the reference's audio is the other creator's voiceover plus music, so it is only a timing guide.
 For the post, record your own voiceover for 0–36.7 s and lay the same music track under it (find its name on
 the reference reel's audio label and use it from the Instagram/YouTube library or a licence) with its drop at 36.70 s.
+
+Rendering notes: `./render-all.sh` renders in 120-frame chunks with a fresh browser each (software WebGL slows down
+over long sessions), about 45 minutes for the whole reel here. To preview a moment, call `render(t)` several times
+before taking a screenshot: the first frame is drawn before every light's shader is ready and looks darker than the
+real render. There is no bloom for the same reason (it fades in over several frames and caught the lit face).

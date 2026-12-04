@@ -4,10 +4,6 @@
 // the trace spikes, he turns the phone to us and the camera dives into the screen, which becomes the app.
 import * as THREE from 'three';
 import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 export const DROP = 36.70, FLAT = 34.9, LOOKUP = [35.15, 36.35];
 const W = 720, H = 1280, PR = 1.5;
@@ -25,11 +21,8 @@ const camera = new THREE.PerspectiveCamera(32, W / H, 0.02, 50);
   const r = g.createRadialGradient(180, 290, 10, 180, 300, 330); r.addColorStop(0, '#121833'); r.addColorStop(0.55, '#0a0d1b'); r.addColorStop(1, '#04060b');
   g.fillStyle = r; g.fillRect(0, 0, 360, 640); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; scene.background = t; }
 
-const composer = new EffectComposer(renderer);
-composer.setPixelRatio(PR); composer.setSize(W, H);
-composer.addPass(new RenderPass(scene, camera));
-const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.45, 0.45, 0.93); composer.addPass(bloom);
-composer.addPass(new OutputPass());
+// No bloom: on this software GPU its shaders compile over several frames, so it fades in mid-shot,
+// and it catches the whole lit face. The glow comes from the lights and a short CSS flash on the drop.
 
 // ---------- heart: 72 bpm, speeding to 118 under "TAIYAAR?", flat from FLAT ----------
 const DT = 0.001, N = Math.ceil(48 / DT), PH = new Float64Array(N + 1);
@@ -129,7 +122,7 @@ screenLight.position.set(0, 0, 0.02); screenLight.rotation.y = Math.PI; phone.ad
 const bounce = new THREE.PointLight(0x5fe0cc, 0, 1.2, 2); bounce.position.set(0, 0, 0.12); phone.add(bounce); // fills nose/chin shadows
 
 // the phone's light on the face only: a soft cone from the glass up to the head
-const faceSpot = new THREE.SpotLight(0x8ff0e0, 0, 2.2, 0.24, 1, 1.6); faceSpot.position.set(0, 1.3, 0.64); faceSpot.target = head; man.add(faceSpot);
+const faceSpot = new THREE.SpotLight(0x8ff0e0, 0, 0, 0.34, 1, 2); faceSpot.position.set(0, 1.3, 0.62); faceSpot.target = head; man.add(faceSpot);
 // room lights
 const amb = new THREE.AmbientLight(0x8090c0, 0.035); scene.add(amb);
 const rimL = new THREE.DirectionalLight(0x3b5bd6, 0); rimL.position.set(-3, 2.5, -2.5); scene.add(rimL);
@@ -160,7 +153,7 @@ export function update(t, shot) {
   const since = sinceQRS(t), pulse = since === Infinity ? 0 : Math.exp(-since / 0.11);
   const fadeIn = ease(clamp((t - 13.2) / 1.5)), lit = ease(clamp((t - 30) / 1.4));
   const dying = 1 - ease(clamp((t - FLAT) / 0.5));              // the phone's light on the face only: a soft cone from the glass up to the head
-const faceSpot = new THREE.SpotLight(0x8ff0e0, 0, 2.2, 0.24, 1, 1.6); faceSpot.position.set(0, 1.3, 0.64); faceSpot.target = head; man.add(faceSpot);
+const faceSpot = new THREE.SpotLight(0x8ff0e0, 0, 0, 0.34, 1, 2); faceSpot.position.set(0, 1.3, 0.62); faceSpot.target = head; man.add(faceSpot);
 // room lights die into the silence
   glintMat.color.setRGB(0.8 + 0.2 * pulse, 1, 0.96);
 
@@ -181,15 +174,14 @@ const faceSpot = new THREE.SpotLight(0x8ff0e0, 0, 2.2, 0.24, 1, 1.6); faceSpot.p
     // the phone is the main light on his face, pulsing with every R wave; flat, colder and steady in the silence
     const toFace = t < DROP ? 1 : 1 - clamp((t - DROP) / 0.12);
     const glow = t < FLAT ? 0.42 + 1.1 * pulse : 0.36;
-    screenLight.intensity = 6 * glow * fadeIn * toFace;
-    faceSpot.intensity = 2.2 * glow * fadeIn * toFace; faceSpot.color.copy(screenLight.color);
+    screenLight.intensity = 1.1 * glow * fadeIn * toFace;
+    faceSpot.intensity = 0.16 * glow * fadeIn * toFace; faceSpot.color.copy(screenLight.color);
     bounce.intensity = 0;
     screenLight.color.set(t >= FLAT && t < DROP ? 0xbfe2ff : 0x9ff5e6);
     rimL.intensity = 1.0 * fadeIn * dying; rimR.intensity = 0.6 * fadeIn * dying;
     hairLight.intensity = 9 * fadeIn * dying;
     key.intensity = 4.5 * lit * dying;                              // warm key for "TAIYAAR?"
     side.intensity = 0; amb.intensity = 0.035 * dying + 0.01;
-    bloom.strength = t >= DROP && t < DROP + 0.12 ? 0.9 : 0.45;
     screenMat.color.setScalar(t < DROP + 0.04 ? 1 : 0.8);
     if (t < DROP + 0.04) drawMonitor(t); else drawApp('home');
   } else {
@@ -197,8 +189,8 @@ const faceSpot = new THREE.SpotLight(0x8ff0e0, 0, 2.2, 0.24, 1, 1.6); faceSpot.p
     camera.up.set(0, 1, 0); camera.position.set(c[0][0], c[0][1], c[0][2] - 0.08 * ease(k)); camera.lookAt(...c[1]);
     rimL.intensity = 1.1; rimR.intensity = 0.7; hairLight.intensity = 8; key.intensity = shot.dim ? 1.5 : 3.5;
     side.color.set(shot.color || 0x18ab97); side.intensity = shot.dim ? 0 : 3.5; amb.intensity = 0.035;
-    screenLight.intensity = 0; faceSpot.intensity = 0; bounce.intensity = 0; bloom.strength = 0.45; screenMat.color.setScalar(0.8);
+    screenLight.intensity = 0; faceSpot.intensity = 0; bounce.intensity = 0; screenMat.color.setScalar(0.8);
     drawApp(shot.screen || 'home');
   }
-  composer.render();
+  renderer.render(scene, camera);
 }
