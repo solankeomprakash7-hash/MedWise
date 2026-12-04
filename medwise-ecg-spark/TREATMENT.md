@@ -1,3 +1,29 @@
+# MedWise ECG · "Spark: a beat, letter by letter" (v2, current) — 60 s, 9:16, 30 fps, captions only
+
+Rewritten after feedback: the film must say that MedWise ECG is for everyone learning ECG from the basics to the bedside,
+and that it is different because the live heart model shows how the heart writes its own ECG, so you learn normal first.
+
+| Time | Screen | Action | Caption |
+|---|---|---|---|
+| 0–5 | Home | Spark is born from the logo's pulse line | Every ECG is written by the heart. |
+| 5–9 | Module 1 lesson | Spark lands on the "A beat, letter by letter" heading | Watch it write one beat. Slowly. |
+| 9–13.6 | Heart + lead II | SA → atria light → P drawn | The atria fire: P wave. |
+| 13.6–17.6 | same | held at the AV node, flat PR | The AV node holds it: PR segment. |
+| 17.6–23 | same | splits down both bundles, ventricles light, QRS | The ventricles fire: QRS. |
+| 23–28.6 | same | plateau then recovery: ST, T (Spark rests) | They recover: ST and T wave. |
+| 29–35 | same | PR and ST brackets; silence then crash; Spark cheers | That's normal. Learn it once. |
+| 35–41.8 | 12 leads | same moment, all 12 electrodes | Same beat. Twelve angles. |
+| 41.8–50 | RBBB · V1 preset | cursor picks the preset; Spark bumps the blocked right bundle, takes the slow way; wide QRS, R′ | Break one thing. Now you see it. |
+| 50–56 | Learning path | 4 levels, Spark hops Foundations → Advanced | From the first P wave to the bedside. |
+| 56–60 | Course hero | Spark sleeps on "Start: Waves and intervals" | Students · nurses · interns · residents · physicians / start free with Module 1 |
+
+Music: same band + chip voice; half-time kit and no hats while the beat is written in slow motion (9–28.5), drop before
+"That's normal", crash on the cheer, tom fills into each chapter, lullaby at the end.
+
+---
+
+# v1 (superseded)
+
 # MedWise ECG · "Spark" — Mascot Screencast launch reel (60 s, 9:16, 30 fps, captions only)
 
 ## Three candidate structures

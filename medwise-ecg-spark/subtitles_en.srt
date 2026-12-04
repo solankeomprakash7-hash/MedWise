@@ -1,52 +1,48 @@
 1
-00:00:00,600 --> 00:00:03,700
-3 AM. One ECG. Just you.
+00:00:00,600 --> 00:00:04,700
+Every ECG is written by the heart.
 
 2
-00:00:04,300 --> 00:00:05,800
-Meet Spark: the impulse itself.
+00:00:05,600 --> 00:00:08,900
+Watch it write one beat. Slowly.
 
 3
-00:00:06,500 --> 00:00:12,200
-Module 1: follow the impulse through the heart.
+00:00:09,800 --> 00:00:13,500
+The atria fire: P wave.
 
 4
-00:00:13,000 --> 00:00:19,200
-Slow it to 0.1×. Watch every wave being drawn.
+00:00:13,700 --> 00:00:17,500
+The AV node holds it: PR segment.
 
 5
-00:00:20,000 --> 00:00:24,500
-Now a real 12-lead. Grab the calipers.
+00:00:17,800 --> 00:00:22,900
+The ventricles fire: QRS.
 
 6
-00:00:24,800 --> 00:00:29,200
-R to R: 1059 ms. About 57 a minute.
+00:00:23,200 --> 00:00:28,700
+They recover: ST and T wave.
 
 7
-00:00:30,000 --> 00:00:34,800
-Read it in 9 steps. Same order, every ECG.
+00:00:29,200 --> 00:00:34,800
+That's normal. Learn it once.
 
 8
-00:00:35,000 --> 00:00:40,000
-Rate, rhythm, axis, intervals, ST–T, diagnosis, next step.
+00:00:35,400 --> 00:00:41,600
+Same beat. Twelve angles.
 
 9
-00:00:40,600 --> 00:00:42,800
-Marked step by step.
+00:00:43,200 --> 00:00:49,800
+Break one thing. Now you see it.
 
 10
-00:00:43,000 --> 00:00:44,900
-10 out of 10.
+00:00:50,300 --> 00:00:55,800
+From the first P wave to the bedside.
 
 11
-00:00:45,300 --> 00:00:50,200
-Spot it: one real ECG, three choices.
+00:00:56,200 --> 00:00:57,900
+Students · nurses · interns · residents · physicians
 
 12
-00:00:50,700 --> 00:00:54,800
-Stuck at 3 AM? Look it up.
-
-13
-00:00:55,300 --> 00:01:00,000
+00:00:58,000 --> 00:01:00,000
 MedWise ECG · start free with Module 1
 medwiseee.netlify.app/ecg

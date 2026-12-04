@@ -1,4 +1,4 @@
-"""MedWise ECG · Spark — score, foley and mix (60 s). Two resolutions in the music: a hi-fi band (piano, electric bass,
+"""MedWise ECG · Spark, a beat letter by letter — score, foley and mix (60 s). Two resolutions in the music: a hi-fi band (piano, electric bass,
 tight kit, glockenspiel, CC0 samples) is the app; a chiptune square voice is Spark. Foley comes from events.json
 (written by film.js through tools_events.cjs). 120 BPM, G major, bar = 2 s. No voice."""
 import os, sys, json
@@ -12,8 +12,9 @@ EV = json.load(open(os.path.join(H, 'events.json')))
 M = lambda n: {'C': 0, 'C#': 1, 'D': 2, 'E': 4, 'F': 5, 'F#': 6, 'G': 7, 'A': 9, 'B': 11}[n[:-1]] + 12 * (int(n[-1]) + 1)
 CH = [['G2', 'D4', 'G4', 'B4'], ['D2', 'D4', 'F#4', 'A4'], ['E2', 'E4', 'G4', 'B4'], ['C2', 'C4', 'E4', 'G4']]
 ch = lambda t: CH[int(t // 2) % 4]
-BAND0, DROP0, DROP1, OUT, FIN = 4.0, 42.5, 43.0, 55.0, 59.0
-CHAP = [6.0, 19.5, 29.5, 45.0]
+BAND0, DROP0, DROP1, OUT, FIN = 4.0, 28.55, 29.15, 56.0, 59.0
+CHAP = [5.0, 35.0, 41.8, 50.0]
+SLOW = (9.0, 28.55)          # the beat is written in slow motion: half-time kit, no hats
 ev = []
 # piano: on-beat chord, off-beat stabs in the groove; lullaby arpeggio at the end
 t = BAND0
@@ -31,9 +32,11 @@ while t < OUT:
 for i in range(int(BAND0 / B), int(OUT / B)):
     t = i * B
     if DROP0 - .01 <= t < DROP1: continue
-    ev.append(dict(t=t, inst='bass_drum', pitch=36, dur=.4, vel=.8 if i % 2 == 0 else .55, pan=0, gain=.85))
-    if i % 2 == 1: ev.append(dict(t=t, inst='snare', pitch=38, dur=.25, vel=.45, pan=.05, gain=.45))
-    for h in (0, .25): ev.append(dict(t=t + h, inst='hihat', pitch=42, dur=.1, vel=.32 if h else .42, pan=.25, gain=.32))
+    slow = SLOW[0] <= t < SLOW[1]
+    if not slow or i % 4 == 0: ev.append(dict(t=t, inst='bass_drum', pitch=36, dur=.4, vel=.8 if i % 2 == 0 else .55, pan=0, gain=.8 if slow else .85))
+    if (not slow and i % 2 == 1) or (slow and i % 4 == 2): ev.append(dict(t=t, inst='snare', pitch=38, dur=.25, vel=.4, pan=.05, gain=.4))
+    if not slow:
+        for h in (0, .25): ev.append(dict(t=t + h, inst='hihat', pitch=42, dur=.1, vel=.32 if h else .42, pan=.25, gain=.32))
 for c0 in CHAP:      # tom fill into each chapter wipe, crash on it
     for k, p in enumerate([50, 47, 45, 43]): ev.append(dict(t=c0 - .5 + k * .125, inst='toms', pitch=p, dur=.2, vel=.5 + k * .06, pan=(k - 1.5) * .15, gain=.5))
     ev.append(dict(t=c0, inst='crash', pitch=49, dur=2.2, vel=.5, pan=0, gain=.45))
@@ -74,9 +77,10 @@ for e in EV:
     elif k == 'bang': note(t, M('E6'), .1, .06); note(t + .12, M('E6'), .1, .06)
     elif k == 'yawn': add(chip, sq(hz(M('D5')), .6, .05, f1=hz(M('G4')), duty=.5), t, 1.0, 0)
     elif k == 'snore': add(fx, lp(noiseb(.5, .05, 100, 900), 700), t, 1.0, 0); note(t + .2, M('G4'), .3, .035, 0, .5)
+    elif k == 'merge': add(fx, noiseb(.2, .07), t, 1.0, 0); [note(t + i * .06, M(n), .1, .05) for i, n in enumerate(['D6', 'B5', 'G5'])]
+    elif k == 'bonk': add(fx, sq(220, .18, .07, f1=110, duty=.5), t, 1.0, 0); add(fx, noiseb(.06, .08, 300, 2000), t, 1.0, 0)
     elif k == 'downbeat': [note(t + i * .125, M(n), .1, .06) for i, n in enumerate(['G5', 'D6', 'G6'])]
 # Spark's melody on the steps (one note per hop) and a lullaby at the end
-for i in range(9): note(30.0 + i, [M(n) for n in ['G5', 'A5', 'B5', 'D6', 'B5', 'D6', 'E6', 'D6', 'G6']][i], .22, .06)
 for i, n in enumerate(['B5', 'A5', 'G5', 'D5', 'E5', 'D5', 'B4', 'G4']): note(OUT + .5 + i * .5, M(n), .4, .045, 0, .5)
 # room tone, caret ticks before the band
 room = lp(brown(DUR), 400); room = room / np.abs(room).max() * .012

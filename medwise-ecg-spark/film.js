@@ -1,7 +1,7 @@
-// MedWise ECG · "Spark" — Mascot Screencast launch reel. 60 s, 1080×1920, 30 fps, captions only.
-// The MedWise ECG web app is redrawn in 2D (canvas): home, Module 1 lesson, Practise (real PTB-XL 12-lead), the 9-step read,
-// Your read, Spot it, Library and the Course hero. Labels follow the live site. Spark, a square-pixel electrical impulse,
-// lives inside it and acts out what the app does. The cursor is the user. See TREATMENT.md.
+// MedWise ECG · "Spark: a beat, letter by letter" — Mascot Screencast launch reel. 60 s, 1080×1920, 30 fps, captions only.
+// The MedWise ECG web app is redrawn in 2D (canvas). The live heart model writes one normal beat wave by wave while Spark,
+// a square-pixel electrical impulse, travels the conduction system; then the same beat in all 12 leads; then one thing
+// breaks (right bundle branch block, V1); then the learning path from basics to bedside. The cursor is the user. See TREATMENT.md.
 const W = 1080, H = 1920, DUR = 60.0, B = .5;
 const cv = document.getElementById('c'), g = cv.getContext('2d');
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -115,33 +115,145 @@ class Actor {
     const bl = Math.floor(t / 2.7), bt = t - bl * 2.7 - hash(bl * 3.7) * 1.8; if (bt > 0 && bt < .1) eyes = 'blink';
     if (s.eyes) { const e = typeof s.eyes === 'function' ? s.eyes(t) : s.eyes; if (e && !(eyes === 'blink' && 'nlr'.includes(e))) eyes = e; }
     if (s.arms) arms = typeof s.arms === 'function' ? s.arms(t) : s.arms;
-    if (s.legs) legs = s.legs;
+    if (s.legs) legs = typeof s.legs === 'function' ? s.legs(t) : s.legs;
     const px = s.px || this.px;
     return { x: Math.round(pos.x / (px / 2)) * (px / 2), y: pos.y, px, flip, sq, legs, arms, eyes, op: s.op ? s.op(t) : 1, shadow: s.k === 'jump' || s.k === 'ride' ? 0 : 1 };
   }
 }
 
-// ───────── timeline ─────────
-const CH = [[6.0, '01', 'How the heart writes it'], [19.5, '02', 'Measure a real ECG'], [29.5, '03', 'Read it in 9 steps'], [45.0, '04', 'Spot it · look it up']];
-const WIPES = [6.0, 19.5, 45.0, 50.5, 55.0];
-const SCREENS = [[0, 'home'], [6.0, 'lesson'], [19.5, 'practise'], [40.35, 'result'], [45.0, 'spot'], [50.5, 'library'], [55.0, 'course']];
-const CAPS = [[.6, 3.7, '3 AM. One ECG. Just you.'], [4.3, 5.8, 'Meet Spark: the impulse itself.'],
-  [6.5, 12.2, 'Module 1: follow the impulse through the heart.'], [13.0, 19.2, 'Slow it to 0.1×. Watch every wave being drawn.'],
-  [20.0, 24.5, 'Now a real 12-lead. Grab the calipers.'], [24.8, 29.2, 'R to R: 1059 ms. About 57 a minute.'],
-  [30.0, 34.8, 'Read it in 9 steps. Same order, every ECG.'], [35.0, 40.0, 'Rate, rhythm, axis, intervals, ST–T, diagnosis, next step.'],
-  [40.6, 42.8, 'Marked step by step.'], [43.0, 44.9, '10 out of 10.'],
-  [45.3, 50.2, 'Spot it: one real ECG, three choices.'], [50.7, 54.8, 'Stuck at 3 AM? Look it up.'],
-  [55.3, 60.0, 'MedWise ECG · start free with Module 1', 'medwiseee.netlify.app/ecg']];
+// ───────── timeline: "A beat, letter by letter" ─────────
+const CH = [[5.0, '01', 'A beat, letter by letter'], [35.0, '02', 'Same beat, twelve leads'], [41.8, '03', 'Normal first, then abnormal'], [50.0, '04', 'From basics to bedside']];
+const CH_END = 56.0;
+const WIPES = [5.0, 35.0, 41.8, 50.0, 56.0];
+const SCREENS = [[0, 'home'], [5.0, 'lesson'], [35.0, 'twelve'], [41.8, 'lesson'], [50.0, 'path'], [56.0, 'course']];
+const CAPS = [[.6, 4.7, 'Every ECG is written by the heart.'], [5.6, 8.9, 'Watch it write one beat. Slowly.'],
+  [9.8, 13.5, 'The atria fire: P wave.'], [13.7, 17.5, 'The AV node holds it: PR segment.'], [17.8, 22.9, 'The ventricles fire: QRS.'],
+  [23.2, 28.7, 'They recover: ST and T wave.'], [29.2, 34.8, "That's normal. Learn it once."],
+  [35.4, 41.6, 'Same beat. Twelve angles.'], [43.2, 49.8, 'Break one thing. Now you see it.'],
+  [50.3, 55.8, 'From the first P wave to the bedside.'], [56.2, 57.9, 'Students · nurses · interns · residents · physicians'],
+  [58.0, 60.0, 'MedWise ECG · start free with Module 1', 'medwiseee.netlify.app/ecg']];
 const screenAt = t => { let s = SCREENS[0][1]; for (const [a, n] of SCREENS) if (t >= a) s = n; return s; };
-
-// ───────── per-screen scroll ─────────
-const SCROLL = { home: new Track(0), lesson: new Track(0), practise: new Track(0), result: new Track(0), spot: new Track(0), library: new Track(0), course: new Track(0) };
-SCROLL.lesson.to(12.35, 330, WHIP);
-SCROLL.spot.to(48.5, 70, SCR);
-// content → stage
+const RB = 41.8;                 // from here the lesson is in "Right bundle branch block · V1"
+const SCROLL = { home: new Track(0), lesson: new Track(0), twelve: new Track(0), path: new Track(0), course: new Track(0) };
+SCROLL.lesson.to(8.6, 375, SCR).to(39.0, 160, SCR).to(43.1, 375, SCR);
 const toStage = (scr, t, x, y) => ({ x: WX + x, y: WY + CT + y - SCROLL[scr].at(t) });
 
-// ───────── HOME ─────────
+// ───────── the beat: one clock drives the heart, Spark and the trace ─────────
+const KN = [[9.0, 0], [9.8, .07], [13.6, .17], [17.6, .255], [23.0, .36], [28.6, .66], [29.0, .75]];               // normal beat
+const KR = [[43.4, 0], [43.7, .07], [44.9, .17], [45.5, .255], [48.4, .46], [49.4, .75]];                         // RBBB beat
+function clock(K, t) { if (t <= K[0][0]) return K[0][1]; for (let i = 1; i < K.length; i++) if (t <= K[i][0]) return lerp(K[i - 1][1], K[i][1], (t - K[i - 1][0]) / (K[i][0] - K[i - 1][0])); return K[K.length - 1][1]; }
+const G_ = (u, c, w, a) => a * Math.exp(-(((u - c) / w) ** 2));
+const vNorm = u => G_(u, .12, .028, .11) + G_(u, .265, .009, -.07) + G_(u, .3, .011, 1) + G_(u, .33, .01, -.2) + G_(u, .56, .045, .26);
+const vRBBB = u => G_(u, .12, .028, .08) + G_(u, .285, .01, .3) + G_(u, .322, .012, -.4) + G_(u, .39, .022, .8) + G_(u, .6, .05, -.22);
+const STRIP = { x0: 40, x1: 920, top: 892, h: 236, base: 1048, amp: 118 };
+const rb = t => t >= RB;
+const beatU = t => rb(t) ? clock(KR, t) : clock(KN, t);
+const sv = (t, u) => (rb(t) ? vRBBB : vNorm)(u);
+const sX = u => STRIP.x0 + u / .75 * (STRIP.x1 - STRIP.x0);
+const sY = (t, u) => STRIP.base - STRIP.amp * sv(t, u);
+const traceOn = t => (t >= 9.0 && t < 35) || t >= 43.4;
+const PHASES = [[0, .07, 'Electrical diastole (TP segment)'], [.07, .12, 'Right atrium depolarises'], [.12, .17, 'Left atrium depolarises'], [.17, .255, 'AV node delays the impulse'],
+  [.255, .32, 'Apex and anterior walls depolarise'], [.32, .36, 'Basal walls depolarise last'], [.36, .48, 'Plateau: the ST segment'], [.48, .66, 'Ventricles repolarise'], [.66, 1.01, 'Electrical diastole (TP segment)']];
+
+// ───────── LESSON (Module 1) ─────────
+const HS = .8, H2C = p => [(p[0] - 575) * HS + 480, (p[1] - 630) * HS + 380];
+const PATH = { sa: H2C([380, 668]), mid: H2C([450, 735]), av: H2C([532, 800]), his: H2C([552, 862]) };
+const RBB = [[552, 862], [540, 960], [522, 1040], [470, 1002]].map(H2C), LBB = [[552, 862], [582, 962], [612, 1060], [705, 1010]].map(H2C);
+const APEX = H2C([600, 1100]);
+const PILLS = [['Normal beat · II', 0, 0], ['Normal beat · V1', 0, 1], ['Normal beat · V6', 0, 2], ['Normal beat · aVR', 1, 0], ['Right bundle branch block · V1', 1, 1]];
+const PILL = {};
+function along(pts, f) { const L = []; let tot = 0; for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); L.push(d); tot += d; } let a = clamp(f) * tot, i = 0; while (i < L.length - 1 && a > L[i]) { a -= L[i]; i++; } const k = L[i] ? a / L[i] : 0; return [lerp(pts[i][0], pts[i + 1][0], k), lerp(pts[i][1], pts[i + 1][1], k), i, k]; }
+function polyTo(pts, f) { const [x, y, i] = along(pts, f); g.beginPath(); g.moveTo(...pts[0]); for (let j = 1; j <= i; j++) g.lineTo(...pts[j]); g.lineTo(x, y); }
+function drawLesson(t) {
+  g.fillStyle = C.cream; g.fillRect(0, 0, WW, 1500);
+  mono('MODULE 1 · WAVES AND INTERVALS', 24, 48, 20, '#8A7F70', null, 600);
+  serif('A beat, letter by letter', 24, 122, 60);
+  text('Watch one heartbeat being written, one wave at a time.', 24, 172, 26, { col: '#5E554A' });
+  // presets
+  const act = rb(t) && t > 42.5 ? 'Right bundle branch block · V1' : 'Normal beat · II'; let x = 24, row = 0;
+  for (const [p, r] of PILLS) { if (r !== row) { row = r; x = 24; } const w = tw(p, 21, 600, 'ChivoMono') + 38, y = 214 + r * 58, on = p === act;
+    g.fillStyle = on ? C.brown : '#fff'; rr(x, y, w, 46, 23); g.fill(); if (!on) { g.strokeStyle = '#D9CFBF'; g.lineWidth = 2; g.stroke(); }
+    mono(p, x + 19, y + 30, 21, on ? '#fff' : '#5E554A', null, 600); PILL[p] = [x + w / 2, y + 23]; x += w + 10; }
+  mono('FRONT VIEW · LIMB LEADS LOOK FROM HERE', 24, 358, 19, '#8A7F70');
+  const u = traceOn(t) ? beatU(t) : 0, R = rb(t);
+  const atr = traceOn(t) ? ss(seg(u, .07, .17)) * (1 - ss(seg(u, .26, .36))) : 0;
+  const lv = traceOn(t) ? ss(seg(u, .255, R ? .34 : .36)) * (1 - ss(seg(u, .48, .66))) : 0, rv = traceOn(t) ? ss(seg(u, R ? .34 : .255, R ? .46 : .36)) * (1 - ss(seg(u, .5, .7))) : 0;
+  g.save(); g.translate(480, 380); g.scale(HS, HS); g.translate(-575, -630);
+  const atria = new Path2D(); atria.ellipse(445, 716, 122, 86, 0, 0, 7); atria.ellipse(655, 706, 122, 86, 0, 0, 7);
+  const vent = new Path2D('M 320 808 C 360 768, 800 758, 830 808 C 860 968, 720 1088, 610 1122 C 470 1068, 320 968, 320 808 Z');
+  const cav = new Path2D('M 372 838 C 420 808, 518 808, 540 848 L 556 1052 C 470 1014, 382 946, 372 838 Z M 590 848 C 630 812, 760 812, 776 856 C 776 966, 690 1064, 616 1080 Z');
+  g.fillStyle = '#E7B3A3'; g.fill(vent);
+  // the right ventricle (viewer's left) and the left ventricle light separately, so a late right side shows in RBBB
+  g.save(); g.clip(vent); g.fillStyle = `rgba(214,72,56,${rv * .75})`; g.fillRect(300, 760, 250, 380); g.fillStyle = `rgba(214,72,56,${lv * .75})`; g.fillRect(550, 760, 300, 380); g.restore();
+  g.strokeStyle = '#8C3B2E'; g.lineWidth = 3; g.stroke(vent); g.fillStyle = '#F7E4DC'; g.fill(cav);
+  g.fillStyle = '#EDC3B5'; g.fill(atria); g.fillStyle = `rgba(214,72,56,${atr * .7})`; g.fill(atria); g.stroke(atria);
+  g.restore();
+  for (const [l, p] of [['RA', [285, 745]], ['LA', [815, 745]], ['RV', [300, 900]], ['LV', [810, 900]]]) { const q = H2C(p); mono(l, q[0], q[1], 19, '#8C3B2E', null, 700); }
+  const cond = [[PATH.sa, PATH.mid, PATH.av], [PATH.av, PATH.his], RBB, LBB];
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  cond.forEach((p, i) => { g.strokeStyle = R && i === 2 ? '#B8AFA3' : C.gold; g.lineWidth = 7; g.beginPath(); g.moveTo(...p[0]); for (const q of p.slice(1)) g.lineTo(...q); g.stroke(); });
+  if (traceOn(t)) { const lit = [[cond[0], seg(u, .07, .17)], [cond[1], seg(u, .17, .26)], [cond[2], R ? 0 : seg(u, .255, .32)], [cond[3], seg(u, .255, .32)]], fade = 1 - seg(u, .5, .66);
+    for (const [p, f] of lit) if (f > 0 && fade > 0) { g.globalAlpha = fade; g.strokeStyle = C.red; g.lineWidth = 9; polyTo(p, f); g.stroke(); g.globalAlpha = 1; } }
+  if (R) { const [bx, by] = along(RBB, .22); g.strokeStyle = C.red; g.lineWidth = 6; g.beginPath(); g.moveTo(bx - 13, by - 13); g.lineTo(bx + 13, by + 13); g.moveTo(bx + 13, by - 13); g.lineTo(bx - 13, by + 13); g.stroke(); }
+  for (const [p, l] of [[PATH.sa, 'SA'], [PATH.av, 'AV']]) { const glow = l === 'AV' && traceOn(t) && u > .17 && u < .255 ? .5 + .5 * Math.sin(t * 16) : 0; g.fillStyle = glow ? `rgba(194,65,47,${.5 + .5 * glow})` : '#B07A1E'; g.beginPath(); g.arc(p[0], p[1], 13 + glow * 5, 0, 7); g.fill(); mono(l, p[0] + (l === 'SA' ? -60 : 24), p[1] + 6, 20, '#6E5A3C', null, 700); }
+  // phase card
+  g.fillStyle = '#fff'; rr(20, 790, 920, 88, 16); g.fill(); g.fillStyle = C.red; g.fillRect(20, 802, 6, 64);
+  if (R) { serif('Right bundle branch block', 48, 832, 32); mono('LEAD V1 · THE RIGHT VENTRICLE FIRES LATE', 48, 864, 17, '#8A7F70'); }
+  else { serif((PHASES.find(p => u >= p[0] && u < p[1]) || PHASES[0])[2], 48, 832, 32); mono('LEAD II · 0.1×', 48, 864, 17, '#8A7F70'); }
+  // strip
+  g.fillStyle = '#FFF8F4'; rr(20, STRIP.top, 920, STRIP.h, 16); g.fill(); g.save(); rr(20, STRIP.top, 920, STRIP.h, 16); g.clip();
+  for (let xx = 20; xx < 940; xx += 22) { g.fillStyle = (xx - 20) % 110 ? '#F6D9D2' : '#EDB8AC'; g.fillRect(xx, STRIP.top, 1.2, STRIP.h); }
+  for (let yy = STRIP.top; yy < STRIP.top + STRIP.h; yy += 22) { g.fillStyle = (yy - STRIP.top) % 110 ? '#F6D9D2' : '#EDB8AC'; g.fillRect(20, yy, 920, 1.2); }
+  g.restore(); mono(R ? 'V1' : 'II', 36, STRIP.top + 32, 22, '#6E5A3C', null, 700);
+  if (traceOn(t) && u > .001) { g.strokeStyle = '#2B2A26'; g.lineWidth = 3.6; g.beginPath(); for (let uu = 0; uu <= u; uu += .0015) { const X = sX(uu), Y = sY(t, uu); uu === 0 ? g.moveTo(X, Y) : g.lineTo(X, Y); } g.stroke();
+    g.fillStyle = 'rgba(194,65,47,.25)'; g.fillRect(sX(u) - 1, STRIP.top + 8, 3, STRIP.h - 16); }
+  // letters appear as they are written
+  const labs = R ? [[.12, 'P', -1], [.39, 'R′', -1]] : [[.12, 'P', -1], [.3, 'QRS', -1], [.56, 'T', -1]];
+  if (traceOn(t)) for (const [lu, l] of labs) if (u >= lu) { const k = outQ(seg(u, lu, lu + .03)), X = sX(lu), Y = Math.min(sY(t, lu), STRIP.base) - 20 - 10 * k; g.save(); g.globalAlpha = k; serif(l, X - tw(l, 34, 700, "'Liberation Serif', serif") / 2 + (l === 'QRS' ? 34 : 0), l === 'QRS' ? STRIP.top + 44 : Y, 34, C.red); g.restore(); }
+  // brackets for the intervals once the beat is complete
+  const br = (a, b, l, k, y) => { if (k <= 0) return; g.save(); g.globalAlpha = k; g.strokeStyle = C.brown; g.lineWidth = 3; const xa = sX(a), xb = sX(b); g.beginPath(); g.moveTo(xa, y - 8); g.lineTo(xa, y); g.lineTo(xb, y); g.lineTo(xb, y - 8); g.stroke(); mono(l, (xa + xb) / 2, y + 26, 20, C.brown, 'center', 700); g.restore(); };
+  if (!R) { br(.07, .255, 'PR', outQ(seg(t, 29.2, 29.6)), STRIP.base + 28); br(.33, .48, 'ST', outQ(seg(t, 29.6, 30.0)), STRIP.base + 28); }
+  else br(.255, .46, 'WIDE QRS', outQ(seg(t, 48.5, 48.9)), STRIP.base + 28);
+}
+// ───────── TWELVE LEADS ─────────
+const LEADS = [['I', 'aVR', 'V1', 'V4'], ['II', 'aVL', 'V2', 'V5'], ['III', 'aVF', 'V3', 'V6']];
+const LK = { I: { r: .7 }, II: { r: 1 }, III: { r: .4 }, aVR: { r: -.7, s: -.15, t: -.25, p: -1 }, aVL: { r: .45, p: .4 }, aVF: { r: .7 }, V1: { r: .25, s: .9, t: .12 }, V2: { r: .45, s: 1, t: .3 },
+  V3: { r: .75, s: .7 }, V4: { r: 1.1, s: .45 }, V5: { r: 1.15, s: .25 }, V6: { r: .95, s: .12 } };
+const TW = { x0: 20, y0: 100, w: 223, h: 236, gx: 9, gy: 12, u0: 35.7, u1: 39.9 };
+const twU = t => clamp(seg(t, TW.u0, TW.u1)) * .75;
+function leadV(L, u) { const k = LK[L], p = k.p ?? 1, r = k.r, s = k.s ?? .2, tt = k.t ?? .26 * Math.sign(r);
+  return p * G_(u, .12, .028, .11) + G_(u, .265, .009, -.07 * Math.abs(r)) + r * G_(u, .3, .011, 1) - s * G_(u, .33, .012, 1) + tt * G_(u, .56, .045, 1); }
+function drawTwelve(t) {
+  g.fillStyle = C.cream; g.fillRect(0, 0, WW, 1500);
+  mono('SAME MOMENT, ALL 12 ELECTRODES', 24, 60, 22, '#8A7F70', null, 700);
+  const u = twU(t);
+  LEADS.forEach((row, r) => row.forEach((L, c) => { const x = TW.x0 + c * (TW.w + TW.gx), y = TW.y0 + r * (TW.h + TW.gy);
+    g.fillStyle = '#FFF8F4'; rr(x, y, TW.w, TW.h, 12); g.fill(); g.save(); rr(x, y, TW.w, TW.h, 12); g.clip();
+    for (let xx = x; xx < x + TW.w; xx += 15) { g.fillStyle = '#F6D9D2'; g.fillRect(xx, y, 1, TW.h); } for (let yy = y; yy < y + TW.h; yy += 15) { g.fillStyle = '#F6D9D2'; g.fillRect(x, yy, TW.w, 1); } g.restore();
+    mono(L, x + 12, y + 28, 20, '#6E5A3C', null, 700);
+    const X = uu => x + 10 + uu / .75 * (TW.w - 20), Y = uu => y + TW.h * .62 - 78 * leadV(L, uu);
+    if (u > .001) { g.strokeStyle = '#2B2A26'; g.lineWidth = 2.6; g.beginPath(); for (let uu = 0; uu <= u; uu += .003) uu === 0 ? g.moveTo(X(uu), Y(uu)) : g.lineTo(X(uu), Y(uu)); g.stroke();
+      g.fillStyle = 'rgba(194,65,47,.3)'; g.fillRect(X(u) - 1, y + 6, 2.5, TW.h - 12); } }));
+}
+// ───────── LEARNING PATH ─────────
+const LEVELS = [['Foundations', 'Students and anyone starting from zero', 'Name every wave, measure every interval'],
+  ['Reading', 'Final-year students and interns', 'Read an unknown ECG in order, unaided'],
+  ['Emergencies', 'Interns and residents', 'The right action in 30 s for ECGs that kill'],
+  ['Advanced', 'Residents and exam aspirants', 'Mimics, pre-excitation, pacing, inherited']];
+const LV = { y0: 100, h: 168, gap: 18 }; const lvY = i => LV.y0 + i * (LV.h + LV.gap);
+const T5 = { hop0: 50.7, dt: 1.1 };
+function drawPath(t) {
+  g.fillStyle = C.bg; g.fillRect(0, 0, WW, 1500);
+  mono('LEARNING PATH · 4 LEVELS · 24 UNITS', 24, 60, 22, C.teal, null, 700);
+  LEVELS.forEach(([n, who, out], i) => { const y = lvY(i), on = t > T5.hop0 + i * T5.dt - .05, k = on ? outQ(seg(t, T5.hop0 + i * T5.dt, T5.hop0 + i * T5.dt + .25)) : 0;
+    g.fillStyle = '#fff'; rr(20, y, 920, LV.h, 18); g.fill(); g.strokeStyle = on ? C.teal : C.line; g.lineWidth = on ? 3 : 2; g.stroke();
+    g.fillStyle = on ? C.navy : C.mint; g.beginPath(); g.arc(70, y + 56, 28, 0, 7); g.fill(); text(String(i + 1), 70, y + 67, 30, { wt: 700, col: on ? '#fff' : C.tealD, al: 'center' });
+    text(n, 120, y + 66, 36, { wt: 700, col: C.navy }); text(who, 120, y + 106, 24, { col: C.muted }); text(out, 120, y + 142, 24, { col: C.ink, wt: 500 });
+    if (i === 1) { g.drawImage(IMG.ecg1, 700, y + 18, 220, 106); g.strokeStyle = '#E8CFC8'; g.lineWidth = 1.5; g.strokeRect(700, y + 18, 220, 106); }
+    if (k > 0 && k < 1) { g.strokeStyle = `rgba(32,166,147,${1 - k})`; g.lineWidth = 4; rr(20 - 10 * k, y - 10 * k, 920 + 20 * k, LV.h + 20 * k, 22); g.stroke(); } });
+}
+const DRAW = { home: drawHome, lesson: drawLesson, twelve: drawTwelve, path: drawPath, course: drawCourse };
+const NAV_ON = { home: 'Home', lesson: 'Course', twelve: 'Course', path: 'Course', course: 'Course' };
 const HOME = { logo: { x: 395, y: 40, w: 170 }, headY: 500 };
 function drawHome(t) {
   g.fillStyle = C.bg; g.fillRect(0, 0, WW, 1300);
@@ -155,177 +267,6 @@ function drawHome(t) {
   for (const [i, s] of ["Hi, I'm Dr Omprakash, a DNB Medicine resident.", "I built MedWise ECG because I wished I'd had", 'it when ECGs scared me.'].entries()) text(s, 80, 792 + i * 40, 27, { col: C.ink });
 }
 // ───────── LESSON (Module 1 heart model) ─────────
-const H2C = p => [p[0] - 95, p[1] - 480];
-const PATH = { sa: H2C([380, 668]), mid: H2C([450, 735]), av: H2C([532, 800]), his: H2C([552, 862]) };
-const RBB = [[552, 862], [540, 960], [522, 1040], [470, 1002]].map(H2C), LBB = [[552, 862], [582, 962], [612, 1060], [705, 1010]].map(H2C);
-const T1 = { sa: 7.55, avIn: 9.3, avOut: 10.35, his: 10.85, split: 10.9, bund: 11.85, trace0: 13.2, trace1: 18.8, click: 12.95 };
-const STRIP = { x0: 40, x1: 920, top: 800, base: 985, amp: 135, bw: 440 };
-function ecgV(u) { u = ((u % 1) + 1) % 1; const G = (c, w, a) => a * Math.exp(-(((u - c) / w) ** 2)); return G(.12, .028, .11) + G(.265, .009, -.07) + G(.3, .011, 1) + G(.33, .01, -.2) + G(.56, .045, .26); }
-const stripY = x => STRIP.base - STRIP.amp * ecgV((x - STRIP.x0) / STRIP.bw);
-const tipX = t => lerp(STRIP.x0, STRIP.x1, seg(t, T1.trace0, T1.trace1));
-const PHASES = [[0, .07, 'Electrical diastole (TP segment)'], [.07, .12, 'Right atrium depolarises'], [.12, .17, 'Left atrium depolarises'], [.17, .255, 'AV node delays the impulse'],
-  [.255, .32, 'Apex and anterior walls depolarise'], [.32, .36, 'Basal walls depolarise last'], [.36, .48, 'Plateau: the ST segment'], [.48, .66, 'Ventricles repolarise'], [.66, 1.01, 'Electrical diastole (TP segment)']];
-function phaseCard(t) {
-  if (t < 8.0) return 'Electrical diastole (TP segment)';
-  if (t < T1.trace0 - .3) { if (t < 8.7) return 'Right atrium depolarises'; if (t < T1.avIn) return 'Left atrium depolarises'; if (t < T1.avOut) return 'AV node delays the impulse'; if (t < 11.4) return 'Apex and anterior walls depolarise'; return 'Basal walls depolarise last'; }
-  const u = (((tipX(t) - STRIP.x0) / STRIP.bw) % 1 + 1) % 1; return (PHASES.find(p => u >= p[0] && u < p[1]) || PHASES[0])[2];
-}
-function along(pts, f) { const L = []; let tot = 0; for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); L.push(d); tot += d; } let a = clamp(f) * tot, i = 0; while (i < L.length - 1 && a > L[i]) { a -= L[i]; i++; } const k = L[i] ? a / L[i] : 0; return [lerp(pts[i][0], pts[i + 1][0], k), lerp(pts[i][1], pts[i + 1][1], k), i, k]; }
-function polyTo(pts, f) { const [x, y, i] = along(pts, f); g.beginPath(); g.moveTo(...pts[0]); for (let j = 1; j <= i; j++) g.lineTo(...pts[j]); g.lineTo(x, y); }
-function drawLesson(t) {
-  g.fillStyle = C.cream; g.fillRect(0, 0, WW, 1300);
-  const pills = ['Normal beat · II', 'Normal beat · V1', 'Normal beat · V6']; let x = 24;
-  for (const [i, p] of pills.entries()) { const w = tw(p, 22, 600, 'ChivoMono') + 40; g.fillStyle = i ? '#fff' : C.brown; rr(x, 26, w, 46, 23); g.fill(); if (i) { g.strokeStyle = '#D9CFBF'; g.lineWidth = 2; g.stroke(); } mono(p, x + 20, 57, 22, i ? '#5E554A' : '#fff', null, 600); x += w + 12; }
-  mono('FRONT VIEW · LIMB LEADS LOOK FROM HERE', 24, 118, 19, '#8A7F70');
-  // heart
-  const atr = ss(seg(t, 8.0, T1.avIn)) * (1 - seg(t, 12.6, 13.0)), ven = ss(seg(t, T1.split, T1.bund + .2)) * (1 - seg(t, 12.6, 13.0));
-  g.save(); g.translate(-95, -480);
-  const atria = new Path2D(); atria.ellipse(445, 716, 122, 86, 0, 0, 7); atria.ellipse(655, 706, 122, 86, 0, 0, 7);
-  const vent = new Path2D('M 320 808 C 360 768, 800 758, 830 808 C 860 968, 720 1088, 610 1122 C 470 1068, 320 968, 320 808 Z');
-  const cav = new Path2D('M 372 838 C 420 808, 518 808, 540 848 L 556 1052 C 470 1014, 382 946, 372 838 Z M 590 848 C 630 812, 760 812, 776 856 C 776 966, 690 1064, 616 1080 Z');
-  g.fillStyle = '#E7B3A3'; g.fill(vent); g.fillStyle = `rgba(214,72,56,${ven * .75})`; g.fill(vent); g.strokeStyle = '#8C3B2E'; g.lineWidth = 3; g.stroke(vent);
-  g.fillStyle = '#F7E4DC'; g.fill(cav);
-  g.fillStyle = '#EDC3B5'; g.fill(atria); g.fillStyle = `rgba(214,72,56,${atr * .7})`; g.fill(atria); g.stroke(atria);
-  g.restore();
-  // conduction system: drawn gold, lit red where the impulse has passed
-  const cond = [[PATH.sa, PATH.mid, PATH.av], [PATH.av, PATH.his], RBB, LBB];
-  g.lineCap = 'round'; g.lineJoin = 'round';
-  for (const p of cond) { g.strokeStyle = C.gold; g.lineWidth = 7; g.beginPath(); g.moveTo(...p[0]); for (const q of p.slice(1)) g.lineTo(...q); g.stroke(); }
-  const lit = [[cond[0], seg(t, T1.sa, T1.avIn)], [cond[1], seg(t, T1.avOut, T1.his)], [cond[2], seg(t, T1.split, T1.bund)], [cond[3], seg(t, T1.split, T1.bund)]];
-  const fade = 1 - seg(t, 12.6, 13.0);
-  for (const [p, f] of lit) if (f > 0 && fade > 0) { g.globalAlpha = fade; g.strokeStyle = C.red; g.lineWidth = 9; polyTo(p, f); g.stroke(); g.globalAlpha = 1; }
-  for (const [p, r, l] of [[PATH.sa, 13, 'SA'], [PATH.av, 13, 'AV']]) { const glow = l === 'AV' && t > T1.avIn && t < T1.avOut ? .5 + .5 * Math.sin(t * 18) : 0; g.fillStyle = glow ? `rgba(194,65,47,${.5 + .5 * glow})` : '#B07A1E'; g.beginPath(); g.arc(p[0], p[1], r + glow * 5, 0, 7); g.fill(); mono(l, p[0] + (l === 'SA' ? -60 : 24), p[1] + 6, 20, '#6E5A3C', null, 700); }
-  // phase card
-  g.fillStyle = '#fff'; rr(20, 668, 920, 104, 16); g.fill(); g.fillStyle = C.red; g.fillRect(20, 684, 6, 72);
-  serif(phaseCard(t), 48, 716, 32); mono(t > T1.click ? 'LEAD II · 0.1×' : 'LEAD II · 1×', 48, 752, 18, '#8A7F70');
-  // lead II strip
-  g.fillStyle = '#FFF8F4'; rr(20, STRIP.top, 920, 290, 16); g.fill(); g.save(); rr(20, STRIP.top, 920, 290, 16); g.clip();
-  for (let xx = 20; xx < 940; xx += 22) { g.fillStyle = (xx - 20) % 110 ? '#F6D9D2' : '#EDB8AC'; g.fillRect(xx, STRIP.top, 1.2, 290); }
-  for (let yy = STRIP.top; yy < STRIP.top + 290; yy += 22) { g.fillStyle = (yy - STRIP.top) % 110 ? '#F6D9D2' : '#EDB8AC'; g.fillRect(20, yy, 920, 1.2); }
-  g.restore(); mono('II', 36, STRIP.top + 34, 22, '#6E5A3C', null, 700);
-  const tx = t < T1.trace0 ? STRIP.x0 : tipX(t);
-  if (tx > STRIP.x0 + 1) { g.strokeStyle = '#2B2A26'; g.lineWidth = 3.4; g.beginPath(); for (let xx = STRIP.x0; xx <= tx; xx += 1.5) xx === STRIP.x0 ? g.moveTo(xx, stripY(xx)) : g.lineTo(xx, stripY(xx)); g.stroke();
-    g.fillStyle = 'rgba(194,65,47,.25)'; g.fillRect(tx - 1, STRIP.top + 10, 3, 270); }
-  for (const [u, l] of [[.12, 'P'], [.3, 'QRS'], [.56, 'T']]) { const xx = STRIP.x0 + u * STRIP.bw; if (tx >= xx) { const k = outQ(seg(tx, xx, xx + 40)); g.save(); g.globalAlpha = k; serif(l, xx - tw(l, 30) / 2 + (l === 'QRS' ? 30 : 0), stripY(xx) - 26 - 12 * k - (l === 'QRS' ? -60 : 0), 30, C.red); g.restore(); } }
-  // controls
-  const ctr = ['Step', 'Pause', '0.05×', '0.1×', '0.25×', '1×']; x = 20;
-  for (const c of ctr) { const w = tw(c, 22, 600, 'ChivoMono') + 34, on = (c === '0.1×' && t > T1.click) || (c === '1×' && t <= T1.click); g.fillStyle = on ? C.brown : '#fff'; rr(x, 1112, w, 50, 10); g.fill(); mono(c, x + 17, 1145, 22, on ? '#fff' : '#5E554A', null, 600); LESSON_BTN[c] = [x + w / 2, 1137]; x += w + (c === 'Pause' ? 34 : 10); }
-}
-const LESSON_BTN = {};
-// ───────── PRACTISE (real PTB-XL 12-lead + the 9-step read) ─────────
-const PR = { img: { x: 20, y: 262, w: 920 }, r1: .4615, r2: .5626, rowY: .777, barY: .905, form: 740 };
-PR.img.h = PR.img.w * 1076 / 2236;
-const T2 = { calBtn: 20.7, c1: 22.0, c2: 23.6, readout: 23.75 };
-const rX = f => PR.img.x + f * PR.img.w, iY = f => PR.img.y + f * PR.img.h;
-const STEPS = [
-  { n: 1, title: 'Rate', hint: 'Count it yourself.', kind: 'input', val: '59', unit: '/min' },
-  { n: 2, title: 'Rhythm', hint: 'Regular or not, then where it starts.', kind: 'chips+select', chips: ['Regular', 'Irregular'], pick: 'Regular', sel: 'Sinus rhythm' },
-  { n: 3, title: 'Axis', hint: 'Lead I and aVF; check II if they disagree.', kind: 'chips', chips: ['Normal', 'Left', 'Right', 'Extreme'], pick: 'Normal' },
-  { n: 4, title: 'PR interval', kind: 'input', val: '208', unit: 'ms', extra: '☐ no fixed PR' },
-  { n: 5, title: 'QRS width', kind: 'input', val: '92', unit: 'ms' },
-  { n: 6, title: 'QT interval', kind: 'input', val: '428', unit: 'ms', extra: 'QTc ≈ 424 ms (Bazett, from your rate)' },
-  { n: 7, title: 'ST segment, T waves and extras', hint: 'Tick everything you see.', kind: 'chips', pick: 'High QRS voltage',
-    chips: ['ST elevation', 'ST depression', 'T inversion', 'Tall / peaked T', 'Pathological Q', 'Delta wave', 'Prominent U', 'No visible P', 'High QRS voltage', 'Dominant R in V1', 'Pacing spikes', 'No ST–T change'] },
-  { n: 8, title: 'Diagnosis', kind: 'select', sel: 'LV hypertrophy', ph: 'Choose the best fit…' },
-  { n: 9, title: 'What do you do next?', kind: 'list', pick: 'No emergency: treat the cause, routine follow-up',
-    chips: ['Reperfuse now: cath lab or thrombolysis', 'Shock or pace now', 'Pacing pads on; admit for pacing', 'Treat now at the bedside (drug, electrolyte, vagal)', 'Call a senior; admit for urgent work-up', 'No emergency: treat the cause, routine follow-up', 'Fix the electrodes and repeat the ECG'] },
-];
-const T3 = { s0: 30.0, dt: 1.0, check: 39.35, whip: 40.35 };
-STEPS.forEach((s, i) => { s.t = T3.s0 + i * T3.dt; s.act = s.t + .3; });
-function layoutSteps() {
-  let y = PR.form + 30;
-  for (const s of STEPS) {
-    s.y = y; let cy = y + (s.hint ? 92 : 62); s.items = [];
-    if (s.kind === 'input') { s.items.push({ x: 104, y: cy, w: 150, h: 56, label: s.val }); cy += 56; }
-    if (s.kind.startsWith('chips')) { let x = 104; for (const c of s.chips) { const w = tw(c, 22, 600) + 36; if (x + w > 920) { x = 104; cy += 58; } s.items.push({ x, y: cy, w, h: 48, label: c }); x += w + 10; } cy += 48; }
-    if (s.kind.endsWith('select')) { if (s.kind !== 'select') cy += 12; s.items.push({ x: 104, y: cy, w: 440, h: 56, label: s.sel, sel: 1 }); cy += 56; }
-    if (s.kind === 'list') { for (const c of s.chips) { s.items.push({ x: 104, y: cy, w: 816, h: 56, label: c }); cy += 64; } cy -= 8; }
-    s.target = s.items.find(it => it.label === (s.pick || s.sel || s.val)) || s.items[0];
-    y = cy + 30; s.bottom = y; y += 26;
-  }
-  PR.check = { x: 50, y: y + 4, w: 240, h: 64 }; PR.h = y + 120;
-}
-function stepVal(s, t) { return t >= s.act; }
-function drawPractise(t) {
-  g.fillStyle = C.bg; g.fillRect(0, 0, WW, PR.h + 400);
-  text('Read this 12-lead', 24, 70, 46, { wt: 700, col: C.navy }); mono('PTB-XL RECORD 10590 · F, 67 Y', 26, 110, 19, C.muted);
-  const on = t > T2.calBtn; let x = 940;
-  for (const [l, a] of [['Zoom', 0], ['Calipers', on]]) { const w = tw(l, 24, 600) + 70; x -= w; g.fillStyle = a ? C.navy : '#fff'; rr(x, 140, w, 56, 12); g.fill(); if (!a) { g.strokeStyle = C.line; g.lineWidth = 2; g.stroke(); }
-    g.strokeStyle = a ? '#fff' : C.ink; g.lineWidth = 2.4; if (l === 'Zoom') { g.beginPath(); g.arc(x + 28, 166, 8, 0, 7); g.moveTo(x + 34, 172); g.lineTo(x + 40, 178); g.stroke(); } else { g.save(); g.translate(x + 30, 168); g.rotate(-.7); rr(-12, -5, 24, 10, 2); g.stroke(); g.restore(); }
-    text(l, x + 48, 177, 24, { wt: 600, col: a ? '#fff' : C.ink }); PR[l] = [x + w / 2, 168]; x -= 12; }
-  if (t > T2.readout) { g.save(); g.globalAlpha = outQ(seg(t, T2.readout, T2.readout + .2)); mono('Δt 1059 ms (26.5 small squares) · Δv 0.0 mm · 57/min if R–R', 24, 236, 19.5, C.ink, null, 500); g.restore(); }
-  g.drawImage(IMG.ecg1, PR.img.x, PR.img.y, PR.img.w, PR.img.h); g.strokeStyle = '#E8CFC8'; g.lineWidth = 2; g.strokeRect(PR.img.x, PR.img.y, PR.img.w, PR.img.h);
-  // calipers
-  if (t > T2.c1) { const xa = rX(PR.r1), xb = t > T2.c2 ? rX(PR.r2) : clamp(CURSOR_CONTENT_X(t), xa, 940), y0 = iY(.66), y1 = iY(1.0) + 14, yb = iY(PR.barY);
-    g.strokeStyle = C.navy; g.lineWidth = 2; g.setLineDash([6, 5]); g.beginPath(); g.moveTo(xa, y0); g.lineTo(xa, y1); if (t > T2.c2) { g.moveTo(xb, y0); g.lineTo(xb, y1); } g.stroke(); g.setLineDash([]);
-    g.lineWidth = 3.5; g.beginPath(); g.moveTo(xa - 4, yb); g.lineTo(xb + 4, yb); g.stroke(); }
-  // form card
-  g.fillStyle = '#fff'; rr(20, PR.form, 920, PR.h - PR.form - 20, 22); g.fill();
-  for (const s of STEPS) {
-    text(String(s.n), 50, s.y + 34, 30, { wt: 700, col: C.teal }); text(s.title, 104, s.y + 34, 31, { wt: 600, col: C.navy });
-    if (s.hint) text(s.hint, 104, s.y + 68, 22, { it: 1, col: C.muted });
-    const done = stepVal(s, t);
-    for (const it of s.items) {
-      if (s.kind === 'input') { g.strokeStyle = C.line; g.lineWidth = 2; rr(it.x, it.y, it.w, it.h, 10); g.stroke(); const typed = done ? s.val.slice(0, Math.min(s.val.length, 1 + Math.floor((t - s.act) / .11))) : '';
-        text(typed || (s.n === 1 ? 'e.g. 75' : ''), it.x + 16, it.y + 37, 26, { col: typed ? C.ink : '#A9B0BC' }); mono(s.unit, it.x + it.w + 14, it.y + 36, 20); if (s.extra && (s.n !== 6 || done)) mono(s.extra, it.x + it.w + 80, it.y + 36, s.n === 6 ? 17 : 20, s.n === 6 ? C.ink : C.muted); }
-      else if (it.sel) { g.strokeStyle = C.line; g.lineWidth = 2; rr(it.x, it.y, it.w, it.h, 10); g.stroke(); text(done ? it.label : (s.ph || 'Choose…'), it.x + 16, it.y + 37, 24, { col: done ? C.ink : '#A9B0BC' }); g.strokeStyle = C.ink; g.beginPath(); g.moveTo(it.x + it.w - 34, it.y + 24); g.lineTo(it.x + it.w - 26, it.y + 32); g.lineTo(it.x + it.w - 18, it.y + 24); g.stroke(); }
-      else { const sel = done && it.label === s.pick, k = sel ? outQ(seg(t, s.act, s.act + .15)) : 0; g.fillStyle = sel ? C.navy : '#fff'; rr(it.x, it.y, it.w, it.h, s.kind === 'list' ? 12 : 24); g.fill(); if (!sel) { g.strokeStyle = C.line; g.lineWidth = 2; g.stroke(); }
-        text(it.label, it.x + (s.kind === 'list' ? 18 : 18), it.y + it.h / 2 + 8, s.kind === 'list' ? 22 : 21, { wt: s.kind === 'list' ? 400 : 600, col: sel ? '#fff' : C.ink }); if (k && k < 1) { g.strokeStyle = `rgba(32,166,147,${1 - k})`; g.lineWidth = 3; rr(it.x - 6 * k, it.y - 6 * k, it.w + 12 * k, it.h + 12 * k, 24); g.stroke(); } }
-    }
-    g.fillStyle = C.line; g.fillRect(40, s.bottom, 880, 2);
-  }
-  const ck = PR.check, pr = t > T3.check && t < T3.check + .25 ? 4 : 0;
-  g.fillStyle = C.navy; rr(ck.x, ck.y + pr, ck.w, ck.h, 12); g.fill(); text('Check my read', ck.x + ck.w / 2, ck.y + pr + 41, 25, { wt: 600, col: '#fff', al: 'center' });
-}
-// ───────── RESULT ─────────
-const RES = [['Rate', '59/min'], ['Regularity', 'Regular'], ['Rhythm', 'Sinus rhythm'], ['Axis', 'Normal'], ['PR', '208 ms'], ['QRS', '92 ms'], ['QT', '428 ms'], ['ST–T and extras', 'High QRS voltage'], ['Diagnosis', 'LV hypertrophy'], ['Next step', 'No emergency: treat the cause…']];
-const RS = { row0: 430, rh: 60, tickX: 890, card: 110 };
-const T4 = { hop0: 40.95, hopDt: .16, up0: 42.65, up1: 43.0 };
-const tickT = i => T4.hop0 + i * T4.hopDt + .1;
-function drawResult(t) {
-  g.fillStyle = C.bg; g.fillRect(0, 0, WW, 1400);
-  text('Your read', 24, 72, 50, { wt: 700, col: C.navy });
-  g.fillStyle = '#fff'; rr(20, RS.card, 920, 240, 16); g.fill(); g.fillStyle = C.teal; g.fillRect(20, RS.card, 6, 240);
-  mono('SCORE · 10 OF 10 STEPS', 50, RS.card + 46, 21, C.muted, null, 600); text('LV hypertrophy', 50, RS.card + 98, 40, { wt: 600, col: C.navy });
-  for (const [i, s] of ['Typical pattern: High QRS voltage (S V1 + R V5/V6 of', '35 mm or more), often with lateral strain.', 'Confirm on echo.'].entries()) text(s, 50, RS.card + 144 + i * 32, 23, { wt: i === 0 ? 400 : 400, col: C.ink });
-  mono('STEP', 24, RS.row0 - 22, 18, C.muted, null, 600); mono('YOU', 300, RS.row0 - 22, 18, C.muted, null, 600);
-  RES.forEach(([a, b], i) => { const y = RS.row0 + i * RS.rh; g.fillStyle = C.line; g.fillRect(20, y, 920, 1.5); mono(a, 24, y + 38, 19, C.ink); text(b, 300, y + 38, 24, { col: C.ink });
-    const k = stepR(t - tickT(i), { w: 22, z: .5 }); if (k > .01) { g.save(); g.translate(RS.tickX, y + 30); g.scale(k, k); g.strokeStyle = C.green; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, 14, 0, 7); g.stroke(); g.beginPath(); g.moveTo(-6, 0); g.lineTo(-1.5, 5); g.lineTo(7, -5); g.stroke(); g.restore(); } });
-  text('ECG: PTB-XL record 10590_lr, F, 67 y. Licensed CC BY 4.0 via PhysioNet.', 24, RS.row0 + 10 * RS.rh + 44, 19, { col: C.muted });
-}
-// ───────── SPOT IT ─────────
-const SP = { img: { x: 20, y: 130, w: 920 }, opt0: 0, pick: 48.0 };
-SP.img.h = SP.img.w * 940 / 2240; SP.opt0 = SP.img.y + SP.img.h + 26;
-const OPTS = ['LV hypertrophy with strain', 'Right ventricular hypertrophy', 'Mobitz II'];
-const optY = i => SP.opt0 + i * 92;
-function drawSpot(t) {
-  g.fillStyle = C.bg; g.fillRect(0, 0, WW, 1400);
-  text('What does this 12-lead show?', 24, 72, 40, { wt: 700, col: C.navy }); mono(t > SP.pick ? 'Streak 1' : 'Streak 0', 24, 108, 19, C.muted, null, 600);
-  g.drawImage(IMG.ecg2, SP.img.x, SP.img.y, SP.img.w, SP.img.h);
-  OPTS.forEach((o, i) => { const y = optY(i), ok = t > SP.pick && i === 1, dim = t > SP.pick && i !== 1;
-    g.fillStyle = ok ? '#E3F4EC' : '#fff'; rr(20, y, 920, 78, 14); g.fill(); g.strokeStyle = ok ? C.green : C.line; g.lineWidth = 2; g.stroke();
-    mono(String(i + 1), 50, y + 48, 20, '#A9B0BC'); text(o, 90, y + 50, 28, { col: ok ? C.green : dim ? '#A9B0BC' : C.ink, wt: ok ? 600 : 400 });
-    if (ok) { g.strokeStyle = C.green; g.lineWidth = 3; g.beginPath(); g.moveTo(880, y + 40); g.lineTo(888, y + 48); g.lineTo(904, y + 30); g.stroke(); } });
-  if (t > SP.pick + .15) { g.save(); g.globalAlpha = outQ(seg(t, SP.pick + .15, SP.pick + .4)); const y = optY(3) + 10; let w = text('Correct.', 24, y + 20, 25, { wt: 700, col: C.green }); text(' Taught in Module 6, Chamber enlargement', 24 + w, y + 20, 25, { col: C.ink }); text('(Student).', 24, y + 56, 25, { col: C.ink });
-    g.fillStyle = '#fff'; rr(24, y + 84, 220, 58, 10); g.fill(); g.strokeStyle = C.line; g.stroke(); text('See the module', 134, y + 121, 22, { wt: 600, col: C.ink, al: 'center' }); g.fillStyle = C.navy; rr(256, y + 84, 130, 58, 10); g.fill(); text('Next →', 321, y + 121, 22, { wt: 600, col: '#fff', al: 'center' }); g.restore(); }
-}
-// ───────── LIBRARY ─────────
-const LB = { box: { x: 20, y: 300, w: 920, h: 76 }, q: 'STEMI or mimic', k0: 51.1, kd: .11, res: 52.85 };
-const typedN = t => clamp(Math.floor((t - LB.k0) / LB.kd) + 1, 0, LB.q.length);
-const caretX = t => LB.box.x + 70 + tw(LB.q.slice(0, typedN(t)), 30);
-function drawLibrary(t) {
-  g.fillStyle = C.bg; g.fillRect(0, 0, WW, 1400);
-  text('Look up any ECG finding', 24, 72, 46, { wt: 700, col: C.navy });
-  for (const [i, s] of ['Every wave, interval and diagnosis on one page each:', 'what to look for, why it happens, what to do, real', 'ECG examples, and a link to the lesson that teaches it.'].entries()) text(s, 24, 128 + i * 38, 25, { col: C.muted });
-  const b = LB.box, foc = t > LB.k0 - .25; g.fillStyle = '#fff'; rr(b.x, b.y, b.w, b.h, 16); g.fill(); g.strokeStyle = foc ? C.teal : C.line; g.lineWidth = foc ? 3.5 : 2; g.stroke();
-  g.strokeStyle = C.muted; g.lineWidth = 2.5; g.beginPath(); g.arc(b.x + 38, b.y + 36, 10, 0, 7); g.moveTo(b.x + 45, b.y + 43); g.lineTo(b.x + 52, b.y + 50); g.stroke();
-  const n = typedN(t); text(n ? LB.q.slice(0, n) : 'Search: STEMI, Wellens, AV block…', b.x + 70, b.y + 48, 30, { col: n ? C.ink : '#A9B0BC' });
-  if (foc && Math.floor(t * 2.2) % 2 === 0) { g.fillStyle = C.ink; g.fillRect(caretX(t) + 2, b.y + 20, 2.5, 38); }
-  if (t > LB.res) { const k = outQ(seg(t, LB.res, LB.res + .25)); g.save(); g.globalAlpha = k; g.translate(0, (1 - k) * 14); g.fillStyle = '#fff'; rr(20, 400, 920, 108, 16); g.fill(); g.strokeStyle = C.line; g.lineWidth = 2; g.stroke();
-    text('STEMI or mimic?', 48, 446, 30, { wt: 600, col: C.navy }); text('STEMI or mimic?', 48, 484, 24, { col: C.muted }); g.strokeStyle = C.line; rr(752, 432, 130, 46, 23); g.stroke(); text('Compare', 817, 462, 21, { wt: 600, col: C.ink, al: 'center' }); g.restore(); }
-  text('For education only, not for clinical decisions. Real ECGs from PTB-XL and', 24, 560, 19, { col: C.muted }); text('Chapman–Shaoxing (CC BY 4.0); animated tracings are teaching models.', 24, 588, 19, { col: C.muted });
-}
-// ───────── COURSE (end) ─────────
 const CO = { btn: { x: 20, y: 470, w: 920, h: 86 } };
 function drawCourse(t) {
   g.fillStyle = C.bg; g.fillRect(0, 0, WW, 1400);
@@ -334,11 +275,7 @@ function drawCourse(t) {
   for (const [i, s] of ['12 modules, from the first P wave to bedside cases.', 'Each module runs a live heart model: the conduction', 'system fires, the vector swings, and all twelve leads', 'draw it in step. Slow it down, measure with calipers,', 'then test yourself.'].entries()) text(s, 24, 272 + i * 36, 25, { col: C.muted });
   const b = CO.btn; g.fillStyle = C.navy; rr(b.x, b.y, b.w, b.h, 14); g.fill(); text('Start: Waves and intervals  →', 480, b.y + 54, 31, { wt: 600, col: '#fff', al: 'center' });
   mono('0 of 12 modules complete · 2 open to you', 24, b.y + 140, 21, C.muted);
-}
-const DRAW = { home: drawHome, lesson: drawLesson, practise: drawPractise, result: drawResult, spot: drawSpot, library: drawLibrary, course: drawCourse };
-const NAV_ON = { home: 'Home', lesson: 'Course', practise: 'Practise', result: 'Practise', spot: 'Course', library: 'Library', course: 'Course' };
-
-// ───────── window chrome ─────────
+}// ───────── window chrome ─────────
 function chrome(scr) {
   g.fillStyle = '#EEF1F4'; rr(0, 0, WW, 50, 26); g.fill(); g.fillRect(0, 26, WW, 24);
   ['#E46A5E', '#E8B84A', '#5CBF6A'].forEach((c, i) => { g.fillStyle = c; g.beginPath(); g.arc(28 + i * 22, 25, 6.5, 0, 7); g.fill(); });
@@ -362,110 +299,6 @@ function chrome(scr) {
     if (i === 5) { g.arc(cx, y, 11, 0, 7); g.moveTo(cx, y - 1); g.lineTo(cx, y + 6); }
     g.stroke(); text(l, cx, CB + 88, 20, { wt: on ? 700 : 400, col: on ? C.navy : C.muted, al: 'center' }); });
 }
-
-// ───────── Spark's performance ─────────
-const A = new Actor(6), MINI = [new Actor(4), new Actor(4)];
-// home: born from the logo's pulse line, lands on the heading on the downbeat
-const logoTop = { x: HOME.logo.x + 150, y: HOME.logo.y + 44 }, headTop = { x: 640, y: 420 - 50 };
-A.hide(0, 2.9).stand(2.9, 3.45, logoTop, { eyes: 'wide', still: 1 }).jump(3.45, 4.0, logoTop, headTop, 150, { big: 1 })
-  .stand(4.0, 5.75, headTop, { eyes: t => t < 4.6 ? 'happy' : t < 5.2 ? 'l' : 'r', arms: t => t > 4.15 && t < 4.9 ? 'wave' : 'down' }).hide(5.75, 7.0);
-ev(2.9, 'born'); ev(4.0, 'downbeat');
-// lesson: drop onto the SA node, run the conduction path, hold at the AV node, split down both bundles
-const above = { x: PATH.sa[0], y: PATH.sa[1] - 260 }, sa = { x: PATH.sa[0], y: PATH.sa[1] };
-A.jump(7.0, T1.sa, above, sa, 10).stand(T1.sa, 8.0, sa, { eyes: 'r' })
-  .walk(8.0, T1.avIn, [PATH.sa, PATH.mid, PATH.av]).stand(T1.avIn, T1.avOut, { x: PATH.av[0], y: PATH.av[1] }, { eyes: t => (t * 3 | 0) % 2 ? 'u' : 'd', still: 1 })
-  .walk(T1.avOut, T1.his, [PATH.av, PATH.his]).hide(T1.split, T1.trace0 - .15);
-MINI[0].walk(T1.split, T1.bund, RBB).hide(T1.bund, 99); MINI[1].walk(T1.split, T1.bund, LBB).hide(T1.bund, 99);
-ev(T1.sa, 'zap'); ev(T1.avIn, 'hold'); ev(T1.split, 'split'); ev(T1.bund, 'pop');
-// the strip: Spark rides the trace tip as lead II is drawn
-A.ride(T1.trace0 - .15, T1.trace1 + .05, t => { const x = tipX(Math.max(t, T1.trace0)), y = stripY(x), sl = (stripY(x + 4) - stripY(x - 4)) / 8;
-  return { x, y, legs: Math.abs(sl) > .6 ? 'tuck' : Math.floor(t * 8) % 2 ? 'walkA' : 'walkB', arms: Math.abs(sl) > .6 ? 'up' : 'down', eyes: sl < -.6 ? 'u' : 'r' }; })
-  .stand(T1.trace1 + .05, 19.3, { x: STRIP.x1, y: stripY(STRIP.x1) }, { eyes: 'happy', arms: 'up' }).hide(19.3, 20.2);
-for (const [u, n] of [[.12, 0], [.3, 1], [.56, 2], [1.12, 0], [1.3, 1], [1.56, 2]]) ev(lerp(T1.trace0, T1.trace1, (u * STRIP.bw) / (STRIP.x1 - STRIP.x0)), 'wave', { n });
-// practise: watch the ECG from the title, then ride the caliper bar, then stand on the readout
-const titleTop = { x: 420, y: 70 - 34 }, barL = () => ({ x: rX(PR.r1) + 26, y: iY(PR.barY) - 2 });
-A.jump(20.2, 20.65, { x: 420, y: -120 }, titleTop, 20).stand(20.65, 22.15, titleTop, { eyes: t => t < 21.0 ? 'n' : 'd' })
-  .jump(22.15, 22.6, titleTop, barL, 90)
-  .ride(22.6, T2.c2 + .05, t => ({ x: clamp(CURSOR_CONTENT_X(t), rX(PR.r1) + 30, rX(PR.r2)) - 18, y: iY(PR.barY) - 2, legs: 'stand', eyes: 'r' }))
-  .stand(T2.c2 + .05, 24.55, { x: rX(PR.r2) - 18, y: iY(PR.barY) - 2 }, { eyes: 'u' })
-  .jump(24.55, 25.05, { x: rX(PR.r2) - 18, y: iY(PR.barY) - 2 }, () => ({ x: PR.Calipers[0], y: 140 }), 120)
-  .stand(25.05, 29.2, () => ({ x: PR.Calipers[0], y: 140 }), { eyes: t => t < 26 ? 'happy' : 'l', arms: t => t < 25.8 ? 'up' : 'down' });
-// 9 steps: hop from step number to step number, then stomp "Check my read"
-const numTop = s => ({ x: 64, y: s.y + 12 });
-A.jump(29.2, T3.s0, () => ({ x: PR.Calipers[0], y: 140 }), () => numTop(STEPS[0]), 140);
-STEPS.forEach((s, i) => { const nx = STEPS[i + 1]; A.stand(s.t, nx ? nx.t - .32 : T3.check - .4, () => numTop(s), { eyes: 'r' }); if (nx) A.jump(nx.t - .32, nx.t, () => numTop(s), () => numTop(nx), 60); });
-const ckTop = () => ({ x: PR.check.x + PR.check.w / 2, y: PR.check.y });
-A.jump(T3.check - .4, T3.check, () => numTop(STEPS[8]), ckTop, 110, { big: 1 }).stand(T3.check, T3.whip, ckTop, { eyes: 'happy', arms: 'up' }).hide(T3.whip, T4.hop0 - .05);
-// result: hop down the tick column, then up onto the score card for the freeze
-const tickTop = i => ({ x: RS.tickX, y: RS.row0 + i * RS.rh + 14 });
-A.jump(T4.hop0 - .3, T4.hop0 - .05, { x: RS.tickX, y: RS.row0 - 160 }, tickTop(0), 20);
-for (let i = 0; i < 10; i++) { const t0 = T4.hop0 + i * T4.hopDt; if (i) A.jump(t0 - .12, t0, tickTop(i - 1), tickTop(i), 26); A.stand(t0, t0 + T4.hopDt - .12, tickTop(i), { eyes: 'd', still: 1 }); ev(tickT(i), 'tick', { i }); }
-const cardTop = { x: 600, y: RS.card };
-A.stand(T4.hop0 + 9 * T4.hopDt, T4.up0, tickTop(9), { eyes: 'u' }).jump(T4.up0, T4.up1, tickTop(9), cardTop, 200, { big: 1 })
-  .stand(T4.up1, 45.0, cardTop, { eyes: 'happy', arms: t => Math.floor(t * 4) % 2 ? 'up' : 'wave' });
-// spot it: worried on top of option 1 with a "!", cheers on the right answer
-const opTop = i => ({ x: 640, y: optY(i) });
-A.jump(45.5, 46.0, { x: 640, y: -100 }, opTop(0), 20).stand(46.0, SP.pick + .05, opTop(0), { eyes: t => ['l', 'r', 'u'][(t * 2.5 | 0) % 3] })
-  .jump(SP.pick + .05, SP.pick + .45, opTop(0), opTop(1), 70).stand(SP.pick + .45, 50.4, opTop(1), { eyes: 'happy', arms: t => Math.floor(t * 4) % 2 ? 'up' : 'down' });
-// library: ride the caret as the search is typed, hop onto the result
-const boxTop = t => ({ x: caretX(t) + 28, y: LB.box.y });
-A.jump(50.85, 51.15, { x: 140, y: -100 }, { x: LB.box.x + 98, y: LB.box.y }, 20).ride(51.15, LB.res + .15, t => ({ ...boxTop(t), legs: Math.floor(t * 9) % 2 ? 'walkA' : 'walkB', eyes: 'r' }))
-  .jump(LB.res + .15, LB.res + .5, () => boxTop(LB.res + .15), { x: 520, y: 400 }, 60).stand(LB.res + .5, 55.0, { x: 520, y: 400 }, { eyes: 'happy', arms: 'wave' });
-// course: drops onto the heading, walks to the Start button, falls asleep
-const coHead = { x: 300, y: 214 - 46 }, btnTop = { x: 760, y: CO.btn.y };
-A.jump(55.35, 55.8, { x: 300, y: -100 }, coHead, 20).stand(55.8, 56.3, coHead, { eyes: 'r' }).jump(56.3, 56.75, coHead, btnTop, 90)
-  .stand(56.75, 57.4, btnTop, { eyes: t => t < 57.1 ? 'u' : 'shut' }).stand(57.4, 61, btnTop, { eyes: 'shut', legs: 'sit', still: 1 });
-ev(57.1, 'yawn'); for (let t = 57.8; t < 60; t += 1.0) ev(t, 'snore');
-for (const t of WIPES) ev(t - .3, 'wipe');
-ev(12.35, 'whip'); ev(29.3, 'whip'); ev(T3.whip, 'whip'); ev(43.0, 'freeze'); ev(SP.pick + .1, 'correct'); ev(LB.res, 'pop'); ev(T2.readout, 'pop');
-ev(46.0, 'bang');
-
-// ───────── cursor (the user) ─────────
-// [t_click, screen, target(t) in content coords, kind]
-const CLK = [];
-const click = (t, scr, fn, kind = 'click') => CLK.push({ t, scr, fn, kind });
-click(T1.click, 'lesson', () => ({ x: LESSON_BTN['0.1×'][0], y: LESSON_BTN['0.1×'][1] }));
-click(T2.calBtn, 'practise', () => ({ x: PR.Calipers[0], y: PR.Calipers[1] }));
-click(T2.c1, 'practise', () => ({ x: rX(PR.r1), y: iY(PR.rowY) }));
-click(T2.c2, 'practise', () => ({ x: rX(PR.r2), y: iY(PR.rowY) }));
-STEPS.forEach(s => { click(s.act - .02, 'practise', () => ({ x: s.target.x + Math.min(s.target.w, 300) / 2, y: s.target.y + s.target.h / 2 })); if (s.kind === 'input') for (let k = 0; k < s.val.length; k++) ev(s.act + .06 + k * .11, 'key', { k: s.val[k] }); });
-STEPS.filter(s => s.kind === 'chips+select').forEach(s => click(s.act + .35, 'practise', () => ({ x: s.items[2].x + 200, y: s.items[2].y + 28 })));
-click(SP.pick, 'spot', () => ({ x: 400, y: optY(1) + 40 }));
-click(LB.k0 - .3, 'library', () => ({ x: 400, y: LB.box.y + 38 }));
-for (let k = 0; k < LB.q.length; k++) ev(LB.k0 + k * LB.kd, 'key', { k: LB.q[k] });
-CLK.sort((a, b) => a.t - b.t); for (const c of CLK) ev(c.t, 'click');
-const CVIS = [[12.45, 13.6], [20.1, 24.3], [29.85, 39.0], [47.2, 48.8], [50.6, 51.3]];
-function cursorAt(t) {
-  const vis = CVIS.find(([a, b]) => t >= a - .2 && t < b + .2); if (!vis) return null;
-  const op = Math.min(seg(t, vis[0] - .2, vis[0]), 1 - seg(t, vis[1], vis[1] + .2)), scr = screenAt(t);
-  const cl = CLK.filter(c => c.scr === scr && c.t >= vis[0] - .5 && c.t <= vis[1] + .5); if (!cl.length) return null;
-  let nx = cl.find(c => c.t >= t - .08) || cl[cl.length - 1], pv = [...cl].reverse().find(c => c.t < t - .08);
-  const P = c => { const p = c.fn(t); return toStage(scr, t, p.x, p.y); };
-  const to = P(nx), from = pv ? P(pv) : { x: to.x + 160, y: to.y + 260 };
-  const t0 = pv ? pv.t + .08 : vis[0] - .2, u = eio(seg(t, t0, Math.max(t0 + .2, nx.t - .06)));
-  const dx = to.x - from.x, dy = to.y - from.y, L = Math.hypot(dx, dy) || 1, arc = Math.min(40, L * .15) * Math.sin(Math.PI * u);
-  let x = lerp(from.x, to.x, u) - dy / L * arc, y = lerp(from.y, to.y, u) + dx / L * arc;
-  if (scr === 'practise' && t > T2.c1 && t < T2.c2) { const k = eio(seg(t, T2.c1 + .1, T2.c2 - .08)), a = toStage(scr, t, rX(PR.r1), iY(PR.rowY)), b = toStage(scr, t, rX(PR.r2), iY(PR.rowY)); x = lerp(a.x, b.x, k); y = a.y; }
-  const press = Math.max(...cl.map(c => Math.exp(-(((t - c.t) / .06) ** 2))));
-  return { x, y, op, press, cl };
-}
-function CURSOR_CONTENT_X(t) { const c = cursorAt(t); return c ? c.x - WX : rX(PR.r2); }
-
-// ───────── camera (stage coords; zoom ≥ 1, never past the stage) ─────────
-const CAM = { x: new Track(540), y: new Track(870), z: new Track(1) };
-function cam(t, x, y, z, sp = CAMS) { CAM.x.to(t, x, sp); CAM.y.to(t, y, sp); CAM.z.to(t, z, sp); }
-cam(1.6, 540, 640, 1.55); cam(3.5, 540, 760, 1.3); cam(5.6, 540, 870, 1.0);
-cam(6.2, 540, 820, 1.32); cam(8.0, 520, 760, 1.42); cam(10.2, 540, 830, 1.38); cam(12.3, 540, 1080, 1.32, WHIP); cam(19.1, 540, 870, 1.0);
-cam(20.0, 640, 520, 1.5); cam(21.3, 520, 960, 1.85); cam(24.4, 560, 690, 1.45); cam(26.8, 540, 760, 1.2);
-cam(29.4, 520, 830, 1.2, WHIP);
-cam(40.3, 540, 870, 1.0, WHIP); cam(40.7, 700, 1100, 1.35); cam(42.6, 600, 640, 1.25); cam(43.0, 400, 640, 1.6, { w: 9, z: 1 }); cam(44.7, 540, 870, 1.0);
-cam(45.6, 540, 920, 1.18); cam(47.5, 540, 1040, 1.4); cam(49.6, 540, 870, 1.0);
-cam(50.6, 540, 700, 1.45); cam(53.0, 540, 760, 1.3); cam(54.7, 540, 870, 1.0);
-cam(55.5, 540, 860, 1.12); cam(57.2, 540, 900, 1.22, { w: 3.5, z: 1 });
-// form: camera follows the step being read
-function camAt(t) { const z = Math.max(1, CAM.z.at(t)), hw = 540 / z, hh = 960 / z; return { z, x: clamp(CAM.x.at(t), hw, W - hw), y: clamp(CAM.y.at(t), hh, H - hh) }; }
-const camPt = (k, x, y) => ({ x: (x - k.x) * k.z + 540, y: (y - k.y) * k.z + 960 });
-
 // ───────── overlays ─────────
 function frostPill(x, y, w, h, r = h / 2) { g.save(); g.shadowColor = 'rgba(10,14,40,.25)'; g.shadowBlur = 24; g.shadowOffsetY = 8; g.fillStyle = 'rgba(255,255,255,.86)'; rr(x, y, w, h, r); g.fill(); g.restore(); g.strokeStyle = 'rgba(255,255,255,.95)'; g.lineWidth = 1.5; rr(x, y, w, h, r); g.stroke(); }
 function captions(t) {
@@ -475,7 +308,7 @@ function captions(t) {
     frostPill(540 - w / 2, y, w, h, 39); text(s, 540, y + 50, 34, { wt: 600, col: C.navy, al: 'center' }); if (s2) mono(s2, 540, y + 94, 24, C.tealD, 'center', 600); g.restore(); }
 }
 function chapterPill(t) {
-  for (let i = 0; i < CH.length; i++) { const [a, n, s] = CH[i], b = (CH[i + 1] || [55.0])[0]; const k = stepR(t - (a + .15), TXT) * (1 - seg(t, b - .3, b)); if (k <= .01) continue;
+  for (let i = 0; i < CH.length; i++) { const [a, n, s] = CH[i], b = (CH[i + 1] || [CH_END])[0]; const k = stepR(t - (a + .15), TXT) * (1 - seg(t, b - .3, b)); if (k <= .01) continue;
     g.save(); g.globalAlpha = k; const w = tw(s, 26, 600) + 120, x = 60 - (1 - k) * 40; frostPill(x, 206, w, 62);
     g.fillStyle = C.navy; rr(x + 10, 216, 62, 42, 21); g.fill(); mono(n, x + 41, 245, 22, '#fff', 'center', 700); text(s, x + 88, 247, 26, { wt: 600, col: C.navy }); g.restore(); }
 }
@@ -491,6 +324,74 @@ function pixelWipe(t) {
       if (on) { g.fillStyle = (gx + gy) % 3 ? SPK.body : SPK.bolt; g.fillRect(gx * s, gy * s, s + .5, s + .5); } } }
 }
 
+// ───────── Spark's performance ─────────
+const A = new Actor(6), MINI = [new Actor(4), new Actor(4)];
+const logoTop = { x: HOME.logo.x + 150, y: HOME.logo.y + 44 }, headTop = { x: 640, y: 420 - 50 };
+A.hide(0, 2.9).stand(2.9, 3.45, logoTop, { eyes: 'wide', still: 1 }).jump(3.45, 4.0, logoTop, headTop, 150, { big: 1 })
+  .stand(4.0, 4.75, headTop, { eyes: 'happy', arms: t => t < 4.5 ? 'wave' : 'down' }).hide(4.75, 5.4);
+ev(2.9, 'born'); ev(4.0, 'downbeat');
+// lesson: land on the title, then become the impulse
+const titleTop = { x: 560, y: 122 - 44 };
+const P = p => ({ x: p[0], y: p[1] }), tAt = u => { for (let i = 1; i < KN.length; i++) if (u <= KN[i][1]) return lerp(KN[i - 1][0], KN[i][0], (u - KN[i - 1][1]) / (KN[i][1] - KN[i - 1][1])); return KN[KN.length - 1][0]; };
+const tR = u => { for (let i = 1; i < KR.length; i++) if (u <= KR[i][1]) return lerp(KR[i - 1][0], KR[i][0], (u - KR[i - 1][1]) / (KR[i][1] - KR[i - 1][1])); return KR[KR.length - 1][0]; };
+const stripTop = { x: 820, y: STRIP.top };
+A.jump(5.4, 5.9, { x: 560, y: -120 }, titleTop, 20).stand(5.9, 8.5, titleTop, { eyes: t => t < 7 ? 'happy' : 'd' })
+  .jump(8.5, 9.2, titleTop, P(PATH.sa), 60).stand(9.2, tAt(.07), P(PATH.sa), { eyes: 'r' })
+  .walk(tAt(.07), tAt(.17), [PATH.sa, PATH.mid, PATH.av]).stand(tAt(.17), tAt(.24), P(PATH.av), { eyes: t => (t * 3 | 0) % 2 ? 'u' : 'd', still: 1 })
+  .walk(tAt(.24), tAt(.255), [PATH.av, PATH.his]).hide(tAt(.255), tAt(.32) + .15)
+  .stand(tAt(.32) + .15, 28.6, P(APEX), { eyes: t => t > tAt(.48) ? 'shut' : 'happy', legs: t => t > tAt(.48) ? 'sit' : 'stand' })
+  .jump(28.6, 29.15, P(APEX), stripTop, 150, { big: 1 }).stand(29.15, 34.7, stripTop, { eyes: 'happy', arms: t => Math.floor(t * 4) % 2 ? 'up' : 'wave' });
+MINI[0].walk(tAt(.255), tAt(.32), RBB).hide(tAt(.32), 99); MINI[1].walk(tAt(.255), tAt(.32), LBB).hide(tAt(.32), 99);
+ev(tAt(.07), 'zap'); ev(tAt(.17), 'hold'); ev(tAt(.255), 'split'); ev(tAt(.32), 'merge');
+for (const [u, n] of [[.12, 0], [.3, 1], [.56, 2]]) ev(tAt(u), 'wave', { n });
+ev(29.2, 'pop'); ev(29.6, 'pop');
+// twelve leads: walk the top edge of the grid, in step with the shared time cursor
+const gridTop = t => ({ x: TW.x0 + 30 + twU(t) / .75 * (920 - 60), y: TW.y0 });
+A.jump(35.25, 35.7, { x: 50, y: -100 }, () => gridTop(35.7), 20)
+  .ride(35.7, TW.u1, t => ({ ...gridTop(t), legs: Math.floor(t * 7) % 2 ? 'walkA' : 'walkB', eyes: 'd' }))
+  .stand(TW.u1, 41.6, () => gridTop(TW.u1), { eyes: 'happy', arms: 'up', flip: true });
+for (let i = 0; i < 12; i++) ev(lerp(TW.u0, TW.u1, (i + .5) / 12), 'tick', { i: i % 10 });
+// RBBB: the right bundle is blocked; Spark bumps, goes down the left, then crawls the slow way round to the right ventricle
+const rbStart = along(RBB, .14), SLOW = [LBB[2], H2C([560, 1090]), H2C([470, 1060]), RBB[2], RBB[3]];
+A.jump(42.0, 42.45, { x: 300, y: -100 }, { x: 300, y: 214 }, 20).stand(42.45, 43.3, { x: 300, y: 214 }, { eyes: 'r' })
+  .jump(43.3, 43.7, { x: 300, y: 214 }, P(PATH.sa), 40)
+  .walk(43.7, tR(.17), [PATH.sa, PATH.mid, PATH.av]).stand(tR(.17), tR(.24), P(PATH.av), { eyes: 'd', still: 1 })
+  .walk(tR(.24), tR(.26), [PATH.av, PATH.his]).walk(tR(.26), tR(.26) + .25, [PATH.his, [rbStart[0], rbStart[1]]])
+  .stand(tR(.26) + .25, tR(.26) + .75, { x: rbStart[0], y: rbStart[1] }, { eyes: 'wide', still: 1 })
+  .walk(tR(.26) + .75, tR(.34), [PATH.his, ...LBB.slice(1, 3)]).walk(tR(.34), tR(.46), SLOW, { ease: x => x })
+  .stand(tR(.46), 50.0, P(RBB[3]), { eyes: 'happy', arms: 'up' });
+ev(42.5, 'click'); ev(tR(.26) + .25, 'bonk'); ev(tR(.07), 'zap'); for (const [u, n] of [[.12, 0], [.39, 1]]) ev(tR(u), 'wave', { n }); ev(48.5, 'pop');
+// path: hop down the four levels
+const lvTop = i => ({ x: 820, y: lvY(i) });
+A.jump(T5.hop0 - .45, T5.hop0, { x: 820, y: -100 }, lvTop(0), 20);
+for (let i = 0; i < 4; i++) { const t0 = T5.hop0 + i * T5.dt; if (i) A.jump(t0 - .4, t0, lvTop(i - 1), lvTop(i), 50); A.stand(t0, i < 3 ? t0 + T5.dt - .4 : 56.0, lvTop(i), { eyes: i === 3 ? 'happy' : 'd', arms: i === 3 ? 'up' : 'down' }); ev(t0 + .02, 'tick', { i: i * 2 + 2 }); }
+// end: lands on the Start button and falls asleep
+const btnTop = { x: 760, y: CO.btn.y };
+A.jump(56.35, 56.8, { x: 760, y: -100 }, btnTop, 20).stand(56.8, 57.4, btnTop, { eyes: t => t < 57.1 ? 'u' : 'shut' }).stand(57.4, 61, btnTop, { eyes: 'shut', legs: 'sit', still: 1 });
+ev(57.1, 'yawn'); for (let t = 57.8; t < 60; t += 1.0) ev(t, 'snore');
+for (const t of WIPES) ev(t - .3, 'wipe');
+ev(8.6, 'whip');
+
+// ───────── cursor (the user): picks the RBBB preset ─────────
+const CLK = [{ t: 42.5, scr: 'lesson', fn: () => ({ x: PILL['Right bundle branch block · V1'][0], y: PILL['Right bundle branch block · V1'][1] }) }];
+const CVIS = [[41.95, 43.0]];
+function cursorAt(t) {
+  const vis = CVIS.find(([a, b]) => t >= a - .2 && t < b + .2); if (!vis) return null;
+  const op = Math.min(seg(t, vis[0] - .2, vis[0]), 1 - seg(t, vis[1], vis[1] + .2)), c = CLK[0];
+  const tg = c.fn(), to = toStage('lesson', t, tg.x, tg.y), from = { x: to.x + 180, y: to.y + 300 }, u = eio(seg(t, vis[0], c.t - .06));
+  return { x: lerp(from.x, to.x, u) - 30 * Math.sin(Math.PI * u), y: lerp(from.y, to.y, u), op, press: Math.exp(-(((t - c.t) / .06) ** 2)), cl: CLK };
+}
+
+// ───────── camera ─────────
+const CAM = { x: new Track(540), y: new Track(870), z: new Track(1) };
+function cam(t, x, y, z, sp = CAMS) { CAM.x.to(t, x, sp); CAM.y.to(t, y, sp); CAM.z.to(t, z, sp); }
+cam(1.6, 540, 620, 1.5); cam(3.5, 540, 760, 1.3); cam(4.6, 540, 870, 1.0);
+cam(5.2, 540, 660, 1.3); cam(8.5, 540, 880, 1.06); cam(13.4, 540, 800, 1.14); cam(17.4, 540, 880, 1.08); cam(28.4, 540, 1000, 1.3); cam(34.6, 540, 870, 1.0);
+cam(35.2, 540, 820, 1.08); cam(41.5, 540, 870, 1.0);
+cam(41.9, 540, 700, 1.28); cam(43.2, 540, 880, 1.06); cam(47.0, 500, 860, 1.14); cam(49.6, 540, 870, 1.0);
+cam(50.2, 540, 820, 1.06); cam(55.7, 540, 870, 1.0); cam(56.2, 540, 860, 1.12); cam(57.2, 540, 900, 1.22, { w: 3.5, z: 1 });
+function camAt(t) { const z = Math.max(1, CAM.z.at(t)), hw = 540 / z, hh = 960 / z; return { z, x: clamp(CAM.x.at(t), hw, W - hw), y: clamp(CAM.y.at(t), hh, H - hh) }; }
+
 // ───────── frame ─────────
 function drawWorld(t) {
   g.drawImage(WALL, 0, 0);
@@ -498,64 +399,46 @@ function drawWorld(t) {
   g.save(); g.shadowColor = 'rgba(5,8,30,.45)'; g.shadowBlur = 70; g.shadowOffsetY = 26; g.fillStyle = '#fff'; rr(0, 0, WW, WH, 26); g.fill(); g.restore();
   g.save(); rr(0, 0, WW, WH, 26); g.clip();
   const scr = screenAt(t); chrome(scr);
-  // content, with a whip smear when the scroll moves fast
   g.save(); g.beginPath(); g.rect(0, CT, WW, VH); g.clip();
-  const sc = SCROLL[scr].at(t), v = (sc - SCROLL[scr].at(t - 1 / 30)) * 30, hw = scr === 'result' || (scr === 'practise' && t > T3.whip - .25) ? clamp(seg(t, T3.whip - .25, T3.whip + .25)) : -1;
-  const whipping = (t > 12.3 && t < 12.65) || (t > 29.2 && t < 29.6), passes = whipping && Math.abs(v) > 900 ? 4 : 1;
-  for (let p = 0; p < passes; p++) { g.save(); g.globalAlpha = passes > 1 ? .3 : 1; g.translate(0, CT - sc - (p - 1.5) * v / 30 * .35 * (passes > 1)); DRAW[scr](t); g.restore(); }
-  // horizontal whip practise → result
-  if (t > T3.whip - .25 && t < T3.whip + .25) { const u = seg(t, T3.whip - .25, T3.whip + .25), off = eio(u) * WW; g.fillStyle = C.bg; g.fillRect(0, CT, WW, VH);
-    for (let p = 0; p < 4; p++) { g.save(); g.globalAlpha = .3; g.translate(-off - p * 24, CT - SCROLL.practise.at(t)); drawPractise(t); g.restore(); g.save(); g.globalAlpha = .3; g.translate(WW - off - p * 24, CT - SCROLL.result.at(t)); drawResult(t); g.restore(); } }
-  // Spark lives in content space
+  const sc = SCROLL[scr].at(t), v = (sc - SCROLL[scr].at(t - 1 / 30)) * 30, whip = t > 8.55 && t < 9.0 && Math.abs(v) > 700, passes = whip ? 4 : 1;
+  for (let p = 0; p < passes; p++) { g.save(); g.globalAlpha = passes > 1 ? .3 : 1; g.translate(0, CT - sc - (passes > 1 ? (p - 1.5) * v / 30 * .35 : 0)); DRAW[scr](t); g.restore(); }
   g.translate(0, CT - sc);
   const sp = A.eval(t);
-  if (sp && !(t > T3.whip - .25 && t < T3.whip + .25)) {
+  if (sp) {
     drawSpark(sp);
-    // props
-    if (t > T1.avIn && t < T1.avOut) DOTS(sp.x, sp.y - 100, 5, 1 + (((t - T1.avIn) * 4) | 0) % 3);
-    if (t > 46.0 && t < SP.pick) BANG(sp.x + 46, sp.y - 70, 5, outQ(seg(t, 46.0, 46.2)));
-    if (t > SP.pick + .5 && t < 50.4) HEART(sp.x + 50, sp.y - 76 - 10 * Math.sin(t * 6), 5);
-    if (t > 57.6) for (let i = 0; i < 3; i++) { const u = ((t - 57.6) * .7 + i / 3) % 1; ZZ(sp.x + 30 + u * 50, sp.y - 90 - u * 90, 4 + i, (1 - u) * .9); }
+    const R = rb(t), hold = R ? (t > tR(.17) && t < tR(.24)) : (t > tAt(.17) && t < tAt(.24));
+    if (hold) DOTS(sp.x, sp.y - 100, 5, 1 + ((t * 4) | 0) % 3);
+    if (R && t > tR(.26) + .25 && t < tR(.26) + .9) BANG(sp.x + 46, sp.y - 70, 5);
+    if (!R && t > tAt(.48) && t < 28.5 && scr === 'lesson') for (let i = 0; i < 2; i++) { const q = ((t - tAt(.48)) * .6 + i / 2) % 1; ZZ(sp.x + 30 + q * 40, sp.y - 80 - q * 70, 4, (1 - q) * .8); }
+    if (t > 57.6) for (let i = 0; i < 3; i++) { const q = ((t - 57.6) * .7 + i / 3) % 1; ZZ(sp.x + 30 + q * 50, sp.y - 90 - q * 90, 4 + i, (1 - q) * .9); }
+    if (scr === 'path' && t > T5.hop0 + 3 * T5.dt) HEART(sp.x + 50, sp.y - 76 - 10 * Math.sin(t * 6), 5);
   }
   for (const m of MINI) { const s = m.eval(t); if (s) drawSpark({ ...s, shadow: 0 }); }
-  // born: pixels gather out of the logo; split/merge bursts
   if (t > 2.4 && t < 2.95) { const u = seg(t, 2.4, 2.95); for (let i = 0; i < 24; i++) { const a = hash(i) * 7, d = (1 - eio(u)) * (60 + hash(i * 3) * 120); g.fillStyle = i % 3 ? SPK.body : SPK.bolt; g.fillRect(logoTop.x + Math.cos(a) * d - 3, logoTop.y - 36 + Math.sin(a) * d - 3, 6, 6); } }
   if (scr === 'home' && t > 2.9 && t < 3.6) { g.strokeStyle = `rgba(255,212,59,${1 - seg(t, 2.9, 3.6)})`; g.lineWidth = 3; g.strokeRect(logoTop.x - 45, logoTop.y - 75, 90, 75); }
-  burst(PATH.his[0], PATH.his[1] + 36, seg(t, T1.split, T1.split + .45), 5);
-  for (const p of [RBB[3], LBB[3]]) burst(p[0], p[1] + 36, seg(t, T1.bund, T1.bund + .5), 5, 10, C.red);
-  if (scr === 'lesson') burst(STRIP.x0, STRIP.base + 36, seg(t, T1.trace0 - .15, T1.trace0 + .3), 5);
+  if (scr === 'lesson') { burst(PATH.his[0], PATH.his[1] + 36, seg(t, tAt(.255), tAt(.255) + .45), 5); burst(APEX[0], APEX[1], seg(t, tAt(.32), tAt(.32) + .5), 5, 16); }
   if (sp) for (const j of A.jumps) dust(sp.x, sp.y, seg(t, j.t1, j.t1 + .4), 5);
   g.restore();
   g.restore(); g.restore();
-  // window dims to a spotlight on the sleeping Spark at the end
   const dim = seg(t, 57.5, 58.3);
   if (dim > 0) { const b = toStage('course', t, CO.btn.x + CO.btn.w / 2, CO.btn.y); const gr = g.createRadialGradient(b.x + 200, b.y - 10, 60, b.x + 200, b.y - 10, 520); gr.addColorStop(0, 'rgba(10,12,35,0)'); gr.addColorStop(1, `rgba(10,12,35,${.62 * dim})`); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
-  // pixel wipes over the window
   g.save(); g.translate(WX, WY); rr(0, 0, WW, WH, 26); g.clip(); pixelWipe(t); g.restore();
 }
 function seek(t) {
   g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'none'; g.globalAlpha = 1;
   const k = camAt(t); g.translate(540, 960); g.scale(k.z, k.z); g.translate(-k.x, -k.y);
   drawWorld(t);
-  // cursor (world space, so it pushes in with the camera)
   const c = cursorAt(t);
-  if (c && c.op > .01) { g.save(); g.globalAlpha = c.op; for (const cc of c.cl) { const v = (t - cc.t) / .4; if (v > 0 && v < 1) { const p = cc.fn(t), s = toStage(screenAt(t), t, p.x, p.y); g.strokeStyle = `rgba(32,166,147,${(1 - v) * .8})`; g.lineWidth = 3; g.beginPath(); g.arc(s.x, s.y, 10 + v * 36, 0, 7); g.stroke(); } }
+  if (c && c.op > .01) { g.save(); g.globalAlpha = c.op; const cc = c.cl[0], v = (t - cc.t) / .4; if (v > 0 && v < 1) { const p = cc.fn(), s = toStage('lesson', t, p.x, p.y); g.strokeStyle = `rgba(32,166,147,${(1 - v) * .8})`; g.lineWidth = 3; g.beginPath(); g.arc(s.x, s.y, 10 + v * 36, 0, 7); g.stroke(); }
     g.translate(c.x, c.y); const sc = 1.05 * (1 - .16 * c.press); g.scale(sc, sc); g.fillStyle = '#111'; g.strokeStyle = '#fff'; g.lineWidth = 2.5;
     g.beginPath(); g.moveTo(0, 0); g.lineTo(0, 36); g.lineTo(9, 27); g.lineTo(16, 42); g.lineTo(23, 39); g.lineTo(16, 24); g.lineTo(28, 24); g.closePath(); g.fill(); g.stroke(); g.restore(); }
   g.setTransform(1, 0, 0, 1, 0, 0);
-  // freeze: vignette on the score card
-  const fz = seg(t, 43.0, 43.25) * (1 - seg(t, 44.5, 44.9));
-  if (fz > 0) { const k2 = camAt(t), p = camPt(k2, WX + 300, WY + CT + RS.card + 100 - SCROLL.result.at(t)); const gr = g.createRadialGradient(p.x, p.y, 200, p.x, p.y, 760); gr.addColorStop(0, 'rgba(10,12,35,0)'); gr.addColorStop(1, `rgba(10,12,35,${.55 * fz})`); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
   chapterPill(t); keyHud(t); captions(t);
 }
 window.DUR = DUR;
 window.render = t => seek(t);
 (async () => {
-  await Promise.all(['400 40px Chivo', '600 40px Chivo', '700 40px Chivo', 'italic 400 40px Chivo', '500 30px ChivoMono', '600 30px ChivoMono', '700 30px ChivoMono', "700 30px 'Liberation Serif'"].map(f => document.fonts.load(f)));
-  for (const [k, s] of [['mark', 'brand/logo-mark.png'], ['ecg1', 'src/ecg_ptbxl.jpg'], ['ecg2', 'src/ecg_spot.jpg']]) { const im = new Image(); im.src = s; await im.decode(); IMG[k] = im; }
-  WALL = makeWall(); layoutSteps();
-  // re-aim the form scroll now that the layout is known
-  SCROLL.practise = new Track(0); SCROLL.practise.to(29.2, Math.max(0, STEPS[0].y - 300), WHIP);
-  STEPS.forEach(s => SCROLL.practise.to(s.t - .4, Math.max(0, s.y - 300), SCR)); SCROLL.practise.to(T3.check - .8, PR.check.y - 560, SCR);
-  seek(0); window.EVENTS = EVENTS.sort((a, b) => a.t - b.t); window.READY = true;
+  await Promise.all(['400 40px Chivo', '500 40px Chivo', '600 40px Chivo', '700 40px Chivo', '500 30px ChivoMono', '600 30px ChivoMono', '700 30px ChivoMono', "700 30px 'Liberation Serif'"].map(f => document.fonts.load(f)));
+  for (const [k, s] of [['mark', 'brand/logo-mark.png'], ['ecg1', 'src/ecg_ptbxl.jpg']]) { const im = new Image(); im.src = s; await im.decode(); IMG[k] = im; }
+  WALL = makeWall(); seek(0); window.EVENTS = EVENTS.sort((a, b) => a.t - b.t); window.READY = true;
 })();
