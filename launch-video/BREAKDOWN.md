@@ -32,57 +32,30 @@ There is no live footage. It has three kinds of layer:
 What makes it work: a relatable pain in 13 s with no product shown; the product arrives as an answer
 to a question; one idea per caption; and a tempo switch (slow and dark, then fast and bright) at the drop.
 
-## 2. The MedWise ECG version: step by step, wave by wave
+## 2. The MedWise ECG script (line for line with the reference)
 
-Same 9:16, ~45 s, same two halves. The one big idea: **an ECG stops being scary when you read it one wave
-at a time.** The "character" is a single ECG beat on a dark monitor. In the first half it is a blur of
-squiggles; in the second half each wave lights up in teal as it is named, until the whole beat is read.
-The montage is the app's own 9-step read (Rate, Rhythm, Axis, PR, QRS, QT, ST/T, Diagnosis, Next step:
-`components/Drill.tsx`), one step per beat of the music.
+Same timings, same look, same music drop. Only the words change. The cartoon character can stay as a
+MedWise mascot, or an ECG monitor can take its place.
 
-Colours from `DESIGN.md`: ward-navy background, monitor-teal for the lit wave and the glow, red for the question
-words, Chivo / Chivo Mono in place of the condensed font.
-
-### Half 1, slow and dark: the pain (0–13 s)
-
-| Time | Caption | Visual |
+| Time | Reference | MedWise ECG |
 | --- | --- | --- |
-| 0–2.5 | `12 LEADS. 1 PAGE.` | A full 12-lead ECG, dim, slightly out of focus |
-| 2.5–5 | `SAB LINES EK JAISI LAGTI HAIN` | Slow push-in on the squiggles |
-| 5–8 | `…AUR SEEDHA DIAGNOSIS PUCHH LIYA` | |
-| 8–10.5 | `KITAB NE BOLA "PATTERN YAAD KARO"` | |
-| 10.5–13 | `…EXAM MEIN SAB BHOOL GAYE` | Trace goes flat, one monitor beep |
-| 13 | `WAVE BY WAVE SIKHAYA KISI NE?` (red) | Flash; one clean beat fades up, unlit |
-
-### Half 1 continued: the method (15–36.5 s)
-
-Each caption lights its own wave on the single beat; the earlier waves stay lit, so the beat builds up.
-
-| Time | Caption | Wave that lights up |
-| --- | --- | --- |
-| 15–17.5 | `EK BEAT. EK WAVE. EK STEP.` | none, beat outline only |
-| 17.5–20 | `P WAVE: ATRIA` | P |
-| 20–22.5 | `PR: 120 SE 200 ms` | PR interval, with caliper ticks |
-| 22.5–25 | `QRS: VENTRICLES, 120 ms SE KAM` | QRS |
-| 25–27.5 | `ST: SEEDHA YA UPAR?` | ST segment |
-| 27.5–30 | `T WAVE. PHIR QT.` | T, then a QT bracket |
-| 30–33 | `AB POORA ECG PADHO` | Camera pulls out: the lit beat sits inside the 12-lead again, now readable |
-| 33–36.5 | `TAIYAAR?` (red), then silence | |
-
-(Check the numbers with your own curriculum wording before recording; they are the standard adult cut-offs.)
-
-### Half 2, fast and bright: the product (36.5–48 s)
-
-| Time | On screen |
-| --- | --- |
-| 36.5 | Drop: `MEDWISE ECG` (teal glow) |
-| 37–43.5 | The 9 steps on the beat, ~0.7 s each, as cards with a tag `STEP 1` … `STEP 9`: **Rate** 75/min · **Rhythm** sinus · **Axis** normal · **PR** 160 ms · **QRS** 90 ms · **QT** 380 ms · **ST/T** elevation in II, III, aVF · **Diagnosis** inferior STEMI · **Next step** cath lab. Real screens from the read drill, or rebuilt as cards |
-| 43.5–45 | `4 LEVELS · 24 UNITS · 216 REAL ECGs` |
-| 45–46.5 | `ROZ EK ECG` / `WAVE BY WAVE` (glow) |
-| 46.5–48 | End card: MedWise logo, site URL, `LEARN · DRILL · EXAM` |
-
-Everything claimed is in the app (`ECG-APP.md`, `Drill.tsx`). If you use a learner comment as in the reference
-("finally ST samajh aaya"), use a real one.
+| 0–2.5 | ROADMAP SABKE PAAS HAI | ECG KI BOOK SABKE PAAS HAI |
+| 2.5–5 | SAVE BHI KAR LIYA | NOTES BHI BANA LIYE |
+| 5–8 | …PAR WAHIN PADA REH GAYA | …PAR ECG SAMAJH NAHI AAYA |
+| 8–10.5 | 3 GHANTE KA TUTORIAL KHOLA | 3 GHANTE KA LECTURE KHOLA |
+| 10.5–13 | …15 MINUTE MEIN BAND | …15 MINUTE MEIN BAND |
+| 13.2 | SIKHAYEGA KAUN? (red) | SAMJHAYEGA KAUN? (red) |
+| 15.5–18 | EK BANDA HAI | EK APP HAI |
+| 19.5–21.5 | ROZ 9 PM | STEP BY STEP |
+| 22.5–25 | EK CONCEPT · EK MINUTE | EK WAVE · EK STEP |
+| 25.5–27.5 | HINDI MEIN | REAL ECGs PE |
+| 28–30.5 | BINA 3 GHANTE KE LECTURE | BINA 3 GHANTE KE LECTURE |
+| 33–35 | TAIYAAR? (red) | TAIYAAR? (red) |
+| 36.7 | BERI (drop, glow) | MEDWISE ECG (drop, glow) |
+| 37.5–44 | Episode cards: SQL, Python, Excel, DSA… | Wave cards: P WAVE, PR, QRS, ST, T WAVE, QT, RHYTHM, AXIS |
+| 44–45.5 | 60+ REELS | 216 REAL ECGs |
+| 45.5–47 | NAYA EPISODE · 9 PM | ROZ EK ECG |
+| 47–48 | beri.tech · AI · SYSTEM DESIGN · HINDI | MedWise · ECG · WAVE BY WAVE |
 
 ## 3. How to produce it
 
