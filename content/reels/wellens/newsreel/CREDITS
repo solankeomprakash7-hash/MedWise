@@ -1,0 +1,17 @@
+"Never Treadmill This ECG" (MedWise, @medwisee)
+
+Presenter, voice and footage: Dr Omprakash (own recording).
+Style: 1920s Newsreel, from the Lemo-Opuscar style library (github.com/lemomo-ai/lemo-opuscar); film-look,
+pencil and card code adapted from its newsreel demo.
+
+Music: original score written for this film, played on sampled instruments:
+  Samples (CC0): VS Chamber Orchestra: Community Edition (Versilian Studios),
+  Versilian Community Sample Library (Versilian Studios).
+  Banjo: physical modelling (Lemo-Opuscar core/audio/pluck.py).
+Sound effects and projector bed: synthesised in code (Lemo-Opuscar core/audio/sfx.py).
+
+Fonts (SIL Open Font License 1.1): Limelight (Eben Sorkin), Oswald (Vernon Adams and contributors), via Google Fonts.
+  Licence texts in fonts/OFL-Limelight.txt and fonts/OFL-Oswald.txt.
+
+Newspaper, ECG strips, cards, road plate and order sheet: drawn in code for this film. "The Night Shift Gazette" is
+an invented newspaper. ECG strips are teaching models, not patient tracings.

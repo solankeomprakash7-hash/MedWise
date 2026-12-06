@@ -1,2 +1,5 @@
 raw/
 out/
+frames/
+stills/t_*
+*.mp4
