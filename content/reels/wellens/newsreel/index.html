@@ -1,0 +1,293 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Never Treadmill This ECG</title>
+<style>
+@font-face{font-family:Limelight;src:url(fonts/Limelight-Regular.ttf)}
+@font-face{font-family:Oswald;src:url("fonts/Oswald[wght].ttf");font-weight:200 700}
+html,body{margin:0;background:#000;overflow:hidden}
+canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+import { clamp, lerp, seg, ss, eo, ei, back, hash, TAU } from '/core/lib.js';
+
+// 1920s sound newsreel, vertical: a 1040x1600 gate inside 1080x1920, black outside.
+// PREVIEW BUILD: style frames and storyboard stills only. Shot times follow TREATMENT.md.
+const W = 1080, H = 1920, GX = 20, GY = 110, GW = 1040, GH = 1600, FPS = 24;
+const cv = document.getElementById('c'), X = cv.getContext('2d');
+const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const PIC = mk(GW, GH), P = PIC.getContext('2d');
+const img = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => { console.error('missing ' + src); r(null); }; i.src = src; });
+const A = {};
+for (const k of ['3.2', '40.3', '43.4', '62.0']) A[k] = await img(`assets/take_${k}.jpg`);
+await document.fonts.load('80px Limelight'); await document.fonts.load('600 40px Oswald'); await document.fonts.load('700 40px Oswald');
+
+// ---------- shared drawing ----------
+function silverText(c, txt, x, y, size, font = 'Limelight', ls = '0px') {
+  c.font = `${size}px ${font}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.letterSpacing = ls;
+  c.lineJoin = 'round'; c.lineWidth = size * .12; c.strokeStyle = '#0c0b0a'; c.strokeText(txt, x, y);
+  const g = c.createLinearGradient(0, y - size * .5, 0, y + size * .5);
+  g.addColorStop(0, '#ffffff'); g.addColorStop(.48, '#d9d4ca'); g.addColorStop(.52, '#9e978a'); g.addColorStop(1, '#efebe2');
+  c.fillStyle = g; c.fillText(txt, x, y);
+}
+function pencil(c, pts, u, wid = 7, col = 'rgba(250,244,232,.92)') {   // grease pencil (light) or soft lead (dark)
+  const n = Math.max(2, Math.floor(pts.length * clamp(u)));
+  c.save(); c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = col;
+  for (let pass = 0; pass < 2; pass++) {
+    c.lineWidth = wid * (pass ? .55 : 1); c.globalAlpha = pass ? .6 : 1;
+    c.beginPath(); for (let i = 0; i < n; i++) { const [x, y] = pts[i], j = pass ? (hash(i * 3.1) - .5) * 2 : 0; i ? c.lineTo(x + j, y + j) : c.moveTo(x, y); } c.stroke();
+  }
+  c.restore();
+}
+const ring = (cx, cy, rx, ry, rot = 0, turns = 1.12) => [...Array(64).keys()].map(i => {
+  const a = -2.2 + i / 63 * TAU * turns, r = 1 + .05 * Math.sin(i * .7);
+  return [cx + Math.cos(a) * rx * r * Math.cos(rot) - Math.sin(a) * ry * r * Math.sin(rot), cy + Math.cos(a) * rx * r * Math.sin(rot) + Math.sin(a) * ry * r * Math.cos(rot)];
+});
+const lineP = (x0, y0, x1, y1, n = 24) => [...Array(n).keys()].map(i => { const u = i / (n - 1); return [lerp(x0, x1, u), lerp(y0, y1, u) + Math.sin(u * 9) * 2]; });
+function desk(c) {   // the table the news objects lie on
+  const g = c.createRadialGradient(GW / 2, GH * .45, 80, GW / 2, GH / 2, 1100);
+  g.addColorStop(0, '#5a554d'); g.addColorStop(1, '#1d1b18'); c.fillStyle = g; c.fillRect(0, 0, GW, GH);
+  c.globalAlpha = .05; for (let i = 0; i < 90; i++) { c.fillStyle = hash(i) > .5 ? '#fff' : '#000'; c.fillRect(0, hash(i * 7.3) * GH, GW, 1 + hash(i * 2.2) * 3); } c.globalAlpha = 1;
+}
+function paperSheet(c, x, y, w, h, tone = '#e8e2d4') {
+  c.save(); c.shadowColor = 'rgba(0,0,0,.55)'; c.shadowBlur = 30; c.shadowOffsetY = 14; c.fillStyle = tone; c.fillRect(x, y, w, h); c.restore();
+  const g = c.createLinearGradient(x, y, x + w, y + h); g.addColorStop(0, 'rgba(255,255,255,.08)'); g.addColorStop(1, 'rgba(0,0,0,.12)');
+  c.fillStyle = g; c.fillRect(x, y, w, h);
+}
+function greek(c, x, y, w, rows, lh = 22, seed = 1) {   // column text too small to read, as printed body copy
+  c.fillStyle = 'rgba(30,28,25,.55)';
+  for (let r = 0; r < rows; r++) { let cx = x; const end = r % 7 === 6 ? x + w * .5 : x + w;
+    while (cx < end) { const ww = 14 + hash(seed * 13 + r * 7.1 + cx) * 46; c.fillRect(cx, y + r * lh, Math.min(ww, end - cx), 8); cx += ww + 8; } }
+}
+function ecgTrace(c, x0, y0, w, beats, gain = 1, col = '#1a1816', lw = 4, tomb = false) {   // teaching model, deep symmetric T (Wellens type B)
+  c.save(); c.strokeStyle = col; c.lineWidth = lw; c.lineJoin = 'round'; c.beginPath();
+  for (let i = 0; i <= w; i += 2) {
+    const u = (i / w * beats) % 1; let v = 0;
+    if (u > .08 && u < .15) v = .13 * Math.sin((u - .08) / .07 * Math.PI);
+    else if (u > .22 && u < .245) v = -.18;
+    else if (u > .245 && u < .275) v = 1.15;
+    else if (u > .275 && u < .305) v = -.45;
+    else if (tomb && u > .305 && u < .58) v = .75 * Math.sin((u - .305) / .275 * Math.PI) + .15;
+    else if (u > .40 && u < .62) v = -.85 * gain * Math.sin((u - .40) / .22 * Math.PI);
+    i ? c.lineTo(x0 + i, y0 - v * 110) : c.moveTo(x0 + i, y0 - v * 110);
+  }
+  c.stroke(); c.restore();
+}
+function newspaper(c) {   // the whole front page, drawn at 900x1300 around (0,0)
+  const w = 900, h = 1300; paperSheet(c, -w / 2, -h / 2, w, h, '#e9e3d5');
+  c.fillStyle = '#16140f'; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+  c.font = '64px Limelight'; c.letterSpacing = '2px'; c.fillText('THE NIGHT SHIFT GAZETTE', 0, -h / 2 + 100);
+  c.fillRect(-w / 2 + 40, -h / 2 + 124, w - 80, 4); c.fillRect(-w / 2 + 40, -h / 2 + 168, w - 80, 2);
+  c.font = '500 24px Oswald'; c.letterSpacing = '4px'; c.fillText('EXTRA  ·  FOR THE DOCTOR ON NIGHTS  ·  TEACHING EDITION', 0, -h / 2 + 156);
+  c.font = '700 138px Oswald'; c.letterSpacing = '0px'; c.fillText('NEVER', 0, -h / 2 + 330);
+  c.fillText('TREADMILL', 0, -h / 2 + 470); c.fillText('THIS ECG!', 0, -h / 2 + 610);
+  c.font = '500 34px Oswald'; c.letterSpacing = '1px'; c.fillText('Pain gone, troponin normal, T waves deep in V2 and V3', 0, -h / 2 + 676);
+  c.fillRect(-w / 2 + 40, -h / 2 + 700, w - 80, 2);
+  // printed strip in a box
+  c.fillStyle = '#f3efe5'; c.fillRect(-w / 2 + 40, -h / 2 + 724, w - 80, 250); c.strokeStyle = '#16140f'; c.lineWidth = 3; c.strokeRect(-w / 2 + 40, -h / 2 + 724, w - 80, 250);
+  ecgTrace(c, -w / 2 + 60, -h / 2 + 850, w - 120, 3, 1, '#16140f', 5);
+  c.fillStyle = '#16140f'; c.font = '600 26px Oswald'; c.textAlign = 'left'; c.fillText('V2', -w / 2 + 56, -h / 2 + 758);
+  c.textAlign = 'right'; c.font = '400 20px Oswald'; c.fillText('teaching model', w / 2 - 56, -h / 2 + 960);
+  for (let k = 0; k < 3; k++) greek(c, -w / 2 + 40 + k * 280, -h / 2 + 1000, 260, 12, 22, k + 3);
+}
+
+// ---------- scenes (picture layer) ----------
+const S = {};
+S.paper = (c, t, t0, ts) => {   // spin-and-slam (STYLE.md section 8), then a slow push
+  desk(c); const u = clamp((t - t0) / (ts - t0));
+  for (let k = 3; k >= 0; k--) {
+    const uu = clamp((t - k * .018 - t0) / (ts - t0)), s = .06 + .94 * Math.pow(uu, 2.3), rot = -Math.pow(1 - uu, 1.25) * 2.5 * TAU;
+    if (k && u >= 1) continue;
+    const d = Math.max(0, t - ts), jolt = Math.exp(-d * 14) * Math.sin(d * 70) * 16, push = 1 + .05 * ss(seg(t, ts + .15, ts + 2));
+    c.save(); c.globalAlpha = k ? .25 : 1; c.translate(GW / 2, GH * .48 + jolt); c.rotate(rot - .025); c.scale(s * push * 1.06, s * push * 1.06); newspaper(c); c.restore();
+  }
+};
+S.doctor = (c, t, key, push = [1, 1.02], t0 = 0, dur = 3) => {
+  const im = A[key], s = lerp(push[0], push[1], seg(t, t0, t0 + dur));
+  c.drawImage(im, GW / 2 - im.width * s / 2, GH * .45 - im.height * s * .45, im.width * s, im.height * s);
+};
+S.ecg = (c, t, t0) => {   // chart paper, V2 and V3, soft-lead ring on the T
+  desk(c); const z = lerp(1, 1.06, seg(t, t0, t0 + 6));
+  c.save(); c.translate(GW / 2, GH / 2); c.rotate(-.03); c.scale(z, z); c.translate(-GW / 2, -GH / 2);
+  const x = 60, y = 220, w = 920, h = 1060; paperSheet(c, x, y, w, h, '#ece6d8');
+  c.lineWidth = 1; for (let i = 0; i <= w; i += 16) { c.strokeStyle = i % 80 ? 'rgba(60,55,48,.16)' : 'rgba(60,55,48,.38)'; c.beginPath(); c.moveTo(x + i, y); c.lineTo(x + i, y + h); c.stroke(); }
+  for (let j = 0; j <= h; j += 16) { c.strokeStyle = j % 80 ? 'rgba(60,55,48,.16)' : 'rgba(60,55,48,.38)'; c.beginPath(); c.moveTo(x, y + j); c.lineTo(x + w, y + j); c.stroke(); }
+  ecgTrace(c, x + 20, y + 300, w - 40, 2.2, 1, '#1a1816', 5); ecgTrace(c, x + 20, y + 760, w - 40, 2.2, .9, '#1a1816', 5);
+  c.fillStyle = '#1a1816'; c.font = '700 44px Oswald'; c.textAlign = 'left'; c.fillText('V2', x + 30, y + 80); c.fillText('V3', x + 30, y + 540);
+  c.font = '400 22px Oswald'; c.textAlign = 'right'; c.fillText('teaching model', x + w - 24, y + h - 24);
+  const tx = x + 20 + (w - 40) / 2.2 * .51;
+  pencil(c, ring(tx, y + 395, 110, 130, .1), seg(t, t0 + 2.2, t0 + 2.9), 8, 'rgba(28,25,22,.85)');
+  pencil(c, ring(tx, y + 850, 110, 125, -.08), seg(t, t0 + 3.4, t0 + 4.1), 8, 'rgba(28,25,22,.85)');
+  c.restore();
+};
+S.cards = (c, t, t0) => {   // grid deal of 16 patient cards; 12 crossed one per beat
+  desk(c); const B = .326;
+  for (let i = 0; i < 16; i++) {
+    const col = i % 4, row = i / 4 | 0, x = 70 + col * 235, y = 170 + row * 300, u = eo(seg(t, t0 + i * B * .5, t0 + i * B * .5 + .18));
+    if (u <= 0) continue;
+    c.save(); c.translate(x + 100, y + 125); c.rotate((hash(i * 4.4) - .5) * .08); c.scale(lerp(1.3, 1, u), lerp(1.3, 1, u)); c.globalAlpha = u;
+    paperSheet(c, -100, -125, 200, 250, '#e6e0d2');
+    c.fillStyle = '#1a1816'; c.font = '600 24px Oswald'; c.textAlign = 'center'; c.letterSpacing = '3px'; c.fillText('PATIENT', 0, -78);
+    c.font = '700 70px Oswald'; c.letterSpacing = '0px'; c.fillText(String(i + 1), 0, 10); greek(c, -76, 50, 152, 3, 20, i);
+    const k = [0, 1, 2, 4, 5, 6, 8, 9, 11, 12, 13, 15].indexOf(i);
+    if (k >= 0) { const tc = t0 + 16 * B * .5 + .4 + k * B; pencil(c, lineP(-80, -100, 80, 100, 18), seg(t, tc, tc + .12), 10, 'rgba(24,21,18,.9)'); pencil(c, lineP(80, -100, -80, 100, 18), seg(t, tc + .12, tc + .24), 10, 'rgba(24,21,18,.9)'); }
+    c.restore();
+  }
+  c.fillStyle = 'rgba(236,230,218,.85)'; c.font = '400 26px Oswald'; c.textAlign = 'center'; c.letterSpacing = '2px'; c.fillText('de Zwaan, Bär, Wellens · Am Heart J 1982', GW / 2, 1430);
+};
+function decoFrame(c, x, y, w, h, u) {   // double Art Deco frame with quarter-fan corners
+  c.save(); c.strokeStyle = '#d8d0bf'; c.lineWidth = 3;
+  const L = (a, b, k) => { c.beginPath(); c.moveTo(...a); c.lineTo(lerp(a[0], b[0], k), lerp(a[1], b[1], k)); c.stroke(); };
+  for (const d of [0, 16]) { const p = [[x + d, y + d], [x + w - d, y + d], [x + w - d, y + h - d], [x + d, y + h - d]]; for (let i = 0; i < 4; i++) L(p[i], p[(i + 1) % 4], clamp(u * 4 - i)); }
+  c.lineWidth = 2; for (const [cx, cy, a0] of [[x, y, 0], [x + w, y, Math.PI / 2], [x + w, y + h, Math.PI], [x, y + h, -Math.PI / 2]])
+    for (let r = 30; r <= 70; r += 20) { c.beginPath(); c.arc(cx, cy, r * clamp(u * 2 - .5), a0, a0 + Math.PI / 2); c.stroke(); }
+  c.restore();
+}
+S.item = (c, t, t0) => {
+  c.fillStyle = '#0b0a09'; c.fillRect(0, 0, GW, GH);
+  decoFrame(c, 80, 420, GW - 160, 700, seg(t, t0, t0 + .35));
+  const s = lerp(1, 1.04, seg(t, t0, t0 + 3)), u = back(seg(t, t0 + .2, t0 + .7), 1.3);
+  c.save(); c.translate(GW / 2, 770); c.scale(s * lerp(2.4, 1, u), s * lerp(2.4, 1, u)); c.globalAlpha = clamp(seg(t, t0 + .2, t0 + .7) * 3);
+  silverText(c, 'WELLENS', 0, -60, 130); silverText(c, 'SYNDROME', 0, 90, 96); c.restore();
+};
+function heartMap(c, t, t0, shut) {   // the front of the heart as a route map; the LAD is the main road
+  desk(c); const x = 70, y = 180, w = 900, h = 1180; paperSheet(c, x, y, w, h, '#e7e1d3');
+  c.save(); c.translate(GW / 2, 800);
+  // great vessels on top, so the outline reads as a heart
+  c.strokeStyle = '#2a2622'; c.lineWidth = 4; c.fillStyle = 'rgba(40,36,30,.10)';
+  c.beginPath(); c.moveTo(-70, -330); c.bezierCurveTo(-80, -470, 40, -540, 150, -500); c.bezierCurveTo(220, -470, 240, -420, 230, -390);
+  c.lineTo(170, -380); c.bezierCurveTo(170, -430, 120, -450, 70, -440); c.bezierCurveTo(10, -420, 0, -380, 10, -330); c.closePath(); c.fill(); c.stroke();
+  c.beginPath(); c.roundRect(-190, -480, 90, 170, 30); c.fill(); c.stroke();
+  // the ventricles: broad base, apex down and to the left
+  c.beginPath(); c.moveTo(-260, -300); c.bezierCurveTo(-120, -380, 200, -380, 330, -260); c.bezierCurveTo(420, -170, 400, 40, 300, 190);
+  c.bezierCurveTo(200, 340, 20, 470, -110, 520); c.bezierCurveTo(-200, 430, -330, 250, -370, 40); c.bezierCurveTo(-400, -120, -360, -240, -260, -300); c.closePath();
+  c.fillStyle = 'rgba(40,36,30,.07)'; c.fill(); c.stroke();
+  c.save(); c.clip(); c.strokeStyle = 'rgba(40,36,30,.16)'; c.lineWidth = 2; for (let i = -900; i < 900; i += 18) { c.beginPath(); c.moveTo(i, -600); c.lineTo(i + 600, 600); c.stroke(); } c.restore();
+  // the LAD runs down the front, from the top to the apex
+  const lad = [...Array(80).keys()].map(i => { const u = i / 79; return [lerp(30, -100, u) + Math.sin(u * 3.2) * 40, lerp(-330, 500, u)]; });
+  const road = (pts, wid) => { for (const pass of [0, 1]) { c.beginPath(); pts.forEach(([px, py], i) => { i ? c.lineTo(px, py) : c.moveTo(px, py); });
+    c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = pass ? '#e7e1d3' : '#1d1a17'; c.lineWidth = pass ? wid - 12 : wid; c.stroke(); } };
+  road(lad, 58); road([[20, -320], [160, -300], [300, -220], [360, -60]], 34); road([[lad[30][0], lad[30][1]], [180, -20], [260, 120]], 26);
+  const ni = 22, [px, py] = lad[ni];
+  c.fillStyle = '#1d1a17'; c.fillRect(px - 29, py - 36, 19, 72); c.fillRect(px + 10, py - 36, 19, 72);   // plaque: one lane left
+  if (shut) { pencil(c, lineP(px - 50, py - 50, px + 50, py + 50, 14), shut, 10, 'rgba(24,21,18,.95)'); pencil(c, lineP(px + 50, py - 50, px - 50, py + 50, 14), clamp(shut * 2 - 1), 10, 'rgba(24,21,18,.95)'); }
+  // the clot's route, dotted on the beat, along the road to the narrowing
+  const k = seg(t, t0 + .5, t0 + 2.2), n = Math.floor(ni * k); c.fillStyle = '#1d1a17';
+  for (let i = 0; i < n; i += 3) { const p = lad[i]; c.beginPath(); c.arc(p[0], p[1], 6, 0, TAU); c.fill(); }
+  c.textAlign = 'left'; c.fillStyle = '#1d1a17';
+  c.font = '700 50px Oswald'; c.letterSpacing = '4px'; c.fillText('LAD', -330, py - 30);
+  c.font = '600 28px Oswald'; c.letterSpacing = '3px'; c.fillText('ONE LANE LEFT', -330, py + 20);
+  pencil(c, lineP(-90, py + 10, px - 40, py, 10), 1, 6, 'rgba(24,21,18,.9)');
+  c.font = '500 24px Oswald'; c.letterSpacing = '3px'; c.textAlign = 'center'; c.fillText('THE HEART, FROM THE FRONT', 0, 600);
+  c.restore();
+  c.fillStyle = '#1a1816'; c.font = '400 22px Oswald'; c.textAlign = 'right'; c.letterSpacing = '1px'; c.fillText('teaching model', x + w - 24, y + h - 24);
+}
+S.map = (c, t, t0) => heartMap(c, t, t0, 0);
+S.split = (c, t, t0) => {   // left: the treadmill's demand; right: the one lane
+  desk(c);
+  const half = (x, label, draw) => { c.save(); c.beginPath(); c.rect(x, 0, GW / 2, GH); c.clip(); draw(x); c.restore(); };
+  half(0, 'TREADMILL', x => {
+    paperSheet(c, x + 30, 260, GW / 2 - 50, 1100, '#e7e1d3');
+    const cx = x + GW / 4 + 5, cy = 820, R = 200; c.strokeStyle = '#1d1a17'; c.lineWidth = 6;
+    c.beginPath(); c.arc(cx, cy, R, Math.PI * .8, Math.PI * 2.2); c.stroke();
+    c.font = '600 28px Oswald'; c.textAlign = 'center'; c.fillStyle = '#1d1a17';
+    for (let i = 0; i <= 8; i++) { const a = Math.PI * .8 + i / 8 * Math.PI * 1.4; c.lineWidth = 4; c.beginPath(); c.moveTo(cx + Math.cos(a) * R * .86, cy + Math.sin(a) * R * .86); c.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); c.stroke();
+      if (i % 2 === 0) c.fillText(String(60 + i * 15), cx + Math.cos(a) * R * .68, cy + Math.sin(a) * R * .68 + 10); }
+    const hr = lerp(70, 150, ss(seg(t, t0, t0 + 3))), a = Math.PI * .8 + (hr - 60) / 120 * Math.PI * 1.4;
+    c.lineWidth = 8; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(a) * R * .9, cy + Math.sin(a) * R * .9); c.stroke();
+    c.beginPath(); c.arc(cx, cy, 14, 0, TAU); c.fill();
+    c.font = '700 64px Oswald'; c.fillText(Math.round(hr) + ' bpm', cx, cy + 180); c.font = '600 28px Oswald'; c.letterSpacing = '4px'; c.fillText('DEMAND', cx, cy + 240);
+  });
+  half(GW / 2, 'LAD', x => {
+    paperSheet(c, x + 20, 260, GW / 2 - 50, 1100, '#e7e1d3');
+    const cx = x + GW / 4 - 5; c.fillStyle = '#1d1a17';
+    c.fillRect(cx - 90, 330, 180, 790); c.fillStyle = '#e7e1d3'; c.fillRect(cx - 78, 330, 156, 790);
+    c.fillStyle = '#1d1a17'; c.fillRect(cx - 78, 760, 60, 120); c.fillRect(cx + 18, 760, 60, 120);
+    for (let i = 0; i < 14; i++) { const yy = 360 + ((i * 64 + (t - t0) * 260) % 380); c.beginPath(); c.arc(cx + (hash(i) - .5) * 80, yy, 12, 0, TAU); c.fill(); }
+    c.font = '700 64px Oswald'; c.textAlign = 'center'; c.fillText('FIXED', cx, 1340 - 130); c.font = '600 28px Oswald'; c.letterSpacing = '4px'; c.fillText('SUPPLY', cx, 1260);
+  });
+  c.fillStyle = '#0b0a09'; c.fillRect(GW / 2 - 3, 0, 6, GH);
+};
+S.order = (c, t, t0) => {   // the order slip, slammed, then a stamp
+  desk(c); const u = eo(seg(t, t0, t0 + .25)), d = Math.max(0, t - t0 - .25), jolt = Math.exp(-d * 14) * Math.sin(d * 70) * 12;
+  c.save(); c.translate(GW / 2, GH / 2 + jolt); c.rotate(.02); c.scale(lerp(1.8, 1, u), lerp(1.8, 1, u));
+  paperSheet(c, -430, -560, 860, 1120, '#ebe5d7'); c.fillStyle = '#1a1816'; c.textAlign = 'left';
+  c.font = '700 54px Oswald'; c.letterSpacing = '6px'; c.fillText('ADMISSION ORDERS', -370, -450); c.fillRect(-370, -420, 740, 4);
+  c.font = '500 26px Oswald'; c.letterSpacing = '2px'; c.fillText('Diagnosis:  Wellens pattern, V2–V3', -370, -360);
+  const L = ['1.  Admit', '2.  Antiplatelets + anticoagulant', '3.  Early angiogram'];
+  L.forEach((s, i) => { c.font = '600 50px Oswald'; c.letterSpacing = '1px'; c.fillText(s, -370, -220 + i * 150);
+    const wdt = c.measureText(s).width; pencil(c, lineP(-370, -200 + i * 150, -370 + wdt, -200 + i * 150, 20), seg(t, t0 + .8 + i * .65, t0 + 1.2 + i * .65), 6, 'rgba(24,21,18,.8)'); });
+  c.font = '500 26px Oswald'; c.letterSpacing = '2px'; c.fillText('Stress test:', -370, 300);
+  // rubber stamp: "NOT TODAY" on the stress test line
+  const sv = seg(t, t0 + 3, t0 + 3.12); if (sv > 0) { c.save(); c.translate(120, 290); c.rotate(-.18); c.scale(lerp(1.4, 1, sv), lerp(1.4, 1, sv)); c.globalAlpha = .82 * sv;
+    c.strokeStyle = '#1d1a17'; c.lineWidth = 7; c.strokeRect(-170, -56, 340, 112); c.lineWidth = 3; c.strokeRect(-158, -44, 316, 88);
+    c.fillStyle = '#1d1a17'; c.font = '700 60px Oswald'; c.textAlign = 'center'; c.letterSpacing = '6px'; c.fillText('NOT TODAY', 0, 22); c.restore(); }
+  greek(c, -370, 420, 740, 4, 26, 9);
+  c.restore();
+};
+
+// ---------- film look (picture layer only) ----------
+function filmLook(f, strength) {
+  P.save();
+  P.globalCompositeOperation = 'multiply'; P.fillStyle = '#efe7d6'; P.fillRect(0, 0, GW, GH);
+  P.globalCompositeOperation = 'screen'; P.fillStyle = '#17140f'; P.fillRect(0, 0, GW, GH);
+  P.globalCompositeOperation = 'source-over';
+  const fl = 1 + (hash(f * .37) - .5) * .07 + Math.sin(f / FPS * TAU * 3) * .012;
+  P.fillStyle = fl < 1 ? `rgba(0,0,0,${1 - fl})` : `rgba(255,250,240,${fl - 1})`; P.fillRect(0, 0, GW, GH);
+  const g = P.createRadialGradient(GW / 2, GH / 2, GH * .42 * .7, GW / 2, GH / 2, GH * .95 * .7);
+  g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(0,0,0,${.62 * strength + .2})`);
+  P.fillStyle = g; P.fillRect(0, 0, GW, GH);
+  for (let k = 0; k < 3; k++) {
+    const id = Math.floor((f + k * 5) / 9) * 7 + k; if (hash(id * 1.3) > .55) continue;
+    const x = hash(id * 2.1) * GW + (f % 9) * (hash(id * 3.7) - .5) * 6;
+    P.fillStyle = hash(id) > .5 ? 'rgba(255,250,240,.22)' : 'rgba(0,0,0,.28)';
+    const y0 = hash(id * 5.1) * GH * .4, y1 = GH - hash(id * 6.3) * GH * .3; P.fillRect(x, y0, 1 + hash(id * 8.2) * 1.6, y1 - y0);
+  }
+  const n = Math.floor(hash(f * .91) * 5);
+  for (let k = 0; k < n; k++) { const s = f * 13 + k * 3.1, x = hash(s) * GW, y = hash(s + 1) * GH, r = 1 + hash(s + 2) * 4;
+    P.fillStyle = hash(s + 3) > .35 ? 'rgba(10,8,6,.55)' : 'rgba(255,252,245,.45)'; P.beginPath(); P.ellipse(x, y, r, r * (.4 + hash(s + 4)), hash(s + 5) * 3, 0, TAU); P.fill(); }
+  P.restore();
+}
+
+// ---------- type layer ----------
+function tagCard(x, y, text, u, o) {
+  X.save(); X.globalAlpha = o; X.font = '600 34px Oswald'; X.letterSpacing = '6px'; const w = X.measureText(text).width + 52;
+  X.beginPath(); X.rect(x - 4, y - 8, w * u + 8, 96); X.clip();
+  X.fillStyle = 'rgba(12,11,10,.8)'; X.fillRect(x, y, w, 80); X.strokeStyle = '#d8d0bf'; X.lineWidth = 2; X.strokeRect(x + 6, y + 6, w - 12, 68);
+  X.fillStyle = '#f3eee4'; X.textBaseline = 'alphabetic'; X.fillText(text, x + 26, y + 53); X.restore();
+}
+function subtitle(text) {   // one English line, in the upper line's place and size; dark strip at the bottom of the gate
+  X.save(); X.beginPath(); X.roundRect(GX, GY, GW, GH, 26); X.clip();
+  const g = X.createLinearGradient(0, GY + GH - 200, 0, GY + GH); g.addColorStop(0, 'rgba(10,9,8,0)'); g.addColorStop(.25, 'rgba(10,9,8,.93)'); g.addColorStop(1, 'rgba(10,9,8,.96)');
+  X.fillStyle = g; X.fillRect(GX, GY + GH - 200, GW, 200); X.restore();
+  X.save(); X.textAlign = 'center'; X.textBaseline = 'alphabetic'; X.lineJoin = 'round'; X.font = '600 40px Oswald'; X.letterSpacing = '1.5px';
+  X.lineWidth = 8; X.strokeStyle = 'rgba(8,7,6,.92)'; X.strokeText(text, W / 2, GY + GH - 96); X.fillStyle = '#fbf8f1'; X.fillText(text, W / 2, GY + GH - 96); X.restore();
+}
+
+// ---------- the preview shots (TREATMENT.md section 4) ----------
+const SHOTS = [
+  { t0: 0.0, t1: 1.6, pic: t => S.paper(P, t, 0, .7), sub: null },
+  { t0: 1.6, t1: 3.8, pic: t => S.doctor(P, t, '3.2', [1, 1.02], 1.6, 2.2), sub: 'In 1982, a Dutch cardiologist noticed something strange.', tag: 'THE NETHERLANDS · 1982' },
+  { t0: 9.1, t1: 16.1, pic: t => S.ecg(P, t, 9.1), sub: 'but their T waves in V2 and V3, deep and symmetrical' },
+  { t0: 16.1, t1: 24.0, pic: t => S.cards(P, t, 16.1), sub: 'twelve had a big anterior wall MI within weeks' },
+  { t0: 24.0, t1: 26.9, pic: t => t < 24.9 ? S.doctor(P, t, '40.3') : S.item(P, t, 24.9), sub: "His name's on it now: Wellens." },
+  { t0: 26.9, t1: 29.1, pic: t => { P.save(); const d = Math.max(0, t - 27.6), j = Math.exp(-d * 14) * Math.sin(d * 70) * 14; P.translate(0, j); S.doctor(P, t, '43.4', [1, 1.06], 26.9, .7); P.restore(); }, sub: "So why can't you put them on a treadmill test?" },
+  { t0: 29.1, t1: 36.3, pic: t => S.map(P, t, 29.1), sub: 'That T wave means the LAD is almost shut.' },
+  { t0: 36.3, t1: 42.4, pic: t => S.split(P, t, 36.3), sub: 'the heart wants more blood than the vessel can carry', labels: ['TREADMILL', 'LAD'] },
+  { t0: 42.4, t1: 46.0, pic: t => S.doctor(P, t, '62.0'), sub: 'So the test you order to rule out an MI can cause one.' },
+  { t0: 46.0, t1: 52.2, pic: t => S.order(P, t, 46.0), sub: 'admit them, antiplatelets, anticoagulation' },
+  { t0: 55.6, t1: 58.3, pic: t => S.paper(P, t, 55.6, 56.3), sub: 'never send this patient for a treadmill test' },
+];
+window.DUR = 58.3;
+window.render = t => {
+  const f = Math.floor(t * FPS + 1e-6);
+  X.fillStyle = '#000'; X.fillRect(0, 0, W, H);
+  const sh = SHOTS.find(s => t >= s.t0 && t < s.t1) || SHOTS[0];
+  P.save(); P.fillStyle = '#000'; P.fillRect(0, 0, GW, GH); sh.pic(t); P.restore(); filmLook(f, 1);
+  const wx = (hash(Math.floor(f / 2) * .7) - .5) * 3.2, wy = (hash(Math.floor(f / 2) * 1.9) - .5) * 4.4;   // gate weave
+  X.save(); X.beginPath(); X.roundRect(GX, GY, GW, GH, 26); X.clip(); X.drawImage(PIC, GX + wx, GY + wy); X.restore();
+  if (sh.tag) tagCard(GX + 48, GY + 56, sh.tag, eo(seg(t, sh.t0 + .3, sh.t0 + .52)), 1);
+  if (sh.labels) sh.labels.forEach((l, i) => tagCard(GX + (i ? GW * .75 : GW * .25) - (l.length * 23 + 52) / 2, GY + 120, l, 1, 1));
+  if (sh.sub && !new URLSearchParams(location.search).has('nosub')) subtitle(sh.sub);
+};
+window.READY = true;
+</script></body></html>
