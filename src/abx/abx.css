@@ -1,0 +1,65 @@
+/* MedWise antibiotic explorer: the shared system (ecg.css) plus the spectrum table. Teal marks activity (DESIGN.md: teal = "this is the answer"). */
+@import "../ecg/ecg.css";
+
+@layer components {
+  .mw-rise { animation: mw-rise 260ms var(--ease) both; }
+
+  /* activity dots: solid = usually active, half = variable, small dash = not active (shape as well as colour) */
+  .abx-dot { display: inline-block; width: 14px; height: 14px; border-radius: 999px; vertical-align: middle; }
+  .abx-dot--2 { background: var(--color-accent); }
+  .abx-dot--1 { border: 2px solid var(--color-accent); background: linear-gradient(90deg, var(--color-accent) 50%, transparent 50%); }
+  .abx-dot--0 { width: 10px; height: 2px; border-radius: 1px; background: var(--color-line-strong); }
+
+  .abx-check { width: 18px; height: 18px; accent-color: var(--color-ink); cursor: pointer; flex-shrink: 0; }
+  .abx-check:disabled { cursor: not-allowed; opacity: .35; }
+
+  .abx-toggle { @apply inline-flex items-center h-9 px-3 rounded-full border border-line-strong bg-card text-[14px] font-medium text-ink; transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+  .abx-toggle:hover { border-color: color-mix(in oklab, var(--color-ink) 40%, transparent); }
+  .abx-toggle[aria-pressed="true"] { background: var(--color-ink); border-color: var(--color-ink); color: #fff; }
+
+  .abx-aware { @apply inline-flex items-center h-7 px-2.5 rounded-full text-[12px] font-medium border; }
+  .abx-aware--access { @apply bg-accent-soft text-accent-ink border-transparent; }
+  .abx-aware--watch { @apply bg-card text-ink border-line-strong; }
+  .abx-aware--reserve { @apply bg-ink text-white border-ink; }
+
+  /* the table: sticky drug column, sticky organism header row */
+  .abx-scroll { max-height: min(78vh, 900px); }
+  .abx-table { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 980px; font-size: 14px; }
+  .abx-table th, .abx-table td { border-bottom: 1px solid var(--color-line); }
+  .abx-table thead th { position: sticky; top: 0; z-index: 2; background: var(--color-card); border-bottom-color: var(--color-line-strong); padding: 10px 4px; vertical-align: bottom; font-weight: 500; }
+  .abx-table td { text-align: center; padding: 0 4px; height: 52px; }
+  .abx-drug-col { position: sticky; left: 0; z-index: 1; background: var(--color-card); text-align: left; padding: 8px 12px 8px 16px; min-width: 228px; font-weight: 500; box-shadow: inset -1px 0 0 var(--color-line); }
+  .abx-table thead .abx-drug-col { z-index: 3; @apply text-[12px] uppercase text-muted; letter-spacing: .08em; }
+  .abx-colhead { @apply w-full min-h-11 px-1 rounded-sm text-[12px] font-medium text-muted leading-tight; max-width: 76px; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
+  .abx-colhead:hover { color: var(--color-ink); background: var(--color-surface); }
+  .abx-colhead[aria-pressed="true"] { background: var(--color-ink); color: #fff; }
+  .abx-table .is-must { background: color-mix(in oklab, var(--color-accent-soft) 60%, white); }
+  .abx-table thead th.is-must { background: var(--color-card); }
+
+  .abx-group th { position: sticky; left: 0; background: var(--color-surface); text-align: left; padding: 6px 16px; @apply text-[12px] font-medium uppercase text-muted; letter-spacing: .08em; }
+  .abx-group th span { position: sticky; left: 16px; }
+
+  .abx-name { @apply text-left text-[15px] font-medium text-ink min-h-11 py-1 rounded-sm; }
+  .abx-name:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--color-line-strong); }
+  tbody tr:not(.abx-group):not(.abx-detail):hover > * { background-color: color-mix(in oklab, var(--color-surface) 70%, white); }
+  tr.is-open > * { background-color: var(--color-accent-soft) !important; }
+
+  .abx-detail td { text-align: left; height: auto; padding: 0; background: var(--color-card); }
+  .abx-detail-inner { position: sticky; left: 0; padding: 16px 16px 20px 44px; max-width: min(760px, calc(100vw - 2rem)); }
+
+  @media (max-width: 639px) {
+    .abx-table { min-width: 860px; }
+    .abx-drug-col { min-width: 0; width: 150px; max-width: 150px; padding: 6px 8px 6px 10px; }
+    .abx-name { font-size: 13px; hyphens: auto; }
+    .abx-drug-col .abx-check { width: 16px; height: 16px; }
+    .abx-detail-inner { padding-left: 16px; }
+    .abx-group th { padding-left: 10px; }
+    .abx-group th span { left: 10px; }
+  }
+
+  /* the combination tray */
+  .abx-tray { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--color-card); border-top: 1px solid var(--color-line-strong);
+    box-shadow: 0 -12px 32px -16px rgb(26 28 73 / .18); padding-bottom: env(safe-area-inset-bottom); animation: mw-toast-in 260ms var(--ease); }
+  .abx-combo { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  .abx-combo li { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--color-ink); }
+}
