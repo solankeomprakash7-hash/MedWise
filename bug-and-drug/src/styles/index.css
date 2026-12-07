@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+/* Mirrors src/design/tokens.ts and src/design/motion.ts — keep in step. */
+@theme {
+  --color-cream: #F7F3EA;
+  --color-cream-deep: #EFE8D8;
+  --color-ink: #141414;
+  --color-ink-soft: #4A4740;
+  --color-brand: #D32F2F;
+  --color-gold: #B8902F;
+  --color-lab: #0E0F12;
+  --color-lab-raised: #16181D;
+  --color-lab-text: #F7F3EA;
+  --color-access: #2E9E6A;
+  --color-watch: #E0A526;
+  --color-reserve: #8E1B2C;
+  --color-ruler-1: #F6C7CC;
+  --color-ruler-2: #EE9AA2;
+  --color-ruler-3: #E2626D;
+  --color-ruler-4: #D32F2F;
+  --color-ruler-5: #9E1C1C;
+
+  --font-display: 'Playfair Display Variable', 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter Variable', Inter, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    background: var(--color-lab);
+  }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--color-lab-text);
+    background: var(--color-lab);
+    overscroll-behavior: none;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; border-radius: 6px; }
+  ::selection { background: rgba(211, 47, 47, 0.25); }
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+@utility hairline { border-width: 1px; }
+@utility pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+@utility pt-safe { padding-top: env(safe-area-inset-top); }
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+/* Reduced motion: anything CSS-animated stops; Framer and canvas read the same setting. */
+html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
+}

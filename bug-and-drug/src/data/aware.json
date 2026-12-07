@@ -1,0 +1,29 @@
+{
+  "_about": "WHO AWaRe groups. Every antibiotic in the app carries one of these as its colour.",
+  "groups": [
+    {
+      "id": "access",
+      "name": "Access",
+      "colour": "#2E9E6A",
+      "line": "First choice for common infections. Narrow, cheap, low resistance pressure.",
+      "source": "WHO AWaRe Antibiotic Book 2022; WHO AWaRe classification 2023",
+      "reviewed": false
+    },
+    {
+      "id": "watch",
+      "name": "Watch",
+      "colour": "#E0A526",
+      "line": "Higher resistance potential. Use for specific, limited indications.",
+      "source": "WHO AWaRe Antibiotic Book 2022; WHO AWaRe classification 2023",
+      "reviewed": false
+    },
+    {
+      "id": "reserve",
+      "name": "Reserve",
+      "colour": "#8E1B2C",
+      "line": "Last resort for confirmed or suspected multidrug-resistant infection.",
+      "source": "WHO AWaRe Antibiotic Book 2022; WHO AWaRe classification 2023",
+      "reviewed": false
+    }
+  ]
+}

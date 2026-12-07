@@ -1,0 +1,15 @@
+{
+  "name": "Bug & Drug",
+  "brand": "MedWise",
+  "version": "0.1.0",
+  "phase": "Phase 0",
+  "disclaimer": "Educational use only, not a prescribing tool. Follow local antibiogram and institutional policy.",
+  "tagline": "Pick the narrowest drug that works, for the shortest time that works.",
+  "tabs": [
+    { "id": "map", "label": "Map", "mode": "lab", "phase": 1, "title": "Coverage Map", "teaser": "Fire an antibiotic and watch which bugs fall." },
+    { "id": "cards", "label": "Cards", "mode": "light", "phase": 2, "title": "Bug & Drug Cards", "teaser": "Collect every organism and every drug you master." },
+    { "id": "missions", "label": "Missions", "mode": "lab", "phase": 3, "title": "Casualty Missions", "teaser": "Treat the patient, then fast-forward 48 hours." },
+    { "id": "hospital", "label": "Hospital", "mode": "lab", "phase": 5, "title": "Evolving Hospital", "teaser": "Your prescribing shapes the resistance in every ward." },
+    { "id": "theatre", "label": "Theatre", "mode": "lab", "phase": 4, "title": "Mechanism Theatre", "teaser": "Scrub through how each drug kills, and how bugs fight back." }
+  ]
+}
