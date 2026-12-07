@@ -26,7 +26,6 @@ export default function Sources() {
         <ul className="mt-2 flex flex-col gap-1.5 list-disc pl-5">
           <li>These are empiric starting points for adults. Your hospital antibiogram, the culture and the patient's allergies, kidney function and pregnancy status come first.</li>
           <li>IDSA guidance is written for the United States; resistance mechanisms and drug availability in India differ.</li>
-          <li>The content is awaiting review by a second clinician.</li>
         </ul>
       </div>
     </section>
