@@ -1,7 +1,7 @@
 # Reel: Same HbA1c, different drug (type 2 diabetes)
 
 Persona: a forward-looking internal medicine resident who uses AI to support clinical decisions and looks at the whole patient.
-Tone: informative, "we", not casual, not bossy. Talking head, ~59 s at 170 wpm.
+Tone: informative, "we", not casual, not bossy. Talking head, ~85 s at 170 wpm (safety section adds ~25 s; see note on splitting).
 Hook: "Five patients. Same HbA1c of 8.5. Five different first drugs." scored 61 (OK) on hookscore.py.
 
 ## Script
@@ -23,6 +23,13 @@ A GLP-1 based drug. Weight and liver become the targets.
 A frail 78-year-old who lives alone.
 We avoid sulfonylureas and insulin where we can.
 A hypo, for her, can mean a fall and a fracture.
+Before any of these, we check what could go wrong.
+GLP-1 drugs: past pancreatitis, gallstones, family history of thyroid cancer.
+SGLT2 inhibitors: genital infections.
+And euglycaemic DKA in fasting or surgery.
+Pioglitazone: weight gain and fluid. Avoided in heart failure.
+Sulfonylureas: hypos and weight gain.
+Metformin: kidney function and vitamin B12.
 Then there's cost, eGFR, ten other medicines, the latest guideline.
 That's a lot to hold on a 40-bed ward round.
 This is where we use AI.
@@ -50,6 +57,26 @@ pursued **independently of HbA1c**.
 | Very high HbA1c (>10%) or catabolic (weight loss, ketosis) | Insulin | Rapid control; also rule out type 1 / LADA in lean, young patients | |
 | Cost-limited (common in Indian OPD) | Metformin; generic SGLT2i; gliclazide over glibenclamide if an SU is needed | Generic SGLT2i now costs a fraction of the brand price | |
 | Pregnancy | Insulin | Safety data | Most oral agents |
+
+
+## Safety checks before prescribing (by drug class)
+
+| Drug class | Check before prescribing | Key side effects | Contraindicated / avoid |
+|---|---|---|---|
+| Metformin | eGFR (reduce dose at 30–45, stop <30); B12 on long-term use; alcohol, liver disease; hold around iodinated contrast if eGFR low or unstable | GI upset; B12 deficiency (can mimic or worsen neuropathy); lactic acidosis (rare) | eGFR <30; decompensated liver disease; hypoxia/shock; acute illness with dehydration |
+| Sulfonylureas | Age, renal function, meal pattern (fasting/Ramadan), lives alone | Hypoglycaemia; weight gain | Glibenclamide in elderly/CKD (prefer gliclazide); caution in G6PD deficiency |
+| Pioglitazone | HF symptoms, oedema, fracture risk, bladder cancer history | Weight gain; fluid retention; fractures (especially women); macular oedema | Symptomatic HF (NYHA III–IV contraindicated); active or past bladder cancer, unexplained haematuria |
+| DPP-4 inhibitors | Pancreatitis history; HF (saxagliptin/alogliptin); LFTs for vildagliptin | Pancreatitis (rare); joint pain; bullous pemphigoid | Prior pancreatitis (caution); saxagliptin in HF; not with a GLP-1 RA (no added benefit) |
+| SGLT2 inhibitors | Genital/urinary infection history; volume status, diuretics, elderly; ketogenic diet, fasting, alcohol; planned surgery (stop about 3 days before, 4 for ertugliflozin); eGFR to start | Genital mycotic infections; volume depletion; euglycaemic DKA; Fournier's gangrene (rare); amputation signal (canagliflozin) | Type 1 diabetes / ketosis-prone; acute illness (sick-day rules: pause); not started for glucose when eGFR is very low |
+| GLP-1 RA / tirzepatide | Pancreatitis history; gallstones/gallbladder disease; personal or family history of medullary thyroid cancer or MEN2; retinopathy status (rapid HbA1c fall may worsen it); gastroparesis; pregnancy plans; tirzepatide and oral contraceptives (add a barrier method for 4 weeks after starting and after each dose increase) | Nausea, vomiting, constipation; gallstones; pancreatitis (rare); aspiration risk at anaesthesia | Personal/family MTC or MEN2; prior pancreatitis (avoid or use with caution); pregnancy; severe gastroparesis |
+| Insulin | Hypoglycaemia awareness, vision, dexterity, who gives the dose, cost of strips | Hypoglycaemia; weight gain | None absolute; simplify in frail elderly |
+
+Sources: ADA Standards of Care 2025/2026, Section 9 (above), and product labels (FDA prescribing information) for class warnings.
+
+### Note on length
+At ~85 s the reel carries two ideas: choosing by patient, and checking safety. The skill's rule is one idea per reel. Two alternatives:
+1. Post the 59 s version (without the safety block) and make **Part 2: "Before we prescribe"** as its own reel, or as a carousel with one drug class per slide.
+2. Keep the 85 s version, and put the safety table in a carousel linked from the caption.
 
 ### Indian context (prices change; verify before quoting on camera)
 - Empagliflozin generics launched in India in March 2025. Reported prices were around ₹5.50 per tablet vs ₹59 for the brand.
