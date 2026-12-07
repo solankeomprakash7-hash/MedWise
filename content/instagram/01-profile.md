@@ -64,7 +64,7 @@ These posts probably don't exist yet. Make them first.
 
 ## 5. Link
 
-One link to the ECG course landing page: `https://<your-domain>/ecg?utm_source=instagram&utm_medium=bio`.
+One link to the ECG course landing page: `https://medwiseee.netlify.app/ecg?utm_source=instagram&utm_medium=bio`.
 Use no link tree. Put /app in the "For doctors" highlight instead.
 
 ## 6. Grid covers
