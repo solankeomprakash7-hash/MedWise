@@ -200,7 +200,10 @@ function showPreview(dataUrl: string, blobUrl: string, name: string) {
   const done = () => { wrap.remove(); setTimeout(() => URL.revokeObjectURL(blobUrl), 1000); };
   close.addEventListener('click', done);
   wrap.addEventListener('click', (e) => { if (e.target === wrap) done(); });
-  row.append(dl, close);
+  let embedded = true;
+  try { embedded = window.self !== window.top; } catch { /* cross-origin parent: embedded */ }
+  // An embedded viewer blocks downloads, so only offer the button where it works.
+  if (embedded) row.append(close); else row.append(dl, close);
   wrap.append(img, hint, row);
   document.body.append(wrap);
 }
