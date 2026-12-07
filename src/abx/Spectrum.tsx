@@ -1,23 +1,18 @@
 import * as React from 'react';
 import { Search, X } from 'lucide-react';
 import { CLASSES, DRUGS, ORGS, SOURCES, rating, type Aware, type Drug, type Rating } from './data';
+import { Dot, LABEL } from './ui';
 
 /* MedWise antibiotic explorer (/antibiotics): which drug usually covers which organism group.
    A free reference, no sign-in. Design: DESIGN.md (clinical tools: dense, table-like, built for scanning). */
 
-const LABEL: Record<Rating, string> = { 2: 'Usually active', 1: 'Variable', 0: 'Not active' };
 const MAX_COMBINE = 3;
-
-function Dot({ r, org }: { r: Rating; org?: string }) {
-  const label = org ? `${org}: ${LABEL[r]}` : LABEL[r];
-  return <span className={`abx-dot abx-dot--${r}`} role="img" aria-label={label} title={label} />;
-}
 
 function AwareChip({ a }: { a: Aware }) {
   return <span className={`abx-aware abx-aware--${a.toLowerCase()}`}>{a}</span>;
 }
 
-export default function AbxExplorer() {
+export default function Spectrum() {
   const [q, setQ] = React.useState('');
   const [cls, setCls] = React.useState<string>('All');
   const [aware, setAware] = React.useState<Aware | 'All'>('All');
@@ -48,25 +43,10 @@ export default function AbxExplorer() {
   const weak = ORGS.filter((_, i) => comboBest[i] === 1).map(o => o.name);
 
   return (
-    <div className="min-h-screen bg-surface pb-40">
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 btn-secondary z-50">Skip to content</a>
-      <header className="bg-card border-b border-line">
-        <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 min-w-0">
-            <a href="/" className="flex items-center gap-2 h-11 shrink-0" aria-label="MedWise home">
-              <img src="/brand/logo-mark.png" alt="" width={32} height={32} className="h-8 w-8" />
-              <img src="/brand/logo-word.png" alt="MedWise" height={20} className="h-5 w-auto hidden sm:block" />
-            </a>
-            <span className="h-6 w-px bg-line hidden sm:block" />
-            <span className="text-base font-medium text-ink truncate">Antibiotic explorer</span>
-          </div>
-          <a href="/ecg" className="text-sm font-medium text-muted hover:text-ink">MedWise ECG</a>
-        </div>
-      </header>
-
-      <main id="main" className="max-w-6xl mx-auto px-4 py-8 sm:py-10">
-        <p className="eyebrow eyebrow-dot">Free reference</p>
-        <h1 className="mt-3 text-[30px] sm:text-[40px] leading-[1.1]">Which antibiotic covers what</h1>
+    <div className="pb-32">
+      <div>
+        <p className="eyebrow eyebrow-dot">Spectrum</p>
+        <h1 className="mt-3 text-3xl md:text-[44px] leading-tight">Which antibiotic covers what</h1>
         <p className="mt-3 max-w-[62ch] text-muted">
           The usual activity of {DRUGS.length} antibiotics against the organism groups that decide an empiric choice, in adults and before local resistance.
           Pick the organisms a regimen must cover, or tick up to three drugs to see what they cover together.
@@ -174,7 +154,7 @@ export default function AbxExplorer() {
           </ul>
           <p className="mt-4 text-sm text-muted">For education and decision support; the clinical decision stays with the treating doctor.</p>
         </section>
-      </main>
+      </div>
 
       {/* Combination tray */}
       {combo.length > 0 && (

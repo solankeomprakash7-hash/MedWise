@@ -57,7 +57,7 @@ export const DRUGS: Drug[] = [
   { id: 'amox-clav', name: 'Amoxicillin-clavulanate', aka: 'Co-amoxiclav', cls: 'Penicillins', aware: 'Access', routes: ['IV', 'Oral'], renal: 'Yes', spec: '2202010000200',
     notes: ['Clavulanate adds MSSA and anaerobic cover to amoxicillin.', 'Not reliable for ESBL producers.', 'Can cause cholestatic hepatitis, more often in older patients and longer courses.'] },
   { id: 'amp-sulb', name: 'Ampicillin-sulbactam', cls: 'Penicillins', aware: 'Access', routes: ['IV'], renal: 'Yes', spec: '2202010001200',
-    notes: ['Sulbactam itself acts on Acinetobacter; high-dose ampicillin-sulbactam is part of combination therapy for carbapenem-resistant Acinetobacter (IDSA 2024).'] },
+    notes: ['Sulbactam itself acts on Acinetobacter.', 'For carbapenem-resistant Acinetobacter, IDSA 2026 prefers sulbactam-durlobactam with a carbapenem; high-dose ampicillin-sulbactam with a second agent is a bridge until it is available.'] },
   { id: 'pip-tazo', name: 'Piperacillin-tazobactam', cls: 'Penicillins', aware: 'Watch', routes: ['IV'], renal: 'Yes', spec: '2202021020200',
     notes: ['Broad cover including Pseudomonas and anaerobes.', 'For bacteraemia with a ceftriaxone-resistant E. coli or Klebsiella, it did worse than meropenem in the MERINO trial (JAMA 2018); use a carbapenem.', 'Extended or continuous infusion improves target attainment in the critically ill.'] },
 
@@ -68,6 +68,8 @@ export const DRUGS: Drug[] = [
     notes: ['Second generation. Adds H. influenzae and Moraxella cover; weaker against Gram-negatives than ceftriaxone.'] },
   { id: 'ceftriaxone', name: 'Ceftriaxone', aka: 'Cefotaxime', cls: 'Cephalosporins', aware: 'Watch', routes: ['IV', 'IM'], renal: 'No', spec: '2100020000000',
     notes: ['Third generation. Workhorse for community-acquired pneumonia, meningitis and pyelonephritis.', 'No enterococcal, Pseudomonas or anaerobic cover.', 'Inactive against ESBL producers, which are common in India; check the culture.', 'Can cause biliary sludge. Do not give with calcium-containing infusions in neonates.'] },
+  { id: 'cefixime', name: 'Cefixime', aka: 'Cefpodoxime', cls: 'Cephalosporins', aware: 'Watch', routes: ['Oral'], renal: 'Yes', spec: '1000020000000',
+    notes: ['An oral third-generation cephalosporin, used to step down from ceftriaxone (for example in enteric fever and diverticulitis).', 'Weak against pneumococci and no S. aureus cover.', 'Inactive against ESBL producers.'] },
   { id: 'ceftazidime', name: 'Ceftazidime', cls: 'Cephalosporins', aware: 'Watch', routes: ['IV'], renal: 'Yes', spec: '1000020020000',
     notes: ['Anti-pseudomonal, but weak against streptococci and does not cover S. aureus.', 'Shares a side chain with aztreonam: allergy to one can mean allergy to the other.'] },
   { id: 'cefepime', name: 'Cefepime', cls: 'Cephalosporins', aware: 'Watch', routes: ['IV'], renal: 'Yes', spec: '2100021020000',
@@ -75,7 +77,7 @@ export const DRUGS: Drug[] = [
   { id: 'cefop-sulb', name: 'Cefoperazone-sulbactam', cls: 'Cephalosporins', aware: 'Watch', routes: ['IV'], renal: 'Yes (sulbactam)', spec: '1100021011100',
     notes: ['Widely used in India; the trial evidence is thinner than for other beta-lactam combinations.', 'Cefoperazone is cleared in bile.', 'Can prolong the INR (vitamin K) and cause a disulfiram-like reaction with alcohol.'] },
   { id: 'caz-avi', name: 'Ceftazidime-avibactam', cls: 'Cephalosporins', aware: 'Reserve', routes: ['IV'], renal: 'Yes', spec: '1000022120000',
-    notes: ['Active against KPC and OXA-48 carbapenemases, but not metallo-beta-lactamases such as NDM.', 'For NDM producers, IDSA 2024 suggests ceftazidime-avibactam with aztreonam.', 'No Acinetobacter or anaerobic cover.'] },
+    notes: ['Active against KPC and OXA-48 carbapenemases, but not metallo-beta-lactamases such as NDM.', 'For NDM producers, IDSA 2026 prefers aztreonam-avibactam or cefiderocol, with ceftazidime-avibactam plus aztreonam as the alternative.', 'NCDC–ICMR 2025 keeps it for culture-proven, susceptible CRE, not empiric use.', 'No Acinetobacter or anaerobic cover.'] },
   { id: 'ceftaroline', name: 'Ceftaroline', cls: 'Cephalosporins', aware: 'Reserve', routes: ['IV'], renal: 'Yes', spec: '2220020000000',
     notes: ['The cephalosporin that covers MRSA.', 'No Pseudomonas or ESBL cover.'] },
 
@@ -89,7 +91,7 @@ export const DRUGS: Drug[] = [
 
   // Monobactam
   { id: 'aztreonam', name: 'Aztreonam', cls: 'Monobactam', aware: 'Reserve', routes: ['IV'], renal: 'Yes', spec: '0000020010000',
-    notes: ['Gram-negative only.', 'Not broken down by metallo-beta-lactamases (NDM), but usually inactivated by the ESBLs these organisms also carry; pair it with ceftazidime-avibactam for NDM producers.', 'Usually safe in penicillin allergy; avoid in ceftazidime allergy (shared side chain).'] },
+    notes: ['Gram-negative only.', 'Not broken down by metallo-beta-lactamases (NDM), but usually inactivated by the ESBLs these organisms also carry, so for NDM producers it is given with avibactam (IDSA 2026).', 'Usually safe in penicillin allergy; avoid in ceftazidime allergy (shared side chain).'] },
 
   // Aminoglycosides
   { id: 'gentamicin', name: 'Gentamicin', cls: 'Aminoglycosides', aware: 'Access', routes: ['IV', 'IM'], renal: 'Yes', spec: '0101021111000',
@@ -144,7 +146,8 @@ export const DRUGS: Drug[] = [
 
 export const SOURCES = [
   'WHO AWaRe antibiotic book and classification, 2023: the Access, Watch and Reserve groups.',
-  'IDSA 2024 guidance on the treatment of antimicrobial-resistant Gram-negative infections: ESBL, CRE, Pseudomonas and Acinetobacter notes.',
+  'IDSA 2026 guidance on the treatment of antimicrobial-resistant Gram-negative infections: ESBL, CRE, Pseudomonas and Acinetobacter notes.',
+  'NCDC–ICMR National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes, version 2.0, November 2025.',
   'Harris PNA et al., MERINO trial, JAMA 2018: piperacillin-tazobactam vs meropenem for ceftriaxone-resistant bacteraemia.',
   'Activity ratings: a MedWise summary of the usual activity in standard antimicrobial references.',
 ];

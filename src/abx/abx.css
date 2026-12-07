@@ -15,7 +15,7 @@
 
   .abx-toggle { @apply inline-flex items-center h-9 px-3 rounded-full border border-line-strong bg-card text-[14px] font-medium text-ink; transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease); }
   .abx-toggle:hover { border-color: color-mix(in oklab, var(--color-ink) 40%, transparent); }
-  .abx-toggle[aria-pressed="true"] { background: var(--color-ink); border-color: var(--color-ink); color: #fff; }
+  .abx-toggle[aria-pressed="true"], .abx-toggle[aria-current="page"] { background: var(--color-ink); border-color: var(--color-ink); color: #fff; }
 
   .abx-aware { @apply inline-flex items-center h-7 px-2.5 rounded-full text-[12px] font-medium border; }
   .abx-aware--access { @apply bg-accent-soft text-accent-ink border-transparent; }
@@ -62,4 +62,39 @@
     box-shadow: 0 -12px 32px -16px rgb(26 28 73 / .18); padding-bottom: env(safe-area-inset-bottom); animation: mw-toast-in 260ms var(--ease); }
   .abx-combo { display: flex; flex-wrap: wrap; gap: 6px 14px; }
   .abx-combo li { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--color-ink); }
+
+  /* on phones the tray sits above the bottom tab bar */
+  @media (max-width: 767px) { .abx-tray { bottom: calc(64px + env(safe-area-inset-bottom, 0px)); padding-bottom: 0; } }
+
+  /* source tag: a quiet link to the Sources page */
+  .abx-src { @apply inline-flex items-center h-6 px-2 rounded-full border border-line-strong bg-card text-[12px] font-medium text-ink; }
+  .abx-src:hover { border-color: var(--color-ink); }
+
+  /* the reasoning chain on Home */
+  .abx-chain { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 768px) { .abx-chain { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .abx-chain { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+  .abx-chain li { @apply bg-card border border-line rounded-md p-4; }
+
+  /* the coverage grid inside a scenario */
+  .abx-cover { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 14px; }
+  .abx-cover th, .abx-cover td { border-bottom: 1px solid var(--color-line); padding: 10px 8px; }
+  .abx-cover thead th { @apply text-[12px] font-medium text-muted; vertical-align: bottom; text-align: center; border-bottom-color: var(--color-line-strong); }
+  .abx-cover thead th:first-child { text-align: left; }
+  .abx-cover tbody th { font-weight: 400; min-width: 180px; padding-left: 0; }
+  @media (max-width: 639px) { .abx-cover tbody th { min-width: 140px; } .abx-cover th, .abx-cover td { padding: 10px 6px; } }
+  .abx-cover td { text-align: center; }
+  .abx-cover .is-must { background: color-mix(in oklab, var(--color-accent-soft) 70%, white); }
+  .abx-cover thead th.is-must { color: var(--color-accent-ink); }
+
+  .abx-pearl { position: relative; padding-left: 18px; }
+  .abx-pearl::before { content: ""; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--color-gold); }
+
+  /* practice answer options */
+  .abx-opt { @apply w-full flex items-center gap-3 min-h-12 px-4 py-3 rounded-sm border border-line-strong bg-card text-[15px] text-ink; }
+  .abx-opt:not(:disabled):hover { border-color: var(--color-ink); }
+  .abx-opt.is-right { border-color: var(--color-ok); background: color-mix(in oklab, var(--color-ok) 8%, white); font-weight: 500; }
+  .abx-opt.is-wrong { border-color: var(--color-bad); background: color-mix(in oklab, var(--color-bad) 7%, white); }
+  .abx-opt.is-dim { opacity: .55; }
+  .abx-opt:disabled { cursor: default; }
 }
