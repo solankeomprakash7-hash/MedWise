@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { BookOpen, House, ListChecks, Grid3x3, Library } from 'lucide-react';
+import { BookOpen, ListChecks, Grid3x3 } from 'lucide-react';
 import { AbxCtx, loadProgress, saveProgress, type Progress } from './ui';
 import Home from './pages/Home';
 import SyndromePage from './pages/SyndromePage';
@@ -8,7 +8,7 @@ import Sources from './pages/Sources';
 import Spectrum from './Spectrum';
 
 /* MedWise Antibiotics (/antibiotics): learn empiric antibiotics from the syndrome up, on the guideline sources.
-   Hash routes: #/home, #/learn, #/s/<syndrome>/<scenario>, #/practise, #/spectrum, #/sources. Design: DESIGN.md. */
+   Hash routes: #/learn (home), #/s/<syndrome>/<scenario>, #/practise, #/spectrum, #/sources. Design: DESIGN.md. */
 
 const route = () => (location.hash.replace(/^#\/?/, '') || 'home').split('/');
 
@@ -22,9 +22,9 @@ export default function AbxApp() {
   const update = React.useCallback((fn: (p: Progress) => Progress) => setP(prev => { const n = fn(prev); saveProgress(n); return n; }), []);
 
   const [page, a, b] = r;
-  const SECTION: Record<string, string> = { learn: 'learn', s: 'learn', practise: 'practise', spectrum: 'spectrum', sources: 'sources' };
-  const active = (h: string) => (SECTION[page] ?? 'home') === h;
-  const nav: [string, string, React.ElementType][] = [['home', 'Home', House], ['learn', 'Syndromes', BookOpen], ['practise', 'Practise', ListChecks], ['spectrum', 'Spectrum', Grid3x3], ['sources', 'Sources', Library]];
+  const SECTION: Record<string, string> = { practise: 'practise', spectrum: 'spectrum', sources: 'sources' };
+  const active = (h: string) => (SECTION[page] ?? 'learn') === h;
+  const nav: [string, string, React.ElementType][] = [['learn', 'Learn', BookOpen], ['practise', 'Practise', ListChecks], ['spectrum', 'Spectrum', Grid3x3]];
 
   return (
     <AbxCtx.Provider value={{ p, update }}>
@@ -37,7 +37,7 @@ export default function AbxApp() {
                 <img src="/brand/logo-mark.png" alt="" width={252} height={272} className="h-8 w-auto" />
                 <img src="/brand/logo-word.png" alt="" width={593} height={150} className="h-6 w-auto hidden sm:block" />
               </a>
-              <a href="#/home" className="chip-accent">Antibiotics</a>
+              <a href="#/learn" className="chip-accent">Antibiotics</a>
             </div>
             <nav className="hidden md:flex items-center gap-1" aria-label="Main">
               {nav.map(([h, l]) => <a key={h} href={`#/${h}`} aria-current={active(h) ? 'page' : undefined}
@@ -48,16 +48,20 @@ export default function AbxApp() {
         </header>
         <main id="main" className="max-w-6xl mx-auto px-4 pt-8 md:pt-10">
           {page === 's' ? <SyndromePage sid={a} cid={b} key={a} />
-            : page === 'learn' ? <Home listOnly />
             : page === 'practise' ? <Practise filter={a} />
             : page === 'spectrum' ? <Spectrum />
             : page === 'sources' ? <Sources />
             : <Home />}
         </main>
         <footer className="max-w-6xl mx-auto px-4 mt-20 pt-6 border-t border-line text-[13px] text-muted leading-relaxed">
+          <nav className="flex flex-wrap gap-x-5 gap-y-2 mb-3 text-[14px] font-medium" aria-label="More">
+            <a className="hover:text-ink" href="#/sources">Sources and limits</a>
+            <a className="hover:text-ink" href="/ecg">MedWise ECG</a>
+            <a className="hover:text-ink" href="/">MedWise home</a>
+          </nav>
           <p>© 2026 MedWise, operated by Dr Omprakash Solanke. For learning and decision support; the clinical decision stays with the treating doctor. Regimens follow the guidelines listed under <a className="underline underline-offset-4 hover:text-ink" href="#/sources">Sources</a>; always check your hospital antibiogram.</p>
         </footer>
-        <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-card/95 backdrop-blur border-t border-line grid grid-cols-5" style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }} aria-label="Main">
+        <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-card/95 backdrop-blur border-t border-line grid grid-cols-3" style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }} aria-label="Main">
           {nav.map(([h, l, Icon]) => <a key={h} href={`#/${h}`} aria-current={active(h) ? 'page' : undefined}
             className={`flex flex-col items-center justify-center gap-1 h-16 text-[10.5px] font-medium ${active(h) ? 'text-ink' : 'text-muted'}`}>
             <span className={`w-11 h-7 rounded-full flex items-center justify-center ${active(h) ? 'bg-accent-soft text-accent-ink' : ''}`}><Icon size={20} /></span>{l}</a>)}

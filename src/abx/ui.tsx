@@ -24,3 +24,14 @@ export const saveProgress = (p: Progress) => { try { localStorage.setItem(KEY, J
 type Ctx = { p: Progress; update: (fn: (p: Progress) => Progress) => void };
 export const AbxCtx = React.createContext<Ctx>(null as unknown as Ctx);
 export const useAbx = () => React.useContext(AbxCtx);
+
+/* Short names for filters and tabs. */
+export const SHORT: Record<string, string> = {
+  cap: 'Pneumonia', 'hap-vap': 'HAP/VAP', iai: 'Abdomen', uti: 'UTI', sepsis: 'Sepsis', fever: 'Fever',
+  meningitis: 'Meningitis', ssti: 'Skin', fn: 'Neutropenia', ie: 'Endocarditis',
+};
+
+/* WHO AWaRe group, colour-coded: Access green, Watch amber, Reserve red. */
+export function AwareChip({ a }: { a: 'Access' | 'Watch' | 'Reserve' }) {
+  return <span className={`abx-aware abx-aware--${a.toLowerCase()}`} title={`WHO AWaRe: ${a}`}>{a}</span>;
+}

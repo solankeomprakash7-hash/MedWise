@@ -178,6 +178,8 @@ A restrained navy-and-white palette in which teal and gold each have one job.
 ### Named Rules
 **The One Job Rule.** Teal means "this is the answer / this is live / this is active"; gold means "remember this / this is premium". A colour used outside its job is a bug.
 
+**The AWaRe Rule.** In MedWise Antibiotics, WHO AWaRe groups get their own colour job: Access green (`#17643f` on `#e4f3ea`), Watch amber (Gold Ink on Gold Soft), Reserve red (`#9b2f1f` on `#fbe9e6`). They appear only on AWaRe chips, always with the group name and a leading dot, so the colour is never the only signal.
+
 **The Warm Paper Rule.** ECG paper pink appears only under an ECG tracing. No other surface is warm.
 
 ## Typography
@@ -263,6 +265,9 @@ Buttons are quiet and solid, with one clear primary on each view.
 
 ### ECG Viewer (signature)
 A real 12-lead tracing on ECG paper inside a 12 px frame, with calipers you can drag to measure. Readouts appear in Chivo Mono. On the landing page a live lead II trace sweeps across in Monitor Teal, with a heart-rate badge.
+
+### Antibiotic regimen (MedWise Antibiotics)
+Answer first: the chosen setting opens on a teal-washed answer panel (must-cover chips, first-line regimen, alternatives, additions, duration, source tag), each regimen with its drugs and AWaRe chips. The reasoning follows in collapsible sections with a chevron, closed except the organisms and the coverage grid. "Test yourself" replaces the answer panel with a dashed prompt and a reveal button.
 
 ### Progress
 Thin 6 px rounded bars on a Hairline track, filled with Monitor Teal. Completed units show a Correct Green disc with a check; locked units show a lock on Cool Surface.
