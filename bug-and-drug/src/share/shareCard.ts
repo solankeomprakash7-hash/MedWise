@@ -1,3 +1,4 @@
+import logoMark from '../assets/logo-mark.png';
 /**
  * Share image: a 1080×1350 card drawn on canvas in the MedWise glass style, tagged @medwisee.
  * Uses the Web Share API with a file when the phone supports it, else downloads a PNG.
@@ -77,7 +78,7 @@ export async function renderShareCard(s: ShareSpec): Promise<HTMLCanvasElement> 
   const mono = "'Chivo Mono', ui-monospace, monospace";
   const sans = "'Chivo Variable', Chivo, system-ui, sans-serif";
   // header
-  const logo = await loadImg('/brand/logo-mark.png');
+  const logo = await loadImg(logoMark);
   if (logo) g.drawImage(logo, 80, 64, 64, 70);
   g.fillStyle = ink;
   g.font = `400 46px ${sans}`;
@@ -165,10 +166,41 @@ export async function shareCard(s: ShareSpec) {
       await navigator.share({ files: [file], title: 'MedWise Bug & Drug', text: '@medwisee' });
       return;
     }
-  } catch { /* user cancelled: fall through to nothing */ return; }
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = file.name;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  } catch (e) {
+    if ((e as Error)?.name === 'AbortError') return; // the player closed the share sheet
+  }
+  showPreview(c.toDataURL('image/png'), URL.createObjectURL(blob), file.name);
+}
+
+/** Where sharing isn't allowed (for example inside an embedded viewer), show the image to press and hold. */
+function showPreview(dataUrl: string, blobUrl: string, name: string) {
+  const wrap = document.createElement('div');
+  wrap.setAttribute('role', 'dialog');
+  wrap.setAttribute('aria-label', 'Your share image');
+  wrap.style.cssText = 'position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;background:rgba(11,13,34,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-family:inherit';
+  const img = document.createElement('img');
+  img.src = dataUrl;
+  img.alt = 'MedWise Bug and Drug result card';
+  img.style.cssText = 'max-width:100%;max-height:68vh;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.35)';
+  const hint = document.createElement('p');
+  hint.textContent = 'Press and hold the image to save or share it.';
+  hint.style.cssText = 'margin:0;color:#fff;font-size:15px;text-align:center';
+  const row = document.createElement('div');
+  row.style.cssText = 'display:flex;gap:10px';
+  const btn = (label: string, primary: boolean) => {
+    const b = document.createElement(primary ? 'a' : 'button');
+    b.textContent = label;
+    b.style.cssText = `display:inline-block;padding:12px 20px;border-radius:999px;font-size:15px;border:0;text-decoration:none;cursor:pointer;${primary ? 'background:linear-gradient(120deg,#18ab97,#3f8fd6);color:#fff' : 'background:rgba(255,255,255,.9);color:#1a1c49'}`;
+    return b;
+  };
+  const dl = btn('Download', true) as HTMLAnchorElement;
+  dl.href = blobUrl;
+  dl.download = name;
+  const close = btn('Close', false);
+  const done = () => { wrap.remove(); setTimeout(() => URL.revokeObjectURL(blobUrl), 1000); };
+  close.addEventListener('click', done);
+  wrap.addEventListener('click', (e) => { if (e.target === wrap) done(); });
+  row.append(dl, close);
+  wrap.append(img, hint, row);
+  document.body.append(wrap);
 }

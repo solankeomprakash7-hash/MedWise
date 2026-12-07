@@ -14,4 +14,4 @@ createRoot(document.getElementById('root')!).render(
 );
 
 // Offline support: the service worker updates itself in the background.
-if (import.meta.env.PROD) registerSW({ immediate: true });
+if (import.meta.env.PROD && import.meta.env.MODE !== 'single') registerSW({ immediate: true });

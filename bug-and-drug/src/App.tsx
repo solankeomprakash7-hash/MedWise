@@ -44,7 +44,7 @@ export default function App() {
   const reduced = useReducedMotion();
   const low = useLowPower();
   const { tab, dir, go } = useNav();
-  const [launching, setLaunching] = useState(() => !sessionStorage.getItem(LAUNCH_KEY));
+  const [launching, setLaunching] = useState(() => { try { return !sessionStorage.getItem(LAUNCH_KEY); } catch { return true; } });
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [reviewOpen, setReviewOpen] = useState(false);
 
@@ -96,7 +96,7 @@ export default function App() {
         <ReviewMode open={reviewOpen} onClose={() => setReviewOpen(false)} />
 
         {launching && (
-          <PetriLaunch onDone={() => { sessionStorage.setItem(LAUNCH_KEY, '1'); setLaunching(false); }} />
+          <PetriLaunch onDone={() => { try { sessionStorage.setItem(LAUNCH_KEY, '1'); } catch { /* storage blocked */ } setLaunching(false); }} />
         )}
       </IntroContext.Provider>
     </MotionConfig>

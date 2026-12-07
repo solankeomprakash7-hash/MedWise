@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import logoMark from '../assets/logo-mark.png';
 import { useEffect, useRef, useState } from 'react';
 import { palette } from '../design/tokens';
 import { duration, easeEnter, ease, particles } from '../design/motion';
@@ -195,7 +196,7 @@ function Wordmark({ reduced, ink }: { reduced: boolean; ink: string }) {
   return (
     <div className="pointer-events-none absolute inset-x-0 top-[44%] flex -translate-y-1/2 flex-col items-center">
       <motion.img
-        src="/brand/logo-mark.png"
+        src={logoMark}
         alt=""
         width={44}
         height={48}
