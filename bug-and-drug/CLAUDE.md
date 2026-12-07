@@ -34,6 +34,11 @@ The whole app teaches one message: **pick the narrowest drug that works, for the
 
 ## 3. Visual identity (MedWise)
 
+> **Update from the owner:** the whole app uses the **MedWise homepage glass theme** instead of the
+> editorial look below: soft aurora sky, frosted glass panes, Chivo / Chivo Mono, teal-to-blue "lit"
+> buttons, light and dark modes. Tokens live in `src/design/tokens.ts` and `src/styles/index.css`.
+> AWaRe colours, the ruler motif and the original characters below still apply.
+
 Editorial "NEJM × The Economist" base, with a game layer on top.
 
 - **Light editorial mode** (reading, cards, summaries): cream background `#F7F3EA`, ink `#141414`, MedWise red `#D32F2F` as the sole brand accent, gold `#B8902F` for rewards and achievements, hairline 1px rules
@@ -100,7 +105,7 @@ An isometric mini-hospital (Casualty, Ward, ICU) drawn in SVG. Each department s
 
 ## 5. Modules and build phases
 
-Build in this order. **Stop after each phase for my review.**
+Build in this order. ~~Stop after each phase for my review.~~ **Update from the owner: build all phases straight through without stopping.**
 
 ### Phase 0 — Foundation
 Project setup, design tokens (colours, fonts, spacing, motion constants in one `motion.ts` file), the PWA shell, bottom tab navigation (Map · Cards · Missions · Hospital · Theatre), launch animation A, and the reduced-motion and low-power systems.
