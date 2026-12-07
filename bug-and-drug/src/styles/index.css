@@ -133,3 +133,12 @@ html.low-power .glass, html.low-power .glass-strong { -webkit-backdrop-filter: n
 html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after {
   animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important;
 }
+
+/* Theatre scrub bar: the native range input sits on top of the drawn track, only its thumb shows */
+.scrub { appearance: none; -webkit-appearance: none; background: transparent; touch-action: none; }
+.scrub::-webkit-slider-runnable-track { background: transparent; height: 100%; }
+.scrub::-moz-range-track { background: transparent; }
+.scrub::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: 11px; border-radius: 50%; background: white; box-shadow: 0 2px 8px rgba(26,28,73,.25), 0 0 0 1px rgba(26,28,73,.08); }
+.scrub::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 50%; background: white; box-shadow: 0 2px 8px rgba(26,28,73,.25); }
+.scrub:focus-visible { outline: none; }
+.scrub:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--teal); }
