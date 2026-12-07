@@ -258,4 +258,57 @@ const vanco: Scene = {
   },
 };
 
-export const scenes: Record<string, Scene> = { pbp, betalactamase, efflux, porin, vanco };
+
+/* ------------------------------------------------------------------ 6. KPC vs NDM */
+/** Aztreonam: a monobactam, the β-lactam square on its own. */
+function Mono({ id, x, y }: { id: string; x: number; y: number }) {
+  return <g id={id} transform={`translate(${x} ${y})`}><rect x={-7} y={-7} width={14} height={14} rx={1.5} fill={BLUE} stroke="white" strokeWidth={1.2} /></g>;
+}
+function Avi({ id, x, y }: { id: string; x: number; y: number }) {
+  return <g id={id} transform={`translate(${x} ${y})`}><polygon points="0,-7 6,-3.5 6,3.5 0,7 -6,3.5 -6,-3.5" fill={GOLD} stroke="white" strokeWidth={1.2} /></g>;
+}
+const carbapenemase: Scene = {
+  Stage: () => (
+    <>
+      <Label x={20} y={22} t="KPC (SERINE ENZYME)" anchor="start" />
+      <rect x={0} y={136} width={360} height={1} fill="var(--line)" />
+      <Label x={20} y={158} t="NDM (ZINC METALLO-ENZYME)" anchor="start" />
+      <Enzyme id="cpe-kpc" colour={ROSE} x={170} y={84} r={24} />
+      <Enzyme id="cpe-ndm" colour={VIOLET} x={170} y={214} r={24} />
+      <g><circle cx={158} cy={234} r={8} fill="white" stroke={VIOLET} /><text x={158} y={237} textAnchor="middle" fontSize={8} fontFamily="'Chivo Mono', monospace" fill={VIOLET}>Zn</text></g>
+      <Enzyme id="cpe-pbp1" colour={BLUE} x={322} y={84} r={16} label="PBP" />
+      <Enzyme id="cpe-pbp2" colour={BLUE} x={322} y={214} r={16} label="PBP" />
+      <BetaLactam id="cpe-mem" x={-30} y={84} colour={TEAL} />
+      <BetaLactam id="cpe-caz1" x={-30} y={84} colour={PINK} />
+      <Avi id="cpe-avi1" x={-30} y={60} />
+      <BetaLactam id="cpe-caz2" x={-30} y={214} colour={PINK} />
+      <Avi id="cpe-avi2" x={-30} y={190} />
+      <Mono id="cpe-azt" x={-30} y={214} />
+      <Label x={60} y={128} t="MEM · CAZ · AVI" />
+      <Label x={60} y={262} t="CAZ · AVI · AZT" />
+    </>
+  ),
+  build: (tl) => {
+    tl.to('#cpe-mem', { x: 192, duration: 1, ease: 'power2.out' }, 0);
+    tl.to('#cpe-mem-a', { x: -12, y: 20, rotate: -60, duration: 0.4 }, 1.05);
+    tl.to('#cpe-mem-b', { x: 10, y: 24, rotate: 60, duration: 0.4 }, 1.05);
+    tl.to('#cpe-mem', { opacity: 0, duration: 0.3 }, 1.35);
+    tl.to('#cpe-avi1', { x: 186, y: 84, duration: 0.7, ease: 'power2.out' }, 1.6);
+    tl.to('#cpe-kpc', { opacity: 0.35, duration: 0.3 }, 2.25);
+    tl.to('#cpe-caz1', { x: 300, duration: 0.9, ease: 'power1.inOut' }, 2.2);
+    tl.to('#cpe-pbp1', { opacity: 0.4, duration: 0.3 }, 3.0);
+    tl.to('#cpe-avi2', { x: 180, y: 206, duration: 0.6, ease: 'power2.out' }, 3.2);
+    tl.to('#cpe-avi2', { x: 150, y: 168, rotate: 160, opacity: 0.3, duration: 0.5, ease: 'power2.out' }, 3.8);
+    tl.to('#cpe-caz2', { x: 192, duration: 0.7, ease: 'power2.out' }, 3.4);
+    tl.to('#cpe-caz2-a', { x: -12, y: 18, rotate: -60, duration: 0.4 }, 4.1);
+    tl.to('#cpe-caz2-b', { x: 10, y: 22, rotate: 60, duration: 0.4 }, 4.1);
+    tl.to('#cpe-caz2', { opacity: 0, duration: 0.3 }, 4.4);
+    tl.to('#cpe-azt', { x: 192, y: 214, duration: 0.6, ease: 'power1.in' }, 4.8);
+    tl.to('#cpe-ndm', { rotate: 8, yoyo: true, repeat: 3, duration: 0.08, transformOrigin: '50% 50%' }, 5.3);
+    tl.to('#cpe-azt', { x: 302, duration: 0.6, ease: 'power2.out' }, 5.5);
+    tl.to('#cpe-pbp2', { opacity: 0.4, duration: 0.3 }, 6.1);
+    tl.to({}, { duration: 0.5 }, 6.4);
+  },
+};
+
+export const scenes: Record<string, Scene> = { pbp, betalactamase, efflux, porin, vanco, carbapenemase };

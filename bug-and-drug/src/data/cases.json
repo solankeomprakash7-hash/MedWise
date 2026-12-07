@@ -1981,6 +1981,1052 @@
       },
       "source": "ICMR Treatment Guidelines for Antimicrobial Use 2022; SIS 2017",
       "reviewed": false
+    },
+    {
+      "id": "asb",
+      "title": "The routine urine report",
+      "syndrome": "Positive urine culture on the ward",
+      "department": "ward",
+      "level": "clinician",
+      "noTreat": true,
+      "factors": [
+        "Long-term catheter, day 20",
+        "No fever, no new symptoms",
+        "Admitted for a stroke"
+      ],
+      "patient": {
+        "name": "Baburao",
+        "age": 78,
+        "sex": "M",
+        "place": "Solapur",
+        "job": "Retired farmer"
+      },
+      "history": [
+        "On the ward for a stroke; catheterised since admission.",
+        "Routine urine culture sent by the night team. He feels fine."
+      ],
+      "vitals": {
+        "temp": 36.9,
+        "hr": 78,
+        "sbp": 134,
+        "dbp": 82,
+        "rr": 16,
+        "spo2": 97,
+        "lactate": 1.0
+      },
+      "exam": [
+        "Alert, no suprapubic or flank tenderness",
+        "Urine clear in the bag"
+      ],
+      "labs": [
+        {
+          "k": "WBC",
+          "v": "8,200",
+          "flag": null
+        },
+        {
+          "k": "CRP",
+          "v": "6",
+          "flag": null
+        },
+        {
+          "k": "Urine",
+          "v": ">10⁵ E. coli",
+          "flag": "high"
+        }
+      ],
+      "tray": [
+        "nit",
+        "cro",
+        "cip",
+        "mem",
+        "amk"
+      ],
+      "cultures": "Urine culture (already sent)",
+      "empiric": {
+        "ideal": [
+          []
+        ],
+        "needsAtypical": false,
+        "explain": "Bacteria in urine without symptoms is asymptomatic bacteriuria. Don’t treat; change or remove the catheter if possible."
+      },
+      "variants": [
+        {
+          "id": "ecoli",
+          "ecology": null,
+          "culprit": "ecoli",
+          "resultKind": "culture",
+          "resultLine": "Urine: E. coli >10⁵ CFU/mL. Blood cultures not sent: no fever.",
+          "discs": {
+            "nit": "S",
+            "cro": "S",
+            "cip": "R",
+            "mem": "S"
+          },
+          "targets": [],
+          "decision": [
+            {
+              "kind": "stop",
+              "label": "No antibiotics; remove the catheter if he can void",
+              "regimen": [],
+              "route": "-",
+              "points": 20,
+              "verdict": "Right. Treating ASB adds resistance and C. difficile risk with no benefit.",
+              "best": true,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "continue",
+              "label": "Three days of nitrofurantoin to be safe",
+              "regimen": [
+                "nit"
+              ],
+              "route": "PO",
+              "points": -10,
+              "verdict": "Short and narrow, but still treating a lab result, not a patient.",
+              "best": false,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "escalate",
+              "label": "Ceftriaxone for \"catheter UTI\"",
+              "regimen": [
+                "cro"
+              ],
+              "route": "IV",
+              "points": -15,
+              "verdict": "No signs of infection: a Watch drug for nothing.",
+              "best": false,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "continue",
+              "label": "Ciprofloxacin for 7 days",
+              "regimen": [
+                "cip"
+              ],
+              "route": "PO",
+              "points": -15,
+              "verdict": "Resistant anyway, and quinolones in an elderly man add tendon and C. difficile risk.",
+              "best": false,
+              "fails": false,
+              "ivToOral": false
+            }
+          ]
+        }
+      ],
+      "duration": {
+        "options": [
+          0,
+          3,
+          5,
+          7
+        ],
+        "best": 0,
+        "acceptable": [],
+        "explain": "No antibiotic course at all is the right length here.",
+        "source": "IDSA Asymptomatic Bacteriuria guideline 2019",
+        "reviewed": false
+      },
+      "outcome": {
+        "good": "Catheter out on day 22; he voids well and goes to rehab.",
+        "poor": "The E. coli in his bladder turns ESBL after the course. His next UTI is harder to treat."
+      },
+      "source": "IDSA Asymptomatic Bacteriuria guideline 2019; ICMR 2022",
+      "reviewed": false
+    },
+    {
+      "id": "contaminant",
+      "title": "One bottle out of two",
+      "syndrome": "Community pneumonia with a positive blood culture",
+      "department": "ward",
+      "level": "clinician",
+      "factors": [
+        "Improving on day 2",
+        "No central line, no prosthetic valve",
+        "CoNS in 1 of 2 bottles at 30 h"
+      ],
+      "patient": {
+        "name": "Farida",
+        "age": 61,
+        "sex": "F",
+        "place": "Aurangabad",
+        "job": "Tailor"
+      },
+      "history": [
+        "Admitted with cough, fever and right lower lobe consolidation.",
+        "On day 2 she’s eating and afebrile. The lab calls about a blood culture."
+      ],
+      "vitals": {
+        "temp": 37.8,
+        "hr": 94,
+        "sbp": 126,
+        "dbp": 78,
+        "rr": 20,
+        "spo2": 95,
+        "lactate": 1.4
+      },
+      "exam": [
+        "Bronchial breathing at the right base",
+        "No murmur, no cannula-site redness"
+      ],
+      "labs": [
+        {
+          "k": "WBC",
+          "v": "13,400",
+          "flag": "high"
+        },
+        {
+          "k": "Urine antigen",
+          "v": "Pneumococcal +",
+          "flag": "high"
+        },
+        {
+          "k": "Creatinine",
+          "v": "0.9",
+          "flag": null
+        }
+      ],
+      "tray": [
+        "amox",
+        "azm",
+        "cro",
+        "van",
+        "mem",
+        "lzd",
+        "dox"
+      ],
+      "cultures": "Blood cultures, sputum, urinary antigen",
+      "empiric": {
+        "ideal": [
+          [
+            "amox",
+            "azm"
+          ],
+          [
+            "amox",
+            "dox"
+          ],
+          [
+            "cro",
+            "azm"
+          ]
+        ],
+        "needsAtypical": true,
+        "atypicalDrugs": [
+          "azm",
+          "dox"
+        ],
+        "explain": "Ward CAP: a β-lactam plus atypical cover. Amoxicillin works for pneumococcus."
+      },
+      "variants": [
+        {
+          "id": "cons",
+          "ecology": null,
+          "culprit": "spneu",
+          "resultKind": "culture",
+          "resultLine": "Blood: CoNS in 1 of 2 bottles at 30 h. Urinary pneumococcal antigen positive.",
+          "discs": {
+            "van": "S",
+            "clox": "R",
+            "amox": "S"
+          },
+          "targets": [
+            {
+              "label": "S. pneumoniae",
+              "drugs": [
+                "amox",
+                "cro",
+                "mem",
+                "lzd",
+                "van",
+                "pen"
+              ]
+            }
+          ],
+          "decision": [
+            {
+              "kind": "deescalate",
+              "label": "Ignore the CoNS (contaminant); oral amoxicillin, stop azithromycin",
+              "regimen": [
+                "amox"
+              ],
+              "route": "PO",
+              "points": 20,
+              "verdict": "One bottle of CoNS in a well patient is contamination. Pneumococcus is confirmed: amoxicillin alone.",
+              "best": true,
+              "fails": false,
+              "ivToOral": true
+            },
+            {
+              "kind": "continue",
+              "label": "Keep what you started, repeat blood cultures",
+              "regimen": "same",
+              "route": "IV",
+              "points": 5,
+              "verdict": "Defensible to repeat cultures, but the atypical cover is no longer needed.",
+              "best": false,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "escalate",
+              "label": "Add vancomycin for the staph",
+              "regimen": [
+                "amox",
+                "van"
+              ],
+              "route": "IV",
+              "points": -15,
+              "verdict": "Treats a contaminant: kidney risk and a Watch drug for nothing.",
+              "best": false,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "escalate",
+              "label": "Switch to meropenem and vancomycin",
+              "regimen": [
+                "mem",
+                "van"
+              ],
+              "route": "IV",
+              "points": -20,
+              "verdict": "Two broad drugs for a well patient with pneumococcus.",
+              "best": false,
+              "fails": false,
+              "ivToOral": false
+            }
+          ]
+        }
+      ],
+      "duration": {
+        "options": [
+          3,
+          5,
+          7,
+          10
+        ],
+        "best": 5,
+        "acceptable": [
+          7
+        ],
+        "explain": "5 days for CAP once stable for 48 h.",
+        "source": "Uranga et al, JAMA Intern Med 2016; IDSA/ATS CAP 2019",
+        "reviewed": false
+      },
+      "outcome": {
+        "good": "Home on day 4 on oral amoxicillin. Repeat cultures stay sterile.",
+        "poor": "Vancomycin pushes her creatinine to 2.1; she stays four more days."
+      },
+      "source": "IDSA/ATS CAP guideline 2019; ICMR 2022",
+      "reviewed": false
+    },
+    {
+      "id": "ckdcellulitis",
+      "title": "Red leg, tired kidneys",
+      "syndrome": "Cellulitis in chronic kidney disease",
+      "department": "ward",
+      "level": "clinician",
+      "factors": [
+        "CKD: eGFR 25",
+        "Penicillin: rash 10 years ago (no swelling, no breathing trouble)",
+        "No MRSA risk factors"
+      ],
+      "patient": {
+        "name": "Ramesh",
+        "age": 59,
+        "sex": "M",
+        "place": "Latur",
+        "job": "Shopkeeper"
+      },
+      "history": [
+        "Spreading redness of the left shin for 3 days, low fever.",
+        "Diabetic with CKD stage 4. A rash with amoxicillin years ago."
+      ],
+      "vitals": {
+        "temp": 38.2,
+        "hr": 98,
+        "sbp": 142,
+        "dbp": 86,
+        "rr": 18,
+        "spo2": 97,
+        "lactate": 1.3
+      },
+      "exam": [
+        "Warm, tender, red shin with a clear edge; small blisters",
+        "No pus, no abscess on ultrasound"
+      ],
+      "labs": [
+        {
+          "k": "Creatinine",
+          "v": "2.6",
+          "flag": "high"
+        },
+        {
+          "k": "Potassium",
+          "v": "5.2",
+          "flag": "high"
+        },
+        {
+          "k": "WBC",
+          "v": "12,800",
+          "flag": "high"
+        }
+      ],
+      "tray": [
+        "cfz",
+        "clox",
+        "van",
+        "cli",
+        "lzd",
+        "amc",
+        "cro"
+      ],
+      "cultures": "Blood cultures; blister fluid",
+      "empiric": {
+        "ideal": [
+          [
+            "cfz"
+          ]
+        ],
+        "needsAtypical": false,
+        "explain": "A non-severe penicillin rash allows cefazolin: cross-reactivity is very low. It covers strep and MSSA. Dose for eGFR 25."
+      },
+      "variants": [
+        {
+          "id": "mssa",
+          "ecology": null,
+          "culprit": "mssa",
+          "resultKind": "culture",
+          "resultLine": "Blister fluid: MSSA. Blood cultures sterile.",
+          "discs": {
+            "clox": "S",
+            "cfz": "S",
+            "van": "S",
+            "cli": "S"
+          },
+          "targets": [
+            {
+              "label": "MSSA",
+              "drugs": [
+                "cfz",
+                "clox",
+                "van",
+                "cli",
+                "lzd",
+                "amc"
+              ]
+            }
+          ],
+          "decision": [
+            {
+              "kind": "continue",
+              "label": "Continue cefazolin, renal dosing",
+              "regimen": "same",
+              "route": "IV",
+              "points": 20,
+              "verdict": "Cefazolin is the narrowest reliable drug for MSSA, safe with this allergy history.",
+              "best": true,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "escalate",
+              "label": "Switch to vancomycin",
+              "regimen": [
+                "van"
+              ],
+              "route": "IV",
+              "points": -10,
+              "verdict": "Worse than cefazolin for MSSA, and hard on eGFR 25 kidneys.",
+              "best": false,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "deescalate",
+              "label": "Oral clindamycin to finish",
+              "regimen": [
+                "cli"
+              ],
+              "route": "PO",
+              "points": 5,
+              "verdict": "Defensible oral option for allergy, but the highest C. difficile risk.",
+              "best": false,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "escalate",
+              "label": "Switch to linezolid",
+              "regimen": [
+                "lzd"
+              ],
+              "route": "IV",
+              "points": -15,
+              "verdict": "A Reserve drug for susceptible MSSA.",
+              "best": false,
+              "fails": false,
+              "ivToOral": false
+            }
+          ]
+        }
+      ],
+      "duration": {
+        "options": [
+          5,
+          7,
+          10,
+          14
+        ],
+        "best": 5,
+        "acceptable": [
+          7
+        ],
+        "explain": "5–6 days if improving; extend only if it isn’t.",
+        "source": "Hepburn et al, Arch Intern Med 2004; IDSA SSTI 2014",
+        "reviewed": false
+      },
+      "outcome": {
+        "good": "Redness recedes in 3 days; creatinine holds steady.",
+        "poor": "Creatinine climbs to 3.8 and potassium to 6.1."
+      },
+      "source": "IDSA SSTI guideline 2014; Khan et al, J Allergy Clin Immunol 2022 (penicillin allergy practice parameter)",
+      "reviewed": false,
+      "flags": {
+        "penAllergy": "rash",
+        "ckd": true
+      }
+    },
+    {
+      "id": "pregpyelo",
+      "title": "24 weeks and shivering",
+      "syndrome": "Pyelonephritis in pregnancy",
+      "department": "casualty",
+      "level": "clinician",
+      "factors": [
+        "Pregnant, 24 weeks",
+        "No drug allergies",
+        "Normal kidney function"
+      ],
+      "patient": {
+        "name": "Pooja",
+        "age": 26,
+        "sex": "F",
+        "place": "Kolhapur",
+        "job": "Bank clerk"
+      },
+      "history": [
+        "Fever, rigors and left flank pain since yesterday.",
+        "Burning urine for a week, untreated."
+      ],
+      "vitals": {
+        "temp": 39.0,
+        "hr": 118,
+        "sbp": 104,
+        "dbp": 64,
+        "rr": 22,
+        "spo2": 98,
+        "lactate": 1.9
+      },
+      "exam": [
+        "Left renal angle tenderness",
+        "Fundal height matches 24 weeks; fetal heart 150/min"
+      ],
+      "labs": [
+        {
+          "k": "Urine",
+          "v": "Pus cells, nitrite +",
+          "flag": "high"
+        },
+        {
+          "k": "WBC",
+          "v": "16,200",
+          "flag": "high"
+        },
+        {
+          "k": "Creatinine",
+          "v": "0.6",
+          "flag": null
+        }
+      ],
+      "tray": [
+        "cro",
+        "cip",
+        "gen",
+        "amc",
+        "nit",
+        "mem",
+        "dox"
+      ],
+      "cultures": "Blood and urine cultures",
+      "empiric": {
+        "ideal": [
+          [
+            "cro"
+          ]
+        ],
+        "needsAtypical": false,
+        "explain": "Ceftriaxone is safe in pregnancy and covers most E. coli. Avoid quinolones, tetracyclines and, where possible, aminoglycosides."
+      },
+      "variants": [
+        {
+          "id": "ecoli",
+          "ecology": {
+            "phenotype": "esbl",
+            "when": "susceptible"
+          },
+          "culprit": "ecoli",
+          "resultKind": "culture",
+          "resultLine": "Urine and blood: E. coli, ceftriaxone and amoxicillin-clavulanate sensitive.",
+          "discs": {
+            "cro": "S",
+            "amc": "S",
+            "cip": "R",
+            "nit": "S",
+            "gen": "S"
+          },
+          "targets": [
+            {
+              "label": "E. coli",
+              "drugs": [
+                "cro",
+                "amc",
+                "mem",
+                "gen",
+                "fep",
+                "tzp"
+              ]
+            }
+          ],
+          "decision": [
+            {
+              "kind": "deescalate",
+              "label": "Oral amoxicillin-clavulanate once afebrile 48 h",
+              "regimen": [
+                "amc"
+              ],
+              "route": "PO",
+              "points": 20,
+              "verdict": "Sensitive, safe in pregnancy, and oral: the right step-down.",
+              "best": true,
+              "fails": false,
+              "ivToOral": true
+            },
+            {
+              "kind": "continue",
+              "label": "Keep IV ceftriaxone throughout",
+              "regimen": "same",
+              "route": "IV",
+              "points": 5,
+              "verdict": "Works and is safe, but keeps her in hospital longer than needed.",
+              "best": false,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "stop",
+              "label": "Oral ciprofloxacin to finish",
+              "regimen": [
+                "cip"
+              ],
+              "route": "PO",
+              "points": -15,
+              "verdict": "Resistant, and quinolones are avoided in pregnancy.",
+              "best": false,
+              "fails": true,
+              "ivToOral": false
+            },
+            {
+              "kind": "stop",
+              "label": "Nitrofurantoin to finish",
+              "regimen": [
+                "nit"
+              ],
+              "route": "PO",
+              "points": -10,
+              "verdict": "Doesn’t reach the kidney: wrong for pyelonephritis.",
+              "best": false,
+              "fails": true,
+              "ivToOral": false
+            }
+          ]
+        }
+      ],
+      "duration": {
+        "options": [
+          5,
+          7,
+          10,
+          14
+        ],
+        "best": 14,
+        "acceptable": [
+          10
+        ],
+        "explain": "10–14 days in pregnancy, then a test of cure and suppression per obstetric advice.",
+        "source": "ACOG; IDSA; ICMR 2022 TODO_VERIFY",
+        "reviewed": false
+      },
+      "outcome": {
+        "good": "Afebrile in 36 hours; home on oral therapy, baby well.",
+        "poor": "Fever returns; she needs readmission at 28 weeks."
+      },
+      "source": "ICMR Treatment Guidelines 2022; ACOG Clinical Consensus 2023 (UTI in pregnancy)",
+      "reviewed": false,
+      "flags": {
+        "pregnant": true
+      }
+    },
+    {
+      "id": "ndm",
+      "title": "Swab positive, now in shock",
+      "syndrome": "CRE bloodstream infection (NDM)",
+      "department": "icu",
+      "level": "clinician",
+      "factors": [
+        "Rectal swab on admission: NDM-producing Klebsiella",
+        "Central line, day 9",
+        "Creatinine 1.8 and rising"
+      ],
+      "patient": {
+        "name": "Vijay",
+        "age": 48,
+        "sex": "M",
+        "place": "Pune",
+        "job": "Driver"
+      },
+      "history": [
+        "Day 9 in ICU after a road accident and laparotomy.",
+        "New fever, rigors on flushing the central line, now on noradrenaline."
+      ],
+      "vitals": {
+        "temp": 39.6,
+        "hr": 128,
+        "sbp": 82,
+        "dbp": 48,
+        "rr": 26,
+        "spo2": 94,
+        "lactate": 4.2
+      },
+      "exam": [
+        "Pus at the central line exit site",
+        "Abdomen soft; wound clean"
+      ],
+      "labs": [
+        {
+          "k": "Creatinine",
+          "v": "1.8",
+          "flag": "high"
+        },
+        {
+          "k": "Lactate",
+          "v": "4.2",
+          "flag": "high"
+        },
+        {
+          "k": "Platelets",
+          "v": "88,000",
+          "flag": "low"
+        }
+      ],
+      "tray": [
+        "mem",
+        "cza",
+        "azt",
+        "col",
+        "tgc",
+        "van",
+        "amk",
+        "tzp"
+      ],
+      "cultures": "Blood cultures from line and periphery; tip culture after removal",
+      "empiric": {
+        "ideal": [
+          [
+            "cza",
+            "azt"
+          ],
+          [
+            "cza",
+            "azt",
+            "van"
+          ]
+        ],
+        "needsAtypical": false,
+        "explain": "Known NDM carriage plus septic shock: ceftazidime-avibactam with aztreonam. Pull the line: source control matters as much."
+      },
+      "variants": [
+        {
+          "id": "ndm",
+          "ecology": null,
+          "culprit": "cre",
+          "resultKind": "culture",
+          "resultLine": "Blood (line and peripheral): Klebsiella pneumoniae, NDM-positive. Colistin MIC 0.5 (broth).",
+          "discs": {
+            "mem": "R",
+            "cza": "R",
+            "azt": "R",
+            "amk": "R",
+            "tgc": "S",
+            "col": "S"
+          },
+          "targets": [
+            {
+              "label": "NDM Klebsiella",
+              "drugs": [
+                "col"
+              ],
+              "combos": [
+                [
+                  "cza",
+                  "azt"
+                ]
+              ]
+            }
+          ],
+          "decision": [
+            {
+              "kind": "continue",
+              "label": "Ceftazidime-avibactam + aztreonam; remove the line",
+              "regimen": [
+                "cza",
+                "azt"
+              ],
+              "route": "IV",
+              "points": 20,
+              "verdict": "The preferred NDM regimen: avibactam protects aztreonam, NDM can’t cut it. Line out.",
+              "best": true,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "escalate",
+              "label": "Colistin monotherapy; remove the line",
+              "regimen": [
+                "col"
+              ],
+              "route": "IV",
+              "points": 5,
+              "verdict": "Defensible when nothing else is available, but more kidney injury and worse outcomes.",
+              "best": false,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "continue",
+              "label": "Ceftazidime-avibactam alone",
+              "regimen": [
+                "cza"
+              ],
+              "route": "IV",
+              "points": -10,
+              "verdict": "NDM is a metallo-enzyme: avibactam can’t block it.",
+              "best": false,
+              "fails": true,
+              "ivToOral": false
+            },
+            {
+              "kind": "continue",
+              "label": "Meropenem, extended infusion",
+              "regimen": [
+                "mem"
+              ],
+              "route": "IV",
+              "points": -15,
+              "verdict": "Carbapenemase: meropenem fails whatever the infusion.",
+              "best": false,
+              "fails": true,
+              "ivToOral": false
+            }
+          ]
+        }
+      ],
+      "duration": {
+        "options": [
+          7,
+          10,
+          14,
+          21
+        ],
+        "best": 10,
+        "acceptable": [
+          7,
+          14
+        ],
+        "explain": "7–14 days from the first negative culture once the line is out. TODO_VERIFY",
+        "source": "IDSA AMR guidance 2024; Yahav et al, CID 2019",
+        "reviewed": false
+      },
+      "outcome": {
+        "good": "Off noradrenaline by day 3 after the line comes out; cultures clear.",
+        "poor": "Shock persists; kidneys fail and he needs dialysis."
+      },
+      "source": "IDSA AMR guidance 2024; Falcone et al, Clin Infect Dis 2021",
+      "reviewed": false,
+      "flags": {
+        "ckd": true
+      }
+    },
+    {
+      "id": "colonised",
+      "title": "The tube grows CRAB",
+      "syndrome": "Positive tube culture in ICU",
+      "department": "icu",
+      "level": "clinician",
+      "noTreat": true,
+      "factors": [
+        "Ventilated, day 6",
+        "No fever, stable oxygen needs",
+        "Chest X-ray unchanged"
+      ],
+      "patient": {
+        "name": "Sunita",
+        "age": 52,
+        "sex": "F",
+        "place": "Nagpur",
+        "job": "Teacher"
+      },
+      "history": [
+        "Ventilated after a stroke; weaning well.",
+        "Routine endotracheal aspirate grows Acinetobacter, carbapenem-resistant."
+      ],
+      "vitals": {
+        "temp": 37.2,
+        "hr": 84,
+        "sbp": 128,
+        "dbp": 76,
+        "rr": 16,
+        "spo2": 97,
+        "lactate": 1.1
+      },
+      "exam": [
+        "Scant white secretions",
+        "Clear chest, no new crackles"
+      ],
+      "labs": [
+        {
+          "k": "WBC",
+          "v": "8,900",
+          "flag": null
+        },
+        {
+          "k": "Procalcitonin",
+          "v": "0.08",
+          "flag": null
+        },
+        {
+          "k": "FiO₂",
+          "v": "0.30, steady",
+          "flag": null
+        }
+      ],
+      "tray": [
+        "col",
+        "mem",
+        "tgc",
+        "amk",
+        "tzp",
+        "van"
+      ],
+      "cultures": "Endotracheal aspirate (routine)",
+      "empiric": {
+        "ideal": [
+          []
+        ],
+        "needsAtypical": false,
+        "explain": "No fever, no new infiltrate, steady oxygen: this is colonisation of the tube, not pneumonia. Treat the patient, not the swab."
+      },
+      "variants": [
+        {
+          "id": "crab",
+          "ecology": null,
+          "culprit": "acin",
+          "resultKind": "culture",
+          "resultLine": "Endotracheal aspirate: Acinetobacter baumannii, carbapenem-resistant. Colistin S.",
+          "discs": {
+            "mem": "R",
+            "amk": "R",
+            "tzp": "R",
+            "col": "S"
+          },
+          "targets": [],
+          "decision": [
+            {
+              "kind": "stop",
+              "label": "No antibiotics; contact precautions; keep weaning",
+              "regimen": [],
+              "route": "-",
+              "points": 20,
+              "verdict": "Right. Treating colonisation selects colistin resistance and gains nothing.",
+              "best": true,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "escalate",
+              "label": "Colistin, inhaled and IV",
+              "regimen": [
+                "col"
+              ],
+              "route": "IV",
+              "points": -20,
+              "verdict": "Kidney injury and colistin resistance for a bug that isn’t causing disease.",
+              "best": false,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "escalate",
+              "label": "Meropenem plus colistin",
+              "regimen": [
+                "mem",
+                "col"
+              ],
+              "route": "IV",
+              "points": -20,
+              "verdict": "Two last-line drugs for a well patient.",
+              "best": false,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "continue",
+              "label": "Repeat the aspirate daily until clear",
+              "regimen": [],
+              "route": "-",
+              "points": 0,
+              "verdict": "No antibiotics is right, but chasing cultures leads to treatment. Watch the patient.",
+              "best": false,
+              "fails": false,
+              "ivToOral": false
+            }
+          ]
+        }
+      ],
+      "duration": {
+        "options": [
+          0,
+          5,
+          7,
+          14
+        ],
+        "best": 0,
+        "acceptable": [],
+        "explain": "No course at all.",
+        "source": "IDSA/ATS HAP/VAP guideline 2016",
+        "reviewed": false
+      },
+      "outcome": {
+        "good": "Extubated on day 8 without a single antibiotic dose.",
+        "poor": "Colistin injures her kidneys; extubation slips by a week."
+      },
+      "source": "IDSA/ATS HAP/VAP guideline 2016; ICMR 2022",
+      "reviewed": false
     }
   ]
 }

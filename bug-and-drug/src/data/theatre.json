@@ -1,38 +1,167 @@
 {
   "_about": "Mechanism Theatre captions. t is the second in the timeline where the caption appears. Each scene needs clinical review.",
   "scenes": [
-    { "id": "pbp", "title": "How a β-lactam kills", "kicker": "Penicillins, cephalosporins, carbapenems", "captions": [
-      { "t": 0, "text": "PBPs stitch the wall. Each cross-link holds the mesh tight." },
-      { "t": 2.2, "text": "A β-lactam looks like the wall's own building block." },
-      { "t": 3.6, "text": "It locks into the PBP's active site, for good." },
-      { "t": 4.8, "text": "No new cross-links. The wall thins as the cell grows." },
-      { "t": 6.2, "text": "Water rushes in. The cell bursts." }
-    ], "source": "Standard pharmacology: β-lactams acylate penicillin-binding proteins (Goodman & Gilman)", "reviewed": false },
-    { "id": "betalactamase", "title": "β-lactamase and the decoy", "kicker": "Why amoxicillin needs clavulanate", "captions": [
-      { "t": 0, "text": "Amoxicillin heads for its target, the PBP." },
-      { "t": 1.2, "text": "A β-lactamase grabs it and snaps the β-lactam ring." },
-      { "t": 3, "text": "Clavulanate looks like a β-lactam, so the enzyme bites." },
-      { "t": 4.3, "text": "The bite jams the enzyme for good: a suicide inhibitor." },
-      { "t": 5.4, "text": "Now amoxicillin walks past and locks onto the PBP." }
-    ], "source": "Clavulanate is an irreversible β-lactamase inhibitor (Goodman & Gilman)", "reviewed": false },
-    { "id": "efflux", "title": "The efflux pump", "kicker": "Quinolones, tetracyclines, macrolides", "captions": [
-      { "t": 0, "text": "Ciprofloxacin slips in through the membrane." },
-      { "t": 1.5, "text": "A pump grabs it before it reaches DNA gyrase." },
-      { "t": 3, "text": "Out it goes, powered by the cell's own energy." },
-      { "t": 4.4, "text": "More pumps: the drug never builds up enough to work." }
-    ], "source": "Efflux pumps such as AcrAB-TolC and MexAB-OprM lower intracellular drug levels", "reviewed": false },
-    { "id": "porin", "title": "The closed door", "kicker": "Carbapenem-resistant Pseudomonas", "captions": [
-      { "t": 0, "text": "Meropenem enters Pseudomonas through a door called OprD." },
-      { "t": 2, "text": "Inside, it hits the PBPs. The cell dies." },
-      { "t": 3.4, "text": "A mutation shuts the door: OprD is lost." },
-      { "t": 4.8, "text": "Meropenem bounces off. Imipenem is hit hardest." }
-    ], "source": "OprD loss is a leading cause of carbapenem resistance in P. aeruginosa", "reviewed": false },
-    { "id": "vanco", "title": "Vancomycin's grip", "kicker": "VRE: D-Ala-D-Ala becomes D-Ala-D-Lac", "captions": [
-      { "t": 0, "text": "The wall's building block ends in D-Ala-D-Ala." },
-      { "t": 1, "text": "Vancomycin grips that tip with five hydrogen bonds." },
-      { "t": 2.6, "text": "Capped, the block can't join the wall." },
-      { "t": 3.8, "text": "VRE swaps the last D-Ala for D-Lac. One bond is lost." },
-      { "t": 5.2, "text": "Grip drops about a thousandfold. Vancomycin slides off." }
-    ], "source": "vanA/vanB D-Ala-D-Lac lowers vancomycin affinity ~1000-fold (Courvalin, Clin Infect Dis 2006)", "reviewed": false }
+    {
+      "id": "pbp",
+      "title": "How a β-lactam kills",
+      "kicker": "Penicillins, cephalosporins, carbapenems",
+      "captions": [
+        {
+          "t": 0,
+          "text": "PBPs stitch the wall. Each cross-link holds the mesh tight."
+        },
+        {
+          "t": 2.2,
+          "text": "A β-lactam looks like the wall's own building block."
+        },
+        {
+          "t": 3.6,
+          "text": "It locks into the PBP's active site, for good."
+        },
+        {
+          "t": 4.8,
+          "text": "No new cross-links. The wall thins as the cell grows."
+        },
+        {
+          "t": 6.2,
+          "text": "Water rushes in. The cell bursts."
+        }
+      ],
+      "source": "Standard pharmacology: β-lactams acylate penicillin-binding proteins (Goodman & Gilman)",
+      "reviewed": false
+    },
+    {
+      "id": "betalactamase",
+      "title": "β-lactamase and the decoy",
+      "kicker": "Why amoxicillin needs clavulanate",
+      "captions": [
+        {
+          "t": 0,
+          "text": "Amoxicillin heads for its target, the PBP."
+        },
+        {
+          "t": 1.2,
+          "text": "A β-lactamase grabs it and snaps the β-lactam ring."
+        },
+        {
+          "t": 3,
+          "text": "Clavulanate looks like a β-lactam, so the enzyme bites."
+        },
+        {
+          "t": 4.3,
+          "text": "The bite jams the enzyme for good: a suicide inhibitor."
+        },
+        {
+          "t": 5.4,
+          "text": "Now amoxicillin walks past and locks onto the PBP."
+        }
+      ],
+      "source": "Clavulanate is an irreversible β-lactamase inhibitor (Goodman & Gilman)",
+      "reviewed": false
+    },
+    {
+      "id": "efflux",
+      "title": "The efflux pump",
+      "kicker": "Quinolones, tetracyclines, macrolides",
+      "captions": [
+        {
+          "t": 0,
+          "text": "Ciprofloxacin slips in through the membrane."
+        },
+        {
+          "t": 1.5,
+          "text": "A pump grabs it before it reaches DNA gyrase."
+        },
+        {
+          "t": 3,
+          "text": "Out it goes, powered by the cell's own energy."
+        },
+        {
+          "t": 4.4,
+          "text": "More pumps: the drug never builds up enough to work."
+        }
+      ],
+      "source": "Efflux pumps such as AcrAB-TolC and MexAB-OprM lower intracellular drug levels",
+      "reviewed": false
+    },
+    {
+      "id": "porin",
+      "title": "The closed door",
+      "kicker": "Carbapenem-resistant Pseudomonas",
+      "captions": [
+        {
+          "t": 0,
+          "text": "Meropenem enters Pseudomonas through a door called OprD."
+        },
+        {
+          "t": 2,
+          "text": "Inside, it hits the PBPs. The cell dies."
+        },
+        {
+          "t": 3.4,
+          "text": "A mutation shuts the door: OprD is lost."
+        },
+        {
+          "t": 4.8,
+          "text": "Meropenem bounces off. Imipenem is hit hardest."
+        }
+      ],
+      "source": "OprD loss is a leading cause of carbapenem resistance in P. aeruginosa",
+      "reviewed": false
+    },
+    {
+      "id": "vanco",
+      "title": "Vancomycin's grip",
+      "kicker": "VRE: D-Ala-D-Ala becomes D-Ala-D-Lac",
+      "captions": [
+        {
+          "t": 0,
+          "text": "The wall's building block ends in D-Ala-D-Ala."
+        },
+        {
+          "t": 1,
+          "text": "Vancomycin grips that tip with five hydrogen bonds."
+        },
+        {
+          "t": 2.6,
+          "text": "Capped, the block can't join the wall."
+        },
+        {
+          "t": 3.8,
+          "text": "VRE swaps the last D-Ala for D-Lac. One bond is lost."
+        },
+        {
+          "t": 5.2,
+          "text": "Grip drops about a thousandfold. Vancomycin slides off."
+        }
+      ],
+      "source": "vanA/vanB D-Ala-D-Lac lowers vancomycin affinity ~1000-fold (Courvalin, Clin Infect Dis 2006)",
+      "reviewed": false
+    },
+    {
+      "id": "carbapenemase",
+      "title": "KPC vs NDM",
+      "kicker": "Carbapenemases and the new β-lactamase inhibitors",
+      "captions": [
+        {
+          "t": 0,
+          "text": "Meropenem meets KPC, a serine carbapenemase, and is cut."
+        },
+        {
+          "t": 1.6,
+          "text": "Avibactam jams KPC, so ceftazidime reaches the PBP."
+        },
+        {
+          "t": 3.2,
+          "text": "NDM is a zinc metallo-enzyme. Avibactam can't block it."
+        },
+        {
+          "t": 4.8,
+          "text": "NDM can't cut aztreonam. Avibactam guards it from the ESBL that rides along."
+        }
+      ],
+      "source": "IDSA AMR guidance 2024; Falcone et al, Clin Infect Dis 2021 (ceftazidime-avibactam plus aztreonam)",
+      "reviewed": false
+    }
   ]
 }

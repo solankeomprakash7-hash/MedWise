@@ -30,6 +30,11 @@ export function Triage({ c, cultures, setCultures, onNext }: { c: Case; cultures
           <p className="text-[13px] text-ink-soft">{c.patient.job}</p>
         </div>
       </motion.div>
+      {c.factors && (
+        <motion.div variants={itemVariants} className="flex flex-wrap gap-1.5">
+          {c.factors.map((f) => <span key={f} className="rounded-full bg-watch/20 px-2.5 py-1 text-[12.5px] text-ink">{f}</span>)}
+        </motion.div>
+      )}
       {c.history.map((h) => (
         <motion.p key={h} variants={itemVariants} className="text-[15px] leading-snug text-ink"><GlossText text={h} /></motion.p>
       ))}

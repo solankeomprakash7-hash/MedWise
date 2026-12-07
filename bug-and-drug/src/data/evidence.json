@@ -1,0 +1,58 @@
+{
+  "_about": "Evidence behind each case's key choice and duration. strength: RCT (randomised trial), Guideline, or Expert (consensus/observational). Clinical review needed.",
+  "cases": {
+    "scrub": [
+      { "claim": "Doxycycline is first line for scrub typhus; azithromycin is an alternative in pregnancy.", "source": "ICMR Treatment Guidelines 2022", "strength": "Guideline", "reviewed": false },
+      { "claim": "In severe scrub typhus, IV doxycycline plus azithromycin improved outcomes over either alone.", "source": "Varghese et al, N Engl J Med 2023 (INTREST)", "strength": "RCT", "reviewed": false }
+    ],
+    "lepto": [
+      { "claim": "IV penicillin and ceftriaxone were equally effective for severe leptospirosis.", "source": "Panaphut et al, Clin Infect Dis 2003", "strength": "RCT", "reviewed": false }
+    ],
+    "typhoid": [
+      { "claim": "Most Indian S. Typhi are fluoroquinolone non-susceptible; azithromycin or ceftriaxone are preferred.", "source": "ICMR-AMRSN Annual Report 2023; ICMR 2022", "strength": "Guideline", "reviewed": false }
+    ],
+    "melioid": [
+      { "claim": "Intensive IV ceftazidime or meropenem for at least 10–14 days, then 3–6 months of co-trimoxazole eradication.", "source": "Darwin melioidosis guideline 2020; ICMR 2022", "strength": "Guideline", "reviewed": false }
+    ],
+    "urosepsis": [
+      { "claim": "7 days was non-inferior to 14 days for uncomplicated Gram-negative bacteraemia, most from the urinary tract.", "source": "Yahav et al, Clin Infect Dis 2019", "strength": "RCT", "reviewed": false },
+      { "claim": "For ESBL bacteraemia, meropenem beat pip-taz on 30-day mortality.", "source": "Harris et al, JAMA 2018 (MERINO)", "strength": "RCT", "reviewed": false }
+    ],
+    "cap": [
+      { "claim": "Stopping at day 5 in stable CAP patients was as good as longer courses.", "source": "Uranga et al, JAMA Intern Med 2016", "strength": "RCT", "reviewed": false }
+    ],
+    "cellulitis": [
+      { "claim": "5 days was as effective as 10 days for uncomplicated cellulitis.", "source": "Hepburn et al, Arch Intern Med 2004", "strength": "RCT", "reviewed": false }
+    ],
+    "sbp": [
+      { "claim": "5 days of cefotaxime was as effective as 10 days for SBP.", "source": "Runyon et al, Gastroenterology 1991", "strength": "RCT", "reviewed": false }
+    ],
+    "meningitis": [
+      { "claim": "Ceftriaxone plus dexamethasone for community meningitis; add ampicillin when Listeria is possible.", "source": "IDSA bacterial meningitis guideline 2004; ESCMID 2016", "strength": "Guideline", "reviewed": false }
+    ],
+    "iai": [
+      { "claim": "About 4 days of antibiotics after adequate source control matched longer, physiology-guided courses.", "source": "Sawyer et al, N Engl J Med 2015 (STOP-IT)", "strength": "RCT", "reviewed": false }
+    ],
+    "asb": [
+      { "claim": "Don't screen for or treat asymptomatic bacteriuria in catheterised or elderly patients.", "source": "Nicolle et al, Clin Infect Dis 2019 (IDSA ASB guideline)", "strength": "Guideline", "reviewed": false }
+    ],
+    "contaminant": [
+      { "claim": "A single positive blood culture with coagulase-negative staphylococci usually reflects contamination.", "source": "Weinstein et al, Clin Infect Dis 1997; Doern et al, Clin Microbiol Rev 2019", "strength": "Expert", "reviewed": false },
+      { "claim": "5 days is enough for CAP once clinically stable.", "source": "Uranga et al, JAMA Intern Med 2016", "strength": "RCT", "reviewed": false }
+    ],
+    "ckdcellulitis": [
+      { "claim": "Patients with a non-severe, non-recent penicillin reaction can receive cefazolin without testing.", "source": "Khan et al, J Allergy Clin Immunol 2022 (drug allergy practice parameter)", "strength": "Guideline", "reviewed": false },
+      { "claim": "For MSSA, anti-staphylococcal β-lactams outperform vancomycin.", "source": "McDanel et al, Clin Infect Dis 2015", "strength": "Expert", "reviewed": false }
+    ],
+    "pregpyelo": [
+      { "claim": "Pyelonephritis in pregnancy: admit, IV β-lactam such as ceftriaxone; avoid fluoroquinolones and tetracyclines.", "source": "ACOG Clinical Consensus 2023; ICMR 2022", "strength": "Guideline", "reviewed": false }
+    ],
+    "ndm": [
+      { "claim": "Ceftazidime-avibactam plus aztreonam is preferred for metallo-β-lactamase (NDM) CRE.", "source": "IDSA AMR guidance 2024", "strength": "Guideline", "reviewed": false },
+      { "claim": "Ceftazidime-avibactam plus aztreonam had lower 30-day mortality than other regimens in MBL bacteraemia.", "source": "Falcone et al, Clin Infect Dis 2021", "strength": "Expert", "reviewed": false }
+    ],
+    "colonised": [
+      { "claim": "Treat VAP only with new infiltrate plus clinical signs; tracheal aspirate growth alone is not pneumonia.", "source": "Kalil et al, Clin Infect Dis 2016 (IDSA/ATS HAP/VAP)", "strength": "Guideline", "reviewed": false }
+    ]
+  }
+}

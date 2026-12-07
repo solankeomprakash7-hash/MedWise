@@ -49,7 +49,7 @@ export function Sheet({ open, onClose, title, label, children, z = 50 }: Props) 
             dragElastic={{ top: 0.05, bottom: 0.9 }}
             onDragEnd={(_, i) => { if (i.offset.y > 110 || i.velocity.y > 600) onClose(); }}
           >
-            <div className="sticky top-0 z-10 flex cursor-grab touch-none flex-col items-center pt-2.5" onPointerDown={(e) => drag.start(e)}>
+            <div className="sticky top-0 z-10 flex cursor-grab touch-none flex-col items-center rounded-t-[28px] bg-sky/85 pt-2.5 backdrop-blur-md" onPointerDown={(e) => drag.start(e)}>
               <span className="h-1 w-10 rounded-full bg-ink/20" />
               <div className="flex w-full items-center justify-between gap-3 px-5 pt-2 pb-1">
                 <div className="min-w-0 flex-1">{title}</div>

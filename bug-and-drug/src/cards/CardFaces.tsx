@@ -1,4 +1,6 @@
 import { motion } from 'framer-motion';
+import { useTrack } from '../store/profile';
+import { hookById } from '../exam/content';
 import { adverseById, cover, districtById, drugById, drugs, organisms, powerById, spectrum, type Drug, type Organism } from '../data';
 import { aware, awareGlow } from '../design/tokens';
 import { BugCharacter } from '../components/BugCharacter';
@@ -128,6 +130,7 @@ export function DrugFront({ d, big = false, onTheatre }: { d: Drug; big?: boolea
 }
 
 export function DrugBack({ d, onBug }: { d: Drug; onBug: (id: string) => void }) {
+  const track = useTrack();
   const kills = organisms.filter((o) => cover(d.id, o.id).kind === 'covered');
   return (
     <div className="flex h-full flex-col gap-3 overflow-hidden">
@@ -150,6 +153,11 @@ export function DrugBack({ d, onBug }: { d: Drug; onBug: (id: string) => void })
         <p className="label text-[9.5px] text-ink-soft">Adult dose · normal renal function</p>
         <p className="text-[13px] leading-snug text-ink">{d.dose.text}</p>
         {d.dose.renalAdjust && <span className="label mt-1 inline-block rounded-full bg-watch/25 px-2 py-0.5 text-[9px] text-ink">Adjust for renal function</span>}
+        {track === 'clinician' && d.clinical ? (
+          <p className="mt-1 line-clamp-2 text-[12px] leading-snug text-teal-ink">{d.clinical.text}</p>
+        ) : hookById[d.id] ? (
+          <p className="mt-1 line-clamp-2 text-[12px] leading-snug text-teal-ink">{hookById[d.id]}</p>
+        ) : null}
       </motion.div>
       <motion.div {...appear(3)}>
         <div className="flex items-center justify-between">

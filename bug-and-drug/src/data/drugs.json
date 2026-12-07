@@ -688,7 +688,12 @@
         "pae": "Anti-pseudomonal, but Indian susceptibility varies."
       },
       "source": "Sanford Guide 2024; ICMR Treatment Guidelines for Antimicrobial Use 2022; ICMR-AMRSN Annual Report 2023 (for 'variable')",
-      "reviewed": false
+      "reviewed": false,
+      "clinical": {
+        "text": "Extended infusions help in critical illness. With vancomycin, more kidney injury.",
+        "source": "ASHP/IDSA vancomycin 2020; Tsuji et al 2019 polymyxin consensus; IDSA AMR guidance 2024",
+        "reviewed": false
+      }
     },
     {
       "id": "mem",
@@ -700,7 +705,8 @@
       "mechanism": "Binds PBPs; resists most β-lactamases.",
       "theatre": [
         "pbp",
-        "porin"
+        "porin",
+        "carbapenemase"
       ],
       "routes": [
         "IV"
@@ -759,7 +765,12 @@
         "lis": "An alternative to ampicillin."
       },
       "source": "Sanford Guide 2024; ICMR Treatment Guidelines for Antimicrobial Use 2022; ICMR-AMRSN Annual Report 2023 (for 'variable')",
-      "reviewed": false
+      "reviewed": false,
+      "clinical": {
+        "text": "Extended 3-hour infusions help in critical illness and high MICs.",
+        "source": "ASHP/IDSA vancomycin 2020; Tsuji et al 2019 polymyxin consensus; IDSA AMR guidance 2024",
+        "reviewed": false
+      }
     },
     {
       "id": "etp",
@@ -1372,7 +1383,12 @@
         "bps": "Intrinsic: efflux pump."
       },
       "source": "Sanford Guide 2024; ICMR Treatment Guidelines for Antimicrobial Use 2022; ICMR-AMRSN Annual Report 2023 (for 'variable')",
-      "reviewed": false
+      "reviewed": false,
+      "clinical": {
+        "text": "Once daily dosing; check levels if beyond 3 days or kidneys change.",
+        "source": "ASHP/IDSA vancomycin 2020; Tsuji et al 2019 polymyxin consensus; IDSA AMR guidance 2024",
+        "reviewed": false
+      }
     },
     {
       "id": "amk",
@@ -1437,7 +1453,12 @@
         "bps": "Intrinsic: efflux pump."
       },
       "source": "Sanford Guide 2024; ICMR Treatment Guidelines for Antimicrobial Use 2022; ICMR-AMRSN Annual Report 2023 (for 'variable')",
-      "reviewed": false
+      "reviewed": false,
+      "clinical": {
+        "text": "Once daily dosing; check levels if beyond 3 days or kidneys change.",
+        "source": "ASHP/IDSA vancomycin 2020; Tsuji et al 2019 polymyxin consensus; IDSA AMR guidance 2024",
+        "reviewed": false
+      }
     },
     {
       "id": "van",
@@ -1506,7 +1527,12 @@
         "lis": "Failures reported; not recommended."
       },
       "source": "Sanford Guide 2024; ICMR Treatment Guidelines for Antimicrobial Use 2022; ICMR-AMRSN Annual Report 2023 (for 'variable')",
-      "reviewed": false
+      "reviewed": false,
+      "clinical": {
+        "text": "TDM: aim AUC 400–600 (or trough 15–20 for serious infection). Load 20–35 mg/kg in the critically ill.",
+        "source": "ASHP/IDSA vancomycin 2020; Tsuji et al 2019 polymyxin consensus; IDSA AMR guidance 2024",
+        "reviewed": false
+      }
     },
     {
       "id": "lzd",
@@ -1569,7 +1595,12 @@
       },
       "notes": {},
       "source": "Sanford Guide 2024; ICMR Treatment Guidelines for Antimicrobial Use 2022; ICMR-AMRSN Annual Report 2023 (for 'variable')",
-      "reviewed": false
+      "reviewed": false,
+      "clinical": {
+        "text": "Weekly blood counts after 2 weeks. Avoid with SSRIs.",
+        "source": "ASHP/IDSA vancomycin 2020; Tsuji et al 2019 polymyxin consensus; IDSA AMR guidance 2024",
+        "reviewed": false
+      }
     },
     {
       "id": "col",
@@ -1636,7 +1667,12 @@
         "nmen": "Intrinsic resistance."
       },
       "source": "Sanford Guide 2024; ICMR Treatment Guidelines for Antimicrobial Use 2022; ICMR-AMRSN Annual Report 2023 (for 'variable')",
-      "reviewed": false
+      "reviewed": false,
+      "clinical": {
+        "text": "Colistin: loading dose about 9 MU (300 mg CBA), then 4.5 MU every 12 h, adjusted to creatinine clearance. Kidneys every day.",
+        "source": "ASHP/IDSA vancomycin 2020; Tsuji et al 2019 polymyxin consensus; IDSA AMR guidance 2024",
+        "reviewed": false
+      }
     },
     {
       "id": "cza",
@@ -1648,7 +1684,8 @@
       "mechanism": "Ceftazidime hits PBPs; avibactam blocks KPC, OXA-48 and AmpC.",
       "theatre": [
         "pbp",
-        "betalactamase"
+        "betalactamase",
+        "carbapenemase"
       ],
       "routes": [
         "IV"
@@ -1705,7 +1742,12 @@
         "steno": "Only together with aztreonam."
       },
       "source": "Sanford Guide 2024; ICMR Treatment Guidelines for Antimicrobial Use 2022; ICMR-AMRSN Annual Report 2023 (for 'variable')",
-      "reviewed": false
+      "reviewed": false,
+      "clinical": {
+        "text": "Works on KPC and OXA-48. For NDM it needs aztreonam alongside.",
+        "source": "ASHP/IDSA vancomycin 2020; Tsuji et al 2019 polymyxin consensus; IDSA AMR guidance 2024",
+        "reviewed": false
+      }
     },
     {
       "id": "nit",
@@ -1774,6 +1816,282 @@
       "source": "Sanford Guide 2024; ICMR Treatment Guidelines for Antimicrobial Use 2022; ICMR-AMRSN Annual Report 2023 (for 'variable')",
       "reviewed": false,
       "siteOnly": "Bladder"
+    },
+    {
+      "id": "azt",
+      "name": "Aztreonam",
+      "abbr": "AZT",
+      "cls": "Monobactam",
+      "aware": "reserve",
+      "awareSource": "WHO AWaRe classification 2023",
+      "mechanism": "A single-ring β-lactam that binds PBP3 of Gram-negatives. Metallo-enzymes like NDM can’t cut it.",
+      "theatre": [
+        "carbapenemase"
+      ],
+      "routes": [
+        "IV"
+      ],
+      "dose": {
+        "text": "1–2 g IV every 8 h",
+        "population": "Adult, normal renal function",
+        "renalAdjust": true,
+        "source": "Sanford Guide 2024",
+        "reviewed": false
+      },
+      "adverse": [
+        "rash",
+        "gi",
+        "hepato"
+      ],
+      "stewardship": "With ceftazidime-avibactam it rescues NDM infections. Alone, ESBLs usually break it.",
+      "coverage": {
+        "mssa": "not_covered",
+        "mrsa": "not_covered",
+        "cons": "not_covered",
+        "spyo": "not_covered",
+        "spneu": "not_covered",
+        "viri": "not_covered",
+        "efae": "not_covered",
+        "vre": "not_covered",
+        "ecoli": "covered",
+        "esbl": "resistant_mechanism:ESBL hydrolyses it",
+        "kpn": "covered",
+        "cre": "variable",
+        "entb": "variable",
+        "prot": "covered",
+        "typh": "variable",
+        "pae": "variable",
+        "acin": "not_covered",
+        "bps": "not_covered",
+        "steno": "resistant_mechanism:L2 β-lactamase",
+        "bfra": "not_covered",
+        "cdif": "not_covered",
+        "oran": "not_covered",
+        "mpn": "not_covered",
+        "leg": "not_covered",
+        "chl": "not_covered",
+        "lep": "not_covered",
+        "ori": "not_covered",
+        "ric": "not_covered",
+        "hflu": "covered",
+        "nmen": "variable",
+        "lis": "not_covered"
+      },
+      "notes": {
+        "cre": "NDM spares it, but most NDM strains also carry an ESBL: pair it with ceftazidime-avibactam.",
+        "entb": "AmpC can hydrolyse it.",
+        "typh": "Not a typhoid drug.",
+        "pae": "Check susceptibility.",
+        "nmen": "Active in vitro, not a standard choice."
+      },
+      "source": "Sanford Guide 2024; IDSA AMR guidance 2024; WHO AWaRe 2023",
+      "reviewed": false
+    },
+    {
+      "id": "tgc",
+      "name": "Tigecycline",
+      "abbr": "TGC",
+      "cls": "Glycylcycline",
+      "aware": "reserve",
+      "awareSource": "WHO AWaRe classification 2023",
+      "mechanism": "A tetracycline cousin that blocks the 30S ribosome and dodges most tetracycline pumps.",
+      "theatre": [
+        "efflux"
+      ],
+      "routes": [
+        "IV"
+      ],
+      "dose": {
+        "text": "100 mg IV load, then 50 mg every 12 h",
+        "population": "Adult, normal renal function",
+        "renalAdjust": false,
+        "source": "Sanford Guide 2024",
+        "reviewed": false
+      },
+      "adverse": [
+        "gi",
+        "hepato",
+        "photo"
+      ],
+      "stewardship": "Low blood levels: avoid in bloodstream infection. Higher mortality in trials; use only when little else works.",
+      "coverage": {
+        "mssa": "covered",
+        "mrsa": "covered",
+        "cons": "covered",
+        "spyo": "covered",
+        "spneu": "covered",
+        "viri": "covered",
+        "efae": "covered",
+        "vre": "covered",
+        "ecoli": "covered",
+        "esbl": "covered",
+        "kpn": "covered",
+        "cre": "variable",
+        "entb": "covered",
+        "prot": "not_covered",
+        "typh": "variable",
+        "pae": "not_covered",
+        "acin": "variable",
+        "bps": "not_covered",
+        "steno": "variable",
+        "bfra": "covered",
+        "cdif": "not_covered",
+        "oran": "covered",
+        "mpn": "covered",
+        "leg": "variable",
+        "chl": "variable",
+        "lep": "not_covered",
+        "ori": "variable",
+        "ric": "variable",
+        "hflu": "covered",
+        "nmen": "variable",
+        "lis": "variable"
+      },
+      "notes": {
+        "prot": "Proteus, Providencia and Morganella are intrinsically resistant.",
+        "pae": "Intrinsic efflux keeps it out.",
+        "cre": "Option for KPC or NDM when nothing better; poor for bacteraemia or UTI.",
+        "acin": "Used in CRAB combinations.",
+        "typh": "Not a standard choice.",
+        "ori": "Doxycycline is the drug; this is not standard.",
+        "ric": "Doxycycline is the drug; this is not standard.",
+        "leg": "Active, not a standard choice.",
+        "chl": "Active, not a standard choice.",
+        "nmen": "Not a standard choice.",
+        "lis": "Not a standard choice."
+      },
+      "source": "Sanford Guide 2024; IDSA AMR guidance 2024; WHO AWaRe 2023; FDA safety communication 2013 (mortality)",
+      "reviewed": false
+    },
+    {
+      "id": "dap",
+      "name": "Daptomycin",
+      "abbr": "DAP",
+      "cls": "Lipopeptide",
+      "aware": "reserve",
+      "awareSource": "WHO AWaRe classification 2023",
+      "mechanism": "Punches calcium-dependent holes in Gram-positive membranes.",
+      "theatre": [],
+      "routes": [
+        "IV"
+      ],
+      "dose": {
+        "text": "6–10 mg/kg IV once daily (8–10 for bacteraemia)",
+        "population": "Adult, normal renal function",
+        "renalAdjust": true,
+        "source": "Sanford Guide 2024; IDSA MRSA guideline 2011",
+        "reviewed": false
+      },
+      "adverse": [
+        "lung"
+      ],
+      "stewardship": "MRSA and VRE bacteraemia. Never for pneumonia: lung surfactant inactivates it. Check CK weekly.",
+      "coverage": {
+        "mssa": "covered",
+        "mrsa": "covered",
+        "cons": "covered",
+        "spyo": "covered",
+        "spneu": "variable",
+        "viri": "covered",
+        "efae": "covered",
+        "vre": "variable",
+        "ecoli": "not_covered",
+        "esbl": "not_covered",
+        "kpn": "not_covered",
+        "cre": "not_covered",
+        "entb": "not_covered",
+        "prot": "not_covered",
+        "typh": "not_covered",
+        "pae": "not_covered",
+        "acin": "not_covered",
+        "bps": "not_covered",
+        "steno": "not_covered",
+        "bfra": "not_covered",
+        "cdif": "not_covered",
+        "oran": "not_covered",
+        "mpn": "not_covered",
+        "leg": "not_covered",
+        "chl": "not_covered",
+        "lep": "not_covered",
+        "ori": "not_covered",
+        "ric": "not_covered",
+        "hflu": "not_covered",
+        "nmen": "not_covered",
+        "lis": "not_covered"
+      },
+      "notes": {
+        "spneu": "Kills it, but useless for pneumonia (surfactant).",
+        "vre": "Use high doses; resistance is emerging."
+      },
+      "source": "Sanford Guide 2024; IDSA AMR guidance 2024; WHO AWaRe 2023",
+      "reviewed": false
+    },
+    {
+      "id": "tei",
+      "name": "Teicoplanin",
+      "abbr": "TEI",
+      "cls": "Glycopeptide",
+      "aware": "watch",
+      "awareSource": "WHO AWaRe classification 2023",
+      "mechanism": "Like vancomycin: caps the D-Ala-D-Ala tip of wall building blocks.",
+      "theatre": [
+        "vanco"
+      ],
+      "routes": [
+        "IV",
+        "IM"
+      ],
+      "dose": {
+        "text": "Load 6–12 mg/kg every 12 h for 3–5 doses, then 6–12 mg/kg daily",
+        "population": "Adult, normal renal function",
+        "renalAdjust": true,
+        "source": "Sanford Guide 2024",
+        "reviewed": false
+      },
+      "adverse": [
+        "rash",
+        "nephro",
+        "oto"
+      ],
+      "stewardship": "Once daily and kinder to kidneys than vancomycin, but needs a proper loading dose.",
+      "coverage": {
+        "mssa": "covered",
+        "mrsa": "covered",
+        "cons": "variable",
+        "spyo": "covered",
+        "spneu": "covered",
+        "viri": "covered",
+        "efae": "covered",
+        "vre": "resistant_mechanism:vanA (vanB stays susceptible)",
+        "ecoli": "not_covered",
+        "esbl": "not_covered",
+        "kpn": "not_covered",
+        "cre": "not_covered",
+        "entb": "not_covered",
+        "prot": "not_covered",
+        "typh": "not_covered",
+        "pae": "not_covered",
+        "acin": "not_covered",
+        "bps": "not_covered",
+        "steno": "not_covered",
+        "bfra": "not_covered",
+        "cdif": "not_covered",
+        "oran": "not_covered",
+        "mpn": "not_covered",
+        "leg": "not_covered",
+        "chl": "not_covered",
+        "lep": "not_covered",
+        "ori": "not_covered",
+        "ric": "not_covered",
+        "hflu": "not_covered",
+        "nmen": "not_covered",
+        "lis": "not_covered"
+      },
+      "notes": {
+        "cons": "Some CoNS are teicoplanin-resistant."
+      },
+      "source": "Sanford Guide 2024; IDSA AMR guidance 2024; WHO AWaRe 2023",
+      "reviewed": false
     }
   ]
 }

@@ -14,6 +14,31 @@ import { SlotNumber } from '../../components/SlotNumber';
 import { PatientFigure } from '../PatientFigure';
 import { GlossText } from '../../components/Gloss';
 import app from '../../data/app.json';
+import evidenceJson from '../../data/evidence.json';
+import { AnimatePresence } from 'framer-motion';
+import { useState, type ReactNode } from 'react';
+
+const evidence = evidenceJson.cases as Record<string, { claim: string; source: string; strength: string }[]>;
+
+/** A small fold-out panel, closed by default so the result screen stays short. */
+function Fold({ title, children }: { title: string; children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="glass rounded-[18px] px-3.5 py-2.5">
+      <Pressable onClick={() => setOpen(!open)} aria-expanded={open} className="flex w-full items-center justify-between text-left">
+        <span className="text-[14px] text-ink">{title}</span>
+        <motion.span animate={{ rotate: open ? 45 : 0 }} className="font-mono text-[16px] text-teal-ink">+</motion.span>
+      </Pressable>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div className="flex flex-col gap-1.5 overflow-hidden pt-2" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}>
+            {children}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
 
 export function Outcome({ c, v, r, option, empiric, onShare, onBack, onNext }: {
   c: Case; v: Variant; r: Result; option: Option; empiric: string[]; onShare: () => void; onBack: () => void; onNext: () => void;
@@ -97,6 +122,28 @@ export function Outcome({ c, v, r, option, empiric, onShare, onBack, onNext }: {
       <p className="text-[14px] leading-snug text-ink"><span className="text-ink-soft">Your choice: </span><GlossText text={option.verdict} /></p>
       <p className="text-[14px] leading-snug text-ink-soft"><GlossText text={c.empiric.explain} /></p>
       <p className="text-[14px] leading-snug text-ink-soft"><GlossText text={c.duration.explain.replace(' TODO_VERIFY', '')} /></p>
+      {v.decision.filter((o) => o !== option && !o.best).length > 0 && (
+        <Fold title="Why not the others">
+          {v.decision.filter((o) => o !== option && !o.best).map((o) => (
+            <p key={o.label} className="text-[13.5px] leading-snug text-ink"><span className="text-ink-soft">{o.label}: </span><GlossText text={o.verdict} /></p>
+          ))}
+        </Fold>
+      )}
+      {evidence[c.id] && (
+        <Fold title="The evidence">
+          {evidence[c.id].map((e) => (
+            <div key={e.claim} className="flex gap-2">
+              <span className={`label mt-0.5 h-fit shrink-0 rounded-full px-1.5 py-0.5 text-[8.5px] ${e.strength === 'RCT' ? 'bg-access/20 text-ok' : e.strength === 'Guideline' ? 'bg-teal/15 text-teal-ink' : 'bg-line text-ink-soft'}`}>{e.strength}</span>
+              <p className="text-[13px] leading-snug text-ink">{e.claim} <span className="font-mono text-[10.5px] text-ink-soft">{e.source}</span></p>
+            </div>
+          ))}
+        </Fold>
+      )}
+      <Fold title="How the score works">
+        <p className="text-[12.5px] leading-snug text-ink-soft">Cultures first +5. An effective start +25, the narrowest start +15 (a bit broad +7). Holding antibiotics when none are needed +50.</p>
+        <p className="text-[12.5px] leading-snug text-ink-soft">The steward's move at 48 h +20, a defensible alternative +5. IV to oral +10. Right duration +15, close +8.</p>
+        <p className="text-[12.5px] leading-snug text-ink-soft">Minus: no atypical cover −10, double anaerobic cover −10, each needless Reserve drug −15, unsafe in pregnancy −15, penicillin despite allergy −10, C. difficile −15, kidney injury −10.</p>
+      </Fold>
       <p className="text-[11.5px] leading-snug text-ink-soft">{app.disclaimer}</p>
 
       <div className="mt-1 flex gap-2">

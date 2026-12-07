@@ -4,6 +4,7 @@ import { caseById, cases, pickVariant, scoreMission, finalRegimen, type Option, 
 import { useHospital } from '../store/hospital';
 import { useMissions } from '../store/missions';
 import { useGame } from '../store/game';
+import { useTrack } from '../store/profile';
 import { spring, ease } from '../design/motion';
 import { Pressable } from '../components/Pressable';
 import { CloseIcon } from '../components/Icons';
@@ -20,6 +21,7 @@ const STEPS = ['Triage', 'Start', '48 h', 'Culture', 'Decide', 'Outcome'] as con
 /** A full-screen Casualty Mission: one step at a time, with a ruler showing progress. */
 export function MissionPlayer({ caseId, onClose, onNext, onComplete }: { caseId: string; onClose: () => void; onNext: (id: string) => void; onComplete?: (score: number) => void }) {
   const c = caseById[caseId];
+  const clinician = useTrack() === 'clinician';
   const attempts = useMissions((s) => s.attempts[caseId] ?? 0);
   const v = useMemo(() => pickVariant(c, useHospital.getState().prev[c.department], attempts + Date.now() % 997), [caseId]); // eslint-disable-line react-hooks/exhaustive-deps
   const [step, setStep] = useState(0);
@@ -83,10 +85,10 @@ export function MissionPlayer({ caseId, onClose, onNext, onComplete }: { caseId:
             transition={spring.default}
           >
             {step === 0 && <Triage c={c} cultures={cultures} setCultures={setCultures} onNext={next} />}
-            {step === 1 && <Empiric c={c} regimen={empiric} setRegimen={setEmpiric} onNext={next} />}
+            {step === 1 && <Empiric c={c} regimen={empiric} setRegimen={setEmpiric} onNext={next} allowNone={clinician} />}
             {step === 2 && <FastForward c={c} v={v} effective={effective} cultures={cultures} onDone={next} />}
             {step === 3 && <Results v={v} cultures={cultures} effective={effective} onNext={next} />}
-            {step === 4 && <Decide c={c} v={v} empiric={empiric} option={option} setOption={setOption} days={days} setDays={setDays} onFinish={finish} />}
+            {step === 4 && <Decide c={c} v={v} empiric={empiric} option={option} setOption={setOption} days={days} setDays={setDays} onFinish={finish} clinician={clinician} />}
             {step === 5 && result && option && (
               <Outcome
                 c={c} v={v} r={result} option={option} empiric={empiric}

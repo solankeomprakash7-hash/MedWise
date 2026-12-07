@@ -10,6 +10,10 @@ import { BugCharacter } from '../components/BugCharacter';
 import { DrugToken } from '../components/AwareChip';
 import { Sheet } from '../components/Sheet';
 import { IsoHospital } from './IsoHospital';
+import { WardRound } from './WardRound';
+import { LocalAntibiogram } from './LocalAntibiogram';
+import { useTrack } from '../store/profile';
+import { useAntibiogram } from '../store/antibiogram';
 
 const pct = (v: number) => `${Math.round(v * 100)}%`;
 
@@ -24,6 +28,11 @@ export function HospitalScreen() {
   const [dept, setDept] = useState<Dept>('casualty');
   const [report, setReport] = useState<{ before: Prev; after: Prev; week: number } | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
+  const [round, setRound] = useState(false);
+  const [abg, setAbg] = useState(false);
+  const clinician = useTrack() === 'clinician';
+  const abgCount = useAntibiogram((s) => Object.keys(s.pct).length);
+  const abgName = useAntibiogram((s) => s.name);
   const heat = Object.fromEntries(depts.map((d) => [d, deptIndex(prev, d)])) as Record<Dept, number>;
   const meta = hospitalMeta.departments.find((d) => d.id === dept)!;
   const recent = [...new Set(log.slice(-6).flatMap((l) => l.drugs))].slice(0, 8);
@@ -74,6 +83,19 @@ export function HospitalScreen() {
           )}
         </motion.div>
 
+        {clinician && (
+          <motion.div variants={itemVariants} className="flex gap-2 px-3 pt-3">
+            <Pressable onClick={() => setRound(true)} className="glass-strong flex-1 rounded-[22px] px-4 py-3 text-left">
+              <p className="label text-[9.5px] text-teal-ink">Ward Round</p>
+              <p className="text-[15px] leading-tight text-ink">Six beds. Switch, narrow or stop.</p>
+            </Pressable>
+            <Pressable onClick={() => setAbg(true)} className="glass flex-1 rounded-[22px] px-4 py-3 text-left">
+              <p className="label text-[9.5px] text-ink-soft">My antibiogram</p>
+              <p className="truncate text-[15px] leading-tight text-ink">{abgCount ? (abgName || `${abgCount} numbers`) : 'Add your hospital'}</p>
+            </Pressable>
+          </motion.div>
+        )}
+
         <motion.div variants={itemVariants} className="px-5 pt-4">
           <p className="label text-[10px] text-ink-soft">{meta.name}</p>
           <p className="text-[15px] text-ink">{meta.line}</p>
@@ -123,6 +145,10 @@ export function HospitalScreen() {
       <Sheet open={!!report} onClose={() => setReport(null)} label="Antibiogram" title={report ? `Week ${report.week} antibiogram` : ''}>
         {report && <Antibiogram before={report.before} after={report.after} />}
       </Sheet>
+      <Sheet open={abg} onClose={() => setAbg(false)} label="My antibiogram" title="My hospital antibiogram">
+        <LocalAntibiogram />
+      </Sheet>
+      <AnimatePresence>{round && <WardRound key="wr" onClose={() => setRound(false)} />}</AnimatePresence>
     </div>
   );
 }

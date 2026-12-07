@@ -1,3 +1,4 @@
+import './store/antibiogram';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { BottomNav, type TabMeta } from './components/BottomNav';

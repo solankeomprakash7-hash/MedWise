@@ -29,13 +29,13 @@
       "id": "carbapenemase",
       "name": "Carbapenemase",
       "line": "NDM or OXA-48: cuts even meropenem.",
-      "theatre": "betalactamase"
+      "theatre": "carbapenemase"
     },
     {
       "id": "oxa",
       "name": "OXA-23",
       "line": "Acinetobacter's own carbapenemase.",
-      "theatre": "betalactamase"
+      "theatre": "carbapenemase"
     },
     {
       "id": "l1",

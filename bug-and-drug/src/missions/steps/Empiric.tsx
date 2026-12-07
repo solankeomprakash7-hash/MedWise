@@ -11,7 +11,7 @@ import { haptic, tapFeedback, sfx } from '../../systems/feedback';
 import { PatientFigure } from '../PatientFigure';
 
 /** Drag drugs from the tray onto the patient (or tap them). The spectrum meter fills as you add. */
-export function Empiric({ c, regimen, setRegimen, onNext }: { c: Case; regimen: string[]; setRegimen: (r: string[]) => void; onNext: () => void }) {
+export function Empiric({ c, regimen, setRegimen, onNext, allowNone = false }: { c: Case; regimen: string[]; setRegimen: (r: string[]) => void; onNext: () => void; allowNone?: boolean }) {
   const dropRef = useRef<HTMLDivElement>(null);
   const [over, setOver] = useState(false);
   const add = (id: string) => {
@@ -103,9 +103,13 @@ export function Empiric({ c, regimen, setRegimen, onNext }: { c: Case; regimen: 
         })}
       </div>
       <div className="mt-auto pt-4">
-        <Pressable disabled={!regimen.length} onClick={onNext} className={`w-full rounded-full py-3 text-[15px] font-medium ${regimen.length ? 'lit' : 'glass text-ink-soft'}`}>
-          {regimen.length ? 'Give it, and fast-forward 48 hours' : 'Choose at least one drug'}
-        </Pressable>
+        {!regimen.length && allowNone ? (
+          <Pressable onClick={onNext} className="glass-strong w-full rounded-full py-3 text-[15px] text-ink">Hold antibiotics and watch 48 hours</Pressable>
+        ) : (
+          <Pressable disabled={!regimen.length} onClick={onNext} className={`w-full rounded-full py-3 text-[15px] font-medium ${regimen.length ? 'lit' : 'glass text-ink-soft'}`}>
+            {regimen.length ? 'Give it, and fast-forward 48 hours' : 'Choose at least one drug'}
+          </Pressable>
+        )}
       </div>
     </div>
   );

@@ -26,6 +26,31 @@ This folder is self-contained. It has its own packages and doesn't touch the res
 
 ## How to see it (what to tap)
 
+The first screen asks "Who are you?". Pick MBBS (2nd–3rd year) or Final year for the **student track**,
+or Intern or Resident for the **clinician track**. You can switch any time in Settings.
+
+**Student track (Path, Map, Exam, Cards, Theatre)**
+
+- **Path:** 10 chapters, from Gram stain to last-line drugs. Each mixes cards, guess-first map rounds,
+  short animations, drills and exam questions. Half a chapter unlocks the next.
+- **Exam:** MCQs by chapter, a drug-of-choice deck, viva questions and memory hooks, all spaced by memory.
+- **Dotted words:** tap any underlined term for a one-line meaning.
+
+**Clinician track (Missions, Hospital, Map, Cards, Theatre)**
+
+- **Harder cases** (marked Hard): patient factors such as allergy, pregnancy and kidney disease, and
+  "don't treat" cases (bacteria in the urine, a contaminant, a colonised tube) where holding is right.
+- **Open decisions:** options are shuffled and unlabelled, and "Build my own regimen" lets you pick any drugs.
+- **After each case:** "Why not the others", "The evidence" (with the strength of each source) and
+  "How the score works".
+- **Ward Round** (Hospital tab): six inpatients on day 2 to 6. Switch to oral, narrow, stop or dose by level.
+- **My antibiogram** (Hospital tab): type or paste your own hospital's percent-susceptible numbers.
+  Under 60% turns a drug red on the map and the cards. It stays on your phone only.
+- **MDR depth:** reserve drugs (aztreonam, tigecycline, daptomycin, teicoplanin), a KPC vs NDM animation,
+  and vancomycin TDM and colistin notes on the drug cards.
+
+**Both tracks**
+
 - **Launch:** a petri dish blooms and the colonies fly onto the map. Tap to skip.
 - **Map:** tap any antibiotic at the bottom to fire its wave. Covered bugs glow; resistant ones raise a
   shield and name the mechanism. "Compare" fires two drugs at once. In "Guess first" you tap the bugs you
@@ -46,13 +71,18 @@ This folder is self-contained. It has its own packages and doesn't touch the res
 
 Open Settings and tap the version number 7 times. Review Mode lists every fact in `src/data` that still
 has `"reviewed": false` or a `TODO_VERIFY` mark. Once you've checked a fact, change it to
-`"reviewed": true` in its file.
+`"reviewed": true` in its file. New content files are picked up automatically.
+
+Still to check by hand: everything added for the two tracks is `"reviewed": false`. The pregnancy
+pyelonephritis and NDM case durations and the CRAB ward-round partner drug carry `TODO_VERIFY`.
+The MCQ `cbme` codes are left empty for the reviewer to fill in.
 
 ## Where things live
 
 - Colours and fonts: `src/design/tokens.ts` and `src/styles/index.css`
 - Every animation number: `src/design/motion.ts`
-- All the facts you can edit: `src/data/*.json` (bugs, drugs, cases, daily cases, hospital model, theatre captions)
+- All the facts you can edit: `src/data/*.json` (bugs, drugs, cases, daily cases, hospital model, theatre captions,
+  glossary, MCQs, revision decks, learning path, evidence, ward round)
 - How the Stewardship Score is worked out: `src/missions/model.ts`
 
 ## Put it online with Vercel

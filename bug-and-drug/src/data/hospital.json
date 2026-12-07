@@ -35,7 +35,11 @@
     "cli": { "cdiff": 0.04 },
     "col": { "crab": 0.01, "cre": 0.01 },
     "cza": { "cre": 0.02 },
-    "lzd": { "vre": 0.005 }
+    "lzd": { "vre": 0.005 },
+    "azt": { "cre": 0.01 },
+    "tgc": { "crab": 0.01, "cre": 0.01 },
+    "dap": { "vre": 0.01 },
+    "tei": { "vre": 0.02 }
   },
   "settings": { "scale": 0.25, "spill": 0.25, "recovery": 0.08, "floor": 0.6, "goodScore": 70, "accessRelief": 0.004, "missionsPerWeek": 3 }
 }

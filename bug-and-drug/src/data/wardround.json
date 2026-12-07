@@ -1,0 +1,101 @@
+{
+  "_about": "Ward Round: short inpatient reviews on day 2 to 6. One best answer, sometimes a defensible one. Points: best 100, defensible 50, wrong 0.",
+  "patients": [
+    {
+      "id": "wr-pyelo-iv2po", "dept": "ward", "bed": "Bed 4", "day": 3,
+      "who": "Woman, 34, pyelonephritis", "now": ["cro"],
+      "status": "Afebrile 36 hours, eating, CRP falling.",
+      "micro": "Urine: E. coli, sensitive to ciprofloxacin and co-amoxiclav.",
+      "options": [
+        { "label": "Switch to oral ciprofloxacin, 7 days in total", "regimen": ["cip"], "days": 4, "points": 100, "best": true, "verdict": "Well, sensitive bug, can swallow: switch to oral and go home." },
+        { "label": "Continue IV ceftriaxone to complete 14 days", "regimen": ["cro"], "days": 11, "points": 0, "verdict": "Eleven more IV days buy nothing here and add line and C. diff risk." },
+        { "label": "Escalate to meropenem to be safe", "regimen": ["mem"], "days": 5, "points": 0, "verdict": "She is getting better. Escalating a responding patient only breeds CRE." }
+      ],
+      "source": "IDSA uncomplicated pyelonephritis guideline 2011; ICMR Treatment Guidelines 2022", "reviewed": false
+    },
+    {
+      "id": "wr-hap-mssa", "dept": "ward", "bed": "Bed 11", "day": 3,
+      "who": "Man, 61, hospital pneumonia", "now": ["tzp", "van"],
+      "status": "Fever settling, oxygen need falling.",
+      "micro": "Sputum and blood: MSSA. No MRSA anywhere.",
+      "options": [
+        { "label": "Stop both, give IV cloxacillin", "regimen": ["clox"], "days": 6, "points": 100, "best": true, "verdict": "MSSA does best on an anti-staph penicillin. Drop both broad drugs." },
+        { "label": "Stop vancomycin, keep piperacillin-tazobactam", "regimen": ["tzp"], "days": 6, "points": 50, "verdict": "Half the job. TZP covers MSSA but is far broader than needed." },
+        { "label": "Keep both until day 7", "regimen": ["tzp", "van"], "days": 4, "points": 0, "verdict": "The culture told you the answer. Vancomycin is worse than a beta-lactam for MSSA." }
+      ],
+      "source": "IDSA/ATS HAP-VAP guideline 2016", "reviewed": false
+    },
+    {
+      "id": "wr-vanc-tdm", "dept": "icu", "bed": "ICU 2", "day": 4,
+      "who": "Man, 55, MRSA bacteraemia", "now": ["van"],
+      "status": "Creatinine 0.9 to 1.6 in two days. Trough 24 mg/L.",
+      "micro": "Blood: MRSA, vancomycin MIC 1. Repeat cultures pending.",
+      "options": [
+        { "label": "Hold the next dose, re-dose by level, aim AUC 400 to 600", "regimen": ["van"], "days": 10, "points": 100, "best": true, "verdict": "Classic vancomycin kidney injury. Dose by level or AUC, not by habit." },
+        { "label": "Switch to daptomycin", "regimen": ["dap"], "days": 10, "points": 50, "verdict": "Defensible for rising creatinine in bacteraemia. Check CK weekly." },
+        { "label": "Continue the same dose", "regimen": ["van"], "days": 10, "points": 0, "verdict": "A trough of 24 with rising creatinine means the kidneys are already hurting." }
+      ],
+      "source": "ASHP/IDSA/PIDS/SIDP vancomycin TDM consensus 2020; IDSA MRSA guideline 2011", "reviewed": false
+    },
+    {
+      "id": "wr-stop-mem", "dept": "ward", "bed": "Bed 7", "day": 5,
+      "who": "Woman, 70, presumed sepsis", "now": ["mem"],
+      "status": "Well since day 2. Turned out to be a viral chest infection.",
+      "micro": "All cultures negative at 48 hours. Influenza PCR positive.",
+      "options": [
+        { "label": "Stop meropenem today", "regimen": [], "days": 0, "points": 100, "best": true, "verdict": "No bacterial infection was found. The best de-escalation is stopping." },
+        { "label": "Step down to oral co-amoxiclav for 5 days", "regimen": ["amc"], "days": 5, "points": 50, "verdict": "Kinder than meropenem, but there is still nothing to treat." },
+        { "label": "Complete 7 days of meropenem", "regimen": ["mem"], "days": 2, "points": 0, "verdict": "Finishing the course is a myth. Every day of meropenem selects CRE." }
+      ],
+      "source": "Surviving Sepsis Campaign 2021; ICMR AMSP guideline 2018", "reviewed": false
+    },
+    {
+      "id": "wr-cons", "dept": "ward", "bed": "Bed 15", "day": 2,
+      "who": "Man, 48, cellulitis, improving", "now": ["cfz", "van"],
+      "status": "Vancomycin started for 1 of 2 blood bottles positive.",
+      "micro": "One bottle: CoNS at 40 hours. Other bottle: no growth. No line, no prosthesis.",
+      "options": [
+        { "label": "Stop vancomycin, carry on with cefazolin", "regimen": ["cfz"], "days": 4, "points": 100, "best": true, "verdict": "One late bottle of CoNS with no device is a skin contaminant." },
+        { "label": "Repeat two blood cultures and stop vancomycin", "regimen": ["cfz"], "days": 4, "points": 50, "verdict": "Fine if unsure, but stop the vancomycin while you wait." },
+        { "label": "Continue vancomycin for 14 days", "regimen": ["van", "cfz"], "days": 14, "points": 0, "verdict": "Two weeks of vancomycin for a contaminant. Kidneys and VRE pay." }
+      ],
+      "source": "IDSA catheter-related infection guideline 2009", "reviewed": false
+    },
+    {
+      "id": "wr-cdiff", "dept": "ward", "bed": "Bed 9", "day": 6,
+      "who": "Woman, 66, on ceftriaxone and clindamycin", "now": ["cro", "cli"],
+      "status": "Eight loose stools today. WBC 17,000. Creatinine normal.",
+      "micro": "Stool: C. difficile toxin positive.",
+      "options": [
+        { "label": "Stop the culprits if you can, start oral vancomycin", "regimen": ["van"], "days": 10, "points": 100, "best": true, "verdict": "Oral vancomycin for C. diff. And stop the drugs that caused it." },
+        { "label": "Start oral metronidazole, keep the others", "regimen": ["mtz", "cro", "cli"], "days": 10, "points": 50, "verdict": "Metronidazole is now second-line. Keeping clindamycin feeds the problem." },
+        { "label": "Give IV vancomycin", "regimen": ["van"], "days": 10, "points": 0, "verdict": "IV vancomycin barely reaches the gut. For C. diff it must be oral." }
+      ],
+      "source": "IDSA/SHEA C. difficile guideline 2021 update", "reviewed": false
+    },
+    {
+      "id": "wr-crab", "dept": "icu", "bed": "ICU 5", "day": 3,
+      "who": "Man, 52, ventilator pneumonia, worsening", "now": ["mem"],
+      "status": "New infiltrate, rising oxygen need, fever.",
+      "micro": "BAL: Acinetobacter, carbapenem-resistant, colistin MIC 0.5.",
+      "options": [
+        { "label": "Colistin with a loading dose, plus a second active drug", "regimen": ["col", "tgc"], "days": 10, "points": 100, "best": true, "verdict": "Load colistin or levels lag for days. Pair it, and watch the kidneys. TODO_VERIFY" },
+        { "label": "Colistin with no loading dose", "regimen": ["col"], "days": 10, "points": 50, "verdict": "Right drug, wrong start: without loading it sits below target for days." },
+        { "label": "Keep meropenem, add amikacin", "regimen": ["mem", "amk"], "days": 10, "points": 0, "verdict": "This bug already beats meropenem. Treat what the lab shows." }
+      ],
+      "source": "International consensus on polymyxins, Pharmacotherapy 2019; IDSA AMR guidance 2024", "reviewed": false
+    },
+    {
+      "id": "wr-cellulitis-po", "dept": "ward", "bed": "Bed 2", "day": 3,
+      "who": "Man, 40, leg cellulitis", "now": ["amc"],
+      "status": "Redness receding inside the pen line. Afebrile, walking.",
+      "micro": "No cultures. No abscess on ultrasound.",
+      "options": [
+        { "label": "Switch to oral cloxacillin, 5 to 7 days in total", "regimen": ["clox"], "days": 4, "points": 100, "best": true, "verdict": "Cellulitis is streptococcal or MSSA. Oral and short is enough." },
+        { "label": "Continue IV co-amoxiclav for 10 days", "regimen": ["amc"], "days": 7, "points": 50, "verdict": "Works, but it is broader and longer than needed." },
+        { "label": "Add vancomycin to cover MRSA", "regimen": ["amc", "van"], "days": 7, "points": 0, "verdict": "He is improving with no MRSA risk. Adding is not safer." }
+      ],
+      "source": "IDSA skin and soft tissue guideline 2014", "reviewed": false
+    }
+  ]
+}
