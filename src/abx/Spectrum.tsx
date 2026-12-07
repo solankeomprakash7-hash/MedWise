@@ -53,7 +53,7 @@ export default function Spectrum() {
         </p>
         <div className="mt-5 max-w-[72ch] rounded-md border border-line bg-card px-4 py-3 text-sm text-ink" role="note">
           <b className="font-medium">Check your hospital antibiogram and the culture.</b>{' '}
-          Resistance in India is high and varies between hospitals, and these ratings are awaiting review by a second clinician.
+          Resistance in India is high and varies between hospitals.
         </div>
 
         {/* Filters */}
