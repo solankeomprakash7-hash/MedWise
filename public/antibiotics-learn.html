@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sand" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MedWise Antibiotics: empiric antibiotic training for doctors in India</title>
+<meta name="description" content="Learn which antibiotic to start for pneumonia, sepsis, UTI and seven more syndromes, by setting, from the 2025 Indian national treatment guidelines. Free.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MedWise Antibiotics: empiric antibiotic training for doctors in India">
+<meta property="og:description" content="The guideline regimen for each syndrome and setting, the organisms it targets and what each drug covers.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/brand/logo-mark.png" type="image/png">
+<meta name="theme-color" content="#ffffff">
+<!-- <link rel="canonical" href="https://[MedWise's domain]/antibiotics-learn.html"> -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400..700&family=Chivo+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #ffffff; --p-surface: #f4f6f8; --p-ink: #1a1c49; --p-muted: #5f6485;
+  --p-accent: #0b7466; --p-accent-ink: #ffffff; --p-action: #0b7466; --p-action-ink: #ffffff;
+  --p-inv-bg: #1a1c49; --p-inv-surface: #262a55; --p-inv-ink: #ffffff; --p-inv-muted: #9ea2b8;
+  --p-inv-accent: #ffffff; --p-inv-accent-ink: #1a1c49; --p-inv-action: #ffffff; --p-inv-action-ink: #1a1c49;
+  --font-display: "Chivo", system-ui, sans-serif;
+  --font-text: "Chivo", system-ui, sans-serif;
+  --font-mono: "Chivo Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+  --ly-scale: 0.96;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/window/fragment.css">
+<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
+<!-- page CSS: only what sits inside a visual -->
+<style>
+/* the MedWise mark in the logo and the headline */
+.mw-logo { width: 28px; height: auto; display: block; }
+.hero__mark { display: inline-block; width: .8em; height: auto; vertical-align: -.08em; margin-right: .12em; }
+
+/* the drawn app window (hero and how-it-works): MedWise's own screens as live HTML */
+.d-win { background: #fff; color: #1a1c49; border-radius: 12px; overflow: hidden; font: 400 14px/1.45 var(--font-text); text-align: left;
+         box-shadow: 0 0 0 1px rgb(26 28 73 / .08), 0 24px 60px -28px rgb(26 28 73 / .45); }
+.d-win__bar { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; border-bottom: 1px solid rgb(26 28 73 / .08); font-size: 13px; color: #5f6485; }
+.d-win__bar b { color: #1a1c49; font-weight: 500; } .d-win__bar .sp { flex: 1; }
+.d-win__dots { display: flex; gap: 6px; } .d-win__dots i { width: 10px; height: 10px; border-radius: 50%; background: #dfe2ea; }
+.d-win__body { display: grid; grid-template-columns: 250px 1fr; min-height: 420px; }
+.inbox { border-right: 1px solid rgb(26 28 73 / .08); padding: 10px; display: grid; align-content: start; gap: 2px; }
+.inbox .q { height: 34px; margin-bottom: 6px; border-radius: 9px; background: #f4f6f8; display: flex; align-items: center; padding: 0 10px; color: #5f6485; font-size: 13px; }
+.inbox .t { display: grid; grid-template-columns: 30px 1fr; gap: 1px 10px; padding: 9px 8px; border-radius: 9px; font-size: 13px; }
+.inbox .t.is-on { background: #e3f6f3; }
+.inbox .t i { grid-row: 1 / span 2; width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; font: 500 13px/1 var(--font-mono); font-style: normal; color: #0b7466; background: #fff; box-shadow: inset 0 0 0 1px #c7cbdb; }
+.inbox .t b { font-weight: 500; color: #1a1c49; }
+.inbox .t span { color: #5f6485; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.convo { display: grid; min-width: 0; align-content: start; }
+.d-chat { display: grid; gap: 10px; padding: 16px 18px; }
+.d-msg { padding: 10px 12px; border-radius: 10px; font-size: 14px; line-height: 1.45; }
+.d-msg--me { background: #f4f6f8; color: #1a1c49; }
+.d-msg--me b { font-weight: 500; }
+.d-tool { font-size: 13px; color: #5f6485; display: flex; gap: 8px; align-items: center; }
+.d-tool::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #18ab97; }
+.d-msg--bot { border: 1px solid #18ab97; background: #f3fbf9; color: #1a1c49; }
+.d-msg--bot small { display: block; margin-top: 4px; font-size: 13px; color: #0b7466; }
+.acts { display: flex; gap: 8px; } .acts span { height: 30px; padding: 0 12px; border-radius: 8px; display: inline-flex; align-items: center; font-size: 13px; font-weight: 500; background: #1a1c49; color: #fff; }
+.acts span + span { background: #f4f6f8; color: #1a1c49; }
+@media (max-width: 1023px) { .d-win__body { grid-template-columns: 1fr; } .inbox { display: none; } }
+
+/* app-frame: the list beside the open setting */
+.app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+.app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+.app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+.app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+@media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+@media (max-width: 1023px) {
+  .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .app > .app__pane--list { max-height: 252px; }
+  .app > .app__pane--list::after { display: none; }
+  .app .ui-win__side { display: none; }
+  .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+  .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+}
+@media (max-width: 639px) {
+  .app.ui { grid-template-rows: minmax(0, 1fr); }
+  .app > .app__pane--list { display: none; }
+  .app > .app__pane + .app__pane { border-top: 0; }
+}
+.ui-brand-img { width: 16px; height: auto; }
+/* the open setting: MedWise's answer panel */
+.mw-open { padding: 20px 24px; display: grid; gap: 14px; align-content: start; font: 400 14px/1.45 var(--font-text); color: #1a1c49; }
+.mw-open__eyebrow { font-size: 13px; color: #5f6485; }
+.mw-open h4 { margin: 0; font: 500 20px/1.25 var(--font-text); letter-spacing: -0.01em; }
+.mw-answer { border: 1px solid rgb(24 171 151 / .45); background: #f3fbf9; border-radius: 12px; padding: 14px 16px; display: grid; gap: 10px; }
+.mw-lab { font-size: 13px; color: #5f6485; }
+.mw-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.mw-chip { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 99px; background: #e3f6f3; color: #0b7466; font-size: 13px; font-weight: 500; }
+.mw-reg { background: #fff; border: 1px solid #e2e5ee; border-radius: 8px; padding: 10px 12px; }
+.mw-reg b { font-weight: 500; display: block; }
+.mw-drugs { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 6px; font-size: 13px; color: #5f6485; }
+.mw-aw { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; margin-left: 6px; border-radius: 99px; font-size: 13px; font-weight: 500; border: 1px solid; }
+.mw-aw::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.mw-aw--access { background: #e4f3ea; color: #17643f; border-color: #bfe0cc; }
+.mw-aw--watch { background: #fbf1dd; color: #7a5410; border-color: #efd7a6; }
+.mw-aw--reserve { background: #fbe9e6; color: #9b2f1f; border-color: #f0c4bc; }
+.mw-grid { width: 100%; border-collapse: collapse; font-size: 13px; }
+.mw-grid th, .mw-grid td { padding: 8px 6px; border-bottom: 1px solid #e2e5ee; text-align: center; font-weight: 400; }
+.mw-grid th:first-child, .mw-grid td:first-child { text-align: left; padding-left: 0; }
+.mw-grid thead th { color: #5f6485; }
+.mw-grid .is-must { background: #eef9f6; color: #0b7466; }
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: middle; }
+.dot--2 { background: #18ab97; }
+.dot--1 { border: 2px solid #18ab97; background: linear-gradient(90deg, #18ab97 50%, transparent 50%); }
+.dot--0 { width: 10px; height: 2px; border-radius: 1px; background: #c7cbdb; }
+
+/* the three steps' screens (pinned-chapters) */
+.mw-step { display: grid; place-items: center; padding: clamp(16px, 4vw, 40px); background: var(--ground-bg, #f4f6f8); aspect-ratio: 4 / 3; }
+.mw-step .d-win { width: min(100%, 460px); }
+.mw-list { display: grid; gap: 8px; padding: 16px 18px; }
+.mw-list li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding-bottom: 8px; border-bottom: 1px solid #e2e5ee; font-size: 14px; }
+.mw-list li small { grid-column: 1 / -1; color: #5f6485; font-size: 13px; }
+.mw-list li em { font-style: normal; font-size: 13px; color: #0b7466; }
+.mw-checks { display: grid; gap: 10px; padding: 16px 18px; font-size: 14px; }
+.mw-checks p { margin: 0; } .mw-checks b { font-weight: 500; }
+
+/* the spectrum table on the dark band */
+.mw-spec { width: 100%; border-collapse: collapse; font: 400 14px/1.3 var(--font-text); color: #1a1c49; }
+.mw-spec th, .mw-spec td { padding: 11px 8px; border-bottom: 1px solid #e2e5ee; text-align: center; }
+.mw-spec thead th { font-size: 13px; font-weight: 500; color: #5f6485; vertical-align: bottom; }
+.mw-spec tbody th { text-align: left; font-weight: 500; white-space: nowrap; padding-left: 16px; }
+.mw-spec thead th:first-child { text-align: left; padding-left: 16px; }
+#spectrum .d-win { width: 100%; }
+@media (max-width: 639px) { .mw-spec .hide-sm { display: none; } .mw-spec tbody th { white-space: normal; } }
+
+/* practice cards: small screens on the card ground */
+#practice .panel { --p-h: 300px; }
+.mw-card { width: min(100%, 400px); background: #fff; border-radius: 12px; box-shadow: 0 0 0 1px rgb(26 28 73 / .08), 0 20px 50px -28px rgb(26 28 73 / .5); padding: 16px 18px; font: 400 14px/1.45 var(--font-text); color: #1a1c49; display: grid; gap: 10px; }
+.mw-hidden { border: 1px dashed #c7cbdb; border-radius: 8px; padding: 14px; text-align: center; display: grid; gap: 8px; justify-items: center; }
+.mw-hidden b { font-weight: 500; }
+.mw-btn { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 8px; background: #1a1c49; color: #fff; font-size: 13px; font-weight: 500; }
+.mw-card ul { display: grid; gap: 8px; }
+.mw-card li { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding-bottom: 8px; border-bottom: 1px solid #e2e5ee; }
+.mw-card li:last-child { border-bottom: 0; padding-bottom: 0; }
+.mw-card .mw-k { font-size: 13px; color: #5f6485; }
+.mw-side { margin-top: var(--s-7); }
+.mw-src { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 99px; border: 1px solid #c7cbdb; color: #1a1c49; font-weight: 500; }
+@media (max-width: 639px) { #practice .panel { --p-h: 220px; } #how { min-height: calc(2 * 100lvh); } }
+@media (min-width: 640px) and (max-width: 1023px) { #how { min-height: calc(2 * 100svh); } }
+.hero--centred .hero__lead { color: var(--ink); }
+#learn .ui-win__st, #learn .ui-win__age { color: #5f6485; }
+.mw-open__eyebrow { overflow-wrap: anywhere; }
+@media (max-width: 639px) { .mw-grid .hide-sm { display: none; } }
+#sources .mw-card { width: 100%; max-width: none; gap: 12px; }
+@media (max-width: 639px) { #sources .mw-card { gap: 8px; } #how .mw-step { aspect-ratio: auto; min-height: 270px; } }
+</style>
+</head>
+<body>
+<!-- type: software
+     deal: hero centred, nav nav-centre (nav-cards dealt; no photographs for its cards, so dealt again without it), close close-type, footer footer-columns, rhythm dark-band, buttons arrow, mark: the client's own logo, grounds: none (hero bg-field and how bg-mist were dealt; bg-field turned the hero button brown, bg-mist centred the pinned moment off its top), lit ground sand
+     palette: MedWise's own colours through start.mjs brand (Ward Navy ink, Monitor Teal action), type chivo (the brand's face)
+     effect: silk-folds in the hero frame; card ground fluted-glass on the practice cards
+     moments: pinned-chapters in #how -->
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><img class="mw-logo" src="/brand/logo-mark.png" alt="" width="252" height="272">MedWise</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#learn">Syndromes <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Lungs and blood</p>
+              <a href="/antibiotics.html#/s/cap">Pneumonia<span>OPD, ward, ICU, Pseudomonas risk</span></a>
+              <a href="/antibiotics.html#/s/hap-vap">HAP and VAP<span>With and without MDR risk</span></a>
+              <a href="/antibiotics.html#/s/sepsis">Sepsis<span>Community, shock, hospital-acquired</span></a>
+              <a href="/antibiotics.html#/s/fn">Febrile neutropenia<span>Stable and unstable</span></a>
+              <a href="/antibiotics.html#/s/ie">Endocarditis<span>Native and prosthetic valve</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Organs and skin</p>
+              <a href="/antibiotics.html#/s/iai">Abdomen<span>Biliary, appendix, peritonitis, SBP</span></a>
+              <a href="/antibiotics.html#/s/uti">Urinary tract<span>Cystitis and pyelonephritis</span></a>
+              <a href="/antibiotics.html#/s/meningitis">Meningitis<span>Adult, over 50, Listeria</span></a>
+              <a href="/antibiotics.html#/s/ssti">Skin and soft tissue<span>Cellulitis, fasciitis, diabetic foot</span></a>
+              <a href="/antibiotics.html#/s/fever">Acute fever<span>Scrub typhus and enteric fever</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#how">Method</a></div>
+      <div class="nav__item"><a class="nav__link" href="#spectrum">Spectrum</a></div>
+      <div class="nav__item"><a class="nav__link" href="#practice">Practice</a></div>
+      <div class="nav__item"><a class="nav__link" href="#sources">Sources</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="/antibiotics.html">Start learning</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <a class="pill" href="#learn"><span>Now with meningitis and endocarditis</span><span class="muted">See the 10 syndromes</span></a>
+        <h1 id="hero-h" aria-label="Antibiotic app for doctors in India"><img class="hero__mark" src="/brand/logo-mark.png" alt="" width="252" height="272"> Antibiotic app for doctors in India</h1>
+        <p class="hero__lead">Pick the syndrome and the setting. You get the regimen from the 2025 national treatment guidelines, the organisms it targets and what each drug covers. Free, no account.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="/antibiotics.html">Start learning<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="/antibiotics.html#/practise">Try a bedside case</a></div>
+      </div>
+      <div class="hero__window" data-fx="silk-folds" data-fx-seed="11" role="img" aria-label="MedWise Antibiotics answering a case: a 55-year-old admitted with pneumonia, answered with ceftriaxone plus azithromycin">
+        <div class="ly-piece d-win ui ui-mock" aria-hidden="true">
+          <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span><b>Practise</b> · Case 3 of 21</span><span class="sp"></span><span>NCDC–ICMR 2025</span></div>
+          <div class="d-win__body">
+            <div class="inbox">
+              <div class="q">Filter: Pneumonia</div>
+              <div class="t"><i>01</i><b>OPD, 28 years</b><span>Amoxicillin 1 g q8h</span></div>
+              <div class="t"><i>02</i><b>COPD and diabetes</b><span>Why add clavulanate</span></div>
+              <div class="t is-on"><i>03</i><b>Ward, 55 years</b><span>Which regimen covers him</span></div>
+            </div>
+            <div class="convo">
+              <div class="d-chat" data-ly-steps="900">
+                <div class="d-msg d-msg--me"><b>Admitted with CAP:</b> RR 26, SpO₂ 92% on air, BP 118/74. No recent antibiotics.</div>
+                <div class="d-tool" data-step>Must cover: pneumococcus and atypicals, Legionella included</div>
+                <div class="d-msg d-msg--bot" data-step>Ceftriaxone 2 g IV OD + azithromycin 500 mg daily: one for pneumococcus, one for the atypicals.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="learn" aria-labelledby="learn-h">
+    <div class="wrap">
+      <div class="grid">
+        <h2 id="learn-h" class="span-5">Antibiotic regimens by syndrome and setting</h2>
+        <p class="span-6 start-7">Open pneumonia, then OPD, ward or ICU. The regimen comes first, then what it must cover and which drug reaches which organism. <a class="link" href="/antibiotics.html#/learn">See all 35 settings</a></p>
+      </div>
+      <div class="ui app fill" role="img" aria-label="The MedWise Antibiotics window: a list of settings beside the open one, pneumonia on the ward, with its regimen and coverage grid" data-ui-pause-host>
+        <div class="app__pane app__pane--list">
+          <div class="ui ui-panel ui-win" data-open="New" data-work="Open" data-done="Studied">
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb"><img class="ui-brand-img" src="/brand/logo-mark.png" alt="" width="252" height="272">Learn <i>/</i> <b>Pneumonia</b></span>
+              <span class="ui-spacer"></span>
+              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Search</span><span class="ui-kbd">/</span></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3 3.5h10v9H3z"/><path d="M6 3.5v9"/></svg>Lungs<em>7</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/></svg>Abdomen<em>9</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M8 2.5v11M4 6.5h8"/></svg>Blood<em>8</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 12.5c0-5 8-5 8-9"/></svg>Urine<em>2</em></span>
+                <span class="ui-win__label">Views</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Studied</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Missed</span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span>Setting</span><span>Start with</span><span>Status</span><span>Cases</span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="1">OP</span><span class="ui-win__who">CAP, OPD</span><span class="ui-win__sub">Amoxicillin 1 g q8h</span><span class="ui-win__st is-done">Studied</span><span class="ui-win__age">1</span></li>
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="1">OC</span><span class="ui-win__who">CAP, OPD with comorbidity</span><span class="ui-win__sub">Amox-clav + azithromycin</span><span class="ui-win__st is-done">Studied</span><span class="ui-win__age">1</span></li>
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="2">WD</span><span class="ui-win__who">CAP, ward</span><span class="ui-win__sub">Ceftriaxone + azithromycin</span><span class="ui-win__st is-you">Open</span><span class="ui-win__age">1</span></li>
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="3">IC</span><span class="ui-win__who">CAP, ICU</span><span class="ui-win__sub">Ceftriaxone + azithromycin IV</span><span class="ui-win__st">New</span><span class="ui-win__age">0</span></li>
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="3">PS</span><span class="ui-win__who">CAP, ICU, Pseudomonas risk</span><span class="ui-win__sub">Piperacillin-tazobactam + azithromycin</span><span class="ui-win__st">New</span><span class="ui-win__age">1</span></li>
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="4">HA</span><span class="ui-win__who">HAP and VAP</span><span class="ui-win__sub">No recent broad antibiotics</span><span class="ui-win__st">New</span><span class="ui-win__age">1</span></li>
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="4">MD</span><span class="ui-win__who">HAP and VAP, MDR risk</span><span class="ui-win__sub">After a BL-BLI or carbapenem</span><span class="ui-win__st">New</span><span class="ui-win__age">1</span></li>
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="5">CS</span><span class="ui-win__who">Sepsis, community</span><span class="ui-win__sub">No shock</span><span class="ui-win__st">New</span><span class="ui-win__age">1</span></li>
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="5">SH</span><span class="ui-win__who">Sepsis, shock</span><span class="ui-win__sub">Antibiotics within the first hour</span><span class="ui-win__st">New</span><span class="ui-win__age">1</span></li>
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="2">FN</span><span class="ui-win__who">Febrile neutropenia</span><span class="ui-win__sub">Piperacillin-tazobactam</span><span class="ui-win__st">New</span><span class="ui-win__age">1</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open">
+          <div class="mw-open ui ui-mock">
+            <div><p class="mw-open__eyebrow">Community-acquired pneumonia · Ward</p><h4>Admitted to the ward (non-severe)</h4></div>
+            <div class="mw-answer">
+              <div><p class="mw-lab">Must cover</p><div class="mw-chips"><span class="mw-chip">Streptococci</span><span class="mw-chip">Atypicals</span></div></div>
+              <p class="mw-lab">Start with</p>
+              <div class="mw-reg"><b>Ceftriaxone 2 g IV OD + azithromycin 500 mg daily</b><span class="mw-drugs"><span>Ceftriaxone<span class="mw-aw mw-aw--watch">Watch</span></span><span>Azithromycin<span class="mw-aw mw-aw--watch">Watch</span></span></span></div>
+              <div class="mw-reg"><b>Ceftriaxone 2 g IV OD + doxycycline 100 mg q12h</b><span class="mw-drugs"><span>Ceftriaxone<span class="mw-aw mw-aw--watch">Watch</span></span><span>Doxycycline<span class="mw-aw mw-aw--access">Access</span></span></span></div>
+              <p class="mw-lab">Duration: 5–7 days; may stop by day 5 once clinically stable.</p>
+            </div>
+            <table class="mw-grid">
+              <thead><tr><th>What each drug covers</th><th class="is-must">Streptococci</th><th class="is-must">Atypicals</th><th class="hide-sm">MRSA</th><th class="hide-sm">Pseudomonas</th></tr></thead>
+              <tbody>
+                <tr><td>Ceftriaxone</td><td class="is-must"><i class="dot dot--2"></i></td><td class="is-must"><i class="dot dot--0"></i></td><td class="hide-sm"><i class="dot dot--0"></i></td><td class="hide-sm"><i class="dot dot--0"></i></td></tr>
+                <tr><td>Azithromycin</td><td class="is-must"><i class="dot dot--1"></i></td><td class="is-must"><i class="dot dot--2"></i></td><td class="hide-sm"><i class="dot dot--0"></i></td><td class="hide-sm"><i class="dot dot--0"></i></td></tr>
+                <tr><td>Doxycycline</td><td class="is-must"><i class="dot dot--1"></i></td><td class="is-must"><i class="dot dot--2"></i></td><td class="hide-sm"><i class="dot dot--1"></i></td><td class="hide-sm"><i class="dot dot--0"></i></td></tr>
+                <tr><td>Amoxicillin-clavulanate</td><td class="is-must"><i class="dot dot--2"></i></td><td class="is-must"><i class="dot dot--0"></i></td><td class="hide-sm"><i class="dot dot--0"></i></td><td class="hide-sm"><i class="dot dot--0"></i></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="how-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="how-h">How each antibiotic regimen is taught</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>Organisms the antibiotic must reach</h3>
+            <p>A ward pneumonia lists pneumococcus, H. influenzae, Legionella and the viruses no antibiotic touches.</p>
+            <figure class="mo-pc__visual mw-step" role="img" aria-label="The likely organisms for pneumonia on the ward">
+              <div class="d-win ui ui-mock" aria-hidden="true">
+                <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span><b>Likely organisms</b> · CAP, ward</span></div>
+                <ul class="mw-list">
+                  <li>Streptococcus pneumoniae<em>Must cover</em><small>The commonest bacterial cause in every setting</small></li>
+                  <li>Mycoplasma, Chlamydophila<em>Must cover</em><small>No cell wall: beta-lactams do not work</small></li>
+                  <li>Haemophilus influenzae<small>Often beta-lactamase producing</small></li>
+                  <li>Respiratory viruses<small>Influenza, RSV, SARS-CoV-2</small></li>
+                </ul>
+              </div>
+            </figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>The antibiotic regimen and its source</h3>
+            <p>Doses as NCDC–ICMR 2025 writes them, and each drug's WHO AWaRe group: Access, Watch or Reserve.</p>
+            <figure class="mo-pc__visual mw-step" role="img" aria-label="The regimen for febrile neutropenia with instability, each drug marked with its AWaRe group">
+              <div class="d-win ui ui-mock" aria-hidden="true">
+                <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span><b>Start with</b> · Febrile neutropenia, unstable</span></div>
+                <div class="mw-checks">
+                  <p><b>Meropenem 1 g IV q8h + vancomycin + polymyxin B</b></p>
+                  <p>Meropenem<span class="mw-aw mw-aw--watch">Watch</span></p>
+                  <p>Vancomycin<span class="mw-aw mw-aw--watch">Watch</span></p>
+                  <p>Polymyxin B<span class="mw-aw mw-aw--reserve">Reserve</span></p>
+                </div>
+              </div>
+            </figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Antibiotic checks at the bedside</h3>
+            <p>Kidney dose flags, doxycycline in pregnancy, and the 48–72 hour review: narrow to the culture.</p>
+            <figure class="mo-pc__visual mw-step" role="img" aria-label="Patient checks: which drugs need a kidney dose change">
+              <div class="d-win ui ui-mock" aria-hidden="true">
+                <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span><b>Check the patient</b></span></div>
+                <ul class="mw-list">
+                  <li>Meropenem<em>Adjust to CrCl</em></li>
+                  <li>Vancomycin<em>Adjust to CrCl</em></li>
+                  <li>Polymyxin B<em>No change</em></li>
+                  <li>At 48–72 hours<small>Stop the glycopeptide if no Gram-positive is found</small></li>
+                </ul>
+              </div>
+            </figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <section class="section" id="sources" style="--hm: 2" aria-labelledby="sources-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5">
+          <h2 id="sources-h">Sources behind each regimen. <span class="muted">Indian doses first.</span></h2>
+          <div class="mw-card ui ui-mock mw-side" role="img" aria-label="Three settings in the app, each regimen with its source tag">
+            <p class="mw-k">Pyelonephritis · Start with</p>
+            <div class="mw-reg"><b>Piperacillin-tazobactam 4.5 g IV q6h for 7–10 days</b></div>
+            <p class="mw-k">Source: <span class="mw-src">NCDC–ICMR 2025</span></p>
+            <p class="mw-k">Pneumonia, ward · Duration</p>
+            <div class="mw-reg"><b>5–7 days; may stop by day 5 once clinically stable</b></div>
+            <p class="mw-k">Source: <span class="mw-src">ATS 2025</span></p>
+            <p class="mw-k hide-sm">ESBL bacteraemia · Definitive</p>
+            <div class="mw-reg hide-sm"><b>Meropenem over piperacillin-tazobactam</b></div>
+            <p class="mw-k hide-sm">Source: <span class="mw-src">MERINO 2018</span></p>
+          </div>
+        </div>
+        <ul class="rows span-6 start-7">
+          <li><span class="rows__name">NCDC–ICMR national treatment guidelines</span><p>Every regimen and dose for Indian adults</p><span class="rows__value">2025</span></li>
+          <li><span class="rows__name">ICMR treatment guidelines, 2nd edition</span><p>Kidney doses and the ESBL rates</p><span class="rows__value">2019</span></li>
+          <li><span class="rows__name">ATS/IDSA community-acquired pneumonia</span><p>The international view on pneumonia</p><span class="rows__value">2019</span></li>
+          <li><span class="rows__name">ATS pneumonia duration</span><p>How short a pneumonia course can be</p><span class="rows__value">2025</span></li>
+          <li><span class="rows__name">Surviving Sepsis Campaign</span><p>Antibiotic timing in sepsis and shock</p><span class="rows__value">2026</span></li>
+          <li><span class="rows__name">IDSA resistant Gram-negative guidance</span><p>Choices for CRE, NDM and CRAB</p><span class="rows__value">2026</span></li>
+          <li><span class="rows__name">MERINO trial, JAMA</span><p>Meropenem over piperacillin-tazobactam for ESBL bacteraemia</p><span class="rows__value">2018</span></li>
+          <li><span class="rows__name">WHO AWaRe classification</span><p>The Access, Watch and Reserve groups</p><span class="rows__value">2023</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="spectrum" aria-labelledby="spectrum-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-5">
+          <h2 id="spectrum-h">A spectrum table of 37 antibiotics</h2>
+          <p class="t-lead">Each drug against 13 organism groups, from streptococci to scrub typhus. Tick two drugs and the tray shows what the pair covers together.</p>
+          <p>Ratings are usual activity before local resistance.</p>
+          <p><a class="link" href="/antibiotics.html#/spectrum">Open the spectrum table</a></p>
+        </div>
+        <div class="span-6 start-7" role="img" aria-label="Part of the spectrum table: fourteen antibiotics against streptococci, MRSA, ESBL producers, Pseudomonas and atypicals">
+          <div class="d-win ui ui-mock" aria-hidden="true">
+            <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span><b>Spectrum</b> · 37 antibiotics</span></div>
+            <table class="mw-spec">
+              <thead><tr><th>Antibiotic</th><th>Strep</th><th>MRSA</th><th>ESBL</th><th>Pseudo.</th><th class="hide-sm">Atypicals</th></tr></thead>
+              <tbody>
+                <tr><th>Amoxicillin-clavulanate</th><td><i class="dot dot--2"></i></td><td><i class="dot dot--0"></i></td><td><i class="dot dot--0"></i></td><td><i class="dot dot--0"></i></td><td class="hide-sm"><i class="dot dot--0"></i></td></tr>
+                <tr><th>Ceftriaxone</th><td><i class="dot dot--2"></i></td><td><i class="dot dot--0"></i></td><td><i class="dot dot--0"></i></td><td><i class="dot dot--0"></i></td><td class="hide-sm"><i class="dot dot--0"></i></td></tr>
+                <tr><th>Piperacillin-tazobactam</th><td><i class="dot dot--2"></i></td><td><i class="dot dot--0"></i></td><td><i class="dot dot--1"></i></td><td><i class="dot dot--2"></i></td><td class="hide-sm"><i class="dot dot--0"></i></td></tr>
+                <tr><th>Meropenem</th><td><i class="dot dot--2"></i></td><td><i class="dot dot--0"></i></td><td><i class="dot dot--2"></i></td><td><i class="dot dot--2"></i></td><td class="hide-sm"><i class="dot dot--0"></i></td></tr>
+                <tr><th>Vancomycin</th><td><i class="dot dot--2"></i></td><td><i class="dot dot--2"></i></td><td><i class="dot dot--0"></i></td><td><i class="dot dot--0"></i></td><td class="hide-sm"><i class="dot dot--0"></i></td></tr>
+                <tr><th>Azithromycin</th><td><i class="dot dot--1"></i></td><td><i class="dot dot--0"></i></td><td><i class="dot dot--0"></i></td><td><i class="dot dot--0"></i></td><td class="hide-sm"><i class="dot dot--2"></i></td></tr>
+                <tr><th>Doxycycline</th><td><i class="dot dot--1"></i></td><td><i class="dot dot--1"></i></td><td><i class="dot dot--0"></i></td><td><i class="dot dot--0"></i></td><td class="hide-sm"><i class="dot dot--2"></i></td></tr>
+                <tr><th>Colistin</th><td><i class="dot dot--0"></i></td><td><i class="dot dot--0"></i></td><td><i class="dot dot--1"></i></td><td><i class="dot dot--2"></i></td><td class="hide-sm"><i class="dot dot--0"></i></td></tr>
+                <tr><th>Cefepime</th><td><i class="dot dot--2"></i></td><td><i class="dot dot--0"></i></td><td><i class="dot dot--1"></i></td><td><i class="dot dot--2"></i></td><td class="hide-sm"><i class="dot dot--0"></i></td></tr>
+                <tr><th>Ertapenem</th><td><i class="dot dot--2"></i></td><td><i class="dot dot--0"></i></td><td><i class="dot dot--2"></i></td><td><i class="dot dot--0"></i></td><td class="hide-sm"><i class="dot dot--0"></i></td></tr>
+                <tr><th>Linezolid</th><td><i class="dot dot--2"></i></td><td><i class="dot dot--2"></i></td><td><i class="dot dot--0"></i></td><td><i class="dot dot--0"></i></td><td class="hide-sm"><i class="dot dot--0"></i></td></tr>
+                <tr><th>Clindamycin</th><td><i class="dot dot--1"></i></td><td><i class="dot dot--1"></i></td><td><i class="dot dot--0"></i></td><td><i class="dot dot--0"></i></td><td class="hide-sm"><i class="dot dot--0"></i></td></tr>
+                <tr><th>Ciprofloxacin</th><td><i class="dot dot--0"></i></td><td><i class="dot dot--0"></i></td><td><i class="dot dot--1"></i></td><td><i class="dot dot--1"></i></td><td class="hide-sm"><i class="dot dot--2"></i></td></tr>
+                <tr><th>Amikacin</th><td><i class="dot dot--0"></i></td><td><i class="dot dot--0"></i></td><td><i class="dot dot--1"></i></td><td><i class="dot dot--2"></i></td><td class="hide-sm"><i class="dot dot--0"></i></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="practice" aria-labelledby="practice-h">
+    <div class="wrap">
+      <div class="section-head">
+          <h2 id="practice-h">Practice that tests before it tells. <span class="muted">21 bedside cases.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6">
+            <h3>Test yourself hides the antibiotic answer</h3>
+            <p>Turn on Test yourself and each setting asks what you would start before showing it.</p>
+            <div class="panel" data-fx="fluted-glass" data-fx-seed="21" data-fx-params='{"drift":0}'>
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:48px;--ay-sm:16px">
+                <div class="mw-card ui ui-mock" role="img" aria-label="A setting with its answer hidden behind a Show the answer button">
+                  <p class="mw-k">Febrile neutropenia · Unstable</p>
+                  <div class="mw-hidden"><b>What would you start, and what must it cover?</b><span class="mw-btn">Show the answer</span></div>
+                </div>
+              </div></div>
+            </div>
+          </article>
+          <article class="card card--row card--open span-6">
+            <h3>Retry missed keeps the antibiotic cases you got wrong</h3>
+            <p>A wrong answer joins Retry missed and stays there until you get it right.</p>
+            <div class="panel" data-fx="fluted-glass" data-fx-seed="34" data-fx-params='{"drift":0}'>
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:48px;--ay-sm:16px">
+                <div class="ui ui-panel ui-checks" data-ui="checklist" role="img" aria-label="The Retry missed list with three cases, one answered right">
+                  <div class="ui-checks__head"><div class="ui-title">Retry missed</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>1 of 3</div></div>
+                  <div class="ui-checks__bar"><i data-checks-bar style="--k:0.33"></i></div>
+                  <ul class="ui-checks__list">
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Meningitis over 50: add ampicillin</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Diabetic foot: send tissue, not a swab</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Endocarditis: gentamicin for synergy</span></li>
+                  </ul>
+                </div>
+              </div></div>
+            </div>
+          </article>
+        </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5">
+          <h2 id="faq-h">Questions</h2>
+          <div class="mw-card ui ui-mock mw-side" role="img" aria-label="The limits panel from the app's Sources page">
+            <p class="mw-k">Sources · Limits</p>
+            <p>These are empiric starting points for adults. Your hospital antibiogram, the culture and the patient's allergies, kidney function and pregnancy status come first.</p>
+          </div>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>What does the app cost?</h3><p>Nothing. There is no account; your progress stays on your device.</p></div>
+          <div class="faq__item"><h3>Can I prescribe from the app?</h3><p>It teaches empiric starting points for adults. Your hospital antibiogram, the culture, allergies and kidney function come first.</p></div>
+          <div class="faq__item"><h3>Does the app cover children?</h3><p>No. Every regimen and dose is for adults.</p></div>
+          <div class="faq__item"><h3>Who checked the antibiotic content?</h3><p>Dr Omprakash Solanke wrote it from the guideline texts. Review by a second clinician is still to come.</p></div>
+          <div class="faq__item"><h3>Does the app work on a phone?</h3><p>Yes. It runs in the browser, with a tab bar for Learn, Practise and Spectrum.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Learn the first dose for 35 settings</h2>
+        <p>Free, in the browser, no account.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="/antibiotics.html">Start learning<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><img class="mw-logo" src="/brand/logo-mark.png" alt="" width="252" height="272">MedWise</a>
+          <p class="footer__lede">Guideline antibiotics, taught by syndrome.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Syndromes</h3><ul><li><a href="#learn">Settings</a></li><li><a href="/antibiotics.html#/s/cap">Pneumonia</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Method</h3><ul><li><a href="#how">Steps</a></li><li><a href="#sources">Sources</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Spectrum</h3><ul><li><a href="#spectrum">Table</a></li><li><a href="/antibiotics.html#/spectrum">Open it</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Practice</h3><ul><li><a href="#practice">Cases</a></li><li><a href="#faq">Questions</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 MedWise</span>
+        <div class="socials"></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="/antibiotics.html">Start learning</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>
