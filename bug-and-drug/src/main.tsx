@@ -1,9 +1,8 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource-variable/inter/wght.css';
-import '@fontsource-variable/playfair-display/wght.css';
-import '@fontsource/ibm-plex-mono/latin-400.css';
-import '@fontsource/ibm-plex-mono/latin-500.css';
+import '@fontsource-variable/chivo/wght.css';
+import '@fontsource/chivo-mono/latin-400.css';
+import '@fontsource/chivo-mono/latin-500.css';
 import './styles/index.css';
 import App from './App';
 import { registerSW } from 'virtual:pwa-register';

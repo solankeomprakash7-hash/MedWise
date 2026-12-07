@@ -3,9 +3,12 @@ import { persist } from 'zustand/middleware';
 
 export type MotionPref = 'system' | 'reduced' | 'full';
 export type PowerPref = 'auto' | 'saver' | 'full';
+export type ThemePref = 'system' | 'light' | 'dark';
 
 interface SettingsState {
   motion: MotionPref;
+  theme: ThemePref;
+  setTheme: (t: ThemePref) => void;
   power: PowerPref;
   /** Set by the FPS probe when power is 'auto'. */
   autoLowPower: boolean;
@@ -24,6 +27,8 @@ export const useSettings = create<SettingsState>()(
   persist(
     (set) => ({
       motion: 'system',
+      theme: 'system',
+      setTheme: (theme) => set({ theme }),
       power: 'auto',
       autoLowPower: false,
       sound: false,

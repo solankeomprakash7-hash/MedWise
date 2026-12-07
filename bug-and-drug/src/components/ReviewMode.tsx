@@ -15,7 +15,7 @@ export function ReviewMode({ open, onClose }: { open: boolean; onClose: () => vo
     <AnimatePresence>
       {open && (
         <motion.section
-          className="pt-safe pb-safe fixed inset-0 z-[60] flex flex-col bg-cream text-ink"
+          className="pt-safe pb-safe fixed inset-0 z-[60] flex flex-col bg-sky text-ink"
           initial={reduced ? { opacity: 0 } : { opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: reduced ? 0 : 16, transition: { duration: 0.2, ease: ease.exit } }}
@@ -38,19 +38,19 @@ function Body({ onClose }: { onClose: () => void }) {
 
   return (
     <>
-      <header className="border-b border-ink/10 px-5 pt-3 pb-4">
+      <header className="border-b border-line px-5 pt-3 pb-4">
         <div className="flex items-center justify-between">
-          <p className="eyebrow text-brand">Review Mode</p>
-          <Pressable onClick={onClose} aria-label="Close Review Mode" className="-mr-2 grid h-10 w-10 place-items-center rounded-full text-ink/60">
+          <p className="label text-teal-ink">Review Mode</p>
+          <Pressable onClick={onClose} aria-label="Close Review Mode" className="-mr-2 grid h-10 w-10 place-items-center rounded-full text-ink-soft">
             <CloseIcon width={20} height={20} />
           </Pressable>
         </div>
-        <h2 className="font-display text-[28px] leading-tight">
+        <h2 className="text-[28px] leading-tight">
           {items.length} {items.length === 1 ? 'fact' : 'facts'} to verify
         </h2>
         <div className="mt-3 flex items-center gap-3">
-          <RulerBar value={items.length ? done / items.length : 1} tone="light" className="flex-1" label="Review progress" />
-          <span className="font-mono text-[12px] text-ink/60">{done}/{items.length}</span>
+          <RulerBar value={items.length ? done / items.length : 1} className="flex-1" label="Review progress" />
+          <span className="font-mono text-[12px] text-ink-soft">{done}/{items.length}</span>
         </div>
       </header>
 
@@ -68,12 +68,12 @@ function Body({ onClose }: { onClose: () => void }) {
                 onClick={() => toggle(it.id)}
                 aria-pressed={on}
                 className={`flex w-full items-start gap-3 rounded-2xl border px-4 py-3 text-left transition-colors duration-200 ${
-                  on ? 'border-access/40 bg-access/[0.07]' : 'border-ink/12 bg-white/50'
+                  on ? 'border-access/40 bg-access/10' : 'glass'
                 }`}
               >
                 <span
                   className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border transition-colors duration-200 ${
-                    on ? 'border-access bg-access text-white' : 'border-ink/25 text-transparent'
+                    on ? 'border-access bg-access text-white' : 'border-line text-transparent'
                   }`}
                 >
                   <motion.span initial={false} animate={{ scale: on ? 1 : 0.4, opacity: on ? 1 : 0 }} transition={spring.playful}>
@@ -82,10 +82,10 @@ function Body({ onClose }: { onClose: () => void }) {
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="flex items-baseline gap-2">
-                    <span className="font-display text-[18px] leading-snug">{it.label}</span>
-                    {it.todo && <span className="eyebrow rounded bg-watch/20 px-1.5 py-0.5 text-[9.5px] text-ink">TODO_VERIFY</span>}
+                    <span className="text-[17px] font-medium leading-snug">{it.label}</span>
+                    {it.todo && <span className="label rounded bg-watch/25 px-1.5 py-0.5 text-[9px] text-ink">TODO_VERIFY</span>}
                   </span>
-                  <span className="mt-0.5 block truncate font-mono text-[11px] text-ink/50">
+                  <span className="mt-0.5 block truncate font-mono text-[11px] text-ink-soft">
                     {it.file} · {it.path}
                   </span>
                   <span className="mt-1 block text-[12.5px] leading-snug text-ink-soft">

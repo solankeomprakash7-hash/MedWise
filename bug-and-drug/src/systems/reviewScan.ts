@@ -20,15 +20,17 @@ function hasTodo(v: unknown): boolean {
   return false;
 }
 
-function walk(node: unknown, file: string, path: string, out: ReviewItem[]) {
+function walk(node: unknown, file: string, path: string, out: ReviewItem[], parent = '') {
   if (Array.isArray(node)) {
-    node.forEach((n, i) => walk(n, file, `${path}[${i}]`, out));
+    node.forEach((n, i) => walk(n, file, `${path}[${i}]`, out, parent));
     return;
   }
   if (!node || typeof node !== 'object') return;
   const obj = node as Record<string, unknown>;
   if (obj.reviewed === false) {
-    const label = String(obj.name ?? obj.title ?? obj.id ?? path);
+    const key = path.split('.').pop() ?? path;
+    const own = obj.name ?? obj.title ?? obj.id;
+    const label = own ? String(own) : parent ? `${parent} · ${key}` : path;
     out.push({
       id: `${file}:${path}`,
       file,
@@ -39,7 +41,7 @@ function walk(node: unknown, file: string, path: string, out: ReviewItem[]) {
     });
   }
   for (const [k, v] of Object.entries(obj)) {
-    if (v && typeof v === 'object') walk(v, file, path ? `${path}.${k}` : k, out);
+    if (v && typeof v === 'object') walk(v, file, path ? `${path}.${k}` : k, out, String(obj.name ?? obj.title ?? obj.id ?? parent));
   }
 }
 

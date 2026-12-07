@@ -1,0 +1,25 @@
+{
+  "_about": "Adverse-effect icons used on drug cards. label is the one-word chip under the icon.",
+  "adverse": [
+    { "id": "nephro", "label": "Kidney", "line": "Nephrotoxic: check creatinine." },
+    { "id": "oto", "label": "Hearing", "line": "Ototoxic: hearing and balance." },
+    { "id": "qt", "label": "QT", "line": "Prolongs QT." },
+    { "id": "cdiff", "label": "C. diff", "line": "Raises C. difficile risk." },
+    { "id": "rash", "label": "Rash", "line": "Allergy and rash." },
+    { "id": "seizure", "label": "Seizures", "line": "Lowers seizure threshold." },
+    { "id": "marrow", "label": "Marrow", "line": "Cytopenias with long use." },
+    { "id": "hepato", "label": "Liver", "line": "Cholestatic hepatitis." },
+    { "id": "tendon", "label": "Tendon", "line": "Tendinopathy and rupture." },
+    { "id": "neuro", "label": "Nerves", "line": "Peripheral or optic neuropathy." },
+    { "id": "photo", "label": "Sun", "line": "Photosensitivity." },
+    { "id": "gi", "label": "Gut", "line": "Nausea and diarrhoea." },
+    { "id": "redman", "label": "Flushing", "line": "Infusion flushing if given fast." },
+    { "id": "hyperk", "label": "K+", "line": "Raises potassium." },
+    { "id": "serotonin", "label": "Serotonin", "line": "Serotonin syndrome with SSRIs." },
+    { "id": "disulfiram", "label": "Alcohol", "line": "Disulfiram-like reaction." },
+    { "id": "biliary", "label": "Gallbladder", "line": "Biliary sludge." },
+    { "id": "phlebitis", "label": "Vein", "line": "Phlebitis at the drip site." },
+    { "id": "oesophagus", "label": "Gullet", "line": "Pill oesophagitis: take upright with water." },
+    { "id": "lung", "label": "Lung", "line": "Pulmonary reactions with long use." }
+  ]
+}

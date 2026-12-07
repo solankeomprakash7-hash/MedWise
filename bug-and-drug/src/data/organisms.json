@@ -1,0 +1,754 @@
+{
+  "_about": "Organisms. morphology drives the SVG character (cluster, chain, lancet, pair, rod, cocco, bipolar, pleo-rod, spore, fusi, pleo, thin, inclusion, spiro, intracell, intracell-rod, diplo, short-rod). armor marks an acquired-resistance phenotype. starter cards are unlocked from the start. tag is the tiny map label (9 characters at most).",
+  "organisms": [
+    {
+      "id": "mssa",
+      "name": "Staphylococcus aureus",
+      "short": "MSSA",
+      "tag": "MSSA",
+      "district": "gpc",
+      "gram": "+",
+      "morphology": "cluster",
+      "capsule": false,
+      "flagella": "none",
+      "armor": false,
+      "habitat": "Nose and skin of 1 in 3 people.",
+      "infections": [
+        "Cellulitis and abscess",
+        "Bacteraemia and endocarditis",
+        "Bone and joint infection"
+      ],
+      "powers": [
+        "penicillinase",
+        "biofilm",
+        "toxin"
+      ],
+      "starter": true,
+      "source": "Sanford Guide 2024; ICMR Treatment Guidelines for Antimicrobial Use 2022; ICMR-AMRSN Annual Report 2023",
+      "reviewed": false
+    },
+    {
+      "id": "mrsa",
+      "name": "S. aureus, methicillin-resistant",
+      "short": "MRSA",
+      "tag": "MRSA",
+      "district": "gpc",
+      "gram": "+",
+      "morphology": "cluster",
+      "capsule": false,
+      "flagella": "none",
+      "armor": true,
+      "habitat": "Hospital wards, ICU and some communities.",
+      "infections": [
+        "Line and wound infection",
+        "Ventilator pneumonia",
+        "Bacteraemia"
+      ],
+      "powers": [
+        "mecA",
+        "biofilm",
+        "toxin"
+      ],
+      "starter": false,
+      "source": "Sanford Guide 2024; ICMR Treatment Guidelines for Antimicrobial Use 2022; ICMR-AMRSN Annual Report 2023",
+      "reviewed": false
+    },
+    {
+      "id": "cons",
+      "name": "Coagulase-negative staphylococci",
+      "short": "CoNS",
+      "tag": "CoNS",
+      "district": "gpc",
+      "gram": "+",
+      "morphology": "cluster",
+      "capsule": false,
+      "flagella": "none",
+      "armor": false,
+      "habitat": "Skin everywhere: the commonest culture contaminant.",
+      "infections": [
+        "Prosthetic device infection",
+        "Line infection",
+        "Often just contamination"
+      ],
+      "powers": [
+        "biofilm",
+        "mecA"
+      ],
+      "starter": false,
+      "source": "Sanford Guide 2024; ICMR Treatment Guidelines for Antimicrobial Use 2022; ICMR-AMRSN Annual Report 2023",
+      "reviewed": false
+    },
+    {
+      "id": "spyo",
+      "name": "Streptococcus pyogenes",
+      "short": "GAS",
+      "tag": "GAS",
+      "district": "gpc",
+      "gram": "+",
+      "morphology": "chain",
+      "capsule": false,
+      "flagella": "none",
+      "armor": false,
+      "habitat": "Throat and skin.",
+      "infections": [
+        "Pharyngitis",
+        "Cellulitis and erysipelas",
+        "Necrotising fasciitis"
+      ],
+      "powers": [
+        "toxin"
+      ],
+      "starter": true,
+      "source": "Sanford Guide 2024; ICMR Treatment Guidelines for Antimicrobial Use 2022; ICMR-AMRSN Annual Report 2023",
+      "reviewed": false
+    },
+    {
+      "id": "spneu",
+      "name": "Streptococcus pneumoniae",
+      "short": "Pneumococcus",
+      "tag": "Pneumo",
+      "district": "gpc",
+      "gram": "+",
+      "morphology": "lancet",
+      "capsule": true,
+      "flagella": "none",
+      "armor": false,
+      "habitat": "Nasopharynx, especially in children.",
+      "infections": [
+        "Community-acquired pneumonia",
+        "Meningitis",
+        "Otitis and sinusitis"
+      ],
+      "powers": [
+        "capsule"
+      ],
+      "starter": true,
+      "source": "Sanford Guide 2024; ICMR Treatment Guidelines for Antimicrobial Use 2022; ICMR-AMRSN Annual Report 2023",
+      "reviewed": false
+    },
+    {
+      "id": "viri",
+      "name": "Viridans streptococci",
+      "short": "Viridans",
+      "tag": "Viridans",
+      "district": "gpc",
+      "gram": "+",
+      "morphology": "chain",
+      "capsule": false,
+      "flagella": "none",
+      "armor": false,
+      "habitat": "Mouth and gut.",
+      "infections": [
+        "Subacute endocarditis",
+        "Dental abscess"
+      ],
+      "powers": [
+        "biofilm"
+      ],
+      "starter": false,
+      "source": "Sanford Guide 2024; ICMR Treatment Guidelines for Antimicrobial Use 2022; ICMR-AMRSN Annual Report 2023",
+      "reviewed": false
+    },
+    {
+      "id": "efae",
+      "name": "Enterococcus faecalis",
+      "short": "E. faecalis",
+      "tag": "E. faec",
+      "district": "gpc",
+      "gram": "+",
+      "morphology": "pair",
+      "capsule": false,
+      "flagella": "none",
+      "armor": false,
+      "habitat": "Gut.",
+      "infections": [
+        "Urinary infection",
+        "Endocarditis",
+        "Biliary and abdominal infection"
+      ],
+      "powers": [
+        "pbp5",
+        "biofilm"
+      ],
+      "starter": false,
+      "source": "Sanford Guide 2024; ICMR Treatment Guidelines for Antimicrobial Use 2022; ICMR-AMRSN Annual Report 2023",
+      "reviewed": false
+    },
+    {
+      "id": "vre",
+      "name": "Enterococcus faecium, vancomycin-resistant",
+      "short": "VRE",
+      "tag": "VRE",
+      "district": "gpc",
+      "gram": "+",
+      "morphology": "pair",
+      "capsule": false,
+      "flagella": "none",
+      "armor": true,
+      "habitat": "Gut of long-stay ICU patients.",
+      "infections": [
+        "ICU urinary and line infection",
+        "Bacteraemia"
+      ],
+      "powers": [
+        "vanA",
+        "pbp5"
+      ],
+      "starter": false,
+      "source": "Sanford Guide 2024; ICMR Treatment Guidelines for Antimicrobial Use 2022; ICMR-AMRSN Annual Report 2023",
+      "reviewed": false
+    },
+    {
+      "id": "ecoli",
+      "name": "Escherichia coli",
+      "short": "E. coli",
+      "tag": "E. coli",
+      "district": "entero",
+      "gram": "-",
+      "morphology": "rod",
+      "capsule": false,
+      "flagella": "peri",
+      "armor": false,
+      "habitat": "Gut: the commonest cause of urinary infection.",
+      "infections": [
+        "Cystitis and pyelonephritis",
+        "Urosepsis",
+        "SBP and abdominal infection"
+      ],
+      "powers": [
+        "efflux"
+      ],
+      "starter": true,
+      "source": "Sanford Guide 2024; ICMR Treatment Guidelines for Antimicrobial Use 2022; ICMR-AMRSN Annual Report 2023",
+      "reviewed": false
+    },
+    {
+      "id": "esbl",
+      "name": "E. coli, ESBL-producing",
+      "short": "ESBL E. coli",
+      "tag": "ESBL",
+      "district": "entero",
+      "gram": "-",
+      "morphology": "rod",
+      "capsule": false,
+      "flagella": "peri",
+      "armor": true,
+      "habitat": "Gut of a majority of Indians in many surveys.",
+      "infections": [
+        "Urosepsis",
+        "Abdominal sepsis"
+      ],
+      "powers": [
+        "esbl",
+        "efflux"
+      ],
+      "starter": false,
+      "source": "Sanford Guide 2024; ICMR Treatment Guidelines for Antimicrobial Use 2022; ICMR-AMRSN Annual Report 2023",
+      "reviewed": false
+    },
+    {
+      "id": "kpn",
+      "name": "Klebsiella pneumoniae",
+      "short": "Klebsiella",
+      "tag": "Klebs",
+      "district": "entero",
+      "gram": "-",
+      "morphology": "rod",
+      "capsule": true,
+      "flagella": "none",
+      "armor": false,
+      "habitat": "Gut and hospital sinks.",
+      "infections": [
+        "Pneumonia and lung abscess",
+        "Liver abscess",
+        "Urinary infection"
+      ],
+      "powers": [
+        "capsule",
+        "penicillinase"
+      ],
+      "starter": false,
+      "source": "Sanford Guide 2024; ICMR Treatment Guidelines for Antimicrobial Use 2022; ICMR-AMRSN Annual Report 2023",
+      "reviewed": false
+    },
+    {
+      "id": "cre",
+      "name": "Klebsiella, carbapenemase-producing",
+      "short": "CRE",
+      "tag": "CRE",
+      "district": "entero",
+      "gram": "-",
+      "morphology": "rod",
+      "capsule": true,
+      "flagella": "none",
+      "armor": true,
+      "habitat": "Indian ICUs, often NDM or OXA-48.",
+      "infections": [
+        "Ventilator pneumonia",
+        "Bacteraemia",
+        "Complicated urinary infection"
+      ],
+      "powers": [
+        "carbapenemase",
+        "capsule",
+        "porin"
+      ],
+      "starter": false,
+      "source": "Sanford Guide 2024; ICMR Treatment Guidelines for Antimicrobial Use 2022; ICMR-AMRSN Annual Report 2023",
+      "reviewed": false
+    },
+    {
+      "id": "entb",
+      "name": "Enterobacter cloacae",
+      "short": "Enterobacter",
+      "tag": "Entero",
+      "district": "entero",
+      "gram": "-",
+      "morphology": "rod",
+      "capsule": false,
+      "flagella": "peri",
+      "armor": false,
+      "habitat": "Gut and hospital environment.",
+      "infections": [
+        "Hospital pneumonia",
+        "Urinary and wound infection"
+      ],
+      "powers": [
+        "ampc"
+      ],
+      "starter": false,
+      "source": "Sanford Guide 2024; ICMR Treatment Guidelines for Antimicrobial Use 2022; ICMR-AMRSN Annual Report 2023",
+      "reviewed": false
+    },
+    {
+      "id": "prot",
+      "name": "Proteus mirabilis",
+      "short": "Proteus",
+      "tag": "Proteus",
+      "district": "entero",
+      "gram": "-",
+      "morphology": "rod",
+      "capsule": false,
+      "flagella": "swarm",
+      "armor": false,
+      "habitat": "Gut; swarms across agar plates.",
+      "infections": [
+        "Urinary infection and stones",
+        "Catheter infection"
+      ],
+      "powers": [
+        "biofilm"
+      ],
+      "starter": false,
+      "source": "Sanford Guide 2024; ICMR Treatment Guidelines for Antimicrobial Use 2022; ICMR-AMRSN Annual Report 2023",
+      "reviewed": false
+    },
+    {
+      "id": "typh",
+      "name": "Salmonella Typhi",
+      "short": "Typhi",
+      "tag": "Typhi",
+      "district": "entero",
+      "gram": "-",
+      "morphology": "rod",
+      "capsule": false,
+      "flagella": "peri",
+      "armor": false,
+      "habitat": "Humans only: spread by food and water.",
+      "infections": [
+        "Enteric fever",
+        "Intestinal perforation"
+      ],
+      "powers": [
+        "intracellular",
+        "gyrA"
+      ],
+      "starter": true,
+      "source": "Sanford Guide 2024; ICMR Treatment Guidelines for Antimicrobial Use 2022; ICMR-AMRSN Annual Report 2023",
+      "reviewed": false
+    },
+    {
+      "id": "pae",
+      "name": "Pseudomonas aeruginosa",
+      "short": "Pseudomonas",
+      "tag": "Pseudo",
+      "district": "nonferm",
+      "gram": "-",
+      "morphology": "rod",
+      "capsule": false,
+      "flagella": "polar",
+      "armor": false,
+      "habitat": "Water, sinks, ventilators and burns.",
+      "infections": [
+        "Ventilator pneumonia",
+        "Burns and wound infection",
+        "Febrile neutropenia"
+      ],
+      "powers": [
+        "porin",
+        "efflux",
+        "ampc",
+        "biofilm"
+      ],
+      "starter": false,
+      "source": "Sanford Guide 2024; ICMR Treatment Guidelines for Antimicrobial Use 2022; ICMR-AMRSN Annual Report 2023",
+      "reviewed": false
+    },
+    {
+      "id": "acin",
+      "name": "Acinetobacter baumannii, carbapenem-resistant",
+      "short": "CRAB",
+      "tag": "CRAB",
+      "district": "nonferm",
+      "gram": "-",
+      "morphology": "cocco",
+      "capsule": false,
+      "flagella": "none",
+      "armor": true,
+      "habitat": "Dry ICU surfaces for weeks.",
+      "infections": [
+        "Ventilator pneumonia",
+        "Line infection"
+      ],
+      "powers": [
+        "oxa",
+        "efflux",
+        "biofilm"
+      ],
+      "starter": false,
+      "source": "Sanford Guide 2024; ICMR Treatment Guidelines for Antimicrobial Use 2022; ICMR-AMRSN Annual Report 2023",
+      "reviewed": false
+    },
+    {
+      "id": "bps",
+      "name": "Burkholderia pseudomallei",
+      "short": "Melioidosis",
+      "tag": "Burk",
+      "district": "nonferm",
+      "gram": "-",
+      "morphology": "bipolar",
+      "capsule": true,
+      "flagella": "polar",
+      "armor": false,
+      "habitat": "Wet soil and rice paddies, after monsoon.",
+      "infections": [
+        "Melioidosis: pneumonia and sepsis",
+        "Liver, spleen and prostate abscess"
+      ],
+      "powers": [
+        "efflux",
+        "intracellular"
+      ],
+      "starter": false,
+      "source": "Sanford Guide 2024; ICMR Treatment Guidelines for Antimicrobial Use 2022; ICMR-AMRSN Annual Report 2023",
+      "reviewed": false
+    },
+    {
+      "id": "steno",
+      "name": "Stenotrophomonas maltophilia",
+      "short": "Steno",
+      "tag": "Steno",
+      "district": "nonferm",
+      "gram": "-",
+      "morphology": "rod",
+      "capsule": false,
+      "flagella": "polar",
+      "armor": false,
+      "habitat": "Hospital water; selected by carbapenems.",
+      "infections": [
+        "Ventilator pneumonia",
+        "Line infection"
+      ],
+      "powers": [
+        "l1",
+        "efflux"
+      ],
+      "starter": false,
+      "source": "Sanford Guide 2024; ICMR Treatment Guidelines for Antimicrobial Use 2022; ICMR-AMRSN Annual Report 2023",
+      "reviewed": false
+    },
+    {
+      "id": "bfra",
+      "name": "Bacteroides fragilis",
+      "short": "B. fragilis",
+      "tag": "B. frag",
+      "district": "anaerobes",
+      "gram": "-",
+      "morphology": "pleo-rod",
+      "capsule": true,
+      "flagella": "none",
+      "armor": false,
+      "habitat": "Colon, in huge numbers.",
+      "infections": [
+        "Intra-abdominal abscess",
+        "Peritonitis after perforation"
+      ],
+      "powers": [
+        "penicillinase",
+        "capsule"
+      ],
+      "starter": false,
+      "source": "Sanford Guide 2024; ICMR Treatment Guidelines for Antimicrobial Use 2022; ICMR-AMRSN Annual Report 2023",
+      "reviewed": false
+    },
+    {
+      "id": "cdif",
+      "name": "Clostridioides difficile",
+      "short": "C. diff",
+      "tag": "C. diff",
+      "district": "anaerobes",
+      "gram": "+",
+      "morphology": "spore",
+      "capsule": false,
+      "flagella": "none",
+      "armor": false,
+      "habitat": "Gut, when antibiotics clear its rivals.",
+      "infections": [
+        "Antibiotic-associated diarrhoea",
+        "Pseudomembranous colitis"
+      ],
+      "powers": [
+        "spore",
+        "toxin"
+      ],
+      "starter": false,
+      "source": "Sanford Guide 2024; ICMR Treatment Guidelines for Antimicrobial Use 2022; ICMR-AMRSN Annual Report 2023",
+      "reviewed": false
+    },
+    {
+      "id": "oran",
+      "name": "Oral anaerobes",
+      "short": "Oral anaerobes",
+      "tag": "Oral",
+      "district": "anaerobes",
+      "gram": "-",
+      "morphology": "fusi",
+      "capsule": false,
+      "flagella": "none",
+      "armor": false,
+      "habitat": "Gums and tonsils.",
+      "infections": [
+        "Aspiration pneumonia and lung abscess",
+        "Dental and neck space infection"
+      ],
+      "powers": [
+        "penicillinase"
+      ],
+      "starter": false,
+      "source": "Sanford Guide 2024; ICMR Treatment Guidelines for Antimicrobial Use 2022; ICMR-AMRSN Annual Report 2023",
+      "reviewed": false
+    },
+    {
+      "id": "mpn",
+      "name": "Mycoplasma pneumoniae",
+      "short": "Mycoplasma",
+      "tag": "Myco",
+      "district": "atypicals",
+      "gram": "none",
+      "morphology": "pleo",
+      "capsule": false,
+      "flagella": "none",
+      "armor": false,
+      "habitat": "Respiratory tract of young adults.",
+      "infections": [
+        "Atypical pneumonia",
+        "Rash and haemolysis"
+      ],
+      "powers": [
+        "nowall"
+      ],
+      "starter": false,
+      "source": "Sanford Guide 2024; ICMR Treatment Guidelines for Antimicrobial Use 2022; ICMR-AMRSN Annual Report 2023",
+      "reviewed": false
+    },
+    {
+      "id": "leg",
+      "name": "Legionella pneumophila",
+      "short": "Legionella",
+      "tag": "Legion",
+      "district": "atypicals",
+      "gram": "-",
+      "morphology": "thin",
+      "capsule": false,
+      "flagella": "polar",
+      "armor": false,
+      "habitat": "Water tanks and air-conditioning.",
+      "infections": [
+        "Severe pneumonia",
+        "Hyponatraemia and diarrhoea"
+      ],
+      "powers": [
+        "intracellular"
+      ],
+      "starter": false,
+      "source": "Sanford Guide 2024; ICMR Treatment Guidelines for Antimicrobial Use 2022; ICMR-AMRSN Annual Report 2023",
+      "reviewed": false
+    },
+    {
+      "id": "chl",
+      "name": "Chlamydia pneumoniae",
+      "short": "C. pneumoniae",
+      "tag": "C. pneu",
+      "district": "atypicals",
+      "gram": "none",
+      "morphology": "inclusion",
+      "capsule": false,
+      "flagella": "none",
+      "armor": false,
+      "habitat": "Respiratory tract.",
+      "infections": [
+        "Atypical pneumonia",
+        "Bronchitis and sinusitis"
+      ],
+      "powers": [
+        "intracellular",
+        "nowall"
+      ],
+      "starter": false,
+      "source": "Sanford Guide 2024; ICMR Treatment Guidelines for Antimicrobial Use 2022; ICMR-AMRSN Annual Report 2023",
+      "reviewed": false
+    },
+    {
+      "id": "lep",
+      "name": "Leptospira interrogans",
+      "short": "Leptospira",
+      "tag": "Lepto",
+      "district": "atypicals",
+      "gram": "-",
+      "morphology": "spiro",
+      "capsule": false,
+      "flagella": "none",
+      "armor": false,
+      "habitat": "Rat urine in monsoon floodwater.",
+      "infections": [
+        "Leptospirosis",
+        "Weil's disease: jaundice and AKI",
+        "Pulmonary haemorrhage"
+      ],
+      "powers": [
+        "intracellular"
+      ],
+      "starter": true,
+      "source": "Sanford Guide 2024; ICMR Treatment Guidelines for Antimicrobial Use 2022; ICMR-AMRSN Annual Report 2023",
+      "reviewed": false
+    },
+    {
+      "id": "ori",
+      "name": "Orientia tsutsugamushi",
+      "short": "Scrub typhus",
+      "tag": "Scrub",
+      "district": "atypicals",
+      "gram": "none",
+      "morphology": "intracell",
+      "capsule": false,
+      "flagella": "none",
+      "armor": false,
+      "habitat": "Chigger mites in scrub and fields.",
+      "infections": [
+        "Scrub typhus with eschar",
+        "ARDS, myocarditis, meningoencephalitis"
+      ],
+      "powers": [
+        "intracellular",
+        "nowall"
+      ],
+      "starter": true,
+      "source": "Sanford Guide 2024; ICMR Treatment Guidelines for Antimicrobial Use 2022; ICMR-AMRSN Annual Report 2023",
+      "reviewed": false
+    },
+    {
+      "id": "ric",
+      "name": "Rickettsia",
+      "short": "Rickettsia",
+      "tag": "Ricketts",
+      "district": "atypicals",
+      "gram": "-",
+      "morphology": "intracell-rod",
+      "capsule": false,
+      "flagella": "none",
+      "armor": false,
+      "habitat": "Ticks and fleas.",
+      "infections": [
+        "Spotted fever",
+        "Indian tick typhus"
+      ],
+      "powers": [
+        "intracellular"
+      ],
+      "starter": false,
+      "source": "Sanford Guide 2024; ICMR Treatment Guidelines for Antimicrobial Use 2022; ICMR-AMRSN Annual Report 2023",
+      "reviewed": false
+    },
+    {
+      "id": "hflu",
+      "name": "Haemophilus influenzae",
+      "short": "H. influenzae",
+      "tag": "H. flu",
+      "district": "fastidious",
+      "gram": "-",
+      "morphology": "cocco",
+      "capsule": true,
+      "flagella": "none",
+      "armor": false,
+      "habitat": "Nasopharynx.",
+      "infections": [
+        "COPD exacerbation",
+        "Pneumonia",
+        "Meningitis in the unvaccinated"
+      ],
+      "powers": [
+        "penicillinase",
+        "capsule"
+      ],
+      "starter": false,
+      "source": "Sanford Guide 2024; ICMR Treatment Guidelines for Antimicrobial Use 2022; ICMR-AMRSN Annual Report 2023",
+      "reviewed": false
+    },
+    {
+      "id": "nmen",
+      "name": "Neisseria meningitidis",
+      "short": "Meningococcus",
+      "tag": "Mening",
+      "district": "fastidious",
+      "gram": "-",
+      "morphology": "diplo",
+      "capsule": true,
+      "flagella": "none",
+      "armor": false,
+      "habitat": "Nasopharynx of healthy carriers.",
+      "infections": [
+        "Meningitis",
+        "Meningococcaemia with purpura"
+      ],
+      "powers": [
+        "capsule"
+      ],
+      "starter": false,
+      "source": "Sanford Guide 2024; ICMR Treatment Guidelines for Antimicrobial Use 2022; ICMR-AMRSN Annual Report 2023",
+      "reviewed": false
+    },
+    {
+      "id": "lis",
+      "name": "Listeria monocytogenes",
+      "short": "Listeria",
+      "tag": "Listeria",
+      "district": "fastidious",
+      "gram": "+",
+      "morphology": "short-rod",
+      "capsule": false,
+      "flagella": "tumble",
+      "armor": false,
+      "habitat": "Soft cheese, cold meat; grows in the fridge.",
+      "infections": [
+        "Meningitis over 50, in pregnancy and immunosuppression",
+        "Neonatal sepsis"
+      ],
+      "powers": [
+        "intracellular"
+      ],
+      "starter": false,
+      "source": "Sanford Guide 2024; ICMR Treatment Guidelines for Antimicrobial Use 2022; ICMR-AMRSN Annual Report 2023",
+      "reviewed": false
+    }
+  ]
+}

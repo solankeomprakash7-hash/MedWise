@@ -1,0 +1,113 @@
+{
+  "_about": "Resistance and survival 'powers' shown on bug cards. theatre links to a Mechanism Theatre timeline.",
+  "powers": [
+    {
+      "id": "penicillinase",
+      "name": "Penicillinase",
+      "line": "Cuts the β-lactam ring of penicillins.",
+      "theatre": "betalactamase"
+    },
+    {
+      "id": "mecA",
+      "name": "mecA · PBP2a",
+      "line": "A spare PBP that β-lactams can't grip.",
+      "theatre": "pbp"
+    },
+    {
+      "id": "esbl",
+      "name": "ESBL",
+      "line": "Cuts ceftriaxone, cefotaxime and cefepime.",
+      "theatre": "betalactamase"
+    },
+    {
+      "id": "ampc",
+      "name": "AmpC",
+      "line": "Switches on under cephalosporins and cuts them.",
+      "theatre": "betalactamase"
+    },
+    {
+      "id": "carbapenemase",
+      "name": "Carbapenemase",
+      "line": "NDM or OXA-48: cuts even meropenem.",
+      "theatre": "betalactamase"
+    },
+    {
+      "id": "oxa",
+      "name": "OXA-23",
+      "line": "Acinetobacter's own carbapenemase.",
+      "theatre": "betalactamase"
+    },
+    {
+      "id": "l1",
+      "name": "L1 metallo-β-lactamase",
+      "line": "Built in: carbapenems never work.",
+      "theatre": "betalactamase"
+    },
+    {
+      "id": "pbp5",
+      "name": "PBP5",
+      "line": "Low-affinity PBP: cephalosporins can't bind.",
+      "theatre": "pbp"
+    },
+    {
+      "id": "vanA",
+      "name": "vanA",
+      "line": "Swaps D-Ala-D-Ala for D-Ala-D-Lac.",
+      "theatre": "vanco"
+    },
+    {
+      "id": "efflux",
+      "name": "Efflux pumps",
+      "line": "Pumps drugs out as fast as they enter.",
+      "theatre": "efflux"
+    },
+    {
+      "id": "porin",
+      "name": "Porin loss",
+      "line": "Closes the door carbapenems walk through.",
+      "theatre": "porin"
+    },
+    {
+      "id": "gyrA",
+      "name": "gyrA mutation",
+      "line": "Quinolones lose their grip on DNA gyrase.",
+      "theatre": null
+    },
+    {
+      "id": "intracellular",
+      "name": "Lives inside cells",
+      "line": "Hides where β-lactams can't reach.",
+      "theatre": null
+    },
+    {
+      "id": "nowall",
+      "name": "No cell wall",
+      "line": "Nothing for a β-lactam to hit.",
+      "theatre": null
+    },
+    {
+      "id": "spore",
+      "name": "Spores",
+      "line": "Survives cleaning and antibiotics as a spore.",
+      "theatre": null
+    },
+    {
+      "id": "capsule",
+      "name": "Capsule",
+      "line": "A slippery coat that dodges phagocytes.",
+      "theatre": null
+    },
+    {
+      "id": "biofilm",
+      "name": "Biofilm",
+      "line": "Sticks to lines and prostheses under slime.",
+      "theatre": null
+    },
+    {
+      "id": "toxin",
+      "name": "Toxins",
+      "line": "Damage spreads beyond the bacteria.",
+      "theatre": null
+    }
+  ]
+}

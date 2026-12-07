@@ -2,48 +2,39 @@ import { motion } from 'framer-motion';
 import { tabIcons } from './Icons';
 import { Pressable } from './Pressable';
 import { spring } from '../design/motion';
-import type { TabMeta } from '../screens/ComingScreen';
+import type { TabId } from '../store/nav';
 
-interface Props {
-  tabs: TabMeta[];
-  active: string;
-  light: boolean;
-  onChange: (id: string) => void;
-}
+export interface TabMeta { id: TabId; label: string }
 
-/** Map · Cards · Missions · Hospital · Theatre. The active pill glides between tabs on a spring. */
-export function BottomNav({ tabs, active, light, onChange }: Props) {
+/** Map · Cards · Missions · Hospital · Theatre, in a frosted dock. The lit pill glides on a spring. */
+export function BottomNav({ tabs, active, onChange, badges = {} }: { tabs: TabMeta[]; active: TabId; onChange: (id: TabId) => void; badges?: Partial<Record<TabId, number>> }) {
   return (
-    <nav
-      className={`pb-safe relative z-20 border-t transition-colors duration-300 ${
-        light ? 'border-ink/10 bg-cream/90' : 'border-white/[0.07] bg-lab/90'
-      } backdrop-blur-md`}
-      aria-label="Main"
-    >
-      <ul className="mx-auto flex max-w-md items-stretch justify-between px-2 pt-1.5 pb-1">
+    <nav className="pb-safe relative z-20 px-3 pb-2" aria-label="Main">
+      <ul className="glass mx-auto flex max-w-md items-stretch justify-between rounded-[26px] p-1.5">
         {tabs.map((t) => {
-          const Icon = tabIcons[t.id as keyof typeof tabIcons];
+          const Icon = tabIcons[t.id];
           const on = t.id === active;
+          const badge = badges[t.id];
           return (
             <li key={t.id} className="flex-1">
               <Pressable
                 onClick={() => onChange(t.id)}
                 aria-current={on ? 'page' : undefined}
-                className={`relative flex w-full flex-col items-center gap-0.5 rounded-xl py-1.5 transition-colors duration-200 ${
-                  on ? (light ? 'text-ink' : 'text-cream') : light ? 'text-ink/45' : 'text-cream/45'
-                }`}
+                className={`relative flex w-full flex-col items-center gap-0.5 rounded-[20px] py-1.5 transition-colors duration-200 ${on ? 'text-white' : 'text-ink-soft'}`}
               >
-                {on && (
+                {on && <motion.span layoutId="tab-pill" className="lit absolute inset-0 rounded-[20px]" transition={spring.default} />}
+                <Icon className="relative" width={21} height={21} />
+                <span className="relative text-[10.5px] font-medium">{t.label}</span>
+                {!!badge && (
                   <motion.span
-                    layoutId="tab-pill"
-                    className={`absolute inset-x-2 inset-y-0 rounded-xl ${light ? 'bg-ink/[0.06]' : 'bg-white/[0.07]'}`}
-                    transition={spring.default}
-                  />
-                )}
-                <Icon className="relative" width={22} height={22} />
-                <span className="relative font-mono text-[10px] tracking-[0.06em] uppercase">{t.label}</span>
-                {on && (
-                  <motion.span layoutId="tab-dot" className="absolute -top-1.5 h-[2px] w-5 rounded-full bg-brand" transition={spring.default} />
+                    key={badge}
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    transition={spring.playful}
+                    className="absolute top-0.5 right-[18%] grid h-4 min-w-4 place-items-center rounded-full bg-rose px-1 font-mono text-[9px] text-white"
+                  >
+                    {badge}
+                  </motion.span>
                 )}
               </Pressable>
             </li>

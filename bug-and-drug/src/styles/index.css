@@ -1,62 +1,125 @@
 @import "tailwindcss";
 
-/* Mirrors src/design/tokens.ts and src/design/motion.ts — keep in step. */
+/* MedWise glass edition — same system as the homepage (public/landing-glass.css):
+   one lit space, a brand-coloured aurora behind frosted panes. Mirrors src/design/tokens.ts. */
+:root {
+  --sky: #eef3f6;
+  --ink: #1a1c49;
+  --ink-soft: #545a80;
+  --teal: #18ab97;
+  --teal-ink: #0b7466;
+  --blue: #3f8fd6;
+  --gold: #e2a946;
+  --gold-ink: #7a5410;
+  --rose: #d9576f;
+  --glass: rgba(255, 255, 255, .5);
+  --glass-strong: rgba(255, 255, 255, .74);
+  --glass-solid: rgba(250, 252, 253, .94);
+  --edge: rgba(255, 255, 255, .8);
+  --edge-shade: rgba(26, 28, 73, .1);
+  --line: rgba(26, 28, 73, .1);
+  --shadow: 0 24px 60px -30px rgba(26, 28, 73, .38);
+  --ok: #1d7f55;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --sky: #0b0d22;
+  --ink: #eef0fb;
+  --ink-soft: #a6abcb;
+  --teal: #3fd1bc;
+  --teal-ink: #6fe3d1;
+  --blue: #6aa8ea;
+  --gold: #f0c06b;
+  --gold-ink: #f0c06b;
+  --rose: #f07d92;
+  --glass: rgba(28, 31, 70, .42);
+  --glass-strong: rgba(32, 36, 80, .66);
+  --glass-solid: rgba(20, 23, 54, .94);
+  --edge: rgba(255, 255, 255, .14);
+  --edge-shade: rgba(0, 0, 0, .35);
+  --line: rgba(238, 240, 251, .1);
+  --shadow: 0 30px 70px -30px rgba(0, 0, 0, .75);
+  --ok: #5cc49a;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-sky: var(--sky);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-teal: var(--teal);
+  --color-teal-ink: var(--teal-ink);
+  --color-blue: var(--blue);
+  --color-gold: var(--gold);
+  --color-gold-ink: var(--gold-ink);
+  --color-rose: var(--rose);
+  --color-line: var(--line);
+  --color-ok: var(--ok);
+}
 @theme {
-  --color-cream: #F7F3EA;
-  --color-cream-deep: #EFE8D8;
-  --color-ink: #141414;
-  --color-ink-soft: #4A4740;
-  --color-brand: #D32F2F;
-  --color-gold: #B8902F;
-  --color-lab: #0E0F12;
-  --color-lab-raised: #16181D;
-  --color-lab-text: #F7F3EA;
+  --color-navy: #1a1c49;
   --color-access: #2E9E6A;
   --color-watch: #E0A526;
   --color-reserve: #8E1B2C;
   --color-ruler-1: #F6C7CC;
-  --color-ruler-2: #EE9AA2;
-  --color-ruler-3: #E2626D;
-  --color-ruler-4: #D32F2F;
   --color-ruler-5: #9E1C1C;
-
-  --font-display: 'Playfair Display Variable', 'Playfair Display', Georgia, serif;
-  --font-sans: 'Inter Variable', Inter, system-ui, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
-
+  --font-sans: 'Chivo Variable', Chivo, system-ui, sans-serif;
+  --font-mono: 'Chivo Mono', ui-monospace, Menlo, monospace;
   --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
 }
 
 @layer base {
   html, body, #root { height: 100%; }
-  html {
-    -webkit-text-size-adjust: 100%;
-    -webkit-tap-highlight-color: transparent;
-    background: var(--color-lab);
-  }
+  html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; background: var(--sky); }
   body {
-    margin: 0;
-    font-family: var(--font-sans);
-    color: var(--color-lab-text);
-    background: var(--color-lab);
-    overscroll-behavior: none;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
+    margin: 0; font-family: var(--font-sans); color: var(--ink); background: var(--sky);
+    overscroll-behavior: none; -webkit-font-smoothing: antialiased; line-height: 1.5;
   }
+  h1, h2, h3 { font-weight: 300; letter-spacing: -0.03em; line-height: 1.08; text-wrap: balance; }
+  p { text-wrap: pretty; }
   button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
-  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; border-radius: 6px; }
-  ::selection { background: rgba(211, 47, 47, 0.25); }
+  :focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; border-radius: 10px; }
 }
 
-@utility eyebrow {
+/* glass panes */
+@utility glass {
+  background: var(--glass);
+  border: 1px solid var(--edge);
+  border-bottom-color: var(--edge-shade);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+  box-shadow: var(--shadow), inset 0 1px 0 var(--edge);
+}
+@utility glass-strong {
+  background: var(--glass-strong);
+  border: 1px solid var(--edge);
+  border-bottom-color: var(--edge-shade);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+  box-shadow: var(--shadow), inset 0 1px 0 var(--edge);
+}
+/* Low-power: frosted panes become near-solid (blur is the costliest thing on older phones). */
+html.low-power .glass, html.low-power .glass-strong { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--glass-solid); }
+
+@utility lit {
+  color: #fff;
+  background: linear-gradient(120deg, #18ab97, #3f8fd6);
+  box-shadow: 0 10px 28px -12px #18ab97;
+  border: 1px solid transparent;
+}
+@utility label {
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
-@utility hairline { border-width: 1px; }
+@utility tnum { font-variant-numeric: tabular-nums; }
+@utility gradient-text {
+  background: linear-gradient(100deg, var(--teal), var(--blue) 55%, var(--gold));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
 @utility pb-safe { padding-bottom: env(safe-area-inset-bottom); }
 @utility pt-safe { padding-top: env(safe-area-inset-top); }
 @utility no-scrollbar {
@@ -64,9 +127,9 @@
   &::-webkit-scrollbar { display: none; }
 }
 
-/* Reduced motion: anything CSS-animated stops; Framer and canvas read the same setting. */
+.grain { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: .045;
+  background-image: radial-gradient(var(--ink) .5px, transparent .6px); background-size: 3px 3px; }
+
 html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after {
-  animation-duration: 0.001ms !important;
-  animation-iteration-count: 1 !important;
-  scroll-behavior: auto !important;
+  animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important;
 }

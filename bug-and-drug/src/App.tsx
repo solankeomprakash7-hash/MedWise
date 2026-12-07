@@ -1,74 +1,67 @@
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
-import app from './data/app.json';
-import { BottomNav } from './components/BottomNav';
+import { BottomNav, type TabMeta } from './components/BottomNav';
 import { TopBar } from './components/TopBar';
 import { SettingsSheet } from './components/SettingsSheet';
 import { ReviewMode } from './components/ReviewMode';
-import { MapScreen } from './screens/MapScreen';
-import { ComingScreen, type TabMeta } from './screens/ComingScreen';
+import { Aurora } from './components/Aurora';
+import { MapScreen } from './map/MapScreen';
+import { CardsScreen } from './cards/CardsScreen';
+import { MissionsScreen } from './missions/MissionsScreen';
+import { HospitalScreen } from './hospital/HospitalScreen';
+import { TheatreScreen } from './theatre/TheatreScreen';
 import { PetriLaunch } from './launch/PetriLaunch';
 import { ease, duration } from './design/motion';
-import { useReducedMotion } from './systems/motionPrefs';
+import { useLowPower, useReducedMotion } from './systems/motionPrefs';
 import { runAutoPowerCheck } from './systems/perf';
 import { IntroContext } from './systems/introContext';
+import { useApplyTheme } from './systems/theme';
+import { useNav, type TabId } from './store/nav';
 
-const tabs = app.tabs as TabMeta[];
+const tabs: TabMeta[] = [
+  { id: 'map', label: 'Map' },
+  { id: 'cards', label: 'Cards' },
+  { id: 'missions', label: 'Missions' },
+  { id: 'hospital', label: 'Hospital' },
+  { id: 'theatre', label: 'Theatre' },
+];
 const LAUNCH_KEY = 'medwise-bd:launched';
 
+const screens: Record<TabId, () => JSX.Element> = {
+  map: MapScreen,
+  cards: CardsScreen,
+  missions: MissionsScreen,
+  hospital: HospitalScreen,
+  theatre: TheatreScreen,
+};
+
 export default function App() {
+  useApplyTheme();
   const reduced = useReducedMotion();
-  const [tab, setTab] = useState('map');
-  const [dir, setDir] = useState(1);
+  const low = useLowPower();
+  const { tab, dir, go } = useNav();
   const [launching, setLaunching] = useState(() => !sessionStorage.getItem(LAUNCH_KEY));
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [reviewOpen, setReviewOpen] = useState(false);
 
-  const meta = tabs.find((t) => t.id === tab)!;
-  const light = meta.mode === 'light';
-
+  useEffect(() => { document.documentElement.classList.toggle('reduce-motion', reduced); }, [reduced]);
+  useEffect(() => { document.documentElement.classList.toggle('low-power', low); }, [low]);
   useEffect(() => {
-    document.documentElement.classList.toggle('reduce-motion', reduced);
-  }, [reduced]);
-
-  useEffect(() => {
-    // Measure frame rate once the launch is out of the way, then decide on low-power mode.
     if (launching) return;
     const id = window.setTimeout(runAutoPowerCheck, 400);
     return () => window.clearTimeout(id);
   }, [launching]);
 
-  useEffect(() => {
-    const c = light ? '#F7F3EA' : '#0E0F12';
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', c);
-  }, [light]);
-
-  const go = (id: string) => {
-    if (id === tab) return;
-    const from = tabs.findIndex((t) => t.id === tab);
-    const to = tabs.findIndex((t) => t.id === id);
-    setDir(to > from ? 1 : -1);
-    setTab(id);
-  };
-
   const slide = reduced ? 0 : 28;
+  const Screen = screens[tab];
 
   return (
     <MotionConfig reducedMotion={reduced ? 'always' : 'never'}>
       <IntroContext.Provider value={launching}>
-        <div className="relative flex h-full flex-col overflow-hidden">
-          {/* Mode backdrop: dark Lab, or light editorial for reading screens. Crossfades, opacity only. */}
-          <div className="absolute inset-0 bg-lab" />
-          <motion.div
-            className="absolute inset-0 bg-cream"
-            initial={false}
-            animate={{ opacity: light ? 1 : 0 }}
-            transition={{ duration: duration.base, ease: ease.enter }}
-          />
-
-          <TopBar light={light} onSettings={() => setSettingsOpen(true)} />
-
-          <main className="relative z-10 min-h-0 flex-1">
+        <Aurora mood={tab} />
+        <div className="relative z-10 flex h-full flex-col overflow-hidden">
+          <TopBar onSettings={() => setSettingsOpen(true)} />
+          <main className="relative min-h-0 flex-1">
             <AnimatePresence mode="popLayout" initial={false} custom={dir}>
               <motion.div
                 key={tab}
@@ -83,24 +76,18 @@ export default function App() {
                 animate="center"
                 exit="exit"
               >
-                {tab === 'map' ? <MapScreen /> : <ComingScreen tab={meta} />}
+                <Screen />
               </motion.div>
             </AnimatePresence>
           </main>
-
-          <BottomNav tabs={tabs} active={tab} light={light} onChange={go} />
+          <BottomNav tabs={tabs} active={tab} onChange={go} />
         </div>
 
         <SettingsSheet open={settingsOpen} onClose={() => setSettingsOpen(false)} onOpenReview={() => { setSettingsOpen(false); setReviewOpen(true); }} />
         <ReviewMode open={reviewOpen} onClose={() => setReviewOpen(false)} />
 
         {launching && (
-          <PetriLaunch
-            onDone={() => {
-              sessionStorage.setItem(LAUNCH_KEY, '1');
-              setLaunching(false);
-            }}
-          />
+          <PetriLaunch onDone={() => { sessionStorage.setItem(LAUNCH_KEY, '1'); setLaunching(false); }} />
         )}
       </IntroContext.Provider>
     </MotionConfig>
