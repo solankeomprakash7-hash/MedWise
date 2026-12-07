@@ -11,6 +11,8 @@ import { MissionsScreen } from './missions/MissionsScreen';
 import { HospitalScreen } from './hospital/HospitalScreen';
 import { TheatreScreen } from './theatre/TheatreScreen';
 import { PetriLaunch } from './launch/PetriLaunch';
+import { CardDetail } from './cards/CardDetail';
+import { UnlockDrop } from './cards/UnlockDrop';
 import { ease, duration } from './design/motion';
 import { useLowPower, useReducedMotion } from './systems/motionPrefs';
 import { runAutoPowerCheck } from './systems/perf';
@@ -84,6 +86,8 @@ export default function App() {
         </div>
 
         <SettingsSheet open={settingsOpen} onClose={() => setSettingsOpen(false)} onOpenReview={() => { setSettingsOpen(false); setReviewOpen(true); }} />
+        <CardDetail />
+        <UnlockDrop />
         <ReviewMode open={reviewOpen} onClose={() => setReviewOpen(false)} />
 
         {launching && (
