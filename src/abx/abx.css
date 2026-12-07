@@ -118,4 +118,65 @@
   /* search */
   .abx-search { @apply w-full h-12 pl-11 pr-4 rounded-md border border-line-strong bg-card text-[16px] text-ink; }
   .abx-search:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 1px; border-color: var(--color-ink); }
+
+  /* ───── Basics: the organism board ───── */
+  .abx-board { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 768px) { .abx-board { grid-template-columns: 5fr 5fr 2fr 3fr; } }
+  .abx-fam { display: flex; flex-direction: column; gap: 8px; }
+  .abx-fam__name { @apply text-[12px] font-medium uppercase text-muted; letter-spacing: .08em; display: flex; align-items: center; gap: 6px; }
+  .abx-fam__name::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--fam); }
+  .abx-fam__tiles { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); }
+  .abx-fam[data-fam="gpc"] { --fam: #3d5bd9; } .abx-fam[data-fam="gnr"] { --fam: #c2410c; }
+  .abx-fam[data-fam="anae"] { --fam: #6b7280; } .abx-fam[data-fam="intra"] { --fam: #0e7490; }
+  .abx-tile { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 6px; min-height: 64px; padding: 10px 10px 9px;
+    border-radius: 10px; border: 1px solid var(--color-line); background: var(--color-card); text-align: left; font-size: 13px; font-weight: 500; line-height: 1.2; color: var(--color-ink);
+    box-shadow: inset 3px 0 0 var(--fam); transition: background-color 260ms var(--ease), border-color 260ms var(--ease), color 260ms var(--ease), transform 160ms var(--ease), box-shadow 260ms var(--ease), opacity 260ms var(--ease); }
+  button.abx-tile:hover { transform: translateY(-2px); border-color: var(--color-line-strong); }
+  button.abx-tile:active { transform: scale(.97); }
+  .abx-tile__state { font-size: 11px; font-weight: 500; color: var(--color-muted); }
+  .abx-tile.is-sel { border-color: var(--color-ink); box-shadow: inset 3px 0 0 var(--fam), 0 0 0 2px var(--color-ink); }
+  .abx-tile.r-2 { background: var(--color-accent); border-color: var(--color-accent); color: #04211d; box-shadow: none; animation: mw-pop 360ms var(--ease); }
+  .abx-tile.r-2 .abx-tile__state { color: #04211d; }
+  .abx-tile.r-1 { background: repeating-linear-gradient(135deg, var(--color-accent-soft) 0 6px, #c4ece5 6px 12px); border-color: var(--color-accent); box-shadow: none; }
+  .abx-tile.r-1 .abx-tile__state { color: var(--color-accent-ink); }
+  .abx-tile.r-0 { opacity: .55; }
+  .abx-tile.is-must { outline: 2px dashed var(--color-gold); outline-offset: 2px; }
+  .abx-tile.is-must.r-2, .abx-tile.is-must.r-1 { outline-style: solid; outline-color: var(--color-accent-ink); }
+  .abx-tile.is-gap { outline: 2px solid var(--color-bad); outline-offset: 2px; animation: mw-shake 320ms var(--ease); }
+
+  /* ───── Basics: lesson path ───── */
+  .abx-hero { position: relative; overflow: hidden; border-radius: 16px; background: var(--color-ink); color: #fff; }
+  .abx-hero::after { content: ""; position: absolute; inset: auto -10% -60% 40%; height: 140%; background: radial-gradient(closest-side, rgb(24 171 151 / .45), transparent); pointer-events: none; }
+  .abx-hero > * { position: relative; z-index: 1; }
+  .abx-lesson { display: flex; gap: 14px; align-items: flex-start; }
+  .abx-num { flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-family: var(--font-mono, ui-monospace); font-weight: 500; font-size: 15px; background: var(--color-accent-soft); color: var(--color-accent-ink); }
+  .abx-num.is-done { background: var(--color-accent); color: #04211d; }
+  .abx-meter { height: 6px; border-radius: 99px; background: var(--color-line); overflow: hidden; }
+  .abx-meter > i { display: block; height: 100%; background: var(--color-accent); border-radius: inherit; transition: width 400ms var(--ease); }
+  .abx-hero .abx-meter { background: rgb(255 255 255 / .16); }
+
+  /* the cell diagram */
+  .abx-cell { width: 100%; max-width: 380px; height: auto; }
+  .abx-cell [data-t] { cursor: pointer; transition: opacity 200ms var(--ease), stroke-width 200ms var(--ease); }
+  .abx-cell [data-t]:hover { opacity: .8; }
+  .abx-cell [data-t]:focus-visible { outline: none; stroke: var(--color-ink); stroke-width: 3; }
+  .abx-cell .is-on { stroke: var(--color-ink) !important; stroke-width: 3; }
+
+  /* AWaRe sort */
+  .abx-sort { @apply rounded-md border border-line bg-card p-3 flex flex-col gap-2; transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease); }
+  .abx-sort.is-right { border-color: var(--color-ok); background: color-mix(in oklab, var(--color-ok) 6%, white); animation: mw-pop 320ms var(--ease); }
+  .abx-sort.is-wrong { border-color: var(--color-bad); background: color-mix(in oklab, var(--color-bad) 5%, white); animation: mw-shake 320ms var(--ease); }
+  .abx-bin { @apply h-9 px-2.5 rounded-sm border text-[13px] font-medium; transition: transform 120ms var(--ease), background-color var(--dur) var(--ease); }
+  .abx-bin:active { transform: scale(.96); }
+  .abx-bin--access { background: #e4f3ea; color: #17643f; border-color: #bfe0cc; }
+  .abx-bin--watch { background: var(--color-gold-soft); color: var(--color-gold-ink); border-color: #efd7a6; }
+  .abx-bin--reserve { background: #fbe9e6; color: #9b2f1f; border-color: #f0c4bc; }
+  .abx-steps { counter-reset: s; display: grid; gap: 10px; }
+  @media (min-width: 768px) { .abx-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .abx-steps li { counter-increment: s; @apply rounded-md border border-line bg-card p-4; }
+  .abx-steps li::before { content: counter(s); display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: var(--color-ink); color: #fff; font-size: 13px; font-weight: 500; margin-bottom: 8px; }
+  .abx-stars { display: inline-flex; gap: 4px; }
+  .abx-star { width: 22px; height: 22px; color: var(--color-line-strong); }
+  .abx-star.is-on { color: var(--color-gold); animation: mw-pop 420ms var(--ease) both; }
+  .abx-pick[aria-pressed="true"] { background: var(--color-ink); border-color: var(--color-ink); color: #fff; }
 }

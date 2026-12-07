@@ -3,6 +3,7 @@ import { ChevronRight, Check, Search } from 'lucide-react';
 import { SYNDROMES } from '../syndromes';
 import { CASES } from '../cases';
 import { useAbx } from '../ui';
+import { LESSONS } from '../basics';
 
 /* Learn: one screen. A short intro, a search across syndromes and settings, the syndromes, and a way into practice. */
 
@@ -31,6 +32,20 @@ export default function Home() {
           Built on the 2025 Indian national treatment guidelines, with ATS/IDSA, IDSA 2026 and Surviving Sepsis 2026 alongside.
         </p>
       </div>
+
+      <a href="#/basics" className="abx-hero p-5 md:p-7 grid gap-5 md:grid-cols-[minmax(0,1fr)_auto] md:items-center group" aria-label="Basics: antibiotics from zero, in four lessons">
+        <div>
+          <p className="eyebrow" style={{ color: '#b9bccd' }}>New to antibiotics? Start here</p>
+          <p className="mt-2 text-[22px] md:text-[26px] font-medium leading-snug" style={{ color: '#fff' }}>The organisms, the drugs, stewardship, then build your own regimen</p>
+          <ol className="mt-4 flex flex-wrap gap-2">
+            {LESSONS.map(l => { const done = (p.lessons[l.id] ?? 0) > 0; return (
+              <li key={l.id} className="inline-flex items-center gap-2 h-9 pl-1.5 pr-3 rounded-full text-[14px]" style={{ background: 'rgb(255 255 255 / .08)', color: '#e6e7ef' }}>
+                <span className={`abx-num ${done ? "is-done" : ""}`} style={{ width: 24, height: 24, borderRadius: 999, fontSize: 12 }}>{done ? <Check size={13} aria-hidden /> : l.n}</span>{l.title}
+              </li>); })}
+          </ol>
+        </div>
+        <span className="btn-accent btn-arrow justify-self-start">{LESSONS.some(l => p.lessons[l.id]) ? 'Continue the basics' : 'Start the basics'}</span>
+      </a>
 
       <div className="max-w-2xl">
         <label htmlFor="abx-q" className="sr-only">Search syndromes, settings and organisms</label>
