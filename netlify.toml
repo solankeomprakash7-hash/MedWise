@@ -33,8 +33,27 @@
   to = "/app.html"
   status = 200
 
+# /antibiotics is the landing page; the learning app it sends people to is /antibiotics/app.
+# force = true: without it Netlify would serve antibiotics.html (the app) for /antibiotics.
 [[redirects]]
   from = "/antibiotics"
+  to = "/antibiotics-learn.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/antibiotics/"
+  to = "/antibiotics-learn.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/antibiotics/app"
+  to = "/antibiotics.html"
+  status = 200
+
+[[redirects]]
+  from = "/antibiotics/app/"
   to = "/antibiotics.html"
   status = 200
 

@@ -15,10 +15,11 @@ export function Src({ id }: { id: SourceId }) {
   return <a href="#/sources" className="abx-src" title={SOURCES[id].full}>{SOURCES[id].short}</a>;
 }
 
-/* Progress, on this device only: scenarios opened and practice answers. */
-export interface Progress { seen: string[]; cases: Record<string, boolean> }
+/* Progress, on this device only: scenarios opened, practice answers, and Basics lessons
+   (best quiz score per lesson as a fraction 0–1; `regimens` counts regimens built that covered their setting). */
+export interface Progress { seen: string[]; cases: Record<string, boolean>; lessons: Record<string, number>; regimens: number }
 const KEY = 'medwise-abx-progress';
-export const loadProgress = (): Progress => { try { return { seen: [], cases: {}, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { return { seen: [], cases: {} }; } };
+export const loadProgress = (): Progress => { try { return { seen: [], cases: {}, lessons: {}, regimens: 0, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { return { seen: [], cases: {}, lessons: {}, regimens: 0 }; } };
 export const saveProgress = (p: Progress) => { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch { /* storage blocked */ } };
 
 type Ctx = { p: Progress; update: (fn: (p: Progress) => Progress) => void };
