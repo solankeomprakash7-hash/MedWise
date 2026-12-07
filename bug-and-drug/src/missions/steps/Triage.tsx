@@ -3,6 +3,7 @@ import type { Case } from '../model';
 import { groupVariants, itemVariants, stagger, spring } from '../../design/motion';
 import { Pressable } from '../../components/Pressable';
 import { CheckIcon } from '../../components/Icons';
+import { GlossText } from '../../components/Gloss';
 import { PatientFigure } from '../PatientFigure';
 
 function Vital({ k, v, unit, alarm }: { k: string; v: string; unit?: string; alarm?: boolean }) {
@@ -30,7 +31,7 @@ export function Triage({ c, cultures, setCultures, onNext }: { c: Case; cultures
         </div>
       </motion.div>
       {c.history.map((h) => (
-        <motion.p key={h} variants={itemVariants} className="text-[15px] leading-snug text-ink">{h}</motion.p>
+        <motion.p key={h} variants={itemVariants} className="text-[15px] leading-snug text-ink"><GlossText text={h} /></motion.p>
       ))}
       <motion.div variants={groupVariants(stagger.tight)} className="grid grid-cols-3 gap-2">
         <Vital k="Temp" v={v.temp.toFixed(1)} unit="°C" alarm={v.temp >= 38.3} />

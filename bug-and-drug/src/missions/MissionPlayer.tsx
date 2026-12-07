@@ -18,7 +18,7 @@ import { shareCard } from '../share/shareCard';
 const STEPS = ['Triage', 'Start', '48 h', 'Culture', 'Decide', 'Outcome'] as const;
 
 /** A full-screen Casualty Mission: one step at a time, with a ruler showing progress. */
-export function MissionPlayer({ caseId, onClose, onNext }: { caseId: string; onClose: () => void; onNext: (id: string) => void }) {
+export function MissionPlayer({ caseId, onClose, onNext, onComplete }: { caseId: string; onClose: () => void; onNext: (id: string) => void; onComplete?: (score: number) => void }) {
   const c = caseById[caseId];
   const attempts = useMissions((s) => s.attempts[caseId] ?? 0);
   const v = useMemo(() => pickVariant(c, useHospital.getState().prev[c.department], attempts + Date.now() % 997), [caseId]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -39,6 +39,7 @@ export function MissionPlayer({ caseId, onClose, onNext }: { caseId: string; onC
     setResult(r);
     useHospital.getState().applyMission({ caseId, dept: c.department, score: r.total, drugDays: r.drugDays });
     useMissions.getState().record(caseId, r.total);
+    onComplete?.(r.total);
     // new cards drop in once the player leaves the outcome, so they never cover the score
     if (v.culprit) pending.current.push({ kind: 'bug', id: v.culprit });
     for (const d of new Set([...empiric, ...finalRegimen(option, empiric)])) pending.current.push({ kind: 'drug', id: d });

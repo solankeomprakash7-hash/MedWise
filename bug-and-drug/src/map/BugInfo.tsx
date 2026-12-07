@@ -3,6 +3,8 @@ import { BugCharacter } from '../components/BugCharacter';
 import { Sheet } from '../components/Sheet';
 import { Pressable } from '../components/Pressable';
 import { useNav } from '../store/nav';
+import { GlossText } from '../components/Gloss';
+import { hookById } from '../exam/content';
 import { useGame } from '../store/game';
 
 const verdictText = {
@@ -39,10 +41,11 @@ export function BugInfo({ id, drugId, onClose }: { id: string | null; drugId: st
               <p className="mt-0.5 text-[17px] font-medium" style={{ color: verdictColour[c.kind] }}>
                 {verdictText[c.kind]}{c.mechanism ? ` · ${c.mechanism}` : ''}
               </p>
-              {c.note && <p className="mt-0.5 text-[13.5px] text-ink-soft">{c.note}</p>}
+              {c.note && <p className="mt-0.5 text-[13.5px] text-ink-soft"><GlossText text={c.note} /></p>}
             </div>
           )}
-          <p className="mt-3 text-[14px] text-ink-soft">{o.habitat}</p>
+          <p className="mt-3 text-[14px] text-ink-soft"><GlossText text={o.habitat} /></p>
+          {hookById[o.id] && <p className="mt-1 text-[13.5px] text-teal-ink">Memory hook: {hookById[o.id]}</p>}
           <div className="mt-4 flex gap-2">
             <Pressable
               onClick={() => { onClose(); go('cards'); openDetail({ kind: 'bug', id: o.id }); }}

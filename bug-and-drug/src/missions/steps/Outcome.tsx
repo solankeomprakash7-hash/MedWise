@@ -12,6 +12,7 @@ import { Pressable } from '../../components/Pressable';
 import { RulerBar } from '../../components/RulerBar';
 import { SlotNumber } from '../../components/SlotNumber';
 import { PatientFigure } from '../PatientFigure';
+import { GlossText } from '../../components/Gloss';
 import app from '../../data/app.json';
 
 export function Outcome({ c, v, r, option, empiric, onShare, onBack, onNext }: {
@@ -93,9 +94,9 @@ export function Outcome({ c, v, r, option, empiric, onShare, onBack, onNext }: {
         </motion.div>
       )}
 
-      <p className="text-[14px] leading-snug text-ink"><span className="text-ink-soft">Your choice: </span>{option.verdict}</p>
-      <p className="text-[14px] leading-snug text-ink-soft">{c.empiric.explain}</p>
-      <p className="text-[14px] leading-snug text-ink-soft">{c.duration.explain.replace(' TODO_VERIFY', '')}</p>
+      <p className="text-[14px] leading-snug text-ink"><span className="text-ink-soft">Your choice: </span><GlossText text={option.verdict} /></p>
+      <p className="text-[14px] leading-snug text-ink-soft"><GlossText text={c.empiric.explain} /></p>
+      <p className="text-[14px] leading-snug text-ink-soft"><GlossText text={c.duration.explain.replace(' TODO_VERIFY', '')} /></p>
       <p className="text-[11.5px] leading-snug text-ink-soft">{app.disclaimer}</p>
 
       <div className="mt-1 flex gap-2">

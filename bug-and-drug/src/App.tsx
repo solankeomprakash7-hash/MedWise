@@ -21,17 +21,23 @@ import { useApplyTheme } from './systems/theme';
 import { useNav, type TabId } from './store/nav';
 import { useHospital, hospitalIndex } from './store/hospital';
 import { useDaily, dayKey } from './store/daily';
+import { useProfile, trackOf, type Track } from './store/profile';
+import { PathScreen } from './path/PathScreen';
+import { ExamScreen } from './exam/ExamScreen';
+import { Onboarding } from './onboarding/Onboarding';
+import { GlossSheet } from './components/Gloss';
 
-const tabs: TabMeta[] = [
-  { id: 'map', label: 'Map' },
-  { id: 'cards', label: 'Cards' },
-  { id: 'missions', label: 'Missions' },
-  { id: 'hospital', label: 'Hospital' },
-  { id: 'theatre', label: 'Theatre' },
-];
+const LABELS: Record<TabId, string> = { path: 'Path', map: 'Map', cards: 'Cards', exam: 'Exam', missions: 'Missions', hospital: 'Hospital', theatre: 'Theatre' };
+/** Students learn by chapters and exams; interns and residents get cases, the hospital and the ward round. */
+const ORDER: Record<Track, TabId[]> = {
+  student: ['path', 'map', 'exam', 'cards', 'theatre'],
+  clinician: ['missions', 'hospital', 'map', 'cards', 'theatre'],
+};
 const LAUNCH_KEY = 'medwise-bd:launched';
 
 const screens: Record<TabId, () => JSX.Element> = {
+  path: PathScreen,
+  exam: ExamScreen,
   map: MapScreen,
   cards: CardsScreen,
   missions: MissionsScreen,
@@ -47,6 +53,11 @@ export default function App() {
   const [launching, setLaunching] = useState(() => { try { return !sessionStorage.getItem(LAUNCH_KEY); } catch { return true; } });
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [reviewOpen, setReviewOpen] = useState(false);
+  const role = useProfile((s) => s.role);
+  const track = trackOf(role);
+  const setOrder = useNav((s) => s.setOrder);
+  useEffect(() => { setOrder(ORDER[track]); }, [track, setOrder]);
+  const tabs: TabMeta[] = ORDER[track].map((id) => ({ id, label: LABELS[id] }));
 
   useEffect(() => { document.documentElement.classList.toggle('reduce-motion', reduced); }, [reduced]);
   useEffect(() => { document.documentElement.classList.toggle('low-power', low); }, [low]);
@@ -87,13 +98,17 @@ export default function App() {
               </motion.div>
             </AnimatePresence>
           </main>
-          <BottomNav tabs={tabs} active={tab} onChange={go} badges={{ hospital: reportDue ? 1 : 0, missions: dailyLeft ? 1 : 0 }} />
+          <BottomNav tabs={tabs} active={tab} onChange={go} badges={{ hospital: reportDue ? 1 : 0, missions: dailyLeft && track === 'clinician' ? 1 : 0, path: dailyLeft && track === 'student' ? 1 : 0 }} />
         </div>
 
         <SettingsSheet open={settingsOpen} onClose={() => setSettingsOpen(false)} onOpenReview={() => { setSettingsOpen(false); setReviewOpen(true); }} />
         <CardDetail />
         <UnlockDrop />
         <ReviewMode open={reviewOpen} onClose={() => setReviewOpen(false)} />
+        <GlossSheet />
+        <AnimatePresence>
+          {!launching && !role && <Onboarding onDone={(start) => go(start)} />}
+        </AnimatePresence>
 
         {launching && (
           <PetriLaunch onDone={() => { try { sessionStorage.setItem(LAUNCH_KEY, '1'); } catch { /* storage blocked */ } setLaunching(false); }} />

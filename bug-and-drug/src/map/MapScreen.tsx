@@ -9,6 +9,10 @@ import { useThemeMode } from '../systems/theme';
 import { sfx, haptic } from '../systems/feedback';
 import { useGame } from '../store/game';
 import { useSrs } from '../store/srs';
+import { useNav } from '../store/nav';
+import { usePath } from '../store/path';
+import { useTrack } from '../store/profile';
+import { TermButton } from '../components/Gloss';
 import { Pressable } from '../components/Pressable';
 import { RulerBar } from '../components/RulerBar';
 import { Segmented } from '../components/Segmented';
@@ -29,7 +33,9 @@ export function MapScreen() {
   const engine = useRef<WaveCanvas | null>(null);
   const timers = useRef<number[]>([]);
   const [size, setSize] = useState<{ w: number; h: number } | null>(null);
-  const [mode, setMode] = useState<Mode>('fire');
+  const track = useTrack();
+  const [mode, setMode] = useState<Mode>(() => (track === 'student' ? 'guess' : 'fire'));
+  const stepKey = useRef<string | null>(null);
   const [drugA, setDrugA] = useState<string | null>(null);
   const [drugB, setDrugB] = useState<string | null>(null);
   const [hitA, setHitA] = useState<Record<string, CoverKind>>({});
@@ -46,6 +52,13 @@ export function MapScreen() {
   const countWave = useGame((s) => s.countWave);
   const grade = useSrs((s) => s.grade);
 
+  useEffect(() => {
+    const p = useNav.getState().takeMapPreset();
+    if (!p) return;
+    setMode(p.mode);
+    setDrugA(p.drug);
+    stepKey.current = p.stepKey ?? null;
+  }, []);
   useEffect(() => {
     const el = stageRef.current!;
     const ro = new ResizeObserver(([e]) => setSize({ w: e.contentRect.width, h: e.contentRect.height }));
@@ -161,6 +174,7 @@ export function MapScreen() {
       }
       setVerdicts(v);
       setScore({ right, total: organisms.length });
+      if (stepKey.current) { usePath.getState().mark(stepKey.current); stepKey.current = null; }
       if (!reduced) for (const p of spots) if (v[p.id] === 'right') engine.current?.confetti(p.x, p.y);
       if (right / organisms.length >= 0.85) sfx.chime();
       haptic(right / organisms.length >= 0.85 ? 30 : 12);
@@ -248,8 +262,8 @@ export function MapScreen() {
         {areas.map((a) => (
           <div key={a.district.id} className="pointer-events-none absolute" style={{ left: a.cx - a.rx, top: a.cy - a.ry, width: a.rx * 2, height: a.ry * 2 }}>
             <div className="absolute inset-0 rounded-[40%]" style={{ background: `radial-gradient(closest-side, ${a.district.hue}2e 0%, ${a.district.hue}12 60%, ${a.district.hue}00 100%)` }} />
-            <span className="label absolute -top-1 left-1/2 -translate-x-1/2 whitespace-nowrap text-[9px]" style={{ color: a.district.hue }}>
-              {a.district.short}
+            <span className="label pointer-events-auto absolute -top-1 left-1/2 -translate-x-1/2 whitespace-nowrap text-[9px]" style={{ color: a.district.hue }}>
+              <TermButton id={a.district.id === 'nonferm' ? 'nonferm' : a.district.id === 'anaerobes' ? 'anaerobe' : a.district.id === 'atypicals' ? 'atypical' : a.district.id}>{a.district.short}</TermButton>
             </span>
           </div>
         ))}

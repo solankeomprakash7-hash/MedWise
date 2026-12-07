@@ -171,9 +171,9 @@ export const BugNode = memo(function BugNode({ org, x, y, view, stamp, onTap, sh
         <motion.span
           key={`m${stamp}`}
           className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1 -translate-x-1/2 whitespace-nowrap rounded-full bg-navy/90 px-1.5 py-0.5 font-mono text-[8.5px] text-white"
-          initial={{ opacity: 1 }}
-          animate={{ opacity: 0 }}
-          transition={{ delay: 2.6, duration: 0.5 }}
+          initial={{ opacity: 0, y: 4 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3 }}
         >
           <Typewriter text={s.mechanism} delay={150} />
         </motion.span>

@@ -9,6 +9,7 @@ import { useReducedMotion } from '../systems/motionPrefs';
 import { Pressable } from '../components/Pressable';
 import { BugCharacter } from '../components/BugCharacter';
 import { DrugToken } from '../components/AwareChip';
+import { GlossText } from '../components/Gloss';
 import { scenes } from './scenes';
 
 interface SceneMeta { id: string; title: string; kicker: string; captions: { t: number; text: string }[]; source: string; reviewed: boolean }
@@ -128,7 +129,7 @@ function Player({ meta }: { meta: SceneMeta }) {
           <AnimatePresence mode="wait" initial={false}>
             <motion.p key={cap} className="text-[16px] leading-snug text-ink"
               initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4, transition: { duration: 0.12 } }} transition={{ duration: 0.25 }}>
-              {meta.captions[cap].text}
+              <GlossText text={meta.captions[cap].text} />
             </motion.p>
           </AnimatePresence>
         </div>

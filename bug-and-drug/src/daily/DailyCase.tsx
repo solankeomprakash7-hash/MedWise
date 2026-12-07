@@ -11,9 +11,12 @@ import { Sheet } from '../components/Sheet';
 import { DrugToken } from '../components/AwareChip';
 import { ColonyFlame } from './ColonyFlame';
 import { shareCard } from '../share/shareCard';
+import { GlossText } from '../components/Gloss';
 
 interface Item { id: string; vignette: string; ask: string; options: string[]; answer: string; why: string; source: string; reviewed: boolean }
-const items = daily.items as Item[];
+export const dailyItems = daily.items as Item[];
+export const dailyById = Object.fromEntries(dailyItems.map((i) => [i.id, i])) as Record<string, Item>;
+const items = dailyItems;
 export function todaysItem(d = new Date()) {
   const n = Math.floor(new Date(`${dayKey(d)}T12:00:00`).getTime() / 86_400_000);
   return items[((n % items.length) + items.length) % items.length];
@@ -37,16 +40,16 @@ export function DailyCard() {
         <span className={`rounded-full px-3 py-1.5 text-[13px] ${today ? 'bg-line text-ink' : 'lit'}`}>{today ? 'Review' : 'Play'}</span>
       </Pressable>
       <Sheet open={open} onClose={() => setOpen(false)} label="Daily case" title="Daily case">
-        <DailyPlay onClose={() => setOpen(false)} />
+        <DailyPlay item={todaysItem()} streakDay onClose={() => setOpen(false)} />
       </Sheet>
     </>
   );
 }
 
-function DailyPlay({ onClose }: { onClose: () => void }) {
-  const it = todaysItem();
+/** One micro-case. streakDay: this is today's daily, so it records the streak. */
+export function DailyPlay({ item: it, streakDay = false, onClose, onAnswered }: { item: Item; streakDay?: boolean; onClose: () => void; onAnswered?: (right: boolean) => void }) {
   const st = useDaily();
-  const done = st.done[dayKey()];
+  const done = streakDay ? st.done[dayKey()] : undefined;
   const [pick, setPick] = useState<string | null>(done?.pick ?? null);
   const answered = pick != null;
   const right = pick === it.answer;
@@ -55,14 +58,15 @@ function DailyPlay({ onClose }: { onClose: () => void }) {
     if (answered) return;
     setPick(d);
     const ok = d === it.answer;
-    st.play(d, ok);
+    if (streakDay) st.play(d, ok);
+    onAnswered?.(ok);
     useGame.getState().unlock({ kind: 'drug', id: it.answer });
     if (ok) { sfx.chime(); haptic(30); } else haptic([10, 40, 10]);
   };
 
   return (
     <motion.div className="flex flex-col gap-3 px-5 pb-2" variants={groupVariants(stagger.base)} initial="hidden" animate="show">
-      <motion.p variants={itemVariants} className="text-[16px] leading-snug text-ink">{it.vignette}</motion.p>
+      <motion.p variants={itemVariants} className="text-[16px] leading-snug text-ink"><GlossText text={it.vignette} /></motion.p>
       <motion.p variants={itemVariants} className="label text-[10px] text-teal-ink">{it.ask}</motion.p>
       <motion.div variants={groupVariants(stagger.tight)} className="grid grid-cols-2 gap-2">
         {it.options.map((d) => {
@@ -85,7 +89,7 @@ function DailyPlay({ onClose }: { onClose: () => void }) {
         {answered && (
           <motion.div key="why" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={spring.default} className="flex flex-col gap-2">
             <p className={`text-[17px] ${right ? 'text-ok' : 'text-rose'}`}>{right ? 'Right. Narrow and effective.' : `Better: ${drugById[it.answer].name}.`}</p>
-            <p className="text-[14.5px] leading-snug text-ink">{it.why.replace(' TODO_VERIFY', '')}</p>
+            <p className="text-[14.5px] leading-snug text-ink"><GlossText text={it.why.replace(' TODO_VERIFY', '')} /></p>
             <p className="font-mono text-[10.5px] text-ink-soft">{it.source}</p>
             <div className="mt-1 flex gap-2">
               <Pressable

@@ -9,6 +9,8 @@ import { Pressable } from '../components/Pressable';
 import { Sheet } from '../components/Sheet';
 import { BugCharacter } from '../components/BugCharacter';
 import { DrugToken } from '../components/AwareChip';
+import { GlossText } from '../components/Gloss';
+import { hookById } from '../exam/content';
 
 type Answer = 'yes' | 'depends' | 'no';
 const SESSION = 10;
@@ -30,7 +32,7 @@ function buildDeck(due: string[], items: Record<string, unknown>, bugs: Record<s
 
 export function DrillEntry() {
   const items = useSrs((s) => s.items);
-  const dueCount = useMemo(() => Object.values(items).filter((v) => v.due <= Date.now()).length, [items]);
+  const dueCount = useMemo(() => Object.entries(items).filter(([k, v]) => !k.startsWith('mcq:') && v.due <= Date.now()).length, [items]);
   const known = Object.values(items).filter((v) => v.reps >= 2).length;
   const [open, setOpen] = useState(false);
   return (
@@ -55,9 +57,11 @@ export function DrillEntry() {
   );
 }
 
-function DrillSession({ onClose }: { onClose: () => void }) {
+/** A drill session. Pass pairs ("drug:bug") for a fixed deck, as a path chapter does. */
+export function DrillSession({ onClose, pairs, onFinish }: { onClose: () => void; pairs?: string[]; onFinish?: (right: number, total: number) => void }) {
   const grade = useSrs((s) => s.grade);
   const [deck] = useState(() => {
+    if (pairs) return pairs;
     const s = useSrs.getState(), g = useGame.getState();
     return buildDeck(s.due(), s.items, g.bugs, g.drugsSeen);
   });
@@ -71,7 +75,7 @@ function DrillSession({ onClose }: { onClose: () => void }) {
       <div className="flex flex-col items-center gap-3 px-5 pb-4 text-center">
         <p className="font-mono text-[44px] font-light text-ink tnum">{right}/{deck.length}</p>
         <p className="text-[15px] text-ink">Cards you missed come back sooner. The rest wait longer.</p>
-        <Pressable onClick={onClose} className="lit w-full rounded-full py-3 text-[15px] font-medium">Done</Pressable>
+        <Pressable onClick={() => { onFinish?.(right, deck.length); onClose(); }} className="lit w-full rounded-full py-3 text-[15px] font-medium">Done</Pressable>
       </div>
     );
   }
@@ -124,7 +128,8 @@ function DrillSession({ onClose }: { onClose: () => void }) {
           <p className={`text-[16px] ${ok ? 'text-ok' : 'text-rose'}`}>
             {ok ? 'Right.' : 'Not quite.'} {truth === 'yes' ? 'It covers.' : truth === 'depends' ? 'Depends on local susceptibility.' : c.kind === 'resistant' ? `Resistant${c.mechanism ? `: ${c.mechanism}` : ''}.` : 'Not covered.'}
           </p>
-          {c.note && <p className="text-[13.5px] leading-snug text-ink-soft">{c.note}</p>}
+          {c.note && <p className="text-[13.5px] leading-snug text-ink-soft"><GlossText text={c.note} /></p>}
+          {hookById[dId] && <p className="text-[13px] leading-snug text-teal-ink">Memory hook: {hookById[dId]}</p>}
           <Pressable onClick={next} className="lit w-full rounded-full py-3 text-[15px] font-medium">{i + 1 < deck.length ? 'Next' : 'Finish'}</Pressable>
         </motion.div>
       )}

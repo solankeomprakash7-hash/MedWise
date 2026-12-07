@@ -8,6 +8,7 @@ import { RulerBar } from './RulerBar';
 import { Segmented } from './Segmented';
 import { Sheet } from './Sheet';
 import app from '../data/app.json';
+import { useProfile, type Role } from '../store/profile';
 
 /** Settings and About, in a frosted sheet. Hidden: tap the version 7 times for Review Mode. */
 export function SettingsSheet({ open, onClose, onOpenReview }: { open: boolean; onClose: () => void; onOpenReview: () => void }) {
@@ -20,9 +21,14 @@ export function SettingsSheet({ open, onClose, onOpenReview }: { open: boolean; 
 
 function SheetBody({ onOpenReview }: { onOpenReview: () => void }) {
   const s = useSettings();
+  const role = useProfile((p) => p.role);
+  const setRole = useProfile((p) => p.setRole);
   const powerNote = s.power === 'auto' ? (s.autoLowPower ? 'Auto chose Saver for this phone.' : 'Auto chose Full for this phone.') : 'Saver halves particles, drops blur.';
   return (
     <motion.div className="px-5 pt-1 pb-6" variants={groupVariants(stagger.base, 0.08)} initial="hidden" animate="show">
+      <Row title="I am" note={role === 'intern' || role === 'resident' ? 'Clinical tabs: missions, ward round.' : 'Learning tabs: path and exam.'}>
+        <Segmented<Role> id="role" small value={role ?? 'student'} onChange={setRole} options={[['student', 'MBBS'], ['final', 'Final'], ['intern', 'Intern'], ['resident', 'Resident']]} />
+      </Row>
       <Row title="Theme" note="System follows your phone.">
         <Segmented<ThemePref> id="theme" small value={s.theme} onChange={s.setTheme} options={[['system', 'Auto'], ['light', 'Light'], ['dark', 'Dark']]} />
       </Row>

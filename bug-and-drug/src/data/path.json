@@ -1,0 +1,67 @@
+{
+  "_about": "Learning path in syllabus order for MBBS students. Each step: cards (meet bugs/drugs), theatre, guess (map Guess-first with a drug), drill (drug:bug pairs), quiz (mcq chapter), daily (daily case id), mission (case id).",
+  "chapters": [
+    { "id": "gram", "title": "Purple or pink?", "line": "The Gram stain sorts every bug you'll meet.", "steps": [
+      { "kind": "cards", "label": "Meet four bugs", "bugs": ["mssa", "spyo", "ecoli", "kpn"] },
+      { "kind": "quiz", "label": "4 exam questions", "chapter": "gram" },
+      { "kind": "drill", "label": "Quick pairs", "pairs": ["amox:spyo", "amox:ecoli", "clox:mssa", "pen:mpn", "cro:kpn"] }
+    ] },
+    { "id": "gpc", "title": "Staph and Strep", "line": "Clusters, chains and the MRSA problem.", "steps": [
+      { "kind": "cards", "label": "Meet the cocci", "bugs": ["mssa", "mrsa", "cons", "spyo", "spneu", "efae"] },
+      { "kind": "guess", "label": "Guess cloxacillin's reach", "drug": "clox" },
+      { "kind": "quiz", "label": "5 exam questions", "chapter": "gpc" },
+      { "kind": "daily", "label": "Case: red shin", "id": "d-cellulitis" }
+    ] },
+    { "id": "betalactam", "title": "How β-lactams kill", "line": "Jam the wall builders and the cell bursts.", "steps": [
+      { "kind": "theatre", "label": "Watch the wall burst", "id": "pbp" },
+      { "kind": "guess", "label": "Guess amoxicillin's reach", "drug": "amox" },
+      { "kind": "quiz", "label": "4 exam questions", "chapter": "betalactam" },
+      { "kind": "daily", "label": "Case: sore throat", "id": "d-pharyngitis" }
+    ] },
+    { "id": "betalactamase", "title": "The enzymes fight back", "line": "β-lactamases, ESBL, AmpC and the decoys.", "steps": [
+      { "kind": "theatre", "label": "Watch the decoy", "id": "betalactamase" },
+      { "kind": "guess", "label": "Guess amox-clav's reach", "drug": "amc" },
+      { "kind": "quiz", "label": "4 exam questions", "chapter": "betalactamase" },
+      { "kind": "daily", "label": "Case: ESBL urosepsis", "id": "d-esbl" }
+    ] },
+    { "id": "gramneg", "title": "Gut Gram-negatives", "line": "UTI, typhoid and the drugs that reach them.", "steps": [
+      { "kind": "cards", "label": "Meet the rods", "bugs": ["ecoli", "esbl", "kpn", "entb", "prot", "typh"] },
+      { "kind": "guess", "label": "Guess ceftriaxone's reach", "drug": "cro" },
+      { "kind": "quiz", "label": "6 exam questions", "chapter": "gramneg" },
+      { "kind": "daily", "label": "Case: burning urine", "id": "d-cystitis" },
+      { "kind": "daily", "label": "Case: eight-day fever", "id": "d-typhoid" }
+    ] },
+    { "id": "nonferm", "title": "Pseudomonas and friends", "line": "Hospital survivors with locked doors and pumps.", "steps": [
+      { "kind": "theatre", "label": "Watch the door close", "id": "porin" },
+      { "kind": "theatre", "label": "Watch the pump", "id": "efflux" },
+      { "kind": "guess", "label": "Guess pip-taz's reach", "drug": "tzp" },
+      { "kind": "quiz", "label": "4 exam questions", "chapter": "nonferm" }
+    ] },
+    { "id": "anaerobes", "title": "Anaerobes and C. diff", "line": "Below the diaphragm, and the cost of broad drugs.", "steps": [
+      { "kind": "cards", "label": "Meet the anaerobes", "bugs": ["bfra", "cdif", "oran"] },
+      { "kind": "guess", "label": "Guess metronidazole's reach", "drug": "mtz" },
+      { "kind": "quiz", "label": "4 exam questions", "chapter": "anaerobes" },
+      { "kind": "daily", "label": "Case: double cover?", "id": "d-anaerobe" },
+      { "kind": "daily", "label": "Case: diarrhoea on pip-taz", "id": "d-cdiff" }
+    ] },
+    { "id": "atypicals", "title": "Atypicals and tropical fevers", "line": "Scrub typhus, leptospirosis and wall-less bugs.", "steps": [
+      { "kind": "cards", "label": "Meet the hiders", "bugs": ["mpn", "leg", "ori", "lep", "lis"] },
+      { "kind": "guess", "label": "Guess doxycycline's reach", "drug": "dox" },
+      { "kind": "quiz", "label": "5 exam questions", "chapter": "atypicals" },
+      { "kind": "daily", "label": "Case: eschar", "id": "d-scrub" },
+      { "kind": "daily", "label": "Case: after the flood", "id": "d-lepto" }
+    ] },
+    { "id": "lastline", "title": "Last line: MRSA, VRE, CRE", "line": "Reserve drugs and why we guard them.", "steps": [
+      { "kind": "theatre", "label": "Watch vancomycin slip", "id": "vanco" },
+      { "kind": "theatre", "label": "Watch KPC vs NDM", "id": "carbapenemase" },
+      { "kind": "guess", "label": "Guess vancomycin's reach", "drug": "van" },
+      { "kind": "quiz", "label": "5 exam questions", "chapter": "lastline" },
+      { "kind": "daily", "label": "Case: dialysis fever", "id": "d-mrsa" }
+    ] },
+    { "id": "stewardship", "title": "Be the steward", "line": "Narrowest drug, shortest time: your first full case.", "steps": [
+      { "kind": "quiz", "label": "4 exam questions", "chapter": "stewardship" },
+      { "kind": "mission", "label": "Full case: fever after the harvest", "id": "scrub" },
+      { "kind": "mission", "label": "Full case: rigors and flank pain", "id": "urosepsis" }
+    ] }
+  ]
+}
