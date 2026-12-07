@@ -19,6 +19,8 @@ import { runAutoPowerCheck } from './systems/perf';
 import { IntroContext } from './systems/introContext';
 import { useApplyTheme } from './systems/theme';
 import { useNav, type TabId } from './store/nav';
+import { useHospital, hospitalIndex } from './store/hospital';
+import { useDaily, dayKey } from './store/daily';
 
 const tabs: TabMeta[] = [
   { id: 'map', label: 'Map' },
@@ -54,13 +56,16 @@ export default function App() {
     return () => window.clearTimeout(id);
   }, [launching]);
 
+  const hot = useHospital((s) => hospitalIndex(s.prev) > 0.33);
+  const reportDue = useHospital((s) => s.reportDue);
+  const dailyLeft = useDaily((s) => !s.done[dayKey()]);
   const slide = reduced ? 0 : 28;
   const Screen = screens[tab];
 
   return (
     <MotionConfig reducedMotion={reduced ? 'always' : 'never'}>
       <IntroContext.Provider value={launching}>
-        <Aurora mood={tab} />
+        <Aurora mood={tab === 'hospital' && hot ? 'hospitalHot' : tab} />
         <div className="relative z-10 flex h-full flex-col overflow-hidden">
           <TopBar onSettings={() => setSettingsOpen(true)} />
           <main className="relative min-h-0 flex-1">
@@ -82,7 +87,7 @@ export default function App() {
               </motion.div>
             </AnimatePresence>
           </main>
-          <BottomNav tabs={tabs} active={tab} onChange={go} />
+          <BottomNav tabs={tabs} active={tab} onChange={go} badges={{ hospital: reportDue ? 1 : 0, missions: dailyLeft ? 1 : 0 }} />
         </div>
 
         <SettingsSheet open={settingsOpen} onClose={() => setSettingsOpen(false)} onOpenReview={() => { setSettingsOpen(false); setReviewOpen(true); }} />

@@ -19,12 +19,17 @@ interface HospitalState {
   snapshot: Prev; // last antibiogram
   missionsSinceReport: number;
   reportDue: boolean;
+  week: number;
   log: MissionLog[];
   /** Apply one finished mission: drug-days push resistance up, good stewardship lets it settle. */
   applyMission: (m: { caseId: string; dept: Dept; score: number; drugDays: Record<string, number> }) => void;
   takeReport: () => { before: Prev; after: Prev };
   reset: () => void;
 }
+
+export const hospitalMeta = hospital as unknown as { departments: { id: Dept; name: string; line: string }[]; phenotypes: { id: string; name: string; drug: string; org: string }[]; source: string };
+/** Hospital-wide mean resistance index. */
+export const hospitalIndex = (p: Prev) => depts.reduce((a, d) => a + deptIndex(p, d), 0) / depts.length;
 
 /** Resistance index of a department, 0–1 (mean prevalence relative to the ICU-like ceiling). */
 export function deptIndex(p: Prev, d: Dept) {
@@ -39,6 +44,7 @@ export const useHospital = create<HospitalState>()(
       snapshot: clone(H.baseline),
       missionsSinceReport: 0,
       reportDue: false,
+      week: 1,
       log: [],
       applyMission: ({ caseId, dept, score, drugDays }) => {
         const s = H.settings;
@@ -73,10 +79,10 @@ export const useHospital = create<HospitalState>()(
       takeReport: () => {
         const before = get().snapshot;
         const after = get().prev;
-        set({ snapshot: clone(after), missionsSinceReport: 0, reportDue: false });
+        set({ snapshot: clone(after), missionsSinceReport: 0, reportDue: false, week: get().week + 1 });
         return { before, after };
       },
-      reset: () => set({ prev: clone(H.baseline), snapshot: clone(H.baseline), missionsSinceReport: 0, reportDue: false, log: [] }),
+      reset: () => set({ prev: clone(H.baseline), snapshot: clone(H.baseline), missionsSinceReport: 0, reportDue: false, week: 1, log: [] }),
     }),
     { name: 'medwise-bd:hospital', version: 1 },
   ),
