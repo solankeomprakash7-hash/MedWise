@@ -1,0 +1,41 @@
+{
+  "_about": "Evolving Hospital: a teaching model, not real surveillance data. prevalence is the share of isolates with each resistance phenotype in each department at the start. pressure is how much one day of a drug pushes each phenotype up. Access drugs and good stewardship let it drift back down.",
+  "source": "Illustrative teaching model, shaped on ICMR-AMRSN Annual Report 2023 trends",
+  "reviewed": false,
+  "departments": [
+    { "id": "casualty", "name": "Casualty", "line": "Community bugs walk in here." },
+    { "id": "ward", "name": "Ward", "line": "Days of antibiotics select survivors." },
+    { "id": "icu", "name": "ICU", "line": "Where resistance concentrates." }
+  ],
+  "phenotypes": [
+    { "id": "esbl", "name": "ESBL E. coli", "drug": "Ceftriaxone", "org": "esbl" },
+    { "id": "cre", "name": "Carbapenem-resistant Klebsiella", "drug": "Meropenem", "org": "cre" },
+    { "id": "mrsa", "name": "MRSA", "drug": "Cloxacillin", "org": "mrsa" },
+    { "id": "vre", "name": "VRE", "drug": "Vancomycin", "org": "vre" },
+    { "id": "crab", "name": "Carbapenem-resistant Acinetobacter", "drug": "Meropenem", "org": "acin" },
+    { "id": "pseudoR", "name": "Carbapenem-resistant Pseudomonas", "drug": "Meropenem", "org": "pae" },
+    { "id": "cdiff", "name": "C. difficile", "drug": "Any broad drug", "org": "cdif" }
+  ],
+  "baseline": {
+    "casualty": { "esbl": 0.45, "cre": 0.1, "mrsa": 0.25, "vre": 0.03, "crab": 0.05, "pseudoR": 0.1, "cdiff": 0.02 },
+    "ward": { "esbl": 0.55, "cre": 0.2, "mrsa": 0.35, "vre": 0.06, "crab": 0.25, "pseudoR": 0.25, "cdiff": 0.04 },
+    "icu": { "esbl": 0.7, "cre": 0.45, "mrsa": 0.45, "vre": 0.12, "crab": 0.7, "pseudoR": 0.4, "cdiff": 0.06 }
+  },
+  "pressure": {
+    "cro": { "esbl": 0.03, "cdiff": 0.02, "mrsa": 0.01 },
+    "caz": { "esbl": 0.02, "cdiff": 0.01 },
+    "fep": { "esbl": 0.02, "cdiff": 0.01 },
+    "tzp": { "esbl": 0.01, "pseudoR": 0.01, "cdiff": 0.015, "vre": 0.01 },
+    "mem": { "cre": 0.04, "crab": 0.03, "pseudoR": 0.03, "cdiff": 0.015 },
+    "etp": { "cre": 0.02, "cdiff": 0.01 },
+    "cip": { "esbl": 0.02, "mrsa": 0.02, "cdiff": 0.015, "pseudoR": 0.01 },
+    "lvx": { "esbl": 0.02, "mrsa": 0.02, "cdiff": 0.015 },
+    "azm": { "mrsa": 0.005 },
+    "van": { "vre": 0.03 },
+    "cli": { "cdiff": 0.04 },
+    "col": { "crab": 0.01, "cre": 0.01 },
+    "cza": { "cre": 0.02 },
+    "lzd": { "vre": 0.005 }
+  },
+  "settings": { "scale": 0.25, "spill": 0.25, "recovery": 0.08, "floor": 0.6, "goodScore": 70, "accessRelief": 0.004, "missionsPerWeek": 3 }
+}

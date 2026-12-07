@@ -1,0 +1,1986 @@
+{
+  "_about": "Casualty Missions. variants are the possible culture results; when a variant has ecology, the Evolving Hospital's resistance in that department decides which one the player meets. decision options: regimen 'same' means keep the empiric regimen. points feed the Stewardship Score.",
+  "cases": [
+    {
+      "id": "scrub",
+      "title": "Fever after the harvest",
+      "syndrome": "Acute febrile illness with eschar",
+      "department": "casualty",
+      "patient": {
+        "name": "Ganesh",
+        "age": 34,
+        "sex": "M",
+        "place": "Satara",
+        "job": "Farm labourer"
+      },
+      "history": [
+        "Fever and headache for 7 days, now breathless.",
+        "Works in the sugarcane fields; no better on paracetamol."
+      ],
+      "vitals": {
+        "temp": 39.4,
+        "hr": 112,
+        "sbp": 104,
+        "dbp": 66,
+        "rr": 24,
+        "spo2": 93,
+        "lactate": 2.4
+      },
+      "exam": [
+        "A painless black eschar in the left groin",
+        "Bilateral basal crackles"
+      ],
+      "labs": [
+        {
+          "k": "Platelets",
+          "v": "62,000",
+          "flag": "low"
+        },
+        {
+          "k": "AST / ALT",
+          "v": "188 / 146",
+          "flag": "high"
+        },
+        {
+          "k": "Creatinine",
+          "v": "1.3",
+          "flag": null
+        }
+      ],
+      "tray": [
+        "dox",
+        "azm",
+        "cro",
+        "tzp",
+        "mem",
+        "cip",
+        "amox",
+        "van"
+      ],
+      "cultures": "Blood culture and scrub typhus IgM ELISA",
+      "empiric": {
+        "ideal": [
+          [
+            "dox"
+          ],
+          [
+            "azm"
+          ]
+        ],
+        "needsAtypical": false,
+        "explain": "An eschar in a field worker means scrub typhus: doxycycline is the drug of choice."
+      },
+      "variants": [
+        {
+          "id": "base",
+          "ecology": null,
+          "culprit": "ori",
+          "resultKind": "serology",
+          "resultLine": "Scrub typhus IgM ELISA positive. Blood culture: no growth.",
+          "discs": {},
+          "targets": [
+            {
+              "label": "Orientia tsutsugamushi",
+              "drugs": [
+                "dox",
+                "azm"
+              ]
+            }
+          ],
+          "decision": [
+            {
+              "kind": "deescalate",
+              "label": "Doxycycline alone, by mouth",
+              "regimen": [
+                "dox"
+              ],
+              "route": "PO",
+              "points": 20,
+              "verdict": "Right drug, narrowest, oral: textbook scrub typhus care.",
+              "best": true,
+              "fails": false,
+              "ivToOral": true
+            },
+            {
+              "kind": "continue",
+              "label": "Keep what you started",
+              "regimen": "same",
+              "route": "IV",
+              "points": 0,
+              "verdict": "Continuing works, but it keeps broader cover than the result needs.",
+              "best": false,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "escalate",
+              "label": "Escalate to meropenem",
+              "regimen": [
+                "mem"
+              ],
+              "route": "IV",
+              "points": -10,
+              "verdict": "Meropenem cannot reach Orientia inside cells. The fever keeps going.",
+              "best": false,
+              "fails": true,
+              "ivToOral": false
+            },
+            {
+              "kind": "stop",
+              "label": "Stop: the fever has settled",
+              "regimen": [],
+              "route": "-",
+              "points": -15,
+              "verdict": "Stopping at 48 hours invites relapse.",
+              "best": false,
+              "fails": true,
+              "ivToOral": false
+            }
+          ]
+        }
+      ],
+      "duration": {
+        "options": [
+          3,
+          5,
+          7,
+          14
+        ],
+        "best": 7,
+        "acceptable": [
+          5
+        ],
+        "explain": "Doxycycline for 7 days. The fever usually settles within 48 hours.",
+        "source": "ICMR Treatment Guidelines 2022; ICMR-DHR guidelines for scrub typhus",
+        "reviewed": false
+      },
+      "outcome": {
+        "good": "Afebrile in 36 hours. Home on day 4 with oral doxycycline.",
+        "poor": "Still febrile at 72 hours, with rising oxygen needs."
+      },
+      "source": "ICMR Treatment Guidelines for Antimicrobial Use 2022",
+      "reviewed": false
+    },
+    {
+      "id": "lepto",
+      "title": "Monsoon fever with jaundice",
+      "syndrome": "Severe leptospirosis (Weil disease)",
+      "department": "casualty",
+      "patient": {
+        "name": "Sunil",
+        "age": 42,
+        "sex": "M",
+        "place": "Mumbai",
+        "job": "Sanitation worker"
+      },
+      "history": [
+        "Fever, severe calf pain and red eyes for 5 days.",
+        "Waded through floodwater last week; passing little urine."
+      ],
+      "vitals": {
+        "temp": 38.9,
+        "hr": 118,
+        "sbp": 96,
+        "dbp": 60,
+        "rr": 26,
+        "spo2": 94,
+        "lactate": 3.0
+      },
+      "exam": [
+        "Conjunctival suffusion and icterus",
+        "Marked calf tenderness"
+      ],
+      "labs": [
+        {
+          "k": "Bilirubin",
+          "v": "8.4",
+          "flag": "high"
+        },
+        {
+          "k": "Creatinine",
+          "v": "3.1",
+          "flag": "high"
+        },
+        {
+          "k": "Platelets",
+          "v": "48,000",
+          "flag": "low"
+        }
+      ],
+      "tray": [
+        "cro",
+        "pen",
+        "dox",
+        "azm",
+        "tzp",
+        "mem",
+        "cip",
+        "amk"
+      ],
+      "cultures": "Blood culture, leptospira IgM and scrub typhus IgM",
+      "empiric": {
+        "ideal": [
+          [
+            "cro",
+            "dox"
+          ],
+          [
+            "pen",
+            "dox"
+          ],
+          [
+            "cro"
+          ],
+          [
+            "pen"
+          ]
+        ],
+        "needsAtypical": false,
+        "explain": "Monsoon fever with jaundice and AKI: ceftriaxone, plus doxycycline until scrub typhus is excluded."
+      },
+      "variants": [
+        {
+          "id": "base",
+          "ecology": null,
+          "culprit": "lep",
+          "resultKind": "serology",
+          "resultLine": "Leptospira IgM positive. Scrub IgM negative. Blood culture: no growth.",
+          "discs": {},
+          "targets": [
+            {
+              "label": "Leptospira",
+              "drugs": [
+                "cro",
+                "pen",
+                "dox",
+                "azm",
+                "amox",
+                "amp"
+              ]
+            }
+          ],
+          "decision": [
+            {
+              "kind": "deescalate",
+              "label": "Ceftriaxone alone: scrub is excluded",
+              "regimen": [
+                "cro"
+              ],
+              "route": "IV",
+              "points": 20,
+              "verdict": "One drug for one proven bug.",
+              "best": true,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "continue",
+              "label": "Keep what you started",
+              "regimen": "same",
+              "route": "IV",
+              "points": 0,
+              "verdict": "Continuing works, but it keeps broader cover than the result needs.",
+              "best": false,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "escalate",
+              "label": "Add meropenem for the sepsis",
+              "regimen": [
+                "mem"
+              ],
+              "route": "IV",
+              "points": -10,
+              "verdict": "The bug is already covered. Meropenem adds only resistance pressure.",
+              "best": false,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "stop",
+              "label": "Stop: serology explains it",
+              "regimen": [],
+              "route": "-",
+              "points": -15,
+              "verdict": "Severe leptospirosis still needs a full course.",
+              "best": false,
+              "fails": true,
+              "ivToOral": false
+            }
+          ]
+        }
+      ],
+      "duration": {
+        "options": [
+          3,
+          5,
+          7,
+          14
+        ],
+        "best": 7,
+        "acceptable": [
+          5
+        ],
+        "explain": "7 days of IV penicillin or ceftriaxone for severe disease.",
+        "source": "ICMR Treatment Guidelines 2022; WHO leptospirosis guidance 2003",
+        "reviewed": false
+      },
+      "outcome": {
+        "good": "Urine output returns on day 2; creatinine falls by day 5.",
+        "poor": "Oliguria worsens; dialysis is needed."
+      },
+      "source": "ICMR Treatment Guidelines for Antimicrobial Use 2022",
+      "reviewed": false
+    },
+    {
+      "id": "typhoid",
+      "title": "Eight days of stepladder fever",
+      "syndrome": "Enteric fever",
+      "department": "casualty",
+      "patient": {
+        "name": "Priya",
+        "age": 19,
+        "sex": "F",
+        "place": "Pune",
+        "job": "Hostel student"
+      },
+      "history": [
+        "Fever rising each day for 8 days, with headache.",
+        "Took ciprofloxacin from a chemist for 3 days; no better."
+      ],
+      "vitals": {
+        "temp": 39.6,
+        "hr": 88,
+        "sbp": 108,
+        "dbp": 70,
+        "rr": 20,
+        "spo2": 98,
+        "lactate": 1.6
+      },
+      "exam": [
+        "Coated tongue, soft tender hepatosplenomegaly"
+      ],
+      "labs": [
+        {
+          "k": "WBC",
+          "v": "3,900",
+          "flag": "low"
+        },
+        {
+          "k": "Platelets",
+          "v": "1.1 lakh",
+          "flag": null
+        },
+        {
+          "k": "AST",
+          "v": "92",
+          "flag": "high"
+        }
+      ],
+      "tray": [
+        "cro",
+        "azm",
+        "cip",
+        "cfz",
+        "tzp",
+        "mem",
+        "dox",
+        "gen"
+      ],
+      "cultures": "Blood culture",
+      "empiric": {
+        "ideal": [
+          [
+            "cro"
+          ],
+          [
+            "azm"
+          ]
+        ],
+        "needsAtypical": false,
+        "explain": "Ceftriaxone if toxic, oral azithromycin if not. Indian Typhi is quinolone-resistant."
+      },
+      "variants": [
+        {
+          "id": "base",
+          "ecology": null,
+          "culprit": "typh",
+          "resultKind": "culture",
+          "resultLine": "Blood culture: Salmonella Typhi.",
+          "discs": {
+            "cro": "S",
+            "azm": "S",
+            "cip": "R",
+            "amp": "S",
+            "sxt": "S",
+            "mem": "S"
+          },
+          "targets": [
+            {
+              "label": "Salmonella Typhi",
+              "drugs": [
+                "cro",
+                "azm",
+                "mem"
+              ]
+            }
+          ],
+          "decision": [
+            {
+              "kind": "deescalate",
+              "label": "Oral azithromycin once afebrile",
+              "regimen": [
+                "azm"
+              ],
+              "route": "PO",
+              "points": 20,
+              "verdict": "Sensitive, oral and Watch-sparing for the rest of the course.",
+              "best": true,
+              "fails": false,
+              "ivToOral": true
+            },
+            {
+              "kind": "continue",
+              "label": "Keep what you started",
+              "regimen": "same",
+              "route": "IV",
+              "points": 0,
+              "verdict": "Continuing works, but it keeps broader cover than the result needs.",
+              "best": false,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "escalate",
+              "label": "Add meropenem: still febrile",
+              "regimen": [
+                "mem"
+              ],
+              "route": "IV",
+              "points": -10,
+              "verdict": "Typhoid fever takes 4 to 6 days to settle on the right drug.",
+              "best": false,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "stop",
+              "label": "Stop: she feels better",
+              "regimen": [],
+              "route": "-",
+              "points": -15,
+              "verdict": "Short courses relapse.",
+              "best": false,
+              "fails": true,
+              "ivToOral": false
+            }
+          ]
+        }
+      ],
+      "duration": {
+        "options": [
+          5,
+          7,
+          10,
+          14
+        ],
+        "best": 14,
+        "acceptable": [
+          10
+        ],
+        "explain": "10 to 14 days in total, counting the oral step-down. TODO_VERIFY",
+        "source": "ICMR Treatment Guidelines 2022 (enteric fever). TODO_VERIFY",
+        "reviewed": false
+      },
+      "outcome": {
+        "good": "Afebrile on day 5, home on oral azithromycin.",
+        "poor": "Fever persists; she returns with abdominal pain."
+      },
+      "source": "ICMR Treatment Guidelines for Antimicrobial Use 2022",
+      "reviewed": false
+    },
+    {
+      "id": "melioid",
+      "title": "Diabetic farmer with pneumonia",
+      "syndrome": "Melioidosis",
+      "department": "ward",
+      "patient": {
+        "name": "Raju",
+        "age": 52,
+        "sex": "M",
+        "place": "Udupi",
+        "job": "Paddy farmer"
+      },
+      "history": [
+        "Fever and cough for 3 weeks, with weight loss.",
+        "Poorly controlled diabetes; works in flooded paddy fields."
+      ],
+      "vitals": {
+        "temp": 38.8,
+        "hr": 116,
+        "sbp": 98,
+        "dbp": 62,
+        "rr": 26,
+        "spo2": 92,
+        "lactate": 2.6
+      },
+      "exam": [
+        "Crackles over the right upper zone",
+        "Small pustules on the shin"
+      ],
+      "labs": [
+        {
+          "k": "Glucose",
+          "v": "412",
+          "flag": "high"
+        },
+        {
+          "k": "WBC",
+          "v": "16,800",
+          "flag": "high"
+        },
+        {
+          "k": "CRP",
+          "v": "210",
+          "flag": "high"
+        }
+      ],
+      "tray": [
+        "caz",
+        "mem",
+        "cro",
+        "tzp",
+        "amk",
+        "sxt",
+        "dox",
+        "cip",
+        "col"
+      ],
+      "cultures": "Blood culture and pus swab",
+      "empiric": {
+        "ideal": [
+          [
+            "caz"
+          ]
+        ],
+        "needsAtypical": false,
+        "explain": "Diabetes, paddy fields and monsoon: think melioidosis and start ceftazidime."
+      },
+      "variants": [
+        {
+          "id": "base",
+          "ecology": null,
+          "culprit": "bps",
+          "resultKind": "culture",
+          "resultLine": "Blood culture: Burkholderia pseudomallei (gentamicin and colistin resistant).",
+          "discs": {
+            "caz": "S",
+            "mem": "S",
+            "sxt": "S",
+            "amc": "S",
+            "gen": "R",
+            "col": "R"
+          },
+          "targets": [
+            {
+              "label": "B. pseudomallei",
+              "drugs": [
+                "caz",
+                "mem"
+              ]
+            }
+          ],
+          "decision": [
+            {
+              "kind": "deescalate",
+              "label": "Ceftazidime for the intensive phase",
+              "regimen": [
+                "caz"
+              ],
+              "route": "IV",
+              "points": 20,
+              "verdict": "Ceftazidime is the standard intensive-phase drug if he is not in shock.",
+              "best": true,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "continue",
+              "label": "Keep what you started",
+              "regimen": "same",
+              "route": "IV",
+              "points": 0,
+              "verdict": "Continuing works, but it keeps broader cover than the result needs.",
+              "best": false,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "escalate",
+              "label": "Add colistin",
+              "regimen": [
+                "col"
+              ],
+              "route": "IV",
+              "points": -10,
+              "verdict": "B. pseudomallei is intrinsically colistin-resistant.",
+              "best": false,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "stop",
+              "label": "Oral cotrimoxazole now",
+              "regimen": [
+                "sxt"
+              ],
+              "route": "PO",
+              "points": -10,
+              "verdict": "Too early: the intensive phase is IV, then cotrimoxazole for 12 weeks.",
+              "best": false,
+              "fails": true,
+              "ivToOral": false
+            }
+          ]
+        }
+      ],
+      "duration": {
+        "options": [
+          7,
+          10,
+          14,
+          28
+        ],
+        "best": 14,
+        "acceptable": [
+          10
+        ],
+        "explain": "At least 10 to 14 days IV, then 12 weeks of cotrimoxazole eradication.",
+        "source": "ICMR Treatment Guidelines 2022; Darwin melioidosis guideline 2020",
+        "reviewed": false
+      },
+      "outcome": {
+        "good": "Fever settles slowly over a week; home on cotrimoxazole eradication.",
+        "poor": "Septic shock develops; he goes to the ICU."
+      },
+      "source": "ICMR Treatment Guidelines for Antimicrobial Use 2022",
+      "reviewed": false
+    },
+    {
+      "id": "urosepsis",
+      "title": "Rigors and flank pain",
+      "syndrome": "Urosepsis (pyelonephritis)",
+      "department": "casualty",
+      "patient": {
+        "name": "Shanta",
+        "age": 66,
+        "sex": "F",
+        "place": "Nashik",
+        "job": "Retired teacher"
+      },
+      "history": [
+        "Burning urine for 3 days, now rigors and right flank pain.",
+        "Diabetic; had an antibiotic course for a UTI two months ago."
+      ],
+      "vitals": {
+        "temp": 39.2,
+        "hr": 122,
+        "sbp": 88,
+        "dbp": 54,
+        "rr": 24,
+        "spo2": 96,
+        "lactate": 3.1
+      },
+      "exam": [
+        "Right renal angle tenderness",
+        "BP rises to 104/66 after one litre of fluid"
+      ],
+      "labs": [
+        {
+          "k": "Urine",
+          "v": "Pus cells, nitrite +",
+          "flag": "high"
+        },
+        {
+          "k": "Creatinine",
+          "v": "1.6",
+          "flag": "high"
+        },
+        {
+          "k": "Lactate",
+          "v": "3.1",
+          "flag": "high"
+        }
+      ],
+      "tray": [
+        "cro",
+        "tzp",
+        "mem",
+        "etp",
+        "amk",
+        "cip",
+        "nit",
+        "col",
+        "van"
+      ],
+      "cultures": "Blood and urine cultures",
+      "empiric": {
+        "ideal": [
+          [
+            "etp"
+          ]
+        ],
+        "needsAtypical": false,
+        "explain": "Sepsis plus recent antibiotics means ESBL risk: ertapenem covers it without anti-pseudomonal breadth."
+      },
+      "variants": [
+        {
+          "id": "esbl",
+          "ecology": {
+            "phenotype": "esbl",
+            "when": "resistant"
+          },
+          "culprit": "esbl",
+          "resultKind": "culture",
+          "resultLine": "Blood and urine: E. coli, ESBL-producing.",
+          "discs": {
+            "cro": "R",
+            "cip": "R",
+            "etp": "S",
+            "mem": "S",
+            "amk": "S",
+            "nit": "S"
+          },
+          "targets": [
+            {
+              "label": "E. coli, ESBL",
+              "drugs": [
+                "mem",
+                "etp",
+                "amk",
+                "tzp",
+                "col",
+                "cza"
+              ]
+            }
+          ],
+          "decision": [
+            {
+              "kind": "deescalate",
+              "label": "Ertapenem once daily",
+              "regimen": [
+                "etp"
+              ],
+              "route": "IV",
+              "points": 20,
+              "verdict": "The narrowest reliable drug for ESBL, and once-daily.",
+              "best": true,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "continue",
+              "label": "Keep what you started",
+              "regimen": "same",
+              "route": "IV",
+              "points": 0,
+              "verdict": "Continuing works, but it keeps broader cover than the result needs.",
+              "best": false,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "escalate",
+              "label": "Add colistin",
+              "regimen": [
+                "col"
+              ],
+              "route": "IV",
+              "points": -10,
+              "verdict": "A Reserve drug for a bug a Watch drug already kills.",
+              "best": false,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "stop",
+              "label": "Oral nitrofurantoin to finish",
+              "regimen": [
+                "nit"
+              ],
+              "route": "PO",
+              "points": -10,
+              "verdict": "Nitrofurantoin never reaches the kidney or the blood.",
+              "best": false,
+              "fails": true,
+              "ivToOral": false
+            }
+          ]
+        },
+        {
+          "id": "sensitive",
+          "ecology": {
+            "phenotype": "esbl",
+            "when": "susceptible"
+          },
+          "culprit": "ecoli",
+          "resultKind": "culture",
+          "resultLine": "Blood and urine: E. coli, ceftriaxone-sensitive.",
+          "discs": {
+            "cro": "S",
+            "cip": "R",
+            "etp": "S",
+            "mem": "S",
+            "amk": "S",
+            "nit": "S"
+          },
+          "targets": [
+            {
+              "label": "E. coli",
+              "drugs": [
+                "cro",
+                "mem",
+                "etp",
+                "amk",
+                "tzp",
+                "col",
+                "cza",
+                "fep"
+              ]
+            }
+          ],
+          "decision": [
+            {
+              "kind": "deescalate",
+              "label": "Step down to ceftriaxone",
+              "regimen": [
+                "cro"
+              ],
+              "route": "IV",
+              "points": 20,
+              "verdict": "Not ESBL: a carbapenem is no longer needed.",
+              "best": true,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "continue",
+              "label": "Keep what you started",
+              "regimen": "same",
+              "route": "IV",
+              "points": 0,
+              "verdict": "Continuing works, but it keeps broader cover than the result needs.",
+              "best": false,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "escalate",
+              "label": "Switch to meropenem",
+              "regimen": [
+                "mem"
+              ],
+              "route": "IV",
+              "points": -10,
+              "verdict": "Broader for no gain.",
+              "best": false,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "stop",
+              "label": "Oral nitrofurantoin to finish",
+              "regimen": [
+                "nit"
+              ],
+              "route": "PO",
+              "points": -10,
+              "verdict": "Nitrofurantoin never reaches the kidney or the blood.",
+              "best": false,
+              "fails": true,
+              "ivToOral": false
+            }
+          ]
+        }
+      ],
+      "duration": {
+        "options": [
+          5,
+          7,
+          10,
+          14
+        ],
+        "best": 7,
+        "acceptable": [
+          10
+        ],
+        "explain": "7 days if she improves promptly, bacteraemia included.",
+        "source": "IDSA complicated UTI guideline 2025; ICMR 2022",
+        "reviewed": false
+      },
+      "outcome": {
+        "good": "Afebrile by day 2; lactate clears. Home on day 5.",
+        "poor": "Shock deepens on day 2; she needs noradrenaline."
+      },
+      "source": "ICMR Treatment Guidelines for Antimicrobial Use 2022; IDSA 2025",
+      "reviewed": false
+    },
+    {
+      "id": "cap",
+      "title": "Rusty sputum, one lobe",
+      "syndrome": "Community-acquired pneumonia (ward)",
+      "department": "ward",
+      "patient": {
+        "name": "Imran",
+        "age": 45,
+        "sex": "M",
+        "place": "Aurangabad",
+        "job": "Shopkeeper, smoker"
+      },
+      "history": [
+        "High fever and rusty sputum for 3 days.",
+        "Previously well; no antibiotics or admissions this year."
+      ],
+      "vitals": {
+        "temp": 38.9,
+        "hr": 104,
+        "sbp": 124,
+        "dbp": 78,
+        "rr": 24,
+        "spo2": 93,
+        "lactate": 1.5
+      },
+      "exam": [
+        "Bronchial breathing over the right lower zone"
+      ],
+      "labs": [
+        {
+          "k": "Chest X-ray",
+          "v": "Right lower lobe",
+          "flag": "high"
+        },
+        {
+          "k": "CURB-65",
+          "v": "1",
+          "flag": null
+        },
+        {
+          "k": "WBC",
+          "v": "15,600",
+          "flag": "high"
+        }
+      ],
+      "tray": [
+        "amox",
+        "amc",
+        "cro",
+        "azm",
+        "dox",
+        "lvx",
+        "tzp",
+        "mem",
+        "van",
+        "lzd"
+      ],
+      "cultures": "Blood and sputum cultures, urinary antigens, sputum GeneXpert",
+      "empiric": {
+        "ideal": [
+          [
+            "cro",
+            "azm"
+          ],
+          [
+            "cro",
+            "dox"
+          ],
+          [
+            "amc",
+            "azm"
+          ],
+          [
+            "amc",
+            "dox"
+          ]
+        ],
+        "needsAtypical": true,
+        "atypicalDrugs": [
+          "azm",
+          "dox",
+          "lvx"
+        ],
+        "explain": "A β-lactam for pneumococcus plus azithromycin or doxycycline for atypicals."
+      },
+      "variants": [
+        {
+          "id": "base",
+          "ecology": null,
+          "culprit": "spneu",
+          "resultKind": "culture",
+          "resultLine": "Blood culture: S. pneumoniae, penicillin-sensitive. Legionella antigen negative.",
+          "discs": {
+            "pen": "S",
+            "cro": "S",
+            "azm": "R",
+            "lvx": "S",
+            "sxt": "R",
+            "van": "S"
+          },
+          "targets": [
+            {
+              "label": "S. pneumoniae",
+              "drugs": [
+                "amox",
+                "amc",
+                "cro",
+                "lvx",
+                "tzp",
+                "mem",
+                "van",
+                "lzd",
+                "pen",
+                "amp"
+              ]
+            }
+          ],
+          "decision": [
+            {
+              "kind": "deescalate",
+              "label": "Oral amoxicillin; stop the atypical cover",
+              "regimen": [
+                "amox"
+              ],
+              "route": "PO",
+              "points": 20,
+              "verdict": "Proven pneumococcus, Legionella negative: amoxicillin is enough.",
+              "best": true,
+              "fails": false,
+              "ivToOral": true
+            },
+            {
+              "kind": "continue",
+              "label": "Keep what you started",
+              "regimen": "same",
+              "route": "IV",
+              "points": 0,
+              "verdict": "Continuing works, but it keeps broader cover than the result needs.",
+              "best": false,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "escalate",
+              "label": "Meropenem plus vancomycin",
+              "regimen": [
+                "mem",
+                "van"
+              ],
+              "route": "IV",
+              "points": -10,
+              "verdict": "Huge spectrum for a sensitive pneumococcus, and an AKI risk.",
+              "best": false,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "stop",
+              "label": "Stop: CRP still high",
+              "regimen": [],
+              "route": "-",
+              "points": -15,
+              "verdict": "Day 2 is too early, and CRP lags.",
+              "best": false,
+              "fails": true,
+              "ivToOral": false
+            }
+          ]
+        }
+      ],
+      "duration": {
+        "options": [
+          3,
+          5,
+          7,
+          10
+        ],
+        "best": 5,
+        "acceptable": [
+          7
+        ],
+        "explain": "5 days, once he has been afebrile and stable for 48 hours.",
+        "source": "ATS/IDSA CAP 2019; ICMR 2022",
+        "reviewed": false
+      },
+      "outcome": {
+        "good": "Afebrile on day 2, discharged on oral amoxicillin.",
+        "poor": "Fever returns; a parapneumonic effusion forms."
+      },
+      "source": "ICMR Treatment Guidelines for Antimicrobial Use 2022; ATS/IDSA 2019",
+      "reviewed": false
+    },
+    {
+      "id": "cellulitis",
+      "title": "A hot red leg",
+      "syndrome": "Non-purulent cellulitis",
+      "department": "casualty",
+      "patient": {
+        "name": "Kamala",
+        "age": 58,
+        "sex": "F",
+        "place": "Kolhapur",
+        "job": "Homemaker, diabetic"
+      },
+      "history": [
+        "Spreading redness and pain in the right shin for 2 days.",
+        "Cracked heels; no pus, no wound discharge."
+      ],
+      "vitals": {
+        "temp": 38.2,
+        "hr": 96,
+        "sbp": 132,
+        "dbp": 80,
+        "rr": 18,
+        "spo2": 98,
+        "lactate": 1.2
+      },
+      "exam": [
+        "Warm, tender, spreading redness to mid-shin; no fluctuance"
+      ],
+      "labs": [
+        {
+          "k": "WBC",
+          "v": "12,400",
+          "flag": "high"
+        },
+        {
+          "k": "Glucose",
+          "v": "228",
+          "flag": "high"
+        },
+        {
+          "k": "X-ray",
+          "v": "No gas",
+          "flag": null
+        }
+      ],
+      "tray": [
+        "cfz",
+        "clox",
+        "amc",
+        "cli",
+        "cro",
+        "van",
+        "tzp",
+        "mem",
+        "lzd"
+      ],
+      "cultures": "Blood cultures (low yield in cellulitis)",
+      "empiric": {
+        "ideal": [
+          [
+            "cfz"
+          ],
+          [
+            "clox"
+          ]
+        ],
+        "needsAtypical": false,
+        "explain": "Non-purulent cellulitis is streptococcal (± MSSA): cefazolin or cloxacillin."
+      },
+      "variants": [
+        {
+          "id": "base",
+          "ecology": null,
+          "culprit": null,
+          "resultKind": "none",
+          "resultLine": "Blood cultures: no growth. The redness is receding from the pen line.",
+          "discs": {},
+          "targets": [
+            {
+              "label": "Streptococci and MSSA",
+              "drugs": [
+                "cfz",
+                "clox",
+                "amc",
+                "cro",
+                "tzp",
+                "mem",
+                "van",
+                "lzd",
+                "cli"
+              ]
+            }
+          ],
+          "decision": [
+            {
+              "kind": "deescalate",
+              "label": "Oral cloxacillin to finish",
+              "regimen": [
+                "clox"
+              ],
+              "route": "PO",
+              "points": 20,
+              "verdict": "Improving and eating: switch to oral.",
+              "best": true,
+              "fails": false,
+              "ivToOral": true
+            },
+            {
+              "kind": "continue",
+              "label": "Keep what you started",
+              "regimen": "same",
+              "route": "IV",
+              "points": 0,
+              "verdict": "Continuing works, but it keeps broader cover than the result needs.",
+              "best": false,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "escalate",
+              "label": "Add vancomycin for MRSA",
+              "regimen": [
+                "van"
+              ],
+              "route": "IV",
+              "points": -10,
+              "verdict": "No pus, no MRSA risk: vancomycin only adds kidney risk.",
+              "best": false,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "stop",
+              "label": "Stop: the redness is still there",
+              "regimen": [],
+              "route": "-",
+              "points": -10,
+              "verdict": "Redness fades slower than the infection, but 2 days is too short.",
+              "best": false,
+              "fails": true,
+              "ivToOral": false
+            }
+          ]
+        }
+      ],
+      "duration": {
+        "options": [
+          5,
+          7,
+          10,
+          14
+        ],
+        "best": 5,
+        "acceptable": [
+          7
+        ],
+        "explain": "5 days if improving; extend only if it is not.",
+        "source": "IDSA SSTI 2014; ICMR 2022",
+        "reviewed": false
+      },
+      "outcome": {
+        "good": "Redness behind the pen line by day 3; home on oral cloxacillin.",
+        "poor": "The redness spreads past the knee."
+      },
+      "source": "ICMR Treatment Guidelines for Antimicrobial Use 2022; IDSA SSTI 2014",
+      "reviewed": false
+    },
+    {
+      "id": "sbp",
+      "title": "Tense belly, known cirrhosis",
+      "syndrome": "Spontaneous bacterial peritonitis",
+      "department": "ward",
+      "patient": {
+        "name": "Vitthal",
+        "age": 55,
+        "sex": "M",
+        "place": "Latur",
+        "job": "Driver; alcohol-related cirrhosis"
+      },
+      "history": [
+        "Increasing distension, fever and confusion for 2 days.",
+        "No antibiotics or admissions in the last 3 months."
+      ],
+      "vitals": {
+        "temp": 38.3,
+        "hr": 102,
+        "sbp": 100,
+        "dbp": 64,
+        "rr": 20,
+        "spo2": 96,
+        "lactate": 2.2
+      },
+      "exam": [
+        "Tense ascites with diffuse tenderness",
+        "Flapping tremor"
+      ],
+      "labs": [
+        {
+          "k": "Ascitic PMN",
+          "v": "680 /mm³",
+          "flag": "high"
+        },
+        {
+          "k": "Creatinine",
+          "v": "1.4",
+          "flag": "high"
+        },
+        {
+          "k": "INR",
+          "v": "1.9",
+          "flag": "high"
+        }
+      ],
+      "tray": [
+        "cro",
+        "tzp",
+        "mem",
+        "cip",
+        "mtz",
+        "amk",
+        "van",
+        "amc"
+      ],
+      "cultures": "Ascitic fluid in blood-culture bottles, and blood cultures",
+      "empiric": {
+        "ideal": [
+          [
+            "cro"
+          ]
+        ],
+        "needsAtypical": false,
+        "explain": "Community SBP is one gut bug: ceftriaxone, plus albumin to protect the kidneys."
+      },
+      "variants": [
+        {
+          "id": "sensitive",
+          "ecology": {
+            "phenotype": "esbl",
+            "when": "susceptible"
+          },
+          "culprit": "ecoli",
+          "resultKind": "culture",
+          "resultLine": "Ascitic fluid: E. coli, ceftriaxone-sensitive.",
+          "discs": {
+            "cro": "S",
+            "cip": "R",
+            "tzp": "S",
+            "mem": "S",
+            "amk": "S",
+            "amc": "S"
+          },
+          "targets": [
+            {
+              "label": "E. coli",
+              "drugs": [
+                "cro",
+                "tzp",
+                "mem",
+                "etp",
+                "amk",
+                "amc",
+                "cza"
+              ]
+            }
+          ],
+          "decision": [
+            {
+              "kind": "deescalate",
+              "label": "Ceftriaxone alone",
+              "regimen": [
+                "cro"
+              ],
+              "route": "IV",
+              "points": 20,
+              "verdict": "Sensitive and narrow. Give albumin on days 1 and 3.",
+              "best": true,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "continue",
+              "label": "Keep what you started",
+              "regimen": "same",
+              "route": "IV",
+              "points": 0,
+              "verdict": "Continuing works, but it keeps broader cover than the result needs.",
+              "best": false,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "escalate",
+              "label": "Switch to meropenem",
+              "regimen": [
+                "mem"
+              ],
+              "route": "IV",
+              "points": -10,
+              "verdict": "Broader for no gain.",
+              "best": false,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "stop",
+              "label": "Stop: he looks better",
+              "regimen": [],
+              "route": "-",
+              "points": -15,
+              "verdict": "Too early: SBP needs 5 days.",
+              "best": false,
+              "fails": true,
+              "ivToOral": false
+            }
+          ]
+        },
+        {
+          "id": "esbl",
+          "ecology": {
+            "phenotype": "esbl",
+            "when": "resistant"
+          },
+          "culprit": "esbl",
+          "resultKind": "culture",
+          "resultLine": "Ascitic fluid: E. coli, ESBL-producing.",
+          "discs": {
+            "cro": "R",
+            "cip": "R",
+            "tzp": "S",
+            "mem": "S",
+            "amk": "S",
+            "amc": "R"
+          },
+          "targets": [
+            {
+              "label": "E. coli, ESBL",
+              "drugs": [
+                "mem",
+                "etp",
+                "tzp",
+                "amk",
+                "cza"
+              ]
+            }
+          ],
+          "decision": [
+            {
+              "kind": "deescalate",
+              "label": "Switch to ertapenem",
+              "regimen": [
+                "etp"
+              ],
+              "route": "IV",
+              "points": 20,
+              "verdict": "ESBL needs a carbapenem, and ertapenem is the narrowest.",
+              "best": true,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "continue",
+              "label": "Keep what you started",
+              "regimen": "same",
+              "route": "IV",
+              "points": 0,
+              "verdict": "Continuing works, but it keeps broader cover than the result needs.",
+              "best": false,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "escalate",
+              "label": "Add colistin",
+              "regimen": [
+                "col"
+              ],
+              "route": "IV",
+              "points": -10,
+              "verdict": "A Reserve drug for a bug a Watch drug kills.",
+              "best": false,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "stop",
+              "label": "Stop: he looks better",
+              "regimen": [],
+              "route": "-",
+              "points": -15,
+              "verdict": "He is on a drug the bug resists.",
+              "best": false,
+              "fails": true,
+              "ivToOral": false
+            }
+          ]
+        }
+      ],
+      "duration": {
+        "options": [
+          3,
+          5,
+          7,
+          10
+        ],
+        "best": 5,
+        "acceptable": [
+          7
+        ],
+        "explain": "5 days is enough for SBP that responds.",
+        "source": "EASL 2018; ICMR 2022",
+        "reviewed": false
+      },
+      "outcome": {
+        "good": "The confusion clears; repeat ascitic PMN falls by 25% at 48 hours.",
+        "poor": "The kidneys fail: hepatorenal syndrome."
+      },
+      "source": "ICMR Treatment Guidelines for Antimicrobial Use 2022; EASL 2018",
+      "reviewed": false
+    },
+    {
+      "id": "meningitis",
+      "title": "Headache, neck stiffness, drowsy",
+      "syndrome": "Acute bacterial meningitis",
+      "department": "casualty",
+      "patient": {
+        "name": "Akash",
+        "age": 24,
+        "sex": "M",
+        "place": "Pune",
+        "job": "Engineering student"
+      },
+      "history": [
+        "Severe headache and fever since last night, with vomiting.",
+        "Now drowsy; no rash, not immunocompromised."
+      ],
+      "vitals": {
+        "temp": 39.8,
+        "hr": 120,
+        "sbp": 118,
+        "dbp": 72,
+        "rr": 22,
+        "spo2": 97,
+        "lactate": 2.0
+      },
+      "exam": [
+        "Neck stiffness, GCS 13",
+        "No focal deficit, no papilloedema"
+      ],
+      "labs": [
+        {
+          "k": "CSF WBC",
+          "v": "2,400 (92% N)",
+          "flag": "high"
+        },
+        {
+          "k": "CSF glucose",
+          "v": "18",
+          "flag": "low"
+        },
+        {
+          "k": "Gram stain",
+          "v": "Gram + diplococci",
+          "flag": null
+        }
+      ],
+      "tray": [
+        "cro",
+        "van",
+        "amp",
+        "mem",
+        "pen",
+        "cip",
+        "lzd",
+        "azm"
+      ],
+      "cultures": "Blood and CSF cultures, before the first dose",
+      "empiric": {
+        "ideal": [
+          [
+            "cro",
+            "van"
+          ],
+          [
+            "cro"
+          ]
+        ],
+        "needsAtypical": false,
+        "explain": "Under 50 and well before: high-dose ceftriaxone (± vancomycin) and dexamethasone. No ampicillin needed."
+      },
+      "variants": [
+        {
+          "id": "base",
+          "ecology": null,
+          "culprit": "spneu",
+          "resultKind": "culture",
+          "resultLine": "CSF: S. pneumoniae, penicillin- and ceftriaxone-sensitive.",
+          "discs": {
+            "pen": "S",
+            "cro": "S",
+            "van": "S",
+            "mem": "S",
+            "azm": "R",
+            "cip": "R"
+          },
+          "targets": [
+            {
+              "label": "S. pneumoniae",
+              "drugs": [
+                "cro",
+                "mem",
+                "van",
+                "pen",
+                "amp",
+                "lzd"
+              ]
+            }
+          ],
+          "decision": [
+            {
+              "kind": "deescalate",
+              "label": "Ceftriaxone alone; stop vancomycin",
+              "regimen": [
+                "cro"
+              ],
+              "route": "IV",
+              "points": 20,
+              "verdict": "Sensitive pneumococcus: vancomycin adds nothing but kidney risk.",
+              "best": true,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "continue",
+              "label": "Keep what you started",
+              "regimen": "same",
+              "route": "IV",
+              "points": 0,
+              "verdict": "Continuing works, but it keeps broader cover than the result needs.",
+              "best": false,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "escalate",
+              "label": "Switch to meropenem",
+              "regimen": [
+                "mem"
+              ],
+              "route": "IV",
+              "points": -10,
+              "verdict": "No gain over ceftriaxone, and more seizure risk.",
+              "best": false,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "stop",
+              "label": "Oral amoxicillin to finish",
+              "regimen": [
+                "amox"
+              ],
+              "route": "PO",
+              "points": -15,
+              "verdict": "Meningitis needs high-dose IV therapy throughout.",
+              "best": false,
+              "fails": true,
+              "ivToOral": false
+            }
+          ]
+        }
+      ],
+      "duration": {
+        "options": [
+          7,
+          10,
+          14,
+          21
+        ],
+        "best": 10,
+        "acceptable": [
+          14
+        ],
+        "explain": "10 to 14 days for pneumococcal meningitis.",
+        "source": "IDSA bacterial meningitis 2004; ESCMID 2016; ICMR 2022",
+        "reviewed": false
+      },
+      "outcome": {
+        "good": "Alert by day 2; hearing test before discharge.",
+        "poor": "Seizures and a falling GCS."
+      },
+      "source": "ICMR Treatment Guidelines for Antimicrobial Use 2022; ESCMID 2016",
+      "reviewed": false
+    },
+    {
+      "id": "iai",
+      "title": "Perforated appendix, after surgery",
+      "syndrome": "Complicated intra-abdominal infection",
+      "department": "ward",
+      "patient": {
+        "name": "Rohit",
+        "age": 31,
+        "sex": "M",
+        "place": "Nagpur",
+        "job": "Delivery rider"
+      },
+      "history": [
+        "Operated last night: perforated appendix, pus washed out.",
+        "Source controlled; no recent hospital stay."
+      ],
+      "vitals": {
+        "temp": 38.4,
+        "hr": 104,
+        "sbp": 116,
+        "dbp": 74,
+        "rr": 20,
+        "spo2": 98,
+        "lactate": 1.6
+      },
+      "exam": [
+        "Clean wound; soft abdomen with expected tenderness"
+      ],
+      "labs": [
+        {
+          "k": "WBC",
+          "v": "15,100",
+          "flag": "high"
+        },
+        {
+          "k": "Creatinine",
+          "v": "0.9",
+          "flag": null
+        },
+        {
+          "k": "Lactate",
+          "v": "1.6",
+          "flag": null
+        }
+      ],
+      "tray": [
+        "cro",
+        "mtz",
+        "tzp",
+        "mem",
+        "amc",
+        "cip",
+        "amk",
+        "van",
+        "cli"
+      ],
+      "cultures": "Peritoneal pus culture",
+      "empiric": {
+        "ideal": [
+          [
+            "cro",
+            "mtz"
+          ]
+        ],
+        "needsAtypical": false,
+        "explain": "Community perforation: gut Gram-negatives plus anaerobes. Ceftriaxone with metronidazole."
+      },
+      "variants": [
+        {
+          "id": "sensitive",
+          "ecology": {
+            "phenotype": "esbl",
+            "when": "susceptible"
+          },
+          "culprit": "ecoli",
+          "resultKind": "culture",
+          "resultLine": "Pus: E. coli (ceftriaxone-sensitive) and Bacteroides fragilis.",
+          "discs": {
+            "cro": "S",
+            "amc": "S",
+            "tzp": "S",
+            "mem": "S",
+            "cip": "R",
+            "amk": "S"
+          },
+          "targets": [
+            {
+              "label": "E. coli",
+              "drugs": [
+                "cro",
+                "tzp",
+                "mem",
+                "etp",
+                "amc",
+                "amk",
+                "cza"
+              ]
+            },
+            {
+              "label": "B. fragilis",
+              "drugs": [
+                "mtz",
+                "amc",
+                "tzp",
+                "mem",
+                "etp"
+              ]
+            }
+          ],
+          "decision": [
+            {
+              "kind": "deescalate",
+              "label": "Oral amoxicillin-clavulanate to finish",
+              "regimen": [
+                "amc"
+              ],
+              "route": "PO",
+              "points": 20,
+              "verdict": "One oral drug covers both bugs now that he is eating.",
+              "best": true,
+              "fails": false,
+              "ivToOral": true
+            },
+            {
+              "kind": "continue",
+              "label": "Keep what you started",
+              "regimen": "same",
+              "route": "IV",
+              "points": 0,
+              "verdict": "Continuing works, but it keeps broader cover than the result needs.",
+              "best": false,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "escalate",
+              "label": "Escalate to meropenem",
+              "regimen": [
+                "mem"
+              ],
+              "route": "IV",
+              "points": -10,
+              "verdict": "Everything is already covered.",
+              "best": false,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "stop",
+              "label": "Stop now, on day 2",
+              "regimen": [],
+              "route": "-",
+              "points": -5,
+              "verdict": "Close, but 4 days after source control is the evidence.",
+              "best": false,
+              "fails": false,
+              "ivToOral": false
+            }
+          ]
+        },
+        {
+          "id": "esbl",
+          "ecology": {
+            "phenotype": "esbl",
+            "when": "resistant"
+          },
+          "culprit": "esbl",
+          "resultKind": "culture",
+          "resultLine": "Pus: E. coli, ESBL-producing, and Bacteroides fragilis.",
+          "discs": {
+            "cro": "R",
+            "amc": "R",
+            "tzp": "S",
+            "mem": "S",
+            "cip": "R",
+            "amk": "S"
+          },
+          "targets": [
+            {
+              "label": "E. coli, ESBL",
+              "drugs": [
+                "tzp",
+                "mem",
+                "etp",
+                "amk",
+                "cza"
+              ]
+            },
+            {
+              "label": "B. fragilis",
+              "drugs": [
+                "mtz",
+                "amc",
+                "tzp",
+                "mem",
+                "etp"
+              ]
+            }
+          ],
+          "decision": [
+            {
+              "kind": "deescalate",
+              "label": "Ertapenem to finish",
+              "regimen": [
+                "etp"
+              ],
+              "route": "IV",
+              "points": 20,
+              "verdict": "Covers ESBL and anaerobes in one narrow carbapenem.",
+              "best": true,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "continue",
+              "label": "Keep what you started",
+              "regimen": "same",
+              "route": "IV",
+              "points": 0,
+              "verdict": "Continuing works, but it keeps broader cover than the result needs.",
+              "best": false,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "escalate",
+              "label": "Add colistin",
+              "regimen": [
+                "col"
+              ],
+              "route": "IV",
+              "points": -10,
+              "verdict": "A Reserve drug for a bug a Watch drug kills.",
+              "best": false,
+              "fails": false,
+              "ivToOral": false
+            },
+            {
+              "kind": "stop",
+              "label": "Stop now, on day 2",
+              "regimen": [],
+              "route": "-",
+              "points": -10,
+              "verdict": "He is on a drug the E. coli resists.",
+              "best": false,
+              "fails": true,
+              "ivToOral": false
+            }
+          ]
+        }
+      ],
+      "duration": {
+        "options": [
+          2,
+          4,
+          7,
+          14
+        ],
+        "best": 4,
+        "acceptable": [],
+        "explain": "4 days after source control is enough (STOP-IT trial).",
+        "source": "STOP-IT trial 2015; SIS/IDSA 2017",
+        "reviewed": false
+      },
+      "outcome": {
+        "good": "Eating by day 2, home on day 4.",
+        "poor": "A pelvic collection needs draining."
+      },
+      "source": "ICMR Treatment Guidelines for Antimicrobial Use 2022; SIS 2017",
+      "reviewed": false
+    }
+  ]
+}

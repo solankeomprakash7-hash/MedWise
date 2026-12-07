@@ -1,7 +1,7 @@
 import { settings } from '../store/settings';
 
 /** Short haptic tick where the device supports it. */
-export function haptic(ms = 10) {
+export function haptic(ms: number | number[] = 10) {
   if (!settings().haptics) return;
   if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
     try { navigator.vibrate(ms); } catch { /* some browsers throw when not user-activated */ }
