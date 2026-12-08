@@ -106,7 +106,7 @@ export default function EcgApp() {
             </nav>
             <div className="flex items-center gap-2">
               <a href="#/library" className="btn-secondary !h-9 !px-3" aria-label="Search the ECG Library" title="Search the ECG Library"><Search size={16} /></a>
-              <a href="#/upgrade" className={plan === 'free' ? 'chip-gold' : 'chip'}>{plan === 'free' ? 'Upgrade' : plan === 'pro' ? 'Pro' : 'Student'}</a>
+              <a href="#/upgrade" className={plan === 'free' ? 'chip-gold' : 'chip'}>{plan === 'free' ? 'Upgrade' : plan === 'pro' ? 'Full access' : 'Student'}</a>
               {user ? <>
                 <span className="hidden lg:inline text-sm text-muted max-w-40 truncate">{user.displayName || user.email}</span>
                 <button onClick={() => signOut(auth)} className="btn-secondary !h-9 !px-3" aria-label="Sign out"><LogOut size={16} /></button>

@@ -10,7 +10,9 @@ import { emptyLab, today, type CourseProgress, type LabProgress } from '../lib/p
 import EcgViewer from './EcgViewer';
 import Drill, { Results } from './Drill';
 import ProgressRing from './ProgressRing';
-import { Check, X, ChevronLeft, ChevronRight, Lightbulb, Star, RotateCcw } from 'lucide-react';
+import { Check, X, ChevronLeft, ChevronRight, Lightbulb, Star, RotateCcw, Lock } from 'lucide-react';
+import { PLAN, PREVIEW_STEPS, inr, priceNow } from '../data/plans';
+import { track } from '../lib/track';
 
 // ---------- items: one ECG, a few measurements and one choice, marked at once ----------
 type Res = { id: string; ok: boolean; catOk: boolean; wrong: number };
@@ -140,7 +142,9 @@ function Series({ c, ids, hints, onFinish }: { c: Course; ids: string[]; hints?:
 }
 
 // ---------- the module ----------
-export default function CourseModule({ m, c }: { m: LabModule; c: Course }) {
+/** `preview`: the learner's plan does not include this module. The lesson part (the first PREVIEW_STEPS steps) is free
+ *  for everyone; from the worked example on, an unlock card takes the place of the step. */
+export default function CourseModule({ m, c, preview = false }: { m: LabModule; c: Course; preview?: boolean }) {
   const { p, update, plan, user } = useApp();
   const lp = p.lab?.[m.id], cp: CourseProgress = lp?.course ?? { step: 0 };
   const [step, setStep] = React.useState(() => Math.min(cp.step, COURSE_STEPS.length - 1));
@@ -194,7 +198,7 @@ export default function CourseModule({ m, c }: { m: LabModule; c: Course }) {
         <a href="#/lab" className="text-sm text-muted hover:text-ink inline-flex items-center gap-1 w-fit"><ChevronLeft size={16} />All lab modules</a>
         <div className="flex flex-wrap items-center gap-4 justify-between">
           <div className="min-w-0">
-            <p className="eyebrow">Module {m.n} of {LAB_MODULES.length} · {TIER_LABEL[m.tier]} · about {m.minutes} min</p>
+            <p className="eyebrow">Module {m.n} of {LAB_MODULES.length} · {preview ? `Free lesson, practice with ${TIER_LABEL[m.tier]}` : TIER_LABEL[m.tier]} · about {m.minutes} min</p>
             <h1 className="text-3xl md:text-4xl">{m.title}</h1>
           </div>
           <ProgressRing pct={pct} done={!!cp.passed} size={52}>{pct}%</ProgressRing>
@@ -208,11 +212,12 @@ export default function CourseModule({ m, c }: { m: LabModule; c: Course }) {
           return <li key={s} className="shrink-0">
             <button disabled={!reached} onClick={() => go(i)} aria-current={on ? 'step' : undefined}
               className={`h-9 px-3 rounded-full text-[13px] font-medium inline-flex items-center gap-1.5 border transition-colors ${on ? 'bg-ink text-white border-ink' : reached ? 'bg-card border-line-strong text-ink hover:border-ink/50' : 'bg-transparent border-line text-muted'}`}>
-              <span className="font-mono text-[11px] opacity-70">{i + 1}</span>{s}</button></li>;
+              <span className="font-mono text-[11px] opacity-70">{i + 1}</span>{s}{preview && i >= PREVIEW_STEPS && <Lock size={11} className="text-gold-ink" aria-label="Full access" />}</button></li>;
         })}
       </ol>
 
       <div className="max-w-3xl w-full flex flex-col gap-5">
+        {preview && step >= PREVIEW_STEPS ? <Unlock m={m} c={c} onBack={() => go(PREVIEW_STEPS - 1)} /> : <>
         {step === 0 && (cp.pre ? <div className="card p-6 flex flex-col gap-3">
             <h2 className="text-2xl">Your starting point: <span className="font-mono">{cp.pre[0]}/{cp.pre[1]}</span></h2>
             <p className="text-muted">You took the short pre-test already. The checkpoint at the end will show how far you have come.</p>
@@ -271,6 +276,7 @@ export default function CourseModule({ m, c }: { m: LabModule; c: Course }) {
 
         {step === 7 && <ReviewStep c={c} cp={cp} last={last} next={next} nextOpen={!!next && labOpen(plan, next.tier)} moduleId={m.id} plan={plan} uid={user?.uid}
           onRetry={() => { setAttempt(a => a + 1); setLast(null); setStep(6); scrollTo({ top: 0 }); }} onRated={n => saveCourse(x => ({ ...x, rated: n }))} />}
+        </>}
       </div>
     </article>
   );
@@ -339,6 +345,31 @@ export function Feedback({ moduleId, plan, uid, rated, onRated, score }: { modul
       <div className="flex flex-wrap items-center gap-3">
         <button className="btn-primary" disabled={!n || state === 'busy'} onClick={send}>{state === 'busy' ? 'Sending…' : 'Send feedback'}</button>
         {state === 'err' && <span className="text-sm text-bad">Your feedback was not saved. Check your connection and try again.</span>}
+      </div>
+    </div>
+  );
+}
+
+/** Shown in place of the practice steps when the module is not in the learner's plan. */
+function Unlock({ m, c, onBack }: { m: LabModule; c: Course; onBack: () => void }) {
+  const price = priceNow();
+  React.useEffect(() => { track('preview_end', { module_id: m.id, module_n: m.n }); }, [m.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  const free = LAB_MODULES.filter(x => x.tier === 'free');
+  return (
+    <div className="card p-6 md:p-8 flex flex-col gap-4 border-ink shadow-[inset_0_3px_0_var(--color-gold)]">
+      <span className="chip-accent w-fit"><Check size={12} />Free lesson done</span>
+      <h2 className="text-2xl">You have learnt the rule. Now make it stick.</h2>
+      <p className="text-ink/80">The next steps turn Module {m.n} into a skill you can use on call: a worked read of a real ECG, {c.guided.length} guided ECGs with hints, then a checkpoint on {c.pools.check} unseen real ECGs, marked step by step.</p>
+      <ul className="flex flex-col gap-1.5 text-sm">{COURSE_STEPS.slice(PREVIEW_STEPS).map((s, i) => <li key={s} className="flex gap-2 items-center"><Lock size={14} className="text-gold-ink shrink-0" />{PREVIEW_STEPS + i + 1}. {s}</li>)}</ul>
+      <div className="rounded-md bg-surface border border-line p-4 flex flex-wrap items-center justify-between gap-3">
+        <div><p className="font-medium">{PLAN.name}: every module, {PLAN.months} months</p>
+          <p className="text-sm text-muted"><span className="font-mono text-ink">{inr(price.rupees)}</span>{price.launch && <s className="ml-1.5 font-mono">{inr(price.full)}</s>} once · no subscription{price.launch ? ' · launch price' : ''}</p></div>
+        <a href="#/upgrade" className="btn-primary btn-arrow max-sm:w-full" onClick={() => track('unlock_click', { from: 'module', module_id: m.id })}>Unlock for {inr(price.rupees)}</a>
+      </div>
+      <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+        <button className="link" onClick={onBack}>Back to the rule</button>
+        {free.map(f => <a key={f.id} className="link" href={`#/lab/${f.id}`}>Practise free in Module {f.n}</a>)}
+        <a className="link" href="#/lab">Try another free lesson</a>
       </div>
     </div>
   );

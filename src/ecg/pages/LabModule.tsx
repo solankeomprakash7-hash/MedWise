@@ -2,7 +2,7 @@ import * as React from 'react';
 import { useApp } from '../EcgApp';
 import { LAB_MODULES, TIER_LABEL, labOpen, labSrc, moduleStatus, type LabModule as Mod } from '../data/labModules';
 import { emptyLab, today, type LabProgress } from '../lib/progress';
-import { FEATS, PRICE, inr } from '../data/plans';
+import { FEATS, PLAN, inr, priceNow } from '../data/plans';
 import { Check, Lock, ChevronLeft, ChevronRight, Target, PartyPopper, X } from 'lucide-react';
 import ProgressRing from '../components/ProgressRing';
 import CourseModule, { Feedback } from '../components/CourseModule';
@@ -41,8 +41,11 @@ export default function LabModule({ id }: { id: string }) {
   const { plan } = useApp();
   const m = LAB_MODULES.find(x => x.id === id);
   if (!m) return <p>Module not found. <a className="underline" href="#/lab">Back to the lab</a></p>;
-  if (!labOpen(plan, m.tier)) return <Locked m={m} />;
-  return COURSES[m.id] ? <CourseModule m={m} c={COURSES[m.id]} key={m.id} /> : <OpenModule m={m} key={m.id} />;
+  const open = labOpen(plan, m.tier);
+  // Every full lesson is free up to its practice steps; only non-lesson modules (the clinical cases) show the plan card.
+  if (COURSES[m.id]) return <CourseModule m={m} c={COURSES[m.id]} preview={!open} key={m.id} />;
+  if (!open) return <Locked m={m} />;
+  return <OpenModule m={m} key={m.id} />;
 }
 
 function Head({ m }: { m: Mod }) {
@@ -165,7 +168,7 @@ function OpenModule({ m }: { m: Mod }) {
 
 function Locked({ m }: { m: Mod }) {
   const { user, signIn } = useApp();
-  const need = m.tier === 'pro' ? 'pro' : 'student';
+  const price = priceNow();
   const free = LAB_MODULES.filter(x => x.tier === 'free');
   return (
     <article className="flex flex-col gap-6">
@@ -184,16 +187,16 @@ function Locked({ m }: { m: Mod }) {
         </div>
         <div className="card p-5 flex flex-col gap-3 border-ink shadow-[inset_0_3px_0_var(--color-gold)]">
           <span className="chip-gold w-fit"><Lock size={12} />{TIER_LABEL[m.tier]} module</span>
-          <p className="text-xl">Unlock with {TIER_LABEL[need]}</p>
-          <p className="font-mono tabular-nums">{inr(PRICE[need].month)}/month <span className="text-muted">or</span> {inr(PRICE[need].year)}/year</p>
-          <ul className="flex flex-col gap-1.5 text-sm">{FEATS[need].map(f => <li key={f} className="flex gap-2"><Check size={16} className="text-ok shrink-0 mt-0.5" />{f}</li>)}</ul>
+          <p className="text-xl">Unlock with {PLAN.name}</p>
+          <p className="tabular-nums"><span className="font-mono">{inr(price.rupees)}</span>{price.launch && <s className="ml-1.5 font-mono text-muted">{inr(price.full)}</s>} <span className="text-muted">once, for {PLAN.months} months</span></p>
+          <ul className="flex flex-col gap-1.5 text-sm">{FEATS.full.map(f => <li key={f} className="flex gap-2"><Check size={16} className="text-ok shrink-0 mt-0.5" />{f}</li>)}</ul>
           <a href="#/upgrade" className="btn-primary">See plans and pay</a>
-          <p className="text-xs text-muted">One-time payment for the period you choose. Plans do not renew automatically.</p>
+          <p className="text-xs text-muted">One payment. Nothing renews automatically.</p>
           {!user && <button className="link text-sm w-fit" onClick={signIn}>Already subscribed? Sign in</button>}
         </div>
       </div>
       <div className="card p-5 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm"><span className="font-medium">Free to try now:</span> {free.map(f => `Module ${f.n}, ${f.title}`).join(' and ')}.</p>
+        <p className="text-sm"><span className="font-medium">Free to try now:</span> the lesson of every module, and {free.map(f => `Module ${f.n}`).join(' and ')} in full.</p>
         <a href={`#/lab/${free[0].id}`} className="btn-secondary !h-9 !text-sm">Open a free module</a>
       </div>
     </article>

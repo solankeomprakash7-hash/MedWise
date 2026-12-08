@@ -8,6 +8,7 @@ import { LAB_MODULES, labOpen, moduleStatus } from '../data/labModules';
 import { RoleWelcome, YourPath } from '../components/RolePath';
 import { roleBy } from '../data/roles';
 import Community from '../components/Community';
+import { inr, priceNow } from '../data/plans';
 import { Flame, BookOpen, Activity, Target, Check, Timer, GraduationCap, CalendarCheck, Repeat, FlaskConical } from 'lucide-react';
 
 const SKILLS: [string, string][] = [['rate', 'Rate'], ['rhythm', 'Rhythm'], ['axis', 'Axis'], ['pr', 'PR'], ['qrs', 'QRS'], ['qt', 'QT'], ['tags', 'ST–T'], ['dx', 'Diagnosis'], ['act', 'Next step']];
@@ -112,7 +113,7 @@ function Welcome() {
           <div className="flex flex-wrap gap-3 pt-2"><a href="#/placement" className="btn-primary btn-arrow">Find my level, free</a><a href="#/upgrade" className="btn-secondary">See plans</a></div>
         </div>
         <ul className="flex flex-col gap-3 text-sm">
-          {['Answer keys reviewed by a doctor', 'Works on your phone, even offline', 'No account needed to start', 'Student plan from ₹199 a month'].map(t => (
+          {['Answer keys reviewed by a doctor', 'Works on your phone, even offline', 'No account needed to start', `Every lesson free; full access ${inr(priceNow().rupees)} once`].map(t => (
             <li key={t} className="flex items-center gap-3"><span className="w-7 h-7 rounded-full bg-accent-soft text-accent-ink flex items-center justify-center shrink-0"><Check size={15} /></span>{t}</li>))}
         </ul>
       </section>

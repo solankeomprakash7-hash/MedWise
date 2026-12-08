@@ -1,28 +1,25 @@
 import * as React from 'react';
-import { useApp } from '../EcgApp';
 import { topicBy, examplesFor, TOPICS, type Topic } from '../data/library';
-import { LAB_MODULES, labOpen, TIER_LABEL } from '../data/labModules';
+import { LAB_MODULES } from '../data/labModules';
 import { imgOf, type RealEcg } from '../lib/logic';
 import EcgViewer from '../components/EcgViewer';
-import { ChevronLeft, PlayCircle, Lock, X, GraduationCap, ArrowRight } from 'lucide-react';
+import { ChevronLeft, PlayCircle, X, GraduationCap, ArrowRight } from 'lucide-react';
 
 const LeadChip = ({ l }: { l: string }) => <span className="inline-flex items-center h-6 px-2 rounded-full bg-accent-soft text-accent-ink text-[11px] font-mono">{l}</span>;
 
 /** One library page: a wave, a method, a diagnosis or a comparison. */
 export default function LibraryTopic({ slug }: { slug: string }) {
-  const { plan } = useApp();
   const t = topicBy(slug);
   const [anim, setAnim] = React.useState(false);
   const [open, setOpen] = React.useState<RealEcg | null>(null);
   React.useEffect(() => { setAnim(false); setOpen(null); }, [slug]);
   if (!t) return <p>Page not found. <a className="link" href="#/library">Back to the library</a></p>;
-  const mod = LAB_MODULES.find(m => m.id === t.module), modOpen = !!mod && labOpen(plan, mod.tier);
+  const mod = LAB_MODULES.find(m => m.id === t.module);
   const ex = examplesFor(t);
   const related = t.related.map(s => TOPICS.find(x => x.slug === s)).filter(Boolean) as Topic[];
   const animSrc = t.labWave ? `/ecg-lab.html?embed=1&module=waves&tabs=waves#wave-${t.labWave}`
     : t.labPattern ? `/ecg-lab.html?embed=1&module=library&only=${t.labPattern}&tabs=learn#${t.labPattern}` : null;
-  // the animation follows the plan of the module that teaches it; the text is free for everyone
-  const animAllowed = !!animSrc && (!mod || modOpen);
+  // the animations belong to the lessons, and every lesson is free, so they are free here too
 
   return (
     <article className="flex flex-col gap-6 max-w-4xl">
@@ -34,10 +31,8 @@ export default function LibraryTopic({ slug }: { slug: string }) {
       </div>
 
       {(animSrc || mod) && <div className="flex flex-wrap gap-2">
-        {animSrc && (animAllowed
-          ? <button className="btn-primary" onClick={() => setAnim(a => !a)} aria-expanded={anim}><PlayCircle size={18} />{anim ? 'Hide the animation' : 'See it animated'}</button>
-          : <a className="btn-secondary" href={`#/lab/${mod!.id}`}><Lock size={16} />Animation in Module {mod!.n} ({TIER_LABEL[mod!.tier]})</a>)}
-        {mod && <a className="btn-secondary" href={`#/lab/${mod.id}`}><GraduationCap size={18} />{modOpen ? `Learn it: Module ${mod.n}` : `Lesson: Module ${mod.n}, ${mod.title}`}</a>}
+        {animSrc && <button className="btn-primary" onClick={() => setAnim(a => !a)} aria-expanded={anim}><PlayCircle size={18} />{anim ? 'Hide the animation' : 'See it animated'}</button>}
+        {mod && <a className="btn-secondary" href={`#/lab/${mod.id}`}><GraduationCap size={18} />{`Learn it free: Module ${mod.n}`}</a>}
       </div>}
       {anim && animSrc && <div className="card overflow-hidden"><iframe title={`Animated: ${t.title}`} src={animSrc} className="w-full block" style={{ height: '78vh', minHeight: 560, border: 0 }} /></div>}
 

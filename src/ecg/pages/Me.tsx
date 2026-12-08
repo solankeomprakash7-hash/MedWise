@@ -28,7 +28,7 @@ export default function Me() {
       </div>
 
       <div className="grid sm:grid-cols-3 gap-3">
-        <div className="card p-4"><p className="text-xs text-muted">Plan</p><p className="text-xl mt-1">{plan === 'pro' ? 'Pro' : plan === 'student' ? 'Student' : 'Free'}</p></div>
+        <div className="card p-4"><p className="text-xs text-muted">Plan</p><p className="text-xl mt-1">{plan === 'pro' ? 'Full access' : plan === 'student' ? 'Student' : 'Free'}</p></div>
         <div className="card p-4"><p className="text-xs text-muted">Modules complete</p><p className="font-mono text-xl mt-1 tabular-nums">{done}/{LAB_MODULES.length}</p></div>
         <div className="card p-4"><p className="text-xs text-muted">Real ECGs read</p><p className="font-mono text-xl mt-1 tabular-nums">{reads}</p></div>
       </div>

@@ -8,7 +8,7 @@ import { getAuth } from 'firebase-admin/auth';
 import { getFirestore } from 'firebase-admin/firestore';
 import firebaseConfig from '../../firebase-applet-config.json';
 
-export const PRICES: Record<string, Record<string, number>> = { student: { month: 19900, year: 149900 }, pro: { month: 29900, year: 199900 } }; // paise
+
 // Keys as pasted into Netlify, without stray spaces, line breaks or quotes around them (a common copy-paste slip).
 const clean = (v?: string) => (v ?? '').trim().replace(/^['"]|['"]$/g, '').trim();
 export const rzp = () => ({ keyId: clean(process.env.RAZORPAY_KEY_ID), secret: clean(process.env.RAZORPAY_KEY_SECRET), webhookSecret: clean(process.env.RAZORPAY_WEBHOOK_SECRET) });

@@ -1,12 +1,14 @@
-// Creates a Razorpay order for a plan. The amount is set here, never by the browser.
-import { PRICES, admin, configured, json, missingSettings, rzp, uidFrom } from './_ecgShared';
+// Creates a Razorpay order for Full access (12 months). The amount comes from src/ecg/data/pricing.ts, never the browser.
+import { priceNow } from '../../src/ecg/data/pricing';
+import { admin, configured, json, missingSettings, rzp, uidFrom } from './_ecgShared';
 
 export default async (req: Request) => {
   if (req.method !== 'POST') return json({ error: 'POST only' }, 405);
   if (!configured()) { console.error('Payments off; missing', missingSettings()); return json({ error: 'Payments are not configured', missing: missingSettings() }, 501); }
   const uid = await uidFrom(req); if (!uid) return json({ error: 'Sign in first' }, 401);
-  const { plan, period } = await req.json().catch(() => ({}));
-  const amount = PRICES[plan]?.[period]; if (!amount) return json({ error: 'Unknown plan' }, 400);
+  // One plan is sold: Full access, stored as 'pro' for 1 year (older Student/monthly plans are no longer sold).
+  const plan = 'pro', period = 'year';
+  const amount = priceNow().rupees * 100; // paise
   const { keyId, secret } = rzp();
   const basic = Buffer.from(`${keyId}:${secret}`).toString('base64');
   let r: Response;
