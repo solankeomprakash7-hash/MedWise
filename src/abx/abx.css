@@ -1,0 +1,182 @@
+/* MedWise antibiotic explorer: the shared system (ecg.css) plus the spectrum table. Teal marks activity (DESIGN.md: teal = "this is the answer"). */
+@import "../ecg/ecg.css";
+
+@layer components {
+  .mw-rise { animation: mw-rise 260ms var(--ease) both; }
+
+  /* activity dots: solid = usually active, half = variable, small dash = not active (shape as well as colour) */
+  .abx-dot { display: inline-block; width: 14px; height: 14px; border-radius: 999px; vertical-align: middle; }
+  .abx-dot--2 { background: var(--color-accent); }
+  .abx-dot--1 { border: 2px solid var(--color-accent); background: linear-gradient(90deg, var(--color-accent) 50%, transparent 50%); }
+  .abx-dot--0 { width: 10px; height: 2px; border-radius: 1px; background: var(--color-line-strong); }
+
+  .abx-check { width: 18px; height: 18px; accent-color: var(--color-ink); cursor: pointer; flex-shrink: 0; }
+  .abx-check:disabled { cursor: not-allowed; opacity: .35; }
+
+  .abx-toggle { @apply inline-flex items-center h-9 px-3 rounded-full border border-line-strong bg-card text-[14px] font-medium text-ink; transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+  .abx-toggle:hover { border-color: color-mix(in oklab, var(--color-ink) 40%, transparent); }
+  .abx-toggle[aria-pressed="true"], .abx-toggle[aria-current="page"] { background: var(--color-ink); border-color: var(--color-ink); color: #fff; }
+
+  /* WHO AWaRe: Access green, Watch amber, Reserve red (the WHO's own colour logic); a leading dot so the group is not colour alone */
+  .abx-aware { @apply inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full text-[12px] font-medium border; }
+  .abx-aware::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .abx-aware--access { background: #e4f3ea; color: #17643f; border-color: #bfe0cc; }
+  .abx-aware--watch { background: var(--color-gold-soft); color: var(--color-gold-ink); border-color: #efd7a6; }
+  .abx-aware--reserve { background: #fbe9e6; color: #9b2f1f; border-color: #f0c4bc; }
+
+  /* the table: sticky drug column, sticky organism header row */
+  .abx-scroll { max-height: min(78vh, 900px); }
+  .abx-table { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 980px; font-size: 14px; }
+  .abx-table th, .abx-table td { border-bottom: 1px solid var(--color-line); }
+  .abx-table thead th { position: sticky; top: 0; z-index: 2; background: var(--color-card); border-bottom-color: var(--color-line-strong); padding: 10px 4px; vertical-align: bottom; font-weight: 500; }
+  .abx-table td { text-align: center; padding: 0 4px; height: 52px; }
+  .abx-drug-col { position: sticky; left: 0; z-index: 1; background: var(--color-card); text-align: left; padding: 8px 12px 8px 16px; min-width: 228px; font-weight: 500; box-shadow: inset -1px 0 0 var(--color-line); }
+  .abx-table thead .abx-drug-col { z-index: 3; @apply text-[12px] uppercase text-muted; letter-spacing: .08em; }
+  .abx-colhead { @apply w-full min-h-11 px-1 rounded-sm text-[12px] font-medium text-muted leading-tight; max-width: 76px; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
+  .abx-colhead:hover { color: var(--color-ink); background: var(--color-surface); }
+  .abx-colhead[aria-pressed="true"] { background: var(--color-ink); color: #fff; }
+  .abx-table .is-must { background: color-mix(in oklab, var(--color-accent-soft) 60%, white); }
+  .abx-table thead th.is-must { background: var(--color-card); }
+
+  .abx-group th { position: sticky; left: 0; background: var(--color-surface); text-align: left; padding: 6px 16px; @apply text-[12px] font-medium uppercase text-muted; letter-spacing: .08em; }
+  .abx-group th span { position: sticky; left: 16px; }
+
+  .abx-name { @apply text-left text-[15px] font-medium text-ink min-h-11 py-1 rounded-sm; }
+  .abx-name:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--color-line-strong); }
+  tbody tr:not(.abx-group):not(.abx-detail):hover > * { background-color: color-mix(in oklab, var(--color-surface) 70%, white); }
+  tr.is-open > * { background-color: var(--color-accent-soft) !important; }
+
+  .abx-detail td { text-align: left; height: auto; padding: 0; background: var(--color-card); }
+  .abx-detail-inner { position: sticky; left: 0; padding: 16px 16px 20px 44px; max-width: min(760px, calc(100vw - 2rem)); }
+
+  @media (max-width: 639px) {
+    .abx-table { min-width: 860px; }
+    .abx-drug-col { min-width: 0; width: 150px; max-width: 150px; padding: 6px 8px 6px 10px; }
+    .abx-name { font-size: 13px; hyphens: auto; }
+    .abx-drug-col .abx-check { width: 16px; height: 16px; }
+    .abx-detail-inner { padding-left: 16px; }
+    .abx-group th { padding-left: 10px; }
+    .abx-group th span { left: 10px; }
+  }
+
+  /* the combination tray */
+  .abx-tray { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--color-card); border-top: 1px solid var(--color-line-strong);
+    box-shadow: 0 -12px 32px -16px rgb(26 28 73 / .18); padding-bottom: env(safe-area-inset-bottom); animation: mw-toast-in 260ms var(--ease); }
+  .abx-combo { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  .abx-combo li { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--color-ink); }
+
+  /* on phones the tray sits above the bottom tab bar */
+  @media (max-width: 767px) { .abx-tray { bottom: calc(64px + env(safe-area-inset-bottom, 0px)); padding-bottom: 0; } }
+
+  /* source tag: a quiet link to the Sources page */
+  .abx-src { @apply inline-flex items-center h-6 px-2 rounded-full border border-line-strong bg-card text-[12px] font-medium text-ink; }
+  .abx-src:hover { border-color: var(--color-ink); }
+
+  /* the reasoning chain on Home */
+  .abx-chain { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 768px) { .abx-chain { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .abx-chain { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+  .abx-chain li { @apply bg-card border border-line rounded-md p-4; }
+
+  /* the coverage grid inside a scenario */
+  .abx-cover { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 14px; }
+  .abx-cover th, .abx-cover td { border-bottom: 1px solid var(--color-line); padding: 10px 8px; }
+  .abx-cover thead th { @apply text-[12px] font-medium text-muted; vertical-align: bottom; text-align: center; border-bottom-color: var(--color-line-strong); }
+  .abx-cover thead th:first-child { text-align: left; }
+  .abx-cover tbody th { font-weight: 400; min-width: 180px; padding-left: 0; }
+  @media (max-width: 639px) { .abx-cover tbody th { min-width: 140px; } .abx-cover th, .abx-cover td { padding: 10px 6px; } }
+  .abx-cover td { text-align: center; }
+  .abx-cover .is-must { background: color-mix(in oklab, var(--color-accent-soft) 70%, white); }
+  .abx-cover thead th.is-must { color: var(--color-accent-ink); }
+
+  .abx-pearl { position: relative; padding-left: 18px; }
+  .abx-pearl::before { content: ""; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--color-gold); }
+
+  /* practice answer options */
+  .abx-opt { @apply w-full flex items-center gap-3 min-h-12 px-4 py-3 rounded-sm border border-line-strong bg-card text-[15px] text-ink; }
+  .abx-opt:not(:disabled):hover { border-color: var(--color-ink); }
+  .abx-opt.is-right { border-color: var(--color-ok); background: color-mix(in oklab, var(--color-ok) 8%, white); font-weight: 500; }
+  .abx-opt.is-wrong { border-color: var(--color-bad); background: color-mix(in oklab, var(--color-bad) 7%, white); }
+  .abx-opt.is-dim { opacity: .55; }
+  .abx-opt:disabled { cursor: default; }
+
+  /* the answer: first-line regimen, set apart */
+  .abx-answer { border: 1px solid color-mix(in oklab, var(--color-accent) 45%, transparent); background: color-mix(in oklab, var(--color-accent-soft) 55%, white); border-radius: 12px; }
+  .abx-reg { @apply rounded-md border border-line bg-card px-3.5 py-3; }
+
+  /* collapsible "why" sections */
+  .abx-why { border-top: 1px solid var(--color-line); }
+  .abx-why > summary { @apply flex items-center justify-between gap-3 py-4 cursor-pointer text-[17px] font-medium text-ink; list-style: none; }
+  .abx-why > summary::-webkit-details-marker { display: none; }
+  .abx-why > summary::after { content: ""; width: 9px; height: 9px; border-right: 2px solid var(--color-muted); border-bottom: 2px solid var(--color-muted); transform: rotate(45deg) translateY(-3px); transition: transform var(--dur) var(--ease); flex-shrink: 0; }
+  .abx-why[open] > summary::after { transform: rotate(225deg) translateX(-3px); }
+  .abx-why > div { padding-bottom: 20px; }
+
+  /* test-yourself cover */
+  .abx-hidden { @apply rounded-md border border-dashed border-line-strong bg-card p-5 text-center; }
+
+  /* search */
+  .abx-search { @apply w-full h-12 pl-11 pr-4 rounded-md border border-line-strong bg-card text-[16px] text-ink; }
+  .abx-search:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 1px; border-color: var(--color-ink); }
+
+  /* ───── Basics: the organism board ───── */
+  .abx-board { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 768px) { .abx-board { grid-template-columns: 5fr 5fr 2fr 3fr; } }
+  .abx-fam { display: flex; flex-direction: column; gap: 8px; }
+  .abx-fam__name { @apply text-[12px] font-medium uppercase text-muted; letter-spacing: .08em; display: flex; align-items: center; gap: 6px; }
+  .abx-fam__name::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--fam); }
+  .abx-fam__tiles { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); }
+  .abx-fam[data-fam="gpc"] { --fam: #3d5bd9; } .abx-fam[data-fam="gnr"] { --fam: #c2410c; }
+  .abx-fam[data-fam="anae"] { --fam: #6b7280; } .abx-fam[data-fam="intra"] { --fam: #0e7490; }
+  .abx-tile { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 6px; min-height: 64px; padding: 10px 10px 9px;
+    border-radius: 10px; border: 1px solid var(--color-line); background: var(--color-card); text-align: left; font-size: 13px; font-weight: 500; line-height: 1.2; color: var(--color-ink);
+    box-shadow: inset 3px 0 0 var(--fam); transition: background-color 260ms var(--ease), border-color 260ms var(--ease), color 260ms var(--ease), transform 160ms var(--ease), box-shadow 260ms var(--ease), opacity 260ms var(--ease); }
+  button.abx-tile:hover { transform: translateY(-2px); border-color: var(--color-line-strong); }
+  button.abx-tile:active { transform: scale(.97); }
+  .abx-tile__state { font-size: 11px; font-weight: 500; color: var(--color-muted); }
+  .abx-tile.is-sel { border-color: var(--color-ink); box-shadow: inset 3px 0 0 var(--fam), 0 0 0 2px var(--color-ink); }
+  .abx-tile.r-2 { background: var(--color-accent); border-color: var(--color-accent); color: #04211d; box-shadow: none; animation: mw-pop 360ms var(--ease); }
+  .abx-tile.r-2 .abx-tile__state { color: #04211d; }
+  .abx-tile.r-1 { background: repeating-linear-gradient(135deg, var(--color-accent-soft) 0 6px, #c4ece5 6px 12px); border-color: var(--color-accent); box-shadow: none; }
+  .abx-tile.r-1 .abx-tile__state { color: var(--color-accent-ink); }
+  .abx-tile.r-0 { opacity: .55; }
+  .abx-tile.is-must { outline: 2px dashed var(--color-gold); outline-offset: 2px; }
+  .abx-tile.is-must.r-2, .abx-tile.is-must.r-1 { outline-style: solid; outline-color: var(--color-accent-ink); }
+  .abx-tile.is-gap { outline: 2px solid var(--color-bad); outline-offset: 2px; animation: mw-shake 320ms var(--ease); }
+
+  /* ───── Basics: lesson path ───── */
+  .abx-hero { position: relative; overflow: hidden; border-radius: 16px; background: var(--color-ink); color: #fff; }
+  .abx-hero::after { content: ""; position: absolute; inset: auto -10% -60% 40%; height: 140%; background: radial-gradient(closest-side, rgb(24 171 151 / .45), transparent); pointer-events: none; }
+  .abx-hero > * { position: relative; z-index: 1; }
+  .abx-lesson { display: flex; gap: 14px; align-items: flex-start; }
+  .abx-num { flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-family: var(--font-mono, ui-monospace); font-weight: 500; font-size: 15px; background: var(--color-accent-soft); color: var(--color-accent-ink); }
+  .abx-num.is-done { background: var(--color-accent); color: #04211d; }
+  .abx-meter { height: 6px; border-radius: 99px; background: var(--color-line); overflow: hidden; }
+  .abx-meter > i { display: block; height: 100%; background: var(--color-accent); border-radius: inherit; transition: width 400ms var(--ease); }
+  .abx-hero .abx-meter { background: rgb(255 255 255 / .16); }
+
+  /* the cell diagram */
+  .abx-cell { width: 100%; max-width: 380px; height: auto; }
+  .abx-cell [data-t] { cursor: pointer; transition: opacity 200ms var(--ease), stroke-width 200ms var(--ease); }
+  .abx-cell [data-t]:hover { opacity: .8; }
+  .abx-cell [data-t]:focus-visible { outline: none; stroke: var(--color-ink); stroke-width: 3; }
+  .abx-cell .is-on { stroke: var(--color-ink) !important; stroke-width: 3; }
+
+  /* AWaRe sort */
+  .abx-sort { @apply rounded-md border border-line bg-card p-3 flex flex-col gap-2; transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease); }
+  .abx-sort.is-right { border-color: var(--color-ok); background: color-mix(in oklab, var(--color-ok) 6%, white); animation: mw-pop 320ms var(--ease); }
+  .abx-sort.is-wrong { border-color: var(--color-bad); background: color-mix(in oklab, var(--color-bad) 5%, white); animation: mw-shake 320ms var(--ease); }
+  .abx-bin { @apply h-9 px-2.5 rounded-sm border text-[13px] font-medium; transition: transform 120ms var(--ease), background-color var(--dur) var(--ease); }
+  .abx-bin:active { transform: scale(.96); }
+  .abx-bin--access { background: #e4f3ea; color: #17643f; border-color: #bfe0cc; }
+  .abx-bin--watch { background: var(--color-gold-soft); color: var(--color-gold-ink); border-color: #efd7a6; }
+  .abx-bin--reserve { background: #fbe9e6; color: #9b2f1f; border-color: #f0c4bc; }
+  .abx-steps { counter-reset: s; display: grid; gap: 10px; }
+  @media (min-width: 768px) { .abx-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .abx-steps li { counter-increment: s; @apply rounded-md border border-line bg-card p-4; }
+  .abx-steps li::before { content: counter(s); display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: var(--color-ink); color: #fff; font-size: 13px; font-weight: 500; margin-bottom: 8px; }
+  .abx-stars { display: inline-flex; gap: 4px; }
+  .abx-star { width: 22px; height: 22px; color: var(--color-line-strong); }
+  .abx-star.is-on { color: var(--color-gold); animation: mw-pop 420ms var(--ease) both; }
+  .abx-pick[aria-pressed="true"] { background: var(--color-ink); border-color: var(--color-ink); color: #fff; }
+}

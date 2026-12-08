@@ -2,3 +2,4 @@
 /app/*  /app.html   200
 /ecg    /ecg.html   200
 /ecg/*  /ecg.html   200
+/antibiotics  /antibiotics.html  200
