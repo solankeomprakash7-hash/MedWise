@@ -1,59 +1,1685 @@
 {
-  "_about": "Exam-style single-best-answer questions (NEET-PG / NExT style), grouped by path chapter. answer is the index of the correct option. cbme: competency code to be filled in by the reviewer.",
-  "items": [
-    { "id": "q-gram-1", "chapter": "gram", "stem": "Gram-positive bacteria stain purple because they have", "options": ["A thick peptidoglycan wall that holds crystal violet", "An outer membrane with LPS", "Mycolic acid in the wall", "No cell wall"], "answer": 0, "why": "The thick wall traps the crystal violet–iodine complex during alcohol decolourisation. Gram-negatives lose it and take up the pink counterstain.", "cbme": null, "source": "Ananthanarayan & Paniker, Textbook of Microbiology", "reviewed": false },
-    { "id": "q-gram-2", "chapter": "gram", "stem": "Which organism appears as Gram-positive cocci in clusters?", "options": ["Streptococcus pyogenes", "Staphylococcus aureus", "Neisseria meningitidis", "Enterococcus faecalis"], "answer": 1, "why": "Staphylococci divide in several planes and form grape-like clusters. Streptococci form chains; Neisseria are Gram-negative diplococci.", "cbme": null, "source": "Ananthanarayan & Paniker, Textbook of Microbiology", "reviewed": false },
-    { "id": "q-gram-3", "chapter": "gram", "stem": "Mycoplasma is not seen on Gram stain and resists penicillin because it", "options": ["Has a capsule", "Lacks a cell wall", "Makes β-lactamase", "Lives in macrophages"], "answer": 1, "why": "No cell wall: nothing to stain and no target for β-lactams. Use a macrolide or doxycycline.", "cbme": null, "source": "Ananthanarayan & Paniker, Textbook of Microbiology", "reviewed": false },
-    { "id": "q-gram-4", "chapter": "gram", "stem": "Lipopolysaccharide (endotoxin) is found in", "options": ["Gram-positive cell wall", "Gram-negative outer membrane", "Bacterial capsule", "Spore coat"], "answer": 1, "why": "LPS sits in the outer membrane of Gram-negatives; its lipid A drives septic shock.", "cbme": null, "source": "Ananthanarayan & Paniker, Textbook of Microbiology", "reviewed": false },
-
-    { "id": "q-gpc-1", "chapter": "gpc", "stem": "Drug of choice for MSSA bacteraemia", "options": ["Vancomycin", "Cloxacillin or cefazolin", "Ceftriaxone", "Ciprofloxacin"], "answer": 1, "why": "Anti-staphylococcal β-lactams kill MSSA faster than vancomycin and have better outcomes.", "cbme": null, "source": "ICMR Treatment Guidelines 2022", "reviewed": false },
-    { "id": "q-gpc-2", "chapter": "gpc", "stem": "MRSA is resistant to almost all β-lactams because of", "options": ["β-lactamase", "Efflux pump", "PBP2a encoded by mecA", "Porin loss"], "answer": 2, "why": "PBP2a has low affinity for β-lactams, so the wall keeps being built. Ceftaroline is the exception.", "cbme": null, "source": "Standard microbiology", "reviewed": false },
-    { "id": "q-gpc-3", "chapter": "gpc", "stem": "Optochin sensitivity and bile solubility identify", "options": ["Viridans streptococci", "Streptococcus pneumoniae", "Enterococcus", "Staphylococcus epidermidis"], "answer": 1, "why": "Pneumococcus is optochin-sensitive and bile-soluble; viridans streptococci are neither.", "cbme": null, "source": "Ananthanarayan & Paniker, Textbook of Microbiology", "reviewed": false },
-    { "id": "q-gpc-4", "chapter": "gpc", "stem": "Enterococci are intrinsically resistant to", "options": ["Ampicillin", "Vancomycin", "All cephalosporins", "Linezolid"], "answer": 2, "why": "Enterococcal PBPs bind cephalosporins poorly. Remember LAME: Listeria, Atypicals, MRSA, Enterococci escape cephalosporins.", "cbme": null, "source": "Sanford Guide 2024", "reviewed": false },
-    { "id": "q-gpc-5", "chapter": "gpc", "stem": "One of two blood culture bottles grows CoNS in a well patient without a line. Most likely", "options": ["Infective endocarditis", "Contamination", "MRSA sepsis", "Need for vancomycin"], "answer": 1, "why": "CoNS is a skin commensal. A single positive bottle in a well patient is usually a contaminant.", "cbme": null, "source": "Standard microbiology", "reviewed": false },
-
-    { "id": "q-bl-1", "chapter": "betalactam", "stem": "β-lactam antibiotics act by inhibiting", "options": ["Protein synthesis at 30S", "Transpeptidation of peptidoglycan", "DNA gyrase", "Folate synthesis"], "answer": 1, "why": "They acylate penicillin-binding proteins (transpeptidases), stopping cross-links. The cell lyses as it grows.", "cbme": null, "source": "KD Tripathi, Essentials of Medical Pharmacology", "reviewed": false },
-    { "id": "q-bl-2", "chapter": "betalactam", "stem": "β-lactams are bactericidal mainly against", "options": ["Dormant bacteria", "Actively growing bacteria", "Intracellular bacteria", "Spores"], "answer": 1, "why": "They kill bacteria that are building new wall, so they work best on dividing cells.", "cbme": null, "source": "KD Tripathi, Essentials of Medical Pharmacology", "reviewed": false },
-    { "id": "q-bl-3", "chapter": "betalactam", "stem": "Which cephalosporin generation best covers Pseudomonas?", "options": ["First (cefazolin)", "Second (cefuroxime)", "Third (ceftriaxone)", "Ceftazidime and cefepime"], "answer": 3, "why": "Ceftriaxone does not cover Pseudomonas; ceftazidime and cefepime do.", "cbme": null, "source": "Sanford Guide 2024", "reviewed": false },
-    { "id": "q-bl-4", "chapter": "betalactam", "stem": "Probenecid prolongs penicillin action by", "options": ["Blocking β-lactamase", "Inhibiting renal tubular secretion", "Increasing absorption", "Protein binding"], "answer": 1, "why": "Penicillin is secreted by renal tubules; probenecid competes for the transporter.", "cbme": null, "source": "KD Tripathi, Essentials of Medical Pharmacology", "reviewed": false },
-
-    { "id": "q-bla-1", "chapter": "betalactamase", "stem": "Clavulanic acid is added to amoxicillin because it", "options": ["Increases absorption", "Irreversibly inhibits β-lactamase", "Adds anaerobic cover by itself", "Blocks efflux"], "answer": 1, "why": "Clavulanate is a suicide inhibitor: the enzyme binds it and is permanently disabled, so amoxicillin survives.", "cbme": null, "source": "KD Tripathi, Essentials of Medical Pharmacology", "reviewed": false },
-    { "id": "q-bla-2", "chapter": "betalactamase", "stem": "Drug of choice for serious ESBL E. coli infection", "options": ["Ceftriaxone", "Amoxicillin-clavulanate", "A carbapenem", "Cefazolin"], "answer": 2, "why": "ESBLs break 3rd-generation cephalosporins. Carbapenems are stable; MERINO showed pip-taz is inferior for bacteraemia.", "cbme": null, "source": "Harris et al, JAMA 2018 (MERINO); IDSA AMR guidance 2024", "reviewed": false },
-    { "id": "q-bla-3", "chapter": "betalactamase", "stem": "AmpC β-lactamase is typically inducible in", "options": ["E. coli", "Enterobacter cloacae", "Streptococcus pyogenes", "Neisseria"], "answer": 1, "why": "Enterobacter, Citrobacter freundii and Klebsiella aerogenes can switch on AmpC under ceftriaxone pressure. Cefepime is preferred.", "cbme": null, "source": "IDSA AMR guidance 2024", "reviewed": false },
-    { "id": "q-bla-4", "chapter": "betalactamase", "stem": "NDM carbapenemase is not inhibited by avibactam because it is a", "options": ["Serine enzyme", "Metallo-β-lactamase needing zinc", "Porin", "Efflux pump"], "answer": 1, "why": "Avibactam blocks serine enzymes (KPC, OXA-48), not zinc-dependent metallo-enzymes like NDM.", "cbme": null, "source": "IDSA AMR guidance 2024", "reviewed": false },
-
-    { "id": "q-gn-1", "chapter": "gramneg", "stem": "Uncomplicated cystitis in a non-pregnant woman. Best first choice", "options": ["Ciprofloxacin", "Nitrofurantoin", "Meropenem", "Ceftriaxone"], "answer": 1, "why": "Nitrofurantoin concentrates in the bladder and keeps resistance low. Save quinolones.", "cbme": null, "source": "ICMR Treatment Guidelines 2022", "reviewed": false },
-    { "id": "q-gn-2", "chapter": "gramneg", "stem": "Nitrofurantoin should not be used for", "options": ["Cystitis", "Pyelonephritis", "Lower UTI prophylaxis", "E. coli cystitis"], "answer": 1, "why": "It doesn't reach useful levels in blood or kidney tissue.", "cbme": null, "source": "Sanford Guide 2024", "reviewed": false },
-    { "id": "q-gn-3", "chapter": "gramneg", "stem": "Uncomplicated enteric fever in India today: best oral choice", "options": ["Ciprofloxacin", "Azithromycin", "Amoxicillin", "Chloramphenicol"], "answer": 1, "why": "Most Indian S. Typhi isolates are quinolone non-susceptible. Azithromycin works orally.", "cbme": null, "source": "ICMR Treatment Guidelines 2022", "reviewed": false },
-    { "id": "q-gn-4", "chapter": "gramneg", "stem": "Aminoglycosides kill bacteria by", "options": ["Binding 30S and causing misreading", "Inhibiting cell wall", "Inhibiting DNA gyrase", "Blocking 50S peptidyl transferase"], "answer": 0, "why": "They bind the 30S subunit and cause mRNA misreading. Uptake needs oxygen, so no anaerobic activity.", "cbme": null, "source": "KD Tripathi, Essentials of Medical Pharmacology", "reviewed": false },
-    { "id": "q-gn-5", "chapter": "gramneg", "stem": "Fluoroquinolones act by inhibiting", "options": ["DNA gyrase and topoisomerase IV", "RNA polymerase", "Dihydrofolate reductase", "PBPs"], "answer": 0, "why": "They trap gyrase and topoisomerase IV on DNA. Mutations in gyrA cause resistance.", "cbme": null, "source": "KD Tripathi, Essentials of Medical Pharmacology", "reviewed": false },
-    { "id": "q-gn-6", "chapter": "gramneg", "stem": "The aminoglycoside side effects to monitor are", "options": ["Hepatitis and rash", "Nephrotoxicity and ototoxicity", "QT prolongation", "Tendon rupture"], "answer": 1, "why": "Kidney and inner-ear toxicity. Use once-daily dosing and check levels in prolonged courses.", "cbme": null, "source": "KD Tripathi, Essentials of Medical Pharmacology", "reviewed": false },
-
-    { "id": "q-nf-1", "chapter": "nonferm", "stem": "Carbapenem resistance in Pseudomonas without a carbapenemase is commonly due to", "options": ["Loss of OprD porin", "mecA", "vanA", "PBP5"], "answer": 0, "why": "Losing the OprD door keeps imipenem and meropenem out, often with efflux pumps.", "cbme": null, "source": "Standard microbiology", "reviewed": false },
-    { "id": "q-nf-2", "chapter": "nonferm", "stem": "Which drug does NOT cover Pseudomonas?", "options": ["Piperacillin-tazobactam", "Ceftriaxone", "Cefepime", "Amikacin"], "answer": 1, "why": "Ceftriaxone misses Pseudomonas. Pip-taz, ceftazidime, cefepime, carbapenems (not ertapenem) and aminoglycosides cover it.", "cbme": null, "source": "Sanford Guide 2024", "reviewed": false },
-    { "id": "q-nf-3", "chapter": "nonferm", "stem": "Melioidosis intensive phase is treated with", "options": ["Ceftazidime or meropenem", "Ceftriaxone", "Azithromycin", "Vancomycin"], "answer": 0, "why": "Burkholderia pseudomallei: IV ceftazidime or meropenem, then months of co-trimoxazole eradication.", "cbme": null, "source": "ICMR Treatment Guidelines 2022", "reviewed": false },
-    { "id": "q-nf-4", "chapter": "nonferm", "stem": "Ertapenem differs from meropenem because it does not cover", "options": ["E. coli", "Pseudomonas and Acinetobacter", "Anaerobes", "ESBL producers"], "answer": 1, "why": "Ertapenem is a once-daily carbapenem for ESBL Enterobacterales that spares meropenem; it misses non-fermenters.", "cbme": null, "source": "Sanford Guide 2024", "reviewed": false },
-
-    { "id": "q-an-1", "chapter": "anaerobes", "stem": "Drug of choice for anaerobic cover below the diaphragm", "options": ["Gentamicin", "Metronidazole", "Ceftriaxone", "Ciprofloxacin"], "answer": 1, "why": "Metronidazole is reliable against B. fragilis. Aminoglycosides have no anaerobic activity.", "cbme": null, "source": "ICMR Treatment Guidelines 2022", "reviewed": false },
-    { "id": "q-an-2", "chapter": "anaerobes", "stem": "Treatment of first episode non-severe C. difficile infection", "options": ["Oral vancomycin or fidaxomicin", "IV vancomycin", "Clindamycin", "Ciprofloxacin"], "answer": 0, "why": "Oral vancomycin stays in the gut. IV vancomycin does not reach the colon.", "cbme": null, "source": "IDSA/SHEA C. difficile guideline 2021 update", "reviewed": false },
-    { "id": "q-an-3", "chapter": "anaerobes", "stem": "Metronidazole with alcohol causes", "options": ["Red man syndrome", "Disulfiram-like reaction", "Grey baby syndrome", "Tendinitis"], "answer": 1, "why": "It inhibits aldehyde dehydrogenase: flushing, vomiting, palpitations.", "cbme": null, "source": "KD Tripathi, Essentials of Medical Pharmacology", "reviewed": false },
-    { "id": "q-an-4", "chapter": "anaerobes", "stem": "Which antibiotic carries the highest C. difficile risk?", "options": ["Doxycycline", "Clindamycin", "Nitrofurantoin", "Gentamicin"], "answer": 1, "why": "Clindamycin, quinolones and cephalosporins top the list. Doxycycline has low risk.", "cbme": null, "source": "IDSA/SHEA 2021", "reviewed": false },
-
-    { "id": "q-at-1", "chapter": "atypicals", "stem": "Drug of choice for scrub typhus", "options": ["Ceftriaxone", "Doxycycline", "Ciprofloxacin", "Amoxicillin"], "answer": 1, "why": "Orientia is intracellular. Doxycycline, or azithromycin in pregnancy and children.", "cbme": null, "source": "ICMR Treatment Guidelines 2022", "reviewed": false },
-    { "id": "q-at-2", "chapter": "atypicals", "stem": "Macrolides act by binding", "options": ["30S subunit", "50S subunit", "DNA gyrase", "Cell wall precursors"], "answer": 1, "why": "They block the 50S exit tunnel and stop peptide elongation. Bacteriostatic at usual doses.", "cbme": null, "source": "KD Tripathi, Essentials of Medical Pharmacology", "reviewed": false },
-    { "id": "q-at-3", "chapter": "atypicals", "stem": "Tetracyclines should be avoided in", "options": ["Adults with acne", "Pregnancy and young children", "Scrub typhus", "Cholera"], "answer": 1, "why": "They deposit in developing teeth and bone. Short doxycycline courses are an exception many guidelines now allow in rickettsial disease in children.", "cbme": null, "source": "KD Tripathi; CDC rickettsial guidance", "reviewed": false },
-    { "id": "q-at-4", "chapter": "atypicals", "stem": "Severe leptospirosis is treated with", "options": ["Penicillin G or ceftriaxone", "Vancomycin", "Metronidazole", "Nitrofurantoin"], "answer": 0, "why": "IV penicillin G or ceftriaxone for severe disease; doxycycline for mild.", "cbme": null, "source": "ICMR Treatment Guidelines 2022", "reviewed": false },
-    { "id": "q-at-5", "chapter": "atypicals", "stem": "Listeria meningitis: the drug you must add", "options": ["Ceftriaxone", "Ampicillin", "Vancomycin", "Meropenem alone"], "answer": 1, "why": "Listeria is intrinsically resistant to cephalosporins. Add ampicillin in the elderly, pregnant and immunosuppressed.", "cbme": null, "source": "IDSA meningitis guideline 2004", "reviewed": false },
-
-    { "id": "q-ll-1", "chapter": "lastline", "stem": "Vancomycin acts by", "options": ["Binding PBPs", "Binding D-Ala-D-Ala of wall precursors", "Inhibiting 30S", "Disrupting membranes"], "answer": 1, "why": "It caps the D-Ala-D-Ala tip so the block can't be added to the wall.", "cbme": null, "source": "KD Tripathi, Essentials of Medical Pharmacology", "reviewed": false },
-    { "id": "q-ll-2", "chapter": "lastline", "stem": "Red man syndrome with vancomycin is prevented by", "options": ["Faster infusion", "Slower infusion over at least 1 hour", "Adding gentamicin", "Oral route"], "answer": 1, "why": "It's histamine release from rapid infusion, not true allergy.", "cbme": null, "source": "KD Tripathi, Essentials of Medical Pharmacology", "reviewed": false },
-    { "id": "q-ll-3", "chapter": "lastline", "stem": "Daptomycin should not be used for", "options": ["MRSA bacteraemia", "Pneumonia", "VRE bacteraemia", "Skin infection"], "answer": 1, "why": "Lung surfactant inactivates daptomycin.", "cbme": null, "source": "Sanford Guide 2024", "reviewed": false },
-    { "id": "q-ll-4", "chapter": "lastline", "stem": "Colistin's main dose-limiting toxicity", "options": ["Hepatotoxicity", "Nephrotoxicity", "Ototoxicity only", "Bone-marrow suppression"], "answer": 1, "why": "Kidney injury is common; neurotoxicity also occurs. Dose by renal function.", "cbme": null, "source": "Tsuji et al, Pharmacotherapy 2019 (polymyxin consensus)", "reviewed": false },
-    { "id": "q-ll-5", "chapter": "lastline", "stem": "Linezolid used beyond 2 weeks needs monitoring of", "options": ["Blood counts", "Liver enzymes only", "Hearing", "Urine output"], "answer": 0, "why": "Myelosuppression, especially thrombocytopenia. Also serotonin syndrome with SSRIs.", "cbme": null, "source": "KD Tripathi, Essentials of Medical Pharmacology", "reviewed": false },
-
-    { "id": "q-st-1", "chapter": "stewardship", "stem": "The best time to send blood cultures is", "options": ["After 48 h of antibiotics", "Before the first antibiotic dose", "Only if fever persists", "After de-escalation"], "answer": 1, "why": "Antibiotics sterilise cultures fast. Send them first, but don't delay treatment in shock.", "cbme": null, "source": "Surviving Sepsis Campaign 2021", "reviewed": false },
-    { "id": "q-st-2", "chapter": "stewardship", "stem": "Asymptomatic bacteriuria should be treated in", "options": ["Elderly with catheters", "Pregnancy", "Diabetics", "Everyone with pyuria"], "answer": 1, "why": "Treat only in pregnancy and before urological procedures that breach mucosa.", "cbme": null, "source": "IDSA ASB guideline 2019", "reviewed": false },
-    { "id": "q-st-3", "chapter": "stewardship", "stem": "Duration for uncomplicated Gram-negative bacteraemia with good response", "options": ["3 days", "7 days", "14 days", "21 days"], "answer": 1, "why": "Seven days was non-inferior to fourteen in a randomised trial.", "cbme": null, "source": "Yahav et al, Clin Infect Dis 2019", "reviewed": false },
-    { "id": "q-st-4", "chapter": "stewardship", "stem": "In the WHO AWaRe system, meropenem is", "options": ["Access", "Watch", "Reserve", "Not classified"], "answer": 1, "why": "Carbapenems are Watch. Colistin and ceftazidime-avibactam are Reserve.", "cbme": null, "source": "WHO AWaRe classification 2023", "reviewed": false }
-  ]
+ "_about": "Exam-style single-best-answer questions (NEET-PG / NExT style), grouped by path chapter. answer is the index of the correct option. cbme: competency code to be filled in by the reviewer.",
+ "items": [
+  {
+   "id": "q-gram-1",
+   "chapter": "gram",
+   "stem": "Gram-positive bacteria stain purple because they have",
+   "options": [
+    "A thick peptidoglycan wall that holds crystal violet",
+    "An outer membrane with LPS",
+    "Mycolic acid in the wall",
+    "No cell wall"
+   ],
+   "answer": 0,
+   "why": "The thick wall traps the crystal violet–iodine complex during alcohol decolourisation. Gram-negatives lose it and take up the pink counterstain.",
+   "cbme": null,
+   "source": "Ananthanarayan & Paniker, Textbook of Microbiology",
+   "reviewed": false
+  },
+  {
+   "id": "q-gram-2",
+   "chapter": "gram",
+   "stem": "Which organism appears as Gram-positive cocci in clusters?",
+   "options": [
+    "Streptococcus pyogenes",
+    "Staphylococcus aureus",
+    "Neisseria meningitidis",
+    "Enterococcus faecalis"
+   ],
+   "answer": 1,
+   "why": "Staphylococci divide in several planes and form grape-like clusters. Streptococci form chains; Neisseria are Gram-negative diplococci.",
+   "cbme": null,
+   "source": "Ananthanarayan & Paniker, Textbook of Microbiology",
+   "reviewed": false
+  },
+  {
+   "id": "q-gram-3",
+   "chapter": "gram",
+   "stem": "Mycoplasma is not seen on Gram stain and resists penicillin because it",
+   "options": [
+    "Has a capsule",
+    "Lacks a cell wall",
+    "Makes β-lactamase",
+    "Lives in macrophages"
+   ],
+   "answer": 1,
+   "why": "No cell wall: nothing to stain and no target for β-lactams. Use a macrolide or doxycycline.",
+   "cbme": null,
+   "source": "Ananthanarayan & Paniker, Textbook of Microbiology",
+   "reviewed": false
+  },
+  {
+   "id": "q-gram-4",
+   "chapter": "gram",
+   "stem": "Lipopolysaccharide (endotoxin) is found in",
+   "options": [
+    "Gram-positive cell wall",
+    "Gram-negative outer membrane",
+    "Bacterial capsule",
+    "Spore coat"
+   ],
+   "answer": 1,
+   "why": "LPS sits in the outer membrane of Gram-negatives; its lipid A drives septic shock.",
+   "cbme": null,
+   "source": "Ananthanarayan & Paniker, Textbook of Microbiology",
+   "reviewed": false
+  },
+  {
+   "id": "q-gpc-1",
+   "chapter": "gpc",
+   "stem": "Drug of choice for MSSA bacteraemia",
+   "options": [
+    "Vancomycin",
+    "Cloxacillin or cefazolin",
+    "Ceftriaxone",
+    "Ciprofloxacin"
+   ],
+   "answer": 1,
+   "why": "Anti-staphylococcal β-lactams kill MSSA faster than vancomycin and have better outcomes.",
+   "cbme": null,
+   "source": "ICMR Treatment Guidelines 2022",
+   "reviewed": false
+  },
+  {
+   "id": "q-gpc-2",
+   "chapter": "gpc",
+   "stem": "MRSA is resistant to almost all β-lactams because of",
+   "options": [
+    "β-lactamase",
+    "Efflux pump",
+    "PBP2a encoded by mecA",
+    "Porin loss"
+   ],
+   "answer": 2,
+   "why": "PBP2a has low affinity for β-lactams, so the wall keeps being built. Ceftaroline is the exception.",
+   "cbme": null,
+   "source": "Standard microbiology",
+   "reviewed": false
+  },
+  {
+   "id": "q-gpc-3",
+   "chapter": "gpc",
+   "stem": "Optochin sensitivity and bile solubility identify",
+   "options": [
+    "Viridans streptococci",
+    "Streptococcus pneumoniae",
+    "Enterococcus",
+    "Staphylococcus epidermidis"
+   ],
+   "answer": 1,
+   "why": "Pneumococcus is optochin-sensitive and bile-soluble; viridans streptococci are neither.",
+   "cbme": null,
+   "source": "Ananthanarayan & Paniker, Textbook of Microbiology",
+   "reviewed": false
+  },
+  {
+   "id": "q-gpc-4",
+   "chapter": "gpc",
+   "stem": "Enterococci are intrinsically resistant to",
+   "options": [
+    "Ampicillin",
+    "Vancomycin",
+    "All cephalosporins",
+    "Linezolid"
+   ],
+   "answer": 2,
+   "why": "Enterococcal PBPs bind cephalosporins poorly. Remember LAME: Listeria, Atypicals, MRSA, Enterococci escape cephalosporins.",
+   "cbme": null,
+   "source": "Sanford Guide 2024",
+   "reviewed": false
+  },
+  {
+   "id": "q-gpc-5",
+   "chapter": "gpc",
+   "stem": "One of two blood culture bottles grows CoNS in a well patient without a line. Most likely",
+   "options": [
+    "Infective endocarditis",
+    "Contamination",
+    "MRSA sepsis",
+    "Need for vancomycin"
+   ],
+   "answer": 1,
+   "why": "CoNS is a skin commensal. A single positive bottle in a well patient is usually a contaminant.",
+   "cbme": null,
+   "source": "Standard microbiology",
+   "reviewed": false
+  },
+  {
+   "id": "q-bl-1",
+   "chapter": "betalactam",
+   "stem": "β-lactam antibiotics act by inhibiting",
+   "options": [
+    "Protein synthesis at 30S",
+    "Transpeptidation of peptidoglycan",
+    "DNA gyrase",
+    "Folate synthesis"
+   ],
+   "answer": 1,
+   "why": "They acylate penicillin-binding proteins (transpeptidases), stopping cross-links. The cell lyses as it grows.",
+   "cbme": null,
+   "source": "KD Tripathi, Essentials of Medical Pharmacology",
+   "reviewed": false
+  },
+  {
+   "id": "q-bl-2",
+   "chapter": "betalactam",
+   "stem": "β-lactams are bactericidal mainly against",
+   "options": [
+    "Dormant bacteria",
+    "Actively growing bacteria",
+    "Intracellular bacteria",
+    "Spores"
+   ],
+   "answer": 1,
+   "why": "They kill bacteria that are building new wall, so they work best on dividing cells.",
+   "cbme": null,
+   "source": "KD Tripathi, Essentials of Medical Pharmacology",
+   "reviewed": false
+  },
+  {
+   "id": "q-bl-3",
+   "chapter": "betalactam",
+   "stem": "Which cephalosporin generation best covers Pseudomonas?",
+   "options": [
+    "First (cefazolin)",
+    "Second (cefuroxime)",
+    "Third (ceftriaxone)",
+    "Ceftazidime and cefepime"
+   ],
+   "answer": 3,
+   "why": "Ceftriaxone does not cover Pseudomonas; ceftazidime and cefepime do.",
+   "cbme": null,
+   "source": "Sanford Guide 2024",
+   "reviewed": false
+  },
+  {
+   "id": "q-bl-4",
+   "chapter": "betalactam",
+   "stem": "Probenecid prolongs penicillin action by",
+   "options": [
+    "Blocking β-lactamase",
+    "Inhibiting renal tubular secretion",
+    "Increasing absorption",
+    "Protein binding"
+   ],
+   "answer": 1,
+   "why": "Penicillin is secreted by renal tubules; probenecid competes for the transporter.",
+   "cbme": null,
+   "source": "KD Tripathi, Essentials of Medical Pharmacology",
+   "reviewed": false
+  },
+  {
+   "id": "q-bla-1",
+   "chapter": "betalactamase",
+   "stem": "Clavulanic acid is added to amoxicillin because it",
+   "options": [
+    "Increases absorption",
+    "Irreversibly inhibits β-lactamase",
+    "Adds anaerobic cover by itself",
+    "Blocks efflux"
+   ],
+   "answer": 1,
+   "why": "Clavulanate is a suicide inhibitor: the enzyme binds it and is permanently disabled, so amoxicillin survives.",
+   "cbme": null,
+   "source": "KD Tripathi, Essentials of Medical Pharmacology",
+   "reviewed": false
+  },
+  {
+   "id": "q-bla-2",
+   "chapter": "betalactamase",
+   "stem": "Drug of choice for serious ESBL E. coli infection",
+   "options": [
+    "Ceftriaxone",
+    "Amoxicillin-clavulanate",
+    "A carbapenem",
+    "Cefazolin"
+   ],
+   "answer": 2,
+   "why": "ESBLs break 3rd-generation cephalosporins. Carbapenems are stable; MERINO showed pip-taz is inferior for bacteraemia.",
+   "cbme": null,
+   "source": "Harris et al, JAMA 2018 (MERINO); IDSA AMR guidance 2024",
+   "reviewed": false
+  },
+  {
+   "id": "q-bla-3",
+   "chapter": "betalactamase",
+   "stem": "AmpC β-lactamase is typically inducible in",
+   "options": [
+    "E. coli",
+    "Enterobacter cloacae",
+    "Streptococcus pyogenes",
+    "Neisseria"
+   ],
+   "answer": 1,
+   "why": "Enterobacter, Citrobacter freundii and Klebsiella aerogenes can switch on AmpC under ceftriaxone pressure. Cefepime is preferred.",
+   "cbme": null,
+   "source": "IDSA AMR guidance 2024",
+   "reviewed": false
+  },
+  {
+   "id": "q-bla-4",
+   "chapter": "betalactamase",
+   "stem": "NDM carbapenemase is not inhibited by avibactam because it is a",
+   "options": [
+    "Serine enzyme",
+    "Metallo-β-lactamase needing zinc",
+    "Porin",
+    "Efflux pump"
+   ],
+   "answer": 1,
+   "why": "Avibactam blocks serine enzymes (KPC, OXA-48), not zinc-dependent metallo-enzymes like NDM.",
+   "cbme": null,
+   "source": "IDSA AMR guidance 2024",
+   "reviewed": false
+  },
+  {
+   "id": "q-gn-1",
+   "chapter": "gramneg",
+   "stem": "Uncomplicated cystitis in a non-pregnant woman. Best first choice",
+   "options": [
+    "Ciprofloxacin",
+    "Nitrofurantoin",
+    "Meropenem",
+    "Ceftriaxone"
+   ],
+   "answer": 1,
+   "why": "Nitrofurantoin concentrates in the bladder and keeps resistance low. Save quinolones.",
+   "cbme": null,
+   "source": "ICMR Treatment Guidelines 2022",
+   "reviewed": false
+  },
+  {
+   "id": "q-gn-2",
+   "chapter": "gramneg",
+   "stem": "Nitrofurantoin should not be used for",
+   "options": [
+    "Cystitis",
+    "Pyelonephritis",
+    "Lower UTI prophylaxis",
+    "E. coli cystitis"
+   ],
+   "answer": 1,
+   "why": "It doesn't reach useful levels in blood or kidney tissue.",
+   "cbme": null,
+   "source": "Sanford Guide 2024",
+   "reviewed": false
+  },
+  {
+   "id": "q-gn-3",
+   "chapter": "gramneg",
+   "stem": "Uncomplicated enteric fever in India today: best oral choice",
+   "options": [
+    "Ciprofloxacin",
+    "Azithromycin",
+    "Amoxicillin",
+    "Chloramphenicol"
+   ],
+   "answer": 1,
+   "why": "Most Indian S. Typhi isolates are quinolone non-susceptible. Azithromycin works orally.",
+   "cbme": null,
+   "source": "ICMR Treatment Guidelines 2022",
+   "reviewed": false
+  },
+  {
+   "id": "q-gn-4",
+   "chapter": "gramneg",
+   "stem": "Aminoglycosides kill bacteria by",
+   "options": [
+    "Binding 30S and causing misreading",
+    "Inhibiting cell wall",
+    "Inhibiting DNA gyrase",
+    "Blocking 50S peptidyl transferase"
+   ],
+   "answer": 0,
+   "why": "They bind the 30S subunit and cause mRNA misreading. Uptake needs oxygen, so no anaerobic activity.",
+   "cbme": null,
+   "source": "KD Tripathi, Essentials of Medical Pharmacology",
+   "reviewed": false
+  },
+  {
+   "id": "q-gn-5",
+   "chapter": "gramneg",
+   "stem": "Fluoroquinolones act by inhibiting",
+   "options": [
+    "DNA gyrase and topoisomerase IV",
+    "RNA polymerase",
+    "Dihydrofolate reductase",
+    "PBPs"
+   ],
+   "answer": 0,
+   "why": "They trap gyrase and topoisomerase IV on DNA. Mutations in gyrA cause resistance.",
+   "cbme": null,
+   "source": "KD Tripathi, Essentials of Medical Pharmacology",
+   "reviewed": false
+  },
+  {
+   "id": "q-gn-6",
+   "chapter": "gramneg",
+   "stem": "The aminoglycoside side effects to monitor are",
+   "options": [
+    "Hepatitis and rash",
+    "Nephrotoxicity and ototoxicity",
+    "QT prolongation",
+    "Tendon rupture"
+   ],
+   "answer": 1,
+   "why": "Kidney and inner-ear toxicity. Use once-daily dosing and check levels in prolonged courses.",
+   "cbme": null,
+   "source": "KD Tripathi, Essentials of Medical Pharmacology",
+   "reviewed": false
+  },
+  {
+   "id": "q-nf-1",
+   "chapter": "nonferm",
+   "stem": "Carbapenem resistance in Pseudomonas without a carbapenemase is commonly due to",
+   "options": [
+    "Loss of OprD porin",
+    "mecA",
+    "vanA",
+    "PBP5"
+   ],
+   "answer": 0,
+   "why": "Losing the OprD door keeps imipenem and meropenem out, often with efflux pumps.",
+   "cbme": null,
+   "source": "Standard microbiology",
+   "reviewed": false
+  },
+  {
+   "id": "q-nf-2",
+   "chapter": "nonferm",
+   "stem": "Which drug does NOT cover Pseudomonas?",
+   "options": [
+    "Piperacillin-tazobactam",
+    "Ceftriaxone",
+    "Cefepime",
+    "Amikacin"
+   ],
+   "answer": 1,
+   "why": "Ceftriaxone misses Pseudomonas. Pip-taz, ceftazidime, cefepime, carbapenems (not ertapenem) and aminoglycosides cover it.",
+   "cbme": null,
+   "source": "Sanford Guide 2024",
+   "reviewed": false
+  },
+  {
+   "id": "q-nf-3",
+   "chapter": "nonferm",
+   "stem": "Melioidosis intensive phase is treated with",
+   "options": [
+    "Ceftazidime or meropenem",
+    "Ceftriaxone",
+    "Azithromycin",
+    "Vancomycin"
+   ],
+   "answer": 0,
+   "why": "Burkholderia pseudomallei: IV ceftazidime or meropenem, then months of co-trimoxazole eradication.",
+   "cbme": null,
+   "source": "ICMR Treatment Guidelines 2022",
+   "reviewed": false
+  },
+  {
+   "id": "q-nf-4",
+   "chapter": "nonferm",
+   "stem": "Ertapenem differs from meropenem because it does not cover",
+   "options": [
+    "E. coli",
+    "Pseudomonas and Acinetobacter",
+    "Anaerobes",
+    "ESBL producers"
+   ],
+   "answer": 1,
+   "why": "Ertapenem is a once-daily carbapenem for ESBL Enterobacterales that spares meropenem; it misses non-fermenters.",
+   "cbme": null,
+   "source": "Sanford Guide 2024",
+   "reviewed": false
+  },
+  {
+   "id": "q-an-1",
+   "chapter": "anaerobes",
+   "stem": "Drug of choice for anaerobic cover below the diaphragm",
+   "options": [
+    "Gentamicin",
+    "Metronidazole",
+    "Ceftriaxone",
+    "Ciprofloxacin"
+   ],
+   "answer": 1,
+   "why": "Metronidazole is reliable against B. fragilis. Aminoglycosides have no anaerobic activity.",
+   "cbme": null,
+   "source": "ICMR Treatment Guidelines 2022",
+   "reviewed": false
+  },
+  {
+   "id": "q-an-2",
+   "chapter": "anaerobes",
+   "stem": "Treatment of first episode non-severe C. difficile infection",
+   "options": [
+    "Oral vancomycin or fidaxomicin",
+    "IV vancomycin",
+    "Clindamycin",
+    "Ciprofloxacin"
+   ],
+   "answer": 0,
+   "why": "Oral vancomycin stays in the gut. IV vancomycin does not reach the colon.",
+   "cbme": null,
+   "source": "IDSA/SHEA C. difficile guideline 2021 update",
+   "reviewed": false
+  },
+  {
+   "id": "q-an-3",
+   "chapter": "anaerobes",
+   "stem": "Metronidazole with alcohol causes",
+   "options": [
+    "Red man syndrome",
+    "Disulfiram-like reaction",
+    "Grey baby syndrome",
+    "Tendinitis"
+   ],
+   "answer": 1,
+   "why": "It inhibits aldehyde dehydrogenase: flushing, vomiting, palpitations.",
+   "cbme": null,
+   "source": "KD Tripathi, Essentials of Medical Pharmacology",
+   "reviewed": false
+  },
+  {
+   "id": "q-an-4",
+   "chapter": "anaerobes",
+   "stem": "Which antibiotic carries the highest C. difficile risk?",
+   "options": [
+    "Doxycycline",
+    "Clindamycin",
+    "Nitrofurantoin",
+    "Gentamicin"
+   ],
+   "answer": 1,
+   "why": "Clindamycin, quinolones and cephalosporins top the list. Doxycycline has low risk.",
+   "cbme": null,
+   "source": "IDSA/SHEA 2021",
+   "reviewed": false
+  },
+  {
+   "id": "q-at-1",
+   "chapter": "atypicals",
+   "stem": "Drug of choice for scrub typhus",
+   "options": [
+    "Ceftriaxone",
+    "Doxycycline",
+    "Ciprofloxacin",
+    "Amoxicillin"
+   ],
+   "answer": 1,
+   "why": "Orientia is intracellular. Doxycycline, or azithromycin in pregnancy and children.",
+   "cbme": null,
+   "source": "ICMR Treatment Guidelines 2022",
+   "reviewed": false
+  },
+  {
+   "id": "q-at-2",
+   "chapter": "atypicals",
+   "stem": "Macrolides act by binding",
+   "options": [
+    "30S subunit",
+    "50S subunit",
+    "DNA gyrase",
+    "Cell wall precursors"
+   ],
+   "answer": 1,
+   "why": "They block the 50S exit tunnel and stop peptide elongation. Bacteriostatic at usual doses.",
+   "cbme": null,
+   "source": "KD Tripathi, Essentials of Medical Pharmacology",
+   "reviewed": false
+  },
+  {
+   "id": "q-at-3",
+   "chapter": "atypicals",
+   "stem": "Tetracyclines should be avoided in",
+   "options": [
+    "Adults with acne",
+    "Pregnancy and young children",
+    "Scrub typhus",
+    "Cholera"
+   ],
+   "answer": 1,
+   "why": "They deposit in developing teeth and bone. Short doxycycline courses are an exception many guidelines now allow in rickettsial disease in children.",
+   "cbme": null,
+   "source": "KD Tripathi; CDC rickettsial guidance",
+   "reviewed": false
+  },
+  {
+   "id": "q-at-4",
+   "chapter": "atypicals",
+   "stem": "Severe leptospirosis is treated with",
+   "options": [
+    "Penicillin G or ceftriaxone",
+    "Vancomycin",
+    "Metronidazole",
+    "Nitrofurantoin"
+   ],
+   "answer": 0,
+   "why": "IV penicillin G or ceftriaxone for severe disease; doxycycline for mild.",
+   "cbme": null,
+   "source": "ICMR Treatment Guidelines 2022",
+   "reviewed": false
+  },
+  {
+   "id": "q-at-5",
+   "chapter": "atypicals",
+   "stem": "Listeria meningitis: the drug you must add",
+   "options": [
+    "Ceftriaxone",
+    "Ampicillin",
+    "Vancomycin",
+    "Meropenem alone"
+   ],
+   "answer": 1,
+   "why": "Listeria is intrinsically resistant to cephalosporins. Add ampicillin in the elderly, pregnant and immunosuppressed.",
+   "cbme": null,
+   "source": "IDSA meningitis guideline 2004",
+   "reviewed": false
+  },
+  {
+   "id": "q-ll-1",
+   "chapter": "lastline",
+   "stem": "Vancomycin acts by",
+   "options": [
+    "Binding PBPs",
+    "Binding D-Ala-D-Ala of wall precursors",
+    "Inhibiting 30S",
+    "Disrupting membranes"
+   ],
+   "answer": 1,
+   "why": "It caps the D-Ala-D-Ala tip so the block can't be added to the wall.",
+   "cbme": null,
+   "source": "KD Tripathi, Essentials of Medical Pharmacology",
+   "reviewed": false
+  },
+  {
+   "id": "q-ll-2",
+   "chapter": "lastline",
+   "stem": "Red man syndrome with vancomycin is prevented by",
+   "options": [
+    "Faster infusion",
+    "Slower infusion over at least 1 hour",
+    "Adding gentamicin",
+    "Oral route"
+   ],
+   "answer": 1,
+   "why": "It's histamine release from rapid infusion, not true allergy.",
+   "cbme": null,
+   "source": "KD Tripathi, Essentials of Medical Pharmacology",
+   "reviewed": false
+  },
+  {
+   "id": "q-ll-3",
+   "chapter": "lastline",
+   "stem": "Daptomycin should not be used for",
+   "options": [
+    "MRSA bacteraemia",
+    "Pneumonia",
+    "VRE bacteraemia",
+    "Skin infection"
+   ],
+   "answer": 1,
+   "why": "Lung surfactant inactivates daptomycin.",
+   "cbme": null,
+   "source": "Sanford Guide 2024",
+   "reviewed": false
+  },
+  {
+   "id": "q-ll-4",
+   "chapter": "lastline",
+   "stem": "Colistin's main dose-limiting toxicity",
+   "options": [
+    "Hepatotoxicity",
+    "Nephrotoxicity",
+    "Ototoxicity only",
+    "Bone-marrow suppression"
+   ],
+   "answer": 1,
+   "why": "Kidney injury is common; neurotoxicity also occurs. Dose by renal function.",
+   "cbme": null,
+   "source": "Tsuji et al, Pharmacotherapy 2019 (polymyxin consensus)",
+   "reviewed": false
+  },
+  {
+   "id": "q-ll-5",
+   "chapter": "lastline",
+   "stem": "Linezolid used beyond 2 weeks needs monitoring of",
+   "options": [
+    "Blood counts",
+    "Liver enzymes only",
+    "Hearing",
+    "Urine output"
+   ],
+   "answer": 0,
+   "why": "Myelosuppression, especially thrombocytopenia. Also serotonin syndrome with SSRIs.",
+   "cbme": null,
+   "source": "KD Tripathi, Essentials of Medical Pharmacology",
+   "reviewed": false
+  },
+  {
+   "id": "q-st-1",
+   "chapter": "stewardship",
+   "stem": "The best time to send blood cultures is",
+   "options": [
+    "After 48 h of antibiotics",
+    "Before the first antibiotic dose",
+    "Only if fever persists",
+    "After de-escalation"
+   ],
+   "answer": 1,
+   "why": "Antibiotics sterilise cultures fast. Send them first, but don't delay treatment in shock.",
+   "cbme": null,
+   "source": "Surviving Sepsis Campaign 2021",
+   "reviewed": false
+  },
+  {
+   "id": "q-st-2",
+   "chapter": "stewardship",
+   "stem": "Asymptomatic bacteriuria should be treated in",
+   "options": [
+    "Elderly with catheters",
+    "Pregnancy",
+    "Diabetics",
+    "Everyone with pyuria"
+   ],
+   "answer": 1,
+   "why": "Treat only in pregnancy and before urological procedures that breach mucosa.",
+   "cbme": null,
+   "source": "IDSA ASB guideline 2019",
+   "reviewed": false
+  },
+  {
+   "id": "q-st-3",
+   "chapter": "stewardship",
+   "stem": "Duration for uncomplicated Gram-negative bacteraemia with good response",
+   "options": [
+    "3 days",
+    "7 days",
+    "14 days",
+    "21 days"
+   ],
+   "answer": 1,
+   "why": "Seven days was non-inferior to fourteen in a randomised trial.",
+   "cbme": null,
+   "source": "Yahav et al, Clin Infect Dis 2019",
+   "reviewed": false
+  },
+  {
+   "id": "q-st-4",
+   "chapter": "stewardship",
+   "stem": "In the WHO AWaRe system, meropenem is",
+   "options": [
+    "Access",
+    "Watch",
+    "Reserve",
+    "Not classified"
+   ],
+   "answer": 1,
+   "why": "Carbapenems are Watch. Colistin and ceftazidime-avibactam are Reserve.",
+   "cbme": null,
+   "source": "WHO AWaRe classification 2023",
+   "reviewed": false
+  },
+  {
+   "id": "q-need-1",
+   "chapter": "need",
+   "stem": "A 24-year-old has 3 days of runny nose, sore throat and cough, temperature 37.8 °C. The best plan is",
+   "options": [
+    "Amoxicillin for 5 days",
+    "Azithromycin for 3 days",
+    "No antibiotic, symptom relief and safety-net advice",
+    "Cefixime for 7 days"
+   ],
+   "answer": 2,
+   "why": "Cough and runny nose point to a virus. Antibiotics add side effects without benefit.",
+   "cbme": null,
+   "source": "WHO AWaRe Antibiotic Book 2022",
+   "reviewed": false
+  },
+  {
+   "id": "q-need-2",
+   "chapter": "need",
+   "stem": "Which finding most strongly suggests a bacterial cause?",
+   "options": [
+    "Fever of 38 °C",
+    "Green nasal discharge on day 3",
+    "New lobar consolidation on chest X-ray",
+    "High CRP alone"
+   ],
+   "answer": 2,
+   "why": "Colour of mucus and fever do not separate virus from bacteria. Focal consolidation does.",
+   "cbme": null,
+   "source": "WHO AWaRe Antibiotic Book 2022",
+   "reviewed": false
+  },
+  {
+   "id": "q-need-3",
+   "chapter": "need",
+   "stem": "Delayed prescribing means",
+   "options": [
+    "Starting the antibiotic after 3 days in hospital",
+    "Giving a prescription to use only if symptoms worsen",
+    "Waiting for culture before every dose",
+    "Halving the dose"
+   ],
+   "answer": 1,
+   "why": "Patients keep a backup script; most recover without using it, cutting use safely.",
+   "cbme": null,
+   "source": "NICE NG15 Antimicrobial stewardship 2015",
+   "reviewed": false
+  },
+  {
+   "id": "q-syndromes-1",
+   "chapter": "syndromes",
+   "stem": "First-choice antibiotic for simple cystitis in a non-pregnant woman, per WHO AWaRe:",
+   "options": [
+    "Ciprofloxacin",
+    "Nitrofurantoin",
+    "Ceftriaxone",
+    "Azithromycin"
+   ],
+   "answer": 1,
+   "why": "Nitrofurantoin is an Access drug that concentrates in the bladder and spares other gut flora.",
+   "cbme": null,
+   "source": "WHO AWaRe Antibiotic Book 2022",
+   "reviewed": false
+  },
+  {
+   "id": "q-syndromes-2",
+   "chapter": "syndromes",
+   "stem": "A simple 3 cm skin abscess with no surrounding cellulitis in a healthy adult needs",
+   "options": [
+    "Incision and drainage alone",
+    "Drainage plus 10 days of clindamycin",
+    "Linezolid",
+    "IV vancomycin"
+   ],
+   "answer": 0,
+   "why": "Drainage is the cure. Antibiotics add little unless there is spreading cellulitis or systemic illness.",
+   "cbme": null,
+   "source": "IDSA skin and soft tissue guideline 2014",
+   "reviewed": false
+  },
+  {
+   "id": "q-syndromes-3",
+   "chapter": "syndromes",
+   "stem": "Mild community-acquired pneumonia in an adult with no allergy is treated with",
+   "options": [
+    "Amoxicillin 1 g every 8 h for 5 days",
+    "Levofloxacin for 14 days",
+    "Meropenem",
+    "Ceftriaxone plus azithromycin at home"
+   ],
+   "answer": 0,
+   "why": "Pneumococcus is the main target; high-dose amoxicillin covers it. Five days is enough if improving.",
+   "cbme": null,
+   "source": "WHO AWaRe Antibiotic Book 2022",
+   "reviewed": false
+  },
+  {
+   "id": "q-dose-1",
+   "chapter": "dose",
+   "stem": "Which antibiotic has close to 100% oral bioavailability?",
+   "options": [
+    "Vancomycin",
+    "Linezolid",
+    "Ceftriaxone",
+    "Gentamicin"
+   ],
+   "answer": 1,
+   "why": "Linezolid is almost fully absorbed. Oral vancomycin stays in the gut; ceftriaxone and gentamicin are given by injection.",
+   "cbme": null,
+   "source": "Sanford Guide",
+   "reviewed": false
+  },
+  {
+   "id": "q-dose-2",
+   "chapter": "dose",
+   "stem": "Criteria to switch IV antibiotics to oral include all EXCEPT",
+   "options": [
+    "Afebrile for 24–48 hours",
+    "Improving clinically",
+    "Able to swallow and absorb",
+    "Completed 7 days of IV therapy"
+   ],
+   "answer": 3,
+   "why": "There is no minimum IV duration for most infections; switch when stable.",
+   "cbme": null,
+   "source": "NICE NG15; CDC Core Elements of Hospital Antibiotic Stewardship 2019",
+   "reviewed": false
+  },
+  {
+   "id": "q-dose-3",
+   "chapter": "dose",
+   "stem": "Creatinine clearance is commonly estimated at the bedside using",
+   "options": [
+    "The Cockcroft-Gault equation",
+    "The Glasgow scale",
+    "CURB-65",
+    "The Centor score"
+   ],
+   "answer": 0,
+   "why": "Cockcroft-Gault uses age, weight, sex and serum creatinine. Most drug labels quote it.",
+   "cbme": null,
+   "source": "Sanford Guide",
+   "reviewed": false
+  },
+  {
+   "id": "q-allergy-1",
+   "chapter": "allergy",
+   "stem": "A patient says amoxicillin gave her diarrhoea years ago. This is best recorded as",
+   "options": [
+    "Penicillin anaphylaxis",
+    "A side effect (intolerance), not allergy",
+    "Severe cutaneous reaction",
+    "Contraindication to all β-lactams"
+   ],
+   "answer": 1,
+   "why": "Gut upset is a predictable side effect. Mislabelling it as allergy pushes prescribers to broader drugs.",
+   "cbme": null,
+   "source": "Shenoy et al., JAMA 2019",
+   "reviewed": false
+  },
+  {
+   "id": "q-allergy-2",
+   "chapter": "allergy",
+   "stem": "Which antibiotic class should be avoided in pregnancy?",
+   "options": [
+    "Penicillins",
+    "Cephalosporins",
+    "Tetracyclines",
+    "Nitrofurantoin before 36 weeks"
+   ],
+   "answer": 2,
+   "why": "Tetracyclines stain teeth and affect bone growth in the fetus.",
+   "cbme": null,
+   "source": "BNF; WHO AWaRe Antibiotic Book 2022",
+   "reviewed": false
+  },
+  {
+   "id": "q-allergy-3",
+   "chapter": "allergy",
+   "stem": "Which combination most raises the risk of a dangerous QT prolongation?",
+   "options": [
+    "Amoxicillin plus paracetamol",
+    "Azithromycin plus ondansetron in a patient with low potassium",
+    "Cefazolin plus metronidazole",
+    "Nitrofurantoin alone"
+   ],
+   "answer": 1,
+   "why": "Macrolides and ondansetron both prolong QT; low potassium adds risk.",
+   "cbme": null,
+   "source": "CredibleMeds; BNF",
+   "reviewed": false
+  },
+  {
+   "id": "q-talk-1",
+   "chapter": "talk",
+   "stem": "A mother insists on an antibiotic for her child's cold. The most effective approach is",
+   "options": [
+    "Prescribe to keep her happy",
+    "Refuse and end the visit",
+    "Explain it is viral, give a symptom plan and clear return signs",
+    "Give half a course"
+   ],
+   "answer": 2,
+   "why": "A clear explanation with a plan and safety net keeps satisfaction high without antibiotics.",
+   "cbme": null,
+   "source": "NICE NG15",
+   "reviewed": false
+  },
+  {
+   "id": "q-talk-2",
+   "chapter": "talk",
+   "stem": "'Safety-netting' means",
+   "options": [
+    "Prescribing a reserve antibiotic",
+    "Telling the patient which warning signs should bring them back",
+    "Ordering every test",
+    "Admitting all patients with fever"
+   ],
+   "answer": 1,
+   "why": "Safety-netting tells patients what to watch for and when to return.",
+   "cbme": null,
+   "source": "NICE NG15",
+   "reviewed": false
+  },
+  {
+   "id": "q-talk-3",
+   "chapter": "talk",
+   "stem": "Which statement about antibiotic course length is current evidence?",
+   "options": [
+    "Always finish 14 days",
+    "Stopping early always causes resistance",
+    "For many infections shorter courses are as effective",
+    "Courses should continue until CRP is normal"
+   ],
+   "answer": 2,
+   "why": "Trials show 5–7 days suffices for many common infections; longer exposure selects resistance.",
+   "cbme": null,
+   "source": "Llewelyn et al., BMJ 2017",
+   "reviewed": false
+  },
+  {
+   "id": "q-sepsis-1",
+   "chapter": "sepsis",
+   "stem": "In suspected septic shock, antibiotics should ideally be given",
+   "options": [
+    "Within 1 hour of recognition",
+    "After the CT scan",
+    "After culture results",
+    "Within 24 hours"
+   ],
+   "answer": 0,
+   "why": "Each hour of delay in shock raises mortality. Take cultures first if it causes no delay.",
+   "cbme": null,
+   "source": "Surviving Sepsis Campaign 2021",
+   "reviewed": false
+  },
+  {
+   "id": "q-sepsis-2",
+   "chapter": "sepsis",
+   "stem": "Which is source control?",
+   "options": [
+    "Adding vancomycin",
+    "Draining an abscess",
+    "Doubling the meropenem dose",
+    "Starting steroids"
+   ],
+   "answer": 1,
+   "why": "Removing the focus is often more important than the choice of drug.",
+   "cbme": null,
+   "source": "Surviving Sepsis Campaign 2021",
+   "reviewed": false
+  },
+  {
+   "id": "q-sepsis-3",
+   "chapter": "sepsis",
+   "stem": "At 72 hours, blood cultures grow E. coli sensitive to ceftriaxone in a patient on meropenem. The best step is",
+   "options": [
+    "Continue meropenem",
+    "Add colistin",
+    "Switch to ceftriaxone",
+    "Stop all antibiotics"
+   ],
+   "answer": 2,
+   "why": "De-escalate to the narrowest active drug to protect carbapenems.",
+   "cbme": null,
+   "source": "CDC Core Elements of Hospital Antibiotic Stewardship 2019",
+   "reviewed": false
+  },
+  {
+   "id": "q-cultures-1",
+   "chapter": "cultures",
+   "stem": "One of two blood culture sets grows coagulase-negative staphylococci after 48 hours in a patient with no line. This most likely represents",
+   "options": [
+    "CoNS endocarditis",
+    "Contamination",
+    "MRSA bacteraemia",
+    "Line sepsis"
+   ],
+   "answer": 1,
+   "why": "A single late CoNS bottle without a device is usually a skin contaminant.",
+   "cbme": null,
+   "source": "IDSA",
+   "reviewed": false
+  },
+  {
+   "id": "q-cultures-2",
+   "chapter": "cultures",
+   "stem": "Asymptomatic bacteriuria should be treated in",
+   "options": [
+    "Elderly women",
+    "Patients with urinary catheters",
+    "Pregnancy",
+    "Diabetics"
+   ],
+   "answer": 2,
+   "why": "Pregnancy and pre-urological surgery are the main exceptions.",
+   "cbme": null,
+   "source": "IDSA ASB guideline 2019",
+   "reviewed": false
+  },
+  {
+   "id": "q-cultures-3",
+   "chapter": "cultures",
+   "stem": "How many blood culture sets should be taken before starting antibiotics in suspected sepsis?",
+   "options": [
+    "One",
+    "Two, from separate sites",
+    "Five",
+    "None if CRP is high"
+   ],
+   "answer": 1,
+   "why": "Two sets raise yield and help separate contaminants from true bacteraemia.",
+   "cbme": null,
+   "source": "Surviving Sepsis Campaign 2021",
+   "reviewed": false
+  },
+  {
+   "id": "q-timeout-1",
+   "chapter": "timeout",
+   "stem": "The antibiotic time-out is best done at",
+   "options": [
+    "Admission only",
+    "48–72 hours after starting",
+    "Discharge",
+    "Day 14"
+   ],
+   "answer": 1,
+   "why": "By 48–72 hours cultures and clinical response guide the decision.",
+   "cbme": null,
+   "source": "CDC Core Elements of Hospital Antibiotic Stewardship 2019",
+   "reviewed": false
+  },
+  {
+   "id": "q-timeout-2",
+   "chapter": "timeout",
+   "stem": "A day-3 patient on IV ceftriaxone for pyelonephritis is afebrile, eating, and the E. coli is ciprofloxacin-sensitive. Best action:",
+   "options": [
+    "Continue IV for 14 days",
+    "Switch to oral ciprofloxacin to complete 7 days",
+    "Add amikacin",
+    "Change to meropenem"
+   ],
+   "answer": 1,
+   "why": "Oral switch with a short total course is effective and avoids IV harm.",
+   "cbme": null,
+   "source": "WHO AWaRe Antibiotic Book 2022",
+   "reviewed": false
+  },
+  {
+   "id": "q-timeout-3",
+   "chapter": "timeout",
+   "stem": "Which is NOT one of the time-out questions?",
+   "options": [
+    "Is there still an infection?",
+    "Can we narrow?",
+    "Can we switch to oral?",
+    "Can we add a second drug for safety?"
+   ],
+   "answer": 3,
+   "why": "Adding drugs 'for safety' increases harm without benefit in a responding patient.",
+   "cbme": null,
+   "source": "CDC Core Elements of Hospital Antibiotic Stewardship 2019",
+   "reviewed": false
+  },
+  {
+   "id": "q-duration-1",
+   "chapter": "duration",
+   "stem": "After adequate source control for complicated intra-abdominal infection, the STOP-IT trial supports about",
+   "options": [
+    "4 days of antibiotics",
+    "14 days",
+    "21 days",
+    "Until the white count normalises"
+   ],
+   "answer": 0,
+   "why": "Fixed ~4 days after source control matched longer, symptom-guided therapy.",
+   "cbme": null,
+   "source": "Sawyer et al., NEJM 2015",
+   "reviewed": false
+  },
+  {
+   "id": "q-duration-2",
+   "chapter": "duration",
+   "stem": "For uncomplicated Gram-negative bacteraemia that responds well, 7 days compared with 14 days was",
+   "options": [
+    "Inferior",
+    "Non-inferior",
+    "Never studied",
+    "More toxic"
+   ],
+   "answer": 1,
+   "why": "Yahav et al. found 7 days non-inferior.",
+   "cbme": null,
+   "source": "Yahav et al., Clin Infect Dis 2019",
+   "reviewed": false
+  },
+  {
+   "id": "q-duration-3",
+   "chapter": "duration",
+   "stem": "Typical duration for uncomplicated cellulitis:",
+   "options": [
+    "5 days",
+    "14 days",
+    "21 days",
+    "6 weeks"
+   ],
+   "answer": 0,
+   "why": "Five days works if improving; extend only if not.",
+   "cbme": null,
+   "source": "IDSA SSTI guideline 2014",
+   "reviewed": false
+  },
+  {
+   "id": "q-surgery-1",
+   "chapter": "surgery",
+   "stem": "Surgical prophylaxis should be given",
+   "options": [
+    "The night before",
+    "Within 60 minutes before incision",
+    "After closing the wound",
+    "For 5 days after"
+   ],
+   "answer": 1,
+   "why": "Tissue levels must be high at the moment of incision.",
+   "cbme": null,
+   "source": "WHO SSI guidelines 2018",
+   "reviewed": false
+  },
+  {
+   "id": "q-surgery-2",
+   "chapter": "surgery",
+   "stem": "WHO recommends against continuing surgical prophylaxis",
+   "options": [
+    "For any time after the operation",
+    "Beyond 72 hours only",
+    "Only in clean surgery",
+    "Only when drains are absent"
+   ],
+   "answer": 0,
+   "why": "WHO advises not prolonging prophylaxis after the operation to prevent SSI.",
+   "cbme": null,
+   "source": "WHO SSI guidelines 2018",
+   "reviewed": false
+  },
+  {
+   "id": "q-surgery-3",
+   "chapter": "surgery",
+   "stem": "Most common prophylactic agent for clean surgery with implants:",
+   "options": [
+    "Meropenem",
+    "Cefazolin",
+    "Vancomycin",
+    "Ciprofloxacin"
+   ],
+   "answer": 1,
+   "why": "Cefazolin covers skin staph and streptococci, is cheap and narrow.",
+   "cbme": null,
+   "source": "ASHP/IDSA 2013",
+   "reviewed": false
+  },
+  {
+   "id": "q-pkpd-1",
+   "chapter": "pkpd",
+   "stem": "Which drug shows concentration-dependent killing best suited to once-daily dosing?",
+   "options": [
+    "Piperacillin",
+    "Gentamicin",
+    "Cefazolin",
+    "Meropenem"
+   ],
+   "answer": 1,
+   "why": "Aminoglycosides kill by peak concentration and have a post-antibiotic effect.",
+   "cbme": null,
+   "source": "Sanford Guide",
+   "reviewed": false
+  },
+  {
+   "id": "q-pkpd-2",
+   "chapter": "pkpd",
+   "stem": "Why is daptomycin not used for pneumonia?",
+   "options": [
+    "It cannot enter cells",
+    "Lung surfactant inactivates it",
+    "It is only oral",
+    "It causes QT prolongation"
+   ],
+   "answer": 1,
+   "why": "Surfactant binds and inactivates daptomycin in the alveoli.",
+   "cbme": null,
+   "source": "Silverman et al., J Infect Dis 2005",
+   "reviewed": false
+  },
+  {
+   "id": "q-pkpd-3",
+   "chapter": "pkpd",
+   "stem": "Current consensus target for vancomycin dosing in serious MRSA infection:",
+   "options": [
+    "Trough 25–30 mg/L",
+    "AUC 400–600 mg·h/L",
+    "Peak above 60",
+    "No monitoring needed"
+   ],
+   "answer": 1,
+   "why": "AUC-guided dosing gives efficacy with less kidney injury than high troughs.",
+   "cbme": null,
+   "source": "Vancomycin consensus 2020",
+   "reviewed": false
+  },
+  {
+   "id": "q-cdiff-1",
+   "chapter": "cdiff",
+   "stem": "First-line treatment for an initial C. difficile infection:",
+   "options": [
+    "IV vancomycin",
+    "Oral vancomycin or fidaxomicin",
+    "Oral ciprofloxacin",
+    "Loperamide"
+   ],
+   "answer": 1,
+   "why": "Oral agents reach the colon; IV vancomycin does not.",
+   "cbme": null,
+   "source": "IDSA/SHEA 2021",
+   "reviewed": false
+  },
+  {
+   "id": "q-cdiff-2",
+   "chapter": "cdiff",
+   "stem": "Hand hygiene after caring for C. difficile patients should use",
+   "options": [
+    "Alcohol rub only",
+    "Soap and water",
+    "No hand hygiene needed with gloves",
+    "Chlorhexidine mouthwash"
+   ],
+   "answer": 1,
+   "why": "Alcohol does not kill spores; washing removes them mechanically.",
+   "cbme": null,
+   "source": "IDSA/SHEA 2021",
+   "reviewed": false
+  },
+  {
+   "id": "q-cdiff-3",
+   "chapter": "cdiff",
+   "stem": "Which antibiotic carries one of the highest C. difficile risks?",
+   "options": [
+    "Nitrofurantoin",
+    "Clindamycin",
+    "Doxycycline",
+    "Fosfomycin"
+   ],
+   "answer": 1,
+   "why": "Clindamycin strongly disrupts anaerobic gut flora.",
+   "cbme": null,
+   "source": "IDSA/SHEA 2021",
+   "reviewed": false
+  },
+  {
+   "id": "q-mdrlab-1",
+   "chapter": "mdrlab",
+   "stem": "For bloodstream infection due to ceftriaxone-resistant (ESBL) E. coli, MERINO found",
+   "options": [
+    "Piperacillin-tazobactam non-inferior to meropenem",
+    "Meropenem associated with lower 30-day mortality",
+    "Both equal to ceftriaxone",
+    "Colistin best"
+   ],
+   "answer": 1,
+   "why": "Mortality was higher with piperacillin-tazobactam than meropenem.",
+   "cbme": null,
+   "source": "Harris et al., JAMA 2018",
+   "reviewed": false
+  },
+  {
+   "id": "q-mdrlab-2",
+   "chapter": "mdrlab",
+   "stem": "An NDM-producing Klebsiella is best treated with",
+   "options": [
+    "Ceftazidime-avibactam alone",
+    "Ceftazidime-avibactam plus aztreonam",
+    "Meropenem high dose",
+    "Ertapenem"
+   ],
+   "answer": 1,
+   "why": "NDM hydrolyses ceftazidime and carbapenems; aztreonam survives it, protected by avibactam from co-existing enzymes.",
+   "cbme": null,
+   "source": "IDSA AMR Guidance 2024",
+   "reviewed": false
+  },
+  {
+   "id": "q-mdrlab-3",
+   "chapter": "mdrlab",
+   "stem": "Avibactam inhibits all of the following EXCEPT",
+   "options": [
+    "KPC",
+    "OXA-48",
+    "ESBL (CTX-M)",
+    "NDM"
+   ],
+   "answer": 3,
+   "why": "Metallo-β-lactamases such as NDM are not inhibited by avibactam.",
+   "cbme": null,
+   "source": "IDSA AMR Guidance 2024",
+   "reviewed": false
+  },
+  {
+   "id": "q-rapid-1",
+   "chapter": "rapid",
+   "stem": "Detection of mecA in a Staphylococcus aureus blood culture means",
+   "options": [
+    "Vancomycin resistance",
+    "Methicillin resistance (MRSA)",
+    "ESBL",
+    "Penicillin sensitivity"
+   ],
+   "answer": 1,
+   "why": "mecA encodes PBP2a, conferring methicillin resistance.",
+   "cbme": null,
+   "source": "Standard microbiology",
+   "reviewed": false
+  },
+  {
+   "id": "q-rapid-2",
+   "chapter": "rapid",
+   "stem": "Rapid diagnostics improve outcomes most when",
+   "options": [
+    "Reported weekly",
+    "Combined with stewardship action on the result",
+    "Used instead of cultures",
+    "Ordered on all patients"
+   ],
+   "answer": 1,
+   "why": "Meta-analysis showed benefit when paired with a stewardship programme.",
+   "cbme": null,
+   "source": "Timbrook et al., CID 2017",
+   "reviewed": false
+  },
+  {
+   "id": "q-rapid-3",
+   "chapter": "rapid",
+   "stem": "In the SAPS trial, procalcitonin-guided care in ICU",
+   "options": [
+    "Increased antibiotic days",
+    "Reduced antibiotic duration without higher mortality",
+    "Was harmful",
+    "Replaced cultures"
+   ],
+   "answer": 1,
+   "why": "PCT guidance shortened therapy; mortality was not worse.",
+   "cbme": null,
+   "source": "de Jong et al., Lancet ID 2016",
+   "reviewed": false
+  },
+  {
+   "id": "q-fungal-1",
+   "chapter": "fungal",
+   "stem": "Candida in a sputum culture of a ventilated patient without other signs usually indicates",
+   "options": [
+    "Candida pneumonia",
+    "Colonisation",
+    "Candidaemia",
+    "Need for amphotericin"
+   ],
+   "answer": 1,
+   "why": "Candida pneumonia is rare; respiratory Candida is usually colonisation.",
+   "cbme": null,
+   "source": "IDSA Candidiasis 2016",
+   "reviewed": false
+  },
+  {
+   "id": "q-fungal-2",
+   "chapter": "fungal",
+   "stem": "Recommended initial therapy for candidaemia in most adults:",
+   "options": [
+    "Fluconazole always",
+    "An echinocandin",
+    "Nystatin",
+    "Clotrimazole"
+   ],
+   "answer": 1,
+   "why": "Echinocandins are first-line, with step-down when appropriate.",
+   "cbme": null,
+   "source": "IDSA Candidiasis 2016",
+   "reviewed": false
+  },
+  {
+   "id": "q-fungal-3",
+   "chapter": "fungal",
+   "stem": "Febrile neutropenia requires",
+   "options": [
+    "Waiting for cultures",
+    "Empiric antipseudomonal β-lactam within an hour",
+    "Oral amoxicillin",
+    "Antifungals first"
+   ],
+   "answer": 1,
+   "why": "Delay raises mortality; cover Pseudomonas.",
+   "cbme": null,
+   "source": "IDSA febrile neutropenia 2010",
+   "reviewed": false
+  },
+  {
+   "id": "q-team-1",
+   "chapter": "team",
+   "stem": "Which is one of CDC's core elements of hospital stewardship?",
+   "options": [
+    "Pharmaceutical sponsorship",
+    "Hospital leadership commitment",
+    "Mandatory carbapenem use",
+    "Annual audits only"
+   ],
+   "answer": 1,
+   "why": "Leadership commitment gives the programme staff, time and data.",
+   "cbme": null,
+   "source": "CDC Core Elements of Hospital Antibiotic Stewardship 2019",
+   "reviewed": false
+  },
+  {
+   "id": "q-team-2",
+   "chapter": "team",
+   "stem": "Prospective audit and feedback means",
+   "options": [
+    "Blocking all antibiotics",
+    "Reviewing active prescriptions and advising the prescriber",
+    "Punishing prescribers",
+    "Checking only discharge summaries"
+   ],
+   "answer": 1,
+   "why": "Reviewers suggest changes directly to the team, keeping autonomy.",
+   "cbme": null,
+   "source": "CDC Core Elements of Hospital Antibiotic Stewardship 2019",
+   "reviewed": false
+  },
+  {
+   "id": "q-team-3",
+   "chapter": "team",
+   "stem": "A good first target for a new programme with few staff:",
+   "options": [
+    "Every patient on every ward",
+    "Surgical prophylaxis beyond 24 hours",
+    "Restricting paracetamol",
+    "Antifungal research"
+   ],
+   "answer": 1,
+   "why": "High-volume, clearly defined, measurable, and with clear evidence.",
+   "cbme": null,
+   "source": "WHO AMS toolkit 2019",
+   "reviewed": false
+  },
+  {
+   "id": "q-antibiogram-1",
+   "chapter": "antibiogram",
+   "stem": "Per CLSI M39, a cumulative antibiogram includes",
+   "options": [
+    "All isolates from each patient",
+    "The first isolate per patient per period",
+    "Only resistant isolates",
+    "Only blood isolates"
+   ],
+   "answer": 1,
+   "why": "Counting duplicates inflates resistance.",
+   "cbme": null,
+   "source": "CLSI M39",
+   "reviewed": false
+  },
+  {
+   "id": "q-antibiogram-2",
+   "chapter": "antibiogram",
+   "stem": "Minimum isolates usually needed to report a percentage susceptible:",
+   "options": [
+    "5",
+    "30",
+    "300",
+    "1,000"
+   ],
+   "answer": 1,
+   "why": "Fewer than 30 gives unreliable estimates.",
+   "cbme": null,
+   "source": "CLSI M39",
+   "reviewed": false
+  },
+  {
+   "id": "q-antibiogram-3",
+   "chapter": "antibiogram",
+   "stem": "Why separate ICU from ward antibiograms?",
+   "options": [
+    "To save paper",
+    "Resistance often differs sharply between units",
+    "CLSI forbids combining",
+    "ICU uses different bacteria names"
+   ],
+   "answer": 1,
+   "why": "Pooled data can hide high ICU resistance and lead to failing empiric therapy there.",
+   "cbme": null,
+   "source": "CLSI M39",
+   "reviewed": false
+  },
+  {
+   "id": "q-metrics-1",
+   "chapter": "metrics",
+   "stem": "The UN 2024 political declaration target for Access antibiotics is",
+   "options": [
+    "30% of use",
+    "50% of use",
+    "At least 70% of human antibiotic use by 2030",
+    "100% by 2025"
+   ],
+   "answer": 2,
+   "why": "Countries committed to 70% Access use by 2030.",
+   "cbme": null,
+   "source": "UN Political Declaration 2024",
+   "reviewed": false
+  },
+  {
+   "id": "q-metrics-2",
+   "chapter": "metrics",
+   "stem": "Days of therapy (DOT) counts",
+   "options": [
+    "Grams used",
+    "Each day a patient receives each antibiotic",
+    "Only IV doses",
+    "Number of prescriptions"
+   ],
+   "answer": 1,
+   "why": "Two drugs for 5 days is 10 DOT.",
+   "cbme": null,
+   "source": "NHSN AU option",
+   "reviewed": false
+  },
+  {
+   "id": "q-metrics-3",
+   "chapter": "metrics",
+   "stem": "Why is DDD less suitable for children?",
+   "options": [
+    "Children receive fewer antibiotics",
+    "DDD is based on adult doses",
+    "DDD ignores route",
+    "It is illegal"
+   ],
+   "answer": 1,
+   "why": "Adult-based standard doses misrepresent paediatric use.",
+   "cbme": null,
+   "source": "WHO ATC/DDD methodology",
+   "reviewed": false
+  },
+  {
+   "id": "q-behaviour-1",
+   "chapter": "behaviour",
+   "stem": "A letter telling high-prescribing GPs they prescribe more than most peers",
+   "options": [
+    "Had no effect",
+    "Reduced antibiotic prescribing",
+    "Increased prescribing",
+    "Caused complaints only"
+   ],
+   "answer": 1,
+   "why": "The UK trial cut prescribing at low cost.",
+   "cbme": null,
+   "source": "Hallsworth et al., Lancet 2016",
+   "reviewed": false
+  },
+  {
+   "id": "q-behaviour-2",
+   "chapter": "behaviour",
+   "stem": "Which is a 'nudge'?",
+   "options": [
+    "Banning antibiotics",
+    "An order set defaulting to a 5-day duration",
+    "Fining doctors",
+    "Removing all Watch drugs"
+   ],
+   "answer": 1,
+   "why": "Defaults shape choices while preserving freedom.",
+   "cbme": null,
+   "source": "Meeker et al., JAMA 2016",
+   "reviewed": false
+  },
+  {
+   "id": "q-behaviour-3",
+   "chapter": "behaviour",
+   "stem": "The strongest driver of inappropriate prescribing is usually",
+   "options": [
+    "Lack of drug names",
+    "Uncertainty, fear of missing infection, and patient expectations",
+    "Too few antibiotics",
+    "Lab overuse"
+   ],
+   "answer": 1,
+   "why": "Behavioural, not knowledge, drivers dominate.",
+   "cbme": null,
+   "source": "Teixeira Rodrigues et al., IJAA 2013",
+   "reviewed": false
+  },
+  {
+   "id": "q-onehealth-1",
+   "chapter": "onehealth",
+   "stem": "The plasmid gene mcr-1, first reported in 2015, confers resistance to",
+   "options": [
+    "Vancomycin",
+    "Colistin",
+    "Linezolid",
+    "Penicillin"
+   ],
+   "answer": 1,
+   "why": "mcr-1 spread via animal use of colistin.",
+   "cbme": null,
+   "source": "Liu et al., Lancet ID 2016",
+   "reviewed": false
+  },
+  {
+   "id": "q-onehealth-2",
+   "chapter": "onehealth",
+   "stem": "In 2019 India banned colistin for",
+   "options": [
+    "Human use",
+    "Food animals and feed",
+    "Topical use",
+    "Children"
+   ],
+   "answer": 1,
+   "why": "The ban targeted animal growth promotion and feed.",
+   "cbme": null,
+   "source": "Government of India notification 2019",
+   "reviewed": false
+  },
+  {
+   "id": "q-onehealth-3",
+   "chapter": "onehealth",
+   "stem": "One Health links",
+   "options": [
+    "Hospitals and pharmacies only",
+    "Human, animal and environmental health",
+    "Doctors and lawyers",
+    "Only farms"
+   ],
+   "answer": 1,
+   "why": "Resistance moves across all three.",
+   "cbme": null,
+   "source": "WHO One Health",
+   "reviewed": false
+  }
+ ]
 }

@@ -1,6 +1,13 @@
 import { create } from 'zustand';
 
-export type TabId = 'decide' | 'path' | 'map' | 'cards' | 'exam' | 'missions' | 'hospital' | 'theatre';
+export type TabId = 'learn' | 'practice' | 'library' | 'decide' | 'path' | 'map' | 'cards' | 'exam' | 'missions' | 'hospital' | 'theatre';
+/** Top-level tab a screen lives under: Map, Cards and Theatre sit in Library; Missions and Exam in Practice. */
+export function parentOf(t: TabId): TabId {
+  if (t === 'map' || t === 'cards' || t === 'theatre') return 'library';
+  if (t === 'missions' || t === 'exam') return 'practice';
+  if (t === 'path') return 'learn';
+  return t;
+}
 export interface MapPreset { mode: 'guess' | 'fire'; drug: string; stepKey?: string }
 /** Cross-screen navigation: lets a bug card open the Theatre, or a path step open the map. */
 interface NavState {
@@ -18,18 +25,18 @@ interface NavState {
   takeMapPreset: () => MapPreset | null;
 }
 export const useNav = create<NavState>()((set, get) => ({
-  tab: 'map',
+  tab: 'learn',
   dir: 1,
-  order: ['map', 'cards', 'missions', 'hospital', 'theatre'],
+  order: ['learn', 'decide', 'practice', 'library', 'hospital'],
   detail: null,
   theatre: null,
   mapPreset: null,
   go: (t) => {
     const { tab: cur, order } = get();
     if (t === cur) return;
-    set({ tab: t, dir: order.indexOf(t) >= order.indexOf(cur) ? 1 : -1 });
+    set({ tab: t, dir: order.indexOf(parentOf(t)) >= order.indexOf(parentOf(cur)) ? 1 : -1 });
   },
-  setOrder: (order) => set((s) => ({ order, tab: order.includes(s.tab) ? s.tab : order[0] })),
+  setOrder: (order) => set((s) => ({ order, tab: order.includes(parentOf(s.tab)) ? s.tab : order[0] })),
   openDetail: (detail) => set({ detail }),
   openTheatre: (id) => {
     get().go('theatre');

@@ -25,10 +25,7 @@ export function CardsScreen() {
     <div className="no-scrollbar h-full overflow-y-auto pb-4">
       <motion.div variants={groupVariants(stagger.base)} initial="hidden" animate="show">
         <motion.header variants={itemVariants} className="px-5 pt-1">
-          <div className="flex items-center justify-between">
-            <p className="label text-teal-ink">Collection</p>
-            <button type="button" onClick={() => useNav.getState().go('theatre')} className="label rounded-full bg-line px-2.5 py-1 text-[9.5px] text-teal-ink">Mechanism theatre ▸</button>
-          </div>
+          <p className="label text-teal-ink">Collection</p>
           <h1 className="text-[26px] text-ink">Every bug. Every drug.</h1>
         </motion.header>
         <motion.div variants={itemVariants} className="flex items-center justify-between gap-3 px-5 pt-2">

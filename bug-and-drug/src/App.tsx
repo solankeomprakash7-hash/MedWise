@@ -6,11 +6,7 @@ import { TopBar } from './components/TopBar';
 import { SettingsSheet } from './components/SettingsSheet';
 import { ReviewMode } from './components/ReviewMode';
 import { Aurora } from './components/Aurora';
-import { MapScreen } from './map/MapScreen';
-import { CardsScreen } from './cards/CardsScreen';
-import { MissionsScreen } from './missions/MissionsScreen';
 import { HospitalScreen } from './hospital/HospitalScreen';
-import { TheatreScreen } from './theatre/TheatreScreen';
 import { PetriLaunch } from './launch/PetriLaunch';
 import { CardDetail } from './cards/CardDetail';
 import { UnlockDrop } from './cards/UnlockDrop';
@@ -19,33 +15,30 @@ import { useLowPower, useReducedMotion } from './systems/motionPrefs';
 import { runAutoPowerCheck } from './systems/perf';
 import { IntroContext } from './systems/introContext';
 import { useApplyTheme } from './systems/theme';
-import { useNav, type TabId } from './store/nav';
+import { useNav, parentOf, type TabId } from './store/nav';
 import { useHospital, hospitalIndex } from './store/hospital';
 import { useDaily, dayKey } from './store/daily';
 import { useProfile, trackOf, type Track } from './store/profile';
-import { PathScreen } from './path/PathScreen';
-import { ExamScreen } from './exam/ExamScreen';
+import { LearnScreen } from './path/PathScreen';
+import { PracticeScreen, LibraryScreen } from './shell/Containers';
 import { DecideScreen } from './decide/DecideScreen';
 import { Onboarding } from './onboarding/Onboarding';
 import { GlossSheet } from './components/Gloss';
 
-const LABELS: Record<TabId, string> = { decide: 'Decide', path: 'Path', map: 'Map', cards: 'Cards', exam: 'Exam', missions: 'Missions', hospital: 'Hospital', theatre: 'Theatre' };
+const LABELS: Partial<Record<TabId, string>> = { learn: 'Learn', decide: 'Decide', practice: 'Practice', library: 'Library', hospital: 'Hospital' };
 /** Students learn by chapters and exams; interns and residents get cases, the hospital and the ward round. */
 const ORDER: Record<Track, TabId[]> = {
-  student: ['path', 'decide', 'map', 'exam', 'cards'],
-  clinician: ['decide', 'missions', 'hospital', 'map', 'cards'],
+  student: ['learn', 'decide', 'practice', 'library', 'hospital'],
+  clinician: ['decide', 'learn', 'practice', 'library', 'hospital'],
 };
 const LAUNCH_KEY = 'medwise-bd:launched';
 
-const screens: Record<TabId, () => JSX.Element> = {
+const screens: Partial<Record<TabId, () => JSX.Element>> = {
+  learn: LearnScreen,
   decide: DecideScreen,
-  path: PathScreen,
-  exam: ExamScreen,
-  map: MapScreen,
-  cards: CardsScreen,
-  missions: MissionsScreen,
+  practice: PracticeScreen,
+  library: LibraryScreen,
   hospital: HospitalScreen,
-  theatre: TheatreScreen,
 };
 
 export default function App() {
@@ -60,7 +53,7 @@ export default function App() {
   const track = trackOf(role);
   const setOrder = useNav((s) => s.setOrder);
   useEffect(() => { setOrder(ORDER[track]); }, [track, setOrder]);
-  const tabs: TabMeta[] = ORDER[track].map((id) => ({ id, label: LABELS[id] }));
+  const tabs: TabMeta[] = ORDER[track].map((id) => ({ id, label: LABELS[id] ?? id }));
 
   useEffect(() => { document.documentElement.classList.toggle('reduce-motion', reduced); }, [reduced]);
   useEffect(() => { document.documentElement.classList.toggle('low-power', low); }, [low]);
@@ -74,7 +67,8 @@ export default function App() {
   const reportDue = useHospital((s) => s.reportDue);
   const dailyLeft = useDaily((s) => !s.done[dayKey()]);
   const slide = reduced ? 0 : 28;
-  const Screen = screens[tab];
+  const top = parentOf(tab);
+  const Screen = screens[top] ?? LearnScreen;
 
   return (
     <MotionConfig reducedMotion={reduced ? 'always' : 'never'}>
@@ -85,7 +79,7 @@ export default function App() {
           <main className="relative min-h-0 flex-1">
             <AnimatePresence mode="popLayout" initial={false} custom={dir}>
               <motion.div
-                key={tab}
+                key={top}
                 custom={dir}
                 className="absolute inset-0 mx-auto max-w-md"
                 variants={{
@@ -101,7 +95,7 @@ export default function App() {
               </motion.div>
             </AnimatePresence>
           </main>
-          <BottomNav tabs={tabs} active={tab} onChange={go} badges={{ hospital: reportDue ? 1 : 0, missions: dailyLeft && track === 'clinician' ? 1 : 0, path: dailyLeft && track === 'student' ? 1 : 0 }} />
+          <BottomNav tabs={tabs} active={top} onChange={go} badges={{ hospital: reportDue ? 1 : 0, practice: dailyLeft && track === 'clinician' ? 1 : 0, learn: dailyLeft && track === 'student' ? 1 : 0 }} />
         </div>
 
         <SettingsSheet open={settingsOpen} onClose={() => setSettingsOpen(false)} onOpenReview={() => { setSettingsOpen(false); setReviewOpen(true); }} />

@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { drugById } from '../data';
 import { ease, spring } from '../design/motion';
 import { tapFeedback } from '../systems/feedback';
@@ -16,13 +16,14 @@ const KIND = {
 } as const;
 
 /** One syndrome, one question at a time, ending in a clear answer: none, a regimen, or act now. */
-export function GuideFlow({ id, onClose, onOpenCard }: { id: string; onClose: () => void; onOpenCard: (id: string) => void }) {
+export function GuideFlow({ id, onClose, onOpenCard, onOutcome }: { id: string; onClose: () => void; onOpenCard?: (id: string) => void; onOutcome?: () => void }) {
   const [synId, setSynId] = useState(id);
   const s = synById[synId];
   const [trail, setTrail] = useState<{ node: string; ans: boolean }[]>([]);
   const [at, setAt] = useState(s.start);
   const outcome: Outcome | undefined = s.outcomes[at];
   const node = s.nodes[at];
+  useEffect(() => { if (outcome) onOutcome?.(); }, [outcome, onOutcome]);
 
   const answer = (yes: boolean) => {
     tapFeedback();
@@ -73,8 +74,8 @@ export function GuideFlow({ id, onClose, onOpenCard }: { id: string; onClose: ()
           ) : outcome ? (
             <motion.div key={at} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={spring.default} className="flex flex-col gap-3">
               <Result o={outcome} />
-              {outcome.script && cardById[outcome.script] && (
-                <Pressable onClick={() => onOpenCard(outcome.script!)} className="glass flex items-center justify-between rounded-[20px] px-4 py-3 text-left">
+              {outcome.script && cardById[outcome.script] && onOpenCard && (
+                <Pressable onClick={() => onOpenCard?.(outcome.script!)} className="glass flex items-center justify-between rounded-[20px] px-4 py-3 text-left">
                   <span className="text-[14.5px] text-ink">What to tell the patient</span>
                   <span className="label text-[9.5px] text-teal-ink">English · हिंदी</span>
                 </Pressable>

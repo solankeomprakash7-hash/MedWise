@@ -19,7 +19,7 @@ const shuffle = <T,>(a: T[]) => { const b = [...a]; for (let i = b.length - 1; i
 const ROUND = 6;
 
 /** Ward Round: six inpatients on day 2 to 6. Switch, narrow, stop or continue. Every choice feeds the hospital. */
-export function WardRound({ onClose }: { onClose: () => void }) {
+export function WardRound({ onClose, onFinish }: { onClose: () => void; onFinish?: (score: number) => void }) {
   const round = useMemo(() => shuffle(wardPatients).slice(0, ROUND).map((p) => ({ ...p, options: shuffle(p.options) })), []);
   const [i, setI] = useState(0);
   const [picks, setPicks] = useState<(number | null)[]>(() => round.map(() => null));
@@ -42,6 +42,7 @@ export function WardRound({ onClose }: { onClose: () => void }) {
     round.forEach((pt, j) => { const o = pt.options[picks[j]!]; for (const d of o.regimen) drugDays[d] = (drugDays[d] ?? 0) + o.days; });
     useHospital.getState().applyMission({ caseId: 'wardround', dept: 'ward', score, drugDays });
     setDone(true);
+    onFinish?.(score);
   };
 
   return (
@@ -71,7 +72,7 @@ export function WardRound({ onClose }: { onClose: () => void }) {
               </motion.p>
               <motion.p variants={itemVariants} className="max-w-[300px] text-[12.5px] leading-snug text-ink-soft">Your prescribing went into the Ward. Check the hospital meters.</motion.p>
               <motion.div variants={itemVariants} className="mt-2 flex gap-2">
-                <Pressable onClick={onClose} className="lit rounded-full px-5 py-2.5 text-[15px]">Back to hospital</Pressable>
+                <Pressable onClick={onClose} className="lit rounded-full px-5 py-2.5 text-[15px]">{onFinish ? 'Done' : 'Back to hospital'}</Pressable>
               </motion.div>
               <motion.p variants={itemVariants} className="mt-4 max-w-[320px] text-[11px] leading-snug text-ink-soft">Educational use only, not a prescribing tool. Follow local antibiogram and institutional policy.</motion.p>
             </motion.div>

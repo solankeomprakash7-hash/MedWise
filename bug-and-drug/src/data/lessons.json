@@ -1,0 +1,616 @@
+{
+ "_about": "Short lessons: each slide = k (headline) + t (one line). bugs/drugs show visuals.",
+ "lessons": [
+  {
+   "id": "need",
+   "slides": [
+    {
+     "k": "Antibiotics kill bacteria. Only bacteria.",
+     "t": "Colds, flu, dengue and most sore throats are viral: antibiotics do nothing for them."
+    },
+    {
+     "k": "Ask: is this bacterial?",
+     "t": "Look for a focus: pus, consolidation, a red hot leg, a positive culture."
+    },
+    {
+     "k": "Fever alone is not a reason",
+     "t": "Test first in India: malaria, dengue, typhoid, scrub typhus. Treat the diagnosis."
+    },
+    {
+     "k": "Red flags change everything",
+     "t": "Shock, confusion or fast breathing: treat as sepsis within the hour."
+    },
+    {
+     "k": "Delayed prescribing works",
+     "t": "Give a script to use only if worse in 2–3 days. Most never use it."
+    },
+    {
+     "k": "Every course has a cost",
+     "t": "Diarrhoea, rash, C. difficile, and resistant bugs in the gut for months."
+    }
+   ],
+   "source": "WHO AWaRe Antibiotic Book 2022",
+   "reviewed": false
+  },
+  {
+   "id": "syndromes",
+   "slides": [
+    {
+     "k": "Think syndrome, then bug, then drug",
+     "t": "Where is the infection? Which bugs live there? Which narrow drug reaches them?"
+    },
+    {
+     "k": "Skin: strep and staph",
+     "t": "Cellulitis: cefalexin or cloxacillin. Abscess: drain first."
+    },
+    {
+     "k": "Bladder: E. coli",
+     "t": "Simple cystitis: nitrofurantoin 5 days. Save ciprofloxacin."
+    },
+    {
+     "k": "Lung from home: pneumococcus",
+     "t": "Mild pneumonia: amoxicillin 5 days. Add a macrolide only if severe."
+    },
+    {
+     "k": "Gut: fluids first",
+     "t": "Most diarrhoea needs ORS, not antibiotics. Dysentery is the exception."
+    },
+    {
+     "k": "Access drugs first",
+     "t": "WHO Access drugs are narrow and cheap. Watch and Reserve are for when you must.",
+     "drugs": [
+      "amox",
+      "nit",
+      "cfz",
+      "dox"
+     ]
+    }
+   ],
+   "source": "WHO AWaRe Antibiotic Book 2022",
+   "reviewed": false
+  },
+  {
+   "id": "dose",
+   "slides": [
+    {
+     "k": "Right drug, wrong dose = failure",
+     "t": "Underdosing breeds resistance. Overdosing harms kidneys, ears and nerves."
+    },
+    {
+     "k": "Oral is often as good as IV",
+     "t": "Doxycycline, linezolid, ciprofloxacin, metronidazole and cotrimoxazole are absorbed almost fully."
+    },
+    {
+     "k": "Switch IV to oral early",
+     "t": "Afebrile, improving, able to swallow: switch. Fewer line infections, earlier discharge."
+    },
+    {
+     "k": "Kidneys change doses",
+     "t": "Estimate creatinine clearance. Many β-lactams, vancomycin and aminoglycosides need adjusting."
+    },
+    {
+     "k": "Children dose by weight",
+     "t": "Amoxicillin is about 80–90 mg/kg/day for otitis or pneumonia, split into 2 or 3 doses."
+    },
+    {
+     "k": "Write the stop date",
+     "t": "Decide the length on day 1 and write it on the chart."
+    }
+   ],
+   "source": "WHO AWaRe Antibiotic Book 2022; Sanford Guide",
+   "reviewed": false
+  },
+  {
+   "id": "allergy",
+   "slides": [
+    {
+     "k": "Most 'penicillin allergy' is not",
+     "t": "About 9 in 10 people labelled allergic tolerate penicillin when tested."
+    },
+    {
+     "k": "Ask what happened",
+     "t": "Diarrhoea or nausea is a side effect. Hives, swelling or wheeze is allergy."
+    },
+    {
+     "k": "The label costs lives",
+     "t": "Labelled patients get broader drugs, more C. difficile and more MRSA."
+    },
+    {
+     "k": "Cephalosporins are usually fine",
+     "t": "Cross-reactivity is low, especially with cefazolin and third-generation drugs."
+    },
+    {
+     "k": "Pregnancy: avoid some drugs",
+     "t": "No tetracyclines or fluoroquinolones; avoid cotrimoxazole near term and in the first trimester."
+    },
+    {
+     "k": "Check interactions",
+     "t": "Macrolides and quinolones lengthen QT. Metronidazole and cotrimoxazole raise warfarin effect."
+    }
+   ],
+   "source": "Shenoy et al., JAMA 2019 (penicillin allergy review); WHO AWaRe Antibiotic Book 2022",
+   "reviewed": false
+  },
+  {
+   "id": "talk",
+   "slides": [
+    {
+     "k": "Patients want to feel better, not a drug",
+     "t": "Name the illness, say how long it lasts, and what will help."
+    },
+    {
+     "k": "Explain in one line",
+     "t": "'This is a virus. Antibiotics only kill bacteria, so they won't help.'"
+    },
+    {
+     "k": "Give a plan, not a refusal",
+     "t": "Symptom relief, what to expect, and exactly when to come back."
+    },
+    {
+     "k": "Safety-net every time",
+     "t": "Tell them the danger signs. It protects them and you."
+    },
+    {
+     "k": "Myth: finish the course",
+     "t": "Take it for the agreed days, then stop. Extra days add resistance."
+    },
+    {
+     "k": "Myth: stronger is better",
+     "t": "Broad drugs kill good gut bacteria too. Narrow is right."
+    }
+   ],
+   "source": "NICE NG15; WHO AWaRe Antibiotic Book 2022",
+   "reviewed": false
+  },
+  {
+   "id": "sepsis",
+   "slides": [
+    {
+     "k": "Sepsis is infection plus organ failure",
+     "t": "Confusion, fast breathing, low BP, low urine, high lactate."
+    },
+    {
+     "k": "Hour one",
+     "t": "Two blood cultures, lactate, fluids, then the first dose. Do not wait for results."
+    },
+    {
+     "k": "Choose by source and setting",
+     "t": "From home: ceftriaxone is common. Hospital-acquired: follow your antibiogram."
+    },
+    {
+     "k": "Control the source",
+     "t": "Drain pus, remove infected lines, fix a perforation. Drugs alone fail."
+    },
+    {
+     "k": "Review at 48–72 hours",
+     "t": "Cultures back? Narrow. No infection found? Stop."
+    }
+   ],
+   "source": "Surviving Sepsis Campaign 2021; ICMR Treatment Guidelines 2022",
+   "reviewed": false
+  },
+  {
+   "id": "cultures",
+   "slides": [
+    {
+     "k": "Culture before the first dose",
+     "t": "One dose can sterilise blood cultures. Take two sets from two sites."
+    },
+    {
+     "k": "Contaminant or real?",
+     "t": "One of two bottles with CoNS, growing late, no device: usually skin.",
+     "bugs": [
+      "cons"
+     ]
+    },
+    {
+     "k": "Colonised is not infected",
+     "t": "Tubes, catheters and wounds grow bugs that cause no illness."
+    },
+    {
+     "k": "Bacteria in urine without symptoms",
+     "t": "Do not treat, except in pregnancy or before urological surgery."
+    },
+    {
+     "k": "Don't send what you won't act on",
+     "t": "Routine urine cultures from catheters and swabs of dry ulcers mislead."
+    }
+   ],
+   "source": "IDSA ASB guideline 2019; IDSA blood culture recommendations",
+   "reviewed": false
+  },
+  {
+   "id": "timeout",
+   "slides": [
+    {
+     "k": "Every antibiotic gets a review",
+     "t": "At 48–72 hours, ask four questions."
+    },
+    {
+     "k": "1. Still an infection?",
+     "t": "If not, stop today."
+    },
+    {
+     "k": "2. Culture back?",
+     "t": "Narrow to the narrowest drug that covers it."
+    },
+    {
+     "k": "3. Can they swallow?",
+     "t": "Switch IV to oral."
+    },
+    {
+     "k": "4. Stop date written?",
+     "t": "Most infections need 5–7 days. Write it now."
+    }
+   ],
+   "source": "CDC Core Elements of Hospital Antibiotic Stewardship 2019",
+   "reviewed": false
+  },
+  {
+   "id": "duration",
+   "slides": [
+    {
+     "k": "Shorter is better, and proven",
+     "t": "Trials show short courses match long ones for most common infections."
+    },
+    {
+     "k": "Pneumonia: 5 days",
+     "t": "If stable for 48 hours by day 5, stop."
+    },
+    {
+     "k": "Pyelonephritis: 7 days",
+     "t": "With an active drug, 7 days is enough for most."
+    },
+    {
+     "k": "Cellulitis: 5 days",
+     "t": "Extend only if not improving."
+    },
+    {
+     "k": "Intra-abdominal: about 4 days",
+     "t": "Once the source is drained or repaired (STOP-IT trial)."
+    },
+    {
+     "k": "Bacteraemia: 7 days for many",
+     "t": "Gram-negative bacteraemia that responds: 7 days matched 14."
+    }
+   ],
+   "source": "Spellberg, 'Shorter is better' summary; STOP-IT trial NEJM 2015; Yahav et al. CID 2019",
+   "reviewed": false
+  },
+  {
+   "id": "surgery",
+   "slides": [
+    {
+     "k": "Prophylaxis is not treatment",
+     "t": "It protects the wound during surgery, nothing after."
+    },
+    {
+     "k": "One dose, within 60 minutes",
+     "t": "Cefazolin 2 g IV before incision for most operations.",
+     "drugs": [
+      "cfz"
+     ]
+    },
+    {
+     "k": "Redose if long",
+     "t": "Repeat cefazolin if surgery lasts over 4 hours or blood loss is large."
+    },
+    {
+     "k": "Stop within 24 hours",
+     "t": "Drains, catheters and lines are not reasons to continue."
+    },
+    {
+     "k": "Bowel or appendix: add anaerobe cover",
+     "t": "Cefazolin plus metronidazole.",
+     "drugs": [
+      "cfz",
+      "mtz"
+     ]
+    }
+   ],
+   "source": "WHO Global Guidelines for the Prevention of Surgical Site Infection 2018",
+   "reviewed": false
+  },
+  {
+   "id": "pkpd",
+   "slides": [
+    {
+     "k": "Time or peak?",
+     "t": "β-lactams kill by time above MIC. Aminoglycosides by peak height."
+    },
+    {
+     "k": "β-lactams: frequent or long",
+     "t": "Give often, or as extended infusions, to keep levels up.",
+     "drugs": [
+      "tzp",
+      "mem"
+     ]
+    },
+    {
+     "k": "Aminoglycosides: once daily",
+     "t": "One big dose, then a long gap: more killing, less kidney harm.",
+     "drugs": [
+      "gen",
+      "amk"
+     ]
+    },
+    {
+     "k": "Vancomycin: aim for AUC",
+     "t": "AUC 400–600 by level-guided dosing beats chasing troughs.",
+     "drugs": [
+      "van"
+     ]
+    },
+    {
+     "k": "Penetration matters",
+     "t": "Nitrofurantoin stays in urine. Daptomycin is inactivated in lung. Tigecycline is poor in blood."
+    }
+   ],
+   "source": "ASHP/IDSA/PIDS/SIDP vancomycin consensus 2020; Sanford Guide",
+   "reviewed": false
+  },
+  {
+   "id": "cdiff",
+   "slides": [
+    {
+     "k": "Antibiotics open the door",
+     "t": "Broad drugs wipe out gut flora and let C. difficile grow.",
+     "bugs": [
+      "cdif"
+     ]
+    },
+    {
+     "k": "Worst culprits",
+     "t": "Clindamycin, fluoroquinolones, cephalosporins and carbapenems."
+    },
+    {
+     "k": "Test only diarrhoea",
+     "t": "Three or more unformed stools in 24 hours. Don't test formed stool."
+    },
+    {
+     "k": "Treat orally",
+     "t": "Oral vancomycin or fidaxomicin. IV vancomycin does not reach the gut."
+    },
+    {
+     "k": "Stop the culprit",
+     "t": "And isolate: spores survive alcohol gel; wash with soap and water."
+    }
+   ],
+   "source": "IDSA/SHEA C. difficile guideline 2021",
+   "reviewed": false
+  },
+  {
+   "id": "mdrlab",
+   "slides": [
+    {
+     "k": "Read the mechanism, not just R or S",
+     "t": "ESBL, AmpC, KPC, NDM and OXA-48 each need a different plan."
+    },
+    {
+     "k": "ESBL: carbapenem for serious infection",
+     "t": "Piperacillin-tazobactam was worse than meropenem for ESBL bacteraemia (MERINO).",
+     "bugs": [
+      "esbl"
+     ]
+    },
+    {
+     "k": "KPC and OXA-48: ceftazidime-avibactam",
+     "t": "Avibactam blocks these serine enzymes.",
+     "drugs": [
+      "cza"
+     ]
+    },
+    {
+     "k": "NDM: add aztreonam",
+     "t": "Metallo-enzymes break avibactam's partners but spare aztreonam.",
+     "drugs": [
+      "cza",
+      "azt"
+     ]
+    },
+    {
+     "k": "CRAB: few good options",
+     "t": "Colistin-based or sulbactam-based combinations, with expert advice.",
+     "bugs": [
+      "acin"
+     ]
+    },
+    {
+     "k": "Call the microbiologist",
+     "t": "For every carbapenem-resistant isolate."
+    }
+   ],
+   "source": "IDSA AMR Guidance 2024; Harris et al. MERINO, JAMA 2018",
+   "reviewed": false
+  },
+  {
+   "id": "rapid",
+   "slides": [
+    {
+     "k": "Hours, not days",
+     "t": "PCR panels on positive blood cultures name the bug and key genes fast."
+    },
+    {
+     "k": "MALDI-TOF names the organism",
+     "t": "From a colony in minutes; susceptibility still takes longer."
+    },
+    {
+     "k": "Genes guide early changes",
+     "t": "mecA means MRSA. blaKPC or blaNDM means carbapenemase."
+    },
+    {
+     "k": "Procalcitonin helps stop",
+     "t": "Low or falling values support stopping antibiotics in respiratory infection and sepsis."
+    },
+    {
+     "k": "Tests need a steward",
+     "t": "Fast results only help if someone acts on them the same day."
+    }
+   ],
+   "source": "Timbrook et al., CID 2017 (rapid diagnostics meta-analysis); de Jong et al. SAPS, Lancet ID 2016",
+   "reviewed": false
+  },
+  {
+   "id": "fungal",
+   "slides": [
+    {
+     "k": "Candida in sputum is usually colonisation",
+     "t": "Do not treat without evidence of invasive infection."
+    },
+    {
+     "k": "Candida in blood is never a contaminant",
+     "t": "Treat, remove the central line, and check the eyes."
+    },
+    {
+     "k": "Echinocandins first in candidaemia",
+     "t": "Then step down to fluconazole when the isolate allows."
+    },
+    {
+     "k": "Candida auris spreads in ICUs",
+     "t": "Often resistant; strict infection control."
+    },
+    {
+     "k": "Neutropenic fever is an emergency",
+     "t": "Antipseudomonal β-lactam within an hour, e.g. piperacillin-tazobactam."
+    }
+   ],
+   "source": "IDSA Candidiasis guideline 2016; IDSA febrile neutropenia guideline 2010",
+   "reviewed": false
+  },
+  {
+   "id": "team",
+   "slides": [
+    {
+     "k": "Stewardship is a team, not a person",
+     "t": "A physician lead, a pharmacist, a microbiologist, nursing and IT."
+    },
+    {
+     "k": "CDC's seven core elements",
+     "t": "Leadership, accountability, pharmacy expertise, action, tracking, reporting, education."
+    },
+    {
+     "k": "Start with one high-yield target",
+     "t": "Surgical prophylaxis length, or day-3 reviews on one ward."
+    },
+    {
+     "k": "Two core actions",
+     "t": "Prospective audit and feedback, and prior approval of restricted drugs."
+    },
+    {
+     "k": "Small hospitals can do it",
+     "t": "WHO's toolkit shows how to start with few staff."
+    }
+   ],
+   "source": "CDC Core Elements of Hospital Antibiotic Stewardship 2019; WHO Antimicrobial stewardship programmes in health-care facilities in LMICs: a practical toolkit, 2019",
+   "reviewed": false
+  },
+  {
+   "id": "antibiogram",
+   "slides": [
+    {
+     "k": "Your antibiogram beats any book",
+     "t": "Local resistance decides empiric choices."
+    },
+    {
+     "k": "Count one isolate per patient",
+     "t": "The first isolate per patient per year, CLSI M39 method."
+    },
+    {
+     "k": "Need at least 30 isolates",
+     "t": "Fewer gives unstable percentages."
+    },
+    {
+     "k": "Split by ward when it matters",
+     "t": "ICU numbers are often far worse than the wards."
+    },
+    {
+     "k": "The 80% rule of thumb",
+     "t": "Empiric choices usually need around 80% or more susceptibility locally."
+    }
+   ],
+   "source": "CLSI M39 Analysis and Presentation of Cumulative Antimicrobial Susceptibility Test Data",
+   "reviewed": false
+  },
+  {
+   "id": "metrics",
+   "slides": [
+    {
+     "k": "Measure use, not just resistance",
+     "t": "Resistance moves slowly; use changes in weeks."
+    },
+    {
+     "k": "Days of therapy",
+     "t": "DOT per 1,000 patient-days: each day of each drug counts once."
+    },
+    {
+     "k": "Defined daily doses",
+     "t": "DDD lets you compare with WHO and national data such as NACNET."
+    },
+    {
+     "k": "AWaRe share",
+     "t": "Target: at least 70% of use from Access drugs, the UN 2030 goal."
+    },
+    {
+     "k": "Feed back to prescribers",
+     "t": "Data changes behaviour only when people see their own numbers."
+    }
+   ],
+   "source": "WHO AWaRe 2023; UN Political Declaration on AMR 2024; NHSN AU option",
+   "reviewed": false
+  },
+  {
+   "id": "behaviour",
+   "slides": [
+    {
+     "k": "Knowledge is not the main barrier",
+     "t": "Fear, habit, hierarchy and patient pressure drive prescribing."
+    },
+    {
+     "k": "Peer comparison works",
+     "t": "Letters showing high prescribers their rank cut use in trials."
+    },
+    {
+     "k": "Make the right choice the easy one",
+     "t": "Default order sets, short default durations, stop dates."
+    },
+    {
+     "k": "Commitment posters help",
+     "t": "Clinic posters pledging careful use reduced inappropriate prescribing."
+    },
+    {
+     "k": "Respect the prescriber",
+     "t": "Advice, not policing, keeps teams engaged."
+    }
+   ],
+   "source": "Hallsworth et al., Lancet 2016; Meeker et al., JAMA 2014 and 2016",
+   "reviewed": false
+  },
+  {
+   "id": "onehealth",
+   "slides": [
+    {
+     "k": "Most antibiotics go to animals",
+     "t": "Globally, more antibiotics are used in food animals than in people."
+    },
+    {
+     "k": "Resistance travels",
+     "t": "Genes move between farm, river, hospital and gut."
+    },
+    {
+     "k": "Colistin's warning",
+     "t": "mcr-1 resistance spread from farms; India banned colistin in animal feed in 2019."
+    },
+    {
+     "k": "Water and waste",
+     "t": "Hospital and pharmaceutical effluent carries resistant bugs and drugs."
+    },
+    {
+     "k": "One Health means all three",
+     "t": "Human, animal and environmental health act together."
+    }
+   ],
+   "source": "WHO/FAO/WOAH One Health; Liu et al., Lancet ID 2016 (mcr-1); Government of India notification 2019",
+   "reviewed": false
+  }
+ ]
+}

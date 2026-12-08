@@ -29,14 +29,20 @@ This folder is self-contained. It has its own packages and doesn't touch the res
 The first screen asks "Who are you?". Pick MBBS (2nd–3rd year) or Final year for the **student track**,
 or Intern or Resident for the **clinician track**. You can switch any time in Settings.
 
-**Student track (Path, Map, Exam, Cards, Theatre)**
+**Five tabs, the same for everyone:** Learn, Decide, Practice, Library and Hospital.
+Students open on Learn; interns and residents open on Decide.
 
-- **Path:** 10 chapters, from Gram stain to last-line drugs. Each mixes cards, guess-first map rounds,
-  short animations, drills and exam questions. Half a chapter unlocks the next.
-- **Exam:** MCQs by chapter, a drug-of-choice deck, viva questions and memory hooks, all spaced by memory.
+- **Learn:** a course in 5 levels and 30 chapters. 1 Foundations (Gram stain to last-line drugs),
+  2 Prescribing basics (do they need one, dose, allergy, talking to patients), 3 Hospital practice
+  (sepsis, cultures, day-3 review, duration, surgery, PK/PD, C. diff), 4 Resistant infections
+  (MDR lab tests, rapid tests, fungi), 5 Running a programme (the team, the antibiogram, metrics,
+  changing behaviour, One Health). Each chapter mixes a five-minute lesson, a real decision guide,
+  cases, cards and exam questions. Finish a level to get a shareable certificate (not yet accredited).
+- **Practice:** Cases (the missions) and Exam prep (MCQs, drug-of-choice deck, viva questions).
+- **Library:** Cards, the Coverage map and Mechanisms (the theatre animations).
 - **Dotted words:** tap any underlined term for a one-line meaning.
 
-**Clinician track (Missions, Hospital, Map, Cards, Theatre)**
+**For clinicians**
 
 - **Harder cases** (marked Hard): patient factors such as allergy, pregnancy and kidney disease, and
   "don't treat" cases (bacteria in the urine, a contaminant, a colonised tube) where holding is right.
@@ -56,7 +62,6 @@ or Intern or Resident for the **clinician track**. You can switch any time in Se
 - **No antibiotic:** 10 situations where antibiotics are given for nothing, with words for the patient
   in English and Hindi.
 - **Tools:** a kidney-function calculator and the day-3 antibiotic review checklist.
-- The Theatre now opens from the Cards tab ("Mechanism theatre").
 
 **Both tracks**
 
@@ -92,7 +97,7 @@ scripts need an infectious-disease doctor and a native Hindi speaker to sign the
 - Colours and fonts: `src/design/tokens.ts` and `src/styles/index.css`
 - Every animation number: `src/design/motion.ts`
 - All the facts you can edit: `src/data/*.json` (bugs, drugs, cases, daily cases, hospital model, theatre captions,
-  glossary, MCQs, revision decks, learning path, evidence, ward round, bedside guide `syndromes.json`,
+  glossary, MCQs, revision decks, learning path and levels `path.json`, lessons `lessons.json`, evidence, ward round, bedside guide `syndromes.json`,
   no-antibiotic cards `noabx.json`)
 - How the Stewardship Score is worked out: `src/missions/model.ts`
 

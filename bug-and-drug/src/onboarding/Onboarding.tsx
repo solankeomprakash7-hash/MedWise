@@ -16,16 +16,16 @@ const ROLES: { id: Role; title: string; line: string }[] = [
 
 const TOUR: Record<'student' | 'clinician', { tab: TabId; title: string; line: string }[]> = {
   student: [
-    { tab: 'path', title: 'Path', line: '10 chapters in syllabus order. Start here.' },
-    { tab: 'map', title: 'Map', line: 'Guess which bugs a drug covers, then fire it.' },
-    { tab: 'exam', title: 'Exam', line: 'MCQs, drug of choice and viva questions.' },
+    { tab: 'learn', title: 'Learn', line: 'Five levels, from Gram stain to running stewardship. Start at Level 1.' },
     { tab: 'decide', title: 'Decide', line: 'The bedside answer: no antibiotic, or which one and how long.' },
+    { tab: 'practice', title: 'Practice', line: 'Cases, daily challenge, MCQs and viva.' },
+    { tab: 'library', title: 'Library', line: 'Bug and drug cards, the coverage map and mechanism animations.' },
   ],
   clinician: [
     { tab: 'decide', title: 'Decide', line: 'Problem first: no antibiotic, or the drug, dose and stop date.' },
-    { tab: 'missions', title: 'Missions', line: 'Messy cases: kidneys, allergies, "don’t treat".' },
+    { tab: 'learn', title: 'Learn', line: 'Start at Level 3: sepsis, cultures, time-outs, resistant bugs.' },
+    { tab: 'practice', title: 'Practice', line: 'Messy cases: kidneys, allergies, "don’t treat".' },
     { tab: 'hospital', title: 'Hospital', line: 'Ward round, your antibiogram, resistance creep.' },
-    { tab: 'map', title: 'Map', line: 'Coverage at a glance, with your local numbers.' },
   ],
 };
 
