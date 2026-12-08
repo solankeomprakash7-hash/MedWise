@@ -49,6 +49,15 @@ or Intern or Resident for the **clinician track**. You can switch any time in Se
 - **MDR depth:** reserve drugs (aztreonam, tigecycline, daptomycin, teicoplanin), a KPC vs NDM animation,
   and vancomycin TDM and colistin notes on the drug cards.
 
+**Decide tab (both tracks)**
+
+- **By problem:** 15 common problems, from sore throat to sepsis and surgery. Answer 1 to 3 yes/no
+  questions and get "no antibiotic", "act now", or the drug, dose, length and the date to stop.
+- **No antibiotic:** 10 situations where antibiotics are given for nothing, with words for the patient
+  in English and Hindi.
+- **Tools:** a kidney-function calculator and the day-3 antibiotic review checklist.
+- The Theatre now opens from the Cards tab ("Mechanism theatre").
+
 **Both tracks**
 
 - **Launch:** a petri dish blooms and the colonies fly onto the map. Tap to skip.
@@ -75,14 +84,16 @@ has `"reviewed": false` or a `TODO_VERIFY` mark. Once you've checked a fact, cha
 
 Still to check by hand: everything added for the two tracks is `"reviewed": false`. The pregnancy
 pyelonephritis and NDM case durations and the CRAB ward-round partner drug carry `TODO_VERIFY`.
-The MCQ `cbme` codes are left empty for the reviewer to fill in.
+The MCQ `cbme` codes are left empty for the reviewer to fill in. The bedside guide and its Hindi
+scripts need an infectious-disease doctor and a native Hindi speaker to sign them off before real use.
 
 ## Where things live
 
 - Colours and fonts: `src/design/tokens.ts` and `src/styles/index.css`
 - Every animation number: `src/design/motion.ts`
 - All the facts you can edit: `src/data/*.json` (bugs, drugs, cases, daily cases, hospital model, theatre captions,
-  glossary, MCQs, revision decks, learning path, evidence, ward round)
+  glossary, MCQs, revision decks, learning path, evidence, ward round, bedside guide `syndromes.json`,
+  no-antibiotic cards `noabx.json`)
 - How the Stewardship Score is worked out: `src/missions/model.ts`
 
 ## Put it online with Vercel

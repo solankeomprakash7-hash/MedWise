@@ -19,13 +19,13 @@ const TOUR: Record<'student' | 'clinician', { tab: TabId; title: string; line: s
     { tab: 'path', title: 'Path', line: '10 chapters in syllabus order. Start here.' },
     { tab: 'map', title: 'Map', line: 'Guess which bugs a drug covers, then fire it.' },
     { tab: 'exam', title: 'Exam', line: 'MCQs, drug of choice and viva questions.' },
-    { tab: 'theatre', title: 'Theatre', line: 'Watch how drugs kill and bugs resist.' },
+    { tab: 'decide', title: 'Decide', line: 'The bedside answer: no antibiotic, or which one and how long.' },
   ],
   clinician: [
+    { tab: 'decide', title: 'Decide', line: 'Problem first: no antibiotic, or the drug, dose and stop date.' },
     { tab: 'missions', title: 'Missions', line: 'Messy cases: kidneys, allergies, "don’t treat".' },
     { tab: 'hospital', title: 'Hospital', line: 'Ward round, your antibiogram, resistance creep.' },
     { tab: 'map', title: 'Map', line: 'Coverage at a glance, with your local numbers.' },
-    { tab: 'theatre', title: 'Theatre', line: 'KPC vs NDM, porins, pumps, VRE.' },
   ],
 };
 

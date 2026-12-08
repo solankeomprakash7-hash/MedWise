@@ -35,6 +35,10 @@ export const PathIcon = (p: P) => (
 export const ExamIcon = (p: P) => (
   <svg {...base} {...p}><rect x="5" y="3.5" width="14" height="17" rx="2" /><path d="M8.5 9l1.5 1.5L13 7.5M8.5 15h7" /></svg>
 );
+/** Decide: a signpost with two arms. */
+export const DecideIcon = (p: P) => (
+  <svg {...base} {...p}><path d="M12 3v18" /><path d="M12 6h6.5l2 2-2 2H12" /><path d="M12 12H5.5l-2 2 2 2H12" /></svg>
+);
 export const GearIcon = (p: P) => (
   <svg {...base} {...p}><circle cx="12" cy="12" r="3" /><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" /></svg>
 );
@@ -45,4 +49,4 @@ export const CheckIcon = (p: P) => (
   <svg {...base} {...p}><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
 );
 
-export const tabIcons = { path: PathIcon, exam: ExamIcon, map: MapIcon, cards: CardsIcon, missions: MissionsIcon, hospital: HospitalIcon, theatre: TheatreIcon };
+export const tabIcons = { decide: DecideIcon, path: PathIcon, exam: ExamIcon, map: MapIcon, cards: CardsIcon, missions: MissionsIcon, hospital: HospitalIcon, theatre: TheatreIcon };

@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 
-export type TabId = 'path' | 'map' | 'cards' | 'exam' | 'missions' | 'hospital' | 'theatre';
+export type TabId = 'decide' | 'path' | 'map' | 'cards' | 'exam' | 'missions' | 'hospital' | 'theatre';
 export interface MapPreset { mode: 'guess' | 'fire'; drug: string; stepKey?: string }
 /** Cross-screen navigation: lets a bug card open the Theatre, or a path step open the map. */
 interface NavState {

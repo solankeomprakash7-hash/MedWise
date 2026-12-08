@@ -25,18 +25,20 @@ import { useDaily, dayKey } from './store/daily';
 import { useProfile, trackOf, type Track } from './store/profile';
 import { PathScreen } from './path/PathScreen';
 import { ExamScreen } from './exam/ExamScreen';
+import { DecideScreen } from './decide/DecideScreen';
 import { Onboarding } from './onboarding/Onboarding';
 import { GlossSheet } from './components/Gloss';
 
-const LABELS: Record<TabId, string> = { path: 'Path', map: 'Map', cards: 'Cards', exam: 'Exam', missions: 'Missions', hospital: 'Hospital', theatre: 'Theatre' };
+const LABELS: Record<TabId, string> = { decide: 'Decide', path: 'Path', map: 'Map', cards: 'Cards', exam: 'Exam', missions: 'Missions', hospital: 'Hospital', theatre: 'Theatre' };
 /** Students learn by chapters and exams; interns and residents get cases, the hospital and the ward round. */
 const ORDER: Record<Track, TabId[]> = {
-  student: ['path', 'map', 'exam', 'cards', 'theatre'],
-  clinician: ['missions', 'hospital', 'map', 'cards', 'theatre'],
+  student: ['path', 'decide', 'map', 'exam', 'cards'],
+  clinician: ['decide', 'missions', 'hospital', 'map', 'cards'],
 };
 const LAUNCH_KEY = 'medwise-bd:launched';
 
 const screens: Record<TabId, () => JSX.Element> = {
+  decide: DecideScreen,
   path: PathScreen,
   exam: ExamScreen,
   map: MapScreen,

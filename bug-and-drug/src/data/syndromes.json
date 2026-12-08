@@ -1,0 +1,975 @@
+{
+ "_about": "Bedside guide: syndrome-first. Adults, normal kidneys, not pregnant unless stated. Educational, not a prescribing tool.",
+ "syndromes": [
+  {
+   "id": "sore-throat",
+   "name": "Sore throat",
+   "short": "Mostly viral; treat only likely strep",
+   "group": "community",
+   "intro": "Most sore throats are viral and settle within a week.",
+   "start": "q1",
+   "nodes": {
+    "q1": {
+     "q": "Drooling, cannot swallow, noisy breathing, or a one-sided neck swelling?",
+     "yes": "refer",
+     "no": "q2"
+    },
+    "q2": {
+     "q": "Cough or a runny nose as well?",
+     "yes": "none",
+     "no": "q3"
+    },
+    "q3": {
+     "q": "Fever, pus on the tonsils and tender neck glands?",
+     "yes": "treat",
+     "no": "none"
+    }
+   },
+   "outcomes": {
+    "refer": {
+     "kind": "refer",
+     "title": "Urgent ENT or emergency review",
+     "line": "Possible quinsy or epiglottitis. Do not examine the throat forcefully."
+    },
+    "none": {
+     "kind": "none",
+     "title": "No antibiotic",
+     "line": "Likely viral. Paracetamol or ibuprofen, fluids, salt-water gargles.",
+     "script": "sore-throat",
+     "safety": "Return if unable to swallow, drooling, or not better in 5 days."
+    },
+    "treat": {
+     "kind": "treat",
+     "title": "Likely strep throat",
+     "line": "Treat to prevent rheumatic fever, where it is still common.",
+     "rx": [
+      {
+       "drug": "amox",
+       "name": "Amoxicillin",
+       "dose": "500 mg orally every 8 h",
+       "days": 10
+      }
+     ],
+     "alt": {
+      "label": "Penicillin allergy (not anaphylaxis)",
+      "rx": [
+       {
+        "drug": null,
+        "name": "Cefalexin",
+        "dose": "500 mg orally every 12 h",
+        "days": 10
+       }
+      ]
+     },
+     "alt2": {
+      "label": "Anaphylaxis to penicillin",
+      "rx": [
+       {
+        "drug": null,
+        "name": "Clarithromycin",
+        "dose": "500 mg orally every 12 h",
+        "days": 5
+       }
+      ]
+     }
+    }
+   },
+   "source": "WHO AWaRe Antibiotic Book 2022",
+   "reviewed": false
+  },
+  {
+   "id": "cough",
+   "name": "Cold, cough or bronchitis",
+   "short": "No antibiotic; check for pneumonia and TB",
+   "group": "community",
+   "intro": "Coughs after a cold last up to 3 weeks. Antibiotics do not shorten them.",
+   "start": "q1",
+   "nodes": {
+    "q1": {
+     "q": "Breathless, chest pain, confusion, or oxygen below 94%?",
+     "yes": "pneumonia",
+     "no": "q2"
+    },
+    "q2": {
+     "q": "Cough over 2 weeks, weight loss, night sweats or blood in sputum?",
+     "yes": "tb",
+     "no": "none"
+    }
+   },
+   "outcomes": {
+    "pneumonia": {
+     "kind": "refer",
+     "title": "Assess for pneumonia",
+     "line": "Examine the chest and check oxygen. Use the pneumonia pathway.",
+     "link": "pneumonia"
+    },
+    "tb": {
+     "kind": "refer",
+     "title": "Test for tuberculosis",
+     "line": "Send sputum for a molecular TB test. Avoid fluoroquinolones first: they mask TB."
+    },
+    "none": {
+     "kind": "none",
+     "title": "No antibiotic",
+     "line": "Viral. Honey, warm fluids, steam; stop smoking.",
+     "script": "cough",
+     "safety": "Return if breathless, chest pain, or cough beyond 3 weeks."
+    }
+   },
+   "source": "WHO AWaRe Antibiotic Book 2022; National TB Elimination Programme guidance",
+   "reviewed": false
+  },
+  {
+   "id": "sinusitis",
+   "name": "Sinusitis",
+   "short": "Treat only if over 10 days or worsening",
+   "group": "community",
+   "intro": "Over 9 in 10 cases are viral and clear without antibiotics.",
+   "start": "q1",
+   "nodes": {
+    "q1": {
+     "q": "Swelling around the eye, double vision, severe headache or confusion?",
+     "yes": "refer",
+     "no": "q2"
+    },
+    "q2": {
+     "q": "Symptoms over 10 days without improving, or worse again after getting better?",
+     "yes": "treat",
+     "no": "none"
+    }
+   },
+   "outcomes": {
+    "refer": {
+     "kind": "refer",
+     "title": "Emergency review",
+     "line": "Possible orbital or brain spread. Same-day imaging and admission."
+    },
+    "none": {
+     "kind": "none",
+     "title": "No antibiotic",
+     "line": "Saline rinses and pain relief. Most settle within 2 weeks.",
+     "script": "sinusitis",
+     "safety": "Return if eye swelling, severe headache, or over 10 days."
+    },
+    "treat": {
+     "kind": "treat",
+     "title": "Bacterial sinusitis is possible",
+     "line": "A short course is enough.",
+     "rx": [
+      {
+       "drug": "amox",
+       "name": "Amoxicillin",
+       "dose": "1 g orally every 8 h",
+       "days": 5
+      }
+     ],
+     "alt": {
+      "label": "Penicillin allergy",
+      "rx": [
+       {
+        "drug": "dox",
+        "name": "Doxycycline",
+        "dose": "100 mg orally every 12 h",
+        "days": 5
+       }
+      ]
+     }
+    }
+   },
+   "source": "WHO AWaRe Antibiotic Book 2022",
+   "reviewed": false,
+   "todo": "Allergy alternative for sinusitis"
+  },
+  {
+   "id": "pneumonia",
+   "name": "Pneumonia (from home)",
+   "short": "Amoxicillin for mild; ceftriaxone plus a macrolide if severe",
+   "group": "community",
+   "intro": "New cough with fever, fast breathing and new chest signs or X-ray shadow.",
+   "start": "q1",
+   "nodes": {
+    "q1": {
+     "q": "Confusion, breathing rate 30 or more, systolic BP below 90, or oxygen below 92%?",
+     "yes": "severe",
+     "no": "q2"
+    },
+    "q2": {
+     "q": "Able to take tablets and safe to go home?",
+     "yes": "mild",
+     "no": "severe"
+    }
+   },
+   "outcomes": {
+    "mild": {
+     "kind": "treat",
+     "title": "Mild pneumonia, treat at home",
+     "line": "Review in 48 hours. Five days is enough if better.",
+     "rx": [
+      {
+       "drug": "amox",
+       "name": "Amoxicillin",
+       "dose": "1 g orally every 8 h",
+       "days": 5
+      }
+     ],
+     "alt": {
+      "label": "Penicillin allergy",
+      "rx": [
+       {
+        "drug": "dox",
+        "name": "Doxycycline",
+        "dose": "200 mg first dose, then 100 mg every 12 h",
+        "days": 5
+       }
+      ]
+     }
+    },
+    "severe": {
+     "kind": "treat",
+     "title": "Severe pneumonia, admit",
+     "line": "Blood cultures first. Switch to oral once stable for 24 hours.",
+     "rx": [
+      {
+       "drug": "cro",
+       "name": "Ceftriaxone",
+       "dose": "1–2 g IV every 24 h",
+       "days": 5
+      },
+      {
+       "drug": null,
+       "name": "Clarithromycin",
+       "dose": "500 mg orally or IV every 12 h",
+       "days": 5
+      }
+     ],
+     "note": "Azithromycin 500 mg daily is an alternative macrolide. In diabetics from endemic areas, think of melioidosis."
+    }
+   },
+   "source": "WHO AWaRe Antibiotic Book 2022",
+   "reviewed": false,
+   "todo": "Macrolide choice and melioidosis cover for Indian practice"
+  },
+  {
+   "id": "copd",
+   "name": "COPD flare",
+   "short": "Antibiotic only if sputum turns purulent",
+   "group": "community",
+   "intro": "Most flares follow viral colds or pollution.",
+   "start": "q1",
+   "nodes": {
+    "q1": {
+     "q": "Drowsy, severe breathlessness, or oxygen below their usual?",
+     "yes": "refer",
+     "no": "q2"
+    },
+    "q2": {
+     "q": "Sputum more purulent, plus more breathless or more sputum than usual?",
+     "yes": "treat",
+     "no": "none"
+    }
+   },
+   "outcomes": {
+    "refer": {
+     "kind": "refer",
+     "title": "Hospital review",
+     "line": "May need controlled oxygen, steroids and ventilation support."
+    },
+    "none": {
+     "kind": "none",
+     "title": "No antibiotic",
+     "line": "Inhalers and a short steroid course if needed.",
+     "safety": "Return if sputum turns green or breathing worsens."
+    },
+    "treat": {
+     "kind": "treat",
+     "title": "Bacterial flare likely",
+     "line": "Short course with inhalers and steroids.",
+     "rx": [
+      {
+       "drug": "amox",
+       "name": "Amoxicillin",
+       "dose": "500 mg orally every 8 h",
+       "days": 5
+      }
+     ],
+     "alt": {
+      "label": "Penicillin allergy",
+      "rx": [
+       {
+        "drug": "dox",
+        "name": "Doxycycline",
+        "dose": "100 mg orally every 12 h",
+        "days": 5
+       }
+      ]
+     }
+    }
+   },
+   "source": "WHO AWaRe Antibiotic Book 2022",
+   "reviewed": false
+  },
+  {
+   "id": "diarrhoea",
+   "name": "Acute diarrhoea",
+   "short": "ORS for almost all; antibiotic only for dysentery",
+   "group": "community",
+   "intro": "Most diarrhoea is viral or toxin-related and stops in 3 days.",
+   "start": "q1",
+   "nodes": {
+    "q1": {
+     "q": "Severe dehydration, shock, or cannot keep fluids down?",
+     "yes": "refer",
+     "no": "q2"
+    },
+    "q2": {
+     "q": "Blood in the stool with fever?",
+     "yes": "treat",
+     "no": "none"
+    }
+   },
+   "outcomes": {
+    "refer": {
+     "kind": "refer",
+     "title": "IV fluids now",
+     "line": "Hospital care. Check sodium, potassium and kidneys."
+    },
+    "none": {
+     "kind": "none",
+     "title": "No antibiotic",
+     "line": "Oral rehydration solution after every loose stool; zinc for children.",
+     "script": "diarrhoea",
+     "safety": "Return if blood appears, no urine for 8 hours, or drowsy."
+    },
+    "treat": {
+     "kind": "treat",
+     "title": "Dysentery",
+     "line": "Likely Shigella. Send stool culture if possible.",
+     "rx": [
+      {
+       "drug": "cip",
+       "name": "Ciprofloxacin",
+       "dose": "500 mg orally every 12 h",
+       "days": 3
+      }
+     ],
+     "alt": {
+      "label": "High local quinolone resistance or pregnancy",
+      "rx": [
+       {
+        "drug": "azm",
+        "name": "Azithromycin",
+        "dose": "500 mg orally every 24 h",
+        "days": 3
+       }
+      ]
+     }
+    }
+   },
+   "source": "WHO AWaRe Antibiotic Book 2022",
+   "reviewed": false,
+   "todo": "Ciprofloxacin versus azithromycin first line given Shigella resistance in India"
+  },
+  {
+   "id": "cystitis",
+   "name": "Bladder infection (women)",
+   "short": "Nitrofurantoin, 5 days",
+   "group": "community",
+   "intro": "Burning and frequency in a non-pregnant woman, without fever.",
+   "start": "q1",
+   "nodes": {
+    "q1": {
+     "q": "Fever, flank pain, vomiting or rigors?",
+     "yes": "upper",
+     "no": "q2"
+    },
+    "q2": {
+     "q": "Pregnant, a man, or has a urinary catheter?",
+     "yes": "complex",
+     "no": "q3"
+    },
+    "q3": {
+     "q": "New burning or frequency, and no vaginal discharge?",
+     "yes": "treat",
+     "no": "none"
+    }
+   },
+   "outcomes": {
+    "upper": {
+     "kind": "refer",
+     "title": "Kidney infection, not cystitis",
+     "line": "Use the pyelonephritis pathway.",
+     "link": "pyelo"
+    },
+    "complex": {
+     "kind": "refer",
+     "title": "Not simple cystitis",
+     "line": "Send a urine culture before treating. Follow local policy for pregnancy, men and catheters."
+    },
+    "none": {
+     "kind": "none",
+     "title": "No antibiotic for now",
+     "line": "Without urinary symptoms, a positive dipstick is not an infection.",
+     "script": "asb"
+    },
+    "treat": {
+     "kind": "treat",
+     "title": "Simple cystitis",
+     "line": "No ciprofloxacin for simple cystitis: save it.",
+     "rx": [
+      {
+       "drug": "nit",
+       "name": "Nitrofurantoin",
+       "dose": "100 mg (modified release) orally every 12 h",
+       "days": 5
+      }
+     ],
+     "alt": {
+      "label": "Kidney function poor (eGFR below 30)",
+      "rx": [
+       {
+        "drug": "sxt",
+        "name": "Cotrimoxazole",
+        "dose": "160/800 mg orally every 12 h",
+        "days": 3
+       }
+      ]
+     },
+     "note": "Use cotrimoxazole only where local E. coli resistance is under 20%."
+    }
+   },
+   "source": "WHO AWaRe Antibiotic Book 2022",
+   "reviewed": false
+  },
+  {
+   "id": "asb",
+   "name": "Positive urine culture, no symptoms",
+   "short": "Usually do not treat",
+   "group": "hospital",
+   "intro": "Bacteria in urine without symptoms is common, especially in the elderly and with catheters.",
+   "start": "q1",
+   "nodes": {
+    "q1": {
+     "q": "Pregnant, or about to have a urological procedure that breaks the lining?",
+     "yes": "treat",
+     "no": "q2"
+    },
+    "q2": {
+     "q": "Fever, flank pain or new confusion with no other cause?",
+     "yes": "upper",
+     "no": "none"
+    }
+   },
+   "outcomes": {
+    "treat": {
+     "kind": "treat",
+     "title": "Treat this one",
+     "line": "Pregnancy and urological surgery are the exceptions.",
+     "rx": [
+      {
+       "drug": null,
+       "name": "Choose by the sensitivity report",
+       "dose": "Safe in pregnancy, narrowest active drug",
+       "days": 5
+      }
+     ]
+    },
+    "upper": {
+     "kind": "refer",
+     "title": "Look for a real infection",
+     "line": "Examine, repeat cultures, and use the pyelonephritis or sepsis pathway.",
+     "link": "pyelo"
+    },
+    "none": {
+     "kind": "none",
+     "title": "Do not treat",
+     "line": "Treating causes resistance and C. difficile with no benefit. Remove the catheter if possible.",
+     "script": "asb"
+    }
+   },
+   "source": "IDSA Asymptomatic Bacteriuria Guideline 2019; WHO AWaRe Antibiotic Book 2022",
+   "reviewed": false,
+   "todo": "Duration and drug choice for ASB in pregnancy"
+  },
+  {
+   "id": "pyelo",
+   "name": "Kidney infection (pyelonephritis)",
+   "short": "Culture first; ceftriaxone, then narrow",
+   "group": "community",
+   "intro": "Fever and flank pain with urinary symptoms.",
+   "start": "q1",
+   "nodes": {
+    "q1": {
+     "q": "Shock, vomiting, cannot take tablets, or pregnant?",
+     "yes": "iv",
+     "no": "oral"
+    }
+   },
+   "outcomes": {
+    "oral": {
+     "kind": "treat",
+     "title": "Treat at home if well",
+     "line": "Send urine culture first. In India, many E. coli resist ciprofloxacin.",
+     "rx": [
+      {
+       "drug": "cip",
+       "name": "Ciprofloxacin",
+       "dose": "500 mg orally every 12 h",
+       "days": 7
+      }
+     ],
+     "note": "If local resistance is high, give one dose of ceftriaxone 1 g IV first, then adjust to the culture."
+    },
+    "iv": {
+     "kind": "treat",
+     "title": "Admit and give IV",
+     "line": "Switch to an oral drug from the culture once fever settles for 48 hours.",
+     "rx": [
+      {
+       "drug": "cro",
+       "name": "Ceftriaxone",
+       "dose": "1 g IV every 24 h",
+       "days": 7
+      }
+     ],
+     "alt": {
+      "label": "Severe beta-lactam allergy",
+      "rx": [
+       {
+        "drug": "amk",
+        "name": "Amikacin",
+        "dose": "15 mg/kg IV once daily (check kidneys)",
+        "days": 7
+       }
+      ]
+     },
+     "note": "No fluoroquinolones in pregnancy."
+    }
+   },
+   "source": "WHO AWaRe Antibiotic Book 2022; ICMR Treatment Guidelines for Antimicrobial Use 2022",
+   "reviewed": false,
+   "todo": "Total duration (7 vs 10–14 days) by drug chosen"
+  },
+  {
+   "id": "cellulitis",
+   "name": "Cellulitis or abscess",
+   "short": "Drain abscesses; 5 days for cellulitis",
+   "group": "community",
+   "intro": "Spreading redness, warmth and pain of the skin.",
+   "start": "q1",
+   "nodes": {
+    "q1": {
+     "q": "Rapidly spreading, pain out of proportion, crackling skin, or shock?",
+     "yes": "refer",
+     "no": "q2"
+    },
+    "q2": {
+     "q": "A pus-filled abscess that can be drained?",
+     "yes": "q3",
+     "no": "treat"
+    },
+    "q3": {
+     "q": "Spreading redness around it, fever, diabetes or low immunity?",
+     "yes": "treat",
+     "no": "drain"
+    }
+   },
+   "outcomes": {
+    "refer": {
+     "kind": "refer",
+     "title": "Surgical emergency",
+     "line": "Possible necrotising fasciitis. Surgeon now; IV antibiotics per local protocol."
+    },
+    "drain": {
+     "kind": "none",
+     "title": "Drain it; no antibiotic",
+     "line": "Incision and drainage is the treatment for a simple abscess.",
+     "safety": "Return if redness spreads or fever starts."
+    },
+    "treat": {
+     "kind": "treat",
+     "title": "Cellulitis",
+     "line": "Mark the edge with a pen. Redness may spread for a day before it settles.",
+     "rx": [
+      {
+       "drug": null,
+       "name": "Cefalexin",
+       "dose": "500 mg orally every 8 h",
+       "days": 5
+      }
+     ],
+     "alt": {
+      "label": "Penicillin allergy",
+      "rx": [
+       {
+        "drug": "cli",
+        "name": "Clindamycin",
+        "dose": "300 mg orally every 8 h",
+        "days": 5
+       }
+      ]
+     },
+     "note": "Cloxacillin 500 mg every 6 h is an equal choice. Extend only if not improving."
+    }
+   },
+   "source": "WHO AWaRe Antibiotic Book 2022",
+   "reviewed": false
+  },
+  {
+   "id": "dental",
+   "name": "Tooth infection",
+   "short": "Drainage first; 3 days if spreading",
+   "group": "community",
+   "intro": "Toothache with gum swelling.",
+   "start": "q1",
+   "nodes": {
+    "q1": {
+     "q": "Swelling of the neck, floor of the mouth or eye, or trouble swallowing?",
+     "yes": "refer",
+     "no": "q2"
+    },
+    "q2": {
+     "q": "Fever or spreading facial swelling?",
+     "yes": "treat",
+     "no": "none"
+    }
+   },
+   "outcomes": {
+    "refer": {
+     "kind": "refer",
+     "title": "Emergency review",
+     "line": "Possible Ludwig's angina. Airway risk: hospital now."
+    },
+    "none": {
+     "kind": "none",
+     "title": "No antibiotic",
+     "line": "Drainage, root canal or extraction is the treatment. Pain relief meanwhile.",
+     "script": "tooth"
+    },
+    "treat": {
+     "kind": "treat",
+     "title": "Spreading dental infection",
+     "line": "Always with drainage or extraction.",
+     "rx": [
+      {
+       "drug": "amox",
+       "name": "Amoxicillin",
+       "dose": "500 mg orally every 8 h",
+       "days": 3
+      }
+     ],
+     "alt": {
+      "label": "Penicillin allergy",
+      "rx": [
+       {
+        "drug": "mtz",
+        "name": "Metronidazole",
+        "dose": "400 mg orally every 8 h",
+        "days": 3
+       }
+      ]
+     }
+    }
+   },
+   "source": "WHO AWaRe Antibiotic Book 2022",
+   "reviewed": false,
+   "todo": "Penicillin-allergy alternative for dental infection"
+  },
+  {
+   "id": "fever",
+   "name": "Fever without a clear source",
+   "short": "Test first: dengue, malaria, typhoid, scrub",
+   "group": "community",
+   "intro": "Most short fevers in India are viral, dengue or malaria. Antibiotics do not treat them.",
+   "start": "q1",
+   "nodes": {
+    "q1": {
+     "q": "Shock, confusion, bleeding or breathless?",
+     "yes": "sepsis",
+     "no": "q2"
+    },
+    "q2": {
+     "q": "Fever under 7 days with body ache, headache, rash or low platelets?",
+     "yes": "viral",
+     "no": "q3"
+    },
+    "q3": {
+     "q": "Fever over 5 days, abdominal pain, malaria test negative, typhoid likely?",
+     "yes": "typhoid",
+     "no": "test"
+    }
+   },
+   "outcomes": {
+    "sepsis": {
+     "kind": "refer",
+     "title": "Treat as sepsis",
+     "line": "Use the sepsis pathway now.",
+     "link": "sepsis"
+    },
+    "viral": {
+     "kind": "none",
+     "title": "No antibiotic: test for dengue and malaria",
+     "line": "Paracetamol and fluids. Avoid ibuprofen and aspirin in dengue.",
+     "script": "fever",
+     "safety": "Return if vomiting, bleeding, belly pain or drowsy."
+    },
+    "test": {
+     "kind": "none",
+     "title": "Test before treating",
+     "line": "Malaria test, blood count, blood culture; scrub typhus where common. Treat the diagnosis."
+    },
+    "typhoid": {
+     "kind": "treat",
+     "title": "Enteric fever likely",
+     "line": "Blood culture first. Widal is unreliable. Most Indian isolates resist ciprofloxacin.",
+     "rx": [
+      {
+       "drug": "azm",
+       "name": "Azithromycin",
+       "dose": "500 mg–1 g orally every 24 h",
+       "days": 7
+      }
+     ],
+     "alt": {
+      "label": "Severe or cannot take tablets",
+      "rx": [
+       {
+        "drug": "cro",
+        "name": "Ceftriaxone",
+        "dose": "2 g IV every 24 h",
+        "days": 10
+       }
+      ]
+     }
+    }
+   },
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use 2022; WHO AWaRe Antibiotic Book 2022",
+   "reviewed": false,
+   "todo": "Azithromycin dose and ceftriaxone duration for enteric fever"
+  },
+  {
+   "id": "sepsis",
+   "name": "Sepsis",
+   "short": "Antibiotics within 1 hour, after cultures",
+   "group": "hospital",
+   "intro": "Infection with organ dysfunction. Every hour of delay raises death risk.",
+   "start": "q1",
+   "nodes": {
+    "q1": {
+     "q": "Suspected infection with confusion, breathing rate 22+, or systolic BP 100 or less?",
+     "yes": "q2",
+     "no": "look"
+    },
+    "q2": {
+     "q": "Hospital-acquired, recent broad antibiotics, or known resistant carriage?",
+     "yes": "mdr",
+     "no": "cap"
+    }
+   },
+   "outcomes": {
+    "look": {
+     "kind": "none",
+     "title": "Not sepsis by these criteria",
+     "line": "Find the source and use that syndrome's pathway. Re-check vitals."
+    },
+    "cap": {
+     "kind": "treat",
+     "title": "Community sepsis",
+     "line": "Two blood cultures, then the first dose within 1 hour. Review at 48–72 hours.",
+     "rx": [
+      {
+       "drug": "cro",
+       "name": "Ceftriaxone",
+       "dose": "2 g IV every 24 h",
+       "days": 7
+      }
+     ],
+     "note": "Add cover for the likely source. Control the source: drain, remove lines. Stop or narrow when cultures return."
+    },
+    "mdr": {
+     "kind": "treat",
+     "title": "Hospital or resistant-risk sepsis",
+     "line": "Choose by your local antibiogram. De-escalate at 48–72 hours.",
+     "rx": [
+      {
+       "drug": "tzp",
+       "name": "Piperacillin-tazobactam",
+       "dose": "4.5 g IV every 6 h",
+       "days": 7
+      }
+     ],
+     "alt": {
+      "label": "Known ESBL carriage or shock in an ESBL-heavy unit",
+      "rx": [
+       {
+        "drug": "mem",
+        "name": "Meropenem",
+        "dose": "1 g IV every 8 h",
+        "days": 7
+       }
+      ]
+     },
+     "note": "Add vancomycin only for MRSA risk, a line infection or skin source."
+    }
+   },
+   "source": "Surviving Sepsis Campaign 2021; ICMR Treatment Guidelines for Antimicrobial Use 2022",
+   "reviewed": false,
+   "todo": "Empiric regimen must follow the local antibiogram"
+  },
+  {
+   "id": "surgery",
+   "name": "Antibiotics around surgery",
+   "short": "One dose before the cut; stop within 24 h",
+   "group": "hospital",
+   "intro": "Prophylaxis prevents wound infection. More days add harm, not protection.",
+   "start": "q1",
+   "nodes": {
+    "q1": {
+     "q": "Clean surgery with no implant, such as thyroid or hernia without mesh?",
+     "yes": "none",
+     "no": "q2"
+    },
+    "q2": {
+     "q": "Opening the bowel, appendix or vagina?",
+     "yes": "bowel",
+     "no": "std"
+    }
+   },
+   "outcomes": {
+    "none": {
+     "kind": "none",
+     "title": "Usually no prophylaxis",
+     "line": "Clean surgery without an implant rarely needs it. Follow local policy."
+    },
+    "std": {
+     "kind": "treat",
+     "title": "Single dose before incision",
+     "line": "Give within 60 minutes before the cut. Repeat if surgery lasts over 4 hours.",
+     "rx": [
+      {
+       "drug": "cfz",
+       "name": "Cefazolin",
+       "dose": "2 g IV once (3 g if 120 kg or more)",
+       "days": 1
+      }
+     ],
+     "alt": {
+      "label": "Anaphylaxis to penicillin",
+      "rx": [
+       {
+        "drug": "cli",
+        "name": "Clindamycin",
+        "dose": "900 mg IV once",
+        "days": 1
+       }
+      ]
+     },
+     "note": "Stop within 24 hours. Drains and lines are not reasons to continue."
+    },
+    "bowel": {
+     "kind": "treat",
+     "title": "Single dose, plus anaerobe cover",
+     "line": "Give within 60 minutes before the cut.",
+     "rx": [
+      {
+       "drug": "cfz",
+       "name": "Cefazolin",
+       "dose": "2 g IV once",
+       "days": 1
+      },
+      {
+       "drug": "mtz",
+       "name": "Metronidazole",
+       "dose": "500 mg IV once",
+       "days": 1
+      }
+     ],
+     "note": "Stop within 24 hours. A perforated appendix is treatment, not prophylaxis."
+    }
+   },
+   "source": "WHO Global Guidelines for the Prevention of Surgical Site Infection 2018; ASHP/IDSA surgical prophylaxis 2013",
+   "reviewed": false
+  },
+  {
+   "id": "cdiff",
+   "name": "Diarrhoea after antibiotics",
+   "short": "Test for C. difficile; oral vancomycin",
+   "group": "hospital",
+   "intro": "New loose stools in a patient on or recently off antibiotics.",
+   "start": "q1",
+   "nodes": {
+    "q1": {
+     "q": "3 or more loose stools in 24 hours, after antibiotics in the last 3 months?",
+     "yes": "q2",
+     "no": "none"
+    },
+    "q2": {
+     "q": "Stool C. difficile toxin or PCR positive?",
+     "yes": "q3",
+     "no": "test"
+    },
+    "q3": {
+     "q": "White count over 15,000, creatinine over 1.5, ileus or shock?",
+     "yes": "severe",
+     "no": "treat"
+    }
+   },
+   "outcomes": {
+    "none": {
+     "kind": "none",
+     "title": "C. difficile unlikely",
+     "line": "Review laxatives, feeds and other drugs."
+    },
+    "test": {
+     "kind": "refer",
+     "title": "Send the test and isolate",
+     "line": "Isolate with contact precautions. Stop antibiotics that are not needed."
+    },
+    "treat": {
+     "kind": "treat",
+     "title": "C. difficile infection",
+     "line": "Stop the culprit antibiotic if you can. It must be oral vancomycin, not IV.",
+     "rx": [
+      {
+       "drug": "van",
+       "name": "Vancomycin (oral)",
+       "dose": "125 mg orally every 6 h",
+       "days": 10
+      }
+     ],
+     "alt": {
+      "label": "Oral vancomycin not available",
+      "rx": [
+       {
+        "drug": "mtz",
+        "name": "Metronidazole",
+        "dose": "500 mg orally every 8 h",
+        "days": 10
+       }
+      ]
+     }
+    },
+    "severe": {
+     "kind": "treat",
+     "title": "Severe or fulminant",
+     "line": "Surgical review. Consider colectomy if worsening.",
+     "rx": [
+      {
+       "drug": "van",
+       "name": "Vancomycin (oral)",
+       "dose": "500 mg orally every 6 h",
+       "days": 10
+      },
+      {
+       "drug": "mtz",
+       "name": "Metronidazole",
+       "dose": "500 mg IV every 8 h",
+       "days": 10
+      }
+     ]
+    }
+   },
+   "source": "IDSA/SHEA C. difficile Guideline 2021 update",
+   "reviewed": false
+  }
+ ]
+}
