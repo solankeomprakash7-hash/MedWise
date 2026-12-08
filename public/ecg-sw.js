@@ -1,6 +1,8 @@
 // MedWise ECG offline support. Pages: network first, cached copy when offline.
 // Built assets and ECG images: cache first (their URLs change when their content does).
-const V = 'mw-ecg-v6';
+const V = 'mw-ecg-v7';
+// ECG images the learner chose to save for offline ("Save for offline" in the Library); kept across versions.
+const KEEP = 'mw-ecg-offline';
 // Install: cache the app page, the lab, and every built asset the app page references.
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
@@ -14,7 +16,7 @@ self.addEventListener('install', e => {
   })());
   self.skipWaiting();
 });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== KEEP).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== 'GET' || u.origin !== location.origin || u.pathname.startsWith('/.netlify/')) return;

@@ -15,6 +15,7 @@ export type Progress = {
   daily: { last: string | null; streak: number; best: number };
   week: { key: string; reads: number };
   lab?: Record<string, LabProgress>;   // interactive lab modules, keyed by module id
+  mcq?: Record<string, [number, number]>; // exam-style questions: [last answer right (1/0), times answered]
 };
 export type LabProgress = { seen: string[]; right: number; total: number; reads: number; done?: string; course?: CourseProgress;
   /** Clinical cases: [right on the first try, best right, questions] per case id. */
@@ -68,6 +69,10 @@ export function merge(a: Progress, b: Progress): Progress {
     const done = [o.done, v.done].filter(Boolean).sort()[0];
     if (done) m.done = done; // Firestore rejects undefined fields
     out.lab[k] = m;
+  }
+  if (a.mcq || b.mcq) { // keep whichever copy has answered the question more often
+    out.mcq = { ...(a.mcq || {}) };
+    for (const [k, v] of Object.entries(b.mcq || {})) if (!out.mcq[k] || v[1] >= out.mcq[k][1]) out.mcq[k] = v;
   }
   out.week = a.week.key === b.week.key ? { key: a.week.key, reads: Math.max(a.week.reads, b.week.reads) } : (a.week.key > b.week.key ? a.week : b.week);
   return out;

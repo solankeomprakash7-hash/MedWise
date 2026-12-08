@@ -1,6 +1,7 @@
 import { track } from '../lib/track';
 import * as React from 'react';
 import { TOPICS, search, type Topic } from '../data/library';
+import { SaveOffline } from '../components/AppInstall';
 import { Search, X, ChevronRight, BookOpen, Activity, Timer, GraduationCap, CalendarCheck, Scale } from 'lucide-react';
 
 const FAMILIES = ['All', 'Rhythm', 'Conduction', 'Ischaemia', 'Chambers', 'Electrolytes, drugs, temperature', 'Must-not-miss', 'Normal'];
@@ -79,10 +80,11 @@ export default function Library() {
         <div className="flex flex-col gap-4">
           <h2 className="text-2xl">Test yourself</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
-            {([['practice/daily', CalendarCheck, "Today's ECG", 'One real 12-lead a day'], ['practice', Activity, 'Read real ECGs', 'Every step marked'], ['emergency', Timer, 'Emergency mode', '30 seconds per ECG'], ['exam', GraduationCap, 'Exam paper', 'Timed, marked at the end'], ['learn', BookOpen, 'Revision notes', '24 short units']] as const).map(([h, Icon, t, d]) =>
+            {([['practice/daily', CalendarCheck, "Today's ECG", 'One real 12-lead a day'], ['practice', Activity, 'Read real ECGs', 'Every step marked'], ['emergency', Timer, 'Emergency mode', '30 seconds per ECG'], ['mcq', GraduationCap, 'PG entrance MCQs', 'NEET-PG style, explained'], ['learn', BookOpen, 'Revision notes', '24 short units']] as const).map(([h, Icon, t, d]) =>
               <a key={h} href={`#/${h}`} className="card p-4 flex flex-col gap-2"><Icon size={20} className="text-accent-ink" /><span className="font-medium">{t}</span><span className="text-sm text-muted">{d}</span></a>)}
           </div>
         </div>
+        <SaveOffline />
       </>}
       <p className="text-xs text-muted">For education only, not for clinical decisions. Real ECGs from PTB-XL and Chapman–Shaoxing (CC BY 4.0); animated tracings are teaching models.</p>
     </section>

@@ -6,6 +6,7 @@ import { RolePicker } from '../components/RolePath';
 import { LAB_MODULES, moduleStatus } from '../data/labModules';
 import { roleBy } from '../data/roles';
 import Community from '../components/Community';
+import { InstallCard, SaveOffline } from '../components/AppInstall';
 import { BookOpen, HeartHandshake, CreditCard, LogIn, LogOut, FileText, Check } from 'lucide-react';
 
 /** Me: who I am (changes the suggested path), my plan, my progress, my account. */
@@ -34,6 +35,8 @@ export default function Me() {
       </div>
 
       <Community compact />
+
+      <div className="grid md:grid-cols-2 gap-3"><InstallCard always /><SaveOffline /></div>
 
       <div className="card overflow-hidden">
         {([['#/upgrade', CreditCard, plan === 'free' ? 'Plans and access codes' : 'Your plan'], ['#/learn', BookOpen, 'Revision notes (24 short units)'], ['#/about', HeartHandshake, 'About MedWise: why I built this'], ['#/legal/terms', FileText, 'Terms, privacy and refunds']] as const).map(([h, Icon, t]) =>

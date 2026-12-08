@@ -12,6 +12,8 @@ import Practice from './pages/Practice';
 import Upgrade from './pages/Upgrade';
 import Emergency from './pages/Emergency';
 import Exam from './pages/Exam';
+import Mcq from './pages/Mcq';
+import { OfflineNote } from './components/AppInstall';
 import Legal, { LEGAL_LINKS } from './pages/Legal';
 import About from './pages/About';
 import Lab from './pages/Lab';
@@ -84,7 +86,7 @@ export default function EcgApp() {
 
   const [page, arg] = r;
   // Five places: Home, Course (lab modules), Library (look-up, plus revision notes), Practise (reads, daily, emergency, exam), Me.
-  const SECTION: Record<string, string> = { lab: 'lab', library: 'library', learn: 'library', unit: 'library', practice: 'practice', emergency: 'practice', exam: 'practice', placement: 'practice', me: 'me', upgrade: 'me', legal: 'me', about: 'about' };
+  const SECTION: Record<string, string> = { lab: 'lab', library: 'library', learn: 'library', unit: 'library', practice: 'practice', emergency: 'practice', exam: 'practice', mcq: 'practice', placement: 'practice', me: 'me', upgrade: 'me', legal: 'me', about: 'about' };
   const active = (h: string) => (SECTION[page] ?? 'home') === h;
   const nav: [string, string, React.ElementType][] = [['home', 'Home', HomeIcon], ['lab', 'Course', FlaskConical], ['library', 'Library', LibraryIcon], ['practice', 'Practise', Activity], ['me', 'Me', UserRound], ['about', 'About us', Info]];
   return (
@@ -114,16 +116,17 @@ export default function EcgApp() {
             </div>
           </div>
         </header>
+        <OfflineNote />
         {syncNote && <p className="max-w-6xl mx-auto px-4 pt-3 text-sm text-[#8a5a0a]">{syncNote}</p>}
         <main id="main" className="max-w-6xl mx-auto px-4 pt-8 md:pt-10">
           {SECTION[page] === 'practice' && page !== 'placement' && <nav className="flex gap-1 overflow-x-auto -mx-1 px-1 pb-1 mb-6" aria-label="Practise">
-            {([['practice', 'Real ECGs'], ['practice/daily', "Today's ECG"], ['emergency', 'Emergency'], ['exam', 'Exam']] as const).map(([h, l]) => {
+            {([['practice', 'Real ECGs'], ['practice/daily', "Today's ECG"], ['mcq', 'PG MCQs'], ['emergency', 'Emergency'], ['exam', 'Exam']] as const).map(([h, l]) => {
               const on = (page + (arg === 'daily' ? '/daily' : '')) === h;
               return <a key={h} href={`#/${h}`} aria-current={on ? 'page' : undefined} className={`h-9 px-4 shrink-0 inline-flex items-center rounded-full text-sm font-medium border transition-colors ${on ? 'bg-ink text-white border-ink' : 'bg-card border-line-strong text-ink hover:border-ink/40'}`}>{l}</a>; })}
           </nav>}
           {page === 'placement' ? <Placement /> : page === 'learn' ? <Learn /> : page === 'unit' ? <UnitPage id={arg} />
             : page === 'practice' ? <Practice mode={arg === 'daily' ? 'daily' : 'practice'} topic={arg && arg.startsWith('u-') ? arg.slice(2) : undefined} key={arg || 'p'} />
-            : page === 'emergency' ? <Emergency /> : page === 'exam' ? <Exam /> : page === 'legal' ? <Legal doc={arg} /> : page === 'upgrade' ? <Upgrade code={arg} /> : page === 'library' ? (arg ? <LibraryTopic slug={arg} /> : <Library />) : page === 'me' ? <Me /> : page === 'about' ? <About /> : page === 'lab' ? (arg ? <LabModule id={arg} /> : <Lab />) : <Home />}
+            : page === 'emergency' ? <Emergency /> : page === 'exam' ? <Exam /> : page === 'mcq' ? <Mcq /> : page === 'legal' ? <Legal doc={arg} /> : page === 'upgrade' ? <Upgrade code={arg} /> : page === 'library' ? (arg ? <LibraryTopic slug={arg} /> : <Library />) : page === 'me' ? <Me /> : page === 'about' ? <About /> : page === 'lab' ? (arg ? <LabModule id={arg} /> : <Lab />) : <Home />}
         </main>
         <footer className="max-w-6xl mx-auto px-4 mt-20 pt-6 border-t border-line text-[13px] text-muted leading-relaxed">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-3">

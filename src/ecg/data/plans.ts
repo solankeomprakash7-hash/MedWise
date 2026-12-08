@@ -1,6 +1,7 @@
 // What Free and Full access include, shared by the Plans page, the Lab and the lesson unlock screens.
 import { LAB_MODULES } from './labModules';
 import { COURSE_STEPS } from './course';
+import { MCQS, FREE_MCQ } from './mcq';
 export { PLAN, priceNow } from './pricing';
 
 export const inr = (n: number) => `₹${n.toLocaleString('en-IN')}`;
@@ -15,10 +16,12 @@ export const FEATS = {
     `The lesson part of all ${LAB_MODULES.length} modules (${COURSE_STEPS.slice(0, FREE_STEPS).join(', ').toLowerCase()})`,
     'The whole ECG Library, A–Z, with real examples',
     'Placement test, Today\'s ECG and 5 real-ECG reads a week',
+    `${FREE_MCQ.size} NEET-PG style ECG questions to try`,
   ],
   full: [
     `All ${LAB_MODULES.length} modules in full: worked examples, guided practice and checkpoints`,
     'Unlimited real 12-lead ECG reads, with spaced review of your mistakes',
+    `All ${MCQS.length} NEET-PG and INI-CET style ECG questions, with timed mock tests`,
     `${LAB_MODULES.find(m => m.id === 'cases')?.stations.length ?? 18} interactive clinical cases`,
     'Full emergency rounds and 20-question exam papers',
     'Every new module and ECG added during your 12 months',
@@ -35,6 +38,7 @@ export const COMPARE: [string, string | boolean, string | boolean][] = [
   ['Lab clinical cases', false, true],
   ["Today's ECG and streak", true, true],
   ['Emergency mode (30 s per ECG)', '3-ECG sample', 'Full rounds'],
+  ['PG entrance-style ECG MCQs', `${FREE_MCQ.size} to try`, `All ${MCQS.length}, with mock tests`],
   ['Exam papers', '5-question sample', 'Full 20 questions'],
   ['Progress synced across devices', 'With a free account', true],
 ];
