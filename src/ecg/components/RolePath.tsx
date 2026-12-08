@@ -1,7 +1,8 @@
 import * as React from 'react';
 import { useApp } from '../EcgApp';
 import { ROLES, roleBy, type Role } from '../data/roles';
-import { LAB_MODULES, labOpen, moduleStatus, TIER_LABEL } from '../data/labModules';
+import { LAB_MODULES, labOpen, moduleStatus } from '../data/labModules';
+import { COURSES } from '../data/course';
 import ProgressRing from './ProgressRing';
 import { FounderNote } from './Founder';
 import { Check, ChevronRight, Lock, Stethoscope, GraduationCap, Hospital, UserRound, HeartPulse } from 'lucide-react';
@@ -51,7 +52,8 @@ export function YourPath() {
     if (s.kind === 'page') { const done = s.href === 'placement' ? p.level != null : false;
       return { key: s.href, href: `#/${s.href}`, title: s.title, note: s.note, done, pct: done ? 100 : 0, locked: false, tier: '' }; }
     const m = LAB_MODULES.find(x => x.id === s.id)!, st = moduleStatus(m, p.lab?.[m.id]), open = labOpen(plan, m.tier);
-    return { key: m.id, href: `#/lab/${m.id}`, title: `Module ${m.n}: ${m.title}`, note: `${m.minutes} min`, done: st.done, pct: st.pct, locked: !open, tier: TIER_LABEL[m.tier] };
+    // a module outside the plan still opens: its lesson is free, so the path shows that instead of a lock
+    return { key: m.id, href: `#/lab/${m.id}`, title: `Module ${m.n}: ${m.title}`, note: `${m.minutes} min`, done: st.done, pct: st.pct, locked: !open && !COURSES[m.id], tier: open ? '' : 'Free lesson' };
   });
   const next = rows.findIndex(x => !x.done);
   return (
@@ -64,7 +66,7 @@ export function YourPath() {
         <a href={x.href} className={`group flex items-center gap-4 px-5 py-3 border-t border-line hover:bg-surface transition-colors ${i === next ? 'bg-accent-soft/50' : ''}`}>
           <ProgressRing pct={x.pct} done={x.done} locked={x.locked} size={36}>{i + 1}</ProgressRing>
           <span className="flex-1 min-w-0"><span className="block font-medium">{x.title}</span>
-            <span className="block text-xs text-muted">{x.note}{x.locked ? ` · ${x.tier}` : ''}{i === next ? ' · Up next' : ''}</span></span>
+            <span className="block text-xs text-muted">{x.note}{x.tier ? ` · ${x.tier}` : ''}{i === next ? ' · Up next' : ''}</span></span>
           {x.locked ? <Lock size={16} className="text-gold-ink" /> : <ChevronRight size={18} className="text-line-strong group-hover:text-ink group-hover:translate-x-0.5 transition-transform" />}
         </a></li>)}</ol>
     </div>

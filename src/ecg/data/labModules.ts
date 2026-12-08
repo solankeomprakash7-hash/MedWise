@@ -88,7 +88,7 @@ export const LAB_MODULES: LabModule[] = [
       W('c16', 'Chest pain yesterday, fine today'), W('c17', 'Fast irregular pulse in septic shock'), W('c18', 'Elderly man found on the floor')] },
 ];
 
-export const TIER_LABEL: Record<Tier, string> = { free: 'Free', student: 'Student', pro: 'Pro' };
+export const TIER_LABEL: Record<Tier, string> = { free: 'Free', student: 'Full access', pro: 'Full access' };
 export const labOpen = (plan: Plan, tier: Tier) => tier === 'free' || plan === 'pro' || (plan === 'student' && tier === 'student');
 
 /** Patterns a learner may practise in the read drill: every pattern in the modules their plan opens. */

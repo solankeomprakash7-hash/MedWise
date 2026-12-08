@@ -1,16 +1,16 @@
 import * as React from 'react';
 import { useApp } from '../EcgApp';
 import { LAB_MODULES, TIER_LABEL, labOpen, moduleStatus, type LabModule, type Tier } from '../data/labModules';
-import { PRICE, inr } from '../data/plans';
+import { PLAN, inr, priceNow } from '../data/plans';
 import { Check, Lock, ChevronRight } from 'lucide-react';
 import ProgressRing from '../components/ProgressRing';
 import SpotIt from '../components/SpotIt';
 import { COURSES, COURSE_STEPS } from '../data/course';
 
-const TIERS: { t: Tier; title: string; note: string }[] = [
-  { t: 'free', title: 'Free modules', note: 'Open to everyone. No account or card needed; sign in only to keep progress across devices.' },
-  { t: 'student', title: 'Student modules', note: `Included in Student (${inr(PRICE.student.month)}/month or ${inr(PRICE.student.year)}/year) and Pro.` },
-  { t: 'pro', title: 'Pro modules', note: `Included in Pro (${inr(PRICE.pro.month)}/month or ${inr(PRICE.pro.year)}/year).` },
+const price = priceNow();
+const GROUPS: { tiers: Tier[]; title: string; note: string }[] = [
+  { tiers: ['free'], title: 'Free modules', note: 'Open to everyone in full. No account or card needed; sign in only to keep progress across devices.' },
+  { tiers: ['student', 'pro'], title: 'Every other module: the lesson is free', note: `Learn the rule free in each one. The worked example, guided practice and checkpoint come with ${PLAN.name}: ${inr(price.rupees)} once for ${PLAN.months} months.` },
 ];
 
 export default function Lab() {
@@ -37,14 +37,14 @@ export default function Lab() {
 
       <SpotIt />
 
-      {TIERS.map(({ t, title, note }) => (
-        <div key={t} className="flex flex-col gap-4">
+      {GROUPS.map(({ tiers, title, note }) => (
+        <div key={title} className="flex flex-col gap-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-2xl flex items-center gap-2">{title}{!labOpen(plan, t) && <span className="chip-gold"><Lock size={12} />{TIER_LABEL[t]}</span>}</h2>
-            <p className="text-sm text-muted max-w-xl">{note}</p>
+            <h2 className="text-2xl">{title}</h2>
+            <p className="text-sm text-muted max-w-xl">{tiers.some(t => !labOpen(plan, t)) ? note : 'Included in your plan.'}</p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {LAB_MODULES.filter(m => m.tier === t).map(m => <ModuleCard key={m.id} m={m} />)}
+            {LAB_MODULES.filter(m => tiers.includes(m.tier)).map(m => <ModuleCard key={m.id} m={m} />)}
           </div>
         </div>
       ))}
@@ -63,17 +63,17 @@ function ModuleCard({ m }: { m: LabModule }) {
         <span className="eyebrow">Module {m.n}</span>
         {st.done ? <span className="chip-accent"><Check size={12} />Complete</span>
           : open ? (m.tier === 'free' ? <span className="chip">Free</span> : <span className="chip">{TIER_LABEL[m.tier]}</span>)
-          : <span className="chip-gold"><Lock size={12} />{TIER_LABEL[m.tier]}</span>}
+          : COURSES[m.id] ? <span className="chip-accent">Free lesson</span> : <span className="chip-gold"><Lock size={12} />{TIER_LABEL[m.tier]}</span>}
       </div>
       <div>
-        <h3 className={`text-lg leading-snug ${open ? '' : 'text-ink/70'}`}>{m.title}</h3>
+        <h3 className="text-lg leading-snug">{m.title}</h3>
         <p className="text-sm text-muted mt-1">{m.summary}</p>
       </div>
       <div className="mt-auto flex flex-col gap-2">
         <span className="text-xs text-muted">{COURSES[m.id] ? `Full lesson · ${COURSE_STEPS.length} steps · ` : m.stations.length ? `${m.stations.length} ${m.stationKind === 'case' ? 'cases' : 'stations'} · ` : ''}about {m.minutes} min</span>
-        {open ? <span className="flex items-center gap-3">
+        {open || COURSES[m.id] ? <span className="flex items-center gap-3">
           <ProgressRing pct={st.pct} done={st.done} size={36}>{st.pct}</ProgressRing>
-          <span className="text-sm text-muted flex-1">{st.done ? 'Complete' : st.pct ? 'In progress' : 'Not started'}</span>
+          <span className="text-sm text-muted flex-1">{st.done ? 'Complete' : st.pct ? 'In progress' : open ? 'Not started' : 'Start the free lesson'}</span>
           <ChevronRight size={18} className="text-line-strong transition-transform group-hover:translate-x-0.5 group-hover:text-ink" />
         </span> : <span className="text-sm font-medium text-gold-ink flex items-center gap-1">See what's inside <ChevronRight size={16} className="transition-transform group-hover:translate-x-0.5" /></span>}
       </div>
@@ -84,8 +84,9 @@ function ModuleCard({ m }: { m: LabModule }) {
 /** The whole course as one path. Hover, focus or tap a stop to preview it; open it from the preview. */
 function ModulePath() {
   const { p, plan } = useApp();
-  const states = LAB_MODULES.map(m => ({ m, open: labOpen(plan, m.tier), st: moduleStatus(m, p.lab?.[m.id]) }));
+  const states = LAB_MODULES.map(m => ({ m, open: labOpen(plan, m.tier) || !!COURSES[m.id], st: moduleStatus(m, p.lab?.[m.id]) }));
   const cur = states.find(x => x.open && !x.st.done) ?? states[0];
+  const full = (id: string) => labOpen(plan, LAB_MODULES.find(x => x.id === id)!.tier);
   const [sel, setSel] = React.useState(cur.m.id);
   const s = states.find(x => x.m.id === sel)!;
   const doneN = states.filter(x => x.st.done).length;
@@ -115,7 +116,7 @@ function ModulePath() {
       </div>
       <div key={s.m.id} className="path-preview grid md:grid-cols-[1fr_auto] gap-4 items-center rounded-md bg-surface border border-line p-4" aria-live="polite">
         <div className="min-w-0">
-          <p className="eyebrow">Module {s.m.n} · {TIER_LABEL[s.m.tier]} · about {s.m.minutes} min{s.m.id === cur.m.id && !s.st.done ? ' · Up next' : ''}</p>
+          <p className="eyebrow">Module {s.m.n} · {full(s.m.id) ? TIER_LABEL[s.m.tier] : 'Free lesson'} · about {s.m.minutes} min{s.m.id === cur.m.id && !s.st.done ? ' · Up next' : ''}</p>
           <h3 className="text-lg mt-1">{s.m.title}</h3>
           <p className="text-sm text-muted mt-1">{s.st.done ? 'Complete. Revisit it any time.' : s.open ? s.st.todo : s.m.summary}</p>
         </div>

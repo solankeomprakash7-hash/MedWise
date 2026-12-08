@@ -4,21 +4,25 @@ import MODEL from '../data/modelEcgs.json';
 import { ACTS, AXES, RHYTHMS, TAGS, axisCat, label } from '../data/options';
 import { type Card, type Plan, type Progress, addDays, today, weekKey } from './progress';
 import { UNITS } from '../data/curriculum';
+import { COURSES } from '../data/course';
+import { PREVIEW } from './preview';
 
 export type RealKey = { hr: number | null; regular: boolean; axis: number | null; pr: number | null; qrs: number | null; qt: number | null;
   rhythm: string[]; tags: string[]; opt: string[]; act: string[] };
 export type RealEcg = { id: string; src: string; rec: string; pattern: string; title: string; level: number; age: string; sex: string; key: RealKey; teach: string; draft: boolean; model?: boolean };
 const realTitle = new Map((REAL as RealEcg[]).map(e => [e.pattern, e.title]));
-/** Reviewer preview: open /ecg#/preview on a device to see draft ECGs and lessons that wait for clinical review
- *  (#/preview-off hides them again). Learners never see drafts. */
-export const PREVIEW = (() => { try { return localStorage.getItem('medwise-preview') === '1'; } catch { return false; } })();
+export { PREVIEW };
+/** Real ECGs that a lesson uses after its clinical check. ECGs a lesson left out (doubtful label, two competing findings)
+ *  or that no lesson has checked yet stay hidden from Practise, Exam, Emergency and Today's ECG until they are reviewed. */
+const VETTED = new Set(JSON.stringify(Object.values(COURSES)).match(/ptbxl-\d+|chapman-[A-Za-z0-9]+/g) ?? []);
+const ALL_REAL = REAL as RealEcg[];
 /** Real ECGs first; model tracings cover emergencies the open datasets lack. Shared patterns use the real-ECG title.
- *  Draft ECGs (keys not yet clinically reviewed) are left out unless the reviewer preview is on. */
-export const ECGS: RealEcg[] = [...(REAL as RealEcg[]).filter(e => !e.draft || PREVIEW), ...(MODEL as RealEcg[]).map(e => ({ ...e, title: realTitle.get(e.pattern) || e.title }))];
+ *  Drafts and unchecked ECGs are left out unless the reviewer preview is on. */
+export const ECGS: RealEcg[] = [...ALL_REAL.filter(e => PREVIEW || (!e.draft && VETTED.has(e.id))), ...(MODEL as RealEcg[]).map(e => ({ ...e, title: realTitle.get(e.pattern) || e.title }))];
 /** Answers that also count as right for a pattern. */
 export const DX_ALSO: Record<string, string[]> = { mobitz1: ['avb2'], mobitz2: ['avb2'], avb2: ['mobitz1', 'mobitz2'], af_rvr: ['af'], af: ['af_rvr'] };
 export const dxOk = (pattern: string, ans?: string) => !!ans && (ans === pattern || (DX_ALSO[pattern] || []).includes(ans));
-export const byId = (id: string) => ECGS.find(e => e.id === id)!;
+export const byId = (id: string) => (ECGS.find(e => e.id === id) ?? ALL_REAL.find(e => e.id === id))!;
 export const imgOf = (id: string) => id.startsWith('model-') ? `/ecg/model/${id}.webp` : `/ecg/real/${id}.webp`;
 export const DX = [...new Map(ECGS.map(e => [e.pattern, e.title])).entries()].sort((a, b) => a[1].localeCompare(b[1]));
 

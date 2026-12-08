@@ -44,7 +44,7 @@ export default function Exam() {
       <p className="eyebrow eyebrow-dot">Exam mode</p>
       <h1 className="text-3xl font-display">{n} questions in {mins} minutes</h1>
       <p className="text-muted">University and PG-entrance style: half are ECGs to identify, half are questions on mechanism, criteria and management. No feedback until the end, as in the real exam. Questions go up to one level above yours.</p>
-      {plan === 'free' && <p className="text-sm text-muted">This is a {EXAM_SAMPLE}-question sample. <a className="underline text-ink" href="#/upgrade">Student or Pro</a> gives full {N}-question papers.</p>}
+      {plan === 'free' && <p className="text-sm text-muted">This is a {EXAM_SAMPLE}-question sample. <a className="underline text-ink" href="#/upgrade">Full access</a> gives full {N}-question papers.</p>}
       <div><button className="btn-primary" onClick={start}>Start the paper</button></div>
     </section>
   );

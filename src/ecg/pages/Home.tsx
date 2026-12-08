@@ -8,20 +8,13 @@ import { LAB_MODULES, labOpen, moduleStatus } from '../data/labModules';
 import { RoleWelcome, YourPath } from '../components/RolePath';
 import { roleBy } from '../data/roles';
 import Community from '../components/Community';
-import { Flame, BookOpen, Activity, Target, Check, Timer, GraduationCap, CalendarCheck, Repeat, FlaskConical } from 'lucide-react';
+import { InstallCard } from '../components/AppInstall';
+import { inr, priceNow } from '../data/plans';
+import { MCQS } from '../data/mcq';
+import { ListChecks, Flame, BookOpen, Activity, Target, Check, Timer, GraduationCap, CalendarCheck, Repeat, FlaskConical } from 'lucide-react';
 
 const SKILLS: [string, string][] = [['rate', 'Rate'], ['rhythm', 'Rhythm'], ['axis', 'Axis'], ['pr', 'PR'], ['qrs', 'QRS'], ['qt', 'QT'], ['tags', 'ST–T'], ['dx', 'Diagnosis'], ['act', 'Next step']];
 const REAL = ECGS.filter(e => !e.model).length, MODELS = ECGS.length - REAL;
-
-type BIP = Event & { prompt: () => Promise<void> };
-let deferred: BIP | null = null;
-if (typeof window !== 'undefined') addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e as BIP; });
-function InstallButton() {
-  const [can, setCan] = React.useState(!!deferred);
-  React.useEffect(() => { const f = () => setCan(true); addEventListener('beforeinstallprompt', f); return () => removeEventListener('beforeinstallprompt', f); }, []);
-  if (!can) return null;
-  return <button className="btn-secondary" onClick={async () => { await deferred?.prompt(); deferred = null; setCan(false); }}>Install the app</button>;
-}
 
 /** The graded read beside the monitor: what the drill marks, step by step. */
 const READ: [string, string, boolean | null][] = [['Rate', '86/min', true], ['Rhythm', 'Sinus', true], ['Axis', 'Normal', true], ['PR', '160 ms', true], ['QRS', '88 ms', true], ['ST–T', 'No change', true], ['Diagnosis', 'Normal ECG', true], ['Next step', '?', null]];
@@ -112,7 +105,7 @@ function Welcome() {
           <div className="flex flex-wrap gap-3 pt-2"><a href="#/placement" className="btn-primary btn-arrow">Find my level, free</a><a href="#/upgrade" className="btn-secondary">See plans</a></div>
         </div>
         <ul className="flex flex-col gap-3 text-sm">
-          {['Answer keys reviewed by a doctor', 'Works on your phone, even offline', 'No account needed to start', 'Student plan from ₹199 a month'].map(t => (
+          {['Answer keys reviewed by a doctor', 'Works on your phone, even offline', 'No account needed to start', `Every lesson free; full access ${inr(priceNow().rupees)} once`].map(t => (
             <li key={t} className="flex items-center gap-3"><span className="w-7 h-7 rounded-full bg-accent-soft text-accent-ink flex items-center justify-center shrink-0"><Check size={15} /></span>{t}</li>))}
         </ul>
       </section>
@@ -144,10 +137,11 @@ export default function Home() {
           <span className="flex flex-wrap gap-2"><span className="chip-accent">{roleBy(p.role)?.label}</span>{lvl && <span className="chip">Level {lvl.n} · {lvl.name}</span>}</span>
           <h1 className="text-3xl md:text-[44px] leading-tight">{user?.displayName ? `Welcome back, ${user.displayName.split(' ')[0]}` : 'Welcome back'}</h1>
         </div>
-        <InstallButton />
       </div>
 
       <YourPath />
+
+      <InstallCard />
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <Stat icon={Flame} n={p.daily.streak} l="Day streak"><span className="text-xs text-muted">Best {p.daily.best}</span></Stat>
@@ -183,7 +177,9 @@ export default function Home() {
 
       <LabCard />
 
-      <div className="grid md:grid-cols-2 gap-4">
+      <div className="grid md:grid-cols-3 gap-4">
+        <a href="#/mcq" className="card p-5 flex gap-4 items-center border-accent/50"><span className="w-11 h-11 rounded-md bg-accent/10 text-accent flex items-center justify-center shrink-0"><ListChecks size={22} /></span>
+          <span><span className="text-lg font-medium block">PG entrance MCQs</span><span className="text-sm text-muted">{MCQS.length} NEET-PG and INI-CET style ECG questions, with explanations.</span></span></a>
         <a href="#/emergency" className="card p-5 flex gap-4 items-center"><span className="w-11 h-11 rounded-md bg-[#fdecea] text-bad flex items-center justify-center shrink-0"><Timer size={22} /></span>
           <span><span className="text-lg font-medium block">Emergency mode</span><span className="text-sm text-muted">30 seconds per ECG: the action and the diagnosis.</span></span></a>
         <a href="#/exam" className="card p-5 flex gap-4 items-center"><span className="w-11 h-11 rounded-md bg-ink/[.06] text-ink flex items-center justify-center shrink-0"><GraduationCap size={22} /></span>

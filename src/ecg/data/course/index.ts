@@ -11,7 +11,7 @@ import { VENTRICULAR } from './ventricular';
 import { ACS } from './acs';
 import { METABOLIC } from './metabolic';
 import { MIMICS } from './mimics';
-import { PREVIEW } from '../../lib/logic';
+import { PREVIEW } from '../../lib/preview';
 
 const TOPICS: Course[] = [WAVES, SINUS, AVBLOCK, BUNDLES, SVT_COURSE, CHAMBERS];
 // The read drill draws from every curated real ECG in the topic lessons, minus its own worked and guided ECGs.

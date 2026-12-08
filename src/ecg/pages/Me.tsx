@@ -6,6 +6,7 @@ import { RolePicker } from '../components/RolePath';
 import { LAB_MODULES, moduleStatus } from '../data/labModules';
 import { roleBy } from '../data/roles';
 import Community from '../components/Community';
+import { InstallCard, SaveOffline } from '../components/AppInstall';
 import { BookOpen, HeartHandshake, CreditCard, LogIn, LogOut, FileText, Check } from 'lucide-react';
 
 /** Me: who I am (changes the suggested path), my plan, my progress, my account. */
@@ -28,12 +29,14 @@ export default function Me() {
       </div>
 
       <div className="grid sm:grid-cols-3 gap-3">
-        <div className="card p-4"><p className="text-xs text-muted">Plan</p><p className="text-xl mt-1">{plan === 'pro' ? 'Pro' : plan === 'student' ? 'Student' : 'Free'}</p></div>
+        <div className="card p-4"><p className="text-xs text-muted">Plan</p><p className="text-xl mt-1">{plan === 'pro' ? 'Full access' : plan === 'student' ? 'Student' : 'Free'}</p></div>
         <div className="card p-4"><p className="text-xs text-muted">Modules complete</p><p className="font-mono text-xl mt-1 tabular-nums">{done}/{LAB_MODULES.length}</p></div>
         <div className="card p-4"><p className="text-xs text-muted">Real ECGs read</p><p className="font-mono text-xl mt-1 tabular-nums">{reads}</p></div>
       </div>
 
       <Community compact />
+
+      <div className="grid md:grid-cols-2 gap-3"><InstallCard always /><SaveOffline /></div>
 
       <div className="card overflow-hidden">
         {([['#/upgrade', CreditCard, plan === 'free' ? 'Plans and access codes' : 'Your plan'], ['#/learn', BookOpen, 'Revision notes (24 short units)'], ['#/about', HeartHandshake, 'About MedWise: why I built this'], ['#/legal/terms', FileText, 'Terms, privacy and refunds']] as const).map(([h, Icon, t]) =>

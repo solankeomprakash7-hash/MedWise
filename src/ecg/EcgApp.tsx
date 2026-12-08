@@ -12,6 +12,8 @@ import Practice from './pages/Practice';
 import Upgrade from './pages/Upgrade';
 import Emergency from './pages/Emergency';
 import Exam from './pages/Exam';
+import Mcq from './pages/Mcq';
+import { OfflineNote } from './components/AppInstall';
 import Legal, { LEGAL_LINKS } from './pages/Legal';
 import About from './pages/About';
 import Lab from './pages/Lab';
@@ -19,6 +21,7 @@ import LabModule from './pages/LabModule';
 import Library from './pages/Library';
 import LibraryTopic from './pages/LibraryTopic';
 import Me from './pages/Me';
+import { pageView, progressEvents, setUser as setGaUser, track } from './lib/track';
 
 type Ctx = { p: Progress; update: (fn: (p: Progress) => Progress) => void; plan: Plan; user: User | null; go: (h: string) => void; signIn: () => void; syncNote: string };
 export const AppCtx = React.createContext<Ctx>(null as unknown as Ctx);
@@ -54,11 +57,16 @@ export default function EcgApp() {
     }
   }), []);
   React.useEffect(() => (user ? watchPlan(user.uid, setPlan) : (setPlan('free'), undefined)), [user]);
+  // Analytics: one page view per screen, plus who the learner is (role, plan), for breakdowns in the reports.
+  const routeKey = r.join('/');
+  React.useEffect(() => { pageView(r); }, [routeKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  React.useEffect(() => { setGaUser({ plan, signed_in: !!user, ...(p.role ? { role: p.role } : {}) }); }, [plan, user, p.role]);
+  React.useEffect(() => { if (user) track('login', { method: user.providerData[0]?.providerId || 'password' }); }, [user?.uid]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const timer = React.useRef<number | undefined>(undefined);
   const update = React.useCallback((fn: (p: Progress) => Progress) => {
     setP(prev => {
-      const next = fn(prev); localSave(next);
+      const next = fn(prev); localSave(next); progressEvents(prev, next);
       if (user && cloudOk.current) { clearTimeout(timer.current); timer.current = window.setTimeout(() => cloudSave(user.uid, next).catch(() => setSyncNote('Last change saved on this device only.')), 600); }
       return next;
     });
@@ -78,7 +86,7 @@ export default function EcgApp() {
 
   const [page, arg] = r;
   // Five places: Home, Course (lab modules), Library (look-up, plus revision notes), Practise (reads, daily, emergency, exam), Me.
-  const SECTION: Record<string, string> = { lab: 'lab', library: 'library', learn: 'library', unit: 'library', practice: 'practice', emergency: 'practice', exam: 'practice', placement: 'practice', me: 'me', upgrade: 'me', legal: 'me', about: 'about' };
+  const SECTION: Record<string, string> = { lab: 'lab', library: 'library', learn: 'library', unit: 'library', practice: 'practice', emergency: 'practice', exam: 'practice', mcq: 'practice', placement: 'practice', me: 'me', upgrade: 'me', legal: 'me', about: 'about' };
   const active = (h: string) => (SECTION[page] ?? 'home') === h;
   const nav: [string, string, React.ElementType][] = [['home', 'Home', HomeIcon], ['lab', 'Course', FlaskConical], ['library', 'Library', LibraryIcon], ['practice', 'Practise', Activity], ['me', 'Me', UserRound], ['about', 'About us', Info]];
   return (
@@ -100,7 +108,7 @@ export default function EcgApp() {
             </nav>
             <div className="flex items-center gap-2">
               <a href="#/library" className="btn-secondary !h-9 !px-3" aria-label="Search the ECG Library" title="Search the ECG Library"><Search size={16} /></a>
-              <a href="#/upgrade" className={plan === 'free' ? 'chip-gold' : 'chip'}>{plan === 'free' ? 'Upgrade' : plan === 'pro' ? 'Pro' : 'Student'}</a>
+              <a href="#/upgrade" className={plan === 'free' ? 'chip-gold' : 'chip'}>{plan === 'free' ? 'Upgrade' : plan === 'pro' ? 'Full access' : 'Student'}</a>
               {user ? <>
                 <span className="hidden lg:inline text-sm text-muted max-w-40 truncate">{user.displayName || user.email}</span>
                 <button onClick={() => signOut(auth)} className="btn-secondary !h-9 !px-3" aria-label="Sign out"><LogOut size={16} /></button>
@@ -108,16 +116,17 @@ export default function EcgApp() {
             </div>
           </div>
         </header>
+        <OfflineNote />
         {syncNote && <p className="max-w-6xl mx-auto px-4 pt-3 text-sm text-[#8a5a0a]">{syncNote}</p>}
         <main id="main" className="max-w-6xl mx-auto px-4 pt-8 md:pt-10">
           {SECTION[page] === 'practice' && page !== 'placement' && <nav className="flex gap-1 overflow-x-auto -mx-1 px-1 pb-1 mb-6" aria-label="Practise">
-            {([['practice', 'Real ECGs'], ['practice/daily', "Today's ECG"], ['emergency', 'Emergency'], ['exam', 'Exam']] as const).map(([h, l]) => {
+            {([['practice', 'Real ECGs'], ['practice/daily', "Today's ECG"], ['mcq', 'PG MCQs'], ['emergency', 'Emergency'], ['exam', 'Exam']] as const).map(([h, l]) => {
               const on = (page + (arg === 'daily' ? '/daily' : '')) === h;
               return <a key={h} href={`#/${h}`} aria-current={on ? 'page' : undefined} className={`h-9 px-4 shrink-0 inline-flex items-center rounded-full text-sm font-medium border transition-colors ${on ? 'bg-ink text-white border-ink' : 'bg-card border-line-strong text-ink hover:border-ink/40'}`}>{l}</a>; })}
           </nav>}
           {page === 'placement' ? <Placement /> : page === 'learn' ? <Learn /> : page === 'unit' ? <UnitPage id={arg} />
             : page === 'practice' ? <Practice mode={arg === 'daily' ? 'daily' : 'practice'} topic={arg && arg.startsWith('u-') ? arg.slice(2) : undefined} key={arg || 'p'} />
-            : page === 'emergency' ? <Emergency /> : page === 'exam' ? <Exam /> : page === 'legal' ? <Legal doc={arg} /> : page === 'upgrade' ? <Upgrade code={arg} /> : page === 'library' ? (arg ? <LibraryTopic slug={arg} /> : <Library />) : page === 'me' ? <Me /> : page === 'about' ? <About /> : page === 'lab' ? (arg ? <LabModule id={arg} /> : <Lab />) : <Home />}
+            : page === 'emergency' ? <Emergency /> : page === 'exam' ? <Exam /> : page === 'mcq' ? <Mcq /> : page === 'legal' ? <Legal doc={arg} /> : page === 'upgrade' ? <Upgrade code={arg} /> : page === 'library' ? (arg ? <LibraryTopic slug={arg} /> : <Library />) : page === 'me' ? <Me /> : page === 'about' ? <About /> : page === 'lab' ? (arg ? <LabModule id={arg} /> : <Lab />) : <Home />}
         </main>
         <footer className="max-w-6xl mx-auto px-4 mt-20 pt-6 border-t border-line text-[13px] text-muted leading-relaxed">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-3">

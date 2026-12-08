@@ -18,6 +18,20 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chivo:wght@300..700&family=Chivo+Mono:wght@400..500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="landing-glass.css">
+<!-- Google Analytics (same property as the ECG app): page views, plus a click on any link into the ECG app. Off on localhost. -->
+<script>
+  (function () {
+    var ID = 'G-ZD7XMXG429';
+    if (/^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname)) return;
+    var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID; document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date()); gtag('config', ID);
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="/ecg"]');
+      if (a) gtag('event', 'open_ecg_app', { link_text: (a.textContent || '').trim().slice(0, 60), link_url: a.getAttribute('href') });
+    });
+  })();
+</script>
 </head>
 <body>
 <!-- MedWise landing, glass edition: one lit space. An aurora in the brand colours (teal, navy-violet, gold)
@@ -218,7 +232,7 @@
         <div class="course__text">
           <p class="label">Now open</p>
           <h2 id="ecg-h">MedWise ECG: learn ECG from zero to ward-ready</h2>
-          <p class="lede">Read real 12-lead ECGs with calipers and get every step marked. Twelve interactive lab modules, the first two free. For medical students, interns and residents.</p>
+          <p class="lede">Read real 12-lead ECGs with calipers and get every step marked. Twelve interactive modules: every lesson is free, with the first two modules free in full. Plus 200 NEET-PG and INI-CET style ECG questions with explanations. Installs on your phone and works offline. For medical students, interns, residents and doctors.</p>
           <div class="btn-row">
             <a class="btn lit" href="/ecg#/placement">Find my level, free</a>
             <a class="btn" href="/ecg#/upgrade">Plans from &#8377;199 a month</a>
