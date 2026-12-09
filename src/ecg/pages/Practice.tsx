@@ -6,7 +6,8 @@ import { today, weekKey } from '../lib/progress';
 import { ECGS } from '../lib/logic';
 import { UNITS } from '../data/curriculum';
 
-export default function Practice({ mode, topic }: { mode: 'practice' | 'daily'; topic?: string }) {
+/** `#/practice/e-<id>` opens one named ECG (shared from posts and messages), even when the week's free reads are used up. */
+export default function Practice({ mode, topic, ecgId }: { mode: 'practice' | 'daily'; topic?: string; ecgId?: string }) {
   const { p, update, plan, user, signIn } = useApp();
   const unit = topic ? UNITS.find(u => u.id === topic) : undefined;
   const topicPool = unit ? ECGS.filter(e => unit.practice.includes(e.pattern)) : [];
@@ -15,14 +16,15 @@ export default function Practice({ mode, topic }: { mode: 'practice' | 'daily'; 
     if (topicPool.length) { const l = topicPool.filter(e => e.id !== avoid); return l[Math.floor(Math.random() * l.length)] || topicPool[0]; }
     return nextEcg(p, avoid);
   };
-  const [ecg, setEcg] = React.useState<RealEcg>(() => pick());
+  const shared = ecgId ? ECGS.find(e => e.id === ecgId) : undefined;
+  const [ecg, setEcg] = React.useState<RealEcg>(() => shared || pick());
   const [rows, setRows] = React.useState<Row[] | null>(null);
   const [isReview, setIsReview] = React.useState(() => !!p.cards[ecg.id]);
   React.useEffect(() => { setIsReview(!!p.cards[ecg.id]); }, [ecg.id]); // eslint-disable-line
-  React.useEffect(() => { setEcg(pick()); setRows(null); }, [mode]); // eslint-disable-line
+  React.useEffect(() => { if (!shared) { setEcg(pick()); setRows(null); } }, [mode]); // eslint-disable-line
   const left = readsLeft(plan, p), daily = mode === 'daily', dailyDone = p.daily.last === today();
 
-  if (!daily && left <= 0 && !rows) return (
+  if (!daily && left <= 0 && !rows && ecg.id !== shared?.id) return (
     <section className="max-w-xl flex flex-col gap-4">
       <h1 className="text-3xl font-display">You've used this week's free reads</h1>
       <p className="text-muted">Free accounts get 5 real-ECG reads a week, plus today's ECG. Upgrade for unlimited reads with spaced repetition, or come back on Monday.</p>
