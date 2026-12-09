@@ -30,7 +30,7 @@ The first screen asks "Who are you?". Pick MBBS (2nd–3rd year) or Final year f
 or Intern or Resident for the **clinician track**. You can switch any time in Settings.
 
 **Five tabs, the same for everyone:** Learn, Decide, Practice, Library and Hospital.
-Students open on Learn; interns and residents open on Decide.
+Everyone opens on Decide, which starts with the body map.
 
 - **Learn:** a course in 5 levels and 43 chapters. 1 Foundations (Gram stain to last-line drugs),
   2 Prescribing basics (do they need one, dose, allergy, talking to patients), 3 Hospital practice
@@ -54,6 +54,13 @@ Students open on Learn; interns and residents open on Decide.
   Under 60% turns a drug red on the map and the cards. It stays on your phone only.
 - **MDR depth:** reserve drugs (aztreonam, tigecycline, daptomycin, teicoplanin), a KPC vs NDM animation,
   and vancomycin TDM and colistin notes on the drug cards.
+
+**It starts with the body**
+
+- The app opens on Decide with a human figure. Tap where the infection is (brain, throat and sinus,
+  lungs, heart, abdomen and liver, gut, kidney and bladder, skin, blood and fever). The site lights up,
+  then a panel shows the usual bugs there and the problems to choose from. Tap a problem for the
+  ICMR answer. Site, then bug, then drug. The site data lives in `src/data/sites.json`.
 
 **Sources: ICMR first**
 

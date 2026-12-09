@@ -28,7 +28,7 @@ import { GlossSheet } from './components/Gloss';
 const LABELS: Partial<Record<TabId, string>> = { learn: 'Learn', decide: 'Decide', practice: 'Practice', library: 'Library', hospital: 'Hospital' };
 /** Students learn by chapters and exams; interns and residents get cases, the hospital and the ward round. */
 const ORDER: Record<Track, TabId[]> = {
-  student: ['learn', 'decide', 'practice', 'library', 'hospital'],
+  student: ['decide', 'learn', 'practice', 'library', 'hospital'],
   clinician: ['decide', 'learn', 'practice', 'library', 'hospital'],
 };
 const LAUNCH_KEY = 'medwise-bd:launched';

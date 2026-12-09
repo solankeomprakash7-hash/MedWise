@@ -16,13 +16,13 @@ const ROLES: { id: Role; title: string; line: string }[] = [
 
 const TOUR: Record<'student' | 'clinician', { tab: TabId; title: string; line: string }[]> = {
   student: [
+    { tab: 'decide', title: 'Decide', line: 'Start with the body: tap where the infection is, meet the bugs there, then pick the drug.' },
     { tab: 'learn', title: 'Learn', line: 'Five levels, from Gram stain to running stewardship. Start at Level 1.' },
-    { tab: 'decide', title: 'Decide', line: 'The bedside answer: no antibiotic, or which one and how long.' },
     { tab: 'practice', title: 'Practice', line: 'Cases, daily challenge, MCQs and viva.' },
     { tab: 'library', title: 'Library', line: 'Bug and drug cards, the coverage map and mechanism animations.' },
   ],
   clinician: [
-    { tab: 'decide', title: 'Decide', line: 'Problem first: no antibiotic, or the drug, dose and stop date.' },
+    { tab: 'decide', title: 'Decide', line: 'Start with the body: tap where the infection is, then get the drug, dose and stop date.' },
     { tab: 'learn', title: 'Learn', line: 'Start at Level 3: sepsis, cultures, time-outs, resistant bugs.' },
     { tab: 'practice', title: 'Practice', line: 'Messy cases: kidneys, allergies, "don’t treat".' },
     { tab: 'hospital', title: 'Hospital', line: 'Ward round, your antibiogram, resistance creep.' },
@@ -70,7 +70,7 @@ export function Onboarding({ onDone }: { onDone: (start: TabId) => void }) {
           ) : (
             <motion.div key="tour" className="flex flex-1 flex-col" variants={groupVariants(stagger.loose)} initial="hidden" animate="show">
               <motion.p variants={itemVariants} className="label text-[10px] text-teal-ink">{track === 'student' ? 'Your learning set-up' : 'Your clinical set-up'}</motion.p>
-              <motion.h1 variants={itemVariants} className="mt-1 text-[28px] leading-tight text-ink">{track === 'student' ? 'Start on the Path. It builds chapter by chapter.' : 'Start with a Mission. The patients are messy on purpose.'}</motion.h1>
+              <motion.h1 variants={itemVariants} className="mt-1 text-[28px] leading-tight text-ink">Start with the body. Then the bug, then the drug.</motion.h1>
               <div className="mt-5 flex flex-col gap-2">
                 {TOUR[track].map((t) => {
                   const Icon = tabIcons[t.tab];

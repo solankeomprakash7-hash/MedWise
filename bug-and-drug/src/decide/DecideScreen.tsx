@@ -8,6 +8,11 @@ import { Sheet } from '../components/Sheet';
 import { DrugToken } from '../components/AwareChip';
 import { cardById, cards, crcl, syndromes } from './guide';
 import { GuideFlow } from './GuideFlow';
+import { BodyMap, siteById } from './BodyMap';
+import { BugCharacter } from '../components/BugCharacter';
+import { orgById } from '../data';
+import { useNav } from '../store/nav';
+import { synById } from './guide';
 
 type Mode = 'guide' | 'none' | 'tools';
 
@@ -17,6 +22,9 @@ export function DecideScreen() {
   const [q, setQ] = useState('');
   const [open, setOpen] = useState<string | null>(null);
   const [card, setCard] = useState<string | null>(null);
+  const [site, setSite] = useState<string | null>(null);
+  const [sheet, setSheet] = useState(false);
+  const pickSite = (id: string) => { setSite(id); setSheet(true); };
   const list = useMemo(() => {
     const t = q.trim().toLowerCase();
     return t ? syndromes.filter((s) => `${s.name} ${s.short} ${s.intro}`.toLowerCase().includes(t)) : syndromes;
@@ -34,6 +42,17 @@ export function DecideScreen() {
       <AnimatePresence mode="wait" initial={false}>
         {mode === 'guide' && (
           <motion.div key="guide" className="px-4 pt-3" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.1 } }}>
+            {!q && (
+              <div className="glass-strong rounded-[26px] px-2 pt-3 pb-2">
+                <p className="label px-3 text-[10px] text-teal-ink">Start here · where is the infection?</p>
+                <BodyMap active={site} onPick={pickSite} />
+                <div className="flex gap-2 px-2 pt-1">
+                  <Pressable onClick={() => setOpen('surgery')} className="glass flex-1 rounded-full py-2 text-[13px] text-ink">Before surgery</Pressable>
+                  <Pressable onClick={() => setMode('none')} className="glass flex-1 rounded-full py-2 text-[13px] text-ink">Probably viral</Pressable>
+                </div>
+              </div>
+            )}
+            <p className="label px-1 pt-4 pb-1.5 text-[10px] text-ink-soft">Or search all {syndromes.length} problems</p>
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search: fever, urine, cough, surgery" aria-label="Search problems"
               className="glass w-full rounded-2xl px-4 py-3 text-[15px] text-ink outline-none placeholder:text-ink-soft" />
             {(['community', 'fever', 'hospital'] as const).map((g) => {
@@ -83,6 +102,10 @@ export function DecideScreen() {
       </AnimatePresence>
 
       <AnimatePresence>{open && <GuideFlow key={open} id={open} onClose={() => setOpen(null)} onOpenCard={setCard} />}</AnimatePresence>
+      <Sheet open={sheet && !!site} onClose={() => setSheet(false)} label={site ? siteById[site].name : 'Site'}
+        title={site && <h2 className="text-[22px] leading-tight text-ink">{siteById[site].name}</h2>}>
+        {site && <SitePanel id={site} onPick={(id) => { setSheet(false); setOpen(id); }} />}
+      </Sheet>
       <Sheet open={!!card} onClose={() => setCard(null)} label="What to tell the patient" title={card ? cardById[card].title : ''} z={70}>
         {card && <ScriptCard id={card} />}
       </Sheet>
@@ -180,6 +203,48 @@ function TimeOut() {
         </div>
       )}
       <p className="mt-2 text-[11px] leading-snug text-ink-soft">CDC Core Elements of Hospital Antibiotic Stewardship 2019.</p>
+    </div>
+  );
+}
+
+/** A body site: who lives there, then the problems to choose from. Site, then bug, then drug. */
+function SitePanel({ id, onPick }: { id: string; onPick: (syndrome: string) => void }) {
+  const st = siteById[id];
+  const openDetail = useNav((s) => s.openDetail);
+  return (
+    <div className="flex flex-col gap-3 px-5 pb-5">
+      <p className="text-[14px] leading-snug text-ink-soft">{st.line}</p>
+      <div>
+        <p className="label text-[9.5px] text-teal-ink">Usual bugs here</p>
+        <motion.div className="no-scrollbar -mx-1 flex gap-1 overflow-x-auto px-1 pt-1.5" variants={groupVariants(stagger.tight)} initial="hidden" animate="show">
+          {st.bugs.map((b) => orgById[b] && (
+            <motion.div key={b} variants={itemVariants}>
+              <Pressable onClick={() => openDetail({ kind: 'bug', id: b })} className="flex w-[82px] shrink-0 flex-col items-center gap-1 rounded-2xl py-1">
+                <BugCharacter look={orgById[b]} size={46} />
+                <span className="text-center text-[10.5px] leading-tight text-ink">{orgById[b].short}</span>
+              </Pressable>
+            </motion.div>
+          ))}
+        </motion.div>
+      </div>
+      <div>
+        <p className="label text-[9.5px] text-ink-soft">Choose the problem</p>
+        <motion.div className="flex flex-col gap-2 pt-1.5" variants={groupVariants(stagger.tight)} initial="hidden" animate="show">
+          {st.syndromes.map((sid) => synById[sid] && (
+            <motion.div key={sid} variants={itemVariants}>
+              <Pressable onClick={() => onPick(sid)} className="glass flex w-full items-center gap-3 rounded-[20px] px-4 py-3 text-left">
+                <div className="min-w-0 flex-1">
+                  <p className="text-[15.5px] leading-tight text-ink">{synById[sid].name}</p>
+                  <p className="mt-0.5 truncate text-[12.5px] text-ink-soft">{synById[sid].short}</p>
+                </div>
+                {synById[sid].group === 'hospital' && <span className="label shrink-0 rounded-full bg-line px-1.5 py-0.5 text-[8.5px] text-ink-soft">Ward</span>}
+                <span className="text-[18px] text-ink-soft" aria-hidden>›</span>
+              </Pressable>
+            </motion.div>
+          ))}
+        </motion.div>
+      </div>
+      <p className="font-mono text-[10.5px] leading-snug text-ink-soft">{st.source}</p>
     </div>
   );
 }

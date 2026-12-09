@@ -1,0 +1,183 @@
+{
+ "_about": "Body map for Decide: tap a site to see its usual bugs and problems. bugs = organisms.json ids, syndromes = syndromes.json ids.",
+ "sites": [
+  {
+   "id": "brain",
+   "name": "Brain",
+   "line": "Fever, headache, stiff neck or confusion.",
+   "side": "left",
+   "bugs": [
+    "spneu",
+    "nmen",
+    "hflu",
+    "lis"
+   ],
+   "syndromes": [
+    "meningitis"
+   ],
+   "source": "ICMR Treatment Guidelines 2019, Table 8.3, p. 80",
+   "reviewed": false,
+   "label": "Brain"
+  },
+  {
+   "id": "ent",
+   "name": "Throat, sinus, teeth",
+   "line": "Mostly viral. Look for strep and pus.",
+   "side": "right",
+   "bugs": [
+    "spyo",
+    "spneu",
+    "hflu",
+    "oran"
+   ],
+   "syndromes": [
+    "sore-throat",
+    "sinusitis",
+    "dental"
+   ],
+   "source": "ICMR Treatment Guidelines 2019, Table 4.1, p. 37; Table 6.4, p. 58",
+   "reviewed": false,
+   "label": "Throat & sinus"
+  },
+  {
+   "id": "lungs",
+   "name": "Lungs",
+   "line": "Cough, fast breathing, a new shadow.",
+   "side": "left",
+   "bugs": [
+    "spneu",
+    "hflu",
+    "mpn",
+    "leg",
+    "pae",
+    "acin"
+   ],
+   "syndromes": [
+    "cough",
+    "pneumonia",
+    "copd",
+    "hap"
+   ],
+   "source": "ICMR Treatment Guidelines 2019, 4.3.1, p. 39; Table 10.8, p. 112",
+   "reviewed": false,
+   "label": "Lungs"
+  },
+  {
+   "id": "heart",
+   "name": "Heart valves",
+   "line": "Fever with a new murmur or emboli.",
+   "side": "right",
+   "bugs": [
+    "viri",
+    "mssa",
+    "efae"
+   ],
+   "syndromes": [
+    "endocarditis"
+   ],
+   "source": "ICMR Treatment Guidelines 2019, Table 13.1, p. 154",
+   "reviewed": false,
+   "label": "Heart"
+  },
+  {
+   "id": "abdomen",
+   "name": "Abdomen and liver",
+   "line": "Peritonitis, cholangitis, abscess, ascites.",
+   "side": "left",
+   "bugs": [
+    "ecoli",
+    "kpn",
+    "bfra",
+    "efae"
+   ],
+   "syndromes": [
+    "iai",
+    "sbp"
+   ],
+   "source": "ICMR Treatment Guidelines 2019, Ch. 5, p. 45–50",
+   "reviewed": false,
+   "label": "Abdomen & liver"
+  },
+  {
+   "id": "gut",
+   "name": "Gut",
+   "line": "Diarrhoea, dysentery, enteric fever.",
+   "side": "right",
+   "bugs": [
+    "typh",
+    "cdif",
+    "ecoli"
+   ],
+   "syndromes": [
+    "diarrhoea",
+    "typhoid",
+    "cdiff"
+   ],
+   "source": "ICMR Treatment Guidelines 2019, Ch. 5, p. 51–53; Table 2.1, p. 9",
+   "reviewed": false,
+   "label": "Gut"
+  },
+  {
+   "id": "urinary",
+   "name": "Kidney and bladder",
+   "line": "Burning, flank pain, catheter fever.",
+   "side": "left",
+   "bugs": [
+    "ecoli",
+    "esbl",
+    "kpn",
+    "efae"
+   ],
+   "syndromes": [
+    "cystitis",
+    "pyelo",
+    "asb",
+    "cauti"
+   ],
+   "source": "ICMR Treatment Guidelines 2019, Ch. 9, p. 86–91",
+   "reviewed": false,
+   "label": "Kidney & bladder"
+  },
+  {
+   "id": "skin",
+   "name": "Skin and soft tissue",
+   "line": "Red hot skin, abscess, necrotising fasciitis.",
+   "side": "left",
+   "bugs": [
+    "spyo",
+    "mssa",
+    "mrsa"
+   ],
+   "syndromes": [
+    "cellulitis"
+   ],
+   "source": "ICMR Treatment Guidelines 2019, Table 6.1, p. 56",
+   "reviewed": false,
+   "label": "Skin"
+  },
+  {
+   "id": "blood",
+   "name": "Blood and whole body",
+   "line": "Fever with no focus, sepsis, tropical fevers.",
+   "side": "right",
+   "bugs": [
+    "ori",
+    "lep",
+    "typh",
+    "mssa",
+    "ecoli"
+   ],
+   "syndromes": [
+    "fever",
+    "sepsis",
+    "malaria",
+    "scrub",
+    "fn"
+   ],
+   "source": "ICMR Treatment Guidelines 2019, Ch. 2–3, p. 5–33",
+   "reviewed": false,
+   "label": "Blood & fever"
+  }
+ ],
+ "surgery": "surgery"
+}

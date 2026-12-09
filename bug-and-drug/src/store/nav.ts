@@ -25,7 +25,7 @@ interface NavState {
   takeMapPreset: () => MapPreset | null;
 }
 export const useNav = create<NavState>()((set, get) => ({
-  tab: 'learn',
+  tab: 'decide',
   dir: 1,
   order: ['learn', 'decide', 'practice', 'library', 'hospital'],
   detail: null,
