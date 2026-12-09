@@ -139,9 +139,9 @@ export default function Home() {
         </div>
       </div>
 
-      <YourPath />
-
       <InstallCard />
+
+      <YourPath />
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <Stat icon={Flame} n={p.daily.streak} l="Day streak"><span className="text-xs text-muted">Best {p.daily.best}</span></Stat>
