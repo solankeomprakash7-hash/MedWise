@@ -33,7 +33,7 @@ export function BottomNav({ tabs, active, onChange, badges = {} }: { tabs: TabMe
                     transition={spring.playful}
                     className="absolute top-0.5 right-[18%] grid h-4 min-w-4 place-items-center rounded-full bg-rose px-1 font-mono text-[9px] text-white"
                   >
-                    <span aria-hidden>{badge}</span><span className="sr-only">, {badge} new</span>
+                    {badge}
                   </motion.span>
                 )}
               </Pressable>

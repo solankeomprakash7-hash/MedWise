@@ -12,7 +12,7 @@ export function TopBar({ onSettings, right }: { onSettings: () => void; right?: 
         <span className="label mt-0.5 text-[10px] text-ink-soft">Bug &amp; Drug</span>
         <div className="ml-auto flex items-center gap-1">
           {right}
-          <Pressable onClick={onSettings} aria-label="Settings and about" className="grid h-11 w-11 place-items-center rounded-full text-ink-soft">
+          <Pressable onClick={onSettings} aria-label="Settings and about" className="grid h-9 w-9 place-items-center rounded-full text-ink-soft">
             <GearIcon width={20} height={20} />
           </Pressable>
         </div>

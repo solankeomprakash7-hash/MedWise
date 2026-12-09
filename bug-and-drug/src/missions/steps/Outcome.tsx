@@ -133,7 +133,7 @@ export function Outcome({ c, v, r, option, empiric, onShare, onBack, onNext }: {
         <Fold title="The evidence">
           {evidence[c.id].map((e) => (
             <div key={e.claim} className="flex gap-2">
-              <span className={`label mt-0.5 h-fit shrink-0 rounded-full px-1.5 py-0.5 text-[10px] ${e.strength === 'RCT' ? 'bg-access/20 text-ok' : e.strength === 'Guideline' ? 'bg-teal/15 text-teal-ink' : 'bg-line text-ink-soft'}`}>{e.strength}</span>
+              <span className={`label mt-0.5 h-fit shrink-0 rounded-full px-1.5 py-0.5 text-[8.5px] ${e.strength === 'RCT' ? 'bg-access/20 text-ok' : e.strength === 'Guideline' ? 'bg-teal/15 text-teal-ink' : 'bg-line text-ink-soft'}`}>{e.strength}</span>
               <p className="text-[13px] leading-snug text-ink">{e.claim} <span className="font-mono text-[10.5px] text-ink-soft">{e.source}</span></p>
             </div>
           ))}

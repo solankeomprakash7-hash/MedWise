@@ -111,7 +111,7 @@ export function MissionsScreen() {
                     {culprit && b != null ? <BugCharacter look={orgById[culprit]} size={40} /> : <span className="grid h-10 w-10 place-items-center rounded-full bg-line font-mono text-[13px] text-ink-soft">?</span>}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[15px] text-ink">{c.level === 'clinician' && <span className="label mr-1.5 rounded-full bg-rose/15 px-1.5 py-0.5 align-middle text-[10px] text-rose">Hard</span>}{c.title}</p>
+                    <p className="truncate text-[15px] text-ink">{c.level === 'clinician' && <span className="label mr-1.5 rounded-full bg-rose/15 px-1.5 py-0.5 align-middle text-[8.5px] text-rose">Hard</span>}{c.title}</p>
                     <p className="truncate text-[12px] text-ink-soft">{c.syndrome}</p>
                   </div>
                   <span className="label shrink-0 rounded-full px-2 py-0.5 text-[9px]" style={{ background: heat > 0.3 ? 'rgba(217,87,111,0.16)' : 'var(--line)', color: heat > 0.3 ? 'var(--rose)' : 'var(--ink-soft)' }}>{deptName[c.department]}</span>

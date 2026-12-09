@@ -16,7 +16,7 @@ export function Segmented<T extends string>({ id, value, onChange, options, smal
             role="radio"
             aria-checked={on}
             onClick={() => onChange(v)}
-            className={`relative rounded-full inline-flex min-h-11 items-center ${small ? 'px-3 text-[12.5px]' : 'px-3.5 text-[13px]'} font-medium transition-colors duration-200 ${on ? 'text-white' : 'text-ink-soft'}`}
+            className={`relative rounded-full ${small ? 'px-2.5 py-1 text-[12px]' : 'px-3.5 py-1.5 text-[13px]'} font-medium transition-colors duration-200 ${on ? 'text-white' : 'text-ink-soft'}`}
           >
             {on && <motion.span layoutId={`seg-${id}`} className="lit absolute inset-0 rounded-full" transition={spring.default} />}
             <span className="relative whitespace-nowrap">{label}</span>

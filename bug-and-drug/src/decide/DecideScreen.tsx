@@ -47,8 +47,8 @@ export function DecideScreen() {
                 <p className="label px-3 text-[10px] text-teal-ink">Start here · where is the infection?</p>
                 <BodyMap active={site} onPick={pickSite} />
                 <div className="flex gap-2 px-2 pt-1">
-                  <Pressable onClick={() => setOpen('surgery')} className="glass min-h-11 flex-1 rounded-full text-[13px] text-ink">Before surgery</Pressable>
-                  <Pressable onClick={() => setMode('none')} className="glass min-h-11 flex-1 rounded-full text-[13px] text-ink">Probably viral</Pressable>
+                  <Pressable onClick={() => setOpen('surgery')} className="glass flex-1 rounded-full py-2 text-[13px] text-ink">Before surgery</Pressable>
+                  <Pressable onClick={() => setMode('none')} className="glass flex-1 rounded-full py-2 text-[13px] text-ink">Probably viral</Pressable>
                 </div>
               </div>
             )}
@@ -237,7 +237,7 @@ function SitePanel({ id, onPick }: { id: string; onPick: (syndrome: string) => v
                   <p className="text-[15.5px] leading-tight text-ink">{synById[sid].name}</p>
                   <p className="mt-0.5 truncate text-[12.5px] text-ink-soft">{synById[sid].short}</p>
                 </div>
-                {synById[sid].group === 'hospital' && <span className="label shrink-0 rounded-full bg-line px-1.5 py-0.5 text-[10px] text-ink-soft">Ward</span>}
+                {synById[sid].group === 'hospital' && <span className="label shrink-0 rounded-full bg-line px-1.5 py-0.5 text-[8.5px] text-ink-soft">Ward</span>}
                 <span className="text-[18px] text-ink-soft" aria-hidden>›</span>
               </Pressable>
             </motion.div>

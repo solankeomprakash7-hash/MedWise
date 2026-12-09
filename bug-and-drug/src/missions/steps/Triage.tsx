@@ -52,7 +52,7 @@ export function Triage({ c, cultures, setCultures, onNext }: { c: Case; cultures
       <motion.div variants={itemVariants} className="flex flex-wrap gap-1.5">
         {c.labs.map((l) => (
           <span key={l.k} className="glass rounded-xl px-2.5 py-1.5">
-            <span className="label block text-[10px] text-ink-soft">{l.k}</span>
+            <span className="label block text-[8.5px] text-ink-soft">{l.k}</span>
             <span className={`font-mono text-[13px] ${l.flag === 'high' ? 'text-rose' : l.flag === 'low' ? 'text-blue' : 'text-ink'}`}>{l.v}{l.flag === 'high' ? ' ↑' : l.flag === 'low' ? ' ↓' : ''}</span>
           </span>
         ))}

@@ -170,7 +170,7 @@ export const BugNode = memo(function BugNode({ org, x, y, view, stamp, onTap, sh
       {s?.kind === 'resistant' && s.mechanism && (
         <motion.span
           key={`m${stamp}`}
-          className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1 -translate-x-1/2 whitespace-nowrap rounded-full bg-navy/90 px-1.5 py-0.5 font-mono text-[10px] text-white"
+          className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1 -translate-x-1/2 whitespace-nowrap rounded-full bg-navy/90 px-1.5 py-0.5 font-mono text-[8.5px] text-white"
           initial={{ opacity: 0, y: 4 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3 }}

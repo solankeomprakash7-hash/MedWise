@@ -137,7 +137,7 @@ export function HospitalScreen() {
               <Pressable onClick={() => setConfirmReset(false)} className="rounded-full bg-line px-3 py-1.5 text-[13px] text-ink">Keep</Pressable>
             </div>
           ) : (
-            <Pressable onClick={() => setConfirmReset(true)} className="min-h-11 px-3 text-[13px] text-ink-soft underline underline-offset-4">Reset hospital</Pressable>
+            <Pressable onClick={() => setConfirmReset(true)} className="text-[13px] text-ink-soft underline underline-offset-4">Reset hospital</Pressable>
           )}
         </motion.div>
       </motion.div>

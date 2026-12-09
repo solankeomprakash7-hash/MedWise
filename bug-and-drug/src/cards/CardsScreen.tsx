@@ -53,7 +53,7 @@ export function CardsScreen() {
                 const owned = !!bugs[o.id];
                 return (
                   <GridCard key={o.id} id={`card-bug-${o.id}`} owned={owned} accent={districtById[o.district].hue} onOpen={() => openDetail({ kind: 'bug', id: o.id })} label={owned ? o.name : 'Locked organism'}>
-                    <span className="label inline-flex items-center gap-1 text-[10px] text-ink-soft"><i className="h-1.5 w-1.5 rounded-full" style={{ background: districtById[o.district].hue }} />{districtById[o.district].short}</span>
+                    <span className="label text-[8.5px]" style={{ color: districtById[o.district].hue }}>{districtById[o.district].short}</span>
                     <span className={`grid flex-1 place-items-center ${owned ? '' : 'opacity-25'}`}><BugCharacter look={o} size={54} mood={owned ? 'idle' : 'ghost'} /></span>
                     <span className="truncate text-[12px] font-medium text-ink">{owned ? o.short : '???'}</span>
                   </GridCard>
@@ -63,7 +63,7 @@ export function CardsScreen() {
                 const owned = !!seen[d.id];
                 return (
                   <GridCard key={d.id} id={`card-drug-${d.id}`} owned={owned} accent="#e2a946" onOpen={() => openDetail({ kind: 'drug', id: d.id })} label={owned ? d.name : 'Locked antibiotic'}>
-                    <span className="label text-[10px] text-ink-soft">{owned ? d.cls.split(' ')[0] : 'Locked'}</span>
+                    <span className="label text-[8.5px] text-ink-soft">{owned ? d.cls.split(' ')[0] : 'Locked'}</span>
                     <span className={`grid flex-1 place-items-center ${owned ? '' : 'opacity-25 grayscale'}`}><DrugToken abbr={owned ? d.abbr : '?'} group={d.aware} size={48} /></span>
                     <span className="truncate text-[12px] font-medium text-ink">{owned ? d.name : '???'}</span>
                   </GridCard>

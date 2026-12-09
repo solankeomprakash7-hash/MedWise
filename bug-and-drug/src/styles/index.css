@@ -142,7 +142,3 @@ html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after 
 .scrub::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 50%; background: white; box-shadow: 0 2px 8px rgba(26,28,73,.25); }
 .scrub:focus-visible { outline: none; }
 .scrub:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--teal); }
-
-/* Body map: keyboard focus ring on the tapped spot (only for keyboard users). */
-.bodyspot .spot-focus { opacity: 0; }
-.bodyspot:focus-visible .spot-focus { opacity: 1; }

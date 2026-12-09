@@ -30,7 +30,7 @@ export function BugFront({ o, big = false }: { o: Organism; big?: boolean }) {
     <div className="flex h-full flex-col">
       <div className="flex items-center justify-between">
         <span className="label text-[9px]" style={{ color: d.hue }}>{d.short}</span>
-        {o.armor && <span className="label rounded-full bg-navy px-1.5 py-0.5 text-[10px] text-white">Resistant</span>}
+        {o.armor && <span className="label rounded-full bg-navy px-1.5 py-0.5 text-[8.5px] text-white">Resistant</span>}
       </div>
       <div className="grid flex-1 place-items-center">
         <BugCharacter look={o} size={big ? 150 : 58} mood={big ? 'cheer' : 'idle'} />
