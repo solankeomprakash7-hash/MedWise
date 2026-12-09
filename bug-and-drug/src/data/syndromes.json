@@ -1,5 +1,5 @@
 {
- "_about": "Bedside guide: syndrome-first. Adults, normal kidneys, not pregnant unless stated. Educational, not a prescribing tool.",
+ "_about": "Bedside guide: syndrome-first. Primary source ICMR 2019 where it gives a recommendation; WHO AWaRe 2022 shown where it differs. Adults, normal kidneys, not pregnant unless stated. Educational, not a prescribing tool.",
  "syndromes": [
   {
    "id": "sore-throat",
@@ -29,19 +29,21 @@
     "refer": {
      "kind": "refer",
      "title": "Urgent ENT or emergency review",
-     "line": "Possible quinsy or epiglottitis. Do not examine the throat forcefully."
+     "line": "Possible quinsy or deep neck infection. ICMR: clindamycin or amoxicillin-clavulanate plus drainage.",
+     "cite": "ICMR 2019, Table 6.4, p. 58"
     },
     "none": {
      "kind": "none",
      "title": "No antibiotic",
-     "line": "Likely viral. Paracetamol or ibuprofen, fluids, salt-water gargles.",
+     "line": "Likely viral. ICMR lists viral pharyngitis as a reason to stop antibiotics.",
      "script": "sore-throat",
-     "safety": "Return if unable to swallow, drooling, or not better in 5 days."
+     "safety": "Return if unable to swallow, drooling, or not better in 5 days.",
+     "cite": "ICMR 2019, Ch. 1, p. 3"
     },
     "treat": {
      "kind": "treat",
      "title": "Likely strep throat",
-     "line": "Treat to prevent rheumatic fever, where it is still common.",
+     "line": "Treat for 10 days to prevent rheumatic fever.",
      "rx": [
       {
        "drug": "amox",
@@ -50,13 +52,14 @@
        "days": 10
       }
      ],
+     "why": "Group A strep has never become resistant to penicillin, so the narrowest drug still works.",
      "alt": {
-      "label": "Penicillin allergy (not anaphylaxis)",
+      "label": "Penicillin allergy, not anaphylaxis",
       "rx": [
        {
         "drug": null,
         "name": "Cefalexin",
-        "dose": "500 mg orally every 12 h",
+        "dose": "750 mg orally every 12 h",
         "days": 10
        }
       ]
@@ -65,16 +68,18 @@
       "label": "Anaphylaxis to penicillin",
       "rx": [
        {
-        "drug": null,
-        "name": "Clarithromycin",
-        "dose": "500 mg orally every 12 h",
-        "days": 5
+        "drug": "cli",
+        "name": "Clindamycin",
+        "dose": "300 mg orally every 6 h",
+        "days": 10
        }
       ]
-     }
+     },
+     "note": "ICMR prefers penicillin V 500 mg twice daily, or one benzathine penicillin 1.2 million unit injection. Amoxicillin is used because penicillin V is hard to find.",
+     "cite": "ICMR 2019, Table 4.1, p. 37; doses Table 4.4, p. 42"
     }
    },
-   "source": "WHO AWaRe Antibiotic Book 2022",
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019; WHO AWaRe Antibiotic Book 2022",
    "reviewed": false
   },
   {
@@ -105,18 +110,21 @@
     },
     "tb": {
      "kind": "refer",
-     "title": "Test for tuberculosis",
-     "line": "Send sputum for a molecular TB test. Avoid fluoroquinolones first: they mask TB."
+     "title": "Test for TB and pertussis",
+     "line": "ICMR: cough over 14 days, think TB and pertussis. Send sputum for a molecular TB test.",
+     "cite": "ICMR 2019, 4.2.1, p. 38",
+     "note": "Avoid fluoroquinolones until TB is excluded: they partly treat TB and delay the diagnosis."
     },
     "none": {
      "kind": "none",
      "title": "No antibiotic",
-     "line": "Viral. Honey, warm fluids, steam; stop smoking.",
+     "line": "ICMR: bronchitis is viral. No antibiotic, even if sputum is coloured.",
      "script": "cough",
-     "safety": "Return if breathless, chest pain, or cough beyond 3 weeks."
+     "safety": "Return if breathless, chest pain, or cough beyond 3 weeks.",
+     "cite": "ICMR 2019, 4.2.1, p. 38"
     }
    },
-   "source": "WHO AWaRe Antibiotic Book 2022; National TB Elimination Programme guidance",
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019; National TB Elimination Programme",
    "reviewed": false
   },
   {
@@ -147,9 +155,10 @@
     "none": {
      "kind": "none",
      "title": "No antibiotic",
-     "line": "Saline rinses and pain relief. Most settle within 2 weeks.",
+     "line": "Saline rinses and pain relief. ICMR lists viral rhinosinusitis as a reason to stop antibiotics.",
      "script": "sinusitis",
-     "safety": "Return if eye swelling, severe headache, or over 10 days."
+     "safety": "Return if eye swelling, severe headache, or over 10 days.",
+     "cite": "ICMR 2019, Ch. 1, p. 3"
     },
     "treat": {
      "kind": "treat",
@@ -159,10 +168,11 @@
       {
        "drug": "amox",
        "name": "Amoxicillin",
-       "dose": "1 g orally every 8 h",
+       "dose": "500 mg–1 g orally every 8 h",
        "days": 5
       }
      ],
+     "why": "Pneumococcus and Haemophilus cause it. Amoxicillin covers both; add clavulanate only if it fails.",
      "alt": {
       "label": "Penicillin allergy",
       "rx": [
@@ -173,29 +183,36 @@
         "days": 5
        }
       ]
-     }
+     },
+     "note": "ICMR: amoxicillin-clavulanate if no response or recent antibiotics.",
+     "cite": "ICMR 2019, Table 4.1, p. 37"
     }
    },
-   "source": "WHO AWaRe Antibiotic Book 2022",
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019; WHO AWaRe Antibiotic Book 2022",
    "reviewed": false,
-   "todo": "Allergy alternative for sinusitis"
+   "todo": "Duration for adult bacterial sinusitis (ICMR gives no adult duration)"
   },
   {
    "id": "pneumonia",
    "name": "Pneumonia (from home)",
-   "short": "Amoxicillin for mild; ceftriaxone plus a macrolide if severe",
+   "short": "ICMR: amoxicillin-clavulanate; add a macrolide if unwell",
    "group": "community",
    "intro": "New cough with fever, fast breathing and new chest signs or X-ray shadow.",
    "start": "q1",
    "nodes": {
     "q1": {
      "q": "Confusion, breathing rate 30 or more, systolic BP below 90, or oxygen below 92%?",
-     "yes": "severe",
+     "yes": "q3",
      "no": "q2"
     },
     "q2": {
-     "q": "Able to take tablets and safe to go home?",
-     "yes": "mild",
+     "q": "Heart, lung, liver or kidney disease, diabetes, alcohol, cancer, or antibiotics in the last 3 months?",
+     "yes": "mildco",
+     "no": "mild"
+    },
+    "q3": {
+     "q": "Needs ICU, with COPD, bronchiectasis, tube feeding or low immunity?",
+     "yes": "pseudo",
      "no": "severe"
     }
    },
@@ -206,23 +223,70 @@
      "line": "Review in 48 hours. Five days is enough if better.",
      "rx": [
       {
-       "drug": "amox",
-       "name": "Amoxicillin",
-       "dose": "1 g orally every 8 h",
+       "drug": "amc",
+       "name": "Amoxicillin-clavulanate",
+       "dose": "625 mg orally every 8 h, or 1 g every 12 h",
        "days": 5
       }
      ],
+     "why": "Pneumococcus is the main cause. India has high macrolide resistance, so a beta-lactam leads.",
      "alt": {
-      "label": "Penicillin allergy",
+      "label": "Beta-lactam allergy",
+      "rx": [
+       {
+        "drug": "azm",
+        "name": "Azithromycin",
+        "dose": "500 mg orally every 24 h",
+        "days": 5
+       }
+      ]
+     },
+     "note": "ICMR: doxycycline alone is not recommended. Cefuroxime 500 mg twice daily is the other first choice.",
+     "compare": {
+      "src": "WHO AWaRe Antibiotic Book 2022",
+      "line": "WHO lists plain amoxicillin 1 g every 8 h for mild pneumonia. Both work on pneumococcus; follow your local policy.",
+      "rx": [
+       {
+        "drug": "amox",
+        "name": "Amoxicillin",
+        "dose": "1 g orally every 8 h",
+        "days": 5
+       }
+      ]
+     },
+     "cite": "ICMR 2019, Table 4.2, p. 40; durations Ch. 1, p. 3"
+    },
+    "mildco": {
+     "kind": "treat",
+     "title": "Pneumonia with other illness",
+     "line": "Treat at home if stable. Cover atypical bugs too.",
+     "rx": [
+      {
+       "drug": "amc",
+       "name": "Amoxicillin-clavulanate",
+       "dose": "625 mg orally every 8 h",
+       "days": 5
+      },
+      {
+       "drug": "azm",
+       "name": "Azithromycin",
+       "dose": "500 mg orally every 24 h",
+       "days": 5
+      }
+     ],
+     "why": "Older or sicker patients get more Haemophilus and atypical bugs, so the macrolide is added.",
+     "alt": {
+      "label": "Instead of azithromycin",
       "rx": [
        {
         "drug": "dox",
         "name": "Doxycycline",
-        "dose": "200 mg first dose, then 100 mg every 12 h",
+        "dose": "100 mg orally every 12 h",
         "days": 5
        }
       ]
-     }
+     },
+     "cite": "ICMR 2019, Table 4.2, p. 40"
     },
     "severe": {
      "kind": "treat",
@@ -232,22 +296,74 @@
       {
        "drug": "cro",
        "name": "Ceftriaxone",
-       "dose": "1–2 g IV every 24 h",
+       "dose": "2 g IV every 24 h",
        "days": 5
       },
       {
-       "drug": null,
-       "name": "Clarithromycin",
-       "dose": "500 mg orally or IV every 12 h",
+       "drug": "azm",
+       "name": "Azithromycin",
+       "dose": "500 mg IV or orally every 24 h",
        "days": 5
       }
      ],
-     "note": "Azithromycin 500 mg daily is an alternative macrolide. In diabetics from endemic areas, think of melioidosis."
+     "why": "The beta-lactam kills pneumococcus; the macrolide covers Legionella and Mycoplasma.",
+     "alt": {
+      "label": "Beta-lactam allergy, after TB is excluded",
+      "rx": [
+       {
+        "drug": "lvx",
+        "name": "Levofloxacin",
+        "dose": "750 mg orally or IV every 24 h",
+        "days": 5
+       }
+      ]
+     },
+     "note": "Add oseltamivir 75 mg twice daily in a flu outbreak. Add vancomycin or teicoplanin only if MRSA is suspected (after flu, cavities, empyema). In diabetics from endemic areas, think of melioidosis.",
+     "cite": "ICMR 2019, Table 4.2, p. 40"
+    },
+    "pseudo": {
+     "kind": "treat",
+     "title": "ICU pneumonia, Pseudomonas risk",
+     "line": "Culture sputum and blood first. Narrow at 48–72 hours.",
+     "rx": [
+      {
+       "drug": "tzp",
+       "name": "Piperacillin-tazobactam",
+       "dose": "4.5 g IV every 6–8 h",
+       "days": 7
+      },
+      {
+       "drug": "azm",
+       "name": "Azithromycin",
+       "dose": "500 mg IV every 24 h",
+       "days": 5
+      }
+     ],
+     "why": "Lung disease and tube feeds bring Pseudomonas and gut bacteria, which ceftriaxone misses.",
+     "alt": {
+      "label": "Septic shock",
+      "rx": [
+       {
+        "drug": "mem",
+        "name": "Meropenem",
+        "dose": "1 g IV every 8 h",
+        "days": 7
+       },
+       {
+        "drug": "azm",
+        "name": "Azithromycin",
+        "dose": "500 mg IV every 24 h",
+        "days": 5
+       }
+      ]
+     },
+     "note": "ICMR prefers a carbapenem over piperacillin-tazobactam in septic shock.",
+     "cite": "ICMR 2019, Table 4.2, p. 40–41"
     }
    },
-   "source": "WHO AWaRe Antibiotic Book 2022",
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019; WHO AWaRe Antibiotic Book 2022",
    "reviewed": false,
-   "todo": "Macrolide choice and melioidosis cover for Indian practice"
+   "todo": "Five-day course for severe inpatient CAP (ICMR says 7 days for uncomplicated inpatients in children)"
   },
   {
    "id": "copd",
@@ -292,6 +408,7 @@
        "days": 5
       }
      ],
+     "why": "Haemophilus, pneumococcus and Moraxella cause bacterial flares. Purulent sputum is the best sign.",
      "alt": {
       "label": "Penicillin allergy",
       "rx": [
@@ -306,12 +423,13 @@
     }
    },
    "source": "WHO AWaRe Antibiotic Book 2022",
-   "reviewed": false
+   "reviewed": false,
+   "todo": "ICMR 2019 has no COPD chapter; WHO AWaRe used"
   },
   {
    "id": "diarrhoea",
    "name": "Acute diarrhoea",
-   "short": "ORS for almost all; antibiotic only for dysentery",
+   "short": "ORS for almost all; antibiotic for dysentery or cholera",
    "group": "community",
    "intro": "Most diarrhoea is viral or toxin-related and stops in 3 days.",
    "start": "q1",
@@ -324,6 +442,11 @@
     "q2": {
      "q": "Blood in the stool with fever?",
      "yes": "treat",
+     "no": "q3"
+    },
+    "q3": {
+     "q": "Profuse rice-water stools, in a cholera outbreak?",
+     "yes": "cholera",
      "no": "none"
     }
    },
@@ -343,7 +466,7 @@
     "treat": {
      "kind": "treat",
      "title": "Dysentery",
-     "line": "Likely Shigella. Send stool culture if possible.",
+     "line": "Likely Shigella. ICMR: send stool microscopy and culture.",
      "rx": [
       {
        "drug": "cip",
@@ -352,8 +475,22 @@
        "days": 3
       }
      ],
+     "why": "Shigella needs only a few bacteria to spread. Antibiotics shorten illness and stop complications.",
      "alt": {
-      "label": "High local quinolone resistance or pregnancy",
+      "label": "Cannot take tablets",
+      "rx": [
+       {
+        "drug": "cro",
+        "name": "Ceftriaxone",
+        "dose": "2 g IV once",
+        "days": 1
+       }
+      ]
+     },
+     "note": "ICMR: ampicillin and cotrimoxazole no longer work. Shigella resistance to azithromycin and cefixime nears 20%.",
+     "compare": {
+      "src": "WHO AWaRe Antibiotic Book 2022",
+      "line": "WHO lists azithromycin first because quinolone resistance is rising. Use your stool culture report.",
       "rx": [
        {
         "drug": "azm",
@@ -362,12 +499,38 @@
         "days": 3
        }
       ]
-     }
+     },
+     "cite": "ICMR 2019, Table 5.4, p. 53"
+    },
+    "cholera": {
+     "kind": "treat",
+     "title": "Cholera",
+     "line": "Fluids save lives; the antibiotic shortens the illness.",
+     "rx": [
+      {
+       "drug": "dox",
+       "name": "Doxycycline",
+       "dose": "300 mg orally once",
+       "days": 1
+      }
+     ],
+     "why": "One dose cuts stool volume and how long the patient sheds Vibrio.",
+     "alt": {
+      "label": "Pregnant",
+      "rx": [
+       {
+        "drug": "azm",
+        "name": "Azithromycin",
+        "dose": "1 g orally once",
+        "days": 1
+       }
+      ]
+     },
+     "cite": "ICMR 2019, Table 5.4, p. 53"
     }
    },
-   "source": "WHO AWaRe Antibiotic Book 2022",
-   "reviewed": false,
-   "todo": "Ciprofloxacin versus azithromycin first line given Shigella resistance in India"
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019; WHO AWaRe Antibiotic Book 2022",
+   "reviewed": false
   },
   {
    "id": "cystitis",
@@ -403,7 +566,8 @@
     "complex": {
      "kind": "refer",
      "title": "Not simple cystitis",
-     "line": "Send a urine culture before treating. Follow local policy for pregnancy, men and catheters."
+     "line": "Send a urine culture before treating. For catheters, use the catheter pathway.",
+     "link": "cauti"
     },
     "none": {
      "kind": "none",
@@ -414,86 +578,38 @@
     "treat": {
      "kind": "treat",
      "title": "Simple cystitis",
-     "line": "No ciprofloxacin for simple cystitis: save it.",
+     "line": "No ciprofloxacin for simple cystitis: up to 80% of E. coli resist it.",
      "rx": [
       {
        "drug": "nit",
        "name": "Nitrofurantoin",
-       "dose": "100 mg (modified release) orally every 12 h",
+       "dose": "100 mg orally every 12 h",
        "days": 5
       }
      ],
+     "why": "Nitrofurantoin concentrates only in urine, so it spares the gut flora and stays active against E. coli.",
      "alt": {
-      "label": "Kidney function poor (eGFR below 30)",
+      "label": "eGFR below 30 or nitrofurantoin not tolerated",
       "rx": [
        {
-        "drug": "sxt",
-        "name": "Cotrimoxazole",
-        "dose": "160/800 mg orally every 12 h",
-        "days": 3
+        "drug": null,
+        "name": "Fosfomycin",
+        "dose": "3 g orally once",
+        "days": 1
        }
       ]
      },
-     "note": "Use cotrimoxazole only where local E. coli resistance is under 20%."
+     "note": "ICMR: avoid nitrofurantoin and fosfomycin if the kidney may be involved.",
+     "cite": "ICMR 2019, Table 9.2, p. 89; duration Ch. 1, p. 3"
     }
    },
-   "source": "WHO AWaRe Antibiotic Book 2022",
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019; WHO AWaRe Antibiotic Book 2022",
    "reviewed": false
-  },
-  {
-   "id": "asb",
-   "name": "Positive urine culture, no symptoms",
-   "short": "Usually do not treat",
-   "group": "hospital",
-   "intro": "Bacteria in urine without symptoms is common, especially in the elderly and with catheters.",
-   "start": "q1",
-   "nodes": {
-    "q1": {
-     "q": "Pregnant, or about to have a urological procedure that breaks the lining?",
-     "yes": "treat",
-     "no": "q2"
-    },
-    "q2": {
-     "q": "Fever, flank pain or new confusion with no other cause?",
-     "yes": "upper",
-     "no": "none"
-    }
-   },
-   "outcomes": {
-    "treat": {
-     "kind": "treat",
-     "title": "Treat this one",
-     "line": "Pregnancy and urological surgery are the exceptions.",
-     "rx": [
-      {
-       "drug": null,
-       "name": "Choose by the sensitivity report",
-       "dose": "Safe in pregnancy, narrowest active drug",
-       "days": 5
-      }
-     ]
-    },
-    "upper": {
-     "kind": "refer",
-     "title": "Look for a real infection",
-     "line": "Examine, repeat cultures, and use the pyelonephritis or sepsis pathway.",
-     "link": "pyelo"
-    },
-    "none": {
-     "kind": "none",
-     "title": "Do not treat",
-     "line": "Treating causes resistance and C. difficile with no benefit. Remove the catheter if possible.",
-     "script": "asb"
-    }
-   },
-   "source": "IDSA Asymptomatic Bacteriuria Guideline 2019; WHO AWaRe Antibiotic Book 2022",
-   "reviewed": false,
-   "todo": "Duration and drug choice for ASB in pregnancy"
   },
   {
    "id": "pyelo",
    "name": "Kidney infection (pyelonephritis)",
-   "short": "Culture first; ceftriaxone, then narrow",
+   "short": "Culture first; ICMR covers ESBL from the start",
    "group": "community",
    "intro": "Fever and flank pain with urinary symptoms.",
    "start": "q1",
@@ -507,17 +623,31 @@
    "outcomes": {
     "oral": {
      "kind": "treat",
-     "title": "Treat at home if well",
-     "line": "Send urine culture first. In India, many E. coli resist ciprofloxacin.",
+     "title": "Stable: once-daily day care",
+     "line": "Send urine culture first, then switch to an oral drug from the report.",
      "rx": [
       {
-       "drug": "cip",
-       "name": "Ciprofloxacin",
-       "dose": "500 mg orally every 12 h",
+       "drug": "amk",
+       "name": "Amikacin",
+       "dose": "15 mg/kg IV or IM once daily",
        "days": 7
       }
      ],
-     "note": "If local resistance is high, give one dose of ceftriaxone 1 g IV first, then adjust to the culture."
+     "why": "In India up to 75% of E. coli make ESBL, which defeats ceftriaxone. Amikacin still works for most.",
+     "note": "Check creatinine before and during amikacin. Ciprofloxacin only if the culture shows it is sensitive.",
+     "compare": {
+      "src": "WHO AWaRe Antibiotic Book 2022",
+      "line": "WHO lists ceftriaxone, or oral ciprofloxacin where resistance is low. ICMR's choice reflects Indian ESBL rates.",
+      "rx": [
+       {
+        "drug": "cro",
+        "name": "Ceftriaxone",
+        "dose": "1 g IV every 24 h",
+        "days": 7
+       }
+      ]
+     },
+     "cite": "ICMR 2019, Table 9.2, p. 89; ESBL rates Ch. 2, p. 8"
     },
     "iv": {
      "kind": "treat",
@@ -525,41 +655,54 @@
      "line": "Switch to an oral drug from the culture once fever settles for 48 hours.",
      "rx": [
       {
-       "drug": "cro",
-       "name": "Ceftriaxone",
-       "dose": "1 g IV every 24 h",
+       "drug": "tzp",
+       "name": "Piperacillin-tazobactam",
+       "dose": "4.5 g IV every 6 h",
        "days": 7
       }
      ],
+     "why": "Sick patients need an ESBL-active drug on day one. Carbapenems are kept for the sickest.",
      "alt": {
-      "label": "Severe beta-lactam allergy",
+      "label": "Septic shock or known ESBL",
       "rx": [
        {
-        "drug": "amk",
-        "name": "Amikacin",
-        "dose": "15 mg/kg IV once daily (check kidneys)",
+        "drug": "mem",
+        "name": "Meropenem",
+        "dose": "1 g IV every 8 h",
         "days": 7
        }
       ]
      },
-     "note": "No fluoroquinolones in pregnancy."
+     "alt2": {
+      "label": "Once daily option",
+      "rx": [
+       {
+        "drug": "etp",
+        "name": "Ertapenem",
+        "dose": "1 g IV every 24 h",
+        "days": 7
+       }
+      ]
+     },
+     "note": "Minimum 7 days; 7–14 days if complicated. No fluoroquinolones in pregnancy.",
+     "cite": "ICMR 2019, Table 9.2, p. 89"
     }
    },
-   "source": "WHO AWaRe Antibiotic Book 2022; ICMR Treatment Guidelines for Antimicrobial Use 2022",
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019; WHO AWaRe Antibiotic Book 2022",
    "reviewed": false,
-   "todo": "Total duration (7 vs 10–14 days) by drug chosen"
+   "todo": "Whether amikacin day care or oral options suit mild pyelonephritis locally"
   },
   {
    "id": "cellulitis",
    "name": "Cellulitis or abscess",
-   "short": "Drain abscesses; 5 days for cellulitis",
+   "short": "Drain abscesses; 5–7 days for cellulitis",
    "group": "community",
    "intro": "Spreading redness, warmth and pain of the skin.",
    "start": "q1",
    "nodes": {
     "q1": {
      "q": "Rapidly spreading, pain out of proportion, crackling skin, or shock?",
-     "yes": "refer",
+     "yes": "nf",
      "no": "q2"
     },
     "q2": {
@@ -574,16 +717,34 @@
     }
    },
    "outcomes": {
-    "refer": {
-     "kind": "refer",
-     "title": "Surgical emergency",
-     "line": "Possible necrotising fasciitis. Surgeon now; IV antibiotics per local protocol."
+    "nf": {
+     "kind": "treat",
+     "title": "Possible necrotising fasciitis",
+     "line": "Surgical emergency: debridement saves the limb and life. Antibiotics only support it.",
+     "rx": [
+      {
+       "drug": "tzp",
+       "name": "Piperacillin-tazobactam",
+       "dose": "4.5 g IV every 6 h",
+       "days": 14
+      },
+      {
+       "drug": "cli",
+       "name": "Clindamycin",
+       "dose": "600 mg IV every 8 h",
+       "days": 14
+      }
+     ],
+     "why": "It is often polymicrobial. Clindamycin also switches off strep toxin production.",
+     "note": "LRINEC score over 6 favours it. After fresh or salt water: ciprofloxacin plus doxycycline for Aeromonas or Vibrio.",
+     "cite": "ICMR 2019, Table 6.1, p. 56; Table 6.2, p. 57"
     },
     "drain": {
      "kind": "none",
      "title": "Drain it; no antibiotic",
-     "line": "Incision and drainage is the treatment for a simple abscess.",
-     "safety": "Return if redness spreads or fever starts."
+     "line": "ICMR lists simple abscesses as a reason to stop antibiotics.",
+     "safety": "Return if redness spreads or fever starts.",
+     "cite": "ICMR 2019, Ch. 1, p. 3"
     },
     "treat": {
      "kind": "treat",
@@ -597,27 +758,40 @@
        "days": 5
       }
      ],
+     "why": "Strep and Staph aureus cause it. A first-generation cephalosporin covers both, narrowly.",
      "alt": {
+      "label": "Needs IV",
+      "rx": [
+       {
+        "drug": "cfz",
+        "name": "Cefazolin",
+        "dose": "1–2 g IV every 8 h",
+        "days": 5
+       }
+      ]
+     },
+     "alt2": {
       "label": "Penicillin allergy",
       "rx": [
        {
         "drug": "cli",
         "name": "Clindamycin",
-        "dose": "300 mg orally every 8 h",
+        "dose": "300 mg orally every 6 h",
         "days": 5
        }
       ]
      },
-     "note": "Cloxacillin 500 mg every 6 h is an equal choice. Extend only if not improving."
+     "note": "ICMR: 5–7 days; amoxicillin-clavulanate is an option. In diabetics, think of mixed infection.",
+     "cite": "ICMR 2019, Table 6.1, p. 56"
     }
    },
-   "source": "WHO AWaRe Antibiotic Book 2022",
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019; WHO AWaRe Antibiotic Book 2022",
    "reviewed": false
   },
   {
    "id": "dental",
    "name": "Tooth infection",
-   "short": "Drainage first; 3 days if spreading",
+   "short": "Drainage first; antibiotic only if spreading",
    "group": "community",
    "intro": "Toothache with gum swelling.",
    "start": "q1",
@@ -637,7 +811,8 @@
     "refer": {
      "kind": "refer",
      "title": "Emergency review",
-     "line": "Possible Ludwig's angina. Airway risk: hospital now."
+     "line": "Possible Ludwig's angina. Airway risk: hospital now. ICMR: clindamycin or amoxicillin-clavulanate IV.",
+     "cite": "ICMR 2019, Table 6.4, p. 58"
     },
     "none": {
      "kind": "none",
@@ -651,51 +826,70 @@
      "line": "Always with drainage or extraction.",
      "rx": [
       {
-       "drug": "amox",
-       "name": "Amoxicillin",
-       "dose": "500 mg orally every 8 h",
-       "days": 3
+       "drug": "amc",
+       "name": "Amoxicillin-clavulanate",
+       "dose": "625 mg orally every 8 h",
+       "days": 5
       }
      ],
+     "why": "Mouth streptococci and anaerobes cause it. Clavulanate covers anaerobes that make beta-lactamase.",
      "alt": {
       "label": "Penicillin allergy",
       "rx": [
        {
-        "drug": "mtz",
-        "name": "Metronidazole",
-        "dose": "400 mg orally every 8 h",
+        "drug": "cli",
+        "name": "Clindamycin",
+        "dose": "300 mg orally every 6 h",
+        "days": 5
+       }
+      ]
+     },
+     "compare": {
+      "src": "WHO AWaRe Antibiotic Book 2022",
+      "line": "WHO lists amoxicillin alone for 3 days when drainage is done.",
+      "rx": [
+       {
+        "drug": "amox",
+        "name": "Amoxicillin",
+        "dose": "500 mg orally every 8 h",
         "days": 3
        }
       ]
-     }
+     },
+     "cite": "ICMR 2019, Table 6.4 (odontogenic), p. 58"
     }
    },
-   "source": "WHO AWaRe Antibiotic Book 2022",
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019; WHO AWaRe Antibiotic Book 2022",
    "reviewed": false,
-   "todo": "Penicillin-allergy alternative for dental infection"
+   "todo": "Duration for odontogenic infection (ICMR table gives none)"
   },
   {
    "id": "fever",
    "name": "Fever without a clear source",
-   "short": "Test first: dengue, malaria, typhoid, scrub",
-   "group": "community",
-   "intro": "Most short fevers in India are viral, dengue or malaria. Antibiotics do not treat them.",
+   "short": "Most need no antibiotic; test by the day of fever",
+   "group": "fever",
+   "intro": "ICMR: most acute fevers without a clear source need no antibiotic.",
    "start": "q1",
    "nodes": {
     "q1": {
-     "q": "Shock, confusion, bleeding or breathless?",
+     "q": "Confusion, systolic BP below 90, or breathing rate over 24?",
      "yes": "sepsis",
      "no": "q2"
     },
     "q2": {
-     "q": "Fever under 7 days with body ache, headache, rash or low platelets?",
-     "yes": "viral",
+     "q": "Malaria test (smear or RDT) positive?",
+     "yes": "malaria",
      "no": "q3"
     },
     "q3": {
-     "q": "Fever over 5 days, abdominal pain, malaria test negative, typhoid likely?",
+     "q": "An eschar, or flood or sewage exposure with red eyes, calf pain or jaundice?",
+     "yes": "tropical",
+     "no": "q4"
+    },
+    "q4": {
+     "q": "Fever over 5 days with abdominal symptoms or a large spleen, typhoid suspected?",
      "yes": "typhoid",
-     "no": "test"
+     "no": "viral"
     }
    },
    "outcomes": {
@@ -705,51 +899,442 @@
      "line": "Use the sepsis pathway now.",
      "link": "sepsis"
     },
-    "viral": {
-     "kind": "none",
-     "title": "No antibiotic: test for dengue and malaria",
-     "line": "Paracetamol and fluids. Avoid ibuprofen and aspirin in dengue.",
-     "script": "fever",
-     "safety": "Return if vomiting, bleeding, belly pain or drowsy."
+    "malaria": {
+     "kind": "refer",
+     "title": "Treat the malaria",
+     "line": "Use the malaria pathway for the species and severity.",
+     "link": "malaria"
     },
-    "test": {
-     "kind": "none",
-     "title": "Test before treating",
-     "line": "Malaria test, blood count, blood culture; scrub typhus where common. Treat the diagnosis."
+    "tropical": {
+     "kind": "refer",
+     "title": "Scrub typhus or leptospirosis",
+     "line": "Both respond to doxycycline. Use the scrub typhus pathway.",
+     "link": "scrub"
     },
     "typhoid": {
-     "kind": "treat",
+     "kind": "refer",
      "title": "Enteric fever likely",
-     "line": "Blood culture first. Widal is unreliable. Most Indian isolates resist ciprofloxacin.",
+     "line": "Blood culture first, then the typhoid pathway.",
+     "link": "typhoid"
+    },
+    "viral": {
+     "kind": "none",
+     "title": "No antibiotic yet: test by the day",
+     "line": "Days 1–2: no tests or antibiotics. Days 3–4: blood count and malaria test. Over 5 days: blood cultures, dengue, scrub, leptospira.",
+     "script": "fever",
+     "safety": "Return if vomiting, bleeding, belly pain or drowsy.",
+     "note": "ICMR: empirical doxycycline is an option if malaria and dengue tests are negative. No steroids. No platelet transfusion unless under 10,000 or bleeding.",
+     "cite": "ICMR 2019, 2.1.7 and protocol, p. 8–9"
+    }
+   },
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019",
+   "reviewed": false
+  },
+  {
+   "id": "malaria",
+   "name": "Malaria (test positive)",
+   "short": "Vivax: chloroquine plus primaquine; falciparum: ACT",
+   "group": "fever",
+   "intro": "Treat only after a positive smear or rapid test.",
+   "start": "q1",
+   "nodes": {
+    "q1": {
+     "q": "Prostration, drowsy, fits, breathless, jaundice, dark or little urine, bleeding or shock?",
+     "yes": "severe",
+     "no": "q2"
+    },
+    "q2": {
+     "q": "Falciparum, mixed, or species not known?",
+     "yes": "pf",
+     "no": "pv"
+    }
+   },
+   "outcomes": {
+    "severe": {
+     "kind": "treat",
+     "title": "Severe malaria",
+     "line": "IV artesunate for at least 24 hours, then a full 3-day ACT.",
+     "rx": [
+      {
+       "drug": null,
+       "name": "Artesunate",
+       "dose": "2.4 mg/kg IV at 0, 12 and 24 h, then every 24 h",
+       "days": 1
+      }
+     ],
+     "why": "Artesunate clears parasites fastest and cuts deaths compared with quinine.",
+     "note": "If artesunate is unavailable, use IM artemether. Check glucose often. Children under 20 kg need 3 mg/kg.",
+     "cite": "ICMR 2019, 2.2.6, p. 16"
+    },
+    "pf": {
+     "kind": "treat",
+     "title": "Uncomplicated falciparum",
+     "line": "Outside the North-East: artesunate plus SP. In the North-East: artemether-lumefantrine.",
+     "rx": [
+      {
+       "drug": null,
+       "name": "Artesunate",
+       "dose": "4 mg/kg orally daily",
+       "days": 3
+      },
+      {
+       "drug": null,
+       "name": "Sulfadoxine-pyrimethamine",
+       "dose": "25 / 1.25 mg/kg orally once, day 1",
+       "days": 1
+      },
+      {
+       "drug": null,
+       "name": "Primaquine",
+       "dose": "Single dose on day 2 (gametocytes)",
+       "days": 1
+      }
+     ],
+     "why": "Two drugs with different targets protect artemisinin from resistance. Never give it alone.",
+     "alt": {
+      "label": "North-Eastern states",
+      "rx": [
+       {
+        "drug": null,
+        "name": "Artemether-lumefantrine",
+        "dose": "80/480 mg orally every 12 h (35 kg and over)",
+        "days": 3
+       }
+      ]
+     },
+     "note": "Mixed infections: full ACT plus 14 days of primaquine. Primaquine is not for pregnancy or infants.",
+     "cite": "ICMR 2019, Table 2.1, p. 10; 2.2.2, p. 14"
+    },
+    "pv": {
+     "kind": "treat",
+     "title": "Vivax malaria",
+     "line": "Chloroquine clears the blood; primaquine kills the liver stage that relapses.",
+     "rx": [
+      {
+       "drug": null,
+       "name": "Chloroquine",
+       "dose": "10 mg/kg day 1, 10 mg/kg day 2, 5 mg/kg day 3",
+       "days": 3
+      },
+      {
+       "drug": null,
+       "name": "Primaquine",
+       "dose": "0.25 mg/kg orally daily (check G6PD first)",
+       "days": 14
+      }
+     ],
+     "why": "Vivax hides as hypnozoites in the liver. Without primaquine it comes back weeks later.",
+     "note": "G6PD deficient: primaquine 0.75 mg/kg weekly for 8 weeks under supervision. Not in pregnancy.",
+     "cite": "ICMR 2019, Table 2.1, p. 10; 2.2.4, p. 14–15"
+    }
+   },
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019; WHO Guidelines for malaria",
+   "reviewed": false,
+   "todo": "Single-dose primaquine for falciparum: ICMR text says 0.25 mg/kg, Table 2.2 says 0.75 mg/kg; confirm with current NVBDCP"
+  },
+  {
+   "id": "typhoid",
+   "name": "Enteric fever (typhoid)",
+   "short": "Azithromycin or ceftriaxone; not ciprofloxacin",
+   "group": "fever",
+   "intro": "Continuous fever, abdominal symptoms and a large spleen. Widal is unreliable.",
+   "start": "q1",
+   "nodes": {
+    "q1": {
+     "q": "Vomiting, too sick for tablets, gut bleeding, perforation signs or confusion?",
+     "yes": "iv",
+     "no": "oral"
+    }
+   },
+   "outcomes": {
+    "oral": {
+     "kind": "treat",
+     "title": "Treat with tablets",
+     "line": "Blood culture first. Change to the culture report.",
      "rx": [
       {
        "drug": "azm",
        "name": "Azithromycin",
-       "dose": "500 mg–1 g orally every 24 h",
+       "dose": "20 mg/kg orally daily (up to 1 g)",
+       "days": 10
+      }
+     ],
+     "why": "Salmonella lives inside cells. Azithromycin gets in; up to 69% of Typhi resist quinolones.",
+     "alt": {
+      "label": "If sensitive on culture",
+      "rx": [
+       {
+        "drug": "sxt",
+        "name": "Cotrimoxazole",
+        "dose": "960 mg (1 DS tablet) orally every 12 h",
+        "days": 14
+       }
+      ]
+     },
+     "note": "Fever can take 5–7 days to settle even on the right drug. That is not failure.",
+     "cite": "ICMR 2019, Table 2.1 and 2.2, p. 9–11; resistance p. 7"
+    },
+    "iv": {
+     "kind": "treat",
+     "title": "Admit and give IV",
+     "line": "Surgical review if abdominal pain worsens.",
+     "rx": [
+      {
+       "drug": "cro",
+       "name": "Ceftriaxone",
+       "dose": "2 g IV every 24 h",
+       "days": 14
+      }
+     ],
+     "why": "Ceftriaxone works reliably, but fever settles more slowly than with azithromycin.",
+     "note": "Treat for 10–14 days in total. Switch to oral once eating, guided by culture.",
+     "cite": "ICMR 2019, Table 2.1, p. 9"
+    }
+   },
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019",
+   "reviewed": false,
+   "todo": "Azithromycin course length (ICMR says 10–14 days for enteric fever overall)"
+  },
+  {
+   "id": "scrub",
+   "name": "Scrub typhus and leptospirosis",
+   "short": "Doxycycline for 7 days",
+   "group": "fever",
+   "intro": "Look for an eschar in the armpit, groin and waist. Ask about flood water.",
+   "start": "q1",
+   "nodes": {
+    "q1": {
+     "q": "Breathless, low oxygen, confusion, kidney failure or shock?",
+     "yes": "severe",
+     "no": "q2"
+    },
+    "q2": {
+     "q": "Pregnant?",
+     "yes": "preg",
+     "no": "treat"
+    }
+   },
+   "outcomes": {
+    "treat": {
+     "kind": "treat",
+     "title": "Treat for both",
+     "line": "Fever usually settles within 48 hours. If not, rethink the diagnosis.",
+     "rx": [
+      {
+       "drug": "dox",
+       "name": "Doxycycline",
+       "dose": "100 mg orally every 12 h",
        "days": 7
       }
      ],
+     "why": "Orientia and Rickettsia live inside cells; beta-lactams cannot reach them. Doxycycline can.",
+     "note": "Never treat scrub typhus with rifampicin alone in India: it breeds TB resistance.",
+     "cite": "ICMR 2019, Table 2.7, p. 27; Table 2.1, p. 10"
+    },
+    "severe": {
+     "kind": "treat",
+     "title": "Severe illness, admit",
+     "line": "IV doxycycline. Add penicillin or ceftriaxone if leptospirosis is likely.",
+     "rx": [
+      {
+       "drug": "dox",
+       "name": "Doxycycline",
+       "dose": "100 mg IV every 12 h",
+       "days": 7
+      },
+      {
+       "drug": "cro",
+       "name": "Ceftriaxone",
+       "dose": "2 g IV every 24 h",
+       "days": 7
+      }
+     ],
+     "why": "Doxycycline covers both; ceftriaxone adds strong leptospira cover in the sickest.",
      "alt": {
-      "label": "Severe or cannot take tablets",
+      "label": "Leptospirosis, ICMR first choice",
       "rx": [
        {
-        "drug": "cro",
-        "name": "Ceftriaxone",
-        "dose": "2 g IV every 24 h",
-        "days": 10
+        "drug": "pen",
+        "name": "Penicillin G",
+        "dose": "2 million units IV every 4 h",
+        "days": 7
        }
       ]
-     }
+     },
+     "cite": "ICMR 2019, Table 2.1, p. 10; Table 2.2, p. 11"
+    },
+    "preg": {
+     "kind": "treat",
+     "title": "Pregnant",
+     "line": "Avoid doxycycline.",
+     "rx": [
+      {
+       "drug": "azm",
+       "name": "Azithromycin",
+       "dose": "500 mg orally every 24 h",
+       "days": 5
+      }
+     ],
+     "why": "Azithromycin also enters cells and is safe in pregnancy.",
+     "cite": "ICMR 2019, Table 2.7, p. 27"
     }
    },
-   "source": "ICMR Treatment Guidelines for Antimicrobial Use 2022; WHO AWaRe Antibiotic Book 2022",
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019; DHR-ICMR rickettsial guidelines 2015",
    "reviewed": false,
-   "todo": "Azithromycin dose and ceftriaxone duration for enteric fever"
+   "todo": "Azithromycin dose and duration in pregnancy (not stated in ICMR 2019)"
+  },
+  {
+   "id": "asb",
+   "name": "Positive urine culture, no symptoms",
+   "short": "Usually do not treat",
+   "group": "hospital",
+   "intro": "Bacteria in urine without symptoms is common, especially in the elderly and with catheters.",
+   "start": "q1",
+   "nodes": {
+    "q1": {
+     "q": "Pregnant, or about to have urological surgery or a urinary implant?",
+     "yes": "treat",
+     "no": "q2"
+    },
+    "q2": {
+     "q": "Fever, flank pain or new confusion with no other cause?",
+     "yes": "upper",
+     "no": "none"
+    }
+   },
+   "outcomes": {
+    "treat": {
+     "kind": "treat",
+     "title": "Treat this one",
+     "line": "ICMR: pregnancy and urological surgery are the only exceptions.",
+     "rx": [
+      {
+       "drug": null,
+       "name": "Choose by the sensitivity report",
+       "dose": "Safe in pregnancy, narrowest active drug",
+       "days": 5
+      }
+     ],
+     "why": "In pregnancy, untreated bacteriuria can become pyelonephritis and preterm labour.",
+     "cite": "ICMR 2019, Table 10.12, p. 122"
+    },
+    "upper": {
+     "kind": "refer",
+     "title": "Look for a real infection",
+     "line": "Examine, repeat cultures, and use the pyelonephritis or sepsis pathway.",
+     "link": "pyelo"
+    },
+    "none": {
+     "kind": "none",
+     "title": "Do not treat",
+     "line": "Treating causes resistance and C. difficile with no benefit. Remove the catheter if possible.",
+     "script": "asb",
+     "cite": "ICMR 2019, Ch. 1, p. 3"
+    }
+   },
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019; IDSA Asymptomatic Bacteriuria Guideline 2019",
+   "reviewed": false,
+   "todo": "Duration and drug choice for ASB in pregnancy"
+  },
+  {
+   "id": "cauti",
+   "name": "Catheter urine infection",
+   "short": "Change the catheter; 7 days",
+   "group": "hospital",
+   "intro": "Only treat a catheter patient with symptoms: fever, flank pain, rigors or new confusion.",
+   "start": "q1",
+   "nodes": {
+    "q1": {
+     "q": "Fever, flank pain, rigors, delirium or low BP, with no other source?",
+     "yes": "q2",
+     "no": "none"
+    },
+    "q2": {
+     "q": "Severely ill, or upper urinary symptoms?",
+     "yes": "severe",
+     "no": "mild"
+    }
+   },
+   "outcomes": {
+    "none": {
+     "kind": "none",
+     "title": "Do not treat",
+     "line": "A positive culture or cloudy urine in a catheter is colonisation. Remove the catheter if not needed.",
+     "script": "asb",
+     "cite": "ICMR 2019, Table 10.12, p. 122"
+    },
+    "mild": {
+     "kind": "treat",
+     "title": "Catheter UTI, not severely ill",
+     "line": "Replace the catheter, then culture from the new one.",
+     "rx": [
+      {
+       "drug": "nit",
+       "name": "Nitrofurantoin",
+       "dose": "100 mg orally every 12 h",
+       "days": 7
+      }
+     ],
+     "why": "Bacteria live in the biofilm on the old catheter. Antibiotics cannot clear it.",
+     "alt": {
+      "label": "Single-dose option",
+      "rx": [
+       {
+        "drug": null,
+        "name": "Fosfomycin",
+        "dose": "3 g orally once",
+        "days": 1
+       }
+      ]
+     },
+     "cite": "ICMR 2019, Table 10.12, p. 122; duration Ch. 1, p. 3"
+    },
+    "severe": {
+     "kind": "treat",
+     "title": "Severely ill",
+     "line": "Blood and urine cultures first. De-escalate at 48–72 hours.",
+     "rx": [
+      {
+       "drug": "tzp",
+       "name": "Piperacillin-tazobactam",
+       "dose": "4.5 g IV every 6 h",
+       "days": 7
+      }
+     ],
+     "why": "Hospital urine bugs are often ESBL producers. Start broad, then narrow by culture.",
+     "alt": {
+      "label": "Sepsis or septic shock",
+      "rx": [
+       {
+        "drug": "mem",
+        "name": "Meropenem",
+        "dose": "1 g IV every 8 h",
+        "days": 7
+       }
+      ]
+     },
+     "alt2": {
+      "label": "Once daily",
+      "rx": [
+       {
+        "drug": "etp",
+        "name": "Ertapenem",
+        "dose": "1 g IV every 24 h",
+        "days": 7
+       }
+      ]
+     },
+     "note": "Candida in catheter urine is nearly always colonisation. Do not give fluconazole for it alone.",
+     "cite": "ICMR 2019, Table 10.12, p. 122"
+    }
+   },
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019",
+   "reviewed": false
   },
   {
    "id": "sepsis",
    "name": "Sepsis",
-   "short": "Antibiotics within 1 hour, after cultures",
+   "short": "Cultures, then antibiotics within 1 hour",
    "group": "hospital",
    "intro": "Infection with organ dysfunction. Every hour of delay raises death risk.",
    "start": "q1",
@@ -760,9 +1345,14 @@
      "no": "look"
     },
     "q2": {
-     "q": "Hospital-acquired, recent broad antibiotics, or known resistant carriage?",
-     "yes": "mdr",
-     "no": "cap"
+     "q": "Is the source clear (lung, urine, abdomen, skin)?",
+     "yes": "source",
+     "no": "q3"
+    },
+    "q3": {
+     "q": "Fever with thrombocytopenia in the monsoon, or an eschar?",
+     "yes": "tropical",
+     "no": "unknown"
     }
    },
    "outcomes": {
@@ -771,65 +1361,590 @@
      "title": "Not sepsis by these criteria",
      "line": "Find the source and use that syndrome's pathway. Re-check vitals."
     },
-    "cap": {
+    "source": {
+     "kind": "refer",
+     "title": "Treat the source",
+     "line": "Use the pathway for that site. Two blood cultures and the first dose within 1 hour."
+    },
+    "tropical": {
      "kind": "treat",
-     "title": "Community sepsis",
-     "line": "Two blood cultures, then the first dose within 1 hour. Review at 48–72 hours.",
+     "title": "Sepsis, tropical cause possible",
+     "line": "Add doxycycline for scrub typhus and leptospirosis.",
+     "rx": [
+      {
+       "drug": "mem",
+       "name": "Meropenem",
+       "dose": "1 g IV every 8 h",
+       "days": 7
+      },
+      {
+       "drug": "dox",
+       "name": "Doxycycline",
+       "dose": "100 mg IV every 12 h",
+       "days": 7
+      }
+     ],
+     "why": "In India, scrub typhus and leptospirosis cause sepsis that beta-lactams alone miss.",
+     "cite": "ICMR 2019, Table 3.1, p. 32"
+    },
+    "unknown": {
+     "kind": "treat",
+     "title": "Sepsis, source unclear",
+     "line": "Two blood cultures first. Review daily and de-escalate when cultures return.",
+     "rx": [
+      {
+       "drug": "mem",
+       "name": "Meropenem",
+       "dose": "1 g IV every 8 h",
+       "days": 7
+      }
+     ],
+     "why": "With up to 75% ESBL in India, ICMR starts with a carbapenem when the source is unknown.",
+     "alt": {
+      "label": "Septic shock: add a second class",
+      "rx": [
+       {
+        "drug": "amk",
+        "name": "Amikacin",
+        "dose": "15 mg/kg IV every 24 h",
+        "days": 3
+       }
+      ]
+     },
+     "note": "ICMR: avoid piperacillin-tazobactam in shock until ESBL bacteraemia is excluded (MERINO). Add vancomycin only for MRSA risk; an echinocandin for Candida risk. 7–10 days is enough for most.",
+     "compare": {
+      "src": "Surviving Sepsis Campaign 2021",
+      "line": "Surviving Sepsis allows ceftriaxone for community sepsis where ESBL is low. Check your antibiogram before choosing.",
+      "rx": [
+       {
+        "drug": "cro",
+        "name": "Ceftriaxone",
+        "dose": "2 g IV every 24 h",
+        "days": 7
+       }
+      ]
+     },
+     "cite": "ICMR 2019, Table 3.1 and 3.2, p. 32–33"
+    }
+   },
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019; Surviving Sepsis Campaign 2021",
+   "reviewed": false,
+   "todo": "Empiric regimen must follow the local antibiogram"
+  },
+  {
+   "id": "iai",
+   "name": "Abdominal infection",
+   "short": "Source control first; 4–7 days",
+   "group": "hospital",
+   "intro": "Appendicitis, perforation, cholangitis, abscess. The drain or operation matters most.",
+   "start": "q1",
+   "nodes": {
+    "q1": {
+     "q": "Started after more than 48 hours in hospital, or after recent surgery?",
+     "yes": "hai",
+     "no": "q2"
+    },
+    "q2": {
+     "q": "Shock, organ failure, or diffuse peritonitis?",
+     "yes": "severe",
+     "no": "q3"
+    },
+    "q3": {
+     "q": "Liver abscess?",
+     "yes": "liver",
+     "no": "mild"
+    }
+   },
+   "outcomes": {
+    "mild": {
+     "kind": "treat",
+     "title": "Community, mild to moderate",
+     "line": "Cholangitis and cholecystitis are treated the same way.",
+     "rx": [
+      {
+       "drug": null,
+       "name": "Cefoperazone-sulbactam",
+       "dose": "3 g IV every 12 h",
+       "days": 5
+      }
+     ],
+     "why": "Gut bacteria plus anaerobes. A beta-lactamase inhibitor covers both, so no metronidazole is needed.",
+     "alt": {
+      "label": "Alternative",
+      "rx": [
+       {
+        "drug": "tzp",
+        "name": "Piperacillin-tazobactam",
+        "dose": "4.5 g IV every 6 h",
+        "days": 5
+       }
+      ]
+     },
+     "note": "Do not add metronidazole to a BL-BLI or carbapenem: that is double anaerobic cover.",
+     "compare": {
+      "src": "WHO AWaRe Antibiotic Book 2022",
+      "line": "WHO lists ceftriaxone plus metronidazole, or amoxicillin-clavulanate, for mild community infection.",
+      "rx": [
+       {
+        "drug": "cro",
+        "name": "Ceftriaxone",
+        "dose": "2 g IV every 24 h",
+        "days": 5
+       },
+       {
+        "drug": "mtz",
+        "name": "Metronidazole",
+        "dose": "500 mg IV every 8 h",
+        "days": 5
+       }
+      ]
+     },
+     "cite": "ICMR 2019, Table 5.1, p. 48; duration Ch. 1, p. 3"
+    },
+    "severe": {
+     "kind": "treat",
+     "title": "Community, severe",
+     "line": "Source control within hours.",
+     "rx": [
+      {
+       "drug": "mem",
+       "name": "Meropenem",
+       "dose": "1 g IV every 8 h",
+       "days": 5
+      }
+     ],
+     "why": "In the sickest, missing an ESBL organism on day one costs lives.",
+     "cite": "ICMR 2019, Table 5.1, p. 48"
+    },
+    "hai": {
+     "kind": "treat",
+     "title": "Hospital-acquired",
+     "line": "Send intra-operative cultures. Stop vancomycin if no Enterococcus or MRSA grows.",
+     "rx": [
+      {
+       "drug": "mem",
+       "name": "Meropenem",
+       "dose": "1 g IV every 8 h",
+       "days": 7
+      },
+      {
+       "drug": "van",
+       "name": "Vancomycin",
+       "dose": "15 mg/kg IV every 12 h (levels)",
+       "days": 7
+      }
+     ],
+     "why": "Hospital gut flora adds Enterococcus and resistant Gram negatives.",
+     "note": "Colistin or tigecycline only for proven carbapenem resistance. Antifungal only with Candida risk factors.",
+     "cite": "ICMR 2019, Table 5.1, p. 48"
+    },
+    "liver": {
+     "kind": "treat",
+     "title": "Liver abscess",
+     "line": "Send amoebic serology. Drain if large or not settling.",
+     "rx": [
+      {
+       "drug": null,
+       "name": "Cefoperazone-sulbactam",
+       "dose": "3 g IV every 12 h",
+       "days": 14
+      },
+      {
+       "drug": "mtz",
+       "name": "Metronidazole",
+       "dose": "500 mg IV every 8 h",
+       "days": 14
+      }
+     ],
+     "why": "Here metronidazole is for amoebae, not anaerobes, so it is not double cover.",
+     "cite": "ICMR 2019, Table 5.1, p. 48–49"
+    }
+   },
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019; WHO AWaRe Antibiotic Book 2022",
+   "reviewed": false,
+   "todo": "Liver abscess duration (ICMR table gives none)"
+  },
+  {
+   "id": "sbp",
+   "name": "Infected ascites (SBP)",
+   "short": "Tap before the first dose",
+   "group": "hospital",
+   "intro": "Any cirrhotic admitted with fever, pain, confusion or kidney injury needs a diagnostic tap.",
+   "start": "q1",
+   "nodes": {
+    "q1": {
+     "q": "Ascitic neutrophils over 250 per mm³?",
+     "yes": "q2",
+     "no": "none"
+    },
+    "q2": {
+     "q": "Recent hospital stay, prior antibiotics, or known resistant bacteria?",
+     "yes": "mdr",
+     "no": "treat"
+    }
+   },
+   "outcomes": {
+    "none": {
+     "kind": "none",
+     "title": "Not SBP",
+     "line": "Look for another source of fever."
+    },
+    "treat": {
+     "kind": "treat",
+     "title": "SBP",
+     "line": "Put 10 mL of ascites into a blood culture bottle at the bedside.",
+     "rx": [
+      {
+       "drug": "tzp",
+       "name": "Piperacillin-tazobactam",
+       "dose": "4.5 g IV every 6 h",
+       "days": 5
+      }
+     ],
+     "why": "Gut E. coli and Klebsiella leak into the ascites. Community ESBL is over 10%, so ICMR skips ceftriaxone.",
+     "alt": {
+      "label": "Alternative",
+      "rx": [
+       {
+        "drug": null,
+        "name": "Cefoperazone-sulbactam",
+        "dose": "3 g IV every 12 h",
+        "days": 5
+       }
+      ]
+     },
+     "note": "Bedside inoculation raises culture yield from 65% to 90%. Quinolone prophylaxis is unlikely to work in India.",
+     "cite": "ICMR 2019, 5.2 and Table 5.2, p. 49–50"
+    },
+    "mdr": {
+     "kind": "treat",
+     "title": "SBP with resistance risk",
+     "line": "Tailor to the culture.",
+     "rx": [
+      {
+       "drug": "mem",
+       "name": "Meropenem",
+       "dose": "1 g IV every 8 h",
+       "days": 5
+      }
+     ],
+     "why": "Repeated admissions and antibiotics select multidrug-resistant gut flora.",
+     "cite": "ICMR 2019, Table 5.2, p. 50"
+    }
+   },
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019",
+   "reviewed": false,
+   "todo": "SBP duration (ICMR does not state one)"
+  },
+  {
+   "id": "meningitis",
+   "name": "Bacterial meningitis",
+   "short": "Ceftriaxone plus vancomycin, now",
+   "group": "hospital",
+   "intro": "Fever, headache, neck stiffness or confusion. Do not delay the first dose for a scan.",
+   "start": "q1",
+   "nodes": {
+    "q1": {
+     "q": "Over 50, alcohol use, or weak cell immunity (steroids, transplant, HIV)?",
+     "yes": "older",
+     "no": "adult"
+    }
+   },
+   "outcomes": {
+    "adult": {
+     "kind": "treat",
+     "title": "Adult under 50",
+     "line": "Blood culture, then antibiotics. LP when safe.",
      "rx": [
       {
        "drug": "cro",
        "name": "Ceftriaxone",
-       "dose": "2 g IV every 24 h",
-       "days": 7
+       "dose": "2 g IV every 12 h",
+       "days": 10
+      },
+      {
+       "drug": "van",
+       "name": "Vancomycin",
+       "dose": "15–20 mg/kg IV every 8–12 h (levels)",
+       "days": 10
+      },
+      {
+       "drug": null,
+       "name": "Dexamethasone",
+       "dose": "10 mg IV every 6 h, first dose with or before antibiotics",
+       "days": 4
       }
      ],
-     "note": "Add cover for the likely source. Control the source: drain, remove lines. Stop or narrow when cultures return."
+     "why": "Vancomycin is there for penicillin-resistant pneumococcus. Stop it if the isolate is sensitive.",
+     "note": "Meningitis needs double doses: ceftriaxone every 12 h, not 24 h, to cross the blood-brain barrier.",
+     "cite": "ICMR 2019, Table 8.3, p. 80; doses Table 8.6, p. 83"
     },
-    "mdr": {
+    "older": {
      "kind": "treat",
-     "title": "Hospital or resistant-risk sepsis",
-     "line": "Choose by your local antibiogram. De-escalate at 48–72 hours.",
+     "title": "Over 50 or immunocompromised",
+     "line": "Add ampicillin for Listeria.",
+     "rx": [
+      {
+       "drug": "amp",
+       "name": "Ampicillin",
+       "dose": "2 g IV every 4 h",
+       "days": 21
+      },
+      {
+       "drug": "cro",
+       "name": "Ceftriaxone",
+       "dose": "2 g IV every 12 h",
+       "days": 10
+      },
+      {
+       "drug": "van",
+       "name": "Vancomycin",
+       "dose": "15–20 mg/kg IV every 8–12 h (levels)",
+       "days": 10
+      }
+     ],
+     "why": "Listeria is naturally resistant to all cephalosporins. Only ampicillin covers it here.",
+     "note": "Narrow once the organism is known. Listeria needs about 21 days.",
+     "cite": "ICMR 2019, Table 8.3, p. 80"
+    }
+   },
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019",
+   "reviewed": false,
+   "todo": "Durations by organism (pneumococcus 10–14, meningococcus 7, Listeria 21) taken from IDSA, not ICMR"
+  },
+  {
+   "id": "hap",
+   "name": "Hospital or ventilator pneumonia",
+   "short": "8 days; narrow by culture",
+   "group": "hospital",
+   "intro": "New lung shadow after 48 hours in hospital, with fever, secretions or falling oxygen.",
+   "start": "q1",
+   "nodes": {
+    "q1": {
+     "q": "Early onset, with little prior antibiotic exposure?",
+     "yes": "early",
+     "no": "late"
+    }
+   },
+   "outcomes": {
+    "early": {
+     "kind": "treat",
+     "title": "Early, low resistance risk",
+     "line": "Send tracheal or sputum culture first.",
+     "rx": [
+      {
+       "drug": null,
+       "name": "Cefoperazone-sulbactam",
+       "dose": "3 g IV every 12 h",
+       "days": 8
+      }
+     ],
+     "why": "Early hospital pneumonia is still mostly the patient's own, less resistant bacteria.",
+     "alt": {
+      "label": "Alternative",
+      "rx": [
+       {
+        "drug": "tzp",
+        "name": "Piperacillin-tazobactam",
+        "dose": "4.5 g IV every 6 h",
+        "days": 8
+       }
+      ]
+     },
+     "note": "Amikacin can be added. Cover MRSA only if your unit's rate is over 10–20%.",
+     "cite": "ICMR 2019, Table 10.8, p. 112; duration Ch. 1, p. 4"
+    },
+    "late": {
+     "kind": "treat",
+     "title": "Late, or prior antibiotics",
+     "line": "Narrow on the culture. Stop extra agents at 48–72 hours.",
+     "rx": [
+      {
+       "drug": "mem",
+       "name": "Meropenem",
+       "dose": "1 g IV every 8 h",
+       "days": 8
+      },
+      {
+       "drug": "amk",
+       "name": "Amikacin",
+       "dose": "15 mg/kg IV every 24 h",
+       "days": 5
+      }
+     ],
+     "why": "Acinetobacter, Klebsiella and Pseudomonas dominate after days of ICU care.",
+     "alt": {
+      "label": "MRSA likely",
+      "rx": [
+       {
+        "drug": "lzd",
+        "name": "Linezolid",
+        "dose": "600 mg IV every 12 h",
+        "days": 8
+       }
+      ]
+     },
+     "note": "Colistin or polymyxin B only where carbapenem resistance is over 20%, or proven. Levofloxacin can replace amikacin.",
+     "cite": "ICMR 2019, Table 10.8, p. 112"
+    }
+   },
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019",
+   "reviewed": false
+  },
+  {
+   "id": "fn",
+   "name": "Febrile neutropenia",
+   "short": "Within 1 hour; continue until counts recover",
+   "group": "hospital",
+   "intro": "Fever 38.3 °C, or 38 °C for an hour, with neutrophils under 500.",
+   "start": "q1",
+   "nodes": {
+    "q1": {
+     "q": "Septic shock, or failing first-line therapy?",
+     "yes": "shock",
+     "no": "first"
+    }
+   },
+   "outcomes": {
+    "first": {
+     "kind": "treat",
+     "title": "First line",
+     "line": "Two blood cultures, then the first dose within 1 hour.",
      "rx": [
       {
        "drug": "tzp",
        "name": "Piperacillin-tazobactam",
        "dose": "4.5 g IV every 6 h",
        "days": 7
+      },
+      {
+       "drug": "amk",
+       "name": "Amikacin",
+       "dose": "15 mg/kg IV every 24 h",
+       "days": 3
       }
      ],
+     "why": "Without neutrophils, Gram-negative sepsis kills within hours. Pseudomonas must be covered.",
+     "note": "Continue until afebrile for 2 days and neutrophils over 500. Stop vancomycin or teicoplanin at 3 days if cultures are negative.",
+     "cite": "ICMR 2019, Table 11.2, p. 129"
+    },
+    "shock": {
+     "kind": "treat",
+     "title": "Shock or second line",
+     "line": "Escalate, and look for fungus and line infection.",
+     "rx": [
+      {
+       "drug": "mem",
+       "name": "Meropenem",
+       "dose": "1 g IV every 8 h",
+       "days": 7
+      },
+      {
+       "drug": "tei",
+       "name": "Teicoplanin",
+       "dose": "400 mg IV every 12 h for 3 doses, then daily",
+       "days": 7
+      }
+     ],
+     "why": "Shock suggests resistant Gram negatives or a line-related Gram-positive infection.",
+     "note": "Third line: add colistin or polymyxin B, and caspofungin. De-escalation is safe even here.",
+     "cite": "ICMR 2019, Table 11.2, p. 129; Ch. 1, p. 3"
+    }
+   },
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019",
+   "reviewed": false,
+   "todo": "Amikacin duration in FN (ICMR does not state one)"
+  },
+  {
+   "id": "endocarditis",
+   "name": "Endocarditis (suspected)",
+   "short": "Three blood cultures before the first dose",
+   "group": "hospital",
+   "intro": "Fever with a new murmur, emboli or a prosthetic valve. Echo early.",
+   "start": "q1",
+   "nodes": {
+    "q1": {
+     "q": "Skin infection, IV drug use, a central line, or recent valve surgery?",
+     "yes": "staph",
+     "no": "native"
+    }
+   },
+   "outcomes": {
+    "native": {
+     "kind": "treat",
+     "title": "Native valve, awaiting cultures",
+     "line": "Three culture sets from separate sites, then start.",
+     "rx": [
+      {
+       "drug": "amp",
+       "name": "Ampicillin",
+       "dose": "2 g IV every 4 h",
+       "days": 28
+      },
+      {
+       "drug": "cro",
+       "name": "Ceftriaxone",
+       "dose": "2 g IV every 24 h",
+       "days": 28
+      },
+      {
+       "drug": "gen",
+       "name": "Gentamicin",
+       "dose": "1 mg/kg IV every 8 h (levels)",
+       "days": 14
+      }
+     ],
+     "why": "Viridans strep and Enterococcus cause most native-valve cases. The combination is synergistic.",
      "alt": {
-      "label": "Known ESBL carriage or shock in an ESBL-heavy unit",
+      "label": "ICMR preferred instead of ampicillin",
       "rx": [
        {
-        "drug": "mem",
-        "name": "Meropenem",
-        "dose": "1 g IV every 8 h",
-        "days": 7
+        "drug": null,
+        "name": "Ampicillin-sulbactam",
+        "dose": "3 g IV every 6 h",
+        "days": 28
        }
       ]
      },
-     "note": "Add vancomycin only for MRSA risk, a line infection or skin source."
+     "note": "Narrow as soon as the organism is known. Duration depends on the organism and the valve.",
+     "cite": "ICMR 2019, Table 13.3, p. 156"
+    },
+    "staph": {
+     "kind": "treat",
+     "title": "Staph aureus risk",
+     "line": "Cover MRSA until cultures return.",
+     "rx": [
+      {
+       "drug": "van",
+       "name": "Vancomycin",
+       "dose": "25 mg/kg loading, then 30 mg/kg per day in 2–3 doses (levels)",
+       "days": 28
+      }
+     ],
+     "why": "Lines and skin breaks let Staph aureus in, and MRSA is up to 30% in India.",
+     "note": "If MSSA grows, switch to cloxacillin or cefazolin: they kill MSSA faster than vancomycin.",
+     "cite": "ICMR 2019, Table 13.3, p. 156"
     }
    },
-   "source": "Surviving Sepsis Campaign 2021; ICMR Treatment Guidelines for Antimicrobial Use 2022",
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019",
    "reviewed": false,
-   "todo": "Empiric regimen must follow the local antibiogram"
+   "todo": "Durations and gentamicin regimen for empiric IE"
   },
   {
    "id": "surgery",
    "name": "Antibiotics around surgery",
-   "short": "One dose before the cut; stop within 24 h",
+   "short": "One dose before the cut",
    "group": "hospital",
    "intro": "Prophylaxis prevents wound infection. More days add harm, not protection.",
    "start": "q1",
    "nodes": {
     "q1": {
-     "q": "Clean surgery with no implant, such as thyroid or hernia without mesh?",
+     "q": "Clean surgery with no implant, such as hernia without mesh?",
      "yes": "none",
      "no": "q2"
     },
     "q2": {
-     "q": "Opening the bowel, appendix or vagina?",
+     "q": "Opening the bowel, appendix, biliary tract or vagina?",
      "yes": "bowel",
      "no": "std"
     }
@@ -837,8 +1952,9 @@
    "outcomes": {
     "none": {
      "kind": "none",
-     "title": "Usually no prophylaxis",
-     "line": "Clean surgery without an implant rarely needs it. Follow local policy."
+     "title": "None, or one dose",
+     "line": "ICMR: clean surgery needs none or a single dose of cefazolin or cefuroxime.",
+     "cite": "ICMR 2019, Table 10.1, p. 97"
     },
     "std": {
      "kind": "treat",
@@ -852,6 +1968,7 @@
        "days": 1
       }
      ],
+     "why": "Skin Staph and strep cause wound infection. Tissue levels must be high at the moment of incision.",
      "alt": {
       "label": "Anaphylaxis to penicillin",
       "rx": [
@@ -863,7 +1980,8 @@
        }
       ]
      },
-     "note": "Stop within 24 hours. Drains and lines are not reasons to continue."
+     "note": "ICMR: surgical prophylaxis is one dose. Drains and lines are not reasons to continue.",
+     "cite": "ICMR 2019, Table 10.1, p. 97; Ch. 1, p. 4"
     },
     "bowel": {
      "kind": "treat",
@@ -883,10 +2001,13 @@
        "days": 1
       }
      ],
-     "note": "Stop within 24 hours. A perforated appendix is treatment, not prophylaxis."
+     "why": "Gut anaerobes contaminate the wound when bowel is opened.",
+     "note": "A perforated appendix is treatment, not prophylaxis: use the abdominal infection pathway.",
+     "link": "iai",
+     "cite": "ICMR 2019, Table 10.1, p. 97"
     }
    },
-   "source": "WHO Global Guidelines for the Prevention of Surgical Site Infection 2018; ASHP/IDSA surgical prophylaxis 2013",
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019; WHO Global Guidelines for the Prevention of SSI 2018",
    "reviewed": false
   },
   {
@@ -936,6 +2057,7 @@
        "days": 10
       }
      ],
+     "why": "Oral vancomycin is not absorbed, so it reaches the colon. IV vancomycin never gets there.",
      "alt": {
       "label": "Oral vancomycin not available",
       "rx": [
@@ -965,11 +2087,13 @@
        "dose": "500 mg IV every 8 h",
        "days": 10
       }
-     ]
+     ],
+     "why": "With ileus, oral drug may not reach the colon, so IV metronidazole is added."
     }
    },
    "source": "IDSA/SHEA C. difficile Guideline 2021 update",
-   "reviewed": false
+   "reviewed": false,
+   "todo": "ICMR 2019 has no C. difficile chapter"
   }
  ]
 }

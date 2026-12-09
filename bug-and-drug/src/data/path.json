@@ -36,6 +36,24 @@
    "level": 1
   },
   {
+   "id": "families",
+   "level": 1,
+   "title": "Five ways to kill a bacterium",
+   "line": "Learn the target and every drug makes sense.",
+   "steps": [
+    {
+     "kind": "lesson",
+     "label": "Five-minute lesson",
+     "id": "families"
+    },
+    {
+     "kind": "quiz",
+     "label": "3 exam questions",
+     "chapter": "families"
+    }
+   ]
+  },
+  {
    "id": "gpc",
    "title": "Staph and Strep",
    "line": "Clusters, chains and the MRSA problem.",
@@ -271,6 +289,24 @@
    "level": 1
   },
   {
+   "id": "intracell",
+   "level": 1,
+   "title": "Inside the cell",
+   "line": "Why some bugs need doxycycline or azithromycin.",
+   "steps": [
+    {
+     "kind": "lesson",
+     "label": "Five-minute lesson",
+     "id": "intracell"
+    },
+    {
+     "kind": "quiz",
+     "label": "3 exam questions",
+     "chapter": "intracell"
+    }
+   ]
+  },
+  {
    "id": "need",
    "level": 2,
    "title": "Do they need one?",
@@ -295,6 +331,24 @@
      "kind": "quiz",
      "label": "3 exam questions",
      "chapter": "need"
+    }
+   ]
+  },
+  {
+   "id": "icmr8",
+   "level": 2,
+   "title": "India's eight steps",
+   "line": "ICMR's rules for rational antibiotic use.",
+   "steps": [
+    {
+     "kind": "lesson",
+     "label": "Five-minute lesson",
+     "id": "icmr8"
+    },
+    {
+     "kind": "quiz",
+     "label": "3 exam questions",
+     "chapter": "icmr8"
     }
    ]
   },
@@ -328,6 +382,52 @@
      "kind": "quiz",
      "label": "3 exam questions",
      "chapter": "syndromes"
+    }
+   ]
+  },
+  {
+   "id": "india",
+   "level": 2,
+   "title": "India's resistance picture",
+   "line": "Why our empiric choices differ.",
+   "steps": [
+    {
+     "kind": "lesson",
+     "label": "Five-minute lesson",
+     "id": "india"
+    },
+    {
+     "kind": "quiz",
+     "label": "3 exam questions",
+     "chapter": "india"
+    }
+   ]
+  },
+  {
+   "id": "fever",
+   "level": 2,
+   "title": "Acute fever in India",
+   "line": "Test by the day; treat the diagnosis.",
+   "steps": [
+    {
+     "kind": "lesson",
+     "label": "Five-minute lesson",
+     "id": "fever"
+    },
+    {
+     "kind": "guide",
+     "label": "Try it: fever",
+     "id": "fever"
+    },
+    {
+     "kind": "guide",
+     "label": "Try it: typhoid",
+     "id": "typhoid"
+    },
+    {
+     "kind": "quiz",
+     "label": "3 exam questions",
+     "chapter": "fever"
     }
    ]
   },
@@ -442,6 +542,34 @@
    ]
   },
   {
+   "id": "tropical",
+   "level": 3,
+   "title": "Malaria, scrub and leptospirosis",
+   "line": "India's tropical fevers, treated right.",
+   "steps": [
+    {
+     "kind": "lesson",
+     "label": "Five-minute lesson",
+     "id": "tropical"
+    },
+    {
+     "kind": "guide",
+     "label": "Try it: malaria",
+     "id": "malaria"
+    },
+    {
+     "kind": "guide",
+     "label": "Try it: scrub typhus",
+     "id": "scrub"
+    },
+    {
+     "kind": "quiz",
+     "label": "3 exam questions",
+     "chapter": "tropical"
+    }
+   ]
+  },
+  {
    "id": "cultures",
    "level": 3,
    "title": "Cultures, contaminants, colonisers",
@@ -529,6 +657,95 @@
      "kind": "quiz",
      "label": "3 exam questions",
      "chapter": "surgery"
+    }
+   ]
+  },
+  {
+   "id": "abdomen",
+   "level": 3,
+   "title": "Abdomen and liver",
+   "line": "Source control first, one drug, short course.",
+   "steps": [
+    {
+     "kind": "lesson",
+     "label": "Five-minute lesson",
+     "id": "abdomen"
+    },
+    {
+     "kind": "guide",
+     "label": "Try it: abdominal infection",
+     "id": "iai"
+    },
+    {
+     "kind": "guide",
+     "label": "Try it: infected ascites",
+     "id": "sbp"
+    },
+    {
+     "kind": "quiz",
+     "label": "3 exam questions",
+     "chapter": "abdomen"
+    }
+   ]
+  },
+  {
+   "id": "hai",
+   "level": 3,
+   "title": "Infections caught in hospital",
+   "line": "Pneumonia, catheters and lines.",
+   "steps": [
+    {
+     "kind": "lesson",
+     "label": "Five-minute lesson",
+     "id": "hai"
+    },
+    {
+     "kind": "guide",
+     "label": "Try it: ventilator pneumonia",
+     "id": "hap"
+    },
+    {
+     "kind": "guide",
+     "label": "Try it: catheter urine",
+     "id": "cauti"
+    },
+    {
+     "kind": "quiz",
+     "label": "3 exam questions",
+     "chapter": "hai"
+    }
+   ]
+  },
+  {
+   "id": "critical",
+   "level": 3,
+   "title": "Meningitis, endocarditis, neutropenia",
+   "line": "The infections that cannot wait.",
+   "steps": [
+    {
+     "kind": "lesson",
+     "label": "Five-minute lesson",
+     "id": "critical"
+    },
+    {
+     "kind": "guide",
+     "label": "Try it: meningitis",
+     "id": "meningitis"
+    },
+    {
+     "kind": "guide",
+     "label": "Try it: neutropenic fever",
+     "id": "fn"
+    },
+    {
+     "kind": "guide",
+     "label": "Try it: endocarditis",
+     "id": "endocarditis"
+    },
+    {
+     "kind": "quiz",
+     "label": "3 exam questions",
+     "chapter": "critical"
     }
    ]
   },
@@ -671,6 +888,42 @@
    ]
   },
   {
+   "id": "tb",
+   "level": 4,
+   "title": "TB and the drugs we must protect",
+   "line": "Quinolones, rifampicin and linezolid are TB drugs too.",
+   "steps": [
+    {
+     "kind": "lesson",
+     "label": "Five-minute lesson",
+     "id": "tb"
+    },
+    {
+     "kind": "quiz",
+     "label": "3 exam questions",
+     "chapter": "tb"
+    }
+   ]
+  },
+  {
+   "id": "beyond",
+   "level": 4,
+   "title": "Viruses and parasites",
+   "line": "Antimicrobials beyond antibiotics.",
+   "steps": [
+    {
+     "kind": "lesson",
+     "label": "Five-minute lesson",
+     "id": "beyond"
+    },
+    {
+     "kind": "quiz",
+     "label": "3 exam questions",
+     "chapter": "beyond"
+    }
+   ]
+  },
+  {
    "id": "team",
    "level": 5,
    "title": "Building a stewardship team",
@@ -685,6 +938,42 @@
      "kind": "quiz",
      "label": "3 exam questions",
      "chapter": "team"
+    }
+   ]
+  },
+  {
+   "id": "amsp",
+   "level": 5,
+   "title": "ICMR's stewardship toolkit",
+   "line": "What actually changes prescribing.",
+   "steps": [
+    {
+     "kind": "lesson",
+     "label": "Five-minute lesson",
+     "id": "amsp"
+    },
+    {
+     "kind": "quiz",
+     "label": "3 exam questions",
+     "chapter": "amsp"
+    }
+   ]
+  },
+  {
+   "id": "diagnostic",
+   "level": 5,
+   "title": "Diagnostic stewardship",
+   "line": "The right test makes the right antibiotic.",
+   "steps": [
+    {
+     "kind": "lesson",
+     "label": "Five-minute lesson",
+     "id": "diagnostic"
+    },
+    {
+     "kind": "quiz",
+     "label": "3 exam questions",
+     "chapter": "diagnostic"
     }
    ]
   },
@@ -781,13 +1070,13 @@
   {
    "n": 3,
    "title": "Hospital practice",
-   "line": "Sepsis, cultures, time-outs and surgery.",
+   "line": "Sepsis, tropical fevers, hospital infections and emergencies.",
    "who": "Residents and ward pharmacists"
   },
   {
    "n": 4,
    "title": "Resistant infections",
-   "line": "ESBL to NDM, rapid tests, fungi.",
+   "line": "ESBL to NDM, fungi, TB, viruses and parasites.",
    "who": "Specialists and ICU teams"
   },
   {

@@ -804,7 +804,7 @@
   {
    "id": "q-syndromes-3",
    "chapter": "syndromes",
-   "stem": "Mild community-acquired pneumonia in an adult with no allergy is treated with",
+   "stem": "Per WHO AWaRe, mild community-acquired pneumonia in an adult with no allergy is treated with",
    "options": [
     "Amoxicillin 1 g every 8 h for 5 days",
     "Levofloxacin for 14 days",
@@ -812,7 +812,7 @@
     "Ceftriaxone plus azithromycin at home"
    ],
    "answer": 0,
-   "why": "Pneumococcus is the main target; high-dose amoxicillin covers it. Five days is enough if improving.",
+   "why": "Pneumococcus is the main target; high-dose amoxicillin covers it. Five days is enough if improving. ICMR 2019 prefers amoxicillin-clavulanate in India because of local resistance.",
    "cbme": null,
    "source": "WHO AWaRe Antibiotic Book 2022",
    "reviewed": false
@@ -1679,6 +1679,630 @@
    "why": "Resistance moves across all three.",
    "cbme": null,
    "source": "WHO One Health",
+   "reviewed": false
+  },
+  {
+   "id": "q-families-1",
+   "chapter": "families",
+   "stem": "Linezolid acts on",
+   "options": [
+    "The cell wall",
+    "The 50S ribosome",
+    "DNA gyrase",
+    "The cell membrane"
+   ],
+   "answer": 1,
+   "why": "Linezolid blocks the 50S ribosome from starting protein synthesis.",
+   "cbme": null,
+   "source": "Standard pharmacology",
+   "reviewed": false
+  },
+  {
+   "id": "q-families-2",
+   "chapter": "families",
+   "stem": "Which pair shares a target?",
+   "options": [
+    "Ceftriaxone and vancomycin",
+    "Ciprofloxacin and doxycycline",
+    "Amikacin and metronidazole",
+    "Colistin and azithromycin"
+   ],
+   "answer": 0,
+   "why": "Both stop cell-wall synthesis, at different steps.",
+   "cbme": null,
+   "source": "Standard pharmacology",
+   "reviewed": false
+  },
+  {
+   "id": "q-families-3",
+   "chapter": "families",
+   "stem": "A drug that needs a low-oxygen environment to work is",
+   "options": [
+    "Ceftriaxone",
+    "Metronidazole",
+    "Azithromycin",
+    "Linezolid"
+   ],
+   "answer": 1,
+   "why": "Metronidazole is activated by reduction inside anaerobes.",
+   "cbme": null,
+   "source": "Standard pharmacology",
+   "reviewed": false
+  },
+  {
+   "id": "q-intracell-1",
+   "chapter": "intracell",
+   "stem": "A farmer with an eschar and fever is not improving on ceftriaxone. The best change is",
+   "options": [
+    "Add amikacin",
+    "Switch to doxycycline",
+    "Switch to meropenem",
+    "Add vancomycin"
+   ],
+   "answer": 1,
+   "why": "Scrub typhus is intracellular. ICMR: doxycycline 100 mg twice daily for 7 days.",
+   "cbme": null,
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019, Table 2.7, p. 27",
+   "reviewed": false
+  },
+  {
+   "id": "q-intracell-2",
+   "chapter": "intracell",
+   "stem": "Which organism lives inside host cells?",
+   "options": [
+    "Streptococcus pyogenes",
+    "Salmonella Typhi",
+    "E. coli in cystitis",
+    "Staph aureus in an abscess"
+   ],
+   "answer": 1,
+   "why": "Salmonella Typhi survives inside macrophages.",
+   "cbme": null,
+   "source": "Standard microbiology",
+   "reviewed": false
+  },
+  {
+   "id": "q-intracell-3",
+   "chapter": "intracell",
+   "stem": "Why are macrolides added in severe pneumonia?",
+   "options": [
+    "To cover MRSA",
+    "To cover atypical bugs like Legionella",
+    "To cover Pseudomonas",
+    "To cover anaerobes"
+   ],
+   "answer": 1,
+   "why": "Legionella and Mycoplasma are atypicals that β-lactams miss.",
+   "cbme": null,
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019, Table 4.2, p. 40",
+   "reviewed": false
+  },
+  {
+   "id": "q-icmr8-1",
+   "chapter": "icmr8",
+   "stem": "Per ICMR, which situation calls for stopping antibiotics?",
+   "options": [
+    "Necrotising fasciitis",
+    "Asymptomatic bacteriuria in a catheterised patient",
+    "Febrile neutropenia",
+    "Ventilator pneumonia"
+   ],
+   "answer": 1,
+   "why": "ICMR Step 6 lists asymptomatic bacteriuria, including with catheters, as a reason to stop.",
+   "cbme": null,
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019, Ch. 1, p. 3",
+   "reviewed": false
+  },
+  {
+   "id": "q-icmr8-2",
+   "chapter": "icmr8",
+   "stem": "ICMR's recommended surgical prophylaxis duration is",
+   "options": [
+    "1 dose",
+    "3 days",
+    "5 days",
+    "Until drains are out"
+   ],
+   "answer": 0,
+   "why": "One dose is enough for surgical prophylaxis.",
+   "cbme": null,
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019, Ch. 1, p. 4",
+   "reviewed": false
+  },
+  {
+   "id": "q-icmr8-3",
+   "chapter": "icmr8",
+   "stem": "Adding metronidazole to piperacillin-tazobactam is",
+   "options": [
+    "Good anaerobic cover",
+    "Redundant cover",
+    "Needed for Pseudomonas",
+    "Required in sepsis"
+   ],
+   "answer": 1,
+   "why": "Piperacillin-tazobactam already covers anaerobes.",
+   "cbme": null,
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019, Ch. 1, p. 2",
+   "reviewed": false
+  },
+  {
+   "id": "q-india-1",
+   "chapter": "india",
+   "stem": "ICMR's empiric choice for severe pyelonephritis is piperacillin-tazobactam or ertapenem mainly because",
+   "options": [
+    "Ceftriaxone is too expensive",
+    "ESBL rates in E. coli are very high",
+    "Pseudomonas is the usual cause",
+    "Ceftriaxone does not reach the kidney"
+   ],
+   "answer": 1,
+   "why": "Up to 75% of Enterobacterales resist third-generation cephalosporins.",
+   "cbme": null,
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019, p. 8, Table 9.2",
+   "reviewed": false
+  },
+  {
+   "id": "q-india-2",
+   "chapter": "india",
+   "stem": "Up to what proportion of S. Typhi in India resist quinolones (ICMR 2019)?",
+   "options": [
+    "5%",
+    "20%",
+    "69%",
+    "100%"
+   ],
+   "answer": 2,
+   "why": "This is why azithromycin or ceftriaxone is preferred.",
+   "cbme": null,
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019, p. 7",
+   "reviewed": false
+  },
+  {
+   "id": "q-india-3",
+   "chapter": "india",
+   "stem": "Community-acquired Staph aureus in India is usually",
+   "options": [
+    "MRSA",
+    "MSSA, treated with cloxacillin or cefazolin",
+    "VRSA",
+    "Linezolid-resistant"
+   ],
+   "answer": 1,
+   "why": "ICMR: community Staph aureus is usually methicillin-susceptible.",
+   "cbme": null,
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019, p. 8",
+   "reviewed": false
+  },
+  {
+   "id": "q-fever-1",
+   "chapter": "fever",
+   "stem": "A well adult with 2 days of fever and body ache, no focus. ICMR advises",
+   "options": [
+    "Start azithromycin",
+    "Defer tests and antibiotics; review",
+    "Start ceftriaxone",
+    "Send Widal"
+   ],
+   "answer": 1,
+   "why": "ICMR protocol: days 1–2, defer investigation and antimicrobials.",
+   "cbme": null,
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019, p. 9",
+   "reviewed": false
+  },
+  {
+   "id": "q-fever-2",
+   "chapter": "fever",
+   "stem": "Platelet transfusion in dengue is considered when",
+   "options": [
+    "Platelets below 100,000",
+    "Platelets below 10,000 or bleeding",
+    "Any fall in platelets",
+    "Fever lasts over 3 days"
+   ],
+   "answer": 1,
+   "why": "ICMR: platelet transfusion is not recommended in general.",
+   "cbme": null,
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019, p. 8",
+   "reviewed": false
+  },
+  {
+   "id": "q-fever-3",
+   "chapter": "fever",
+   "stem": "Corticosteroids in acute undifferentiated fever are",
+   "options": [
+    "Recommended",
+    "Not recommended",
+    "Given if platelets are low",
+    "Given in typhoid always"
+   ],
+   "answer": 1,
+   "why": "ICMR: corticosteroids are not recommended.",
+   "cbme": null,
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019, p. 8",
+   "reviewed": false
+  },
+  {
+   "id": "q-tropical-1",
+   "chapter": "tropical",
+   "stem": "Before giving primaquine for 14 days you should check",
+   "options": [
+    "Liver enzymes",
+    "G6PD status",
+    "QT interval",
+    "Creatinine"
+   ],
+   "answer": 1,
+   "why": "Primaquine causes haemolysis in G6PD deficiency.",
+   "cbme": null,
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019, p. 15",
+   "reviewed": false
+  },
+  {
+   "id": "q-tropical-2",
+   "chapter": "tropical",
+   "stem": "The treatment of choice for severe falciparum malaria is",
+   "options": [
+    "Oral chloroquine",
+    "IV quinine",
+    "IV artesunate",
+    "Oral primaquine"
+   ],
+   "answer": 2,
+   "why": "Parenteral artesunate significantly reduces mortality versus quinine.",
+   "cbme": null,
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019, p. 16",
+   "reviewed": false
+  },
+  {
+   "id": "q-tropical-3",
+   "chapter": "tropical",
+   "stem": "Why does ICMR discourage rifampicin monotherapy for scrub typhus?",
+   "options": [
+    "It is ineffective",
+    "TB is endemic and resistance may emerge",
+    "It causes haemolysis",
+    "It is too costly"
+   ],
+   "answer": 1,
+   "why": "Rifampicin is a cornerstone TB drug; using it alone risks resistance.",
+   "cbme": null,
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019, Table 2.7, p. 27",
+   "reviewed": false
+  },
+  {
+   "id": "q-abdomen-1",
+   "chapter": "abdomen",
+   "stem": "Perforated appendix, source controlled at surgery. Typical antibiotic duration is",
+   "options": [
+    "1 dose",
+    "4–7 days",
+    "14 days",
+    "21 days"
+   ],
+   "answer": 1,
+   "why": "ICMR: intra-abdominal infection 4–7 days with source control.",
+   "cbme": null,
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019, p. 4",
+   "reviewed": false
+  },
+  {
+   "id": "q-abdomen-2",
+   "chapter": "abdomen",
+   "stem": "ICMR's empiric choice for SBP is",
+   "options": [
+    "Ceftriaxone",
+    "Piperacillin-tazobactam or cefoperazone-sulbactam",
+    "Norfloxacin",
+    "Vancomycin"
+   ],
+   "answer": 1,
+   "why": "Community ESBL is over 10%, so ICMR skips third-generation cephalosporins.",
+   "cbme": null,
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019, Table 5.2, p. 50",
+   "reviewed": false
+  },
+  {
+   "id": "q-abdomen-3",
+   "chapter": "abdomen",
+   "stem": "Quinolone prophylaxis for SBP in India is",
+   "options": [
+    "Strongly recommended",
+    "Unlikely to be useful because resistance exceeds 20%",
+    "Better than treatment",
+    "Given to all cirrhotics"
+   ],
+   "answer": 1,
+   "why": "ICMR notes over 20% resistance even in community isolates.",
+   "cbme": null,
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019, p. 50",
+   "reviewed": false
+  },
+  {
+   "id": "q-hai-1",
+   "chapter": "hai",
+   "stem": "A catheterised patient has cloudy urine and a positive culture, no fever or pain. You should",
+   "options": [
+    "Treat for 7 days",
+    "Not treat; remove the catheter if not needed",
+    "Give one dose of amikacin",
+    "Start fluconazole"
+   ],
+   "answer": 1,
+   "why": "Catheter-associated asymptomatic bacteriuria is not treated.",
+   "cbme": null,
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019, Table 10.12, p. 122",
+   "reviewed": false
+  },
+  {
+   "id": "q-hai-2",
+   "chapter": "hai",
+   "stem": "Empiric MRSA cover in VAP is recommended when",
+   "options": [
+    "Always",
+    "Unit MRSA prevalence is over 10–20%",
+    "Never",
+    "Only with fever"
+   ],
+   "answer": 1,
+   "why": "ICMR ties MRSA cover to local prevalence.",
+   "cbme": null,
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019, Table 10.8, p. 112",
+   "reviewed": false
+  },
+  {
+   "id": "q-hai-3",
+   "chapter": "hai",
+   "stem": "Candida in catheter urine of a stable patient usually means",
+   "options": [
+    "Candidaemia",
+    "Colonisation",
+    "Fungal pyelonephritis",
+    "Need for amphotericin"
+   ],
+   "answer": 1,
+   "why": "ICMR: isolation of Candida in urine usually suggests colonisation.",
+   "cbme": null,
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019, Table 10.12, p. 122",
+   "reviewed": false
+  },
+  {
+   "id": "q-critical-1",
+   "chapter": "critical",
+   "stem": "Ceftriaxone dose for adult bacterial meningitis is",
+   "options": [
+    "1 g every 24 h",
+    "2 g every 24 h",
+    "2 g every 12 h",
+    "500 mg every 12 h"
+   ],
+   "answer": 2,
+   "why": "Higher doses are needed to cross the blood-brain barrier.",
+   "cbme": null,
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019, Table 8.6, p. 83",
+   "reviewed": false
+  },
+  {
+   "id": "q-critical-2",
+   "chapter": "critical",
+   "stem": "ICMR first-line for febrile neutropenia is",
+   "options": [
+    "Ceftriaxone",
+    "Piperacillin-tazobactam plus amikacin",
+    "Vancomycin alone",
+    "Colistin"
+   ],
+   "answer": 1,
+   "why": "Pseudomonas and Gram negatives must be covered from the first hour.",
+   "cbme": null,
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019, Table 11.2, p. 129",
+   "reviewed": false
+  },
+  {
+   "id": "q-critical-3",
+   "chapter": "critical",
+   "stem": "If MSSA grows in endocarditis, switch from vancomycin to",
+   "options": [
+    "Linezolid",
+    "Cloxacillin or cefazolin",
+    "Ciprofloxacin",
+    "Keep vancomycin"
+   ],
+   "answer": 1,
+   "why": "β-lactams kill MSSA faster than vancomycin.",
+   "cbme": null,
+   "source": "AHA infective endocarditis statement 2015",
+   "reviewed": false
+  },
+  {
+   "id": "q-tb-1",
+   "chapter": "tb",
+   "stem": "ICMR allows a respiratory fluoroquinolone for inpatient pneumonia only",
+   "options": [
+    "Always",
+    "If beta-lactam allergic and TB is excluded",
+    "For all diabetics",
+    "In children"
+   ],
+   "answer": 1,
+   "why": "Fluoroquinolones are reserved because of the TB burden.",
+   "cbme": null,
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019, Table 4.2, p. 40",
+   "reviewed": false
+  },
+  {
+   "id": "q-tb-2",
+   "chapter": "tb",
+   "stem": "Combination therapy in TB mainly",
+   "options": [
+    "Shortens the course to a week",
+    "Prevents resistant mutants being selected",
+    "Reduces cost",
+    "Avoids liver toxicity"
+   ],
+   "answer": 1,
+   "why": "Each drug kills the mutants resistant to the others.",
+   "cbme": null,
+   "source": "National TB Elimination Programme (NTEP) guidance",
+   "reviewed": false
+  },
+  {
+   "id": "q-tb-3",
+   "chapter": "tb",
+   "stem": "Which antibiotic is also a TB drug, so should be used thoughtfully?",
+   "options": [
+    "Cefazolin",
+    "Linezolid",
+    "Nitrofurantoin",
+    "Metronidazole"
+   ],
+   "answer": 1,
+   "why": "Linezolid is used for drug-resistant TB.",
+   "cbme": null,
+   "source": "National TB Elimination Programme (NTEP) guidance",
+   "reviewed": false
+  },
+  {
+   "id": "q-beyond-1",
+   "chapter": "beyond",
+   "stem": "Oseltamivir works by",
+   "options": [
+    "Blocking viral DNA polymerase",
+    "Blocking neuraminidase so new virus cannot leave the cell",
+    "Killing infected cells",
+    "Boosting interferon"
+   ],
+   "answer": 1,
+   "why": "Neuraminidase inhibitors trap virus on the cell surface.",
+   "cbme": null,
+   "source": "Standard pharmacology",
+   "reviewed": false
+  },
+  {
+   "id": "q-beyond-2",
+   "chapter": "beyond",
+   "stem": "ICMR treatment for giardiasis is",
+   "options": [
+    "Ciprofloxacin",
+    "Metronidazole 250 mg three times daily for 5 days",
+    "Azithromycin",
+    "Doxycycline"
+   ],
+   "answer": 1,
+   "why": "Metronidazole also treats amoebiasis at 500 mg.",
+   "cbme": null,
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019, Table 5.4, p. 53",
+   "reviewed": false
+  },
+  {
+   "id": "q-beyond-3",
+   "chapter": "beyond",
+   "stem": "Suspected HSV encephalitis should be treated",
+   "options": [
+    "After MRI",
+    "After PCR confirms",
+    "Immediately with IV acyclovir",
+    "With oral valacyclovir"
+   ],
+   "answer": 2,
+   "why": "Delay worsens outcome; start at first suspicion.",
+   "cbme": null,
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019, Table 8.6, p. 83",
+   "reviewed": false
+  },
+  {
+   "id": "q-amsp-1",
+   "chapter": "amsp",
+   "stem": "The 'Then Focus' review should happen by",
+   "options": [
+    "6 hours",
+    "48 hours",
+    "7 days",
+    "Discharge"
+   ],
+   "answer": 1,
+   "why": "Review diagnosis and the need for antibiotics by 48 hours.",
+   "cbme": null,
+   "source": "ICMR Antimicrobial Stewardship Program Guideline 2018",
+   "reviewed": false
+  },
+  {
+   "id": "q-amsp-2",
+   "chapter": "amsp",
+   "stem": "Which is a 'Then Focus' decision?",
+   "options": [
+    "Double the dose",
+    "Switch IV to oral",
+    "Add a second drug routinely",
+    "Repeat all cultures"
+   ],
+   "answer": 1,
+   "why": "Options: stop, switch, change, continue, OPAT.",
+   "cbme": null,
+   "source": "ICMR Antimicrobial Stewardship Program Guideline 2018",
+   "reviewed": false
+  },
+  {
+   "id": "q-amsp-3",
+   "chapter": "amsp",
+   "stem": "In ICMR's guideline, education alone is",
+   "options": [
+    "Highly effective",
+    "Only marginally effective without active intervention",
+    "Better than audit",
+    "Not needed"
+   ],
+   "answer": 1,
+   "why": "Passive education should complement active strategies.",
+   "cbme": null,
+   "source": "ICMR Antimicrobial Stewardship Program Guideline 2018",
+   "reviewed": false
+  },
+  {
+   "id": "q-diagnostic-1",
+   "chapter": "diagnostic",
+   "stem": "A Cochrane review of procalcitonin in respiratory infection found",
+   "options": [
+    "More deaths",
+    "Less antibiotic exposure with no rise in mortality",
+    "No effect",
+    "More C. difficile"
+   ],
+   "answer": 1,
+   "why": "Procalcitonin guidance safely reduces exposure.",
+   "cbme": null,
+   "source": "ICMR Antimicrobial Stewardship Program Guideline 2018",
+   "reviewed": false
+  },
+  {
+   "id": "q-diagnostic-2",
+   "chapter": "diagnostic",
+   "stem": "The gold-standard test for scrub typhus is",
+   "options": [
+    "Weil-Felix",
+    "Indirect immunofluorescence",
+    "Widal",
+    "Blood smear"
+   ],
+   "answer": 1,
+   "why": "IgM ELISA is the practical mainstay; IFA is the gold standard.",
+   "cbme": null,
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019, p. 27",
+   "reviewed": false
+  },
+  {
+   "id": "q-diagnostic-3",
+   "chapter": "diagnostic",
+   "stem": "Diagnostic stewardship means",
+   "options": [
+    "Ordering every test",
+    "Testing the right patient at the right time to guide therapy",
+    "Avoiding all cultures",
+    "Only using rapid tests"
+   ],
+   "answer": 1,
+   "why": "Good tests lead to good antibiotic decisions.",
+   "cbme": null,
+   "source": "ICMR Antimicrobial Stewardship Program Guideline 2018",
    "reviewed": false
   }
  ]

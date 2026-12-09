@@ -36,12 +36,12 @@ export function DecideScreen() {
           <motion.div key="guide" className="px-4 pt-3" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.1 } }}>
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search: fever, urine, cough, surgery" aria-label="Search problems"
               className="glass w-full rounded-2xl px-4 py-3 text-[15px] text-ink outline-none placeholder:text-ink-soft" />
-            {(['community', 'hospital'] as const).map((g) => {
+            {(['community', 'fever', 'hospital'] as const).map((g) => {
               const items = list.filter((s) => s.group === g);
               if (!items.length) return null;
               return (
                 <div key={g} className="pt-4">
-                  <p className="label px-1 pb-1.5 text-[10px] text-ink-soft">{g === 'community' ? 'Clinic and emergency' : 'In hospital'}</p>
+                  <p className="label px-1 pb-1.5 text-[10px] text-ink-soft">{g === 'community' ? 'Clinic and emergency' : g === 'fever' ? 'Fever and tropical infections' : 'In hospital'}</p>
                   <motion.div className="flex flex-col gap-2" variants={groupVariants(stagger.tight)} initial="hidden" animate="show">
                     {items.map((s) => (
                       <motion.div key={s.id} variants={itemVariants}>

@@ -32,7 +32,7 @@ or Intern or Resident for the **clinician track**. You can switch any time in Se
 **Five tabs, the same for everyone:** Learn, Decide, Practice, Library and Hospital.
 Students open on Learn; interns and residents open on Decide.
 
-- **Learn:** a course in 5 levels and 30 chapters. 1 Foundations (Gram stain to last-line drugs),
+- **Learn:** a course in 5 levels and 43 chapters. 1 Foundations (Gram stain to last-line drugs),
   2 Prescribing basics (do they need one, dose, allergy, talking to patients), 3 Hospital practice
   (sepsis, cultures, day-3 review, duration, surgery, PK/PD, C. diff), 4 Resistant infections
   (MDR lab tests, rapid tests, fungi), 5 Running a programme (the team, the antibiogram, metrics,
@@ -55,9 +55,23 @@ Students open on Learn; interns and residents open on Decide.
 - **MDR depth:** reserve drugs (aztreonam, tigecycline, daptomycin, teicoplanin), a KPC vs NDM animation,
   and vancomycin TDM and colistin notes on the drug cards.
 
+**Sources: ICMR first**
+
+- The Decide answers follow the **ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes
+  (2nd ed., 2019)**. Every answer shows the ICMR table and page number, a one-line "Why this drug",
+  and a "Where WHO differs" box when WHO AWaRe 2022 recommends something else.
+- Stewardship lessons follow the **ICMR Antimicrobial Stewardship Program Guideline (2018)**.
+- Sanford Guide content is copyrighted, so it is not copied into the app.
+
+**Recall (making it stick)**
+
+- Every lesson ends with 2–3 questions answered from memory. Those cards, plus the exam flashcards,
+  come back on a spaced schedule in **Today's recall** at the top of Learn.
+
 **Decide tab (both tracks)**
 
-- **By problem:** 15 common problems, from sore throat to sepsis and surgery. Answer 1 to 3 yes/no
+- **By problem:** 25 problems in three groups (clinic, fever and tropical, in hospital), from sore throat to
+  malaria, scrub typhus, meningitis, febrile neutropenia and ventilator pneumonia. Answer 1 to 3 yes/no
   questions and get "no antibiotic", "act now", or the drug, dose, length and the date to stop.
 - **No antibiotic:** 10 situations where antibiotics are given for nothing, with words for the patient
   in English and Hindi.

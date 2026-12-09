@@ -2,16 +2,23 @@
 import syn from '../data/syndromes.json';
 import noabx from '../data/noabx.json';
 
-export interface Rx { drug: string | null; name: string; dose: string; days: number }
+export interface Rx { drug: string | null; name: string; dose: string; days: number; renal?: boolean }
+/** Another guideline's view, shown where it differs from ICMR. */
+export interface Compare { src: string; line: string; rx?: Rx[] }
 export interface Alt { label: string; rx: Rx[] }
 export interface Outcome {
   kind: 'none' | 'treat' | 'refer';
   title: string; line: string;
   rx?: Rx[]; alt?: Alt; alt2?: Alt; note?: string; safety?: string; script?: string; link?: string;
+  /** The concept behind the choice, in one line. */
+  why?: string;
+  /** Where in the national guideline this comes from, e.g. "ICMR 2019, Table 4.2, p. 40". */
+  cite?: string;
+  compare?: Compare;
 }
 export interface Node { q: string; yes: string; no: string }
 export interface Syndrome {
-  id: string; name: string; short: string; group: 'community' | 'hospital'; intro: string;
+  id: string; name: string; short: string; group: 'community' | 'fever' | 'hospital'; intro: string;
   start: string; nodes: Record<string, Node>; outcomes: Record<string, Outcome>;
   source: string; reviewed: boolean; todo?: string;
 }

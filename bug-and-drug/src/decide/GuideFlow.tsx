@@ -112,6 +112,12 @@ function Result({ o }: { o: Outcome }) {
           <StopLine days={Math.max(...o.rx.map((r) => r.days))} />
         </div>
       )}
+      {o.why && (
+        <div className="border-t border-line px-5 py-3">
+          <p className="label text-[9.5px] text-teal-ink">Why this drug</p>
+          <p className="mt-1 text-[14px] leading-snug text-ink"><GlossText text={o.why} /></p>
+        </div>
+      )}
       {(o.alt || o.alt2) && (
         <div className="flex flex-col gap-3 border-t border-line px-5 py-3">
           {[o.alt, o.alt2].filter(Boolean).map((a, i) => (
@@ -128,6 +134,19 @@ function Result({ o }: { o: Outcome }) {
           {o.safety && <p className="text-[13px] leading-snug text-ink"><span className="label mr-1.5 text-[9px] text-rose">Safety net</span>{o.safety}</p>}
         </div>
       )}
+      {o.compare && (
+        <div className="border-t border-line px-5 py-3">
+          <p className="label text-[9.5px] text-ink-soft">Where {o.compare.src} differs</p>
+          <p className="mt-1 text-[13px] leading-snug text-ink"><GlossText text={o.compare.line} /></p>
+          {o.compare.rx && <div className="mt-2 flex flex-col gap-2 opacity-80">{o.compare.rx.map((r, j) => <RxLine key={j} r={r} small />)}</div>}
+        </div>
+      )}
+      {o.cite && (
+        <div className="flex items-center gap-2 border-t border-line px-5 py-2.5">
+          <span className="label shrink-0 rounded-full bg-teal/15 px-2 py-0.5 text-[8.5px] text-teal-ink">India</span>
+          <p className="font-mono text-[11px] leading-snug text-ink-soft">{o.cite}</p>
+        </div>
+      )}
     </div>
   );
 }
@@ -141,7 +160,7 @@ function RxLine({ r, small = false }: { r: Rx; small?: boolean }) {
         <p className={`${small ? 'text-[14px]' : 'text-[16px]'} font-medium leading-tight text-ink`}>{r.name}</p>
         <p className="text-[12.5px] leading-snug text-ink-soft">{r.dose}{r.days > 1 ? ` · ${r.days} days` : ''}</p>
       </div>
-      {d?.dose.renalAdjust && <span className="label shrink-0 rounded-full bg-watch/25 px-1.5 py-0.5 text-[8.5px] text-ink">Renal</span>}
+      {(d?.dose.renalAdjust || r.renal) && <span className="label shrink-0 rounded-full bg-watch/25 px-1.5 py-0.5 text-[8.5px] text-ink">Renal</span>}
     </div>
   );
 }

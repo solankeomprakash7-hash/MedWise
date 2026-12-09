@@ -1,5 +1,5 @@
 {
- "_about": "Short lessons: each slide = k (headline) + t (one line). bugs/drugs show visuals.",
+ "_about": "Short lessons: each slide = k (headline) + t (one line). bugs/drugs show visuals. recall = retrieval cards added to spaced repetition when the lesson is finished.",
  "lessons": [
   {
    "id": "need",
@@ -30,7 +30,17 @@
     }
    ],
    "source": "WHO AWaRe Antibiotic Book 2022",
-   "reviewed": false
+   "reviewed": false,
+   "recall": [
+    {
+     "q": "Do antibiotics help viral colds or dengue?",
+     "a": "No. Antibiotics act only on bacteria."
+    },
+    {
+     "q": "What is delayed prescribing?",
+     "a": "A script to use only if worse in 2–3 days. Most patients never need it."
+    }
+   ]
   },
   {
    "id": "syndromes",
@@ -49,7 +59,7 @@
     },
     {
      "k": "Lung from home: pneumococcus",
-     "t": "Mild pneumonia: amoxicillin 5 days. Add a macrolide only if severe."
+     "t": "Mild pneumonia: ICMR prefers amoxicillin-clavulanate for 5 days; WHO uses amoxicillin."
     },
     {
      "k": "Gut: fluids first",
@@ -66,8 +76,18 @@
      ]
     }
    ],
-   "source": "WHO AWaRe Antibiotic Book 2022",
-   "reviewed": false
+   "source": "WHO AWaRe Antibiotic Book 2022; ICMR 2019, Table 4.2",
+   "reviewed": false,
+   "recall": [
+    {
+     "q": "What are the three steps of syndrome-first prescribing?",
+     "a": "Where is the infection, which bug lives there, which narrow drug reaches it."
+    },
+    {
+     "q": "ICMR first choice for simple cystitis?",
+     "a": "Nitrofurantoin for 5 days."
+    }
+   ]
   },
   {
    "id": "dose",
@@ -98,7 +118,17 @@
     }
    ],
    "source": "WHO AWaRe Antibiotic Book 2022; Sanford Guide",
-   "reviewed": false
+   "reviewed": false,
+   "recall": [
+    {
+     "q": "Why switch IV to oral early?",
+     "a": "Many oral drugs are as good as IV, with fewer line infections and shorter stays."
+    },
+    {
+     "q": "What must every prescription include?",
+     "a": "Indication, dose, route and a stop or review date."
+    }
+   ]
   },
   {
    "id": "allergy",
@@ -129,7 +159,17 @@
     }
    ],
    "source": "Shenoy et al., JAMA 2019 (penicillin allergy review); WHO AWaRe Antibiotic Book 2022",
-   "reviewed": false
+   "reviewed": false,
+   "recall": [
+    {
+     "q": "Are most 'penicillin allergy' labels real?",
+     "a": "No. Most are not true allergy; ask what happened."
+    },
+    {
+     "q": "Can most penicillin-allergic patients take cephalosporins?",
+     "a": "Yes, unless the reaction was severe or to a similar side chain."
+    }
+   ]
   },
   {
    "id": "talk",
@@ -160,7 +200,17 @@
     }
    ],
    "source": "NICE NG15; WHO AWaRe Antibiotic Book 2022",
-   "reviewed": false
+   "reviewed": false,
+   "recall": [
+    {
+     "q": "Is 'finish the course' always right?",
+     "a": "No. Shorter courses are often enough; follow the stop date."
+    },
+    {
+     "q": "What must every no-antibiotic consult include?",
+     "a": "A safety net: what to watch for and when to return."
+    }
+   ]
   },
   {
    "id": "sepsis",
@@ -187,7 +237,17 @@
     }
    ],
    "source": "Surviving Sepsis Campaign 2021; ICMR Treatment Guidelines 2022",
-   "reviewed": false
+   "reviewed": false,
+   "recall": [
+    {
+     "q": "What defines sepsis?",
+     "a": "Infection with organ dysfunction."
+    },
+    {
+     "q": "When should the first antibiotic dose be given in sepsis?",
+     "a": "Within 1 hour, after blood cultures."
+    }
+   ]
   },
   {
    "id": "cultures",
@@ -217,7 +277,17 @@
     }
    ],
    "source": "IDSA ASB guideline 2019; IDSA blood culture recommendations",
-   "reviewed": false
+   "reviewed": false,
+   "recall": [
+    {
+     "q": "Coagulase-negative staph in one of two bottles usually means?",
+     "a": "A contaminant."
+    },
+    {
+     "q": "Should you treat bacteria in urine without symptoms?",
+     "a": "No, except in pregnancy or before urological surgery."
+    }
+   ]
   },
   {
    "id": "timeout",
@@ -244,7 +314,17 @@
     }
    ],
    "source": "CDC Core Elements of Hospital Antibiotic Stewardship 2019",
-   "reviewed": false
+   "reviewed": false,
+   "recall": [
+    {
+     "q": "What are the four questions of the day-3 time-out?",
+     "a": "Still an infection? Culture back? Can they swallow? Stop date written?"
+    },
+    {
+     "q": "ICMR: can you de-escalate in septic shock?",
+     "a": "Yes, it is safe and reduces mortality."
+    }
+   ]
   },
   {
    "id": "duration",
@@ -275,7 +355,17 @@
     }
    ],
    "source": "Spellberg, 'Shorter is better' summary; STOP-IT trial NEJM 2015; Yahav et al. CID 2019",
-   "reviewed": false
+   "reviewed": false,
+   "recall": [
+    {
+     "q": "ICMR duration for cellulitis?",
+     "a": "5 days."
+    },
+    {
+     "q": "ICMR duration for hospital pneumonia?",
+     "a": "8 days."
+    }
+   ]
   },
   {
    "id": "surgery",
@@ -309,7 +399,17 @@
     }
    ],
    "source": "WHO Global Guidelines for the Prevention of Surgical Site Infection 2018",
-   "reviewed": false
+   "reviewed": false,
+   "recall": [
+    {
+     "q": "When should prophylaxis be given?",
+     "a": "Within 60 minutes before incision."
+    },
+    {
+     "q": "How long should surgical prophylaxis last?",
+     "a": "One dose; never beyond 24 hours."
+    }
+   ]
   },
   {
    "id": "pkpd",
@@ -347,7 +447,17 @@
     }
    ],
    "source": "ASHP/IDSA/PIDS/SIDP vancomycin consensus 2020; Sanford Guide",
-   "reviewed": false
+   "reviewed": false,
+   "recall": [
+    {
+     "q": "β-lactams depend on what PK/PD target?",
+     "a": "Time above the MIC: give often or as extended infusions."
+    },
+    {
+     "q": "Why are aminoglycosides given once daily?",
+     "a": "They kill by peak concentration and are less toxic that way."
+    }
+   ]
   },
   {
    "id": "cdiff",
@@ -377,7 +487,17 @@
     }
    ],
    "source": "IDSA/SHEA C. difficile guideline 2021",
-   "reviewed": false
+   "reviewed": false,
+   "recall": [
+    {
+     "q": "Which route of vancomycin treats C. difficile?",
+     "a": "Oral only. IV vancomycin does not reach the colon."
+    },
+    {
+     "q": "Which patients should be tested for C. difficile?",
+     "a": "Only those with 3 or more unformed stools in 24 hours."
+    }
+   ]
   },
   {
    "id": "mdrlab",
@@ -421,7 +541,17 @@
     }
    ],
    "source": "IDSA AMR Guidance 2024; Harris et al. MERINO, JAMA 2018",
-   "reviewed": false
+   "reviewed": false,
+   "recall": [
+    {
+     "q": "Best drug for serious ESBL infection?",
+     "a": "A carbapenem."
+    },
+    {
+     "q": "What do you add to ceftazidime-avibactam for NDM?",
+     "a": "Aztreonam."
+    }
+   ]
   },
   {
    "id": "rapid",
@@ -448,7 +578,17 @@
     }
    ],
    "source": "Timbrook et al., CID 2017 (rapid diagnostics meta-analysis); de Jong et al. SAPS, Lancet ID 2016",
-   "reviewed": false
+   "reviewed": false,
+   "recall": [
+    {
+     "q": "What does MALDI-TOF do?",
+     "a": "Names the organism from a colony in minutes."
+    },
+    {
+     "q": "What is procalcitonin best for?",
+     "a": "Helping decide when to stop."
+    }
+   ]
   },
   {
    "id": "fungal",
@@ -475,7 +615,17 @@
     }
    ],
    "source": "IDSA Candidiasis guideline 2016; IDSA febrile neutropenia guideline 2010",
-   "reviewed": false
+   "reviewed": false,
+   "recall": [
+    {
+     "q": "Candida in a blood culture is ever a contaminant?",
+     "a": "Never. Always treat and remove lines."
+    },
+    {
+     "q": "First-line drug for candidaemia?",
+     "a": "An echinocandin."
+    }
+   ]
   },
   {
    "id": "team",
@@ -502,7 +652,17 @@
     }
    ],
    "source": "CDC Core Elements of Hospital Antibiotic Stewardship 2019; WHO Antimicrobial stewardship programmes in health-care facilities in LMICs: a practical toolkit, 2019",
-   "reviewed": false
+   "reviewed": false,
+   "recall": [
+    {
+     "q": "Core members of a stewardship team?",
+     "a": "Physician lead, pharmacist, microbiologist, infection control, and IT."
+    },
+    {
+     "q": "What is a good first target?",
+     "a": "One high-yield practice, such as surgical prophylaxis duration."
+    }
+   ]
   },
   {
    "id": "antibiogram",
@@ -529,7 +689,17 @@
     }
    ],
    "source": "CLSI M39 Analysis and Presentation of Cumulative Antimicrobial Susceptibility Test Data",
-   "reviewed": false
+   "reviewed": false,
+   "recall": [
+    {
+     "q": "Minimum isolates for a reliable antibiogram row?",
+     "a": "30."
+    },
+    {
+     "q": "Why count only one isolate per patient?",
+     "a": "Repeat cultures from one patient would skew the percentages."
+    }
+   ]
   },
   {
    "id": "metrics",
@@ -556,7 +726,17 @@
     }
    ],
    "source": "WHO AWaRe 2023; UN Political Declaration on AMR 2024; NHSN AU option",
-   "reviewed": false
+   "reviewed": false,
+   "recall": [
+    {
+     "q": "What is a day of therapy?",
+     "a": "One antibiotic given on one day, whatever the dose."
+    },
+    {
+     "q": "What is the AWaRe target for Access antibiotics?",
+     "a": "WHO: at least 60% of use. The 2024 UN declaration aims for 70% by 2030."
+    }
+   ]
   },
   {
    "id": "behaviour",
@@ -583,7 +763,17 @@
     }
    ],
    "source": "Hallsworth et al., Lancet 2016; Meeker et al., JAMA 2014 and 2016",
-   "reviewed": false
+   "reviewed": false,
+   "recall": [
+    {
+     "q": "Which intervention uses social norms?",
+     "a": "Peer comparison feedback."
+    },
+    {
+     "q": "What is the 'easy right choice'?",
+     "a": "Default order sets and short default durations."
+    }
+   ]
   },
   {
    "id": "onehealth",
@@ -610,7 +800,719 @@
     }
    ],
    "source": "WHO/FAO/WOAH One Health; Liu et al., Lancet ID 2016 (mcr-1); Government of India notification 2019",
-   "reviewed": false
+   "reviewed": false,
+   "recall": [
+    {
+     "q": "Why did colistin resistance alarm the world?",
+     "a": "mcr-1 spread from farm use and moves between bacteria."
+    },
+    {
+     "q": "What does One Health link?",
+     "a": "Human, animal and environmental health."
+    }
+   ]
+  },
+  {
+   "id": "families",
+   "slides": [
+    {
+     "k": "Five ways to kill a bacterium",
+     "t": "Every antibiotic hits one of five targets. Learn the target and the drug makes sense."
+    },
+    {
+     "k": "1. The cell wall",
+     "t": "β-lactams and vancomycin stop the wall being built. The bug bursts.",
+     "drugs": [
+      "amox",
+      "cro",
+      "mem",
+      "van"
+     ]
+    },
+    {
+     "k": "2. The protein factory",
+     "t": "Aminoglycosides, macrolides, tetracyclines, clindamycin and linezolid jam the ribosome.",
+     "drugs": [
+      "amk",
+      "azm",
+      "dox",
+      "lzd"
+     ]
+    },
+    {
+     "k": "3. The DNA",
+     "t": "Quinolones stop DNA unwinding. Metronidazole shreds DNA, but only in anaerobes.",
+     "drugs": [
+      "cip",
+      "mtz"
+     ]
+    },
+    {
+     "k": "4. Folate",
+     "t": "Cotrimoxazole blocks two steps in folate making. Humans take folate from food, so we are spared.",
+     "drugs": [
+      "sxt"
+     ]
+    },
+    {
+     "k": "5. The membrane",
+     "t": "Colistin and daptomycin punch holes. Powerful, and harder on our own cells.",
+     "drugs": [
+      "col",
+      "dap"
+     ]
+    }
+   ],
+   "source": "Standard pharmacology; WHO AWaRe Antibiotic Book 2022",
+   "reviewed": false,
+   "recall": [
+    {
+     "q": "Which target do vancomycin and β-lactams share?",
+     "a": "The cell wall. Both stop it being built, so the bacterium bursts."
+    },
+    {
+     "q": "Why does metronidazole only work on anaerobes?",
+     "a": "It must be activated by reduction, which happens only in low-oxygen cells."
+    },
+    {
+     "q": "Why is cotrimoxazole safe for human cells?",
+     "a": "Humans take folate from food; bacteria must make it."
+    }
+   ]
+  },
+  {
+   "id": "intracell",
+   "slides": [
+    {
+     "k": "Some bugs hide inside our cells",
+     "t": "Typhoid, scrub typhus, rickettsia, Legionella and Chlamydia live inside cells.",
+     "bugs": [
+      "typh",
+      "ori",
+      "leg",
+      "chl"
+     ]
+    },
+    {
+     "k": "β-lactams stay outside",
+     "t": "They cannot get into cells well, so they miss these bugs even if 'sensitive' in the lab."
+    },
+    {
+     "k": "Drugs that get in",
+     "t": "Doxycycline, azithromycin and quinolones reach inside cells.",
+     "drugs": [
+      "dox",
+      "azm",
+      "cip"
+     ]
+    },
+    {
+     "k": "That is why scrub needs doxycycline",
+     "t": "Ceftriaxone does nothing for scrub typhus. Doxycycline cures it in 48 hours.",
+     "bugs": [
+      "ori"
+     ],
+     "drugs": [
+      "dox"
+     ]
+    },
+    {
+     "k": "And why typhoid takes time",
+     "t": "Even on the right drug, typhoid fever can take 5–7 days to settle."
+    },
+    {
+     "k": "No cell wall, no β-lactam",
+     "t": "Mycoplasma has no wall at all, so β-lactams have nothing to hit.",
+     "bugs": [
+      "mpn"
+     ]
+    }
+   ],
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019, Ch. 2",
+   "reviewed": false,
+   "recall": [
+    {
+     "q": "Why does ceftriaxone fail in scrub typhus?",
+     "a": "Orientia lives inside cells, and β-lactams do not get in."
+    },
+    {
+     "q": "Name three drugs that reach bacteria inside cells.",
+     "a": "Doxycycline, azithromycin and fluoroquinolones."
+    },
+    {
+     "q": "Why do β-lactams not work on Mycoplasma?",
+     "a": "It has no cell wall to attack."
+    }
+   ]
+  },
+  {
+   "id": "icmr8",
+   "slides": [
+    {
+     "k": "India's national rules: eight steps",
+     "t": "ICMR's guideline opens with eight steps of rational antibiotic use."
+    },
+    {
+     "k": "1. Diagnose first. 2. Limit empiric use",
+     "t": "Empiric antibiotics only for the seriously ill: sepsis, pneumonia, VAP, neutropenia, necrotising fasciitis."
+    },
+    {
+     "k": "3. Know your bugs. 4. Choose well",
+     "t": "Predict the bug from the syndrome and your antibiogram. Right drug, dose, route and tissue reach."
+    },
+    {
+     "k": "5. De-escalate",
+     "t": "Narrow, combine to one drug, switch IV to oral. ICMR: safe even in septic shock."
+    },
+    {
+     "k": "6. Stop when there is no infection",
+     "t": "Viral throat, sinus and chest; simple abscess; bacteria in urine; colonisers; low fever."
+    },
+    {
+     "k": "7. Shorten. 8. Dose by PK/PD",
+     "t": "Pneumonia 5 days, cellulitis 5, intra-abdominal 4–7, surgery 1 dose. Write the stop date."
+    }
+   ],
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019, Ch. 1, p. 1–4",
+   "reviewed": false,
+   "recall": [
+    {
+     "q": "Name ICMR's five situations that justify empiric antibiotics.",
+     "a": "Febrile neutropenia, severe sepsis or shock, community pneumonia, VAP, necrotising fasciitis."
+    },
+    {
+     "q": "ICMR duration for community pneumonia and for cellulitis?",
+     "a": "5 days each."
+    },
+    {
+     "q": "What is 'redundant cover'?",
+     "a": "Double Gram-negative or double anaerobic cover, such as metronidazole on top of piperacillin-tazobactam."
+    }
+   ]
+  },
+  {
+   "id": "india",
+   "slides": [
+    {
+     "k": "Why Indian choices differ from Western books",
+     "t": "Our resistance rates are among the world's highest. Empiric choices must reflect that."
+    },
+    {
+     "k": "E. coli and Klebsiella",
+     "t": "Up to 75% resist ceftriaxone (ESBL) and up to 80% resist quinolones.",
+     "bugs": [
+      "esbl",
+      "kpn"
+     ]
+    },
+    {
+     "k": "Carbapenems are slipping",
+     "t": "Up to 50% of Klebsiella resist carbapenems, and colistin resistance is rising.",
+     "bugs": [
+      "cre"
+     ]
+    },
+    {
+     "k": "Typhoid and quinolones",
+     "t": "Up to 69% of Salmonella Typhi resist quinolones. Azithromycin or ceftriaxone instead.",
+     "bugs": [
+      "typh"
+     ],
+     "drugs": [
+      "azm",
+      "cro"
+     ]
+    },
+    {
+     "k": "Good news: some old drugs still work",
+     "t": "Penicillin still kills pneumococcus. Most community Staph aureus is still MSSA.",
+     "drugs": [
+      "pen",
+      "clox"
+     ]
+    },
+    {
+     "k": "We use the most antibiotics on earth",
+     "t": "India was the largest consumer in 2010. Much is bought without a prescription."
+    }
+   ],
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019, Ch. 1–2, p. 1, 7–8",
+   "reviewed": false,
+   "recall": [
+    {
+     "q": "What share of Indian E. coli and Klebsiella may resist third-generation cephalosporins?",
+     "a": "Up to 75%, mostly from ESBL production."
+    },
+    {
+     "q": "Why is ciprofloxacin a poor choice for typhoid in India?",
+     "a": "Up to 69% of Salmonella Typhi resist quinolones."
+    },
+    {
+     "q": "Which drug remains the drug of choice for pneumococcus?",
+     "a": "Penicillin."
+    }
+   ]
+  },
+  {
+   "id": "fever",
+   "slides": [
+    {
+     "k": "Most fevers need no antibiotic",
+     "t": "ICMR: the majority of acute fevers without a clear source need none."
+    },
+    {
+     "k": "Days 1–2: wait and watch",
+     "t": "No tests and no antibiotics if the patient is well. Paracetamol and fluids."
+    },
+    {
+     "k": "Days 3–4: test for malaria",
+     "t": "Blood count plus a smear or rapid test. Dengue NS1 if suspected."
+    },
+    {
+     "k": "Day 5 and beyond: widen the search",
+     "t": "Blood cultures, then dengue, scrub, leptospira serology. X-ray and ultrasound after day 7."
+    },
+    {
+     "k": "Clues in the examination",
+     "t": "Eschar: scrub. Red eyes and calf pain: leptospira. Big spleen and gut symptoms: typhoid.",
+     "bugs": [
+      "ori",
+      "lep",
+      "typh"
+     ]
+    },
+    {
+     "k": "Widal and Weil-Felix mislead",
+     "t": "Use blood culture for typhoid and IgM ELISA for scrub typhus."
+    }
+   ],
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019, Ch. 2, p. 5–11",
+   "reviewed": false,
+   "recall": [
+    {
+     "q": "ICMR: what should you do for a well patient on day 1–2 of fever?",
+     "a": "No tests and no antibiotics; symptom relief and review."
+    },
+    {
+     "q": "Which test confirms typhoid, and which one misleads?",
+     "a": "Blood culture confirms. Widal misleads."
+    },
+    {
+     "q": "Fever with an eschar suggests which infection and which drug?",
+     "a": "Scrub typhus; doxycycline."
+    }
+   ]
+  },
+  {
+   "id": "tropical",
+   "slides": [
+    {
+     "k": "Malaria: test, then treat",
+     "t": "Treat only after a positive smear or rapid test. Species decides the drug."
+    },
+    {
+     "k": "Vivax: two drugs for two stages",
+     "t": "Chloroquine clears the blood. Primaquine for 14 days kills liver hypnozoites. Check G6PD."
+    },
+    {
+     "k": "Falciparum: always a combination",
+     "t": "ACT: artesunate plus a partner. Artemisinin alone breeds resistance."
+    },
+    {
+     "k": "Severe malaria: IV artesunate",
+     "t": "2.4 mg/kg at 0, 12 and 24 hours, then daily. It beats quinine on survival."
+    },
+    {
+     "k": "Scrub typhus and leptospirosis",
+     "t": "Doxycycline for 7 days treats both. Penicillin or ceftriaxone for severe leptospirosis.",
+     "bugs": [
+      "ori",
+      "lep"
+     ],
+     "drugs": [
+      "dox",
+      "pen"
+     ]
+    },
+    {
+     "k": "Never rifampicin alone",
+     "t": "It may work for scrub typhus, but it breeds rifampicin-resistant TB.",
+     "drugs": [
+      "dox"
+     ]
+    }
+   ],
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019, Ch. 2, p. 9–27",
+   "reviewed": false,
+   "recall": [
+    {
+     "q": "Why does vivax malaria need primaquine?",
+     "a": "To kill liver hypnozoites that cause relapse."
+    },
+    {
+     "q": "Why is artemisinin never given alone?",
+     "a": "Monotherapy breeds artemisinin resistance; ACT pairs it with a partner drug."
+    },
+    {
+     "q": "ICMR first-line for scrub typhus?",
+     "a": "Doxycycline 100 mg twice daily for 7 days."
+    }
+   ]
+  },
+  {
+   "id": "abdomen",
+   "slides": [
+    {
+     "k": "Drain it, then treat it",
+     "t": "In abdominal infection, source control matters more than the drug."
+    },
+    {
+     "k": "One drug can cover gut and anaerobes",
+     "t": "Piperacillin-tazobactam, cefoperazone-sulbactam and carbapenems all cover anaerobes.",
+     "drugs": [
+      "tzp",
+      "mem"
+     ]
+    },
+    {
+     "k": "So no extra metronidazole",
+     "t": "Adding it to these is double anaerobic cover, with no benefit."
+    },
+    {
+     "k": "4 to 7 days after source control",
+     "t": "Longer only if the source cannot be controlled."
+    },
+    {
+     "k": "Cirrhosis with fever: tap the ascites",
+     "t": "Over 250 neutrophils per mm³ is SBP. Put 10 mL in a blood culture bottle at the bedside."
+    },
+    {
+     "k": "Liver abscess: think amoeba too",
+     "t": "Here metronidazole treats amoebae, so it is not redundant.",
+     "drugs": [
+      "mtz"
+     ]
+    }
+   ],
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019, Ch. 5, p. 45–50",
+   "reviewed": false,
+   "recall": [
+    {
+     "q": "When is metronidazole not redundant with piperacillin-tazobactam?",
+     "a": "In liver abscess, where it treats amoebae."
+    },
+    {
+     "q": "What ascitic neutrophil count defines SBP?",
+     "a": "Over 250 per mm³."
+    },
+    {
+     "q": "Why inoculate ascitic fluid into blood culture bottles at the bedside?",
+     "a": "It raises culture yield from about 65% to 90%."
+    }
+   ]
+  },
+  {
+   "id": "hai",
+   "slides": [
+    {
+     "k": "Hospital infections have different bugs",
+     "t": "Acinetobacter, Klebsiella and Pseudomonas take over after days in ICU.",
+     "bugs": [
+      "acin",
+      "kpn",
+      "pae"
+     ]
+    },
+    {
+     "k": "Ventilator pneumonia: 8 days",
+     "t": "Start broad by your unit's data. Narrow on the tracheal culture."
+    },
+    {
+     "k": "Colistin is a last resort",
+     "t": "ICMR: only when everything else tested is resistant.",
+     "drugs": [
+      "col"
+     ]
+    },
+    {
+     "k": "Catheter urine: change the catheter",
+     "t": "Bacteria live in the biofilm. Treat only with symptoms, for 7 days."
+    },
+    {
+     "k": "Line infection: pull the line",
+     "t": "Most central line bloodstream infections need the line out."
+    },
+    {
+     "k": "Prevention beats any antibiotic",
+     "t": "Hand hygiene and care bundles stop these infections from happening."
+    }
+   ],
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019, Ch. 10, p. 93–125",
+   "reviewed": false,
+   "recall": [
+    {
+     "q": "ICMR duration for hospital-acquired pneumonia?",
+     "a": "8 days."
+    },
+    {
+     "q": "Why change the catheter before treating a catheter UTI?",
+     "a": "Bacteria live in the biofilm on it, where antibiotics cannot reach."
+    },
+    {
+     "q": "When does ICMR allow colistin?",
+     "a": "Only when the isolate resists all other tested antibiotics."
+    }
+   ]
+  },
+  {
+   "id": "critical",
+   "slides": [
+    {
+     "k": "Three emergencies, one rule",
+     "t": "Meningitis, endocarditis and neutropenic fever: cultures fast, first dose fast."
+    },
+    {
+     "k": "Meningitis: double doses",
+     "t": "Ceftriaxone 2 g every 12 hours plus vancomycin. Dexamethasone with the first dose.",
+     "drugs": [
+      "cro",
+      "van"
+     ]
+    },
+    {
+     "k": "Over 50? Add ampicillin",
+     "t": "Listeria resists every cephalosporin.",
+     "bugs": [
+      "lis"
+     ],
+     "drugs": [
+      "amp"
+     ]
+    },
+    {
+     "k": "Endocarditis: three cultures first",
+     "t": "Then cover strep and Enterococcus; vancomycin if Staph aureus is likely.",
+     "bugs": [
+      "viri",
+      "efae",
+      "mssa"
+     ]
+    },
+    {
+     "k": "Neutropenic fever: within one hour",
+     "t": "Piperacillin-tazobactam plus amikacin. Continue until neutrophils pass 500.",
+     "drugs": [
+      "tzp",
+      "amk"
+     ]
+    },
+    {
+     "k": "De-escalate even here",
+     "t": "ICMR: de-escalation is safe in febrile neutropenia and septic shock."
+    }
+   ],
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019, Ch. 8, 11, 13",
+   "reviewed": false,
+   "recall": [
+    {
+     "q": "Why add ampicillin for meningitis in the over-50s?",
+     "a": "To cover Listeria, which resists all cephalosporins."
+    },
+    {
+     "q": "When can broad antibiotics stop in febrile neutropenia?",
+     "a": "Afebrile for 2 days and neutrophils over 500."
+    },
+    {
+     "q": "How many blood culture sets before treating suspected endocarditis?",
+     "a": "Three, from separate sites."
+    }
+   ]
+  },
+  {
+   "id": "tb",
+   "slides": [
+    {
+     "k": "India has the world's largest TB burden",
+     "t": "Every antibiotic decision in a cough must think of TB."
+    },
+    {
+     "k": "Quinolones partly treat TB",
+     "t": "A course for 'pneumonia' can mask TB for weeks and delay the diagnosis.",
+     "drugs": [
+      "lvx"
+     ]
+    },
+    {
+     "k": "And breed resistant TB",
+     "t": "Levofloxacin and moxifloxacin are core drugs for drug-resistant TB. Misuse wastes them."
+    },
+    {
+     "k": "Linezolid and rifampicin too",
+     "t": "Both are TB drugs. ICMR: linezolid only after TB is ruled out; no rifampicin alone.",
+     "drugs": [
+      "lzd"
+     ]
+    },
+    {
+     "k": "Cough over 2 weeks: test, don't treat",
+     "t": "Send sputum for a molecular test. It also detects rifampicin resistance."
+    },
+    {
+     "k": "TB always needs a combination",
+     "t": "Like HIV and malaria: one drug alone lets resistant mutants win."
+    }
+   ],
+   "source": "National TB Elimination Programme (NTEP) guidance; ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019, p. 38–41",
+   "reviewed": false,
+   "recall": [
+    {
+     "q": "Why avoid fluoroquinolones in a cough before TB is excluded?",
+     "a": "They partly treat TB, delay diagnosis and breed resistant TB."
+    },
+    {
+     "q": "Which three infections always need combination therapy, and why?",
+     "a": "TB, HIV and falciparum malaria: one drug alone selects resistant mutants."
+    },
+    {
+     "q": "What should a cough over 2 weeks trigger?",
+     "a": "A sputum molecular TB test."
+    }
+   ]
+  },
+  {
+   "id": "beyond",
+   "slides": [
+    {
+     "k": "Antimicrobials are more than antibiotics",
+     "t": "Antivirals, antifungals and antiparasitics follow the same stewardship rules."
+    },
+    {
+     "k": "Antivirals hit viral enzymes",
+     "t": "Acyclovir blocks herpes DNA polymerase. Oseltamivir blocks flu's escape from the cell."
+    },
+    {
+     "k": "HSV encephalitis cannot wait",
+     "t": "Acyclovir 10 mg/kg IV every 8 hours at the first suspicion."
+    },
+    {
+     "k": "Flu: oseltamivir early",
+     "t": "75 mg twice daily, best within 48 hours, and for anyone severely ill."
+    },
+    {
+     "k": "Parasites: match the drug",
+     "t": "Metronidazole for amoebae and Giardia. Albendazole for worms. Ivermectin for scabies."
+    },
+    {
+     "k": "Resistance is universal",
+     "t": "HIV, malaria, Candida and worms all evolve resistance. Use each drug only when needed."
+    }
+   ],
+   "source": "ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019, Table 4.4, 5.4, 8.6",
+   "reviewed": false,
+   "recall": [
+    {
+     "q": "What enzyme does acyclovir block?",
+     "a": "Herpes virus DNA polymerase."
+    },
+    {
+     "q": "ICMR dose of acyclovir for HSV encephalitis?",
+     "a": "10 mg/kg IV every 8 hours."
+    },
+    {
+     "q": "ICMR drug and course for amoebic dysentery?",
+     "a": "Metronidazole 500 mg three times daily for 5 days."
+    }
+   ]
+  },
+  {
+   "id": "amsp",
+   "slides": [
+    {
+     "k": "ICMR's stewardship toolkit",
+     "t": "Two strategies have the strongest evidence. Everything else supports them."
+    },
+    {
+     "k": "1. Prospective audit and feedback",
+     "t": "A steward reviews patients on antibiotics and advises the team. Days of therapy fall."
+    },
+    {
+     "k": "2. Restriction and pre-authorisation",
+     "t": "Reserve drugs need approval before the second dose."
+    },
+    {
+     "k": "Start smart, then focus",
+     "t": "Start: cultures, indication, dose and review date. Focus at 48 h: stop, switch, change, continue or OPAT."
+    },
+    {
+     "k": "Teaching alone fades",
+     "t": "ICMR: education without active intervention has little lasting effect."
+    },
+    {
+     "k": "The core elements",
+     "t": "Leadership, accountability, drug expertise, action, tracking, reporting and education."
+    }
+   ],
+   "source": "ICMR Antimicrobial Stewardship Program Guideline 2018",
+   "reviewed": false,
+   "recall": [
+    {
+     "q": "Which two stewardship strategies have the strongest evidence?",
+     "a": "Prospective audit with feedback, and formulary restriction with pre-authorisation."
+    },
+    {
+     "q": "What are the five 'focus' decisions at 48 hours?",
+     "a": "Stop, switch IV to oral, change, continue, or outpatient IV therapy."
+    },
+    {
+     "q": "Does education alone change prescribing for long?",
+     "a": "No. It must be paired with active intervention."
+    }
+   ]
+  },
+  {
+   "id": "diagnostic",
+   "slides": [
+    {
+     "k": "Diagnostic stewardship",
+     "t": "Right test, right patient, right time. A wrong test leads to a wrong antibiotic."
+    },
+    {
+     "k": "Culture before the first dose",
+     "t": "But never delay antibiotics in sepsis to get cultures. Do both fast."
+    },
+    {
+     "k": "Do not culture what you will not treat",
+     "t": "Urine from a catheter without symptoms leads to needless antibiotics."
+    },
+    {
+     "k": "Procalcitonin helps you stop",
+     "t": "Low or falling procalcitonin supports a shorter course. It never replaces judgement."
+    },
+    {
+     "k": "Rapid tests change the drug sooner",
+     "t": "Strep tests, MRSA PCR and carbapenemase tests guide early escalation or narrowing."
+    },
+    {
+     "k": "Know your tests' limits",
+     "t": "Widal and Weil-Felix mislead. Blood culture and IgM ELISA are better."
+    }
+   ],
+   "source": "ICMR Antimicrobial Stewardship Program Guideline 2018; ICMR Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd ed. 2019",
+   "reviewed": false,
+   "recall": [
+    {
+     "q": "Why not send urine cultures from catheters without symptoms?",
+     "a": "Positives are colonisation and lead to needless antibiotics."
+    },
+    {
+     "q": "What can procalcitonin safely do in respiratory infection?",
+     "a": "Reduce antibiotic exposure without raising mortality."
+    },
+    {
+     "q": "Should antibiotics in sepsis wait for cultures?",
+     "a": "No. Take cultures fast, but do not delay the first dose."
+    }
+   ]
   }
  ]
 }
