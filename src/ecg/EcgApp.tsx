@@ -126,7 +126,7 @@ export default function EcgApp() {
               return <a key={h} href={`#/${h}`} aria-current={on ? 'page' : undefined} className={`h-9 px-4 shrink-0 inline-flex items-center rounded-full text-sm font-medium border transition-colors ${on ? 'bg-ink text-white border-ink' : 'bg-card border-line-strong text-ink hover:border-ink/40'}`}>{l}</a>; })}
           </nav>}
           {page === 'placement' ? <Placement /> : page === 'learn' ? <Learn /> : page === 'unit' ? <UnitPage id={arg} />
-            : page === 'practice' ? <Practice mode={arg === 'daily' ? 'daily' : 'practice'} topic={arg && arg.startsWith('u-') ? arg.slice(2) : undefined} key={arg || 'p'} />
+            : page === 'practice' ? <Practice mode={arg === 'daily' ? 'daily' : 'practice'} topic={arg && arg.startsWith('u-') ? arg.slice(2) : undefined} ecgId={arg && arg.startsWith('e-') ? arg.slice(2) : undefined} key={arg || 'p'} />
             : page === 'emergency' ? <Emergency /> : page === 'exam' ? <Exam /> : page === 'mcq' ? <Mcq /> : page === 'install' ? <InstallPage /> : page === 'legal' ? <Legal doc={arg} /> : page === 'upgrade' ? <Upgrade code={arg} /> : page === 'library' ? (arg ? <LibraryTopic slug={arg} /> : <Library />) : page === 'me' ? <Me /> : page === 'about' ? <About /> : page === 'lab' ? (arg ? <LabModule id={arg} /> : <Lab />) : <Home />}
         </main>
         <footer className="max-w-6xl mx-auto px-4 mt-20 pt-6 border-t border-line text-[13px] text-muted leading-relaxed">
