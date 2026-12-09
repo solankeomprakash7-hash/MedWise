@@ -15,12 +15,24 @@ if (typeof window !== 'undefined') {
 }
 const ls = { get: (k: string) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* blocked */ } } };
 const standalone = () => typeof window !== 'undefined' && (matchMedia('(display-mode: standalone)').matches || (navigator as unknown as { standalone?: boolean }).standalone === true);
-const ios = () => typeof navigator !== 'undefined' && /iphone|ipad|ipod/i.test(navigator.userAgent);
+const ua = () => (typeof navigator === 'undefined' ? '' : navigator.userAgent);
+/** Which way this phone installs: the browser's own prompt, iPhone Safari's Share menu, the Android Chrome menu,
+ *  or first leaving an in-app browser (Instagram, Facebook and other apps' built-in browsers cannot install). */
+export type How = 'prompt' | 'ios' | 'android' | 'inapp' | 'installed' | 'desktop';
+function detect(): How {
+  if (standalone()) return 'installed';
+  if (deferred) return 'prompt';
+  const u = ua();
+  if (/FBAN|FBAV|Instagram|Line\/|Snapchat|; wv\)/i.test(u)) return 'inapp';
+  if (/iphone|ipad|ipod/i.test(u)) return 'ios';
+  if (/android/i.test(u)) return 'android';
+  return 'desktop';
+}
 
 function useInstall() {
   const [, force] = React.useReducer(x => x + 1, 0);
   React.useEffect(() => { subs.add(force); return () => { subs.delete(force); }; }, []);
-  const can = !!deferred, how: 'prompt' | 'ios' | null = standalone() ? null : can ? 'prompt' : ios() ? 'ios' : null;
+  const how = detect();
   const install = async () => {
     if (!deferred) return;
     track('app_install_prompt');
@@ -32,6 +44,25 @@ function useInstall() {
   return { how, install };
 }
 
+const Dots = () => <b aria-label="menu">⋮</b>;
+/** Step-by-step instructions for one way of installing. */
+export function InstallSteps({ how }: { how: How }) {
+  const li = 'flex gap-2'; const n = (k: number) => <span className="w-6 h-6 rounded-full bg-ink text-white text-xs font-mono flex items-center justify-center shrink-0">{k}</span>;
+  if (how === 'ios') return <ol className="text-sm flex flex-col gap-2">
+    <li className={li}>{n(1)}<span>Open this page in <b>Safari</b>, then tap <Share size={14} className="inline -mt-0.5" aria-label="Share" /> <b>Share</b> at the bottom.</span></li>
+    <li className={li}>{n(2)}<span>Scroll down and tap <b>Add to Home Screen</b>.</span></li>
+    <li className={li}>{n(3)}<span>Tap <b>Add</b>. MedWise ECG appears with your apps.</span></li></ol>;
+  if (how === 'android') return <ol className="text-sm flex flex-col gap-2">
+    <li className={li}>{n(1)}<span>Open this page in <b>Chrome</b> and tap <Dots /> at the top right.</span></li>
+    <li className={li}>{n(2)}<span>Tap <b>Install app</b> (or <b>Add to Home screen</b>).</span></li>
+    <li className={li}>{n(3)}<span>Tap <b>Install</b>. MedWise ECG appears with your apps.</span></li></ol>;
+  if (how === 'inapp') return <ol className="text-sm flex flex-col gap-2">
+    <li className={li}>{n(1)}<span>This page is open inside another app, which cannot install apps. Tap <Dots /> or <b>⋯</b> at the top right.</span></li>
+    <li className={li}>{n(2)}<span>Tap <b>Open in browser</b> (Chrome or Safari).</span></li>
+    <li className={li}>{n(3)}<span>There, tap <b>Install</b> on the app's Home page.</span></li></ol>;
+  return null;
+}
+
 const DISMISS = 'mw-install-dismissed', DAYS = 21;
 
 /** A card inviting the learner to add the app to the home screen. Hidden once installed or dismissed (for 3 weeks). */
@@ -39,24 +70,48 @@ export function InstallCard({ always = false }: { always?: boolean }) {
   const { how, install } = useInstall();
   const [hidden, setHidden] = React.useState(() => !always && +(ls.get(DISMISS) || 0) > Date.now() - DAYS * 864e5);
   const [steps, setSteps] = React.useState(false);
-  if (!how || hidden) return null;
+  if (how === 'installed' || how === 'desktop' || hidden) return null;
   return (
-    <div className="card p-4 flex gap-3 items-start">
+    <div className="card p-4 flex gap-3 items-start border-accent/50">
       <img src="/brand/app-icon-192.png" alt="" className="w-11 h-11 rounded-[10px] shrink-0 border border-line" />
-      <div className="flex-1 min-w-0 flex flex-col gap-1.5">
-        <p className="font-medium">Add MedWise ECG to your home screen</p>
-        <p className="text-sm text-muted">Opens in one tap like an app, full screen. Lessons, the Library and ECGs you have opened work without internet.</p>
-        {how === 'prompt' && <div><button className="btn-primary !h-10 !text-sm" onClick={install}><Download size={16} />Install the app</button></div>}
-        {how === 'ios' && (steps
-          ? <ol className="text-sm list-decimal pl-5 flex flex-col gap-1">
-              <li>Tap <Share size={14} className="inline -mt-0.5" aria-label="Share" /> <b>Share</b> at the bottom of Safari.</li>
-              <li>Scroll down and tap <b>Add to Home Screen</b>.</li>
-              <li>Tap <b>Add</b>. MedWise ECG appears with your apps.</li>
-            </ol>
-          : <div><button className="btn-primary !h-10 !text-sm" onClick={() => { setSteps(true); track('app_install_prompt', { platform: 'ios' }); }}>Show me how</button></div>)}
+      <div className="flex-1 min-w-0 flex flex-col gap-2">
+        <p className="font-medium">Install MedWise ECG on your phone</p>
+        <p className="text-sm text-muted">Free, no Play Store needed. Opens in one tap, full screen, and lessons and the Library work without internet.</p>
+        {how === 'prompt' ? <div><button className="btn-primary !h-11" onClick={install}><Download size={17} />Install the app</button></div>
+          : steps ? <InstallSteps how={how} />
+          : <div><button className="btn-primary !h-11" onClick={() => { setSteps(true); track('app_install_prompt', { platform: how }); }}><Download size={17} />Install the app</button></div>}
       </div>
       {!always && <button className="text-muted hover:text-ink p-1 -m-1" aria-label="Not now" onClick={() => { ls.set(DISMISS, String(Date.now())); setHidden(true); }}><X size={18} /></button>}
     </div>
+  );
+}
+
+/** #/install: the page the main website's "Install the app" button opens. */
+export function InstallPage() {
+  const { how, install } = useInstall();
+  React.useEffect(() => { track('install_page', { how }); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const others = (['android', 'ios', 'inapp'] as How[]).filter(h => h !== how);
+  const name: Record<string, string> = { android: 'Android (Chrome)', ios: 'iPhone (Safari)', inapp: 'Opened from Instagram, Facebook or another app' };
+  return (
+    <section className="flex flex-col gap-6 max-w-xl">
+      <div className="flex items-center gap-4">
+        <img src="/brand/app-icon-192.png" alt="" className="w-16 h-16 rounded-[14px] border border-line" />
+        <div><p className="eyebrow eyebrow-dot">Install</p><h1 className="text-3xl font-display leading-tight">MedWise ECG on your phone</h1></div>
+      </div>
+      <ul className="text-sm text-muted flex flex-col gap-1.5">
+        {['Opens in one tap from your home screen, full screen like any app', 'Lessons, the Library and saved ECGs work without internet', 'Free, and no Play Store or App Store needed', 'Your progress stays the same on the phone and the web'].map(t =>
+          <li key={t} className="flex gap-2"><Check size={16} className="text-ok shrink-0 mt-0.5" />{t}</li>)}
+      </ul>
+      <div className="card p-5 flex flex-col gap-3">
+        {how === 'installed' ? <p className="font-medium flex items-center gap-2"><Check size={18} className="text-ok" />Installed. You are using the app.</p>
+          : how === 'prompt' ? <><p className="font-medium">One tap:</p><div><button className="btn-primary !h-12 !text-base" onClick={install}><Download size={18} />Install the app</button></div></>
+          : how === 'desktop' ? <p className="text-sm">Open <b>medwiseee.netlify.app/ecg</b> on your phone to install it there.</p>
+          : <><p className="font-medium">On this phone:</p><InstallSteps how={how} /></>}
+      </div>
+      {how !== 'installed' && <details className="card p-4"><summary className="cursor-pointer text-sm font-medium">Steps for other phones</summary>
+        <div className="flex flex-col gap-4 mt-4">{others.map(h => <div key={h} className="flex flex-col gap-2"><p className="text-sm font-medium">{name[h]}</p><InstallSteps how={h} /></div>)}</div></details>}
+      <div className="flex flex-wrap gap-3"><a href="#/home" className="btn-secondary">Go to the app</a></div>
+    </section>
   );
 }
 

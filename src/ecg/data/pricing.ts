@@ -6,7 +6,7 @@ export const PLAN = {
   months: 12,
   rupees: 499,
   /** Launch price, until the end of this date in India (IST). After it, the full price applies automatically. */
-  launch: { rupees: 299, until: '2027-01-31' },
+  launch: { rupees: 299, until: '2026-12-31' },
 } as const;
 
 export function priceNow(now = new Date()) {
