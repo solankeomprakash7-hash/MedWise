@@ -72,7 +72,7 @@ export function BodyMap({ active, onPick }: { active: string | null; onPick: (id
         const edge = left ? 92 : 268;
         const on = active === s.id;
         return (
-          <g key={s.id} role="button" tabIndex={0} aria-label={s.name} aria-pressed={on} className="cursor-pointer outline-none"
+          <g key={s.id} role="button" tabIndex={0} aria-label={s.name} aria-pressed={on} className="bodyspot cursor-pointer outline-none"
             onClick={() => pick(s.id)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(s.id); } }}>
             <polyline points={`${sp.x},${sp.y} ${edge},${sp.ly} ${left ? lx + 70 : lx - 70},${sp.ly}`} fill="none"
               stroke={on ? 'var(--teal)' : EDGE} strokeWidth={on ? 1.4 : 0.8} />
@@ -87,6 +87,7 @@ export function BodyMap({ active, onPick }: { active: string | null; onPick: (id
                 transition={{ duration: 1.8, repeat: Infinity, ease: 'easeOut', delay: (sp.y % 7) * 0.2 }} />
             )}
             <circle cx={sp.x} cy={sp.y} r={on ? 9 : 7} fill={on ? 'var(--teal)' : 'white'} stroke="var(--teal)" strokeWidth={2} style={{ transition: 'r .2s' }} />
+            <circle className="spot-focus" cx={sp.x} cy={sp.y} r={15} fill="none" stroke="var(--teal-ink)" strokeWidth={2.5} strokeDasharray="4 3" />
             <circle cx={sp.x} cy={sp.y} r={22} fill="transparent" />
             <rect x={left ? lx - 4 : lx - 84} y={sp.ly - 18} width={88} height={22} fill="transparent" />
           </g>

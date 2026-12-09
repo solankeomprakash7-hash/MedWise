@@ -54,7 +54,7 @@ export function GuideFlow({ id, onClose, onOpenCard, onOutcome }: { id: string; 
           <div className="flex flex-col gap-1.5 pb-3">
             {trail.map((t, i) => (
               <div key={i} className="flex items-start gap-2 px-1">
-                <span className={`label mt-0.5 shrink-0 rounded-full px-1.5 py-0.5 text-[8.5px] ${t.ans ? 'bg-teal/20 text-teal-ink' : 'bg-line text-ink-soft'}`}>{t.ans ? 'Yes' : 'No'}</span>
+                <span className={`label mt-0.5 shrink-0 rounded-full px-1.5 py-0.5 text-[10px] ${t.ans ? 'bg-teal/20 text-teal-ink' : 'bg-line text-ink-soft'}`}>{t.ans ? 'Yes' : 'No'}</span>
                 <span className="line-clamp-2 text-[12.5px] leading-snug text-ink-soft">{s.nodes[t.node].q}</span>
               </div>
             ))}
@@ -143,7 +143,7 @@ function Result({ o }: { o: Outcome }) {
       )}
       {o.cite && (
         <div className="flex items-center gap-2 border-t border-line px-5 py-2.5">
-          <span className="label shrink-0 rounded-full bg-teal/15 px-2 py-0.5 text-[8.5px] text-teal-ink">India</span>
+          <span className="label shrink-0 rounded-full bg-teal/15 px-2 py-0.5 text-[10px] text-teal-ink">India</span>
           <p className="font-mono text-[11px] leading-snug text-ink-soft">{o.cite}</p>
         </div>
       )}
@@ -160,7 +160,7 @@ function RxLine({ r, small = false }: { r: Rx; small?: boolean }) {
         <p className={`${small ? 'text-[14px]' : 'text-[16px]'} font-medium leading-tight text-ink`}>{r.name}</p>
         <p className="text-[12.5px] leading-snug text-ink-soft">{r.dose}{r.days > 1 ? ` · ${r.days} days` : ''}</p>
       </div>
-      {(d?.dose.renalAdjust || r.renal) && <span className="label shrink-0 rounded-full bg-watch/25 px-1.5 py-0.5 text-[8.5px] text-ink">Renal</span>}
+      {(d?.dose.renalAdjust || r.renal) && <span className="label shrink-0 rounded-full bg-watch/25 px-1.5 py-0.5 text-[10px] text-ink">Renal</span>}
     </div>
   );
 }

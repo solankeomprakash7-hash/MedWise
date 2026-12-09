@@ -89,7 +89,7 @@ export function LearnScreen() {
                 style={{ boxShadow: on ? '0 0 0 2px var(--teal), var(--shadow)' : undefined }}>
                 <span className={`grid h-8 w-8 place-items-center rounded-full font-mono text-[14px] ${full ? 'lit' : on ? 'bg-teal/15 text-teal-ink' : 'bg-line text-ink-soft'}`}>{full ? <CheckIcon width={15} height={15} /> : l.n}</span>
                 <span className="text-center text-[10px] leading-tight text-ink">{l.title.split(' ')[0]}</span>
-                {l.n === rec && <span className="label absolute -top-1.5 rounded-full bg-teal px-1.5 text-[7.5px] text-white">You</span>}
+                {l.n === rec && <span className="label absolute -top-1.5 rounded-full bg-teal-ink px-1.5 text-[10px] text-white">You</span>}
               </Pressable>
             );
           })}
@@ -106,7 +106,7 @@ export function LearnScreen() {
               <RulerBar className="flex-1" value={levelDone(lv) / levelTotal(lv)} label={`Level ${lv} progress`} />
               <span className="font-mono text-[12px] text-ink-soft tnum">{levelDone(lv)}/{levelTotal(lv)}</span>
             </div>
-            <Pressable onClick={() => setCert(true)} className={`mt-2 w-full rounded-full py-2 text-[13.5px] ${complete ? 'lit font-medium' : 'glass text-ink-soft'}`}>
+            <Pressable onClick={() => setCert(true)} className={`mt-2 min-h-11 w-full rounded-full text-[13.5px] ${complete ? 'lit font-medium' : 'glass text-ink-soft'}`}>
               {complete ? `Your Level ${lv} certificate` : `Certificate when all ${levelTotal(lv)} steps are done`}
             </Pressable>
           </div>
