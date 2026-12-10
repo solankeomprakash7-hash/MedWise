@@ -111,3 +111,35 @@ Since then, it's our rule.
 One normal ECG reassures us for a minute.
 A series reassures us for the patient.
 ```
+
+### 9. Unstable angina: "Troponin normal twice" (story, "we"), ~58 s
+Label as a composite case.
+```
+Troponin normal twice. We almost sent him home.
+62, smoker, diabetic.
+For months, chest tightness after climbing two floors. Settled with rest.
+Today it came on while he was sitting.
+ECG, normal. Troponin at 0 and 1 hour, both normal.
+The discharge sheet was half written.
+Then our senior asked one question. Not a test.
+We'll get there.
+Here's what we'd missed.
+Normal troponin means no heart muscle has died yet.
+It doesn't mean the artery is safe.
+Chest pain at rest, or getting worse quickly, with normal troponin?
+That's unstable angina.
+A plaque that's cracked, and a clot that comes and goes.
+So, the question our senior asked.
+"How has his pain changed?"
+Two floors used to bring it on.
+Last week, 50 metres. Today, sitting in a chair.
+That pattern was the diagnosis.
+We repeated his ECG during the next episode of pain.
+ST depression, V4 to V6.
+Aspirin, anticoagulation, and a cardiology review for angiography.
+Troponin normal twice. The story wasn't.
+```
+Notes: unstable angina = rest angina, new-onset or crescendo angina without a troponin rise (less common in the hs-troponin era, but real).
+ECG may be normal between episodes; repeat during pain (transient ST depression/T inversion). Manage as NSTE-ACS: antiplatelet,
+anticoagulation, risk score (e.g. GRACE), and invasive strategy timed by risk (ESC 2023 ACS guidelines).
+On screen: the pain timeline (2 floors → 50 m → at rest) as a shrinking bar, then the ECG with ST depression in V4–V6 circled.
