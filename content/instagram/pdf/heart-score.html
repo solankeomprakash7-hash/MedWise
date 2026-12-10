@@ -1,0 +1,138 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>HEART score — MedWise</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Inter","Helvetica Neue",Arial,sans-serif;color:#1a1c49;font-size:10.5pt;line-height:1.42}
+.page{width:210mm;height:297mm;padding:12mm 15mm 13mm;position:relative;page-break-after:always;overflow:hidden}
+.page:last-child{page-break-after:auto}
+.brand{display:flex;justify-content:space-between;align-items:center;font-size:9pt;color:#5f6485;border-bottom:2px solid #18ab97;padding-bottom:4mm;margin-bottom:5mm}
+.brand b{color:#0b7466;font-size:13pt;letter-spacing:.3px}
+h1{font-size:30pt;line-height:1.05;letter-spacing:-.5px}
+h1 span{color:#18ab97}
+.sub{color:#5f6485;font-size:11pt;margin:2mm 0 5mm}
+h2{font-size:13pt;margin:0 0 3mm;color:#0b7466}
+table{width:100%;border-collapse:collapse}
+.score td,.score th{padding:1.2mm 2.5mm;vertical-align:top;text-align:left}.score tr.last td{border-bottom:1px solid #e2e5ee;padding-bottom:3mm}.score td.letter,.score td.name{border-bottom:1px solid #e2e5ee;padding-top:2.6mm}.score tr:not(.last) td.pts,.score tr:not(.last) td:nth-last-child(2){}
+.score th{border-bottom:1.5px solid #c7cbdb;font-size:8.5pt;text-transform:uppercase;letter-spacing:.6px;color:#5f6485;border-bottom:1.5px solid #c7cbdb}
+.letter{font-size:26pt;font-weight:800;color:#18ab97;width:15mm;line-height:1}
+.name{font-weight:700;width:32mm}
+.pts{width:13mm;text-align:center!important;font-weight:800;font-size:12pt}
+.p2{color:#c03d2b}.p1{color:#7a5410}.p0{color:#1d7f55}
+.opt div{display:flex;justify-content:space-between;gap:4mm;padding:.6mm 0}
+.opt div span:last-child{font-weight:800;min-width:6mm;text-align:right}
+.note{font-size:8.6pt;color:#5f6485;margin-top:2mm}
+.bands{display:flex;gap:3mm;margin:5mm 0 3mm}
+.band{flex:1;border-radius:3mm;padding:4mm}
+.band .r{font-size:20pt;font-weight:800;line-height:1}
+.band .l{font-weight:700;margin:1.5mm 0 1mm}
+.band .m{font-size:9pt}
+.low{background:#e3f6f3}.low .r{color:#1d7f55}
+.mod{background:#fbf1dd}.mod .r{color:#7a5410}
+.high{background:#fbe5e1}.high .r{color:#c03d2b}
+.box{border:1.5px solid #c7cbdb;border-radius:3mm;padding:3.5mm 5mm;margin-bottom:4mm}
+.warn{border-color:#c03d2b;background:#fff6f2}
+.warn h2{color:#c03d2b}
+ul{padding-left:5mm}li{margin:1mm 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.ex td{padding:1.6mm 2mm;border-bottom:1px solid #e2e5ee}
+.ex td:last-child{text-align:right;font-weight:800}
+.ex tr.tot td{border-top:1.5px solid #1a1c49;border-bottom:none;font-size:12pt}
+.stat{display:flex;gap:3mm;margin:3mm 0}
+.stat div{flex:1;background:#f4f6f8;border-radius:3mm;padding:3mm;text-align:center}
+.stat b{display:block;font-size:19pt;color:#0b7466;line-height:1.1}
+.stat span{font-size:8.5pt;color:#5f6485}
+.foot{position:absolute;left:15mm;right:15mm;bottom:9mm;font-size:7.8pt;color:#5f6485;border-top:1px solid #e2e5ee;padding-top:2.5mm;display:flex;justify-content:space-between}
+.refs{padding-left:4mm;font-size:7.8pt;color:#5f6485}.refs li{margin:.8mm 0}
+.score tr td{padding-top:1.4mm}
+</style></head><body>
+
+<section class="page">
+<div class="brand"><b>MedWise</b><span>Chest pain · risk stratification · 1 of 2</span></div>
+<h1>The <span>HEART</span> score</h1>
+<p class="sub">Five items, 0 to 2 points each. Two minutes at the bedside. Total out of 10.</p>
+
+<table class="score">
+<tr><th></th><th>Item</th><th>Finding</th><th class="pts">Pts</th></tr>
+<tr><td class="letter" rowspan="3">H</td><td class="name" rowspan="3">History</td><td>Highly suspicious for ACS</td><td class="pts p2">2</td></tr>
+<tr><td>Moderately suspicious</td><td class="pts p1">1</td></tr>
+<tr class="last"><td>Slightly or non-suspicious</td><td class="pts p0">0</td></tr>
+<tr><td class="letter" rowspan="3">E</td><td class="name" rowspan="3">ECG</td><td>Significant ST depression</td><td class="pts p2">2</td></tr>
+<tr><td>Non-specific repolarisation change (LBBB, LVH, paced rhythm, digoxin effect)</td><td class="pts p1">1</td></tr>
+<tr class="last"><td>Normal</td><td class="pts p0">0</td></tr>
+<tr><td class="letter" rowspan="3">A</td><td class="name" rowspan="3">Age</td><td>65 years or older</td><td class="pts p2">2</td></tr>
+<tr><td>45 to 64</td><td class="pts p1">1</td></tr>
+<tr class="last"><td>Under 45</td><td class="pts p0">0</td></tr>
+<tr><td class="letter" rowspan="4">R</td><td class="name" rowspan="4">Risk factors</td><td>3 or more, <i>or</i> known atherosclerotic disease</td><td class="pts p2">2</td></tr>
+<tr><td>1 or 2 risk factors</td><td class="pts p1">1</td></tr>
+<tr><td>None</td><td class="pts p0">0</td></tr>
+<tr class="last"><td colspan="2" class="note" style="padding-top:0">Risk factors: hypertension, diabetes, high cholesterol, current smoking (or quit &lt;3 months), obesity (BMI &gt;30), family history of premature CAD. Atherosclerotic disease: prior MI, PCI/CABG, stroke/TIA, peripheral arterial disease.</td></tr>
+<tr><td class="letter" rowspan="3">T</td><td class="name" rowspan="3">Troponin<br><span style="font-weight:400;font-size:8.5pt;color:#5f6485">initial</span></td><td>3× the upper reference limit or more</td><td class="pts p2">2</td></tr>
+<tr><td>Above the limit, but under 3×</td><td class="pts p1">1</td></tr>
+<tr class="last"><td>At or below the limit</td><td class="pts p0">0</td></tr>
+</table>
+
+<div class="bands">
+<div class="band low"><div class="r">0–3</div><div class="l">Low risk</div><div class="m">~1.7% major cardiac events at 6 weeks. Consider discharge <b>if a repeat troponin stays normal</b> and follow-up is arranged.</div></div>
+<div class="band mod"><div class="r">4–6</div><div class="l">Moderate risk</div><div class="m">~17%. Admit or observe, serial troponin, further testing. <b>Not a go-home score.</b></div></div>
+<div class="band high"><div class="r">7–10</div><div class="l">High risk</div><div class="m">~50%. Early cardiology review and an invasive strategy.</div></div>
+</div>
+<p class="note">Event rates from the original validation cohort (Backus et al., 2013). Troponin thresholds follow your lab's assay and its 99th-percentile limit.</p>
+
+<div class="foot"><span>medwiseee.netlify.app</span><span>For education. Not a substitute for clinical judgement or local protocol.</span></div>
+</section>
+
+<section class="page">
+<div class="brand"><b>MedWise</b><span>Chest pain · risk stratification · 2 of 2</span></div>
+
+<div class="box warn"><h2>Do not use the HEART score when</h2>
+<ul>
+<li>The ECG shows a <b>STEMI</b>. Go straight to the STEMI pathway.</li>
+<li>The patient is <b>unstable</b>: hypotension, arrhythmia, acute heart failure.</li>
+<li>Pain is <b>ongoing</b> or recurring despite treatment.</li>
+<li>Another diagnosis is likely: <b>dissection, PE, tension pneumothorax, tamponade</b>.</li>
+</ul></div>
+
+<div class="grid">
+<div class="box"><h2>Worked example</h2>
+<p style="font-size:9.5pt;margin-bottom:2mm">58, diabetic, smoker, hypertensive. Heavy central chest pain into the left arm, on exertion. ECG normal. First troponin normal.</p>
+<table class="ex">
+<tr><td>History: classic, highly suspicious</td><td class="p2">2</td></tr>
+<tr><td>ECG: normal</td><td class="p0">0</td></tr>
+<tr><td>Age: 58</td><td class="p1">1</td></tr>
+<tr><td>Risk factors: three</td><td class="p2">2</td></tr>
+<tr><td>Troponin: normal</td><td class="p0">0</td></tr>
+<tr class="tot"><td>Total: moderate risk</td><td>5</td></tr>
+</table>
+<p style="font-size:9.5pt;margin-top:2mm">Admitted for monitoring. The repeat troponin rose: <b>NSTEMI</b>. A normal ECG and one normal troponin did not make him low risk.</p>
+<p class="note">Composite teaching case.</p></div>
+
+<div class="box"><h2>How to use it well</h2>
+<ul style="font-size:9.6pt">
+<li>Score <b>every</b> undifferentiated chest pain, not just the ones you are unsure about.</li>
+<li>A low score is safest when paired with a <b>repeat troponin</b> (timing per your assay, e.g. ESC 0/1 h or 0/2 h).</li>
+<li>History is the item that moves most. Ask about <b>pattern change</b>: pain at rest, or with less effort than before.</li>
+<li>A low score <b>never overrides</b> a worrying story or your clinical judgement.</li>
+<li>Write the score and its parts in the notes, so the next doctor can see the reasoning.</li>
+</ul></div>
+</div>
+
+<div class="box"><h2>The evidence</h2>
+<p style="font-size:9.6pt">Meta-analysis in <i>Annals of Emergency Medicine</i> (2019): 25 studies, emergency department chest pain.</p>
+<div class="stat">
+<div><b>25,266</b><span>patients</span></div>
+<div><b>96%</b><span>sensitivity of a score ≥4 for major cardiac events</span></div>
+<div><b>99%</b><span>negative predictive value of a low score (0–3)</span></div>
+<div><b>2.1%</b><span>event rate in low scorers</span></div>
+</div>
+<p class="note">Specificity is only 42%, so many moderate scorers will have no event, and the authors rated bias and heterogeneity as high. It is a rule-out and triage tool, not a diagnosis.</p></div>
+
+<ol class="refs">
+<li>Six AJ, Backus BE, Kelder JC. Chest pain in the emergency room: value of the HEART score. <i>Neth Heart J</i> 2008;16:191–6.</li>
+<li>Backus BE, Six AJ, Kelder JC, et al. A prospective validation of the HEART score for chest pain patients at the emergency department. <i>Int J Cardiol</i> 2013;168:2153–8.</li>
+<li>Laureano-Phillips J, et al. HEART score risk stratification of low-risk chest pain patients in the emergency department: a systematic review and meta-analysis. <i>Ann Emerg Med</i> 2019;74:187–203. PubMed 30718010.</li>
+<li>Byrne RA, et al. 2023 ESC Guidelines for the management of acute coronary syndromes. <i>Eur Heart J</i> 2023;44:3720–826.</li>
+</ol>
+
+<div class="foot"><span>medwiseee.netlify.app · Learn ECG and chest pain, step by step</span><span>For education. Not a substitute for clinical judgement or local protocol.</span></div>
+</section>
+</body></html>
