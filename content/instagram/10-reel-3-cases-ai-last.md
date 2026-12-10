@@ -28,7 +28,7 @@ So, the tool.
 AI can put all of this side by side in seconds.
 History, eGFR, current drugs, the guideline, the safety checks.
 It suggests. It flags what we might miss.
-But the fasting, the fear, the falls? We ask.
+But the fasting, the falls, what the patient wants? We ask.
 And the decision stays with us.
 HbA1c 8.5 in three patients. We treated the patient, not the 8.5.
 ```
