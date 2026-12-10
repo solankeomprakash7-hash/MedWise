@@ -14,7 +14,7 @@ ECG, normal. First troponin, normal.
 He wanted to go home. Honestly, it was tempting.
 One number stopped us from signing the discharge.
 We'll get to it.
-About a normal first troponin.
+A normal first troponin can fool us.
 It can take hours to rise after the injury starts.
 And many ACS ECGs look normal early on.
 So we used the HEART score.
