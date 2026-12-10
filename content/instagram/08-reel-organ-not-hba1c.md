@@ -7,8 +7,8 @@ First-frame text: **HbA1c 8.5 ×5. Treat the organ.** On screen per patient: age
 ```
 Five patients, HbA1c 8.5. We're not treating the 8.5.
 We're treating the organ at risk.
-And every drug comes with a check.
-We'll do that before we write it.
+And for each drug, one safety check
+before we write it.
 One. 54, had an MI last year.
 The heart is the target.
 A GLP-1 agonist with proven heart benefit.
