@@ -2,7 +2,7 @@
 import { penStroke, drawPen, wash, reserve, dab, sketchShape, handwrite, figure, drawPrims, ellipse, fbm, rng, hex, rgba, clamp, ss, INK, PAPER, R3 } from './engine.js';
 import { stand } from './poses.js';
 const { V } = R3;
-const W = 1400, H = 7500, OUT_W = 1080, OUT_H = 1920;
+const W = 1400, H = 7500, OUT_W = 1080, OUT_H = 1100;
 const RED = hex('#b8392c'), GOWN = hex('#9fb7c9'), ECGP = hex('#e7c3b8'), OCHRE = hex('#cfaa72'), SAGE = hex('#aabf57'), GREY = hex('#8d8a96'), BLUSH = hex('#d98a7a');
 const ctx = document.getElementById('c').getContext('2d');
 await document.fonts.load('600 100px Caveat'); await document.fonts.load('100px "Reenie Beanie"');
@@ -93,15 +93,15 @@ E.push(T('for the PDF', 70, 7350, 150, 116.8, 1));
 
 // ---- camera: one designed move per insert, cubic ease ----
 const SHOTS = [
-  { t0: 2.5, t1: 13, a: { cx: 700, cy: 1250, z: .77 }, b: { cx: 700, cy: 1210, z: .8 } },
-  { t0: 13, t1: 24, a: { cx: 700, cy: 2100, z: .77 }, b: { cx: 700, cy: 2200, z: .77 } },
-  { t0: 30, t1: 38, a: { cx: 700, cy: 3300, z: .77 }, b: { cx: 700, cy: 3350, z: .8 } },
-  { t0: 38, t1: 48, a: { cx: 700, cy: 3420, z: .8 }, b: { cx: 700, cy: 3440, z: .82 } },
-  { t0: 48, t1: 56, a: { cx: 700, cy: 3700, z: .77 }, b: { cx: 700, cy: 3700, z: .8 } },
-  { t0: 60.5, t1: 76, a: { cx: 700, cy: 5000, z: .8 }, b: { cx: 700, cy: 5150, z: .77 } },
-  { t0: 76, t1: 89, a: { cx: 700, cy: 6200, z: .77 }, b: { cx: 700, cy: 6300, z: .8 } },
-  { t0: 114.5, t1: 118.5, a: { cx: 700, cy: 6250, z: .77 }, b: { cx: 700, cy: H / 2, z: OUT_H / H * .98 } },
-  { t0: 118.5, t1: 124.3, a: { cx: 700, cy: H / 2, z: OUT_H / H * .98 }, b: { cx: 700, cy: 6250, z: .77 } },
+  { t0: 0, t1: 13, a: { cx: 700, cy: 730, z: .77 }, b: { cx: 700, cy: 700, z: .8 } },
+  { t0: 13, t1: 28, a: { cx: 700, cy: 2030, z: .77 }, b: { cx: 700, cy: 2110, z: .77 } },
+  { t0: 28, t1: 38, a: { cx: 700, cy: 3220, z: .77 }, b: { cx: 700, cy: 3300, z: .77 } },
+  { t0: 38, t1: 48, a: { cx: 700, cy: 3330, z: .77 }, b: { cx: 700, cy: 3360, z: .8 } },
+  { t0: 48, t1: 59, a: { cx: 700, cy: 3760, z: .77 }, b: { cx: 700, cy: 3760, z: .8 } },
+  { t0: 59, t1: 76, a: { cx: 700, cy: 4960, z: .8 }, b: { cx: 700, cy: 5120, z: .77 } },
+  { t0: 76, t1: 114.5, a: { cx: 700, cy: 6330, z: .77 }, b: { cx: 700, cy: 6360, z: .8 } },
+  { t0: 114.5, t1: 116.5, a: { cx: 700, cy: 6330, z: .8 }, b: { cx: 700, cy: H / 2, z: OUT_H / H * .98 } },
+  { t0: 116.5, t1: 124.3, a: { cx: 700, cy: H / 2, z: OUT_H / H * .98 }, b: { cx: 700, cy: 6780, z: .77 } },
 ];
 const ease = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
 function cam(t) { let s = SHOTS.find(s => t >= s.t0 && t < s.t1) ?? SHOTS[SHOTS.length - 1]; const u = ease(clamp((t - s.t0) / (s.t1 - s.t0))); return { cx: s.a.cx + (s.b.cx - s.a.cx) * u, cy: s.a.cy + (s.b.cy - s.a.cy) * u, z: s.a.z + (s.b.z - s.a.z) * u }; }

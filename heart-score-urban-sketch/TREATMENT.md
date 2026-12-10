@@ -1,5 +1,7 @@
 # HEART score reel — Urban Sketch · Pen & Wash inserts
 
+**Layout (updated on the user's request): split screen for the whole reel.** The sketch page fills the top 1080×1100; his face fills the bottom 1080×820 (crop of his recording, y 250–1070), from first frame to last. No full-face or full-sketch cuts: the page moves to a new area while he talks.
+
 **Brief.** Sketch inserts for the user's own talking-head recording (1080×1920, 30 fps, 124.3 s, one take; transcript in `recording-transcript.txt`). The inserts cut over his voice. The user's request: **no pencil or pen sound.** Storyboard first, no render until approved.
 
 ## 1. Three candidate structures
