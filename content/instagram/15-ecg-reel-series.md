@@ -61,3 +61,53 @@ Not for the patient.
 A normal ECG doesn't rule out a heart attack. A series might.
 ```
 Notes: if the initial ECG is non-diagnostic and suspicion is high, repeat ECGs every 15–30 min (2021 AHA/ACC chest pain guideline). Consider V7–V9 for posterior (circumflex) occlusion. Use serial high-sensitivity troponin.
+
+## Story versions (personal ward stories, "we"; user's chosen tone)
+
+**Label both as composite cases** ("Composite case, details changed") on screen or in the first caption line. They are illustrative, not real patients.
+
+### 1b. ST elevation everywhere at 2 a.m. (pericarditis vs STEMI), ~52 s
+```
+2 a.m. ST elevation in almost every lead, and our hearts sank.
+A 24-year-old, chest pain, worse lying down.
+We were already reaching for the phone to call cath lab.
+Then our senior asked one question. We'll get to it.
+We looked again.
+The ST elevation was everywhere, and it curved up, like a smile.
+The PR segments dipped down.
+Two days of fever before this.
+That's pericarditis, not a STEMI.
+And it's not the only one that fools us.
+Early repolarisation in fit young men. LBBB. LVH.
+All of them can lift the ST.
+So, the question our senior asked.
+"Where's the mirror image?"
+A STEMI usually shows reciprocal depression in the opposite leads.
+Ours didn't.
+We repeated the ECG, sent a troponin, and called the right team.
+That night taught us something.
+ST elevation isn't always a STEMI. The mirror image usually means one.
+```
+
+### 2b. His first ECG was normal (posterior STEMI found on repeat ECG), ~54 s
+```
+His first ECG was normal. That almost sent him home.
+55, diabetic, chest heaviness for 40 minutes.
+The ECG looked clean. Not a single ST change.
+We'd nearly written "non-cardiac" on the sheet.
+But one habit changed the night. We'll come back to it.
+An MI isn't one picture. It's a film.
+The first ECG catches one frame.
+Early on, all you may see is a tall, broad T wave.
+And some walls hide.
+The back of the heart barely shows on standard leads.
+So, the habit.
+His pain didn't settle, so we repeated the ECG at 20 minutes.
+This time, ST depression in V1 to V3.
+We put leads on his back, V7 to V9.
+ST elevation. A posterior STEMI.
+He went to the cath lab, not home.
+Since then, it's our rule.
+One normal ECG reassures us for a minute.
+A series reassures us for the patient.
+```
