@@ -1,6 +1,6 @@
 # HEART score reel — Urban Sketch · Pen & Wash inserts
 
-**Layout (updated on the user's request): split screen for the whole reel.** The sketch page fills the top 1080×1100; his face fills the bottom 1080×820 (crop of his recording, y 250–1070), from first frame to last. No full-face or full-sketch cuts: the page moves to a new area while he talks.
+**Layout (updated on the user's request): alternating.** Face segments show his whole recorded frame, mic in shot (0–2.5, 13–18.3, 24.1–30, 56–60.5, 76–78.5, 89–116.5 s). Sketch patches fill the whole screen (2.5–13, 18.3–24.1, 30–56, 60.5–76, 78.5–89, 116.5–124.3 s); hard cuts between them.
 
 **Brief.** Sketch inserts for the user's own talking-head recording (1080×1920, 30 fps, 124.3 s, one take; transcript in `recording-transcript.txt`). The inserts cut over his voice. The user's request: **no pencil or pen sound.** Storyboard first, no render until approved.
 

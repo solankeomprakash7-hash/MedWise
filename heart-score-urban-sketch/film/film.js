@@ -2,7 +2,7 @@
 import { penStroke, drawPen, wash, reserve, dab, sketchShape, handwrite, figure, drawPrims, ellipse, fbm, rng, hex, rgba, clamp, ss, INK, PAPER, R3 } from './engine.js';
 import { stand } from './poses.js';
 const { V } = R3;
-const W = 1400, H = 7500, OUT_W = 1080, OUT_H = 1100;
+const W = 1400, H = 7500, OUT_W = 1080, OUT_H = 1920;
 const RED = hex('#b8392c'), GOWN = hex('#9fb7c9'), ECGP = hex('#e7c3b8'), OCHRE = hex('#cfaa72'), SAGE = hex('#aabf57'), GREY = hex('#8d8a96'), BLUSH = hex('#d98a7a');
 const ctx = document.getElementById('c').getContext('2d');
 await document.fonts.load('600 100px Caveat'); await document.fonts.load('100px "Reenie Beanie"');
@@ -36,17 +36,17 @@ E.push(ink(S([[690, 1000], [720, 1045], [760, 1010]], { w: 4, smooth: false }), 
 E.push(T('chest pain', 800, 960, 100, 10.2, .8, { weight: 600 }));
 E.push(T('2 days, on exertion', 800, 1065, 76, 11.2, 1.2));
 // B · the calm-looking tests (13–24 s)
-E.push(T('antacids, NSAIDs', 70, 1640, 96, 13.2, 1.5));
-E.push(T('→ partial relief', 70, 1750, 96, 15.2, 1.2));
+E.push(T('antacids, NSAIDs', 70, 1640, 96, 18.4, .8));
+E.push(T('→ partial relief', 70, 1750, 96, 19.2, .7));
 const ecgBox = [[70, 1880], [1330, 1880], [1330, 2230], [70, 2230]];
-E.push(wsh(ecgBox, ECGP, 18.4, .8, { a: .35, j: 6 }));
+E.push(wsh(ecgBox, ECGP, 19.6, .6, { a: .35, j: 6 }));
 const trace = [[90, 2080]]; for (let x = 130; x < 1300; x += 300) trace.push([x, 2080], [x + 30, 2062], [x + 60, 2080], [x + 90, 2080], [x + 105, 2096], [x + 120, 1930], [x + 138, 2120], [x + 150, 2080], [x + 200, 2080], [x + 235, 2048], [x + 270, 2080]);
 trace.push([1320, 2080]);
-E.push(ink(S(trace, { w: 3, wob: .7, smooth: false, over: 2, gap: 0 }), 18.8, 2.4));
-E.push(T('ECG: normal ✓', 70, 2340, 110, 21.3, .9, { weight: 600 }));
+E.push(ink(S(trace, { w: 3, wob: .7, smooth: false, over: 2, gap: 0 }), 20, 2.4));
+E.push(T('ECG: normal ✓', 70, 2340, 110, 22.5, .6, { weight: 600 }));
 const tube = (x, y, h) => [[x, y], [x + 70, y], [x + 70, y + h - 30], [x + 35, y + h], [x, y + h - 30]];
-E.push({ t0: 22, dur: .8, f: (c, p) => { if (p > 0) sketchShape(c, tube(1180, 2290, 260), GREY, { ink: 3, wash: .35 * p, p, seed: 21 }); } });
-E.push(T('troponin #1: normal ✓', 70, 2480, 100, 22.6, 1.0, { weight: 600 }));
+E.push({ t0: 23, dur: .5, f: (c, p) => { if (p > 0) sketchShape(c, tube(1180, 2290, 260), GREY, { ink: 3, wash: .35 * p, p, seed: 21 }); } });
+E.push(T('troponin #1: normal ✓', 70, 2480, 100, 23.3, .7, { weight: 600 }));
 // C · HEART (30–56 s)
 E.push(T('HEART', 70, 3000, 320, 30.2, 1.4, { weight: 600 }));
 E.push(T('each 0 to 2', 900, 2990, 92, 36.8, .8, { font: 'Reenie Beanie' }));
@@ -75,11 +75,11 @@ E.push(T('25,266 patients', 70, 5335, 140, 66.2, 1.3, { weight: 600 }));
 E.push(T('sensitivity 96%', 70, 5480, 112, 69.5, 1.2, { weight: 600 }));
 E.push(T('NPV 99% · low score', 70, 5615, 112, 73, 1.6, { weight: 600 }));
 // E · the repeat troponin (76–89 s)
-E.push({ t0: 76.5, dur: .8, f: (c, p) => { if (p > 0) sketchShape(c, tube(120, 5800, 250), GREY, { ink: 3, wash: .35 * p, p, seed: 31 }); } });
-E.push(T('1st', 120, 6130, 70, 77, .4, { font: 'Reenie Beanie' }));
-E.push({ t0: 77.5, dur: .8, f: (c, p) => { if (p > 0) sketchShape(c, tube(330, 5800, 250), GREY, { ink: 3, wash: .35 * p, p, seed: 32 }); } });
-E.push(T('repeat', 315, 6130, 70, 78, .4, { font: 'Reenie Beanie' }));
-E.push(wsh(tube(330, 5800, 250), RED, 79.2, 1.6, { a: .6, j: 8, edge: .45, seed: 12 }));
+E.push({ t0: 78.6, dur: .4, f: (c, p) => { if (p > 0) sketchShape(c, tube(120, 5800, 250), GREY, { ink: 3, wash: .35 * p, p, seed: 31 }); } });
+E.push(T('1st', 120, 6130, 70, 78.8, .3, { font: 'Reenie Beanie' }));
+E.push({ t0: 79, dur: .4, f: (c, p) => { if (p > 0) sketchShape(c, tube(330, 5800, 250), GREY, { ink: 3, wash: .35 * p, p, seed: 32 }); } });
+E.push(T('repeat', 315, 6130, 70, 79.2, .3, { font: 'Reenie Beanie' }));
+E.push(wsh(tube(330, 5800, 250), RED, 79.5, 1.4, { a: .6, j: 8, edge: .45, seed: 12 }));
 E.push(T('↑↑ raised', 440, 5960, 110, 79.6, .9, { weight: 600 }));
 E.push(wsh([[540, 6250], [1060, 6235], [1065, 6350], [545, 6360]], RED, 81.6, 1.2, { a: .38, j: 10, seed: 13 }));
 E.push(T('NSTEMI', 560, 6335, 190, 81, 1.2, { weight: 600 }));
@@ -92,17 +92,19 @@ E.push(T('Comment HEART', 70, 7170, 205, 115, 1.6, { weight: 600 }));
 E.push(T('for the PDF', 70, 7350, 150, 116.8, 1));
 
 // ---- camera: one designed move per insert, cubic ease ----
+// sketch-only patches; outside them the edit shows his whole frame (face and mic)
 const SHOTS = [
-  { t0: 0, t1: 13, a: { cx: 700, cy: 730, z: .77 }, b: { cx: 700, cy: 700, z: .8 } },
-  { t0: 13, t1: 28, a: { cx: 700, cy: 2030, z: .77 }, b: { cx: 700, cy: 2110, z: .77 } },
-  { t0: 28, t1: 38, a: { cx: 700, cy: 3220, z: .77 }, b: { cx: 700, cy: 3300, z: .77 } },
-  { t0: 38, t1: 48, a: { cx: 700, cy: 3330, z: .77 }, b: { cx: 700, cy: 3360, z: .8 } },
-  { t0: 48, t1: 59, a: { cx: 700, cy: 3760, z: .77 }, b: { cx: 700, cy: 3760, z: .8 } },
-  { t0: 59, t1: 76, a: { cx: 700, cy: 4960, z: .8 }, b: { cx: 700, cy: 5120, z: .77 } },
-  { t0: 76, t1: 114.5, a: { cx: 700, cy: 6330, z: .77 }, b: { cx: 700, cy: 6360, z: .8 } },
-  { t0: 114.5, t1: 116.5, a: { cx: 700, cy: 6330, z: .8 }, b: { cx: 700, cy: H / 2, z: OUT_H / H * .98 } },
-  { t0: 116.5, t1: 124.3, a: { cx: 700, cy: H / 2, z: OUT_H / H * .98 }, b: { cx: 700, cy: 6780, z: .77 } },
+  { t0: 2.5, t1: 13, a: { cx: 700, cy: 1250, z: .77 }, b: { cx: 700, cy: 1210, z: .8 } },
+  { t0: 18.3, t1: 24.1, a: { cx: 700, cy: 2100, z: .77 }, b: { cx: 700, cy: 2180, z: .77 } },
+  { t0: 30, t1: 38, a: { cx: 700, cy: 3300, z: .77 }, b: { cx: 700, cy: 3350, z: .8 } },
+  { t0: 38, t1: 48, a: { cx: 700, cy: 3420, z: .8 }, b: { cx: 700, cy: 3440, z: .82 } },
+  { t0: 48, t1: 56, a: { cx: 700, cy: 3700, z: .77 }, b: { cx: 700, cy: 3700, z: .8 } },
+  { t0: 60.5, t1: 76, a: { cx: 700, cy: 5000, z: .8 }, b: { cx: 700, cy: 5150, z: .77 } },
+  { t0: 78.5, t1: 89, a: { cx: 700, cy: 6200, z: .77 }, b: { cx: 700, cy: 6300, z: .8 } },
+  { t0: 116.5, t1: 119, a: { cx: 700, cy: 6250, z: .77 }, b: { cx: 700, cy: H / 2, z: OUT_H / H * .98 } },
+  { t0: 119, t1: 124.3, a: { cx: 700, cy: H / 2, z: OUT_H / H * .98 }, b: { cx: 700, cy: 6250, z: .77 } },
 ];
+window.PATCHES = [[2.5, 13], [18.3, 24.1], [30, 56], [60.5, 76], [78.5, 89], [116.5, 124.3]];
 const ease = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
 function cam(t) { let s = SHOTS.find(s => t >= s.t0 && t < s.t1) ?? SHOTS[SHOTS.length - 1]; const u = ease(clamp((t - s.t0) / (s.t1 - s.t0))); return { cx: s.a.cx + (s.b.cx - s.a.cx) * u, cy: s.a.cy + (s.b.cy - s.a.cy) * u, z: s.a.z + (s.b.z - s.a.z) * u }; }
 
