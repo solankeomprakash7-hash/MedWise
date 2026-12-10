@@ -2,7 +2,7 @@
 import { penStroke, drawPen, wash, reserve, dab, sketchShape, handwrite, figure, drawPrims, ellipse, fbm, rng, hex, rgba, clamp, ss, INK, PAPER, R3 } from './engine.js';
 import { stand } from './poses.js';
 const { V } = R3;
-const W = 1400, H = 7500, OUT_W = 1080, OUT_H = 1920;
+const W = 1400, H = 9000, OUT_W = 1080, OUT_H = 1920;
 const RED = hex('#b8392c'), GOWN = hex('#9fb7c9'), ECGP = hex('#e7c3b8'), OCHRE = hex('#cfaa72'), SAGE = hex('#aabf57'), GREY = hex('#8d8a96'), BLUSH = hex('#d98a7a');
 const ctx = document.getElementById('c').getContext('2d');
 await document.fonts.load('600 100px Caveat'); await document.fonts.load('100px "Reenie Beanie"');
@@ -36,17 +36,15 @@ E.push(ink(S([[690, 1000], [720, 1045], [760, 1010]], { w: 4, smooth: false }), 
 E.push(T('chest pain', 800, 960, 100, 10.2, .8, { weight: 600 }));
 E.push(T('2 days, on exertion', 800, 1065, 76, 11.2, 1.2));
 // B · the calm-looking tests (13–24 s)
-E.push(T('antacids, NSAIDs', 70, 1640, 96, 18.4, .8));
-E.push(T('→ partial relief', 70, 1750, 96, 19.2, .7));
 const ecgBox = [[70, 1880], [1330, 1880], [1330, 2230], [70, 2230]];
-E.push(wsh(ecgBox, ECGP, 19.6, .6, { a: .35, j: 6 }));
+E.push(wsh(ecgBox, ECGP, 21.6, .4, { a: .35, j: 6 }));
 const trace = [[90, 2080]]; for (let x = 130; x < 1300; x += 300) trace.push([x, 2080], [x + 30, 2062], [x + 60, 2080], [x + 90, 2080], [x + 105, 2096], [x + 120, 1930], [x + 138, 2120], [x + 150, 2080], [x + 200, 2080], [x + 235, 2048], [x + 270, 2080]);
 trace.push([1320, 2080]);
-E.push(ink(S(trace, { w: 3, wob: .7, smooth: false, over: 2, gap: 0 }), 20, 2.4));
-E.push(T('ECG: normal ✓', 70, 2340, 110, 22.5, .6, { weight: 600 }));
+E.push(ink(S(trace, { w: 3, wob: .7, smooth: false, over: 2, gap: 0 }), 21.7, .9));
+E.push(T('ECG: normal ✓', 70, 2340, 110, 22.3, .5, { weight: 600 }));
 const tube = (x, y, h) => [[x, y], [x + 70, y], [x + 70, y + h - 30], [x + 35, y + h], [x, y + h - 30]];
-E.push({ t0: 23, dur: .5, f: (c, p) => { if (p > 0) sketchShape(c, tube(1180, 2290, 260), GREY, { ink: 3, wash: .35 * p, p, seed: 21 }); } });
-E.push(T('troponin #1: normal ✓', 70, 2480, 100, 23.3, .7, { weight: 600 }));
+E.push({ t0: 23.2, dur: .4, f: (c, p) => { if (p > 0) sketchShape(c, tube(1180, 2290, 260), GREY, { ink: 3, wash: .35 * p, p, seed: 21 }); } });
+E.push(T('troponin #1: normal ✓', 70, 2480, 100, 23.4, .7, { weight: 600 }));
 // C · HEART (30–56 s)
 E.push(T('HEART', 70, 3000, 320, 30.2, 1.4, { weight: 600 }));
 E.push(T('each 0 to 2', 900, 2990, 92, 36.8, .8, { font: 'Reenie Beanie' }));
@@ -57,11 +55,11 @@ E.push(T('= 5', 1080, 4040, 170, 48.0, .6, { weight: 600 }));
 E.push(wsh(ellipse(1185, 3985, 150, 112, 30), RED, 48.6, 1.2, { a: .55, j: 10, edge: .45, seed: 5 }));
 E.push(ink(S(ellipse(1185, 3985, 160, 120, 30, .4).concat([[1350, 3950]]), { w: 4.5, seed: 6 }), 48.5, .7));
 const seg = (a, b) => [[70 + a / 11 * 890, 3960], [70 + b / 11 * 890, 3960], [70 + b / 11 * 890, 4040], [70 + a / 11 * 890, 4040]];
-E.push(wsh(seg(0, 4), SAGE, 51, .8, { a: .45, j: 4, seed: 7 })); E.push(wsh(seg(4, 7), OCHRE, 52, .8, { a: .5, j: 4, seed: 8 })); E.push(wsh(seg(7, 11), BLUSH, 53, .8, { a: .45, j: 4, seed: 9 }));
-E.push(ink(S([[70, 3960], [960, 3960], [960, 4040], [70, 4040], [70, 3960]], { smooth: false, w: 2.6 }), 50.8, .8));
-[['low', '0–3', 0, 4], ['moderate', '4–6', 4, 7], ['high', '7–10', 7, 11]].forEach(([s, r, a, b], i) => { const x = 70 + (a + b) / 22 * 890; E.push(T(s, x, 4115, 62, 51 + i, .5, { align: 'center' })); E.push(T(r, x, 4185, 58, 51.3 + i, .5, { align: 'center' })); });
-E.push(ink(S([[515, 3850], [515, 3945]], { w: 4 }), 54, .3)); E.push(ink(S([[490, 3915], [515, 3950], [540, 3915]], { w: 4, smooth: false }), 54.3, .2));
-E.push(T('him', 535, 3870, 70, 54.4, .4, { font: 'Reenie Beanie' }));
+E.push(wsh(seg(0, 4), SAGE, 49.2, .4, { a: .45, j: 4, seed: 7 })); E.push(wsh(seg(4, 7), OCHRE, 49.5, .4, { a: .5, j: 4, seed: 8 })); E.push(wsh(seg(7, 11), BLUSH, 49.8, .4, { a: .45, j: 4, seed: 9 }));
+E.push(ink(S([[70, 3960], [960, 3960], [960, 4040], [70, 4040], [70, 3960]], { smooth: false, w: 2.6 }), 49.0, .5));
+[['low', '0–3', 0, 4], ['moderate', '4–6', 4, 7], ['high', '7–10', 7, 11]].forEach(([s, r, a, b], i) => { const x = 70 + (a + b) / 22 * 890; E.push(T(s, x, 4115, 62, 49.3 + i * .3, .3, { align: 'center' })); E.push(T(r, x, 4185, 58, 49.4 + i * .3, .3, { align: 'center' })); });
+E.push(ink(S([[515, 3850], [515, 3945]], { w: 4 }), 50.2, .25)); E.push(ink(S([[490, 3915], [515, 3950], [540, 3915]], { w: 4, smooth: false }), 50.45, .15));
+E.push(T('him', 535, 3870, 70, 50.5, .3, { font: 'Reenie Beanie' }));
 // D · evidence (60.5–76 s): the number becomes people
 E.push(T('Annals of Emergency Medicine, 2019', 70, 4680, 84, 61, 1.6));
 E.push(T('meta-analysis', 70, 4780, 84, 62.8, .8));
@@ -88,29 +86,33 @@ E.push(T('cath lab', 1085, 6500, 62, 84, .6, { font: 'Reenie Beanie' }));
 E.push(ink(S([[760, 6400], [880, 6520], [1030, 6600]], { w: 4 }), 84.4, .6)); E.push(ink(S([[995, 6565], [1035, 6602], [990, 6625]], { w: 4, smooth: false }), 85, .2));
 E.push(T('angiogram, not home', 70, 6740, 100, 86, 1.6, { weight: 600 }));
 // CTA (114.5 s →)
-E.push(T('Comment HEART', 70, 7170, 205, 115, 1.6, { weight: 600 }));
-E.push(T('for the PDF', 70, 7350, 150, 116.8, 1));
+E.push(T('Comment HEART', 70, 7170, 205, 116.2, 1.4, { weight: 600 }));
+E.push(T('for the PDF', 70, 7350, 150, 117.6, .8));
 
 // ---- camera: one designed move per insert, cubic ease ----
-// sketch-only patches; outside them the edit shows his whole frame (face and mic)
+// camera in ORIGINAL recording time; content kept in the top of the frame (his cut-out stands lower right)
+const top = (y, z = .77) => ({ cx: 700, cy: y + 900 / z, z });
 const SHOTS = [
-  { t0: 2.5, t1: 13, a: { cx: 700, cy: 1250, z: .77 }, b: { cx: 700, cy: 1210, z: .8 } },
-  { t0: 18.3, t1: 24.1, a: { cx: 700, cy: 2100, z: .77 }, b: { cx: 700, cy: 2180, z: .77 } },
-  { t0: 30, t1: 38, a: { cx: 700, cy: 3300, z: .77 }, b: { cx: 700, cy: 3350, z: .8 } },
-  { t0: 38, t1: 48, a: { cx: 700, cy: 3420, z: .8 }, b: { cx: 700, cy: 3440, z: .82 } },
-  { t0: 48, t1: 56, a: { cx: 700, cy: 3700, z: .77 }, b: { cx: 700, cy: 3700, z: .8 } },
-  { t0: 60.5, t1: 76, a: { cx: 700, cy: 5000, z: .8 }, b: { cx: 700, cy: 5150, z: .77 } },
-  { t0: 78.5, t1: 89, a: { cx: 700, cy: 6200, z: .77 }, b: { cx: 700, cy: 6300, z: .8 } },
-  { t0: 116.5, t1: 119, a: { cx: 700, cy: 6250, z: .77 }, b: { cx: 700, cy: H / 2, z: OUT_H / H * .98 } },
-  { t0: 119, t1: 124.3, a: { cx: 700, cy: H / 2, z: OUT_H / H * .98 }, b: { cx: 700, cy: 6250, z: .77 } },
+  { t0: 0, t1: 13, a: top(110), b: top(100, .8) },
+  { t0: 13, t1: 26, a: top(1840), b: top(1860, .8) },
+  { t0: 26, t1: 48, a: top(2680), b: top(2700, .8) },
+  { t0: 48, t1: 58, a: top(3120), b: top(3120, .8) },
+  { t0: 58, t1: 76, a: top(4560, .8), b: top(4590) },
+  { t0: 76, t1: 116, a: top(5740), b: top(5760, .8) },
+  { t0: 116, t1: 117.3, a: top(5760, .8), b: { cx: 700, cy: 7500 / 2, z: OUT_H / 7500 * .9 } },
+  { t0: 117.3, t1: 119, a: { cx: 700, cy: 7500 / 2, z: OUT_H / 7500 * .9 }, b: top(6650) },
+  { t0: 119, t1: 125, a: top(6650), b: top(6650, .8) },
 ];
-window.PATCHES = [[2.5, 13], [18.3, 24.1], [30, 56], [60.5, 76], [78.5, 89], [116.5, 124.3]];
+// the edit: new time → original time
+const EDL = await (await fetch('edl.json')).json();
+const toOrig = tn => { let p = EDL.pieces[0]; for (const q of EDL.pieces) if (tn >= q[2]) p = q; return Math.min(p[1], p[0] + (tn - p[2])); };
 const ease = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
 function cam(t) { let s = SHOTS.find(s => t >= s.t0 && t < s.t1) ?? SHOTS[SHOTS.length - 1]; const u = ease(clamp((t - s.t0) / (s.t1 - s.t0))); return { cx: s.a.cx + (s.b.cx - s.a.cx) * u, cy: s.a.cy + (s.b.cy - s.a.cy) * u, z: s.a.z + (s.b.z - s.a.z) * u }; }
 
 const page = document.createElement('canvas'); page.width = W; page.height = H; const pc = page.getContext('2d');
-window.DUR = 124.3;
-window.render = t => {
+window.DUR = EDL.dur;
+window.render = tn => {
+  const t = toOrig(tn);
   pc.globalCompositeOperation = 'source-over'; pc.drawImage(paper, 0, 0);
   for (const e of E) e.f(pc, prog(t, e.t0, e.t0 + e.dur));
   const c = cam(t); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#2f2a26'; ctx.fillRect(0, 0, OUT_W, OUT_H);

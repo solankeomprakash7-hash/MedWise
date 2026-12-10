@@ -67,3 +67,9 @@ All text is handwriting on the page (style rule), Caveat for headings, Reenie Be
 - The recording is 124 s, about twice the 60 s script. Trimming the 89–114 s summary would bring it near 95 s.
 - In the recording he says "4 and above is moderate"; the drawn band bar shows the full bands (4–6 moderate, 7–10 high).
 - Whether inserts should be full screen (planned) or the sketch above with his face in a lower box.
+
+## Final cut (approved direction)
+
+- **Layout:** his full frame (face and mic) for the spoken turns; during sketch patches the page fills the screen and he stands on it as a cut-out (person segmentation, white sticker edge, lower right). Page content is framed in the top of the screen so he never covers it.
+- **Length:** 89.9 s, cut from 124.3 s. Removed: the antacid/NSAID detour, "0 to 3 is low, 4 and above is moderate…" (the drawn bar shows the bands), the repeated "HEART score is one tool…" line, and pauses longer than 0.4 s. Every kept word was checked by re-transcribing the edit.
+- **Build:** `film/edl.json` (the cut), `film/patches.json` (sketch patch times), `film/edl.py`, `film/comp.py`, `film/final.py`. Output: `out/heart-score-reel.mp4` (not in git).
