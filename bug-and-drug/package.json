@@ -9,7 +9,10 @@
     "start": "next start -p 3100",
     "validate": "tsx scripts/validate-content.ts",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "review:export": "tsx scripts/review-export.ts",
+    "review:import": "tsx scripts/review-import.ts",
+    "seed:matrix": "python3 scripts/seed/build_master_sheet.py"
   },
   "dependencies": {
     "@fontsource-variable/eb-garamond": "^5.3.1",

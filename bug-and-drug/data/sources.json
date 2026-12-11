@@ -61,5 +61,39 @@
     "short": "BALANCE, NEJM 2025",
     "full": "BALANCE Investigators. Antibiotic Treatment for 7 versus 14 Days in Patients with Bloodstream Infections. N Engl J Med 2025;392:1065–1078.",
     "url": "https://doi.org/10.1056/NEJMoa2404991"
+  },
+  {
+    "id": "idsa-cdi-2021",
+    "short": "IDSA/SHEA C. difficile 2021",
+    "full": "Johnson S et al. Clinical Practice Guideline by IDSA and SHEA: 2021 Focused Update Guidelines on Management of Clostridioides difficile Infection in Adults. Clin Infect Dis 2021;73(5):e1029–e1044.",
+    "url": "https://doi.org/10.1093/cid/ciab549"
+  },
+  {
+    "id": "ats-ntm-2020",
+    "short": "ATS/ERS/ESCMID/IDSA NTM 2020",
+    "full": "Daley CL et al. Treatment of Nontuberculous Mycobacterial Pulmonary Disease: an official ATS/ERS/ESCMID/IDSA clinical practice guideline. Clin Infect Dis 2020;71(4):e1–e36.",
+    "url": "https://doi.org/10.1093/cid/ciaa241"
+  },
+  {
+    "id": "ntep-dr-tb",
+    "short": "NTEP DR-TB guidelines",
+    "full": "Guidelines for Programmatic Management of Drug-Resistant Tuberculosis in India. National TB Elimination Programme, Ministry of Health and Family Welfare, Government of India (latest edition, confirmed at review).",
+    "note": "Indian programme guidance for TB drugs."
+  },
+  {
+    "id": "who-leprosy-2018",
+    "short": "WHO leprosy 2018",
+    "full": "Guidelines for the diagnosis, treatment and prevention of leprosy. World Health Organization, 2018."
+  },
+  {
+    "id": "cdc-sti-2021",
+    "short": "CDC STI 2021",
+    "full": "Workowski KA et al. Sexually Transmitted Infections Treatment Guidelines, 2021. MMWR Recomm Rep 2021;70(4):1–187.",
+    "url": "https://doi.org/10.15585/mmwr.rr7004a1"
+  },
+  {
+    "id": "product-label",
+    "short": "Prescribing information",
+    "full": "Manufacturer's approved prescribing information (CDSCO, US FDA or EMA label) for newer drugs not yet covered by guidelines."
   }
 ]

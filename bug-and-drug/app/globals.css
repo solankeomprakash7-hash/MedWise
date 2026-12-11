@@ -89,6 +89,18 @@
   .prose-mw strong { font-weight: 600; }
   .prose-mw a { color: var(--color-red); text-decoration: underline; text-underline-offset: 3px; }
 
+  /* Full Spectrum Matrix */
+  .mx { --cell: 24px; -webkit-overflow-scrolling: touch; }
+  .mx-org { width: 7rem; min-width: 7rem; max-width: 7rem; }
+  @media (min-width: 768px) { .mx-org { width: 12rem; min-width: 12rem; max-width: 12rem; } }
+  .mx-cell {
+    display: flex; width: var(--cell); height: var(--cell); align-items: center; justify-content: center;
+    border-radius: 2px; cursor: pointer; font-family: var(--font-mono); font-size: calc(var(--cell) * 0.42); line-height: 1;
+    user-select: none;
+  }
+  .mx[data-zoom="0"] .mx-cell { font-size: 0; }
+  .mx-cell:hover { outline: 1px solid var(--color-ink); outline-offset: 0; }
+
   /* Unreviewed matrix cells: grey with fine diagonal hatching */
   .cell-unreviewed {
     background-color: var(--color-r-unreviewed);

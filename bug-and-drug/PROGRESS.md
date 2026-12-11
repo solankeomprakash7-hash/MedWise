@@ -6,9 +6,9 @@ Read this first in any new session. It records what is done, what is next, and e
 
 | Phase | What | Status |
 |---|---|---|
-| 1 | Foundation: setup, design system, navigation, landing shell, content structures with samples | **Done, awaiting Dr. Solanke's check** |
-| 2 | Spectrum Matrix v1 (full drug and organism lists, coverage, REVIEW-SHEET.csv) | Next |
-| 3 | Compare mode, Redundancy Detector, drug and organism pages | |
+| 1 | Foundation: setup, design system, navigation, landing shell, content structures with samples | Done |
+| 2 | Spectrum Matrix v1 (full drug and organism lists, coverage, REVIEW-SHEET.csv) | **Done, awaiting Dr. Solanke's check** |
+| 3 | Compare mode, Redundancy Detector, drug and organism pages | Next |
 | 4 | Reel Mode | |
 | 5 | Learn engine; write Modules 0, 1, 2 in full | |
 | 6 | Remaining modules (3–4, 5–7, 8–10) | |
@@ -34,6 +34,21 @@ Read this first in any new session. It records what is done, what is next, and e
 13. Lesson files reference sources as plain text: `<SourceLine ids="harrison-22, ncdc-icmr-2025" />` (next-mdx-remote blocks code expressions in MDX for safety).
 14. Auth/payments (Supabase vs. the existing Firebase login) and hosting (Vercel vs. the existing Netlify) are deferred to Phases 8 and 10.
 
+15. **The master sheet is generated from a seed knowledge base** in `scripts/seed/` (`drugs.py`, `organisms.py`, `spectrum.py`, `build_master_sheet.py`; run `npm run seed:matrix`). Each drug's spectrum is written once, in clinical shorthand with its source. Every cell not written explicitly becomes "Not active" with a reason. Re-running never overwrites a cell, drug or organism already marked reviewed.
+16. **Intrinsic resistance is enforced** (EUCAST expected resistant phenotypes): rules such as "Enterococci × all cephalosporins" fill in the not-active reason and source automatically, and the seed stops with an error if any drug is rated active against an organism intrinsically resistant to it.
+17. **"Not active" means "not a reliable or recommended treatment"**, not only strict in-vitro inactivity. This is stated in REVIEWERS.md.
+18. **Scope of the master sheet (96 antibacterials):** every systemic antibacterial in Harrison's, the Sanford Guide and the WHO AWaRe list that is in clinical use, plus Indian-market agents (faropenem, cefoperazone-sulbactam, levonadifloxacin, prulifloxacin, ornidazole, netilmicin, roxithromycin) and the newest β-lactamase-inhibitor combinations. Close relatives share a column through "also known as" (e.g. cloxacillin covers flucloxacillin, nafcillin and oxacillin). **Not included, deliberately:** topical-only agents (mupirocin, bacitracin, neomycin), withdrawn agents (ticarcillin-clavulanate, telithromycin), TB-specific drugs (isoniazid, pyrazinamide, ethambutol, bedaquiline and others: TB module, phase 2 of content), leprosy drugs dapsone and clofazimine, and antifungals.
+19. **71 organisms in 9 groups**, including resistance phenotypes as their own rows (MRSA, VRE, penicillin-resistant pneumococcus, ESBL *E. coli* and *K. pneumoniae*, KPC, OXA-48 and NDM CRE, DTR *Pseudomonas*, CRAB) and the Indian tropical organisms (scrub typhus, leptospirosis, melioidosis, enteric fever, rickettsiae).
+20. **The full matrix is sent to the browser in a packed form** (`lib/compact.ts`: one letter per cell, each repeated reason stored once). The page is about 66 KB compressed. Tapping a cell redraws only the highlight, not the 6,816-cell grid, so it stays smooth on budget phones.
+21. **Review workflow:** `npm run review:export` writes `REVIEW-SHEET.csv` (Excel-friendly, UTF-8 with BOM). Reviewers fill in APPROVE/CHANGE (see `REVIEWERS.md`). `npm run review:import -- <file.csv>` checks the file and reports problems (dry run), and `npm run review:import -- <file.csv> --write` saves it to `data/coverage.json`.
+
+## Phase 2 numbers
+
+- 96 drugs × 71 organisms = **6,816 cells, all with a reason and a source; 6,816 unreviewed**
+- Draft ratings: Preferred 89 · Active 899 · Variable 464 · Combination only 86 · Urinary only 43 · Not active 5,235
+- 51 cells carry a note for the reviewer (mostly Indian-market drugs with limited international data: faropenem, prulifloxacin, levonadifloxacin, ornidazole, secnidazole)
+- AWaRe group to be confirmed for 19 drugs: cefoxitin, faropenem, aztreonam-avibactam, sulbactam-durlobactam, cefepime-enmetazobactam, tobramycin, streptomycin, netilmicin, nalidixic acid, prulifloxacin, gemifloxacin, levonadifloxacin (not in the WHO list), roxithromycin, minocycline, ornidazole, tinidazole, secnidazole, methenamine, oral fosfomycin
+
 ## File map
 
 - `content/settings.json`: prices, offer text, free lessons per module, footer disclaimer, draft switch
@@ -42,6 +57,8 @@ Read this first in any new session. It records what is done, what is next, and e
 - `content/paths.json`, `content/tools.json`, `content/competencies.json`
 - `data/drugs.json`, `data/organisms.json`, `data/coverage.json`, `data/sources.json`, `data/drug-classes.json`, `data/organism-groups.json`
 - `data/quizzes/*.json`, `data/cases/*.json`, `data/challenges.json`, `data/flashcards.json`
+- `scripts/seed/`: the master-sheet knowledge base (Python) · `REVIEW-SHEET.csv`, `REVIEWERS.md`: the review pack
+- `components/SpectrumMatrix.tsx`: the full matrix · `lib/compact.ts`: packed matrix helpers · `lib/review.ts`: review CSV export/import
 - `tests/`: Vitest (`npm test`)
 
 ## Sample content in Phase 1 (all `reviewed: false`)
@@ -55,9 +72,12 @@ Read this first in any new session. It records what is done, what is next, and e
 
 - `npm install`, then `npm run dev` (http://localhost:3100)
 - `npm run validate`: check content · `npm test`: tests · `npm run build`: production build
+- `npm run seed:matrix`: rebuild drugs/organisms/coverage from `scripts/seed/` · `npm run review:export` / `npm run review:import -- file.csv [--write]`
 
 ## Open questions for Dr. Solanke
 
 - Is ₹499 a one-time payment or the first-year price? (Currently shown as "for your first year".)
 - Approve or edit the draft lesson outlines.
 - Keep the typographic wordmark, or use the navy/teal logo?
+- Who are the reviewers (microbiologist, ID specialist)? Their names can appear as "Reviewed by" on the site if they agree.
+- Should topical agents (mupirocin, fusidic acid cream, silver sulfadiazine) get their own small table later?

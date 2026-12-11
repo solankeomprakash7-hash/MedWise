@@ -1,96 +1,2128 @@
 [
-  {
-    "id": "streptococcus-pyogenes", "name": "Streptococcus pyogenes", "short": "S. pyogenes", "group": "gp-cocci",
-    "gram": "positive", "shape": "Cocci in chains", "oxygen": "Facultative anaerobe",
-    "habitat": ["Throat", "Skin"],
-    "infections": ["Pharyngitis", "Cellulitis and erysipelas", "Necrotising fasciitis", "Streptococcal toxic shock"],
-    "intrinsic_resistance": [],
-    "drugs_of_choice": ["Benzylpenicillin or amoxicillin", "Add clindamycin for toxin suppression in necrotising infection"],
-    "sources": ["harrison-22"], "reviewed": false
-  },
-  {
-    "id": "streptococcus-pneumoniae", "name": "Streptococcus pneumoniae", "short": "S. pneumoniae", "group": "gp-cocci",
-    "gram": "positive", "shape": "Lancet-shaped diplococci", "oxygen": "Facultative anaerobe",
-    "habitat": ["Nasopharynx"],
-    "infections": ["Community-acquired pneumonia", "Meningitis", "Otitis media and sinusitis"],
-    "intrinsic_resistance": [],
-    "drugs_of_choice": ["Amoxicillin (non-severe pneumonia)", "Ceftriaxone (severe pneumonia, meningitis)"],
-    "sources": ["harrison-22", "ncdc-icmr-2025"], "reviewed": false
-  },
-  {
-    "id": "mssa", "name": "Staphylococcus aureus, methicillin-susceptible", "short": "MSSA", "phenotype_of": "staphylococcus-aureus", "group": "gp-cocci",
-    "gram": "positive", "shape": "Cocci in clusters", "oxygen": "Facultative anaerobe",
-    "habitat": ["Anterior nares", "Skin"],
-    "infections": ["Skin and soft-tissue infection", "Bacteraemia and endocarditis", "Osteomyelitis and septic arthritis"],
-    "intrinsic_resistance": [],
-    "drugs_of_choice": ["Cloxacillin", "Cefazolin"],
-    "sources": ["harrison-22"], "reviewed": false
-  },
-  {
-    "id": "mrsa", "name": "Staphylococcus aureus, methicillin-resistant", "short": "MRSA", "phenotype_of": "staphylococcus-aureus", "group": "gp-cocci",
-    "gram": "positive", "shape": "Cocci in clusters", "oxygen": "Facultative anaerobe",
-    "habitat": ["Anterior nares", "Skin", "Hospital environment"],
-    "infections": ["Skin and soft-tissue infection", "Bacteraemia and endocarditis", "Hospital-acquired pneumonia"],
-    "intrinsic_resistance": ["All β-lactams except anti-MRSA cephalosporins (altered PBP2a)"],
-    "india_resistance": "MRSA is a large share of S. aureus isolates in Indian hospital surveillance.",
-    "drugs_of_choice": ["Vancomycin", "Linezolid (pneumonia, skin infection)"],
-    "sources": ["harrison-22", "icmr-amrsn"], "reviewed": false
-  },
-  {
-    "id": "enterococcus-faecalis", "name": "Enterococcus faecalis", "short": "E. faecalis", "group": "gp-cocci",
-    "gram": "positive", "shape": "Cocci in pairs and short chains", "oxygen": "Facultative anaerobe",
-    "habitat": ["Gut"],
-    "infections": ["Urinary tract infection", "Endocarditis", "Intra-abdominal infection"],
-    "intrinsic_resistance": ["All cephalosporins", "Low-level aminoglycoside resistance (synergy only)", "Clindamycin"],
-    "drugs_of_choice": ["Ampicillin or amoxicillin", "Ampicillin with ceftriaxone or gentamicin for endocarditis"],
-    "sources": ["harrison-22", "eucast-expected"], "reviewed": false
-  },
-  {
-    "id": "escherichia-coli", "name": "Escherichia coli (no ESBL)", "short": "E. coli", "group": "enterobacterales",
-    "gram": "negative", "shape": "Bacilli", "oxygen": "Facultative anaerobe",
-    "habitat": ["Gut"],
-    "infections": ["Urinary tract infection", "Intra-abdominal infection", "Bacteraemia", "Neonatal meningitis"],
-    "intrinsic_resistance": ["Glycopeptides", "Linezolid", "Macrolides (most)"],
-    "india_resistance": "Resistance to ampicillin and fluoroquinolones is very common in India.",
-    "drugs_of_choice": ["Guided by culture; ceftriaxone when susceptible"],
-    "sources": ["harrison-22", "icmr-amrsn"], "reviewed": false
-  },
-  {
-    "id": "esbl-e-coli", "name": "Escherichia coli, ESBL-producing", "short": "ESBL E. coli", "phenotype_of": "escherichia-coli", "group": "enterobacterales",
-    "gram": "negative", "shape": "Bacilli", "oxygen": "Facultative anaerobe",
-    "habitat": ["Gut"],
-    "infections": ["Urinary tract infection and urosepsis", "Intra-abdominal infection", "Bacteraemia"],
-    "intrinsic_resistance": ["Penicillins and third-generation cephalosporins (acquired ESBL)"],
-    "india_resistance": "ESBL production is common among E. coli from Indian hospitals.",
-    "drugs_of_choice": ["Meropenem or ertapenem (serious infection)", "Nitrofurantoin or fosfomycin (cystitis only)"],
-    "sources": ["harrison-22", "idsa-amr-2026", "icmr-amrsn"], "reviewed": false
-  },
-  {
-    "id": "pseudomonas-aeruginosa", "name": "Pseudomonas aeruginosa", "short": "P. aeruginosa", "group": "non-fermenters",
-    "gram": "negative", "shape": "Bacilli", "oxygen": "Aerobe",
-    "habitat": ["Water and moist hospital surfaces", "Colonises airways in ventilated and bronchiectatic patients"],
-    "infections": ["Ventilator-associated pneumonia", "Catheter-associated UTI", "Burn wound infection", "Febrile neutropenia"],
-    "intrinsic_resistance": ["Ampicillin, amoxicillin and most cephalosporins except ceftazidime and cefepime", "Ceftriaxone", "Ertapenem", "Tetracyclines and tigecycline"],
-    "india_resistance": "Carbapenem resistance is frequent in Indian ICU isolates.",
-    "drugs_of_choice": ["Guided by culture: piperacillin-tazobactam, ceftazidime, cefepime or meropenem when susceptible"],
-    "sources": ["harrison-22", "eucast-expected", "icmr-amrsn"], "reviewed": false
-  },
-  {
-    "id": "orientia-tsutsugamushi", "name": "Orientia tsutsugamushi", "short": "Scrub typhus", "group": "atypicals",
-    "gram": "negative", "shape": "Obligate intracellular coccobacilli", "oxygen": "Not applicable (intracellular)",
-    "habitat": ["Larval trombiculid mites (chiggers) in scrub vegetation"],
-    "infections": ["Scrub typhus: fever, eschar, pneumonitis, meningoencephalitis"],
-    "intrinsic_resistance": ["β-lactams", "Aminoglycosides"],
-    "drugs_of_choice": ["Doxycycline", "Azithromycin (pregnancy, children)"],
-    "sources": ["harrison-22", "ncdc-icmr-2025"], "reviewed": false
-  },
-  {
-    "id": "bacteroides-fragilis", "name": "Bacteroides fragilis group", "short": "B. fragilis", "group": "anaerobes",
-    "gram": "negative", "shape": "Bacilli", "oxygen": "Obligate anaerobe",
-    "habitat": ["Colon"],
-    "infections": ["Intra-abdominal abscess", "Peritonitis after perforation", "Diabetic foot infection"],
-    "intrinsic_resistance": ["Penicillins and most cephalosporins (β-lactamase)", "Aminoglycosides"],
-    "drugs_of_choice": ["Metronidazole", "β-lactam/β-lactamase inhibitor or carbapenem when combined cover is needed"],
-    "sources": ["harrison-22", "eucast-expected"], "reviewed": false
-  }
+ {
+  "id": "streptococcus-pyogenes",
+  "name": "Streptococcus pyogenes (group A)",
+  "short": "S. pyogenes",
+  "group": "gp-cocci",
+  "gram": "positive",
+  "shape": "Cocci in chains",
+  "oxygen": "Facultative anaerobe",
+  "habitat": [
+   "Throat",
+   "Skin"
+  ],
+  "infections": [
+   "Pharyngitis",
+   "Cellulitis and erysipelas",
+   "Necrotising fasciitis",
+   "Streptococcal toxic shock",
+   "Rheumatic fever (sequel)"
+  ],
+  "intrinsic_resistance": [
+   "Aztreonam and polymyxins"
+  ],
+  "drugs_of_choice": [
+   "Benzylpenicillin",
+   "Benzathine penicillin",
+   "Phenoxymethylpenicillin",
+   "Amoxicillin"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "streptococcus-agalactiae",
+  "name": "Streptococcus agalactiae (group B)",
+  "short": "S. agalactiae",
+  "group": "gp-cocci",
+  "gram": "positive",
+  "shape": "Cocci in chains",
+  "oxygen": "Facultative anaerobe",
+  "habitat": [
+   "Vagina",
+   "Gut"
+  ],
+  "infections": [
+   "Neonatal sepsis and meningitis",
+   "Puerperal sepsis",
+   "Skin and bone infection in diabetics"
+  ],
+  "intrinsic_resistance": [
+   "Aztreonam and polymyxins"
+  ],
+  "drugs_of_choice": [
+   "Benzylpenicillin",
+   "Ampicillin"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "viridans-streptococci",
+  "name": "Viridans group streptococci",
+  "short": "Viridans strep",
+  "group": "gp-cocci",
+  "gram": "positive",
+  "shape": "Cocci in chains",
+  "oxygen": "Facultative anaerobe",
+  "habitat": [
+   "Mouth",
+   "Gut"
+  ],
+  "infections": [
+   "Infective endocarditis",
+   "Dental abscess",
+   "Bacteraemia in neutropenia"
+  ],
+  "intrinsic_resistance": [
+   "Aztreonam and polymyxins"
+  ],
+  "drugs_of_choice": [
+   "Ceftriaxone"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "streptococcus-pneumoniae",
+  "name": "Streptococcus pneumoniae (penicillin-susceptible)",
+  "short": "S. pneumoniae",
+  "group": "gp-cocci",
+  "gram": "positive",
+  "shape": "Lancet-shaped diplococci",
+  "oxygen": "Facultative anaerobe",
+  "habitat": [
+   "Nasopharynx"
+  ],
+  "infections": [
+   "Community-acquired pneumonia",
+   "Meningitis",
+   "Otitis media and sinusitis"
+  ],
+  "intrinsic_resistance": [
+   "Aztreonam and polymyxins"
+  ],
+  "drugs_of_choice": [
+   "Amoxicillin",
+   "Ceftriaxone",
+   "Cefotaxime"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "streptococcus-pneumoniae-pen-r",
+  "name": "Streptococcus pneumoniae (penicillin-non-susceptible)",
+  "short": "S. pneumoniae (pen-R)",
+  "phenotype_of": "streptococcus-pneumoniae",
+  "group": "gp-cocci",
+  "gram": "positive",
+  "shape": "Lancet-shaped diplococci",
+  "oxygen": "Facultative anaerobe",
+  "habitat": [
+   "Nasopharynx"
+  ],
+  "infections": [
+   "Meningitis",
+   "Pneumonia"
+  ],
+  "intrinsic_resistance": [
+   "Aztreonam and polymyxins"
+  ],
+  "drugs_of_choice": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "mssa",
+  "name": "Staphylococcus aureus, methicillin-susceptible",
+  "short": "MSSA",
+  "phenotype_of": "staphylococcus-aureus",
+  "group": "gp-cocci",
+  "gram": "positive",
+  "shape": "Cocci in clusters",
+  "oxygen": "Facultative anaerobe",
+  "habitat": [
+   "Anterior nares",
+   "Skin"
+  ],
+  "infections": [
+   "Skin and soft-tissue infection",
+   "Bacteraemia and endocarditis",
+   "Osteomyelitis and septic arthritis",
+   "Pneumonia after influenza"
+  ],
+  "intrinsic_resistance": [
+   "Aztreonam and polymyxins"
+  ],
+  "drugs_of_choice": [
+   "Cloxacillin",
+   "Cefazolin"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "mrsa",
+  "name": "Staphylococcus aureus, methicillin-resistant",
+  "short": "MRSA",
+  "phenotype_of": "staphylococcus-aureus",
+  "group": "gp-cocci",
+  "gram": "positive",
+  "shape": "Cocci in clusters",
+  "oxygen": "Facultative anaerobe",
+  "habitat": [
+   "Anterior nares",
+   "Skin",
+   "Hospital environment"
+  ],
+  "infections": [
+   "Skin and soft-tissue infection",
+   "Bacteraemia and endocarditis",
+   "Hospital-acquired pneumonia",
+   "Surgical-site infection"
+  ],
+  "intrinsic_resistance": [
+   "Aztreonam and polymyxins"
+  ],
+  "india_resistance": "MRSA is a large share of S. aureus isolates in Indian hospital surveillance.",
+  "drugs_of_choice": [
+   "Vancomycin",
+   "Linezolid",
+   "Daptomycin"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected",
+   "icmr-amrsn"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "coagulase-negative-staphylococci",
+  "name": "Coagulase-negative staphylococci (methicillin-resistant)",
+  "short": "CoNS",
+  "group": "gp-cocci",
+  "gram": "positive",
+  "shape": "Cocci in clusters",
+  "oxygen": "Facultative anaerobe",
+  "habitat": [
+   "Skin"
+  ],
+  "infections": [
+   "Central line infection",
+   "Prosthetic joint and valve infection",
+   "Common blood culture contaminant"
+  ],
+  "intrinsic_resistance": [
+   "Aztreonam and polymyxins"
+  ],
+  "drugs_of_choice": [
+   "Vancomycin"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "staphylococcus-saprophyticus",
+  "name": "Staphylococcus saprophyticus",
+  "short": "S. saprophyticus",
+  "group": "gp-cocci",
+  "gram": "positive",
+  "shape": "Cocci in clusters",
+  "oxygen": "Facultative anaerobe",
+  "habitat": [
+   "Genital and perineal skin"
+  ],
+  "infections": [
+   "Cystitis in young women"
+  ],
+  "intrinsic_resistance": [
+   "Aztreonam and polymyxins"
+  ],
+  "drugs_of_choice": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "enterococcus-faecalis",
+  "name": "Enterococcus faecalis",
+  "short": "E. faecalis",
+  "group": "gp-cocci",
+  "gram": "positive",
+  "shape": "Cocci in pairs and short chains",
+  "oxygen": "Facultative anaerobe",
+  "habitat": [
+   "Gut"
+  ],
+  "infections": [
+   "Urinary tract infection",
+   "Endocarditis",
+   "Intra-abdominal infection"
+  ],
+  "intrinsic_resistance": [
+   "Aztreonam and polymyxins",
+   "Cephalosporins",
+   "Clindamycin",
+   "Quinupristin-dalfopristin",
+   "Co-trimoxazole (fails in vivo)"
+  ],
+  "drugs_of_choice": [
+   "Ampicillin",
+   "Amoxicillin"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "enterococcus-faecium",
+  "name": "Enterococcus faecium (ampicillin-resistant)",
+  "short": "E. faecium",
+  "group": "gp-cocci",
+  "gram": "positive",
+  "shape": "Cocci in pairs and short chains",
+  "oxygen": "Facultative anaerobe",
+  "habitat": [
+   "Gut"
+  ],
+  "infections": [
+   "Hospital-acquired bacteraemia",
+   "Urinary tract infection",
+   "Intra-abdominal infection"
+  ],
+  "intrinsic_resistance": [
+   "Aztreonam and polymyxins",
+   "Cephalosporins",
+   "Clindamycin",
+   "Co-trimoxazole (fails in vivo)"
+  ],
+  "drugs_of_choice": [
+   "Vancomycin"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "vre",
+  "name": "Vancomycin-resistant enterococci (mostly E. faecium, vanA)",
+  "short": "VRE",
+  "phenotype_of": "enterococcus-faecium",
+  "group": "gp-cocci",
+  "gram": "positive",
+  "shape": "Cocci in pairs and short chains",
+  "oxygen": "Facultative anaerobe",
+  "habitat": [
+   "Gut (ICU and haematology patients)"
+  ],
+  "infections": [
+   "Bacteraemia",
+   "Urinary tract infection",
+   "Intra-abdominal infection"
+  ],
+  "intrinsic_resistance": [
+   "Aztreonam and polymyxins",
+   "Cephalosporins",
+   "Clindamycin",
+   "Co-trimoxazole (fails in vivo)"
+  ],
+  "india_resistance": "Reported from Indian ICUs and haematology units; still less common than in Western hospitals.",
+  "drugs_of_choice": [
+   "Linezolid",
+   "Daptomycin"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected",
+   "icmr-amrsn"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "listeria-monocytogenes",
+  "name": "Listeria monocytogenes",
+  "short": "Listeria",
+  "group": "gp-bacilli",
+  "gram": "positive",
+  "shape": "Short bacilli",
+  "oxygen": "Facultative anaerobe",
+  "habitat": [
+   "Soil",
+   "Contaminated dairy and ready-to-eat foods"
+  ],
+  "infections": [
+   "Meningitis in neonates, elderly and immunosuppressed",
+   "Bacteraemia in pregnancy"
+  ],
+  "intrinsic_resistance": [
+   "Aztreonam and polymyxins",
+   "Cephalosporins"
+  ],
+  "drugs_of_choice": [
+   "Ampicillin"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "corynebacterium-diphtheriae",
+  "name": "Corynebacterium diphtheriae",
+  "short": "C. diphtheriae",
+  "group": "gp-bacilli",
+  "gram": "positive",
+  "shape": "Club-shaped bacilli",
+  "oxygen": "Facultative anaerobe",
+  "habitat": [
+   "Human throat"
+  ],
+  "infections": [
+   "Diphtheria (membrane, myocarditis, neuropathy)"
+  ],
+  "intrinsic_resistance": [
+   "Aztreonam and polymyxins"
+  ],
+  "india_resistance": "Diphtheria outbreaks still occur in India where vaccine coverage is low.",
+  "drugs_of_choice": [
+   "Erythromycin"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected",
+   "icmr-amrsn"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "corynebacterium-jeikeium",
+  "name": "Corynebacterium jeikeium and C. striatum",
+  "short": "C. jeikeium",
+  "group": "gp-bacilli",
+  "gram": "positive",
+  "shape": "Club-shaped bacilli",
+  "oxygen": "Facultative anaerobe",
+  "habitat": [
+   "Skin of hospitalised patients"
+  ],
+  "infections": [
+   "Line and device infections",
+   "Prosthetic valve endocarditis"
+  ],
+  "intrinsic_resistance": [
+   "Aztreonam and polymyxins"
+  ],
+  "drugs_of_choice": [
+   "Vancomycin"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "bacillus-anthracis",
+  "name": "Bacillus anthracis",
+  "short": "B. anthracis",
+  "group": "gp-bacilli",
+  "gram": "positive",
+  "shape": "Large spore-forming bacilli",
+  "oxygen": "Facultative anaerobe",
+  "habitat": [
+   "Soil",
+   "Livestock"
+  ],
+  "infections": [
+   "Cutaneous anthrax",
+   "Inhalational and gastrointestinal anthrax"
+  ],
+  "intrinsic_resistance": [
+   "Aztreonam and polymyxins"
+  ],
+  "drugs_of_choice": [
+   "Ciprofloxacin",
+   "Doxycycline"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "bacillus-cereus",
+  "name": "Bacillus cereus",
+  "short": "B. cereus",
+  "group": "gp-bacilli",
+  "gram": "positive",
+  "shape": "Large spore-forming bacilli",
+  "oxygen": "Facultative anaerobe",
+  "habitat": [
+   "Soil",
+   "Rice and other foods"
+  ],
+  "infections": [
+   "Food poisoning (toxin)",
+   "Line infection",
+   "Endophthalmitis"
+  ],
+  "intrinsic_resistance": [
+   "Aztreonam and polymyxins"
+  ],
+  "drugs_of_choice": [
+   "Vancomycin"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "nocardia",
+  "name": "Nocardia species",
+  "short": "Nocardia",
+  "group": "gp-bacilli",
+  "gram": "positive",
+  "shape": "Branching, weakly acid-fast filaments",
+  "oxygen": "Aerobe",
+  "habitat": [
+   "Soil"
+  ],
+  "infections": [
+   "Pulmonary nocardiosis",
+   "Brain abscess",
+   "Mycetoma"
+  ],
+  "intrinsic_resistance": [
+   "Aztreonam and polymyxins"
+  ],
+  "drugs_of_choice": [
+   "Co-trimoxazole"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "escherichia-coli",
+  "name": "Escherichia coli (no ESBL)",
+  "short": "E. coli",
+  "group": "enterobacterales",
+  "gram": "negative",
+  "shape": "Bacilli",
+  "oxygen": "Facultative anaerobe",
+  "habitat": [
+   "Gut"
+  ],
+  "infections": [
+   "Urinary tract infection",
+   "Intra-abdominal infection",
+   "Bacteraemia",
+   "Neonatal meningitis"
+  ],
+  "intrinsic_resistance": [
+   "Benzylpenicillin, cloxacillin, glycopeptides, daptomycin, oxazolidinones, clindamycin, macrolides, fusidic acid",
+   "Azithromycin"
+  ],
+  "india_resistance": "Resistance to ampicillin, fluoroquinolones and co-trimoxazole is very common in India.",
+  "drugs_of_choice": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected",
+   "icmr-amrsn"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "esbl-e-coli",
+  "name": "Escherichia coli, ESBL-producing",
+  "short": "ESBL E. coli",
+  "phenotype_of": "escherichia-coli",
+  "group": "enterobacterales",
+  "gram": "negative",
+  "shape": "Bacilli",
+  "oxygen": "Facultative anaerobe",
+  "habitat": [
+   "Gut"
+  ],
+  "infections": [
+   "Urinary tract infection and urosepsis",
+   "Intra-abdominal infection",
+   "Bacteraemia"
+  ],
+  "intrinsic_resistance": [
+   "Benzylpenicillin, cloxacillin, glycopeptides, daptomycin, oxazolidinones, clindamycin, macrolides, fusidic acid",
+   "Azithromycin"
+  ],
+  "india_resistance": "ESBL production is common among E. coli from Indian hospitals.",
+  "drugs_of_choice": [
+   "Imipenem-cilastatin",
+   "Meropenem",
+   "Ertapenem",
+   "Doripenem"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected",
+   "icmr-amrsn"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "klebsiella-pneumoniae",
+  "name": "Klebsiella pneumoniae (no ESBL)",
+  "short": "K. pneumoniae",
+  "group": "enterobacterales",
+  "gram": "negative",
+  "shape": "Encapsulated bacilli",
+  "oxygen": "Facultative anaerobe",
+  "habitat": [
+   "Gut",
+   "Oropharynx"
+  ],
+  "infections": [
+   "Pneumonia",
+   "Urinary tract infection",
+   "Liver abscess (hypervirulent strains)",
+   "Bacteraemia"
+  ],
+  "intrinsic_resistance": [
+   "Benzylpenicillin, cloxacillin, glycopeptides, daptomycin, oxazolidinones, clindamycin, macrolides, fusidic acid",
+   "Azithromycin",
+   "Ampicillin and amoxicillin"
+  ],
+  "drugs_of_choice": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "esbl-k-pneumoniae",
+  "name": "Klebsiella pneumoniae, ESBL-producing",
+  "short": "ESBL K. pneumoniae",
+  "phenotype_of": "klebsiella-pneumoniae",
+  "group": "enterobacterales",
+  "gram": "negative",
+  "shape": "Encapsulated bacilli",
+  "oxygen": "Facultative anaerobe",
+  "habitat": [
+   "Gut"
+  ],
+  "infections": [
+   "Hospital-acquired pneumonia",
+   "Urinary tract infection",
+   "Bacteraemia"
+  ],
+  "intrinsic_resistance": [
+   "Benzylpenicillin, cloxacillin, glycopeptides, daptomycin, oxazolidinones, clindamycin, macrolides, fusidic acid",
+   "Azithromycin",
+   "Ampicillin and amoxicillin"
+  ],
+  "india_resistance": "ESBL production is very common in Indian hospital Klebsiella.",
+  "drugs_of_choice": [
+   "Imipenem-cilastatin",
+   "Meropenem",
+   "Ertapenem",
+   "Doripenem"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected",
+   "icmr-amrsn"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "proteus-mirabilis",
+  "name": "Proteus mirabilis",
+  "short": "P. mirabilis",
+  "group": "enterobacterales",
+  "gram": "negative",
+  "shape": "Motile bacilli (swarming)",
+  "oxygen": "Facultative anaerobe",
+  "habitat": [
+   "Gut"
+  ],
+  "infections": [
+   "Urinary tract infection and struvite stones",
+   "Wound infection"
+  ],
+  "intrinsic_resistance": [
+   "Benzylpenicillin, cloxacillin, glycopeptides, daptomycin, oxazolidinones, clindamycin, macrolides, fusidic acid",
+   "Azithromycin",
+   "Polymyxins",
+   "Tetracyclines, tigecycline, nitrofurantoin"
+  ],
+  "drugs_of_choice": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "enterobacter-cloacae",
+  "name": "Enterobacter cloacae complex (and K. aerogenes)",
+  "short": "Enterobacter",
+  "group": "enterobacterales",
+  "gram": "negative",
+  "shape": "Bacilli",
+  "oxygen": "Facultative anaerobe",
+  "habitat": [
+   "Gut",
+   "Hospital environment"
+  ],
+  "infections": [
+   "Hospital-acquired pneumonia",
+   "Urinary tract infection",
+   "Bacteraemia"
+  ],
+  "intrinsic_resistance": [
+   "Benzylpenicillin, cloxacillin, glycopeptides, daptomycin, oxazolidinones, clindamycin, macrolides, fusidic acid",
+   "Azithromycin",
+   "Aminopenicillins (± inhibitors), first-generation cephalosporins, cefoxitin"
+  ],
+  "drugs_of_choice": [
+   "Cefepime"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "citrobacter-freundii",
+  "name": "Citrobacter freundii",
+  "short": "C. freundii",
+  "group": "enterobacterales",
+  "gram": "negative",
+  "shape": "Bacilli",
+  "oxygen": "Facultative anaerobe",
+  "habitat": [
+   "Gut"
+  ],
+  "infections": [
+   "Urinary tract infection",
+   "Hospital-acquired infection"
+  ],
+  "intrinsic_resistance": [
+   "Benzylpenicillin, cloxacillin, glycopeptides, daptomycin, oxazolidinones, clindamycin, macrolides, fusidic acid",
+   "Azithromycin",
+   "Aminopenicillins (± inhibitors), first-generation cephalosporins, cefoxitin"
+  ],
+  "drugs_of_choice": [
+   "Cefepime"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "serratia-marcescens",
+  "name": "Serratia marcescens",
+  "short": "Serratia",
+  "group": "enterobacterales",
+  "gram": "negative",
+  "shape": "Bacilli",
+  "oxygen": "Facultative anaerobe",
+  "habitat": [
+   "Hospital environment",
+   "Water"
+  ],
+  "infections": [
+   "Hospital-acquired pneumonia",
+   "Bacteraemia",
+   "Neonatal unit outbreaks"
+  ],
+  "intrinsic_resistance": [
+   "Benzylpenicillin, cloxacillin, glycopeptides, daptomycin, oxazolidinones, clindamycin, macrolides, fusidic acid",
+   "Azithromycin",
+   "Aminopenicillins (± inhibitors), first- and second-generation cephalosporins",
+   "Polymyxins"
+  ],
+  "drugs_of_choice": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "morganella-morganii",
+  "name": "Morganella morganii (and Providencia)",
+  "short": "Morganella",
+  "group": "enterobacterales",
+  "gram": "negative",
+  "shape": "Bacilli",
+  "oxygen": "Facultative anaerobe",
+  "habitat": [
+   "Gut"
+  ],
+  "infections": [
+   "Catheter-associated urinary tract infection",
+   "Wound infection"
+  ],
+  "intrinsic_resistance": [
+   "Benzylpenicillin, cloxacillin, glycopeptides, daptomycin, oxazolidinones, clindamycin, macrolides, fusidic acid",
+   "Azithromycin",
+   "Polymyxins",
+   "Aminopenicillins, first- and second-generation cephalosporins",
+   "Tetracyclines, tigecycline, nitrofurantoin"
+  ],
+  "drugs_of_choice": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "salmonella-typhi",
+  "name": "Salmonella Typhi and Paratyphi",
+  "short": "S. Typhi",
+  "group": "enterobacterales",
+  "gram": "negative",
+  "shape": "Motile bacilli",
+  "oxygen": "Facultative anaerobe",
+  "habitat": [
+   "Humans only (faecal–oral spread)"
+  ],
+  "infections": [
+   "Enteric fever"
+  ],
+  "intrinsic_resistance": [
+   "Benzylpenicillin, cloxacillin, glycopeptides, daptomycin, oxazolidinones, clindamycin, macrolides, fusidic acid"
+  ],
+  "india_resistance": "Fluoroquinolone non-susceptibility is now the rule in India; ceftriaxone-resistant (XDR) strains are reported from Pakistan and sporadically from India.",
+  "drugs_of_choice": [
+   "Ceftriaxone",
+   "Azithromycin"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected",
+   "icmr-amrsn"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "non-typhoidal-salmonella",
+  "name": "Non-typhoidal Salmonella",
+  "short": "NTS",
+  "group": "enterobacterales",
+  "gram": "negative",
+  "shape": "Motile bacilli",
+  "oxygen": "Facultative anaerobe",
+  "habitat": [
+   "Poultry",
+   "Eggs",
+   "Animals"
+  ],
+  "infections": [
+   "Gastroenteritis",
+   "Bacteraemia and focal infection in the immunosuppressed"
+  ],
+  "intrinsic_resistance": [
+   "Benzylpenicillin, cloxacillin, glycopeptides, daptomycin, oxazolidinones, clindamycin, macrolides, fusidic acid"
+  ],
+  "drugs_of_choice": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "shigella",
+  "name": "Shigella species",
+  "short": "Shigella",
+  "group": "enterobacterales",
+  "gram": "negative",
+  "shape": "Non-motile bacilli",
+  "oxygen": "Facultative anaerobe",
+  "habitat": [
+   "Humans only"
+  ],
+  "infections": [
+   "Dysentery"
+  ],
+  "intrinsic_resistance": [
+   "Benzylpenicillin, cloxacillin, glycopeptides, daptomycin, oxazolidinones, clindamycin, macrolides, fusidic acid"
+  ],
+  "india_resistance": "Multidrug resistance, including to fluoroquinolones, is common in India.",
+  "drugs_of_choice": [
+   "Azithromycin"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected",
+   "icmr-amrsn"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "cre-kpc",
+  "name": "Carbapenem-resistant Enterobacterales: KPC",
+  "short": "CRE (KPC)",
+  "group": "enterobacterales",
+  "gram": "negative",
+  "shape": "Bacilli",
+  "oxygen": "Facultative anaerobe",
+  "habitat": [
+   "Gut of colonised hospital patients"
+  ],
+  "infections": [
+   "Hospital-acquired infection of any site"
+  ],
+  "intrinsic_resistance": [
+   "Benzylpenicillin, cloxacillin, glycopeptides, daptomycin, oxazolidinones, clindamycin, macrolides, fusidic acid",
+   "Azithromycin"
+  ],
+  "india_resistance": "KPC is uncommon in India compared with NDM and OXA-48.",
+  "drugs_of_choice": [
+   "Ceftazidime-avibactam",
+   "Meropenem-vaborbactam",
+   "Imipenem-cilastatin-relebactam"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected",
+   "icmr-amrsn"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "cre-oxa-48",
+  "name": "Carbapenem-resistant Enterobacterales: OXA-48-like",
+  "short": "CRE (OXA-48)",
+  "group": "enterobacterales",
+  "gram": "negative",
+  "shape": "Bacilli",
+  "oxygen": "Facultative anaerobe",
+  "habitat": [
+   "Gut of colonised hospital patients"
+  ],
+  "infections": [
+   "Hospital-acquired infection of any site"
+  ],
+  "intrinsic_resistance": [
+   "Benzylpenicillin, cloxacillin, glycopeptides, daptomycin, oxazolidinones, clindamycin, macrolides, fusidic acid",
+   "Azithromycin"
+  ],
+  "india_resistance": "OXA-48-like enzymes (especially OXA-181 and OXA-232) are common in India, often together with NDM.",
+  "drugs_of_choice": [
+   "Ceftazidime-avibactam"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected",
+   "icmr-amrsn"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "cre-ndm",
+  "name": "Carbapenem-resistant Enterobacterales: NDM (metallo-β-lactamase)",
+  "short": "CRE (NDM)",
+  "group": "enterobacterales",
+  "gram": "negative",
+  "shape": "Bacilli",
+  "oxygen": "Facultative anaerobe",
+  "habitat": [
+   "Gut of colonised hospital patients"
+  ],
+  "infections": [
+   "Hospital-acquired infection of any site"
+  ],
+  "intrinsic_resistance": [
+   "Benzylpenicillin, cloxacillin, glycopeptides, daptomycin, oxazolidinones, clindamycin, macrolides, fusidic acid",
+   "Azithromycin"
+  ],
+  "india_resistance": "NDM is the most common carbapenemase in India.",
+  "drugs_of_choice": [
+   "Cefiderocol",
+   "Aztreonam-avibactam"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected",
+   "icmr-amrsn"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "pseudomonas-aeruginosa",
+  "name": "Pseudomonas aeruginosa",
+  "short": "P. aeruginosa",
+  "group": "non-fermenters",
+  "gram": "negative",
+  "shape": "Bacilli",
+  "oxygen": "Aerobe",
+  "habitat": [
+   "Water and moist hospital surfaces"
+  ],
+  "infections": [
+   "Ventilator-associated pneumonia",
+   "Catheter-associated UTI",
+   "Burn wound infection",
+   "Febrile neutropenia"
+  ],
+  "intrinsic_resistance": [
+   "Benzylpenicillin, cloxacillin, glycopeptides, daptomycin, oxazolidinones, clindamycin, macrolides, fusidic acid",
+   "Azithromycin",
+   "Most penicillins and cephalosporins, ertapenem, tetracyclines, tigecycline, co-trimoxazole, chloramphenicol"
+  ],
+  "india_resistance": "Carbapenem resistance is frequent in Indian ICU isolates.",
+  "drugs_of_choice": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected",
+   "icmr-amrsn"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "pseudomonas-aeruginosa-dtr",
+  "name": "Pseudomonas aeruginosa, difficult-to-treat resistance (DTR)",
+  "short": "DTR P. aeruginosa",
+  "phenotype_of": "pseudomonas-aeruginosa",
+  "group": "non-fermenters",
+  "gram": "negative",
+  "shape": "Bacilli",
+  "oxygen": "Aerobe",
+  "habitat": [
+   "ICU patients"
+  ],
+  "infections": [
+   "Ventilator-associated pneumonia",
+   "Bacteraemia"
+  ],
+  "intrinsic_resistance": [
+   "Benzylpenicillin, cloxacillin, glycopeptides, daptomycin, oxazolidinones, clindamycin, macrolides, fusidic acid",
+   "Azithromycin",
+   "Most penicillins and cephalosporins, ertapenem, tetracyclines, tigecycline, co-trimoxazole, chloramphenicol"
+  ],
+  "drugs_of_choice": [
+   "Ceftazidime-avibactam",
+   "Ceftolozane-tazobactam",
+   "Imipenem-cilastatin-relebactam"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "acinetobacter-baumannii",
+  "name": "Acinetobacter baumannii (carbapenem-susceptible)",
+  "short": "A. baumannii",
+  "group": "non-fermenters",
+  "gram": "negative",
+  "shape": "Coccobacilli",
+  "oxygen": "Aerobe",
+  "habitat": [
+   "Hospital environment",
+   "Skin of ICU patients"
+  ],
+  "infections": [
+   "Ventilator-associated pneumonia",
+   "Bacteraemia",
+   "Wound infection"
+  ],
+  "intrinsic_resistance": [
+   "Benzylpenicillin, cloxacillin, glycopeptides, daptomycin, oxazolidinones, clindamycin, macrolides, fusidic acid",
+   "Azithromycin",
+   "Aminopenicillins, early cephalosporins, aztreonam, ertapenem, trimethoprim, fosfomycin"
+  ],
+  "drugs_of_choice": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "crab",
+  "name": "Carbapenem-resistant Acinetobacter baumannii",
+  "short": "CRAB",
+  "phenotype_of": "acinetobacter-baumannii",
+  "group": "non-fermenters",
+  "gram": "negative",
+  "shape": "Coccobacilli",
+  "oxygen": "Aerobe",
+  "habitat": [
+   "ICU environment"
+  ],
+  "infections": [
+   "Ventilator-associated pneumonia",
+   "Bacteraemia"
+  ],
+  "intrinsic_resistance": [
+   "Benzylpenicillin, cloxacillin, glycopeptides, daptomycin, oxazolidinones, clindamycin, macrolides, fusidic acid",
+   "Azithromycin",
+   "Aminopenicillins, early cephalosporins, aztreonam, ertapenem, trimethoprim, fosfomycin"
+  ],
+  "india_resistance": "Most A. baumannii from Indian ICUs are carbapenem-resistant.",
+  "drugs_of_choice": [
+   "Sulbactam-durlobactam"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected",
+   "icmr-amrsn"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "stenotrophomonas-maltophilia",
+  "name": "Stenotrophomonas maltophilia",
+  "short": "S. maltophilia",
+  "group": "non-fermenters",
+  "gram": "negative",
+  "shape": "Bacilli",
+  "oxygen": "Aerobe",
+  "habitat": [
+   "Water",
+   "Hospital environment"
+  ],
+  "infections": [
+   "Ventilator-associated pneumonia",
+   "Bacteraemia in neutropenia"
+  ],
+  "intrinsic_resistance": [
+   "Benzylpenicillin, cloxacillin, glycopeptides, daptomycin, oxazolidinones, clindamycin, macrolides, fusidic acid",
+   "Azithromycin",
+   "Carbapenems, most β-lactams, aminoglycosides"
+  ],
+  "drugs_of_choice": [
+   "Co-trimoxazole"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "burkholderia-pseudomallei",
+  "name": "Burkholderia pseudomallei",
+  "short": "B. pseudomallei",
+  "group": "non-fermenters",
+  "gram": "negative",
+  "shape": "Bacilli (safety-pin staining)",
+  "oxygen": "Aerobe",
+  "habitat": [
+   "Soil and surface water, especially paddy fields"
+  ],
+  "infections": [
+   "Melioidosis: pneumonia, abscesses, septicaemia"
+  ],
+  "intrinsic_resistance": [
+   "Benzylpenicillin, cloxacillin, glycopeptides, daptomycin, oxazolidinones, clindamycin, macrolides, fusidic acid",
+   "Azithromycin",
+   "Aminoglycosides, polymyxins, early β-lactams"
+  ],
+  "india_resistance": "Melioidosis is under-recognised in India, especially along the south-west coast and in diabetics.",
+  "drugs_of_choice": [
+   "Ceftazidime",
+   "Meropenem",
+   "Co-trimoxazole"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected",
+   "icmr-amrsn"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "burkholderia-cepacia",
+  "name": "Burkholderia cepacia complex",
+  "short": "B. cepacia",
+  "group": "non-fermenters",
+  "gram": "negative",
+  "shape": "Bacilli",
+  "oxygen": "Aerobe",
+  "habitat": [
+   "Water",
+   "Contaminated solutions"
+  ],
+  "infections": [
+   "Pneumonia in cystic fibrosis",
+   "Hospital outbreaks from contaminated fluids"
+  ],
+  "intrinsic_resistance": [
+   "Benzylpenicillin, cloxacillin, glycopeptides, daptomycin, oxazolidinones, clindamycin, macrolides, fusidic acid",
+   "Azithromycin",
+   "Aminoglycosides and polymyxins"
+  ],
+  "drugs_of_choice": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "haemophilus-influenzae",
+  "name": "Haemophilus influenzae",
+  "short": "H. influenzae",
+  "group": "other-gn",
+  "gram": "negative",
+  "shape": "Small coccobacilli",
+  "oxygen": "Facultative anaerobe",
+  "habitat": [
+   "Nasopharynx"
+  ],
+  "infections": [
+   "Exacerbations of COPD",
+   "Otitis media and sinusitis",
+   "Meningitis and epiglottitis (type b)"
+  ],
+  "intrinsic_resistance": [
+   "Glycopeptides and daptomycin"
+  ],
+  "drugs_of_choice": [
+   "Amoxicillin-clavulanate",
+   "Ceftriaxone",
+   "Cefotaxime"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "moraxella-catarrhalis",
+  "name": "Moraxella catarrhalis",
+  "short": "M. catarrhalis",
+  "group": "other-gn",
+  "gram": "negative",
+  "shape": "Diplococci",
+  "oxygen": "Aerobe",
+  "habitat": [
+   "Nasopharynx"
+  ],
+  "infections": [
+   "Exacerbations of COPD",
+   "Otitis media and sinusitis"
+  ],
+  "intrinsic_resistance": [
+   "Glycopeptides and daptomycin"
+  ],
+  "drugs_of_choice": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "neisseria-meningitidis",
+  "name": "Neisseria meningitidis",
+  "short": "N. meningitidis",
+  "group": "other-gn",
+  "gram": "negative",
+  "shape": "Kidney-shaped diplococci",
+  "oxygen": "Aerobe",
+  "habitat": [
+   "Nasopharynx"
+  ],
+  "infections": [
+   "Meningitis",
+   "Meningococcaemia"
+  ],
+  "intrinsic_resistance": [
+   "Glycopeptides and daptomycin",
+   "Polymyxins"
+  ],
+  "drugs_of_choice": [
+   "Ceftriaxone",
+   "Cefotaxime"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "neisseria-gonorrhoeae",
+  "name": "Neisseria gonorrhoeae",
+  "short": "N. gonorrhoeae",
+  "group": "other-gn",
+  "gram": "negative",
+  "shape": "Kidney-shaped diplococci",
+  "oxygen": "Aerobe",
+  "habitat": [
+   "Genital tract"
+  ],
+  "infections": [
+   "Urethritis and cervicitis",
+   "Disseminated gonococcal infection"
+  ],
+  "intrinsic_resistance": [
+   "Glycopeptides and daptomycin",
+   "Polymyxins"
+  ],
+  "drugs_of_choice": [
+   "Ceftriaxone"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "bordetella-pertussis",
+  "name": "Bordetella pertussis",
+  "short": "B. pertussis",
+  "group": "other-gn",
+  "gram": "negative",
+  "shape": "Small coccobacilli",
+  "oxygen": "Aerobe",
+  "habitat": [
+   "Human respiratory tract"
+  ],
+  "infections": [
+   "Whooping cough"
+  ],
+  "intrinsic_resistance": [
+   "Glycopeptides and daptomycin"
+  ],
+  "drugs_of_choice": [
+   "Azithromycin"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "pasteurella-multocida",
+  "name": "Pasteurella multocida",
+  "short": "P. multocida",
+  "group": "other-gn",
+  "gram": "negative",
+  "shape": "Coccobacilli",
+  "oxygen": "Facultative anaerobe",
+  "habitat": [
+   "Mouths of cats and dogs"
+  ],
+  "infections": [
+   "Bite wound infection"
+  ],
+  "intrinsic_resistance": [
+   "Glycopeptides and daptomycin"
+  ],
+  "drugs_of_choice": [
+   "Benzylpenicillin",
+   "Amoxicillin-clavulanate"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "vibrio-cholerae",
+  "name": "Vibrio cholerae",
+  "short": "V. cholerae",
+  "group": "other-gn",
+  "gram": "negative",
+  "shape": "Curved bacilli",
+  "oxygen": "Facultative anaerobe",
+  "habitat": [
+   "Contaminated water"
+  ],
+  "infections": [
+   "Cholera"
+  ],
+  "intrinsic_resistance": [
+   "Glycopeptides and daptomycin"
+  ],
+  "drugs_of_choice": [
+   "Doxycycline"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "campylobacter-jejuni",
+  "name": "Campylobacter jejuni",
+  "short": "Campylobacter",
+  "group": "other-gn",
+  "gram": "negative",
+  "shape": "Curved, S-shaped bacilli",
+  "oxygen": "Microaerophilic",
+  "habitat": [
+   "Poultry"
+  ],
+  "infections": [
+   "Dysentery",
+   "Guillain–Barré syndrome (sequel)"
+  ],
+  "intrinsic_resistance": [
+   "Glycopeptides and daptomycin"
+  ],
+  "india_resistance": "Fluoroquinolone resistance is very common in South Asia.",
+  "drugs_of_choice": [
+   "Azithromycin"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected",
+   "icmr-amrsn"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "helicobacter-pylori",
+  "name": "Helicobacter pylori",
+  "short": "H. pylori",
+  "group": "other-gn",
+  "gram": "negative",
+  "shape": "Spiral bacilli",
+  "oxygen": "Microaerophilic",
+  "habitat": [
+   "Stomach"
+  ],
+  "infections": [
+   "Peptic ulcer",
+   "Gastric cancer and MALT lymphoma"
+  ],
+  "intrinsic_resistance": [
+   "Glycopeptides and daptomycin"
+  ],
+  "india_resistance": "Metronidazole resistance is very common in India; clarithromycin resistance is rising.",
+  "drugs_of_choice": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected",
+   "icmr-amrsn"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "brucella",
+  "name": "Brucella species",
+  "short": "Brucella",
+  "group": "other-gn",
+  "gram": "negative",
+  "shape": "Small coccobacilli (intracellular)",
+  "oxygen": "Aerobe",
+  "habitat": [
+   "Livestock",
+   "Unpasteurised milk"
+  ],
+  "infections": [
+   "Undulant fever",
+   "Spondylitis",
+   "Endocarditis"
+  ],
+  "intrinsic_resistance": [
+   "Glycopeptides and daptomycin"
+  ],
+  "drugs_of_choice": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "mycoplasma-pneumoniae",
+  "name": "Mycoplasma pneumoniae",
+  "short": "M. pneumoniae",
+  "group": "atypicals",
+  "gram": "not applicable",
+  "shape": "No cell wall",
+  "oxygen": "Facultative anaerobe",
+  "habitat": [
+   "Respiratory tract"
+  ],
+  "infections": [
+   "Atypical pneumonia",
+   "Tracheobronchitis"
+  ],
+  "intrinsic_resistance": [
+   "All cell-wall drugs (β-lactams, glycopeptides, fosfomycin)"
+  ],
+  "drugs_of_choice": [
+   "Azithromycin"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "chlamydia-pneumoniae",
+  "name": "Chlamydia pneumoniae",
+  "short": "C. pneumoniae",
+  "group": "atypicals",
+  "gram": "negative",
+  "shape": "Obligate intracellular",
+  "oxygen": "Obligate intracellular",
+  "habitat": [
+   "Respiratory tract"
+  ],
+  "infections": [
+   "Atypical pneumonia"
+  ],
+  "intrinsic_resistance": [
+   "Glycopeptides and daptomycin",
+   "β-lactams (intracellular organism)"
+  ],
+  "drugs_of_choice": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "chlamydia-trachomatis",
+  "name": "Chlamydia trachomatis",
+  "short": "C. trachomatis",
+  "group": "atypicals",
+  "gram": "negative",
+  "shape": "Obligate intracellular",
+  "oxygen": "Obligate intracellular",
+  "habitat": [
+   "Genital tract",
+   "Eye"
+  ],
+  "infections": [
+   "Urethritis and cervicitis",
+   "Pelvic inflammatory disease",
+   "Trachoma"
+  ],
+  "intrinsic_resistance": [
+   "Glycopeptides and daptomycin"
+  ],
+  "drugs_of_choice": [
+   "Doxycycline"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "legionella-pneumophila",
+  "name": "Legionella pneumophila",
+  "short": "Legionella",
+  "group": "atypicals",
+  "gram": "negative",
+  "shape": "Bacilli (intracellular)",
+  "oxygen": "Aerobe",
+  "habitat": [
+   "Water systems and cooling towers"
+  ],
+  "infections": [
+   "Legionnaires' disease"
+  ],
+  "intrinsic_resistance": [
+   "Glycopeptides and daptomycin",
+   "β-lactams (intracellular organism)"
+  ],
+  "drugs_of_choice": [
+   "Levofloxacin",
+   "Azithromycin"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "orientia-tsutsugamushi",
+  "name": "Orientia tsutsugamushi",
+  "short": "Scrub typhus",
+  "group": "atypicals",
+  "gram": "negative",
+  "shape": "Obligate intracellular coccobacilli",
+  "oxygen": "Obligate intracellular",
+  "habitat": [
+   "Larval trombiculid mites (chiggers)"
+  ],
+  "infections": [
+   "Scrub typhus: fever, eschar, pneumonitis, meningoencephalitis"
+  ],
+  "intrinsic_resistance": [
+   "Glycopeptides and daptomycin",
+   "β-lactams (intracellular organism)",
+   "Aminoglycosides"
+  ],
+  "india_resistance": "A leading cause of acute undifferentiated fever across India.",
+  "drugs_of_choice": [
+   "Doxycycline"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected",
+   "icmr-amrsn"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "rickettsia",
+  "name": "Rickettsia species (spotted fever and typhus groups)",
+  "short": "Rickettsia",
+  "group": "atypicals",
+  "gram": "negative",
+  "shape": "Obligate intracellular coccobacilli",
+  "oxygen": "Obligate intracellular",
+  "habitat": [
+   "Ticks, fleas and lice"
+  ],
+  "infections": [
+   "Indian tick typhus and other spotted fevers",
+   "Murine typhus"
+  ],
+  "intrinsic_resistance": [
+   "Glycopeptides and daptomycin",
+   "β-lactams (intracellular organism)",
+   "Aminoglycosides"
+  ],
+  "drugs_of_choice": [
+   "Doxycycline"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "coxiella-burnetii",
+  "name": "Coxiella burnetii",
+  "short": "Coxiella",
+  "group": "atypicals",
+  "gram": "negative",
+  "shape": "Obligate intracellular",
+  "oxygen": "Obligate intracellular",
+  "habitat": [
+   "Cattle, sheep and goats"
+  ],
+  "infections": [
+   "Q fever: pneumonia, hepatitis, endocarditis"
+  ],
+  "intrinsic_resistance": [
+   "Glycopeptides and daptomycin",
+   "β-lactams (intracellular organism)"
+  ],
+  "drugs_of_choice": [
+   "Doxycycline"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "treponema-pallidum",
+  "name": "Treponema pallidum",
+  "short": "T. pallidum",
+  "group": "spirochaetes",
+  "gram": "negative",
+  "shape": "Spirochaete",
+  "oxygen": "Microaerophilic",
+  "habitat": [
+   "Humans only"
+  ],
+  "infections": [
+   "Syphilis (primary, secondary, latent, neuro)"
+  ],
+  "intrinsic_resistance": [
+   "Glycopeptides and daptomycin"
+  ],
+  "drugs_of_choice": [
+   "Benzylpenicillin",
+   "Benzathine penicillin"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "leptospira",
+  "name": "Leptospira interrogans",
+  "short": "Leptospira",
+  "group": "spirochaetes",
+  "gram": "negative",
+  "shape": "Spirochaete with hooked ends",
+  "oxygen": "Aerobe",
+  "habitat": [
+   "Urine of rats and livestock",
+   "Flood water"
+  ],
+  "infections": [
+   "Leptospirosis, including Weil's disease and pulmonary haemorrhage"
+  ],
+  "intrinsic_resistance": [
+   "Glycopeptides and daptomycin"
+  ],
+  "india_resistance": "Peaks after the monsoon, especially in coastal Maharashtra, Gujarat, Kerala and Tamil Nadu.",
+  "drugs_of_choice": [
+   "Benzylpenicillin",
+   "Ceftriaxone",
+   "Doxycycline"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected",
+   "icmr-amrsn"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "borrelia-burgdorferi",
+  "name": "Borrelia burgdorferi",
+  "short": "Borrelia",
+  "group": "spirochaetes",
+  "gram": "negative",
+  "shape": "Spirochaete",
+  "oxygen": "Microaerophilic",
+  "habitat": [
+   "Ixodes ticks"
+  ],
+  "infections": [
+   "Lyme disease"
+  ],
+  "intrinsic_resistance": [
+   "Glycopeptides and daptomycin"
+  ],
+  "drugs_of_choice": [
+   "Ceftriaxone",
+   "Doxycycline"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "bacteroides-fragilis",
+  "name": "Bacteroides fragilis group",
+  "short": "B. fragilis",
+  "group": "anaerobes",
+  "gram": "negative",
+  "shape": "Bacilli",
+  "oxygen": "Obligate anaerobe",
+  "habitat": [
+   "Colon"
+  ],
+  "infections": [
+   "Intra-abdominal abscess",
+   "Peritonitis after perforation",
+   "Diabetic foot infection"
+  ],
+  "intrinsic_resistance": [
+   "Glycopeptides and daptomycin",
+   "Aminoglycosides",
+   "Aztreonam"
+  ],
+  "drugs_of_choice": [
+   "Metronidazole"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "prevotella",
+  "name": "Prevotella and Porphyromonas (oral anaerobes)",
+  "short": "Prevotella",
+  "group": "anaerobes",
+  "gram": "negative",
+  "shape": "Bacilli",
+  "oxygen": "Obligate anaerobe",
+  "habitat": [
+   "Mouth"
+  ],
+  "infections": [
+   "Aspiration pneumonia and lung abscess",
+   "Dental and neck space infection"
+  ],
+  "intrinsic_resistance": [
+   "Glycopeptides and daptomycin",
+   "Aminoglycosides",
+   "Aztreonam"
+  ],
+  "drugs_of_choice": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "fusobacterium",
+  "name": "Fusobacterium necrophorum and nucleatum",
+  "short": "Fusobacterium",
+  "group": "anaerobes",
+  "gram": "negative",
+  "shape": "Spindle-shaped bacilli",
+  "oxygen": "Obligate anaerobe",
+  "habitat": [
+   "Mouth",
+   "Gut"
+  ],
+  "infections": [
+   "Lemierre's syndrome",
+   "Lung abscess",
+   "Dental infection"
+  ],
+  "intrinsic_resistance": [
+   "Glycopeptides and daptomycin",
+   "Aminoglycosides",
+   "Aztreonam"
+  ],
+  "drugs_of_choice": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "anaerobic-gram-positive-cocci",
+  "name": "Anaerobic Gram-positive cocci (Peptostreptococcus and relatives)",
+  "short": "Peptostrep",
+  "group": "anaerobes",
+  "gram": "positive",
+  "shape": "Cocci",
+  "oxygen": "Obligate anaerobe",
+  "habitat": [
+   "Mouth",
+   "Gut",
+   "Vagina"
+  ],
+  "infections": [
+   "Mixed abscesses",
+   "Diabetic foot infection"
+  ],
+  "intrinsic_resistance": [
+   "Aztreonam and polymyxins",
+   "Aminoglycosides"
+  ],
+  "drugs_of_choice": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "clostridium-perfringens",
+  "name": "Clostridium perfringens",
+  "short": "C. perfringens",
+  "group": "anaerobes",
+  "gram": "positive",
+  "shape": "Large spore-forming bacilli",
+  "oxygen": "Obligate anaerobe",
+  "habitat": [
+   "Soil",
+   "Gut"
+  ],
+  "infections": [
+   "Gas gangrene",
+   "Food poisoning"
+  ],
+  "intrinsic_resistance": [
+   "Aztreonam and polymyxins",
+   "Aminoglycosides"
+  ],
+  "drugs_of_choice": [
+   "Benzylpenicillin"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "clostridioides-difficile",
+  "name": "Clostridioides difficile",
+  "short": "C. difficile",
+  "group": "anaerobes",
+  "gram": "positive",
+  "shape": "Spore-forming bacilli",
+  "oxygen": "Obligate anaerobe",
+  "habitat": [
+   "Gut after antibiotic exposure"
+  ],
+  "infections": [
+   "Antibiotic-associated diarrhoea and colitis"
+  ],
+  "intrinsic_resistance": [
+   "Aztreonam and polymyxins",
+   "Aminoglycosides"
+  ],
+  "drugs_of_choice": [
+   "Vancomycin",
+   "Fidaxomicin"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "actinomyces",
+  "name": "Actinomyces israelii",
+  "short": "Actinomyces",
+  "group": "anaerobes",
+  "gram": "positive",
+  "shape": "Branching bacilli",
+  "oxygen": "Obligate anaerobe",
+  "habitat": [
+   "Mouth"
+  ],
+  "infections": [
+   "Cervicofacial, thoracic and pelvic actinomycosis"
+  ],
+  "intrinsic_resistance": [
+   "Aztreonam and polymyxins",
+   "Aminoglycosides",
+   "Metronidazole"
+  ],
+  "drugs_of_choice": [
+   "Benzylpenicillin"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "eucast-expected"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "mycobacterium-tuberculosis",
+  "name": "Mycobacterium tuberculosis",
+  "short": "M. tuberculosis",
+  "group": "mycobacteria",
+  "gram": "not applicable",
+  "shape": "Acid-fast bacilli",
+  "oxygen": "Aerobe",
+  "habitat": [
+   "Humans (airborne spread)"
+  ],
+  "infections": [
+   "Pulmonary and extrapulmonary tuberculosis"
+  ],
+  "intrinsic_resistance": [],
+  "india_resistance": "India has the largest number of drug-resistant TB cases in the world; follow the National TB Elimination Programme.",
+  "drugs_of_choice": [
+   "Rifampicin"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "icmr-amrsn"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "mycobacterium-avium-complex",
+  "name": "Mycobacterium avium complex",
+  "short": "MAC",
+  "group": "mycobacteria",
+  "gram": "not applicable",
+  "shape": "Acid-fast bacilli",
+  "oxygen": "Aerobe",
+  "habitat": [
+   "Soil and water"
+  ],
+  "infections": [
+   "Chronic lung disease",
+   "Disseminated infection in advanced HIV"
+  ],
+  "intrinsic_resistance": [],
+  "drugs_of_choice": [
+   "Azithromycin",
+   "Clarithromycin"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "mycobacterium-abscessus",
+  "name": "Mycobacterium abscessus",
+  "short": "M. abscessus",
+  "group": "mycobacteria",
+  "gram": "not applicable",
+  "shape": "Rapidly growing acid-fast bacilli",
+  "oxygen": "Aerobe",
+  "habitat": [
+   "Water",
+   "Soil"
+  ],
+  "infections": [
+   "Skin infection after procedures and injections",
+   "Chronic lung disease"
+  ],
+  "intrinsic_resistance": [],
+  "drugs_of_choice": [],
+  "sources": [
+   "harrison-22",
+   "sanford"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "mycobacterium-leprae",
+  "name": "Mycobacterium leprae",
+  "short": "M. leprae",
+  "group": "mycobacteria",
+  "gram": "not applicable",
+  "shape": "Acid-fast bacilli (not cultivable)",
+  "oxygen": "Aerobe",
+  "habitat": [
+   "Humans"
+  ],
+  "infections": [
+   "Leprosy"
+  ],
+  "intrinsic_resistance": [],
+  "india_resistance": "India still reports the largest number of new leprosy cases worldwide.",
+  "drugs_of_choice": [
+   "Rifampicin"
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "icmr-amrsn"
+  ],
+  "reviewed": false
+ }
 ]

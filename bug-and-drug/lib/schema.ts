@@ -38,6 +38,8 @@ export const DrugSchema = z.object({
   aka: z.string().optional(),
   class: id,
   aware: z.enum(AWARE),
+  /** Set when the AWaRe group still needs confirming */
+  aware_note: z.string().optional(),
   routes: z.array(z.enum(['IV', 'IM', 'Oral', 'Inhaled', 'Topical'])).min(1),
   mechanism: z.enum(MECHANISMS),
   summary: z.string(),
@@ -87,6 +89,8 @@ export const CoverageSchema = z.object({
   source: id,
   reviewed: z.boolean(),
   review_note: z.string().optional(),
+  /** Who approved or corrected the cell (from the review sheet) */
+  reviewed_by: z.string().optional(),
 });
 export type Coverage = z.infer<typeof CoverageSchema>;
 

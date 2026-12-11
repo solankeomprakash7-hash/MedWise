@@ -10,7 +10,10 @@ export default function Landing() {
   const modules = loadModules();
   const tools = loadTools();
   const stats = catalogueStats(modules, tools.length);
-  const matrix = getMatrixData();
+  const matrix = getMatrixData(
+    ['amoxicillin', 'cloxacillin', 'ceftriaxone', 'piperacillin-tazobactam', 'meropenem', 'vancomycin', 'doxycycline', 'nitrofurantoin'],
+    ['streptococcus-pyogenes', 'streptococcus-pneumoniae', 'mssa', 'mrsa', 'enterococcus-faecalis', 'escherichia-coli', 'esbl-e-coli', 'pseudomonas-aeruginosa', 'orientia-tsutsugamushi', 'bacteroides-fragilis'],
+  );
   const { offer } = settings;
   const inr = (n: number) => `₹${n.toLocaleString('en-IN')}`;
 

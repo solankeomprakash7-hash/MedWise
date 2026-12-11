@@ -58,6 +58,11 @@ export function validateContent(): { problems: string[]; summary: Record<string,
     const where = `coverage ${c.drug} × ${c.organism}`;
     drug(where, c.drug); org(where, c.organism); src(where, c.source);
   }
+  // The matrix must be complete: exactly one cell for every drug × organism.
+  const have = new Set(coverage.map((c) => `${c.drug}|${c.organism}`));
+  let missing = 0;
+  for (const d of drugs) for (const o of orgs) if (!have.has(`${d.id}|${o.id}`)) { if (missing++ < 10) problems.push(`coverage: no cell for ${d.id} × ${o.id}`); }
+  if (missing > 10) problems.push(`coverage: ${missing - 10} more missing cells (run npm run seed:matrix)`);
   for (const m of modules) {
     dupes(`module ${m.id} lessons`, m.lessons.map((l) => l.slug));
     for (const l of m.lessons) {

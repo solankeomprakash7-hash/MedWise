@@ -16,7 +16,7 @@ describe('content files', () => {
       expect(c.reason.length).toBeGreaterThan(4);
     }
   });
-  it('the sample matrix is complete: one cell for every drug × organism', () => {
+  it('the matrix is complete: one cell for every drug × organism', () => {
     expect(loadCoverage().length).toBe(loadDrugs().length * loadOrganisms().length);
   });
 });

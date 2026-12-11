@@ -1,33 +1,39 @@
 import type { Metadata } from 'next';
-import { Legend } from '@/components/Legend';
-import { MiniMatrix } from '@/components/MiniMatrix';
+import { SpectrumMatrix } from '@/components/SpectrumMatrix';
 import { Container, Kicker } from '@/components/ui';
 import { loadSettings } from '@/lib/content';
-import { getMatrixData, sourceShortNames } from '@/lib/matrixData';
+import { getCompactMatrix } from '@/lib/matrixData';
 
-export const metadata: Metadata = { title: 'Reference: the Spectrum Matrix' };
+export const metadata: Metadata = {
+  title: 'Reference: the Spectrum Matrix',
+  description: 'Which antibiotic covers which organism, with reasons, India notes and sources.',
+};
 
 export default function ReferencePage() {
-  const data = getMatrixData();
+  const m = getCompactMatrix();
   const { showDraftRatings } = loadSettings();
+  const reviewed = [...m.reviewed].filter((c) => c === '1').length;
+  const cells = m.ratings.length;
   return (
-    <Container className="py-10 sm:py-14">
+    <Container className="py-8 sm:py-12">
       <Kicker>Reference</Kicker>
       <h1 className="mt-3 text-4xl sm:text-5xl">The Spectrum Matrix</h1>
       <p className="mt-3 max-w-2xl text-ink-soft">
-        Drugs across the top, organisms down the side. Tap a cell for the rating, the reason and its source. This is the
-        sample of {data.drugs.length} drugs and {data.orgs.length} organisms; the full matrix arrives in Phase 2.
+        {m.drugs.length} antibiotics across the top, {m.orgs.length} organisms down the side. Tap any cell for the rating, the
+        reason, the India note and its source. Tap a drug or an organism name to see everything it covers.
       </p>
-      {showDraftRatings && (
+      <p className="label mt-3 !text-[0.62rem] text-muted">
+        {cells.toLocaleString('en-IN')} cells · {reviewed.toLocaleString('en-IN')} reviewed by specialists
+      </p>
+      {showDraftRatings && reviewed < cells && (
         <p className="mt-4 max-w-2xl border-l-2 border-gold bg-gold-wash/50 px-4 py-2 text-[1rem]">
-          <strong>Draft ratings.</strong> Cells marked with a small dot have not yet been checked by our specialist reviewers.
+          <strong>Draft ratings.</strong> These ratings come from standard references and are now with our consultant
+          microbiologist and infectious disease specialist for review.
         </p>
       )}
-      <div className="mt-8"><Legend compact /></div>
       <div className="mt-6">
-        <MiniMatrix data={data} showDrafts={showDraftRatings} sources={sourceShortNames()} />
+        <SpectrumMatrix m={m} showDrafts={showDraftRatings} />
       </div>
-      <p className="label mt-6 !text-[0.62rem] text-muted md:hidden">Tip: turn your phone sideways to see more drugs at once.</p>
     </Container>
   );
 }

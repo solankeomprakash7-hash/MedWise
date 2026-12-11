@@ -1,84 +1,2689 @@
 [
-  {
-    "id": "benzylpenicillin", "name": "Benzylpenicillin", "aka": "Penicillin G", "class": "penicillins", "aware": "Access",
-    "routes": ["IV", "IM"], "mechanism": "cell_wall",
-    "summary": "The original β-lactam: narrow, cheap and still the drug of choice for streptococci and syphilis.",
-    "renal_adjustment": "Reduce the dose in severe renal impairment.",
-    "toxicities": ["Allergy, from rash to anaphylaxis", "Seizures at very high doses in renal failure"],
-    "quirks": ["Destroyed by staphylococcal penicillinase, so it does not cover S. aureus."],
-    "india_notes": [],
-    "sources": ["harrison-22", "who-aware-2023"], "reviewed": false
-  },
-  {
-    "id": "amoxicillin", "name": "Amoxicillin", "aka": "Ampicillin (IV)", "class": "penicillins", "aware": "Access",
-    "routes": ["Oral", "IV"], "mechanism": "cell_wall",
-    "summary": "An aminopenicillin: penicillin's streptococcal cover plus Enterococcus faecalis and Listeria.",
-    "renal_adjustment": "Reduce the dose in severe renal impairment.",
-    "toxicities": ["Allergy", "Maculopapular rash in infectious mononucleosis"],
-    "quirks": ["Most E. coli in Indian hospitals are resistant: never rely on it for Gram-negative infection without a culture."],
-    "india_notes": ["High-dose amoxicillin remains a first choice for non-severe community-acquired pneumonia."],
-    "sources": ["harrison-22", "ncdc-icmr-2025", "who-aware-2023"], "reviewed": false
-  },
-  {
-    "id": "ceftriaxone", "name": "Ceftriaxone", "class": "cephalosporins", "aware": "Watch",
-    "routes": ["IV", "IM"], "mechanism": "cell_wall",
-    "summary": "Third-generation cephalosporin and the ward workhorse for pneumonia, meningitis and pyelonephritis.",
-    "renal_adjustment": "No adjustment for renal impairment alone.",
-    "toxicities": ["Biliary sludge (pseudolithiasis)", "Clostridioides difficile infection"],
-    "quirks": ["No cover for enterococci, Pseudomonas or anaerobes.", "Do not mix with calcium-containing infusions in neonates."],
-    "india_notes": ["Inactive against ESBL producers, which are common in Indian hospitals: check the culture."],
-    "sources": ["harrison-22", "ncdc-icmr-2025", "who-aware-2023"], "reviewed": false
-  },
-  {
-    "id": "piperacillin-tazobactam", "name": "Piperacillin-tazobactam", "class": "penicillins", "aware": "Watch",
-    "routes": ["IV"], "mechanism": "cell_wall",
-    "summary": "A broad anti-pseudomonal penicillin with a β-lactamase inhibitor, covering anaerobes as well.",
-    "renal_adjustment": "Reduce the dose when creatinine clearance is below 40 mL/min.",
-    "toxicities": ["Acute kidney injury, more often when combined with vancomycin", "Cytopenias with long courses"],
-    "quirks": ["Extended or continuous infusion improves target attainment in the critically ill."],
-    "india_notes": ["For bacteraemia with a ceftriaxone-resistant E. coli or Klebsiella, a carbapenem did better in the MERINO trial."],
-    "sources": ["harrison-22", "merino-2018", "who-aware-2023"], "reviewed": false
-  },
-  {
-    "id": "meropenem", "name": "Meropenem", "class": "carbapenems", "aware": "Watch",
-    "routes": ["IV"], "mechanism": "cell_wall",
-    "summary": "A carbapenem: the drug of choice for serious ESBL infection, and the one to protect.",
-    "renal_adjustment": "Reduce the dose when creatinine clearance is below 50 mL/min.",
-    "toxicities": ["Seizures (less often than imipenem)", "C. difficile infection"],
-    "interactions": ["Drops valproate levels sharply: seizures can follow."],
-    "quirks": ["Does not cover MRSA, Enterococcus faecium or atypicals."],
-    "india_notes": ["Carbapenem resistance (mostly NDM and OXA-48 types) is common in Indian ICUs."],
-    "sources": ["harrison-22", "ncdc-icmr-2025", "who-aware-2023"], "reviewed": false
-  },
-  {
-    "id": "vancomycin", "name": "Vancomycin", "class": "glycopeptides", "aware": "Watch",
-    "routes": ["IV", "Oral"], "mechanism": "cell_wall",
-    "summary": "A glycopeptide for MRSA and other resistant Gram-positives; oral only for C. difficile.",
-    "renal_adjustment": "Dose by levels (AUC or trough) and renal function.",
-    "toxicities": ["Nephrotoxicity", "Infusion reaction (flushing) if infused too fast"],
-    "quirks": ["Slower and less effective than a β-lactam for MSSA: switch once MSSA is confirmed.", "Too large to cross the Gram-negative outer membrane."],
-    "india_notes": [],
-    "sources": ["harrison-22", "who-aware-2023"], "reviewed": false
-  },
-  {
-    "id": "nitrofurantoin", "name": "Nitrofurantoin", "class": "others", "aware": "Access",
-    "routes": ["Oral"], "mechanism": "dna",
-    "summary": "A urinary antiseptic: high levels in the bladder, almost none in blood or kidney tissue.",
-    "renal_adjustment": "Avoid when creatinine clearance is very low: it stops reaching the urine and toxicity rises.",
-    "toxicities": ["Nausea", "Pulmonary reactions and neuropathy with long-term use"],
-    "quirks": ["For cystitis only: no use in pyelonephritis or bacteraemia."],
-    "india_notes": ["Keeps activity against many ESBL-producing E. coli, so it is valuable for cystitis in India."],
-    "sources": ["harrison-22", "ncdc-icmr-2025", "who-aware-2023"], "reviewed": false
-  },
-  {
-    "id": "doxycycline", "name": "Doxycycline", "class": "tetracyclines", "aware": "Access",
-    "routes": ["Oral", "IV"], "mechanism": "ribosome_30s",
-    "summary": "An oral tetracycline for atypicals and rickettsiae: the drug of choice for scrub typhus.",
-    "renal_adjustment": "No adjustment needed.",
-    "toxicities": ["Pill oesophagitis: take with water, sitting up", "Photosensitivity"],
-    "interactions": ["Absorption falls with antacids, iron and calcium."],
-    "quirks": ["Not reliable for Enterobacterales or Pseudomonas."],
-    "india_notes": ["First-line for scrub typhus in Indian national guidelines."],
-    "sources": ["harrison-22", "ncdc-icmr-2025", "who-aware-2023"], "reviewed": false
-  }
+ {
+  "id": "benzylpenicillin",
+  "name": "Benzylpenicillin",
+  "aka": "Penicillin G",
+  "class": "penicillins",
+  "aware": "Access",
+  "routes": [
+   "IV",
+   "IM"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "The original β-lactam: narrow, cheap and still the drug of choice for streptococci, syphilis and leptospirosis.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Allergy, from rash to anaphylaxis",
+   "Seizures at very high doses in renal failure"
+  ],
+  "interactions": [],
+  "quirks": [
+   "Destroyed by staphylococcal penicillinase, so it does not cover S. aureus."
+  ],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "benzathine-penicillin",
+  "name": "Benzathine penicillin",
+  "aka": "Long-acting penicillin G",
+  "class": "penicillins",
+  "aware": "Access",
+  "routes": [
+   "IM"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "A deep intramuscular depot that gives low penicillin levels for weeks: for syphilis and rheumatic fever prophylaxis.",
+  "renal_adjustment": "No adjustment for renal impairment.",
+  "toxicities": [
+   "Painful injection",
+   "Allergy",
+   "Hoigne syndrome if injected into a vessel"
+  ],
+  "interactions": [],
+  "quirks": [
+   "Never give intravenously.",
+   "Levels are too low for invasive infection."
+  ],
+  "india_notes": [
+   "Shortages of benzathine penicillin have occurred in India; secondary prophylaxis of rheumatic fever depends on it."
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "phenoxymethylpenicillin",
+  "name": "Phenoxymethylpenicillin",
+  "aka": "Penicillin V",
+  "class": "penicillins",
+  "aware": "Access",
+  "routes": [
+   "Oral"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "Oral penicillin for streptococcal pharyngitis and rheumatic fever prophylaxis.",
+  "renal_adjustment": "No adjustment for renal impairment.",
+  "toxicities": [
+   "Allergy",
+   "Diarrhoea"
+  ],
+  "interactions": [],
+  "quirks": [
+   "Take on an empty stomach."
+  ],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "ampicillin",
+  "name": "Ampicillin",
+  "class": "penicillins",
+  "aware": "Access",
+  "routes": [
+   "IV",
+   "Oral"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "An aminopenicillin: penicillin's streptococcal cover plus Enterococcus faecalis and Listeria.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Allergy",
+   "Rash in infectious mononucleosis",
+   "Diarrhoea"
+  ],
+  "interactions": [],
+  "quirks": [
+   "Most E. coli in Indian hospitals are resistant."
+  ],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "amoxicillin",
+  "name": "Amoxicillin",
+  "class": "penicillins",
+  "aware": "Access",
+  "routes": [
+   "Oral"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "The oral aminopenicillin, better absorbed than ampicillin: first-line for non-severe pneumonia, otitis and pharyngitis.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Allergy",
+   "Rash in infectious mononucleosis"
+  ],
+  "interactions": [],
+  "quirks": [
+   "Never rely on it for Gram-negative infection without a culture."
+  ],
+  "india_notes": [
+   "High-dose amoxicillin remains a first choice for non-severe community-acquired pneumonia."
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "cloxacillin",
+  "name": "Cloxacillin",
+  "aka": "Flucloxacillin; nafcillin and oxacillin are close relatives",
+  "class": "penicillins",
+  "aware": "Access",
+  "routes": [
+   "IV",
+   "Oral"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "A penicillinase-stable (anti-staphylococcal) penicillin: first choice for MSSA.",
+  "renal_adjustment": "No adjustment for renal impairment.",
+  "toxicities": [
+   "Allergy",
+   "Cholestatic hepatitis (flucloxacillin)",
+   "Phlebitis"
+  ],
+  "interactions": [],
+  "quirks": [
+   "Narrow: no Gram-negative or anaerobic cover.",
+   "Oral absorption is modest; give on an empty stomach."
+  ],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "amoxicillin-clavulanate",
+  "name": "Amoxicillin-clavulanate",
+  "aka": "Co-amoxiclav",
+  "class": "penicillins",
+  "aware": "Access",
+  "routes": [
+   "Oral",
+   "IV"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "Amoxicillin protected by clavulanate, adding MSSA, β-lactamase-producing H. influenzae and anaerobes.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Diarrhoea",
+   "Cholestatic hepatitis, more in older people and longer courses"
+  ],
+  "interactions": [],
+  "quirks": [
+   "Not reliable for ESBL producers.",
+   "The drug of choice for bite wounds."
+  ],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "ampicillin-sulbactam",
+  "name": "Ampicillin-sulbactam",
+  "class": "penicillins",
+  "aware": "Access",
+  "routes": [
+   "IV"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "An IV β-lactam/β-lactamase inhibitor; sulbactam itself kills Acinetobacter.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Allergy",
+   "Diarrhoea"
+  ],
+  "interactions": [],
+  "quirks": [
+   "For carbapenem-resistant Acinetobacter it is used at high doses with a second agent."
+  ],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "piperacillin-tazobactam",
+  "name": "Piperacillin-tazobactam",
+  "class": "penicillins",
+  "aware": "Watch",
+  "routes": [
+   "IV"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "A broad anti-pseudomonal penicillin with a β-lactamase inhibitor, covering anaerobes as well.",
+  "renal_adjustment": "Reduce the dose when creatinine clearance is below 40 mL/min.",
+  "toxicities": [
+   "Acute kidney injury, more often with vancomycin",
+   "Cytopenias with long courses"
+  ],
+  "interactions": [],
+  "quirks": [
+   "Extended or continuous infusion improves target attainment in the critically ill."
+  ],
+  "india_notes": [
+   "For bacteraemia with a ceftriaxone-resistant E. coli or Klebsiella, a carbapenem did better in the MERINO trial."
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "pivmecillinam",
+  "name": "Pivmecillinam",
+  "aka": "Mecillinam (IV)",
+  "class": "penicillins",
+  "aware": "Access",
+  "routes": [
+   "Oral"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "An oral amidinopenicillin that targets PBP2 of Gram-negatives: a first-line cystitis drug in Europe.",
+  "renal_adjustment": "No adjustment for renal impairment.",
+  "toxicities": [
+   "Nausea",
+   "Carnitine depletion with long courses"
+  ],
+  "interactions": [],
+  "quirks": [
+   "Concentrates in urine; for cystitis only."
+  ],
+  "india_notes": [
+   "Not widely available in India."
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "cefazolin",
+  "name": "Cefazolin",
+  "class": "cephalosporins",
+  "aware": "Access",
+  "routes": [
+   "IV",
+   "IM"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "First-generation cephalosporin: first choice for MSSA and for surgical prophylaxis.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Allergy",
+   "Rarely seizures in renal failure"
+  ],
+  "interactions": [],
+  "quirks": [
+   "Does not cross into the CSF: not for meningitis."
+  ],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "cefalexin",
+  "name": "Cefalexin",
+  "aka": "Cephalexin",
+  "class": "cephalosporins",
+  "aware": "Access",
+  "routes": [
+   "Oral"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "Oral first-generation cephalosporin for skin infection and cystitis.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Allergy",
+   "Diarrhoea"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "cefadroxil",
+  "name": "Cefadroxil",
+  "class": "cephalosporins",
+  "aware": "Access",
+  "routes": [
+   "Oral"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "Oral first-generation cephalosporin with twice-daily dosing; similar spectrum to cefalexin.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Allergy",
+   "Diarrhoea"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "cefuroxime",
+  "name": "Cefuroxime",
+  "aka": "Cefuroxime axetil (oral)",
+  "class": "cephalosporins",
+  "aware": "Watch",
+  "routes": [
+   "IV",
+   "Oral"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "Second-generation cephalosporin: adds H. influenzae and Moraxella; weaker against Gram-negatives than ceftriaxone.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Allergy",
+   "Diarrhoea"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "cefoxitin",
+  "name": "Cefoxitin",
+  "aka": "A cephamycin",
+  "class": "cephalosporins",
+  "aware": "Watch",
+  "aware_note": "AWaRe group to be confirmed against the current WHO list at review.",
+  "routes": [
+   "IV"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "A cephamycin with anaerobic activity; stable to ESBLs in the laboratory and part of M. abscessus regimens.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Allergy"
+  ],
+  "interactions": [],
+  "quirks": [
+   "A strong inducer of AmpC.",
+   "Used in the laboratory to detect MRSA."
+  ],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "cefaclor",
+  "name": "Cefaclor",
+  "class": "cephalosporins",
+  "aware": "Watch",
+  "routes": [
+   "Oral"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "Oral second-generation cephalosporin, less stable to β-lactamase than cefuroxime.",
+  "renal_adjustment": "No adjustment for renal impairment.",
+  "toxicities": [
+   "Serum-sickness-like reaction in children",
+   "Diarrhoea"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "cefprozil",
+  "name": "Cefprozil",
+  "class": "cephalosporins",
+  "aware": "Watch",
+  "routes": [
+   "Oral"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "Oral second-generation cephalosporin for respiratory and skin infection.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Diarrhoea"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "cefotetan",
+  "name": "Cefotetan",
+  "aka": "A cephamycin",
+  "class": "cephalosporins",
+  "aware": "Watch",
+  "routes": [
+   "IV"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "A cephamycin like cefoxitin, used for pelvic and abdominal surgical prophylaxis.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Haemolytic anaemia",
+   "Raised INR and disulfiram-like reaction (side chain)"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [
+   "Not widely available in India."
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "cefdinir",
+  "name": "Cefdinir",
+  "class": "cephalosporins",
+  "aware": "Watch",
+  "routes": [
+   "Oral"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "Oral third-generation cephalosporin with good activity against respiratory pathogens and MSSA.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Diarrhoea",
+   "Red stools with iron supplements"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "ceftriaxone",
+  "name": "Ceftriaxone",
+  "class": "cephalosporins",
+  "aware": "Watch",
+  "routes": [
+   "IV",
+   "IM"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "Third-generation cephalosporin and the ward workhorse for pneumonia, meningitis, pyelonephritis and enteric fever.",
+  "renal_adjustment": "No adjustment for renal impairment.",
+  "toxicities": [
+   "Biliary sludge (pseudolithiasis)",
+   "C. difficile infection"
+  ],
+  "interactions": [],
+  "quirks": [
+   "No cover for enterococci, Pseudomonas or anaerobes.",
+   "Do not mix with calcium-containing infusions in neonates."
+  ],
+  "india_notes": [
+   "Inactive against ESBL producers, which are common in Indian hospitals: check the culture."
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "cefotaxime",
+  "name": "Cefotaxime",
+  "class": "cephalosporins",
+  "aware": "Watch",
+  "routes": [
+   "IV",
+   "IM"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "Third-generation cephalosporin like ceftriaxone, preferred in neonates (no biliary sludge or calcium interaction).",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Allergy",
+   "C. difficile infection"
+  ],
+  "interactions": [],
+  "quirks": [
+   "Needs dosing every 6–8 hours."
+  ],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "cefixime",
+  "name": "Cefixime",
+  "class": "cephalosporins",
+  "aware": "Watch",
+  "routes": [
+   "Oral"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "Oral third-generation cephalosporin for step-down in enteric fever, UTI and gonorrhoea.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Diarrhoea"
+  ],
+  "interactions": [],
+  "quirks": [
+   "Weak against pneumococci and no S. aureus cover.",
+   "Inactive against ESBL producers."
+  ],
+  "india_notes": [
+   "One of the most prescribed antibiotics in India, often without a clear indication."
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "cefpodoxime",
+  "name": "Cefpodoxime",
+  "class": "cephalosporins",
+  "aware": "Watch",
+  "routes": [
+   "Oral"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "Oral third-generation cephalosporin with better pneumococcal activity than cefixime.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Diarrhoea"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "ceftazidime",
+  "name": "Ceftazidime",
+  "class": "cephalosporins",
+  "aware": "Watch",
+  "routes": [
+   "IV"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "Anti-pseudomonal third-generation cephalosporin and a first-line drug for melioidosis.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Allergy",
+   "Neurotoxicity if not dose-adjusted"
+  ],
+  "interactions": [],
+  "quirks": [
+   "Weak against streptococci and does not cover S. aureus.",
+   "Shares a side chain with aztreonam: allergy to one can mean allergy to the other."
+  ],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "cefoperazone-sulbactam",
+  "name": "Cefoperazone-sulbactam",
+  "class": "cephalosporins",
+  "aware": "Watch",
+  "routes": [
+   "IV"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "A cephalosporin/β-lactamase inhibitor widely used in India; trial evidence is thinner than for other combinations.",
+  "renal_adjustment": "Adjust the sulbactam component in severe renal impairment.",
+  "toxicities": [
+   "Raised INR (vitamin K antagonism)",
+   "Disulfiram-like reaction with alcohol"
+  ],
+  "interactions": [],
+  "quirks": [
+   "Cefoperazone is cleared in bile."
+  ],
+  "india_notes": [
+   "Popular in Indian ICUs; it is not a substitute for a carbapenem in serious ESBL infection."
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "cefepime",
+  "name": "Cefepime",
+  "class": "cephalosporins",
+  "aware": "Watch",
+  "routes": [
+   "IV"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "Fourth-generation cephalosporin: covers Pseudomonas, keeps Gram-positive cover and is stable to AmpC.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Encephalopathy and seizures when the dose is not reduced in kidney failure"
+  ],
+  "interactions": [],
+  "quirks": [
+   "Not reliable for serious ESBL infection."
+  ],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "ceftaroline",
+  "name": "Ceftaroline",
+  "class": "cephalosporins",
+  "aware": "Reserve",
+  "routes": [
+   "IV"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "An anti-MRSA cephalosporin that binds PBP2a.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Rash",
+   "Neutropenia with long courses",
+   "Positive Coombs test"
+  ],
+  "interactions": [],
+  "quirks": [
+   "No Pseudomonas or ESBL cover."
+  ],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "ceftobiprole",
+  "name": "Ceftobiprole",
+  "class": "cephalosporins",
+  "aware": "Reserve",
+  "routes": [
+   "IV"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "An anti-MRSA cephalosporin that also covers E. faecalis and some Pseudomonas.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Nausea",
+   "Taste disturbance"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [
+   "Not widely available in India."
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "cefiderocol",
+  "name": "Cefiderocol",
+  "class": "cephalosporins",
+  "aware": "Reserve",
+  "routes": [
+   "IV"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "A siderophore cephalosporin that enters Gram-negatives through iron channels; active against most carbapenemases.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Diarrhoea",
+   "Raised liver enzymes"
+  ],
+  "interactions": [],
+  "quirks": [
+   "Higher mortality in the CRAB subgroup of the CREDIBLE-CR trial: use with care in Acinetobacter."
+  ],
+  "india_notes": [
+   "Limited availability and high cost in India."
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "imipenem-cilastatin",
+  "name": "Imipenem-cilastatin",
+  "class": "carbapenems",
+  "aware": "Watch",
+  "routes": [
+   "IV"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "The first carbapenem; slightly better against Gram-positives, more seizure-prone than meropenem.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Seizures, especially in renal failure or CNS disease"
+  ],
+  "interactions": [
+   "Drops valproate levels sharply."
+  ],
+  "quirks": [],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "meropenem",
+  "name": "Meropenem",
+  "class": "carbapenems",
+  "aware": "Watch",
+  "routes": [
+   "IV"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "A carbapenem: the drug of choice for serious ESBL infection, and the one to protect.",
+  "renal_adjustment": "Reduce the dose when creatinine clearance is below 50 mL/min.",
+  "toxicities": [
+   "Seizures (less often than imipenem)",
+   "C. difficile infection"
+  ],
+  "interactions": [
+   "Drops valproate levels sharply: seizures can follow."
+  ],
+  "quirks": [
+   "Does not cover MRSA, E. faecium or atypicals."
+  ],
+  "india_notes": [
+   "Carbapenem resistance (mostly NDM and OXA-48 types) is common in Indian ICUs."
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "ertapenem",
+  "name": "Ertapenem",
+  "class": "carbapenems",
+  "aware": "Watch",
+  "routes": [
+   "IV",
+   "IM"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "A once-daily carbapenem without Pseudomonas or Acinetobacter cover: ideal for ESBL step-down.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Seizures (rare)"
+  ],
+  "interactions": [
+   "Drops valproate levels."
+  ],
+  "quirks": [],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "doripenem",
+  "name": "Doripenem",
+  "class": "carbapenems",
+  "aware": "Watch",
+  "routes": [
+   "IV"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "A carbapenem similar to meropenem; withdrawn in several countries after worse outcomes in a VAP trial at short courses.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Seizures (rare)"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "faropenem",
+  "name": "Faropenem",
+  "class": "carbapenems",
+  "aware": "Reserve",
+  "aware_note": "AWaRe group to be confirmed against the current WHO list at review.",
+  "routes": [
+   "Oral"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "An oral penem with no established clinical role; its use risks carbapenem cross-resistance.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Diarrhoea"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [
+   "Heavily marketed in India for UTI and respiratory infection. Avoid: there is little evidence and it may select carbapenem resistance."
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "aztreonam",
+  "name": "Aztreonam",
+  "class": "monobactams",
+  "aware": "Reserve",
+  "routes": [
+   "IV"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "A monobactam with Gram-negative cover only; NDM cannot hydrolyse it, but co-produced enzymes often do.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Rare allergy (cross-reacts with ceftazidime)"
+  ],
+  "interactions": [],
+  "quirks": [
+   "Usually safe in severe penicillin allergy."
+  ],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "ceftazidime-avibactam",
+  "name": "Ceftazidime-avibactam",
+  "class": "newer-bl-bli",
+  "aware": "Reserve",
+  "routes": [
+   "IV"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "Ceftazidime plus avibactam: active against KPC and OXA-48, not NDM unless given with aztreonam.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Nausea",
+   "Diarrhoea"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [
+   "NCDC–ICMR guidance keeps it for culture-proven, susceptible CRE."
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "ceftolozane-tazobactam",
+  "name": "Ceftolozane-tazobactam",
+  "class": "newer-bl-bli",
+  "aware": "Reserve",
+  "routes": [
+   "IV"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "A potent anti-pseudomonal cephalosporin combination for DTR Pseudomonas.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Nausea",
+   "Diarrhoea"
+  ],
+  "interactions": [],
+  "quirks": [
+   "No activity against carbapenemase producers."
+  ],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "meropenem-vaborbactam",
+  "name": "Meropenem-vaborbactam",
+  "class": "newer-bl-bli",
+  "aware": "Reserve",
+  "routes": [
+   "IV"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "Meropenem protected by vaborbactam: active against KPC producers only.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Headache",
+   "Phlebitis"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [
+   "Rarely useful in India, where KPC is uncommon."
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "imipenem-relebactam",
+  "name": "Imipenem-cilastatin-relebactam",
+  "class": "newer-bl-bli",
+  "aware": "Reserve",
+  "routes": [
+   "IV"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "Imipenem with relebactam: KPC producers and DTR Pseudomonas, not OXA-48 or NDM.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Seizures (rare)"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [
+   "Limited availability in India."
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "aztreonam-avibactam",
+  "name": "Aztreonam-avibactam",
+  "class": "newer-bl-bli",
+  "aware": "Reserve",
+  "aware_note": "Not in the WHO 2023 AWaRe list (newer or regional drug); group to be confirmed at review.",
+  "routes": [
+   "IV"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "Aztreonam protected by avibactam: designed for metallo-β-lactamase (NDM) producers.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Raised liver enzymes"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [
+   "Highly relevant to India, where NDM predominates; availability is limited."
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "sulbactam-durlobactam",
+  "name": "Sulbactam-durlobactam",
+  "class": "newer-bl-bli",
+  "aware": "Reserve",
+  "aware_note": "Not in the WHO 2023 AWaRe list (newer or regional drug); group to be confirmed at review.",
+  "routes": [
+   "IV"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "Sulbactam protected by durlobactam: the targeted drug for carbapenem-resistant Acinetobacter, given with a carbapenem.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Raised liver enzymes",
+   "Diarrhoea"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [
+   "Not yet widely available in India."
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "cefepime-enmetazobactam",
+  "name": "Cefepime-enmetazobactam",
+  "class": "newer-bl-bli",
+  "aware": "Reserve",
+  "aware_note": "Not in the WHO 2023 AWaRe list (newer or regional drug); group to be confirmed at review.",
+  "routes": [
+   "IV"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "Cefepime with an ESBL inhibitor: a carbapenem-sparing option for ESBL producers.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Raised liver enzymes"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "gentamicin",
+  "name": "Gentamicin",
+  "class": "aminoglycosides",
+  "aware": "Access",
+  "routes": [
+   "IV",
+   "IM"
+  ],
+  "mechanism": "ribosome_30s",
+  "summary": "A fast-killing aminoglycoside for Gram-negatives and for synergy in enterococcal and streptococcal endocarditis.",
+  "renal_adjustment": "Dose by levels and renal function; once-daily dosing in most adults.",
+  "toxicities": [
+   "Nephrotoxicity",
+   "Irreversible ototoxicity and vestibular damage"
+  ],
+  "interactions": [],
+  "quirks": [
+   "Poor activity in acid, anaerobic pus.",
+   "Single daily dosing uses concentration-dependent killing."
+  ],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "amikacin",
+  "name": "Amikacin",
+  "class": "aminoglycosides",
+  "aware": "Access",
+  "routes": [
+   "IV",
+   "IM"
+  ],
+  "mechanism": "ribosome_30s",
+  "summary": "The aminoglycoside most resistant to inactivating enzymes; keeps activity against many ESBL producers.",
+  "renal_adjustment": "Dose by levels and renal function.",
+  "toxicities": [
+   "Nephrotoxicity",
+   "Ototoxicity"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [
+   "Commonly used in Indian ICUs as an ESBL-active companion drug."
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "tobramycin",
+  "name": "Tobramycin",
+  "class": "aminoglycosides",
+  "aware": "Watch",
+  "aware_note": "AWaRe group to be confirmed against the current WHO list at review.",
+  "routes": [
+   "IV",
+   "Inhaled"
+  ],
+  "mechanism": "ribosome_30s",
+  "summary": "The most anti-pseudomonal aminoglycoside; also inhaled in bronchiectasis and cystic fibrosis.",
+  "renal_adjustment": "Dose by levels and renal function.",
+  "toxicities": [
+   "Nephrotoxicity",
+   "Ototoxicity"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "streptomycin",
+  "name": "Streptomycin",
+  "class": "aminoglycosides",
+  "aware": "Watch",
+  "aware_note": "AWaRe group to be confirmed against the current WHO list at review.",
+  "routes": [
+   "IM"
+  ],
+  "mechanism": "ribosome_30s",
+  "summary": "The first aminoglycoside: now used for brucellosis, plague, tularaemia and some TB regimens.",
+  "renal_adjustment": "Dose by renal function.",
+  "toxicities": [
+   "Vestibular toxicity",
+   "Nephrotoxicity"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "netilmicin",
+  "name": "Netilmicin",
+  "class": "aminoglycosides",
+  "aware": "Watch",
+  "aware_note": "AWaRe group to be confirmed against the current WHO list at review.",
+  "routes": [
+   "IV",
+   "IM"
+  ],
+  "mechanism": "ribosome_30s",
+  "summary": "An aminoglycoside similar to gentamicin, still marketed in India.",
+  "renal_adjustment": "Dose by renal function.",
+  "toxicities": [
+   "Nephrotoxicity",
+   "Ototoxicity"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "plazomicin",
+  "name": "Plazomicin",
+  "class": "aminoglycosides",
+  "aware": "Reserve",
+  "routes": [
+   "IV"
+  ],
+  "mechanism": "ribosome_30s",
+  "summary": "A next-generation aminoglycoside that resists most aminoglycoside-modifying enzymes.",
+  "renal_adjustment": "Dose by levels and renal function.",
+  "toxicities": [
+   "Nephrotoxicity",
+   "Ototoxicity"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [
+   "Not available in India."
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "ciprofloxacin",
+  "name": "Ciprofloxacin",
+  "class": "fluoroquinolones",
+  "aware": "Watch",
+  "routes": [
+   "Oral",
+   "IV"
+  ],
+  "mechanism": "dna",
+  "summary": "The Gram-negative and anti-pseudomonal quinolone, with excellent oral absorption.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Tendinopathy and rupture",
+   "QT prolongation",
+   "Delirium and seizures",
+   "Aortic aneurysm risk",
+   "C. difficile"
+  ],
+  "interactions": [
+   "Absorption falls with antacids, iron and calcium.",
+   "Raises theophylline and tizanidine levels."
+  ],
+  "quirks": [
+   "Weak against streptococci."
+  ],
+  "india_notes": [
+   "Resistance in E. coli, Salmonella and Shigella is widespread in India."
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "levofloxacin",
+  "name": "Levofloxacin",
+  "class": "fluoroquinolones",
+  "aware": "Watch",
+  "routes": [
+   "Oral",
+   "IV"
+  ],
+  "mechanism": "dna",
+  "summary": "A respiratory quinolone, also a core drug in drug-resistant TB regimens.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Tendinopathy",
+   "QT prolongation",
+   "Dysglycaemia",
+   "Delirium"
+  ],
+  "interactions": [
+   "Absorption falls with antacids, iron and calcium."
+  ],
+  "quirks": [],
+  "india_notes": [
+   "Avoid empirical use in pneumonia in India: it can partly treat and mask tuberculosis."
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "moxifloxacin",
+  "name": "Moxifloxacin",
+  "class": "fluoroquinolones",
+  "aware": "Watch",
+  "routes": [
+   "Oral",
+   "IV"
+  ],
+  "mechanism": "dna",
+  "summary": "A respiratory quinolone with some anaerobic activity but poor Pseudomonas and urinary activity.",
+  "renal_adjustment": "No adjustment for renal impairment.",
+  "toxicities": [
+   "QT prolongation (the most of its class)",
+   "Tendinopathy",
+   "Hepatotoxicity"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [
+   "A core drug in drug-resistant TB regimens: avoid casual use."
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "ofloxacin",
+  "name": "Ofloxacin",
+  "class": "fluoroquinolones",
+  "aware": "Watch",
+  "routes": [
+   "Oral",
+   "IV"
+  ],
+  "mechanism": "dna",
+  "summary": "An older quinolone still common in India; used in leprosy and some sexually transmitted infections.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Tendinopathy",
+   "QT prolongation"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [
+   "Frequently sold in fixed-dose combinations with nitroimidazoles: avoid."
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "norfloxacin",
+  "name": "Norfloxacin",
+  "class": "fluoroquinolones",
+  "aware": "Watch",
+  "routes": [
+   "Oral"
+  ],
+  "mechanism": "dna",
+  "summary": "A quinolone that reaches useful levels only in urine and the gut.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Tendinopathy"
+  ],
+  "interactions": [],
+  "quirks": [
+   "Withdrawn in several countries."
+  ],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "nalidixic-acid",
+  "name": "Nalidixic acid",
+  "aka": "The first quinolone",
+  "class": "fluoroquinolones",
+  "aware": "Watch",
+  "aware_note": "AWaRe group to be confirmed against the current WHO list at review.",
+  "routes": [
+   "Oral"
+  ],
+  "mechanism": "dna",
+  "summary": "The original quinolone, active only in urine; now mainly a laboratory marker of quinolone resistance in Salmonella.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Raised intracranial pressure in children",
+   "Photosensitivity"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "prulifloxacin",
+  "name": "Prulifloxacin",
+  "class": "fluoroquinolones",
+  "aware": "Watch",
+  "aware_note": "AWaRe group to be confirmed against the current WHO list at review.",
+  "routes": [
+   "Oral"
+  ],
+  "mechanism": "dna",
+  "summary": "An oral prodrug of ulifloxacin with a ciprofloxacin-like spectrum, marketed in India.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Quinolone class effects"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "gemifloxacin",
+  "name": "Gemifloxacin",
+  "class": "fluoroquinolones",
+  "aware": "Watch",
+  "aware_note": "AWaRe group to be confirmed against the current WHO list at review.",
+  "routes": [
+   "Oral"
+  ],
+  "mechanism": "dna",
+  "summary": "A respiratory quinolone with strong pneumococcal activity.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Rash (more common in young women)",
+   "QT prolongation"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "levonadifloxacin",
+  "name": "Levonadifloxacin",
+  "aka": "Alalevonadifloxacin (oral)",
+  "class": "fluoroquinolones",
+  "aware": "Not classified",
+  "aware_note": "Not in the WHO 2023 AWaRe list (newer or regional drug); group to be confirmed at review.",
+  "routes": [
+   "IV",
+   "Oral"
+  ],
+  "mechanism": "dna",
+  "summary": "An Indian-developed benzoquinolizine quinolone with strong anti-MRSA activity.",
+  "renal_adjustment": "No adjustment for renal impairment.",
+  "toxicities": [
+   "Nausea",
+   "Possible quinolone class effects"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [
+   "Approved in India in 2019 for skin infection and pneumonia; international data are limited."
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "erythromycin",
+  "name": "Erythromycin",
+  "class": "macrolides",
+  "aware": "Watch",
+  "routes": [
+   "Oral",
+   "IV"
+  ],
+  "mechanism": "ribosome_50s",
+  "summary": "The original macrolide: atypicals, pertussis and diphtheria; also a gut motility agent.",
+  "renal_adjustment": "No adjustment for renal impairment.",
+  "toxicities": [
+   "Nausea and abdominal cramps",
+   "QT prolongation",
+   "Cholestasis (estolate)"
+  ],
+  "interactions": [
+   "Strong CYP3A4 inhibitor: statins, calcium-channel blockers and others."
+  ],
+  "quirks": [],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "azithromycin",
+  "name": "Azithromycin",
+  "class": "macrolides",
+  "aware": "Watch",
+  "routes": [
+   "Oral",
+   "IV"
+  ],
+  "mechanism": "ribosome_50s",
+  "summary": "A long-acting macrolide for atypicals, enteric fever, shigellosis, Campylobacter and chlamydia.",
+  "renal_adjustment": "No adjustment for renal impairment.",
+  "toxicities": [
+   "QT prolongation",
+   "Diarrhoea",
+   "Hearing loss (rare)"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [
+   "First-line oral drug for uncomplicated enteric fever in India.",
+   "Pneumococcal macrolide resistance is high."
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "clarithromycin",
+  "name": "Clarithromycin",
+  "class": "macrolides",
+  "aware": "Watch",
+  "routes": [
+   "Oral",
+   "IV"
+  ],
+  "mechanism": "ribosome_50s",
+  "summary": "A macrolide for atypicals, H. pylori and non-tuberculous mycobacteria.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "QT prolongation",
+   "Taste disturbance"
+  ],
+  "interactions": [
+   "Strong CYP3A4 inhibitor: many interactions."
+  ],
+  "quirks": [],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "roxithromycin",
+  "name": "Roxithromycin",
+  "class": "macrolides",
+  "aware": "Watch",
+  "aware_note": "AWaRe group to be confirmed against the current WHO list at review.",
+  "routes": [
+   "Oral"
+  ],
+  "mechanism": "ribosome_50s",
+  "summary": "An oral macrolide similar to erythromycin with better tolerability, widely prescribed in India.",
+  "renal_adjustment": "No adjustment for renal impairment.",
+  "toxicities": [
+   "QT prolongation",
+   "Nausea"
+  ],
+  "interactions": [
+   "CYP3A4 interactions (weaker than erythromycin)."
+  ],
+  "quirks": [],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "clindamycin",
+  "name": "Clindamycin",
+  "class": "macrolides",
+  "aware": "Access",
+  "routes": [
+   "Oral",
+   "IV"
+  ],
+  "mechanism": "ribosome_50s",
+  "summary": "A lincosamide for Gram-positives and anaerobes above the diaphragm; switches off toxin production.",
+  "renal_adjustment": "No adjustment for renal impairment.",
+  "toxicities": [
+   "C. difficile infection (one of the highest risks)",
+   "Diarrhoea"
+  ],
+  "interactions": [],
+  "quirks": [
+   "Check the D-test for inducible resistance in staphylococci."
+  ],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "doxycycline",
+  "name": "Doxycycline",
+  "class": "tetracyclines",
+  "aware": "Access",
+  "routes": [
+   "Oral",
+   "IV"
+  ],
+  "mechanism": "ribosome_30s",
+  "summary": "An oral tetracycline for atypicals, rickettsiae, leptospirosis and Lyme: the drug of choice for scrub typhus.",
+  "renal_adjustment": "No adjustment for renal impairment.",
+  "toxicities": [
+   "Pill oesophagitis: take with water, sitting up",
+   "Photosensitivity"
+  ],
+  "interactions": [
+   "Absorption falls with antacids, iron and calcium."
+  ],
+  "quirks": [
+   "Short courses are safe in children under 8."
+  ],
+  "india_notes": [
+   "First-line for scrub typhus and leptospirosis in Indian national guidelines."
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "minocycline",
+  "name": "Minocycline",
+  "class": "tetracyclines",
+  "aware": "Watch",
+  "aware_note": "AWaRe group to be confirmed against the current WHO list at review.",
+  "routes": [
+   "Oral",
+   "IV"
+  ],
+  "mechanism": "ribosome_30s",
+  "summary": "A tetracycline with better staphylococcal and Acinetobacter activity than doxycycline.",
+  "renal_adjustment": "No adjustment for renal impairment.",
+  "toxicities": [
+   "Vestibular dizziness",
+   "Pigmentation",
+   "Drug-induced lupus"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "tetracycline",
+  "name": "Tetracycline",
+  "class": "tetracyclines",
+  "aware": "Access",
+  "routes": [
+   "Oral"
+  ],
+  "mechanism": "ribosome_30s",
+  "summary": "The original tetracycline, still used in bismuth quadruple therapy for H. pylori.",
+  "renal_adjustment": "Avoid in renal impairment.",
+  "toxicities": [
+   "Tooth discolouration in children",
+   "Photosensitivity"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "tigecycline",
+  "name": "Tigecycline",
+  "class": "tetracyclines",
+  "aware": "Reserve",
+  "routes": [
+   "IV"
+  ],
+  "mechanism": "ribosome_30s",
+  "summary": "A glycylcycline with very broad cover but low blood and urine levels.",
+  "renal_adjustment": "No adjustment for renal impairment.",
+  "toxicities": [
+   "Severe nausea",
+   "Increased all-cause mortality in trials (FDA warning)",
+   "Pancreatitis",
+   "Low fibrinogen"
+  ],
+  "interactions": [],
+  "quirks": [
+   "Avoid for bacteraemia and UTI."
+  ],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "eravacycline",
+  "name": "Eravacycline",
+  "class": "tetracyclines",
+  "aware": "Reserve",
+  "routes": [
+   "IV"
+  ],
+  "mechanism": "ribosome_30s",
+  "summary": "A fluorocycline approved for complicated intra-abdominal infection.",
+  "renal_adjustment": "No adjustment for renal impairment.",
+  "toxicities": [
+   "Nausea",
+   "Infusion-site reactions"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [
+   "Not widely available in India."
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "omadacycline",
+  "name": "Omadacycline",
+  "class": "tetracyclines",
+  "aware": "Reserve",
+  "routes": [
+   "IV",
+   "Oral"
+  ],
+  "mechanism": "ribosome_30s",
+  "summary": "An aminomethylcycline for community pneumonia and skin infection, including MRSA.",
+  "renal_adjustment": "No adjustment for renal impairment.",
+  "toxicities": [
+   "Nausea"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [
+   "Not available in India."
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "vancomycin",
+  "name": "Vancomycin",
+  "class": "glycopeptides",
+  "aware": "Watch",
+  "routes": [
+   "IV",
+   "Oral"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "A glycopeptide for MRSA and other resistant Gram-positives; oral only for C. difficile.",
+  "renal_adjustment": "Dose by levels (AUC or trough) and renal function.",
+  "toxicities": [
+   "Nephrotoxicity",
+   "Infusion reaction (flushing) if infused too fast"
+  ],
+  "interactions": [],
+  "quirks": [
+   "Slower and less effective than a β-lactam for MSSA: switch once MSSA is confirmed.",
+   "Too large to cross the Gram-negative outer membrane."
+  ],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "teicoplanin",
+  "name": "Teicoplanin",
+  "class": "glycopeptides",
+  "aware": "Watch",
+  "routes": [
+   "IV",
+   "IM"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "A glycopeptide like vancomycin with once-daily dosing and less nephrotoxicity.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Rash",
+   "Thrombocytopenia"
+  ],
+  "interactions": [],
+  "quirks": [
+   "Needs loading doses."
+  ],
+  "india_notes": [
+   "Widely used in India."
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "dalbavancin",
+  "name": "Dalbavancin",
+  "class": "glycopeptides",
+  "aware": "Reserve",
+  "routes": [
+   "IV"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "A lipoglycopeptide with a two-week half-life: one or two doses treat skin infection.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Nausea",
+   "Raised liver enzymes"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [
+   "Limited availability in India."
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "oritavancin",
+  "name": "Oritavancin",
+  "class": "glycopeptides",
+  "aware": "Reserve",
+  "routes": [
+   "IV"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "A single-dose lipoglycopeptide that also kills VanA enterococci.",
+  "renal_adjustment": "No adjustment for renal impairment.",
+  "toxicities": [
+   "Infusion reactions",
+   "Falsely raised coagulation tests"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [
+   "Not available in India."
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "telavancin",
+  "name": "Telavancin",
+  "class": "glycopeptides",
+  "aware": "Reserve",
+  "routes": [
+   "IV"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "A lipoglycopeptide that also disrupts the membrane; more nephrotoxic than vancomycin.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Nephrotoxicity",
+   "Taste disturbance",
+   "Teratogenic in animals"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [
+   "Not available in India."
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "linezolid",
+  "name": "Linezolid",
+  "class": "oxazolidinones",
+  "aware": "Reserve",
+  "routes": [
+   "Oral",
+   "IV"
+  ],
+  "mechanism": "ribosome_50s",
+  "summary": "An oxazolidinone with complete oral absorption: MRSA, VRE, nocardiosis and drug-resistant TB.",
+  "renal_adjustment": "No adjustment for renal impairment.",
+  "toxicities": [
+   "Thrombocytopenia and anaemia after 2 weeks",
+   "Peripheral and optic neuropathy",
+   "Lactic acidosis"
+  ],
+  "interactions": [
+   "Serotonin syndrome with SSRIs and other serotonergic drugs."
+  ],
+  "quirks": [],
+  "india_notes": [
+   "A core drug in Indian programmatic MDR-TB regimens: avoid casual use."
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "tedizolid",
+  "name": "Tedizolid",
+  "class": "oxazolidinones",
+  "aware": "Reserve",
+  "routes": [
+   "Oral",
+   "IV"
+  ],
+  "mechanism": "ribosome_50s",
+  "summary": "A once-daily oxazolidinone with less myelosuppression than linezolid.",
+  "renal_adjustment": "No adjustment for renal impairment.",
+  "toxicities": [
+   "Nausea",
+   "Less thrombocytopenia than linezolid"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "colistin",
+  "name": "Colistin",
+  "aka": "Polymyxin E, given as colistimethate",
+  "class": "polymyxins",
+  "aware": "Reserve",
+  "routes": [
+   "IV",
+   "Inhaled"
+  ],
+  "mechanism": "cell_membrane",
+  "summary": "A last-line polymyxin for carbapenem-resistant Gram-negatives, best combined with another active drug.",
+  "renal_adjustment": "Complex dosing by renal function; give a loading dose.",
+  "toxicities": [
+   "Nephrotoxicity",
+   "Neurotoxicity and neuromuscular blockade"
+  ],
+  "interactions": [],
+  "quirks": [
+   "Heteroresistance and a narrow therapeutic window."
+  ],
+  "india_notes": [
+   "Heavily used in Indian ICUs; colistin resistance (including mcr genes) is reported."
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "polymyxin-b",
+  "name": "Polymyxin B",
+  "class": "polymyxins",
+  "aware": "Reserve",
+  "routes": [
+   "IV"
+  ],
+  "mechanism": "cell_membrane",
+  "summary": "A polymyxin given as the active drug, with more predictable blood levels than colistin.",
+  "renal_adjustment": "No adjustment for renal impairment (not renally cleared).",
+  "toxicities": [
+   "Nephrotoxicity",
+   "Neurotoxicity",
+   "Skin hyperpigmentation"
+  ],
+  "interactions": [],
+  "quirks": [
+   "Poor urinary levels: prefer colistin for urinary infection."
+  ],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "metronidazole",
+  "name": "Metronidazole",
+  "class": "others",
+  "aware": "Access",
+  "routes": [
+   "Oral",
+   "IV"
+  ],
+  "mechanism": "dna",
+  "summary": "A nitroimidazole for anaerobes below the diaphragm (and protozoa).",
+  "renal_adjustment": "No adjustment for renal impairment.",
+  "toxicities": [
+   "Metallic taste",
+   "Peripheral neuropathy with long courses",
+   "Disulfiram-like reaction"
+  ],
+  "interactions": [
+   "Raises warfarin effect."
+  ],
+  "quirks": [
+   "Excellent oral absorption: IV is rarely needed."
+  ],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "ornidazole",
+  "name": "Ornidazole",
+  "class": "others",
+  "aware": "Access",
+  "aware_note": "AWaRe group to be confirmed against the current WHO list at review.",
+  "routes": [
+   "Oral",
+   "IV"
+  ],
+  "mechanism": "dna",
+  "summary": "A nitroimidazole like metronidazole with once- or twice-daily dosing, common in India.",
+  "renal_adjustment": "No adjustment for renal impairment.",
+  "toxicities": [
+   "Dizziness",
+   "Taste disturbance"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [
+   "Often sold in irrational fixed-dose combinations with quinolones: avoid them."
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "tinidazole",
+  "name": "Tinidazole",
+  "class": "others",
+  "aware": "Access",
+  "aware_note": "AWaRe group to be confirmed against the current WHO list at review.",
+  "routes": [
+   "Oral"
+  ],
+  "mechanism": "dna",
+  "summary": "A longer-acting nitroimidazole used like metronidazole.",
+  "renal_adjustment": "No adjustment for renal impairment.",
+  "toxicities": [
+   "Metallic taste",
+   "Disulfiram-like reaction"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "secnidazole",
+  "name": "Secnidazole",
+  "class": "others",
+  "aware": "Access",
+  "aware_note": "AWaRe group to be confirmed against the current WHO list at review.",
+  "routes": [
+   "Oral"
+  ],
+  "mechanism": "dna",
+  "summary": "A single-dose nitroimidazole used mainly for bacterial vaginosis and protozoa.",
+  "renal_adjustment": "No adjustment for renal impairment.",
+  "toxicities": [
+   "Metallic taste",
+   "Nausea"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "methenamine",
+  "name": "Methenamine hippurate",
+  "class": "others",
+  "aware": "Access",
+  "aware_note": "AWaRe group to be confirmed against the current WHO list at review.",
+  "routes": [
+   "Oral"
+  ],
+  "mechanism": "other",
+  "summary": "A urinary antiseptic that releases formaldehyde in acid urine: prevention of recurrent UTI only.",
+  "renal_adjustment": "Avoid in severe renal impairment.",
+  "toxicities": [
+   "Nausea",
+   "Bladder irritation"
+  ],
+  "interactions": [],
+  "quirks": [
+   "Does not work in alkaline urine (for example with Proteus)."
+  ],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "spectinomycin",
+  "name": "Spectinomycin",
+  "class": "others",
+  "aware": "Access",
+  "routes": [
+   "IM"
+  ],
+  "mechanism": "ribosome_30s",
+  "summary": "An aminocyclitol given as a single IM dose for gonorrhoea when cephalosporins cannot be used.",
+  "renal_adjustment": "No adjustment for renal impairment.",
+  "toxicities": [
+   "Injection-site pain"
+  ],
+  "interactions": [],
+  "quirks": [
+   "Does not treat pharyngeal gonorrhoea."
+  ],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "quinupristin-dalfopristin",
+  "name": "Quinupristin-dalfopristin",
+  "aka": "A streptogramin",
+  "class": "others",
+  "aware": "Reserve",
+  "routes": [
+   "IV"
+  ],
+  "mechanism": "ribosome_50s",
+  "summary": "A streptogramin combination for VRE faecium and MRSA, largely replaced by linezolid and daptomycin.",
+  "renal_adjustment": "No adjustment for renal impairment.",
+  "toxicities": [
+   "Severe infusion-site phlebitis (central line needed)",
+   "Arthralgia and myalgia"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [
+   "Not available in India."
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "nitrofurantoin",
+  "name": "Nitrofurantoin",
+  "class": "others",
+  "aware": "Access",
+  "routes": [
+   "Oral"
+  ],
+  "mechanism": "dna",
+  "summary": "A urinary antiseptic: high levels in the bladder, almost none in blood or kidney tissue.",
+  "renal_adjustment": "Avoid when creatinine clearance is very low: it stops reaching the urine and toxicity rises.",
+  "toxicities": [
+   "Nausea",
+   "Pulmonary reactions and neuropathy with long-term use"
+  ],
+  "interactions": [],
+  "quirks": [
+   "For cystitis only: no use in pyelonephritis or bacteraemia."
+  ],
+  "india_notes": [
+   "Keeps activity against many ESBL-producing E. coli, so it is valuable for cystitis in India."
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "fosfomycin-oral",
+  "name": "Fosfomycin (oral)",
+  "aka": "Fosfomycin trometamol",
+  "class": "others",
+  "aware": "Watch",
+  "aware_note": "AWaRe group to be confirmed against the current WHO list at review.",
+  "routes": [
+   "Oral"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "A single 3 g sachet for cystitis, active against many ESBL E. coli.",
+  "renal_adjustment": "No adjustment for renal impairment.",
+  "toxicities": [
+   "Diarrhoea"
+  ],
+  "interactions": [],
+  "quirks": [
+   "For E. coli cystitis; not for pyelonephritis."
+  ],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "fosfomycin-iv",
+  "name": "Fosfomycin (IV)",
+  "aka": "Fosfomycin disodium",
+  "class": "others",
+  "aware": "Reserve",
+  "routes": [
+   "IV"
+  ],
+  "mechanism": "cell_wall",
+  "summary": "IV fosfomycin, a combination partner for multidrug-resistant infections.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Sodium load",
+   "Hypokalaemia"
+  ],
+  "interactions": [],
+  "quirks": [
+   "Resistance emerges quickly when used alone."
+  ],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "co-trimoxazole",
+  "name": "Co-trimoxazole",
+  "aka": "Trimethoprim-sulfamethoxazole",
+  "class": "others",
+  "aware": "Access",
+  "routes": [
+   "Oral",
+   "IV"
+  ],
+  "mechanism": "folate",
+  "summary": "Two drugs blocking folate synthesis: Stenotrophomonas, Nocardia, melioidosis, MRSA skin infection and Pneumocystis.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Hyperkalaemia",
+   "Rash, including Stevens–Johnson syndrome",
+   "Marrow suppression",
+   "Raised creatinine (blocks secretion)"
+  ],
+  "interactions": [
+   "Raises warfarin effect.",
+   "Hyperkalaemia with ACE inhibitors and spironolactone."
+  ],
+  "quirks": [],
+  "india_notes": [
+   "Resistance in Indian E. coli and Shigella is high."
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "trimethoprim",
+  "name": "Trimethoprim",
+  "class": "others",
+  "aware": "Access",
+  "routes": [
+   "Oral"
+  ],
+  "mechanism": "folate",
+  "summary": "Trimethoprim alone, for uncomplicated cystitis where resistance is low.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Hyperkalaemia",
+   "Rash"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "chloramphenicol",
+  "name": "Chloramphenicol",
+  "class": "others",
+  "aware": "Access",
+  "routes": [
+   "Oral",
+   "IV"
+  ],
+  "mechanism": "ribosome_50s",
+  "summary": "An old broad-spectrum drug limited by marrow toxicity; still useful when others fail.",
+  "renal_adjustment": "No adjustment for renal impairment.",
+  "toxicities": [
+   "Dose-related marrow suppression",
+   "Idiosyncratic aplastic anaemia",
+   "Grey baby syndrome"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [
+   "Susceptibility of S. Typhi to chloramphenicol has returned in many Indian isolates."
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "rifampicin",
+  "name": "Rifampicin",
+  "aka": "Rifampin",
+  "class": "others",
+  "aware": "Watch",
+  "routes": [
+   "Oral",
+   "IV"
+  ],
+  "mechanism": "rna",
+  "summary": "A core TB and leprosy drug, also added for staphylococcal device infection; never used alone.",
+  "renal_adjustment": "No adjustment for renal impairment.",
+  "toxicities": [
+   "Hepatotoxicity",
+   "Orange body fluids",
+   "Flu-like syndrome with intermittent dosing"
+  ],
+  "interactions": [
+   "A powerful enzyme inducer: lowers levels of warfarin, contraceptives, antiretrovirals, azoles and many more."
+  ],
+  "quirks": [],
+  "india_notes": [
+   "Reserve for TB in India: casual use for other infections fuels rifampicin-resistant TB."
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "rifaximin",
+  "name": "Rifaximin",
+  "class": "others",
+  "aware": "Watch",
+  "routes": [
+   "Oral"
+  ],
+  "mechanism": "rna",
+  "summary": "A non-absorbed rifamycin that acts only in the gut lumen.",
+  "renal_adjustment": "No adjustment for renal impairment.",
+  "toxicities": [
+   "Nausea"
+  ],
+  "interactions": [],
+  "quirks": [
+   "Used mainly to prevent hepatic encephalopathy, not for invasive infection."
+  ],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "fidaxomicin",
+  "name": "Fidaxomicin",
+  "class": "others",
+  "aware": "Watch",
+  "routes": [
+   "Oral"
+  ],
+  "mechanism": "rna",
+  "summary": "A narrow, gut-only macrocyclic drug for C. difficile with fewer recurrences than vancomycin.",
+  "renal_adjustment": "No adjustment for renal impairment.",
+  "toxicities": [
+   "Nausea"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [
+   "Limited availability and high cost in India."
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "fusidic-acid",
+  "name": "Fusidic acid",
+  "aka": "Sodium fusidate",
+  "class": "others",
+  "aware": "Watch",
+  "routes": [
+   "Oral",
+   "IV"
+  ],
+  "mechanism": "other",
+  "summary": "An anti-staphylococcal drug, mostly topical; systemic use needs a partner drug.",
+  "renal_adjustment": "No adjustment for renal impairment.",
+  "toxicities": [
+   "Jaundice",
+   "Nausea"
+  ],
+  "interactions": [
+   "Rhabdomyolysis with statins: stop the statin."
+  ],
+  "quirks": [],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "daptomycin",
+  "name": "Daptomycin",
+  "class": "others",
+  "aware": "Reserve",
+  "routes": [
+   "IV"
+  ],
+  "mechanism": "cell_membrane",
+  "summary": "A cyclic lipopeptide for MRSA bacteraemia and VRE; inactivated by lung surfactant.",
+  "renal_adjustment": "Reduce the dose in renal impairment.",
+  "toxicities": [
+   "Myopathy and raised CK",
+   "Eosinophilic pneumonia"
+  ],
+  "interactions": [
+   "Stop statins during therapy if possible."
+  ],
+  "quirks": [
+   "Never for pneumonia."
+  ],
+  "india_notes": [],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ },
+ {
+  "id": "lefamulin",
+  "name": "Lefamulin",
+  "class": "others",
+  "aware": "Reserve",
+  "routes": [
+   "IV",
+   "Oral"
+  ],
+  "mechanism": "ribosome_50s",
+  "summary": "A pleuromutilin for community-acquired pneumonia, including atypicals and MRSA.",
+  "renal_adjustment": "No adjustment for renal impairment.",
+  "toxicities": [
+   "QT prolongation",
+   "Diarrhoea",
+   "Teratogenic in animals"
+  ],
+  "interactions": [],
+  "quirks": [],
+  "india_notes": [
+   "Not available in India."
+  ],
+  "sources": [
+   "harrison-22",
+   "sanford",
+   "who-aware-2023"
+  ],
+  "reviewed": false
+ }
 ]
