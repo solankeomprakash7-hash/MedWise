@@ -18,6 +18,8 @@ export const metadata: Metadata = {
   // The live address (set NEXT_PUBLIC_SITE_URL in hosting) so link previews use full URLs.
   metadataBase: new URL(withBase('/'), process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3100'),
   openGraph: { siteName: 'MedWise Bug & Drug', type: 'website', locale: 'en_IN' },
+  // Private until launch: search engines skip it while it runs on its own netlify.app address.
+  ...(!process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_SITE_URL.includes('netlify.app') ? { robots: { index: false, follow: false } } : {}),
   twitter: { card: 'summary_large_image' },
   title: { default: `${settings.brand.product}: learn antibiotics properly`, template: `%s · MedWise Bug & Drug` },
   description: settings.brand.tagline,

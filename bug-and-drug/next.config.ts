@@ -13,6 +13,10 @@ const nextConfig: NextConfig = {
   // Content is read from content/ and data/ at build time; ship those folders with the server code too.
   outputFileTracingIncludes: { '/**': ['./content/**/*', './data/**/*', './assets/**/*'] },
   poweredByHeader: false,
+  // On its own address (before it opens on the main MedWise site), the bare address opens Bug & Drug.
+  async redirects() {
+    return [{ source: '/', destination: '/bug-and-drug', basePath: false, permanent: false }];
+  },
   async headers() {
     return [
       {

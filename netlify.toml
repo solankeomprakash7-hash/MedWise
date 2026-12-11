@@ -12,21 +12,6 @@
 [functions]
   node_bundler = "esbuild"
 
-# MedWise Bug & Drug lives at /bug-and-drug. It runs as its own Netlify site (built from the bug-and-drug
-# folder, named medwise-bug-and-drug) because it needs a server for sign-in and payments; this rule serves it
-# here, so visitors only ever see the main MedWise address. See bug-and-drug/SETUP.md.
-[[redirects]]
-  from = "/bug-and-drug"
-  to = "https://medwise-bug-and-drug.netlify.app/bug-and-drug"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/bug-and-drug/*"
-  to = "https://medwise-bug-and-drug.netlify.app/bug-and-drug/:splat"
-  status = 200
-  force = true
-
 [[redirects]]
   from = "/ecg"
   to = "/ecg.html"
