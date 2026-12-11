@@ -20,48 +20,54 @@
       "title": "Acute undifferentiated fever",
       "subtitle": "An Indian approach",
       "minutes": 12,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-tropical-l01"
     },
     {
       "slug": "l02-scrub-typhus",
       "title": "Scrub typhus",
       "subtitle": "Find the eschar",
       "minutes": 12,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-tropical-l02"
     },
     {
       "slug": "l03-enteric-fever",
       "title": "Enteric fever",
       "subtitle": "Resistance has changed the rules",
       "minutes": 12,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-tropical-l03"
     },
     {
       "slug": "l04-leptospirosis",
       "title": "Leptospirosis",
       "subtitle": "After the monsoon",
       "minutes": 10,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-tropical-l04"
     },
     {
       "slug": "l05-melioidosis",
       "title": "Melioidosis",
       "subtitle": "The great mimicker",
       "minutes": 12,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-tropical-l05"
     },
     {
       "slug": "l06-spotted-fevers-and-murine-typhus",
       "title": "Spotted fevers and murine typhus",
       "subtitle": "The other rickettsial fevers",
       "minutes": 10,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-tropical-l06"
     }
   ]
 }

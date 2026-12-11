@@ -1,0 +1,189 @@
+{
+ "id": "quiz-tropical-l06",
+ "module": "tropical-and-indian-infections",
+ "lesson": "l06-spotted-fevers-and-murine-typhus",
+ "questions": [
+  {
+   "id": "q1-vector",
+   "stem": "Murine typhus is spread by:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Mosquitoes"
+    },
+    {
+     "id": "b",
+     "text": "Rat fleas"
+    },
+    {
+     "id": "c",
+     "text": "Chiggers"
+    },
+    {
+     "id": "d",
+     "text": "Sandflies"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Rickettsia typhi in urban and port areas.",
+   "why_not": {
+    "a": "Not a vector.",
+    "c": "Scrub typhus.",
+    "d": "Leishmaniasis."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "rickettsia"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-rash",
+   "stem": "A rash involving the palms and soles with tick exposure suggests:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Enteric fever"
+    },
+    {
+     "id": "b",
+     "text": "Malaria"
+    },
+    {
+     "id": "c",
+     "text": "Dengue"
+    },
+    {
+     "id": "d",
+     "text": "Indian tick typhus"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Spotted fever group.",
+   "why_not": {
+    "a": "Rose spots on the trunk.",
+    "b": "No rash.",
+    "c": "Different pattern."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "rickettsia"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-child",
+   "stem": "What is the treatment for a 5-year-old with suspected spotted fever?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Doxycycline for 5–7 days"
+    },
+    {
+     "id": "b",
+     "text": "Amoxicillin"
+    },
+    {
+     "id": "c",
+     "text": "Ceftriaxone"
+    },
+    {
+     "id": "d",
+     "text": "No treatment until serology"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Short courses are safe in children.",
+   "why_not": {
+    "b": "Not active.",
+    "c": "Not active.",
+    "d": "Delay is dangerous."
+   },
+   "level": "Core",
+   "drugs": [
+    "doxycycline"
+   ],
+   "organisms": [
+    "rickettsia"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-bl",
+   "stem": "Why does ceftriaxone fail in rickettsial fevers?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Rickettsiae are intracellular and β-lactams do not act on them"
+    },
+    {
+     "id": "b",
+     "text": "Ceftriaxone does not reach the blood"
+    },
+    {
+     "id": "c",
+     "text": "Rickettsiae make ESBLs"
+    },
+    {
+     "id": "d",
+     "text": "The dose is too low"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Lack of response to ceftriaxone is a clue.",
+   "why_not": {
+    "b": "It does.",
+    "c": "Not the reason.",
+    "d": "No dose works."
+   },
+   "level": "Core",
+   "drugs": [
+    "ceftriaxone"
+   ],
+   "organisms": [
+    "rickettsia"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-mimic",
+   "stem": "Which condition is often confused with rickettsial rash in children?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Asthma"
+    },
+    {
+     "id": "b",
+     "text": "Appendicitis"
+    },
+    {
+     "id": "c",
+     "text": "Measles or dengue"
+    },
+    {
+     "id": "d",
+     "text": "Otitis media"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Also drug reactions.",
+   "why_not": {
+    "a": "No rash.",
+    "b": "No rash.",
+    "d": "No rash."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

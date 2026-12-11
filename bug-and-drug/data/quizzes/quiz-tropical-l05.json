@@ -1,0 +1,192 @@
+{
+ "id": "quiz-tropical-l05",
+ "module": "tropical-and-indian-infections",
+ "lesson": "l05-melioidosis",
+ "questions": [
+  {
+   "id": "q1-risk",
+   "stem": "Which is the strongest risk factor for melioidosis?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Obesity"
+    },
+    {
+     "id": "b",
+     "text": "Diabetes"
+    },
+    {
+     "id": "c",
+     "text": "Smoking"
+    },
+    {
+     "id": "d",
+     "text": "Pregnancy"
+    }
+   ],
+   "answer": "b",
+   "explanation": "About half of patients have diabetes.",
+   "why_not": {
+    "a": "Not a major one.",
+    "c": "Not a major one.",
+    "d": "Not a major one."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "burkholderia-pseudomallei"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-int",
+   "stem": "Which drug is used in the intensive phase?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ceftriaxone"
+    },
+    {
+     "id": "b",
+     "text": "Gentamicin"
+    },
+    {
+     "id": "c",
+     "text": "Colistin"
+    },
+    {
+     "id": "d",
+     "text": "Ceftazidime or meropenem"
+    }
+   ],
+   "answer": "d",
+   "explanation": "At least 10–14 days.",
+   "why_not": {
+    "a": "Worse outcomes.",
+    "b": "Intrinsic resistance.",
+    "c": "Intrinsic resistance."
+   },
+   "level": "Core",
+   "drugs": [
+    "ceftazidime",
+    "meropenem"
+   ],
+   "organisms": [
+    "burkholderia-pseudomallei"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-erad",
+   "stem": "What is the eradication phase?",
+   "options": [
+    {
+     "id": "a",
+     "text": "No further treatment"
+    },
+    {
+     "id": "b",
+     "text": "Amikacin for 2 weeks"
+    },
+    {
+     "id": "c",
+     "text": "Doxycycline for 7 days"
+    },
+    {
+     "id": "d",
+     "text": "Co-trimoxazole for 3–6 months"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Prevents relapse.",
+   "why_not": {
+    "a": "Relapse is common.",
+    "b": "Intrinsic resistance.",
+    "c": "Too short."
+   },
+   "level": "Core",
+   "drugs": [
+    "co-trimoxazole"
+   ],
+   "organisms": [
+    "burkholderia-pseudomallei"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-abscess",
+   "stem": "A prostate abscess in a diabetic farmer should prompt you to consider:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Brucellosis only"
+    },
+    {
+     "id": "b",
+     "text": "Melioidosis"
+    },
+    {
+     "id": "c",
+     "text": "Gonorrhoea"
+    },
+    {
+     "id": "d",
+     "text": "Viral prostatitis"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Abscesses in spleen, liver and prostate are typical.",
+   "why_not": {
+    "a": "Possible but less likely.",
+    "c": "Not typical.",
+    "d": "Not typical."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "burkholderia-pseudomallei"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-lab",
+   "stem": "Which lab pattern suggests B. pseudomallei?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Gram-positive cocci"
+    },
+    {
+     "id": "b",
+     "text": "Resistant to gentamicin and colistin, susceptible to co-trimoxazole and amoxicillin-clavulanate"
+    },
+    {
+     "id": "c",
+     "text": "Resistant to co-trimoxazole only"
+    },
+    {
+     "id": "d",
+     "text": "Susceptible to all aminoglycosides"
+    }
+   ],
+   "answer": "b",
+   "explanation": "A \"Pseudomonas-like\" isolate with this pattern.",
+   "why_not": {
+    "a": "It is a Gram-negative rod.",
+    "c": "Usually susceptible.",
+    "d": "Intrinsic aminoglycoside resistance."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "burkholderia-pseudomallei"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

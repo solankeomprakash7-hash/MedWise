@@ -1,0 +1,194 @@
+{
+ "id": "quiz-tropical-l03",
+ "module": "tropical-and-indian-infections",
+ "lesson": "l03-enteric-fever",
+ "questions": [
+  {
+   "id": "q1-test",
+   "stem": "What is the key test for enteric fever in the first week?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Urine culture"
+    },
+    {
+     "id": "b",
+     "text": "Stool culture"
+    },
+    {
+     "id": "c",
+     "text": "Blood culture"
+    },
+    {
+     "id": "d",
+     "text": "Widal test"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Bone marrow culture is most sensitive.",
+   "why_not": {
+    "a": "Positive later.",
+    "b": "Positive later.",
+    "d": "Unreliable."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "salmonella-typhi"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-cipro",
+   "stem": "Why should ciprofloxacin not be used empirically for enteric fever in India?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Most isolates have reduced fluoroquinolone susceptibility"
+    },
+    {
+     "id": "b",
+     "text": "It does not reach the gut"
+    },
+    {
+     "id": "c",
+     "text": "It is too expensive"
+    },
+    {
+     "id": "d",
+     "text": "It is IV only"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Use ceftriaxone or azithromycin.",
+   "why_not": {
+    "b": "It does.",
+    "c": "It is cheap.",
+    "d": "It is oral."
+   },
+   "level": "Core",
+   "drugs": [
+    "ciprofloxacin"
+   ],
+   "organisms": [
+    "salmonella-typhi"
+   ],
+   "source": "icmr-amrsn",
+   "reviewed": false
+  },
+  {
+   "id": "q3-out",
+   "stem": "An uncomplicated outpatient with enteric fever can take:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Azithromycin for 7 days"
+    },
+    {
+     "id": "b",
+     "text": "Nothing"
+    },
+    {
+     "id": "c",
+     "text": "Ceftriaxone IV for 14 days at home"
+    },
+    {
+     "id": "d",
+     "text": "Meropenem"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Oral azithromycin.",
+   "why_not": {
+    "b": "Needs treatment.",
+    "c": "Unnecessary.",
+    "d": "Unnecessary."
+   },
+   "level": "Core",
+   "drugs": [
+    "azithromycin"
+   ],
+   "organisms": [
+    "salmonella-typhi"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-xdr",
+   "stem": "XDR typhoid from Pakistan is resistant to ceftriaxone and fluoroquinolones. Treat with:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ceftriaxone at double dose"
+    },
+    {
+     "id": "b",
+     "text": "Cefixime"
+    },
+    {
+     "id": "c",
+     "text": "Azithromycin or meropenem"
+    },
+    {
+     "id": "d",
+     "text": "Ciprofloxacin"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Based on susceptibility.",
+   "why_not": {
+    "a": "Resistant.",
+    "b": "Resistant.",
+    "d": "Resistant."
+   },
+   "level": "Core",
+   "drugs": [
+    "azithromycin",
+    "meropenem"
+   ],
+   "organisms": [
+    "salmonella-typhi"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-fever",
+   "stem": "A stable patient is still febrile on day 4 of ceftriaxone for culture-proven typhoid. What should you do?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Switch to meropenem"
+    },
+    {
+     "id": "b",
+     "text": "Continue; fever often takes 4–7 days to settle"
+    },
+    {
+     "id": "c",
+     "text": "Stop antibiotics"
+    },
+    {
+     "id": "d",
+     "text": "Add vancomycin"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Do not escalate for fever alone.",
+   "why_not": {
+    "a": "Unnecessary.",
+    "c": "Not indicated.",
+    "d": "Not indicated."
+   },
+   "level": "Core",
+   "drugs": [
+    "ceftriaxone"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

@@ -1,0 +1,188 @@
+{
+ "id": "quiz-syndrome-l08",
+ "module": "syndrome-playbooks",
+ "lesson": "l08-febrile-neutropenia",
+ "questions": [
+  {
+   "id": "q1-time",
+   "stem": "Within what time should antibiotics be given in febrile neutropenia?",
+   "options": [
+    {
+     "id": "a",
+     "text": "12 hours"
+    },
+    {
+     "id": "b",
+     "text": "1 hour"
+    },
+    {
+     "id": "c",
+     "text": "Next morning round"
+    },
+    {
+     "id": "d",
+     "text": "6 hours"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Delay increases mortality.",
+   "why_not": {
+    "a": "Too late.",
+    "c": "Too late.",
+    "d": "Too late."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-mono",
+   "stem": "What is standard empirical monotherapy?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ceftriaxone"
+    },
+    {
+     "id": "b",
+     "text": "Piperacillin-tazobactam or cefepime"
+    },
+    {
+     "id": "c",
+     "text": "Vancomycin"
+    },
+    {
+     "id": "d",
+     "text": "Azithromycin"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Anti-pseudomonal β-lactam.",
+   "why_not": {
+    "a": "No Pseudomonas cover.",
+    "c": "No Gram-negative cover.",
+    "d": "Not appropriate."
+   },
+   "level": "Core",
+   "drugs": [
+    "piperacillin-tazobactam",
+    "cefepime"
+   ],
+   "organisms": [
+    "pseudomonas-aeruginosa"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-vanco",
+   "stem": "When should vancomycin be added?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Fever alone"
+    },
+    {
+     "id": "b",
+     "text": "Suspected line infection"
+    },
+    {
+     "id": "c",
+     "text": "All patients"
+    },
+    {
+     "id": "d",
+     "text": "Persistent fever on day 3 alone"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Also skin infection, pneumonia, MRSA colonisation and shock.",
+   "why_not": {
+    "a": "Not routine.",
+    "c": "Not routine.",
+    "d": "Not an indication alone."
+   },
+   "level": "Core",
+   "drugs": [
+    "vancomycin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-mero",
+   "stem": "Which patient should start with meropenem?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Low-risk by MASCC"
+    },
+    {
+     "id": "b",
+     "text": "A child with a cold"
+    },
+    {
+     "id": "c",
+     "text": "ESBL-colonised and in shock"
+    },
+    {
+     "id": "d",
+     "text": "Stable without risk factors"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Carbapenem if ESBL likely or unstable.",
+   "why_not": {
+    "a": "Could be treated orally.",
+    "b": "Not neutropenic.",
+    "d": "Standard therapy."
+   },
+   "level": "Core",
+   "drugs": [
+    "meropenem"
+   ],
+   "organisms": [
+    "esbl-k-pneumoniae"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-fungal",
+   "stem": "Persistent fever beyond 4–7 days despite antibiotics in neutropenia raises concern for:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Drug fever only"
+    },
+    {
+     "id": "b",
+     "text": "Nothing"
+    },
+    {
+     "id": "c",
+     "text": "Viral infection only"
+    },
+    {
+     "id": "d",
+     "text": "Invasive fungal infection"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Consider imaging and antifungal therapy.",
+   "why_not": {
+    "a": "Possible but fungal infection must be sought.",
+    "b": "It needs action.",
+    "c": "Possible but not the key concern."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

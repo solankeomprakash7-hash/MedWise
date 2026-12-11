@@ -1,0 +1,185 @@
+{
+ "id": "quiz-micro-l07",
+ "module": "reading-the-micro-report",
+ "lesson": "l07-cascade-reporting",
+ "questions": [
+  {
+   "id": "q1-def",
+   "stem": "What is cascade reporting?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Showing broader drugs only when narrower ones are resistant"
+    },
+    {
+     "id": "b",
+     "text": "Reporting results by phone"
+    },
+    {
+     "id": "c",
+     "text": "Reporting all drugs tested"
+    },
+    {
+     "id": "d",
+     "text": "Repeating tests"
+    }
+   ],
+   "answer": "a",
+   "explanation": "It nudges narrow prescribing.",
+   "why_not": {
+    "b": "Not the meaning.",
+    "c": "The opposite.",
+    "d": "Not the meaning."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-hidden",
+   "stem": "Can you obtain a suppressed result?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Only after 7 days"
+    },
+    {
+     "id": "b",
+     "text": "Only for carbapenems"
+    },
+    {
+     "id": "c",
+     "text": "No, never"
+    },
+    {
+     "id": "d",
+     "text": "Yes, by asking the lab"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Most of the time you will not need it.",
+   "why_not": {
+    "a": "Not a rule.",
+    "b": "Any drug.",
+    "c": "Labs release on request."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-cyst",
+   "stem": "E. coli urine culture shows nitrofurantoin S, co-trimoxazole S. Patient has cystitis. Best drug?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Nitrofurantoin"
+    },
+    {
+     "id": "b",
+     "text": "Colistin"
+    },
+    {
+     "id": "c",
+     "text": "Meropenem"
+    },
+    {
+     "id": "d",
+     "text": "Ceftriaxone"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Narrow and effective.",
+   "why_not": {
+    "b": "Toxic and unnecessary.",
+    "c": "Far too broad.",
+    "d": "Unnecessary."
+   },
+   "level": "Core",
+   "drugs": [
+    "nitrofurantoin"
+   ],
+   "organisms": [
+    "escherichia-coli"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-comment",
+   "stem": "A report comment says \"inducible AmpC\" for Enterobacter. What changes?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Add vancomycin"
+    },
+    {
+     "id": "b",
+     "text": "Use ceftriaxone"
+    },
+    {
+     "id": "c",
+     "text": "Nothing"
+    },
+    {
+     "id": "d",
+     "text": "Avoid ceftriaxone; use cefepime"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Read every footnote.",
+   "why_not": {
+    "a": "Not relevant.",
+    "b": "Can fail.",
+    "c": "It changes the drug."
+   },
+   "level": "Core",
+   "drugs": [
+    "cefepime"
+   ],
+   "organisms": [
+    "enterobacter-cloacae"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-why",
+   "stem": "What is the main purpose of cascade reporting?",
+   "options": [
+    {
+     "id": "a",
+     "text": "To save lab costs"
+    },
+    {
+     "id": "b",
+     "text": "To encourage narrower prescribing"
+    },
+    {
+     "id": "c",
+     "text": "To hide information permanently"
+    },
+    {
+     "id": "d",
+     "text": "To reduce test accuracy"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Part of stewardship.",
+   "why_not": {
+    "a": "Not the purpose.",
+    "c": "Results are available on request.",
+    "d": "Not true."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

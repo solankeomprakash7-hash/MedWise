@@ -1,0 +1,186 @@
+{
+ "id": "quiz-syndrome-l06",
+ "module": "syndrome-playbooks",
+ "lesson": "l06-meningitis",
+ "questions": [
+  {
+   "id": "q1-time",
+   "stem": "In suspected bacterial meningitis, when should the first antibiotic dose be given?",
+   "options": [
+    {
+     "id": "a",
+     "text": "After the CT"
+    },
+    {
+     "id": "b",
+     "text": "Within an hour, without waiting for CT if it would delay"
+    },
+    {
+     "id": "c",
+     "text": "After the LP result"
+    },
+    {
+     "id": "d",
+     "text": "After blood culture results"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Take blood cultures first, then treat.",
+   "why_not": {
+    "a": "Delay raises mortality.",
+    "c": "Delay raises mortality.",
+    "d": "Far too late."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-listeria",
+   "stem": "Which patient needs ampicillin added to ceftriaxone?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A 25-year-old athlete"
+    },
+    {
+     "id": "b",
+     "text": "A 68-year-old"
+    },
+    {
+     "id": "c",
+     "text": "A 20-year-old student"
+    },
+    {
+     "id": "d",
+     "text": "A 30-year-old after a dental visit"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Over 50, pregnant or immunosuppressed: cover Listeria.",
+   "why_not": {
+    "a": "No Listeria risk.",
+    "c": "No Listeria risk.",
+    "d": "No Listeria risk."
+   },
+   "level": "Core",
+   "drugs": [
+    "ampicillin"
+   ],
+   "organisms": [
+    "listeria-monocytogenes"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-dexa",
+   "stem": "When should dexamethasone be given in suspected pneumococcal meningitis?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Before or with the first antibiotic dose"
+    },
+    {
+     "id": "b",
+     "text": "Only if the CSF is cloudy"
+    },
+    {
+     "id": "c",
+     "text": "After 24 hours"
+    },
+    {
+     "id": "d",
+     "text": "Never"
+    }
+   ],
+   "answer": "a",
+   "explanation": "It reduces death and deafness.",
+   "why_not": {
+    "b": "Do not wait.",
+    "c": "Too late to help.",
+    "d": "It has proven benefit."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-neuro",
+   "stem": "Meningitis after neurosurgery is best covered empirically with:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Doxycycline"
+    },
+    {
+     "id": "b",
+     "text": "Benzylpenicillin"
+    },
+    {
+     "id": "c",
+     "text": "Meropenem plus vancomycin"
+    },
+    {
+     "id": "d",
+     "text": "Ceftriaxone alone"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Hospital Gram-negatives and staphylococci.",
+   "why_not": {
+    "a": "Not appropriate.",
+    "b": "Too narrow.",
+    "d": "Misses Pseudomonas and MRSA."
+   },
+   "level": "Core",
+   "drugs": [
+    "meropenem",
+    "vancomycin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-tbm",
+   "stem": "Weeks of headache, cranial nerve palsy and lymphocytic CSF with low glucose suggest:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Meningococcal meningitis"
+    },
+    {
+     "id": "b",
+     "text": "Viral meningitis"
+    },
+    {
+     "id": "c",
+     "text": "Tuberculous meningitis"
+    },
+    {
+     "id": "d",
+     "text": "Migraine"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Common in India.",
+   "why_not": {
+    "a": "Acute, with neutrophils.",
+    "b": "Glucose is usually normal.",
+    "d": "Not a cause of these CSF findings."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "mycobacterium-tuberculosis"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

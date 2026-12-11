@@ -1,0 +1,186 @@
+{
+ "id": "quiz-tropical-l02",
+ "module": "tropical-and-indian-infections",
+ "lesson": "l02-scrub-typhus",
+ "questions": [
+  {
+   "id": "q1-vector",
+   "stem": "Scrub typhus is spread by:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Mosquitoes"
+    },
+    {
+     "id": "b",
+     "text": "Rat fleas"
+    },
+    {
+     "id": "c",
+     "text": "Larval mites (chiggers)"
+    },
+    {
+     "id": "d",
+     "text": "Ticks only"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Found in scrub and farmland.",
+   "why_not": {
+    "a": "Malaria and dengue.",
+    "b": "Murine typhus.",
+    "d": "Spotted fever group."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "orientia-tsutsugamushi"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-rx",
+   "stem": "What is the standard treatment for uncomplicated scrub typhus?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ciprofloxacin for 5 days"
+    },
+    {
+     "id": "b",
+     "text": "Amikacin"
+    },
+    {
+     "id": "c",
+     "text": "Ceftriaxone for 10 days"
+    },
+    {
+     "id": "d",
+     "text": "Doxycycline 100 mg twice daily for 7 days"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Azithromycin in pregnancy.",
+   "why_not": {
+    "a": "Not reliable.",
+    "b": "Not active.",
+    "c": "Not active."
+   },
+   "level": "Core",
+   "drugs": [
+    "doxycycline"
+   ],
+   "organisms": [
+    "orientia-tsutsugamushi"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-intrest",
+   "stem": "What did the INTREST trial show for severe scrub typhus?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Antibiotics made no difference"
+    },
+    {
+     "id": "b",
+     "text": "Doxycycline alone was best"
+    },
+    {
+     "id": "c",
+     "text": "IV doxycycline plus IV azithromycin was better than either alone"
+    },
+    {
+     "id": "d",
+     "text": "Azithromycin alone was best"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Combination IV therapy is now advised for severe disease.",
+   "why_not": {
+    "a": "Not true.",
+    "b": "Not shown.",
+    "d": "Not shown."
+   },
+   "level": "Core",
+   "drugs": [
+    "doxycycline",
+    "azithromycin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-test",
+   "stem": "What is the most commonly used diagnostic test?",
+   "options": [
+    {
+     "id": "a",
+     "text": "IgM ELISA"
+    },
+    {
+     "id": "b",
+     "text": "Weil–Felix"
+    },
+    {
+     "id": "c",
+     "text": "Blood culture"
+    },
+    {
+     "id": "d",
+     "text": "Widal"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Best after day 5; PCR is useful early.",
+   "why_not": {
+    "b": "Poor sensitivity and specificity.",
+    "c": "Orientia does not grow in routine culture.",
+    "d": "For typhoid."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-nonresp",
+   "stem": "Fever has not settled after 72 hours of doxycycline for presumed scrub typhus. What next?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Question the diagnosis and look for alternatives"
+    },
+    {
+     "id": "b",
+     "text": "Continue unchanged"
+    },
+    {
+     "id": "c",
+     "text": "Add ceftriaxone without review"
+    },
+    {
+     "id": "d",
+     "text": "Double the dose"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Most improve within 48 hours.",
+   "why_not": {
+    "b": "Reassess.",
+    "c": "Not without thought.",
+    "d": "Not helpful."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

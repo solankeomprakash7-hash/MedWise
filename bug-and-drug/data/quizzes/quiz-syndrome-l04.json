@@ -1,0 +1,186 @@
+{
+ "id": "quiz-syndrome-l04",
+ "module": "syndrome-playbooks",
+ "lesson": "l04-intra-abdominal-infection",
+ "questions": [
+  {
+   "id": "q1-source",
+   "stem": "What is the most important treatment of an intra-abdominal abscess?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A long antibiotic course"
+    },
+    {
+     "id": "b",
+     "text": "Drainage"
+    },
+    {
+     "id": "c",
+     "text": "Meropenem"
+    },
+    {
+     "id": "d",
+     "text": "Adding fluconazole"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Antibiotics support source control.",
+   "why_not": {
+    "a": "Does not replace drainage.",
+    "c": "Cannot sterilise undrained pus.",
+    "d": "Not routine."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-mild",
+   "stem": "Which regimen suits a perforated appendix in a healthy adult?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Vancomycin alone"
+    },
+    {
+     "id": "b",
+     "text": "Ceftriaxone plus metronidazole"
+    },
+    {
+     "id": "c",
+     "text": "Meropenem plus vancomycin"
+    },
+    {
+     "id": "d",
+     "text": "Colistin"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Covers Enterobacterales and anaerobes.",
+   "why_not": {
+    "a": "Misses Gram-negatives and anaerobes.",
+    "c": "Too broad.",
+    "d": "Toxic and unnecessary."
+   },
+   "level": "Core",
+   "drugs": [
+    "ceftriaxone",
+    "metronidazole"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-stopit",
+   "stem": "After adequate source control, how long are antibiotics usually needed?",
+   "options": [
+    {
+     "id": "a",
+     "text": "21 days"
+    },
+    {
+     "id": "b",
+     "text": "Until the drain is removed"
+    },
+    {
+     "id": "c",
+     "text": "About 4 days"
+    },
+    {
+     "id": "d",
+     "text": "14 days"
+    }
+   ],
+   "answer": "c",
+   "explanation": "The STOP-IT trial.",
+   "why_not": {
+    "a": "Longer than needed.",
+    "b": "The drain is not an indication.",
+    "d": "Longer than needed."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-amoebic",
+   "stem": "A young man has a single large liver abscess and positive amoebic serology. What is the treatment?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ceftriaxone alone"
+    },
+    {
+     "id": "b",
+     "text": "Meropenem"
+    },
+    {
+     "id": "c",
+     "text": "Surgical drainage in all cases"
+    },
+    {
+     "id": "d",
+     "text": "Metronidazole, then a luminal agent"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Most do not need drainage.",
+   "why_not": {
+    "a": "Does not treat amoebae.",
+    "b": "Does not treat amoebae.",
+    "c": "Most need no drainage."
+   },
+   "level": "Core",
+   "drugs": [
+    "metronidazole"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-hosp",
+   "stem": "An anastomotic leak on day 7 in an ESBL-colonised patient. Which empirical choice is most appropriate?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ceftriaxone plus metronidazole"
+    },
+    {
+     "id": "b",
+     "text": "Cefixime"
+    },
+    {
+     "id": "c",
+     "text": "Amoxicillin-clavulanate"
+    },
+    {
+     "id": "d",
+     "text": "A carbapenem"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Hospital-acquired with ESBL risk.",
+   "why_not": {
+    "a": "ESBL destroys ceftriaxone.",
+    "b": "Unreliable.",
+    "c": "Unreliable."
+   },
+   "level": "Core",
+   "drugs": [
+    "meropenem"
+   ],
+   "organisms": [
+    "esbl-e-coli"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

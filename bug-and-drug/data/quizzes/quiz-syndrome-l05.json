@@ -1,0 +1,183 @@
+{
+ "id": "quiz-syndrome-l05",
+ "module": "syndrome-playbooks",
+ "lesson": "l05-skin-and-soft-tissue",
+ "questions": [
+  {
+   "id": "q1-cell",
+   "stem": "What is the usual cause of non-purulent cellulitis?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Streptococci"
+    },
+    {
+     "id": "b",
+     "text": "Anaerobes"
+    },
+    {
+     "id": "c",
+     "text": "Pseudomonas"
+    },
+    {
+     "id": "d",
+     "text": "MRSA"
+    }
+   ],
+   "answer": "a",
+   "explanation": "A β-lactam is enough.",
+   "why_not": {
+    "b": "Unusual.",
+    "c": "Unusual.",
+    "d": "Purulent infections suggest S. aureus."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "streptococcus-pyogenes"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-abscess",
+   "stem": "What is the main treatment of a simple skin abscess?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Oral ciprofloxacin"
+    },
+    {
+     "id": "b",
+     "text": "IV vancomycin"
+    },
+    {
+     "id": "c",
+     "text": "Topical antibiotics"
+    },
+    {
+     "id": "d",
+     "text": "Incision and drainage"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Antibiotics are added for extensive disease or systemic signs.",
+   "why_not": {
+    "a": "Not appropriate.",
+    "b": "Not needed.",
+    "c": "Not effective."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-nec",
+   "stem": "Which sign most strongly suggests necrotising fasciitis?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A small pustule"
+    },
+    {
+     "id": "b",
+     "text": "Itch"
+    },
+    {
+     "id": "c",
+     "text": "Pain out of proportion to the skin findings"
+    },
+    {
+     "id": "d",
+     "text": "A well-defined red edge"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Plus rapid spread, bullae, crepitus and shock.",
+   "why_not": {
+    "a": "Not specific.",
+    "b": "Not specific.",
+    "d": "Typical of cellulitis or erysipelas."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-necrx",
+   "stem": "What is the empirical antibiotic regimen with surgery for necrotising fasciitis?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Doxycycline alone"
+    },
+    {
+     "id": "b",
+     "text": "Nitrofurantoin"
+    },
+    {
+     "id": "c",
+     "text": "Piperacillin-tazobactam plus clindamycin plus vancomycin"
+    },
+    {
+     "id": "d",
+     "text": "Cefalexin alone"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Broad cover, toxin suppression and MRSA cover.",
+   "why_not": {
+    "a": "Too narrow.",
+    "b": "Not a systemic drug.",
+    "d": "Too narrow."
+   },
+   "level": "Core",
+   "drugs": [
+    "piperacillin-tazobactam",
+    "clindamycin",
+    "vancomycin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-dur",
+   "stem": "How long is treatment for most uncomplicated cellulitis?",
+   "options": [
+    {
+     "id": "a",
+     "text": "1 day"
+    },
+    {
+     "id": "b",
+     "text": "21 days"
+    },
+    {
+     "id": "c",
+     "text": "5–6 days"
+    },
+    {
+     "id": "d",
+     "text": "14 days"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Redness can persist after the infection is controlled.",
+   "why_not": {
+    "a": "Too short.",
+    "b": "Longer than needed.",
+    "d": "Longer than needed."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

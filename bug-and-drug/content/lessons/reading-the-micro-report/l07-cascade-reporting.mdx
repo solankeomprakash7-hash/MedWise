@@ -1,0 +1,34 @@
+---
+title: Cascade reporting
+hook: "The report for an E. coli urine culture lists only five drugs, all of them narrow. The resident phones the lab: 'Where is meropenem?' The answer: 'You do not need it, so we did not show it.'"
+minutes: 8
+takeaways:
+  - "Cascade (selective) reporting shows narrow drugs first and reveals broader drugs only when the narrow ones are resistant."
+  - "It nudges prescribers toward narrower treatment without removing information; the lab can release suppressed results on request."
+  - "Reports may also show comments such as 'ESBL producer' or 'inducible AmpC' that change the choice."
+  - "Read every footnote: they often carry the most important information."
+---
+
+## How it works
+
+The lab tests a full panel but reports in tiers:
+
+1. **First tier**: narrow, Access-group drugs (for *E. coli* in urine: nitrofurantoin, co-trimoxazole, amoxicillin, cefalexin).
+2. **Second tier**: shown only if the first tier is resistant (ceftriaxone, ciprofloxacin, amikacin).
+3. **Third tier**: carbapenems and newer agents, shown only when needed, sometimes after discussion.
+
+<MiniSpectrum drugs="nitrofurantoin, co-trimoxazole, cefalexin, ceftriaxone, amikacin, meropenem" orgs="escherichia-coli, esbl-e-coli, cre-ndm" />
+
+The matrix above shows why: as resistance climbs from susceptible *E. coli* to ESBL to CRE, the report reaches further down the list.
+
+<Sorter prompt="Read the report" bins="Narrow treatment is appropriate | Broader drugs needed" items="E. coli urine, susceptible to nitrofurantoin and co-trimoxazole; patient has cystitis = 0 :: Use nitrofurantoin. ; Klebsiella blood, 'ESBL producer', susceptible to amikacin and meropenem = 1 :: Carbapenem for bacteraemia. ; E. coli blood, susceptible to ceftriaxone, patient improving = 0 :: Ceftriaxone, then an oral step-down. ; Enterobacter cloacae, comment 'inducible AmpC', ceftriaxone S = 1 :: Use cefepime instead of ceftriaxone." />
+
+<IndiaNote>
+Cascade reporting is part of the ICMR antimicrobial stewardship guidance, but many Indian labs still report every drug tested. If yours reports long lists, read the narrowest active drugs first and resist the reflex of picking the broadest S.
+</IndiaNote>
+
+<WardNote>
+When a report hides a drug, the lab is not withholding care; it is giving advice. If you truly need a suppressed result, ring and ask. Most of the time, you will find you did not.
+</WardNote>
+
+<SourceLine ids="ncdc-icmr-2025, icmr-amrsn, who-aware-2023" />

@@ -20,56 +20,63 @@
       "title": "Sending the right sample",
       "subtitle": "Garbage in, garbage out",
       "minutes": 10,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-micro-l01"
     },
     {
       "slug": "l02-infection-colonisation-or-contamination",
       "title": "Infection, colonisation or contamination?",
       "subtitle": "Three answers to one positive culture",
       "minutes": 12,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-micro-l02"
     },
     {
       "slug": "l03-blood-cultures",
       "title": "Blood cultures",
       "subtitle": "Volume, sets and time to positivity",
       "minutes": 10,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-micro-l03"
     },
     {
       "slug": "l04-mic-and-breakpoints",
       "title": "MIC and breakpoints",
       "subtitle": "What the numbers mean",
       "minutes": 12,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-micro-l04"
     },
     {
       "slug": "l05-s-i-and-r",
       "title": "S, I and R",
       "subtitle": "Including \"susceptible, increased exposure\"",
       "minutes": 10,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-micro-l05"
     },
     {
       "slug": "l06-reading-an-antibiogram",
       "title": "Reading an antibiogram",
       "subtitle": "Your hospital in one table",
       "minutes": 12,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-micro-l06"
     },
     {
       "slug": "l07-cascade-reporting",
       "title": "Cascade reporting",
       "subtitle": "What the lab hides from you, and why",
       "minutes": 8,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-micro-l07"
     }
   ]
 }

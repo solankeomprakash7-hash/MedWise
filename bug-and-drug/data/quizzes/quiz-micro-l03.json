@@ -1,0 +1,182 @@
+{
+ "id": "quiz-micro-l03",
+ "module": "reading-the-micro-report",
+ "lesson": "l03-blood-cultures",
+ "questions": [
+  {
+   "id": "q1-vol",
+   "stem": "What is the single biggest factor in blood culture yield?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The time of day"
+    },
+    {
+     "id": "b",
+     "text": "Patient temperature"
+    },
+    {
+     "id": "c",
+     "text": "The brand of bottle"
+    },
+    {
+     "id": "d",
+     "text": "The volume of blood"
+    }
+   ],
+   "answer": "d",
+   "explanation": "8–10 mL per bottle in adults.",
+   "why_not": {
+    "a": "Not significant.",
+    "b": "Fever is not required.",
+    "c": "Minor."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-sets",
+   "stem": "How many sets should be taken in a typical adult with suspected sepsis?",
+   "options": [
+    {
+     "id": "a",
+     "text": "One bottle"
+    },
+    {
+     "id": "b",
+     "text": "Five sets"
+    },
+    {
+     "id": "c",
+     "text": "One set"
+    },
+    {
+     "id": "d",
+     "text": "Two sets from separate sites"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Three for suspected endocarditis.",
+   "why_not": {
+    "a": "Too few.",
+    "b": "Unnecessary.",
+    "c": "Too few."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-dtp",
+   "stem": "A line set turns positive 3 hours before the peripheral set. This suggests:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Endocarditis"
+    },
+    {
+     "id": "b",
+     "text": "Contamination of the peripheral set"
+    },
+    {
+     "id": "c",
+     "text": "The line is the source"
+    },
+    {
+     "id": "d",
+     "text": "Nothing"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Differential time to positivity of 2 hours or more.",
+   "why_not": {
+    "a": "Not implied.",
+    "b": "Not implied.",
+    "d": "It is a useful clue."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-repeat",
+   "stem": "In which infection are repeat blood cultures essential to prove clearance?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Community pneumonia"
+    },
+    {
+     "id": "b",
+     "text": "S. aureus bacteraemia"
+    },
+    {
+     "id": "c",
+     "text": "E. coli cystitis"
+    },
+    {
+     "id": "d",
+     "text": "Cellulitis"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Also Candida bacteraemia and endocarditis.",
+   "why_not": {
+    "a": "Not routinely.",
+    "c": "Blood cultures not needed.",
+    "d": "Usually not needed."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "mssa",
+    "mrsa"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-ttp",
+   "stem": "A CoNS that flags only after 3 days in one set is more likely:",
+   "options": [
+    {
+     "id": "a",
+     "text": "A contaminant"
+    },
+    {
+     "id": "b",
+     "text": "Line infection"
+    },
+    {
+     "id": "c",
+     "text": "Endocarditis"
+    },
+    {
+     "id": "d",
+     "text": "MRSA"
+    }
+   ],
+   "answer": "a",
+   "explanation": "True bacteraemias usually flag earlier.",
+   "why_not": {
+    "b": "Needs more evidence.",
+    "c": "Unlikely.",
+    "d": "CoNS is not S. aureus."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "coagulase-negative-staphylococci"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

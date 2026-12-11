@@ -1,0 +1,185 @@
+{
+ "id": "quiz-syndrome-l02",
+ "module": "syndrome-playbooks",
+ "lesson": "l02-hap-and-vap",
+ "questions": [
+  {
+   "id": "q1-def",
+   "stem": "What defines ventilator-associated pneumonia?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Pneumonia on admission"
+    },
+    {
+     "id": "b",
+     "text": "Any positive tracheal aspirate"
+    },
+    {
+     "id": "c",
+     "text": "Pneumonia 48 hours or more after intubation"
+    },
+    {
+     "id": "d",
+     "text": "Fever in any ventilated patient"
+    }
+   ],
+   "answer": "c",
+   "explanation": "It also needs a new infiltrate and clinical signs.",
+   "why_not": {
+    "a": "That is CAP.",
+    "b": "Often colonisation.",
+    "d": "Many causes of fever."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-col",
+   "stem": "Acinetobacter grows from a routine tracheal aspirate in an improving ventilated patient with no new infiltrate. What is best?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Do not treat"
+    },
+    {
+     "id": "b",
+     "text": "Start colistin"
+    },
+    {
+     "id": "c",
+     "text": "Start meropenem"
+    },
+    {
+     "id": "d",
+     "text": "Start tigecycline"
+    }
+   ],
+   "answer": "a",
+   "explanation": "This is colonisation.",
+   "why_not": {
+    "b": "Kidney injury without benefit.",
+    "c": "Not indicated.",
+    "d": "Not indicated."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "acinetobacter-baumannii"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-mrsa-swab",
+   "stem": "Which result helps stop empirical MRSA cover in VAP?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A low procalcitonin only"
+    },
+    {
+     "id": "b",
+     "text": "A negative MRSA nasal swab"
+    },
+    {
+     "id": "c",
+     "text": "A normal CRP"
+    },
+    {
+     "id": "d",
+     "text": "A negative urine culture"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Its negative predictive value for MRSA pneumonia is high.",
+   "why_not": {
+    "a": "Not specific to MRSA.",
+    "c": "Not specific.",
+    "d": "Not relevant."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "mrsa"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-dur",
+   "stem": "How long is treatment for most HAP and VAP with a good response?",
+   "options": [
+    {
+     "id": "a",
+     "text": "3 days"
+    },
+    {
+     "id": "b",
+     "text": "21 days"
+    },
+    {
+     "id": "c",
+     "text": "7 days"
+    },
+    {
+     "id": "d",
+     "text": "14 days"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Including Pseudomonas in most guidance.",
+   "why_not": {
+    "a": "Too short for most.",
+    "b": "Longer than needed.",
+    "d": "Longer than needed."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-deesc",
+   "stem": "On day 3 of meropenem plus vancomycin, VAP culture grows pip-taz-susceptible Pseudomonas and the MRSA swab is negative. What next?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Add amikacin"
+    },
+    {
+     "id": "b",
+     "text": "Switch to piperacillin-tazobactam alone"
+    },
+    {
+     "id": "c",
+     "text": "Continue both"
+    },
+    {
+     "id": "d",
+     "text": "Add colistin"
+    }
+   ],
+   "answer": "b",
+   "explanation": "De-escalate to one active drug.",
+   "why_not": {
+    "a": "Not needed.",
+    "c": "Unnecessary breadth.",
+    "d": "Not needed."
+   },
+   "level": "Core",
+   "drugs": [
+    "piperacillin-tazobactam"
+   ],
+   "organisms": [
+    "pseudomonas-aeruginosa"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+---
+title: MIC and breakpoints
+hook: "Two drugs on a report: ciprofloxacin MIC 0.5, meropenem MIC 0.25. A colleague says meropenem is 'stronger' because its number is lower. That comparison is wrong."
+minutes: 12
+takeaways:
+  - "The MIC is the lowest drug concentration that stops visible growth in the lab."
+  - "A breakpoint is the MIC cut-off that separates susceptible from resistant for a particular drug and organism; it reflects achievable drug levels and clinical outcomes."
+  - "Compare an MIC only with its own breakpoint, never with another drug's MIC."
+  - "Breakpoints differ between EUCAST and CLSI; know which your lab uses."
+---
+
+## What an MIC is
+
+The lab places the organism in a series of doubling drug concentrations (0.25, 0.5, 1, 2, 4 … mg/L). The **minimum inhibitory concentration** is the lowest one with no visible growth. It measures the bug's susceptibility to that drug in a test tube.
+
+## What a breakpoint is
+
+A breakpoint answers: "At this MIC, will the usual dose of this drug, reaching the usual levels in the body, cure most infections?" It is set by committees (**EUCAST** in Europe and much of the world, **CLSI** in the USA and many Indian labs) from pharmacology, wild-type MIC distributions and clinical outcome data.
+
+<RevealGrid>
+  <RevealCard front="Why not compare MICs between drugs?" back="Each drug reaches different levels in the body. Ciprofloxacin at 0.5 mg/L may be near its breakpoint; meropenem at 0.25 is far below its breakpoint. Distance from the breakpoint matters, not the raw number." />
+  <RevealCard front="Why do breakpoints change?" back="New data on dosing and outcomes. The Enterobacterales breakpoints for cephalosporins and carbapenems were lowered around 2010 to detect resistance mechanisms better." />
+  <RevealCard front="Site matters" back="Some drugs have different breakpoints for urinary infection or meningitis, because levels differ at those sites." />
+</RevealGrid>
+
+<Sorter prompt="Interpret the MIC" bins="Likely to work | Unlikely to work | Cannot say without the breakpoint" items="Meropenem MIC 0.25 for E. coli; breakpoint susceptible at 2 or less = 0 :: Far below the breakpoint. ; Ceftriaxone MIC 32 for Klebsiella; breakpoint susceptible at 1 or less = 1 :: Well above the breakpoint. ; Drug X MIC 1 with no breakpoint given = 2 :: An MIC alone has no meaning. ; Vancomycin MIC 1 for MRSA; susceptible at 2 or less = 0 :: Susceptible, though outcomes can be worse at the upper end. ; Ciprofloxacin MIC 0.5 versus meropenem MIC 0.25: which is better? = 2 :: Each must be compared with its own breakpoint." />
+
+<IndiaNote>
+Most Indian labs use CLSI breakpoints, though some follow EUCAST. Automated systems may report MICs only within a narrow range, such as "16 or more". Ask your microbiologist which standard and which version is used.
+</IndiaNote>
+
+<WardNote>
+"Lowest MIC wins" is one of the commonest misunderstandings I see in residents. Read S, I or R first, then ask the microbiologist if an MIC near the breakpoint should change the dose.
+</WardNote>
+
+<SourceLine ids="harrison-22, eucast-expected, sanford" />

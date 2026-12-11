@@ -1,0 +1,181 @@
+{
+ "id": "quiz-syndrome-l03",
+ "module": "syndrome-playbooks",
+ "lesson": "l03-the-uti-spectrum",
+ "questions": [
+  {
+   "id": "q1-asb",
+   "stem": "In which patient should asymptomatic bacteriuria be treated?",
+   "options": [
+    {
+     "id": "a",
+     "text": "An elderly woman in a nursing home"
+    },
+    {
+     "id": "b",
+     "text": "A diabetic woman"
+    },
+    {
+     "id": "c",
+     "text": "A catheterised man"
+    },
+    {
+     "id": "d",
+     "text": "A pregnant woman"
+    }
+   ],
+   "answer": "d",
+   "explanation": "And before urological procedures that break the mucosa.",
+   "why_not": {
+    "a": "Do not treat.",
+    "b": "Do not treat.",
+    "c": "Do not treat."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "idsa-uti-asb-2019",
+   "reviewed": false
+  },
+  {
+   "id": "q2-cyst",
+   "stem": "What is first-line for uncomplicated cystitis?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ciprofloxacin for 7 days"
+    },
+    {
+     "id": "b",
+     "text": "Nitrofurantoin for 5 days"
+    },
+    {
+     "id": "c",
+     "text": "Meropenem"
+    },
+    {
+     "id": "d",
+     "text": "Ceftriaxone"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Fosfomycin 3 g once is an alternative.",
+   "why_not": {
+    "a": "Avoid fluoroquinolones for cystitis.",
+    "c": "Far too broad.",
+    "d": "IV and unnecessary."
+   },
+   "level": "Core",
+   "drugs": [
+    "nitrofurantoin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-obstr",
+   "stem": "A patient with pyelonephritis is still febrile on day 3 of an appropriate drug. What is the key next step?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Add fluconazole"
+    },
+    {
+     "id": "b",
+     "text": "Escalate to meropenem"
+    },
+    {
+     "id": "c",
+     "text": "Add vancomycin"
+    },
+    {
+     "id": "d",
+     "text": "Image the kidneys for obstruction or abscess"
+    }
+   ],
+   "answer": "d",
+   "explanation": "An obstructed kidney needs drainage.",
+   "why_not": {
+    "a": "Not indicated.",
+    "b": "Imaging first.",
+    "c": "Not indicated."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-cath",
+   "stem": "A catheterised patient has cloudy, smelly urine and no fever. What should you do?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Start nitrofurantoin"
+    },
+    {
+     "id": "b",
+     "text": "Send blood cultures and start ceftriaxone"
+    },
+    {
+     "id": "c",
+     "text": "Start ciprofloxacin"
+    },
+    {
+     "id": "d",
+     "text": "No antibiotics"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Cloudiness and smell are not infection.",
+   "why_not": {
+    "a": "Not indicated.",
+    "b": "Not indicated.",
+    "c": "Not indicated."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "idsa-uti-asb-2019",
+   "reviewed": false
+  },
+  {
+   "id": "q5-pyelo",
+   "stem": "Why is nitrofurantoin not used for pyelonephritis?",
+   "options": [
+    {
+     "id": "a",
+     "text": "E. coli is always resistant"
+    },
+    {
+     "id": "b",
+     "text": "It does not reach kidney tissue or blood"
+    },
+    {
+     "id": "c",
+     "text": "It is IV only"
+    },
+    {
+     "id": "d",
+     "text": "It is too toxic"
+    }
+   ],
+   "answer": "b",
+   "explanation": "It is a bladder drug.",
+   "why_not": {
+    "a": "Most E. coli are susceptible.",
+    "c": "It is oral.",
+    "d": "Not the reason."
+   },
+   "level": "Core",
+   "drugs": [
+    "nitrofurantoin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

@@ -1,0 +1,177 @@
+{
+ "id": "quiz-micro-l04",
+ "module": "reading-the-micro-report",
+ "lesson": "l04-mic-and-breakpoints",
+ "questions": [
+  {
+   "id": "q1-def",
+   "stem": "What is the MIC?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The minimum dose given"
+    },
+    {
+     "id": "b",
+     "text": "The blood level of the drug"
+    },
+    {
+     "id": "c",
+     "text": "The highest safe dose"
+    },
+    {
+     "id": "d",
+     "text": "The lowest drug concentration that stops visible growth"
+    }
+   ],
+   "answer": "d",
+   "explanation": "A lab measure of susceptibility.",
+   "why_not": {
+    "a": "Not a lab measure.",
+    "b": "A pharmacokinetic value.",
+    "c": "A dosing concept."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-compare",
+   "stem": "Can you compare the MIC of ciprofloxacin with the MIC of meropenem to pick the better drug?",
+   "options": [
+    {
+     "id": "a",
+     "text": "No; compare each with its own breakpoint"
+    },
+    {
+     "id": "b",
+     "text": "Yes; higher always wins"
+    },
+    {
+     "id": "c",
+     "text": "Only for Gram-positives"
+    },
+    {
+     "id": "d",
+     "text": "Yes; lower always wins"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Each drug reaches different levels.",
+   "why_not": {
+    "b": "Wrong.",
+    "c": "Applies to all.",
+    "d": "A common mistake."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-bp",
+   "stem": "A breakpoint is based on:",
+   "options": [
+    {
+     "id": "a",
+     "text": "The price of the drug"
+    },
+    {
+     "id": "b",
+     "text": "The lab machine"
+    },
+    {
+     "id": "c",
+     "text": "Drug levels, MIC distributions and clinical outcomes"
+    },
+    {
+     "id": "d",
+     "text": "The patient weight only"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Set by EUCAST or CLSI.",
+   "why_not": {
+    "a": "Not relevant.",
+    "b": "Not relevant.",
+    "d": "Not alone."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-site",
+   "stem": "Why do some drugs have separate urinary breakpoints?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Urine dilutes the drug"
+    },
+    {
+     "id": "b",
+     "text": "Labs prefer it"
+    },
+    {
+     "id": "c",
+     "text": "Urine kills bacteria"
+    },
+    {
+     "id": "d",
+     "text": "They reach much higher levels in urine"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Nitrofurantoin and fosfomycin are examples.",
+   "why_not": {
+    "a": "The opposite for renally cleared drugs.",
+    "b": "Not the reason.",
+    "c": "Not the reason."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-body",
+   "stem": "Which bodies set breakpoints used in Indian laboratories?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Each doctor"
+    },
+    {
+     "id": "b",
+     "text": "WHO only"
+    },
+    {
+     "id": "c",
+     "text": "CLSI and EUCAST"
+    },
+    {
+     "id": "d",
+     "text": "The drug company"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Most Indian labs use CLSI.",
+   "why_not": {
+    "a": "Not individual.",
+    "b": "WHO does not set breakpoints.",
+    "d": "Not their role."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

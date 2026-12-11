@@ -1,0 +1,188 @@
+{
+ "id": "quiz-syndrome-l01",
+ "module": "syndrome-playbooks",
+ "lesson": "l01-community-acquired-pneumonia",
+ "questions": [
+  {
+   "id": "q1-ward",
+   "stem": "A 70-year-old with CAP and CURB-65 of 3 is admitted to the ward. What is the best empirical regimen?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ciprofloxacin alone"
+    },
+    {
+     "id": "b",
+     "text": "Ceftriaxone plus azithromycin"
+    },
+    {
+     "id": "c",
+     "text": "Meropenem plus vancomycin"
+    },
+    {
+     "id": "d",
+     "text": "Amoxicillin alone"
+    }
+   ],
+   "answer": "b",
+   "explanation": "A β-lactam plus atypical cover for admitted patients.",
+   "why_not": {
+    "a": "Weak against pneumococcus.",
+    "c": "Far broader than needed without specific risks.",
+    "d": "Not enough for a severe case."
+   },
+   "level": "Core",
+   "drugs": [
+    "ceftriaxone",
+    "azithromycin"
+   ],
+   "organisms": [],
+   "source": "ncdc-icmr-2025",
+   "reviewed": false
+  },
+  {
+   "id": "q2-out",
+   "stem": "What is a first-line oral drug for a healthy outpatient with CAP?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Linezolid"
+    },
+    {
+     "id": "b",
+     "text": "Cefixime"
+    },
+    {
+     "id": "c",
+     "text": "Moxifloxacin"
+    },
+    {
+     "id": "d",
+     "text": "Amoxicillin"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Doxycycline is an alternative.",
+   "why_not": {
+    "a": "Not a CAP drug.",
+    "b": "Weak against pneumococcus at oral doses.",
+    "c": "Reserved for allergy; check for TB first."
+   },
+   "level": "Core",
+   "drugs": [
+    "amoxicillin"
+   ],
+   "organisms": [
+    "streptococcus-pneumoniae"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-dur",
+   "stem": "How long should most patients with CAP who are stable for 48 hours be treated?",
+   "options": [
+    {
+     "id": "a",
+     "text": "21 days"
+    },
+    {
+     "id": "b",
+     "text": "14 days"
+    },
+    {
+     "id": "c",
+     "text": "5 days"
+    },
+    {
+     "id": "d",
+     "text": "10 days"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Longer courses add harm without benefit.",
+   "why_not": {
+    "a": "Longer than needed.",
+    "b": "Longer than needed.",
+    "d": "Longer than needed."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-mrsa",
+   "stem": "When should MRSA cover be added in CAP?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Necrotising pneumonia after influenza or known MRSA colonisation in severe CAP"
+    },
+    {
+     "id": "b",
+     "text": "Never"
+    },
+    {
+     "id": "c",
+     "text": "For all diabetics"
+    },
+    {
+     "id": "d",
+     "text": "For every ICU admission"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Add it for specific risks and stop when cultures are negative.",
+   "why_not": {
+    "b": "There are clear indications.",
+    "c": "Diabetes alone is not a reason.",
+    "d": "Not routinely."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "mrsa"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-india",
+   "stem": "A diabetic rice farmer has pneumonia with a cavity and a splenic abscess after the monsoon. Which diagnosis must be considered?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Pneumococcal pneumonia only"
+    },
+    {
+     "id": "b",
+     "text": "Viral pneumonia"
+    },
+    {
+     "id": "c",
+     "text": "Mycoplasma pneumonia"
+    },
+    {
+     "id": "d",
+     "text": "Melioidosis"
+    }
+   ],
+   "answer": "d",
+   "explanation": "It needs ceftazidime or meropenem.",
+   "why_not": {
+    "a": "Does not explain the splenic abscess.",
+    "b": "Does not fit.",
+    "c": "Does not cause splenic abscesses."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "burkholderia-pseudomallei"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

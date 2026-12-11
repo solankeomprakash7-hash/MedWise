@@ -1,0 +1,187 @@
+{
+ "id": "quiz-syndrome-l07",
+ "module": "syndrome-playbooks",
+ "lesson": "l07-endocarditis",
+ "questions": [
+  {
+   "id": "q1-cult",
+   "stem": "Before starting antibiotics in suspected endocarditis in a stable patient, you should take:",
+   "options": [
+    {
+     "id": "a",
+     "text": "A urine culture"
+    },
+    {
+     "id": "b",
+     "text": "Three sets of blood cultures from separate sites"
+    },
+    {
+     "id": "c",
+     "text": "One set of blood cultures"
+    },
+    {
+     "id": "d",
+     "text": "A throat swab"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Prior antibiotics cause culture-negative endocarditis.",
+   "why_not": {
+    "a": "Not enough.",
+    "c": "Too few.",
+    "d": "Not relevant."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-faecalis",
+   "stem": "Which regimen treats E. faecalis endocarditis with less kidney injury?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ampicillin plus ceftriaxone"
+    },
+    {
+     "id": "b",
+     "text": "Vancomycin plus gentamicin"
+    },
+    {
+     "id": "c",
+     "text": "Ceftriaxone alone"
+    },
+    {
+     "id": "d",
+     "text": "Ampicillin plus gentamicin"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Double β-lactam synergy.",
+   "why_not": {
+    "b": "More nephrotoxic.",
+    "c": "Enterococci resist cephalosporins alone.",
+    "d": "Effective but more nephrotoxic."
+   },
+   "level": "Core",
+   "drugs": [
+    "ampicillin",
+    "ceftriaxone"
+   ],
+   "organisms": [
+    "enterococcus-faecalis"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-mssa",
+   "stem": "What is the treatment of MSSA native-valve endocarditis?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Linezolid for 2 weeks"
+    },
+    {
+     "id": "b",
+     "text": "Ceftriaxone for 2 weeks"
+    },
+    {
+     "id": "c",
+     "text": "Cloxacillin or cefazolin for 4–6 weeks"
+    },
+    {
+     "id": "d",
+     "text": "Vancomycin plus gentamicin"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Gentamicin is no longer recommended.",
+   "why_not": {
+    "a": "Too short.",
+    "b": "Not recommended.",
+    "d": "Inferior for MSSA."
+   },
+   "level": "Core",
+   "drugs": [
+    "cloxacillin",
+    "cefazolin"
+   ],
+   "organisms": [
+    "mssa"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-poet",
+   "stem": "What did the POET trial show?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Stable patients can switch to oral therapy after initial IV treatment"
+    },
+    {
+     "id": "b",
+     "text": "Gentamicin improves survival"
+    },
+    {
+     "id": "c",
+     "text": "Surgery is never needed"
+    },
+    {
+     "id": "d",
+     "text": "All patients need 6 weeks of IV therapy"
+    }
+   ],
+   "answer": "a",
+   "explanation": "In selected left-sided endocarditis.",
+   "why_not": {
+    "b": "Not shown.",
+    "c": "Not studied.",
+    "d": "Not all patients."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-surg",
+   "stem": "What is the commonest indication for surgery in endocarditis?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A murmur"
+    },
+    {
+     "id": "b",
+     "text": "Heart failure from valve damage"
+    },
+    {
+     "id": "c",
+     "text": "A positive blood culture"
+    },
+    {
+     "id": "d",
+     "text": "Fever on day 2"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Also uncontrolled infection and embolic risk.",
+   "why_not": {
+    "a": "Not alone.",
+    "c": "Not alone.",
+    "d": "Fever often takes days to settle."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

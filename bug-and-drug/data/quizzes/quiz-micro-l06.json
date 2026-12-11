@@ -1,0 +1,181 @@
+{
+ "id": "quiz-micro-l06",
+ "module": "reading-the-micro-report",
+ "lesson": "l06-reading-an-antibiogram",
+ "questions": [
+  {
+   "id": "q1-def",
+   "stem": "What does an antibiogram show?",
+   "options": [
+    {
+     "id": "a",
+     "text": "One patient's culture result"
+    },
+    {
+     "id": "b",
+     "text": "Drug doses"
+    },
+    {
+     "id": "c",
+     "text": "The percentage of isolates susceptible to each drug"
+    },
+    {
+     "id": "d",
+     "text": "Drug prices"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Usually over one year.",
+   "why_not": {
+    "a": "That is a culture report.",
+    "b": "Not included.",
+    "d": "Not included."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-use",
+   "stem": "What is an antibiogram mainly used for?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Choosing definitive therapy once cultures return"
+    },
+    {
+     "id": "b",
+     "text": "Dosing"
+    },
+    {
+     "id": "c",
+     "text": "Choosing empirical therapy"
+    },
+    {
+     "id": "d",
+     "text": "Diagnosing infection"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Definitive therapy follows the patient's own culture.",
+   "why_not": {
+    "a": "Use the culture.",
+    "b": "Not for dosing.",
+    "d": "Not diagnostic."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-pct",
+   "stem": "Ceftriaxone covers 35% of E. coli in your ward antibiogram. For urosepsis with shock, ceftriaxone is:",
+   "options": [
+    {
+     "id": "a",
+     "text": "The best choice"
+    },
+    {
+     "id": "b",
+     "text": "A good choice"
+    },
+    {
+     "id": "c",
+     "text": "A poor empirical choice"
+    },
+    {
+     "id": "d",
+     "text": "Irrelevant"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Aim for 80–90% or more in sick patients.",
+   "why_not": {
+    "a": "Likely to fail.",
+    "b": "Likely to fail.",
+    "d": "Very relevant."
+   },
+   "level": "Core",
+   "drugs": [
+    "ceftriaxone"
+   ],
+   "organisms": [
+    "escherichia-coli"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-first",
+   "stem": "Why do antibiograms count only the first isolate per patient?",
+   "options": [
+    {
+     "id": "a",
+     "text": "To save money"
+    },
+    {
+     "id": "b",
+     "text": "Because later isolates are contaminants"
+    },
+    {
+     "id": "c",
+     "text": "It is random"
+    },
+    {
+     "id": "d",
+     "text": "To avoid repeat isolates inflating resistance"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Repeat isolates from long-stay patients skew results.",
+   "why_not": {
+    "a": "Not the reason.",
+    "b": "Not the reason.",
+    "c": "It is a rule."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-strat",
+   "stem": "Why are separate ICU and ward antibiograms useful?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Resistance differs widely between units"
+    },
+    {
+     "id": "b",
+     "text": "They are identical"
+    },
+    {
+     "id": "c",
+     "text": "Labs require it"
+    },
+    {
+     "id": "d",
+     "text": "ICU drugs are different"
+    }
+   ],
+   "answer": "a",
+   "explanation": "ICU isolates are usually more resistant.",
+   "why_not": {
+    "b": "They differ.",
+    "c": "Not required.",
+    "d": "Not the reason."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

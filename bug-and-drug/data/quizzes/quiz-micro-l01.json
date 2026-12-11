@@ -1,0 +1,179 @@
+{
+ "id": "quiz-micro-l01",
+ "module": "reading-the-micro-report",
+ "lesson": "l01-sending-the-right-sample",
+ "questions": [
+  {
+   "id": "q1-ulcer",
+   "stem": "What is the best sample to diagnose infection in a deep diabetic foot ulcer?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Swab of the dressing"
+    },
+    {
+     "id": "b",
+     "text": "Deep tissue or bone biopsy"
+    },
+    {
+     "id": "c",
+     "text": "Surface swab"
+    },
+    {
+     "id": "d",
+     "text": "Urine culture"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Surface swabs grow colonisers.",
+   "why_not": {
+    "a": "Not a clinical sample.",
+    "c": "Grows colonisers.",
+    "d": "Not related."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-cath",
+   "stem": "Which sample should never be sent for culture?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A urinary catheter tip"
+    },
+    {
+     "id": "b",
+     "text": "CSF"
+    },
+    {
+     "id": "c",
+     "text": "Pleural fluid"
+    },
+    {
+     "id": "d",
+     "text": "Blood"
+    }
+   ],
+   "answer": "a",
+   "explanation": "It is always colonised.",
+   "why_not": {
+    "b": "Essential in meningitis.",
+    "c": "Useful for empyema.",
+    "d": "Essential in sepsis."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-anaer",
+   "stem": "How should pus be sent for anaerobic culture?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Aspirated into a syringe and sent quickly"
+    },
+    {
+     "id": "b",
+     "text": "On a dry swab next day"
+    },
+    {
+     "id": "c",
+     "text": "In formalin"
+    },
+    {
+     "id": "d",
+     "text": "Frozen"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Anaerobes die in air.",
+   "why_not": {
+    "b": "Anaerobes die.",
+    "c": "Formalin kills organisms.",
+    "d": "Not standard."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-melio",
+   "stem": "Why write \"?melioidosis\" on a culture request?",
+   "options": [
+    {
+     "id": "a",
+     "text": "To avoid repeat sampling"
+    },
+    {
+     "id": "b",
+     "text": "So the lab uses selective media and handles the isolate safely"
+    },
+    {
+     "id": "c",
+     "text": "To speed up the report"
+    },
+    {
+     "id": "d",
+     "text": "It changes nothing"
+    }
+   ],
+   "answer": "b",
+   "explanation": "The organism is often misidentified.",
+   "why_not": {
+    "a": "Not the reason.",
+    "c": "Not the main reason.",
+    "d": "It changes processing."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "burkholderia-pseudomallei"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-sputum",
+   "stem": "A sputum sample with many squamous epithelial cells means:",
+   "options": [
+    {
+     "id": "a",
+     "text": "A perfect sample"
+    },
+    {
+     "id": "b",
+     "text": "TB"
+    },
+    {
+     "id": "c",
+     "text": "Severe pneumonia"
+    },
+    {
+     "id": "d",
+     "text": "It is mostly saliva and unreliable"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Repeat the sample.",
+   "why_not": {
+    "a": "The opposite.",
+    "b": "Not indicated.",
+    "c": "Not indicated by cells."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

@@ -1,0 +1,181 @@
+{
+ "id": "quiz-micro-l02",
+ "module": "reading-the-micro-report",
+ "lesson": "l02-infection-colonisation-or-contamination",
+ "questions": [
+  {
+   "id": "q1-cons",
+   "stem": "CoNS grows in 1 of 4 blood bottles in a well patient without a line. This is most likely:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Contamination"
+    },
+    {
+     "id": "b",
+     "text": "Line infection"
+    },
+    {
+     "id": "c",
+     "text": "Endocarditis"
+    },
+    {
+     "id": "d",
+     "text": "MRSA bacteraemia"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Skin flora introduced during sampling.",
+   "why_not": {
+    "b": "No line.",
+    "c": "No evidence.",
+    "d": "CoNS is not S. aureus."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "coagulase-negative-staphylococci"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-sa",
+   "stem": "S. aureus in one of two blood culture bottles in a febrile patient is:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Colonisation"
+    },
+    {
+     "id": "b",
+     "text": "Always treated as real"
+    },
+    {
+     "id": "c",
+     "text": "Ignored if the patient is well"
+    },
+    {
+     "id": "d",
+     "text": "Usually a contaminant"
+    }
+   ],
+   "answer": "b",
+   "explanation": "S. aureus in blood is never a contaminant.",
+   "why_not": {
+    "a": "Blood is sterile.",
+    "c": "Never ignore it.",
+    "d": "Not for S. aureus."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "mssa"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-candida",
+   "stem": "Candida in the urine of a catheterised, afebrile patient is managed by:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Caspofungin"
+    },
+    {
+     "id": "b",
+     "text": "Changing the catheter without antifungals"
+    },
+    {
+     "id": "c",
+     "text": "Amphotericin B"
+    },
+    {
+     "id": "d",
+     "text": "Fluconazole"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Colonisation.",
+   "why_not": {
+    "a": "Not indicated.",
+    "c": "Not indicated.",
+    "d": "Not indicated."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-def",
+   "stem": "Which best defines colonisation?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Organisms resistant to antibiotics"
+    },
+    {
+     "id": "b",
+     "text": "Organisms introduced during sampling"
+    },
+    {
+     "id": "c",
+     "text": "Organisms causing tissue damage"
+    },
+    {
+     "id": "d",
+     "text": "Organisms living on a surface without causing harm"
+    }
+   ],
+   "answer": "d",
+   "explanation": "It may later cause infection but needs no treatment now.",
+   "why_not": {
+    "a": "Resistance is unrelated.",
+    "b": "That is contamination.",
+    "c": "That is infection."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-harm",
+   "stem": "Why does treating colonisation matter?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It is cheap and harmless"
+    },
+    {
+     "id": "b",
+     "text": "It always prevents infection"
+    },
+    {
+     "id": "c",
+     "text": "It selects resistance and causes harm without benefit"
+    },
+    {
+     "id": "d",
+     "text": "It shortens hospital stay"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Treat the patient, not the report.",
+   "why_not": {
+    "a": "Not true.",
+    "b": "Not shown.",
+    "d": "Not shown."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

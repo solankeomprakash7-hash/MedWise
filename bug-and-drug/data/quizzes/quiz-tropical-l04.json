@@ -1,0 +1,186 @@
+{
+ "id": "quiz-tropical-l04",
+ "module": "tropical-and-indian-infections",
+ "lesson": "l04-leptospirosis",
+ "questions": [
+  {
+   "id": "q1-sign",
+   "stem": "Which sign is typical of leptospirosis?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Conjunctival suffusion"
+    },
+    {
+     "id": "b",
+     "text": "Koplik spots"
+    },
+    {
+     "id": "c",
+     "text": "Eschar"
+    },
+    {
+     "id": "d",
+     "text": "Rose spots"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Red eyes without discharge.",
+   "why_not": {
+    "b": "Measles.",
+    "c": "Scrub typhus.",
+    "d": "Enteric fever."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "leptospira"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-severe",
+   "stem": "What is the treatment of severe leptospirosis?",
+   "options": [
+    {
+     "id": "a",
+     "text": "IV benzylpenicillin or ceftriaxone"
+    },
+    {
+     "id": "b",
+     "text": "Vancomycin"
+    },
+    {
+     "id": "c",
+     "text": "Oral doxycycline only"
+    },
+    {
+     "id": "d",
+     "text": "Colistin"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Plus organ support.",
+   "why_not": {
+    "b": "Not active.",
+    "c": "For mild disease.",
+    "d": "Not active."
+   },
+   "level": "Core",
+   "drugs": [
+    "benzylpenicillin",
+    "ceftriaxone"
+   ],
+   "organisms": [
+    "leptospira"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-proph",
+   "stem": "What prophylaxis is advised for flood rescue workers?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Amoxicillin daily"
+    },
+    {
+     "id": "b",
+     "text": "Doxycycline 200 mg weekly"
+    },
+    {
+     "id": "c",
+     "text": "Ciprofloxacin daily"
+    },
+    {
+     "id": "d",
+     "text": "None"
+    }
+   ],
+   "answer": "b",
+   "explanation": "During exposure.",
+   "why_not": {
+    "a": "Not used.",
+    "c": "Not used.",
+    "d": "Prophylaxis is advised."
+   },
+   "level": "Core",
+   "drugs": [
+    "doxycycline"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-death",
+   "stem": "What is the leading cause of death in severe leptospirosis?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Pulmonary haemorrhage"
+    },
+    {
+     "id": "b",
+     "text": "Meningitis"
+    },
+    {
+     "id": "c",
+     "text": "Endocarditis"
+    },
+    {
+     "id": "d",
+     "text": "Liver failure alone"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Watch oxygen saturation closely.",
+   "why_not": {
+    "b": "Uncommon cause of death.",
+    "c": "Rare.",
+    "d": "Jaundice is rarely fatal alone."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-kidney",
+   "stem": "The kidney injury of leptospirosis is typically:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Always oliguric with high potassium"
+    },
+    {
+     "id": "b",
+     "text": "Absent"
+    },
+    {
+     "id": "c",
+     "text": "Non-oliguric with low potassium"
+    },
+    {
+     "id": "d",
+     "text": "Glomerulonephritis"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Tubular injury.",
+   "why_not": {
+    "a": "Less typical.",
+    "b": "Common.",
+    "d": "Not typical."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

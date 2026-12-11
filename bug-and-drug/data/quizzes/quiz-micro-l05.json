@@ -1,0 +1,185 @@
+{
+ "id": "quiz-micro-l05",
+ "module": "reading-the-micro-report",
+ "lesson": "l05-s-i-and-r",
+ "questions": [
+  {
+   "id": "q1-eucast-i",
+   "stem": "In EUCAST reports, what does \"I\" mean?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Intermediate, will half work"
+    },
+    {
+     "id": "b",
+     "text": "Susceptible, increased exposure"
+    },
+    {
+     "id": "c",
+     "text": "Inactive"
+    },
+    {
+     "id": "d",
+     "text": "Indeterminate"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Use a high dose or extended infusion.",
+   "why_not": {
+    "a": "The old meaning.",
+    "c": "Not the meaning.",
+    "d": "Not the meaning."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-sdd",
+   "stem": "Cefepime \"SDD\" on a CLSI report means:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Standard dose is fine"
+    },
+    {
+     "id": "b",
+     "text": "Susceptible if a higher dose is used"
+    },
+    {
+     "id": "c",
+     "text": "Do not use"
+    },
+    {
+     "id": "d",
+     "text": "Resistant"
+    }
+   ],
+   "answer": "b",
+   "explanation": "For example 2 g every 8 hours.",
+   "why_not": {
+    "a": "Needs a higher dose.",
+    "c": "It can be used.",
+    "d": "Not resistant."
+   },
+   "level": "Core",
+   "drugs": [
+    "cefepime"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-r",
+   "stem": "A drug reported \"R\" should be:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ignored"
+    },
+    {
+     "id": "b",
+     "text": "Used if cheaper"
+    },
+    {
+     "id": "c",
+     "text": "Not relied on as the only active drug"
+    },
+    {
+     "id": "d",
+     "text": "Used at double dose"
+    }
+   ],
+   "answer": "c",
+   "explanation": "High chance of failure.",
+   "why_not": {
+    "a": "It matters.",
+    "b": "Cost is not a reason.",
+    "d": "Unlikely to overcome resistance."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-pseudo",
+   "stem": "Why do EUCAST reports for Pseudomonas often show I instead of S?",
+   "options": [
+    {
+     "id": "a",
+     "text": "To discourage treatment"
+    },
+    {
+     "id": "b",
+     "text": "Standard doses are not enough; high doses are needed"
+    },
+    {
+     "id": "c",
+     "text": "Labs cannot test it"
+    },
+    {
+     "id": "d",
+     "text": "Pseudomonas is always resistant"
+    }
+   ],
+   "answer": "b",
+   "explanation": "High-dose regimens are the default.",
+   "why_not": {
+    "a": "Not the reason.",
+    "c": "Not true.",
+    "d": "Not true."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "pseudomonas-aeruginosa"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-action",
+   "stem": "A report shows piperacillin-tazobactam \"I\" (EUCAST) for Pseudomonas. A sensible plan is:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Standard dose every 8 hours"
+    },
+    {
+     "id": "b",
+     "text": "Stop all antibiotics"
+    },
+    {
+     "id": "c",
+     "text": "High-dose extended infusion piperacillin-tazobactam"
+    },
+    {
+     "id": "d",
+     "text": "Switch to colistin"
+    }
+   ],
+   "answer": "c",
+   "explanation": "The drug works with increased exposure.",
+   "why_not": {
+    "a": "Underdosing.",
+    "b": "Not appropriate.",
+    "d": "Unnecessary."
+   },
+   "level": "Core",
+   "drugs": [
+    "piperacillin-tazobactam"
+   ],
+   "organisms": [
+    "pseudomonas-aeruginosa"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

@@ -1,0 +1,185 @@
+{
+ "id": "quiz-syndrome-l09",
+ "module": "syndrome-playbooks",
+ "lesson": "l09-sepsis-with-no-obvious-source",
+ "questions": [
+  {
+   "id": "q1-shock",
+   "stem": "In septic shock, antibiotics should be given within:",
+   "options": [
+    {
+     "id": "a",
+     "text": "6 hours"
+    },
+    {
+     "id": "b",
+     "text": "24 hours"
+    },
+    {
+     "id": "c",
+     "text": "1 hour"
+    },
+    {
+     "id": "d",
+     "text": "3 hours"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Possible sepsis without shock allows up to 3 hours of assessment.",
+   "why_not": {
+    "a": "Too late.",
+    "b": "Too late.",
+    "d": "For possible sepsis without shock."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "ssc-2021",
+   "reviewed": false
+  },
+  {
+   "id": "q2-doxy",
+   "stem": "Why add doxycycline to empirical therapy for undifferentiated febrile sepsis in India?",
+   "options": [
+    {
+     "id": "a",
+     "text": "To cover Pseudomonas"
+    },
+    {
+     "id": "b",
+     "text": "To prevent C. difficile"
+    },
+    {
+     "id": "c",
+     "text": "To cover scrub typhus, leptospirosis and rickettsial fevers"
+    },
+    {
+     "id": "d",
+     "text": "To cover MRSA"
+    }
+   ],
+   "answer": "c",
+   "explanation": "β-lactams miss these.",
+   "why_not": {
+    "a": "No activity.",
+    "b": "No such effect.",
+    "d": "Not the reason."
+   },
+   "level": "Core",
+   "drugs": [
+    "doxycycline"
+   ],
+   "organisms": [
+    "orientia-tsutsugamushi"
+   ],
+   "source": "ncdc-icmr-2025",
+   "reviewed": false
+  },
+  {
+   "id": "q3-melio",
+   "stem": "Which drug is appropriate for suspected melioidosis?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Azithromycin"
+    },
+    {
+     "id": "b",
+     "text": "Ceftriaxone"
+    },
+    {
+     "id": "c",
+     "text": "Amoxicillin"
+    },
+    {
+     "id": "d",
+     "text": "Meropenem"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Or ceftazidime.",
+   "why_not": {
+    "a": "Not active.",
+    "b": "Associated with worse outcomes.",
+    "c": "Not active."
+   },
+   "level": "Core",
+   "drugs": [
+    "meropenem"
+   ],
+   "organisms": [
+    "burkholderia-pseudomallei"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-review",
+   "stem": "What should happen at 48–72 hours?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Narrow or stop based on cultures and the clinical picture"
+    },
+    {
+     "id": "b",
+     "text": "Continue unchanged for 14 days"
+    },
+    {
+     "id": "c",
+     "text": "Add another drug"
+    },
+    {
+     "id": "d",
+     "text": "Switch to colistin"
+    }
+   ],
+   "answer": "a",
+   "explanation": "The review is part of the prescription.",
+   "why_not": {
+    "b": "Not without review.",
+    "c": "Not without reason.",
+    "d": "Not indicated."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-mimic",
+   "stem": "Which is a non-infectious mimic of sepsis?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Adrenal crisis"
+    },
+    {
+     "id": "b",
+     "text": "Pneumonia"
+    },
+    {
+     "id": "c",
+     "text": "Pyelonephritis"
+    },
+    {
+     "id": "d",
+     "text": "Cellulitis"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Also drug fever, thyroid storm and haemophagocytic syndrome.",
+   "why_not": {
+    "b": "An infection.",
+    "c": "An infection.",
+    "d": "An infection."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

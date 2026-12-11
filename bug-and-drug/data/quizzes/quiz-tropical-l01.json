@@ -1,0 +1,184 @@
+{
+ "id": "quiz-tropical-l01",
+ "module": "tropical-and-indian-infections",
+ "lesson": "l01-acute-undifferentiated-fever",
+ "questions": [
+  {
+   "id": "q1-first",
+   "stem": "Which tests should come first in acute undifferentiated fever in India?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Procalcitonin"
+    },
+    {
+     "id": "b",
+     "text": "Malaria and dengue tests"
+    },
+    {
+     "id": "c",
+     "text": "Chest CT"
+    },
+    {
+     "id": "d",
+     "text": "Widal test"
+    }
+   ],
+   "answer": "b",
+   "explanation": "They need no antibiotics.",
+   "why_not": {
+    "a": "Not first-line.",
+    "c": "Not first-line.",
+    "d": "Unreliable."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-empir",
+   "stem": "A patient with severe undifferentiated fever and organ dysfunction should receive after cultures:",
+   "options": [
+    {
+     "id": "a",
+     "text": "No antibiotics until all tests return"
+    },
+    {
+     "id": "b",
+     "text": "Amoxicillin"
+    },
+    {
+     "id": "c",
+     "text": "Ceftriaxone plus doxycycline"
+    },
+    {
+     "id": "d",
+     "text": "Ciprofloxacin"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Covers enteric fever, sepsis and rickettsial and leptospiral infection.",
+   "why_not": {
+    "a": "Dangerous in severe illness.",
+    "b": "Too narrow.",
+    "d": "Typhoid resistance."
+   },
+   "level": "Core",
+   "drugs": [
+    "ceftriaxone",
+    "doxycycline"
+   ],
+   "organisms": [],
+   "source": "ncdc-icmr-2025",
+   "reviewed": false
+  },
+  {
+   "id": "q3-eschar",
+   "stem": "An eschar in the axilla suggests:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Enteric fever"
+    },
+    {
+     "id": "b",
+     "text": "Scrub typhus"
+    },
+    {
+     "id": "c",
+     "text": "Malaria"
+    },
+    {
+     "id": "d",
+     "text": "Dengue"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Painless black scab with a red rim.",
+   "why_not": {
+    "a": "No eschar.",
+    "c": "No eschar.",
+    "d": "No eschar."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "orientia-tsutsugamushi"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-lepto",
+   "stem": "A sewer worker with jaundice, kidney injury and calf pain most likely has:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Malaria"
+    },
+    {
+     "id": "b",
+     "text": "Leptospirosis"
+    },
+    {
+     "id": "c",
+     "text": "Dengue"
+    },
+    {
+     "id": "d",
+     "text": "Hepatitis A"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Weil's disease.",
+   "why_not": {
+    "a": "Possible but less typical.",
+    "c": "No exposure link.",
+    "d": "No kidney injury typically."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "leptospira"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-season",
+   "stem": "When do most of these tropical fevers peak in India?",
+   "options": [
+    {
+     "id": "a",
+     "text": "During and after the monsoon"
+    },
+    {
+     "id": "b",
+     "text": "In midsummer only"
+    },
+    {
+     "id": "c",
+     "text": "In winter only"
+    },
+    {
+     "id": "d",
+     "text": "No seasonal pattern"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Rain, floods and farming increase exposure.",
+   "why_not": {
+    "b": "Not the main peak.",
+    "c": "Some scrub typhus, but not most.",
+    "d": "There is a pattern."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}
