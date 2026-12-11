@@ -5,6 +5,8 @@ const here = path.dirname(new URL(import.meta.url).pathname);
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // Served at /bug-and-drug on the main MedWise site (see lib/base.ts).
+  basePath: '/bug-and-drug',
   // This app lives in a sub-folder of the MedWise repository: treat this folder as the project root.
   turbopack: { root: here },
   outputFileTracingRoot: here,

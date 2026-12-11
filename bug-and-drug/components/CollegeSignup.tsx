@@ -2,6 +2,7 @@
 /* "College edition" interest form on the home page. */
 import { useState } from 'react';
 import { readUtm } from '@/lib/utm';
+import { withBase } from '@/lib/base';
 
 export function CollegeSignup({ fallbackEmail }: { fallbackEmail?: string }) {
   const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
@@ -11,7 +12,7 @@ export function CollegeSignup({ fallbackEmail }: { fallbackEmail?: string }) {
     const f = new FormData(e.currentTarget);
     setState('sending');
     try {
-      const r = await fetch('/api/college', {
+      const r = await fetch(withBase('/api/college'), {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ email: f.get('email'), college: f.get('college'), website: f.get('website'), utm: readUtm() }),

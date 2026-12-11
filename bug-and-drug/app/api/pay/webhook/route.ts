@@ -1,5 +1,5 @@
 /* Razorpay webhook: unlocks the plan even if the learner closed the window before the browser confirmed.
-   Razorpay → Account & Settings → Webhooks: URL https://<bug-and-drug site>/api/pay/webhook, event order.paid,
+   Razorpay → Account & Settings → Webhooks: URL https://medwise-bug-and-drug.netlify.app/bug-and-drug/api/pay/webhook, event order.paid,
    and a secret that is also saved as RAZORPAY_WEBHOOK_SECRET. Orders from the ECG course are acknowledged and ignored. */
 import { adminConfigured, json, rzp } from '@/lib/server/firebaseAdmin';
 import { activate } from '@/lib/server/payments';

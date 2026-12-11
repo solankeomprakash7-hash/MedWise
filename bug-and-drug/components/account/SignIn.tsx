@@ -5,11 +5,12 @@ import { useRouter } from 'next/navigation';
 import { Mail } from 'lucide-react';
 import { Button } from '../ui';
 import { readUtm } from '@/lib/utm';
+import { withBase } from '@/lib/base';
 
 export const EMAIL_KEY = 'mw-bd-signin-email';
 
 export async function startSession(idToken: string) {
-  const r = await fetch('/api/session', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ idToken, utm: readUtm() }) });
+  const r = await fetch(withBase('/api/session'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ idToken, utm: readUtm() }) });
   if (!r.ok) throw new Error(((await r.json().catch(() => ({}))) as { error?: string }).error ?? 'Could not sign in');
 }
 
@@ -37,7 +38,7 @@ export function SignIn({ next = '/account' }: { next?: string }) {
     setBusy(true); setMsg(null);
     try {
       const [{ clientAuth }, { sendSignInLinkToEmail }] = await Promise.all([import('@/lib/firebaseClient'), import('firebase/auth')]);
-      await sendSignInLinkToEmail(clientAuth(), email.trim(), { url: `${location.origin}/account/finish?next=${encodeURIComponent(next)}`, handleCodeInApp: true });
+      await sendSignInLinkToEmail(clientAuth(), email.trim(), { url: `${location.origin}${withBase('/account/finish')}?next=${encodeURIComponent(next)}`, handleCodeInApp: true });
       localStorage.setItem(EMAIL_KEY, email.trim());
       setMsg({ tone: 'ok', text: `We sent a sign-in link to ${email.trim()}. Open it on this device. Check your spam folder if it has not arrived in a minute.` });
     } catch (e) {

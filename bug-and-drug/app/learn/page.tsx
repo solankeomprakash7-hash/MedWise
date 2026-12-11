@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { ModuleCatalogue } from '@/components/ModuleCatalogue';
 import { PathGrid } from '@/components/learn/Paths';
 import { ContinueCard } from '@/components/learn/ProgressBits';
@@ -34,7 +35,7 @@ export default function LearnPage() {
       <div className="mt-10 border border-gold bg-gold-wash/50 px-5 py-4">
         <p className="text-[1.05rem]">
           Start with <strong>{settings.freeLessonsPerModule} free lessons in every module</strong> · Unlock everything with the{' '}
-          <a href="/pricing" className="font-semibold text-gold-ink underline underline-offset-4">{settings.offer.name} offer</a>
+          <Link href="/pricing" className="font-semibold text-gold-ink underline underline-offset-4">{settings.offer.name} offer</Link>
         </p>
       </div>
 

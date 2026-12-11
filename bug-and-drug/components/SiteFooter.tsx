@@ -20,7 +20,7 @@ export function SiteFooter({ disclaimer }: { disclaimer: string }) {
           <Link href="/refunds" className="label !text-[0.6rem] text-muted hover:text-ink">Refunds</Link>
           <Link href="/shipping" className="label !text-[0.6rem] text-muted hover:text-ink">Delivery</Link>
         </div>
-        <p className="label mt-8 !text-[0.62rem] text-muted">© {new Date().getFullYear()} MedWise · Written by a practising physician</p>
+        <p className="label mt-8 !text-[0.62rem] text-muted">© {new Date().getFullYear()} <a href="/" className="underline underline-offset-4 hover:text-ink">MedWise</a> · Written by a practising physician</p>
       </div>
     </footer>
   );

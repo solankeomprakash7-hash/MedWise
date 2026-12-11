@@ -1,14 +1,16 @@
 # Putting MedWise Bug & Drug online: step by step
 
-You do not need to touch any code. Everything below happens in websites you already use (Netlify, Firebase, Razorpay) and at your domain provider. It takes about an hour, done once.
+You do not need to touch any code. Everything below happens in websites you already use (Netlify, Firebase, Razorpay) and at your domain provider. It takes about 45 minutes, done once.
 
-Wherever you see **`bugdrug.yourdomain`**, use the address you choose for the site (for example `bugdrug.medwise.in`).
+**How it fits together:** Bug & Drug opens at **`/bug-and-drug`** on your main MedWise address, beside `/ecg` and `/antibiotics`, and the main page has a **Bug & Drug** tab. Unlike the ECG course, it needs a small server for sign-in and payments, so it runs as a second Netlify site named **`medwise-bug-and-drug`**. Your main site quietly forwards `/bug-and-drug` to it, so visitors only ever see your main address.
+
+Below, **`yourdomain`** means your main MedWise address (the one the ECG course uses).
 
 ---
 
-## Step 1. Create the website on Netlify (10 minutes)
+## Step 1. Create the Bug & Drug site on Netlify (10 minutes)
 
-Bug & Drug is a separate Netlify site from your main MedWise site, built from the `bug-and-drug` folder of the same GitHub repository.
+This second Netlify site is built from the `bug-and-drug` folder of the same GitHub repository. Your main site stays exactly as it is.
 
 1. Go to **app.netlify.com** and sign in.
 2. Click **Add new project** (or **Add new site**) → **Import an existing project** → **GitHub**.
@@ -17,7 +19,9 @@ Bug & Drug is a separate Netlify site from your main MedWise site, built from th
    - **Branch to deploy:** `main`. The Bug & Drug work must be merged into `main` first; ask Claude to open a pull request for it.
    - **Base directory:** `bug-and-drug` (this matters).
    - Leave **Build command** and **Publish directory** as Netlify fills them in. They come from `bug-and-drug/netlify.toml`.
-5. Click **Deploy**. After 3–5 minutes you get an address like `something.netlify.app`. Open it on your phone: the site works now, with free content. Sign-in and payments switch on after steps 2–4.
+5. Click **Deploy**.
+6. **Name the site exactly `medwise-bug-and-drug`:** **Site configuration** → **General** → **Site details** → **Change site name**. Your main site forwards to `medwise-bug-and-drug.netlify.app`, so the name must match. If Netlify says the name is taken, tell Claude which name you used, and Claude will update the forwarding rule.
+7. Your main site redeploys by itself when the work is merged into `main`. After both have finished (3–5 minutes), open `https://yourdomain/bug-and-drug` on your phone, or tap the new **Bug & Drug** tab. The free content works now; sign-in and payments switch on after steps 2–4.
 
 ## Step 2. Firebase: same project as the ECG course (15 minutes)
 
@@ -34,9 +38,8 @@ Go to **console.firebase.google.com** and open the project **medwise-ecg**.
 1. Firebase → **Authentication** → **Sign-in method**.
 2. Click **Email/Password** → turn on **Email link (passwordless sign-in)** → **Save**. Google sign-in is already on from the ECG course.
 
-**2c. Allow the new address**
-1. **Authentication** → **Settings** → **Authorized domains** → **Add domain**.
-2. Add the Netlify address (`something.netlify.app`), and later `bugdrug.yourdomain` as well.
+**2c. Allowed addresses**
+Nothing to do: Bug & Drug uses your main address, which the ECG course already added under **Authentication** → **Settings** → **Authorized domains**. Check that `yourdomain` is listed there.
 
 **2d. Database protection rules** (updated for Bug & Drug; they keep the ECG course's rules too)
 1. **Firestore Database** → **Rules** tab.
@@ -52,7 +55,7 @@ This is the same Razorpay account as the ECG course. The two products keep separ
    - `RAZORPAY_KEY_ID` = the Key Id (starts `rzp_test_`)
    - `RAZORPAY_KEY_SECRET` = the Key Secret (tick **Contains secret values**)
 3. **Account & Settings** → **Webhooks** → **Add New Webhook**:
-   - **Webhook URL:** `https://something.netlify.app/api/pay/webhook` (later, your own address)
+   - **Webhook URL:** `https://medwise-bug-and-drug.netlify.app/bug-and-drug/api/pay/webhook`
    - **Secret:** make up a long password (for example 30 random letters and numbers) and keep a copy.
    - **Active events:** tick only **order.paid**.
    - Save. Then add the same secret in Netlify as `RAZORPAY_WEBHOOK_SECRET`.
@@ -64,7 +67,7 @@ Netlify → your Bug & Drug site → **Site configuration** → **Environment va
 | Key | Value | Why |
 |---|---|---|
 | `ADMIN_EMAILS` | your own Google email | Only this email can open `/admin`, and it sees every lesson unlocked |
-| `NEXT_PUBLIC_SITE_URL` | `https://something.netlify.app` for now (later `https://bugdrug.yourdomain`) | Link previews on WhatsApp and Instagram |
+| `NEXT_PUBLIC_SITE_URL` | `https://yourdomain` (your main address, without `/bug-and-drug`) | Link previews on WhatsApp and Instagram |
 | `LEGAL_NAME` | Dr Omprakash Solanke (or your registered business name, as on Razorpay) | Policy pages, which Razorpay checks |
 | `SUPPORT_EMAIL` | your support email | Contact and policy pages |
 | `SUPPORT_PHONE` | your support phone | Contact page (Razorpay asks for it) |
@@ -76,26 +79,16 @@ Then: **Deploys** → **Trigger deploy** → **Deploy site**. Wait 3–5 minutes
 
 ## Step 5. Test it yourself, in test mode (10 minutes)
 
-1. On your phone, open the site → the person icon (top right) → **Continue with Google**.
+1. On your phone, open `https://yourdomain/bug-and-drug` → the person icon (top right) → **Continue with Google**.
 2. Go to **Pricing** → **Pay ₹499 and unlock**. In test mode, Razorpay shows test options: choose **UPI**, enter `success@razorpay`, and pay. No real money moves in test mode.
 3. You should land on your account page with "Founding Member" and every lesson open.
-4. Open `/admin`: you should see 1 sign-up, 1 payment and ₹499.
+4. Open `https://yourdomain/bug-and-drug/admin`: you should see 1 sign-up, 1 payment and ₹499.
 
 The ₹499 in step 2 counts towards the 500 founding places. Before going live, ask Claude to reset the counter, or delete the document `bdStats/founding` in Firebase → Firestore.
 
-## Step 6. Your own address (domain), 15 minutes plus waiting
+## Step 6. Your own address
 
-1. Netlify → your Bug & Drug site → **Domain management** → **Add a domain** → type `bugdrug.yourdomain` → **Verify** → **Add domain**.
-2. Netlify shows a **CNAME** record. At your domain provider (GoDaddy, Hostinger, BigRock, Namecheap or similar), open **DNS settings** and add:
-   - **Type:** CNAME
-   - **Name / Host:** `bugdrug`
-   - **Value / Points to:** `something.netlify.app`
-   - **TTL:** default
-3. Wait 10 minutes to a few hours. Netlify then shows the domain as active and switches on HTTPS (the padlock) by itself.
-4. Afterwards, update these three places to use the new address:
-   - Netlify: `NEXT_PUBLIC_SITE_URL` = `https://bugdrug.yourdomain`, then trigger a deploy.
-   - Firebase: Authorized domains → add `bugdrug.yourdomain`.
-   - Razorpay webhook URL: `https://bugdrug.yourdomain/api/pay/webhook`.
+Nothing to do. Bug & Drug already uses your main MedWise address, so there is no new domain or DNS change.
 
 ## Step 7. Going live with real payments
 
@@ -112,11 +105,11 @@ Do this after step 5 worked.
 
 Use this as the link in your bio:
 
-`https://bugdrug.yourdomain/links?utm_source=instagram&utm_medium=bio`
+`https://yourdomain/bug-and-drug/links?utm_source=instagram&utm_medium=bio`
 
 For a Reel or story, add the Reel's name, so the admin page shows which Reel brought people:
 
-`https://bugdrug.yourdomain/reference?utm_source=instagram&utm_campaign=clarithro-mrsa`
+`https://yourdomain/bug-and-drug/reference?utm_source=instagram&utm_campaign=clarithro-mrsa`
 
 ---
 

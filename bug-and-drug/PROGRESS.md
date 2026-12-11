@@ -79,7 +79,7 @@ Read this first in any new session. It records what is done, what is next, and e
 52. **Free plan:** full matrix and drug/organism pages; first 2 lessons in every module; the ESBL urosepsis case; quiz bank questions from the free lessons; the Spectrum flashcard deck; 3 Build-a-Regimen syndromes; Daily Challenge, Gram Stain Lab, Mechanism Theatre; progress synced to the account.
 53. **Prices** come from `content/settings.json` (₹499 for the first 500 Founding Members, then ₹999/year). One payment buys one year; there is **no auto-renewal** (Indian RBI e-mandate rules make card auto-debit fragile; a reminder is simpler). Paying again extends from the current end date.
 54. **Progress sync:** progress stays in the browser and is merged with the account copy at sign-in (the furthest progress wins), then saved to `users/{uid}/bugdrug/state` through the server only.
-55. **firestore.rules** (shared with the ECG course) now also protects `bugDrug`, `bugDrugUtm`, `bugDrugJoined`, `users/{uid}/bugdrug/*`, `bdPayments` and `bdStats` from browser writes. It must be published in the Firebase console (SETUP.md step 3).
+55. **firestore.rules** (shared with the ECG course) now also protects `bugDrug`, `bugDrugUtm`, `bugDrugJoined`, `users/{uid}/bugdrug/*`, `bdPayments` and `bdStats` from browser writes. It must be published in the Firebase console (SETUP.md step 2d).
 56. **Learning paths** live in `content/paths.json`; each path page lists its modules in order with progress, and the NEET PG/NExT path links to the quiz bank and flashcards.
 
 57. **Link previews:** every page, module, lesson, drug and organism has its own 1200×630 preview image, drawn at build time from the content files (`lib/og.tsx`, `lib/ogCards.ts`). Drug cards show the drug's spectrum as a strip of matrix colours. Fonts for them live in `assets/og-fonts/` (open-licence copies of the site fonts). The live address must be set as `NEXT_PUBLIC_SITE_URL` so previews use full links.
@@ -90,7 +90,7 @@ Read this first in any new session. It records what is done, what is next, and e
 62. **Business details** for the policy pages (legal name, support email, phone, address, WhatsApp and Instagram links) are read from hosting settings, not stored in the code.
 63. **Launch settings are on:** `previewAllLessons` and `showDraftRatings` are false. Owners listed in `ADMIN_EMAILS` see every lesson when signed in, so content can still be checked on the live site.
 64. **Policy pages** (Razorpay requires them): `/contact`, `/terms`, `/privacy` (written for the DPDP Act 2023), `/refunds` (7-day full refund, no auto-renewal), `/shipping` (online delivery). Linked from every page's footer and from the pricing card.
-65. **Hosting:** a second Netlify site from the same repository, Base directory `bug-and-drug` (`bug-and-drug/netlify.toml`), on a subdomain such as `bugdrug.<domain>`. The existing MedWise site, ECG course and old `/antibiotics` pages are untouched.
+65. **Hosting:** Bug & Drug is served at `/bug-and-drug` on the main MedWise address, beside `/ecg`, with a **Bug & Drug** tab in the main page's menu and footer. Because it needs a server (sign-in, payments, admin), it is its own Netlify site (`medwise-bug-and-drug`, Base directory `bug-and-drug`), and the main site's `netlify.toml` forwards `/bug-and-drug/*` to it (status 200, so the address never changes). The Next.js app uses `basePath: '/bug-and-drug'` (`lib/base.ts`); browser `fetch` calls add the prefix with `withBase()`. One address means no new domain, and the ECG course's Firebase authorized domain already covers sign-in.
 66. **Checks before launch (11 Dec 2026):** accessibility scan (axe, WCAG 2.1 AA) of 25 pages at 390 px: no issues. Speed on a 390 px phone: first screen in 0.3–0.5 s on 4G, under 1.4 s on slow 4G with a 4× slower processor; about 0.5 MB per page, mostly fonts. robots.txt, sitemap.xml and security headers added.
 
 ## Phase 6, batches 2–3 numbers
@@ -139,7 +139,7 @@ Read this first in any new session. It records what is done, what is next, and e
 
 ## Commands (run inside `bug-and-drug/`)
 
-- `npm install`, then `npm run dev` (http://localhost:3100)
+- `npm install`, then `npm run dev` (http://localhost:3100/bug-and-drug)
 - `npm run validate`: check content · `npm test`: tests · `npm run build`: production build
 - `npm run seed:matrix`: rebuild drugs/organisms/coverage from `scripts/seed/` · `npm run review:export` / `npm run review:import -- file.csv [--write]`
 

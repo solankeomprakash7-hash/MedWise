@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { BookOpen, Check, FlaskConical, Grid3x3, Layers, MapPin, Minus, Stethoscope } from 'lucide-react';
 import { MatrixPreview } from '@/components/MatrixPreview';
 import { Badge, ButtonLink, Container, Kicker, Ruler, SectionHeading } from '@/components/ui';
@@ -72,12 +73,12 @@ export default function Landing() {
           <SectionHeading kicker="One platform, three ways in" title="Learn it, practise it, look it up." />
           <div className="mt-10 grid gap-px border border-rule bg-rule md:grid-cols-3">
             {sections.map(({ icon: Icon, name, href, line }) => (
-              <a key={name} href={href} className="group bg-cream p-6 transition-colors hover:bg-cream-raised">
+              <Link key={name} href={href} className="group bg-cream p-6 transition-colors hover:bg-cream-raised">
                 <Icon className="size-6 text-red" strokeWidth={1.5} />
                 <h3 className="mt-4 text-2xl">{name}</h3>
                 <p className="mt-2 text-ink-soft">{line}</p>
                 <span className="label mt-4 inline-block text-ink underline decoration-rule-strong underline-offset-4 group-hover:decoration-red">Open {name}</span>
-              </a>
+              </Link>
             ))}
           </div>
         </Container>

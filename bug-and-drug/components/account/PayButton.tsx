@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '../ui';
 import { readUtm } from '@/lib/utm';
+import { withBase } from '@/lib/base';
 
 type Rzp = { open: () => void; on: (ev: 'payment.failed', f: (r: { error?: { description?: string } }) => void) => void };
 declare global { interface Window { Razorpay?: new (o: object) => Rzp } }
@@ -28,7 +29,7 @@ export function PayButton({ label, signedIn }: { label: string; signedIn: boolea
   const pay = async () => {
     setBusy(true); setMsg('');
     try {
-      const r = await fetch('/api/pay/order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ utm: readUtm() }) });
+      const r = await fetch(withBase('/api/pay/order'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ utm: readUtm() }) });
       const o = await r.json();
       if (!r.ok) throw new Error(o.code === 'not_configured' ? 'Payments open soon. Please check back shortly.' : o.error || 'Could not start the payment.');
       await loadCheckout();
@@ -37,7 +38,7 @@ export function PayButton({ label, signedIn }: { label: string; signedIn: boolea
         name: 'MedWise Bug & Drug', description: o.name, prefill: { email: o.email }, theme: { color: '#a8221b' },
         handler: async (resp: Record<string, string>) => {
           setMsg('Confirming your payment…');
-          const v = await fetch('/api/pay/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(resp) });
+          const v = await fetch(withBase('/api/pay/verify'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(resp) });
           if (v.ok) { router.push('/account?welcome=1'); router.refresh(); }
           else setMsg('Payment received; unlocking can take a minute. Refresh this page shortly, or write to us if it does not unlock.');
         },

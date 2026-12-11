@@ -7,6 +7,7 @@ import { readProgress, replaceProgress } from '@/lib/progress';
 import { KEYS, readStore, replaceStore } from '@/lib/store';
 import { captureUtm } from '@/lib/utm';
 import { trackVisit } from '@/lib/track';
+import { withBase } from '@/lib/base';
 
 function local(): SyncState {
   return {
@@ -25,10 +26,10 @@ export function CloudSync() {
     if (!document.cookie.split('; ').includes('mw_si=1')) return;
     let timer: ReturnType<typeof setTimeout> | undefined;
     let ready = false;
-    const push = () => fetch('/api/state', { method: 'PUT', body: JSON.stringify(local()), keepalive: true }).catch(() => {});
+    const push = () => fetch(withBase('/api/state'), { method: 'PUT', body: JSON.stringify(local()), keepalive: true }).catch(() => {});
     (async () => {
       try {
-        const r = await fetch('/api/state');
+        const r = await fetch(withBase('/api/state'));
         if (!r.ok) return;
         const { state } = (await r.json()) as { state: SyncState | null };
         const merged = mergeState(local(), state ?? {});

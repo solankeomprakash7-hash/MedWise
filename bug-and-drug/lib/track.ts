@@ -2,14 +2,15 @@
 /* Anonymous usage counts for the admin page: visits by source, lessons completed, and questions answered or missed.
    Nothing personal is sent: no name, no email, no device id. */
 import { readUtm } from './utm';
+import { withBase } from './base';
 
 type Event = { e: 'visit'; src: string } | { e: 'lesson'; key: string } | { e: 'answer'; q: string; right: boolean };
 
 function send(ev: Event) {
   try {
     const body = JSON.stringify(ev);
-    if (navigator.sendBeacon?.(new URL('/api/track', location.origin), new Blob([body], { type: 'application/json' }))) return;
-    fetch('/api/track', { method: 'POST', body, keepalive: true }).catch(() => {});
+    if (navigator.sendBeacon?.(new URL(withBase('/api/track'), location.origin), new Blob([body], { type: 'application/json' }))) return;
+    fetch(withBase('/api/track'), { method: 'POST', body, keepalive: true }).catch(() => {});
   } catch { /* never let counting break the page */ }
 }
 
