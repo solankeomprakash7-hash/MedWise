@@ -45,10 +45,10 @@ describe('progress', () => {
   });
 });
 
-describe('Modules 0–2 are fully written', () => {
-  const mods = loadAllModules().filter((m) => ['bedside-decision', 'bacteria-you-must-know', 'how-antibiotics-kill'].includes(m.id));
+describe('Modules 0–4 are fully written', () => {
+  const mods = loadAllModules().filter((m) => ['bedside-decision', 'bacteria-you-must-know', 'how-antibiotics-kill', 'drug-class-deep-dives', 'how-bugs-fight-back'].includes(m.id));
   it('every lesson is written, has a quiz of 5–8 questions, and the first 2 are free', () => {
-    expect(mods).toHaveLength(3);
+    expect(mods).toHaveLength(5);
     for (const m of mods) {
       for (const l of m.lessons) {
         expect(l.status, l.slug).toBe('written');

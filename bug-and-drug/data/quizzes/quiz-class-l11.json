@@ -1,0 +1,231 @@
+{
+ "id": "quiz-class-l11",
+ "module": "drug-class-deep-dives",
+ "lesson": "l11-polymyxins",
+ "questions": [
+  {
+   "id": "q1-intrinsic",
+   "stem": "Which organism is intrinsically resistant to polymyxins?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Klebsiella pneumoniae"
+    },
+    {
+     "id": "b",
+     "text": "Serratia marcescens"
+    },
+    {
+     "id": "c",
+     "text": "Pseudomonas aeruginosa"
+    },
+    {
+     "id": "d",
+     "text": "Acinetobacter baumannii"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Serratia, Proteus, Providencia, Morganella and Burkholderia resist polymyxins.",
+   "why_not": {
+    "a": "Usually susceptible.",
+    "c": "Usually susceptible.",
+    "d": "Usually susceptible."
+   },
+   "level": "Core",
+   "drugs": [
+    "colistin"
+   ],
+   "organisms": [
+    "serratia-marcescens"
+   ],
+   "source": "eucast-expected",
+   "reviewed": false
+  },
+  {
+   "id": "q2-uti",
+   "stem": "Which polymyxin is preferred for lower urinary tract infection?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Polymyxin B"
+    },
+    {
+     "id": "b",
+     "text": "Neither reaches urine"
+    },
+    {
+     "id": "c",
+     "text": "They are equivalent"
+    },
+    {
+     "id": "d",
+     "text": "Colistin"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Colistin (as a prodrug) is cleared by the kidney.",
+   "why_not": {
+    "a": "Polymyxin B is not cleared by the kidney, so urinary levels are low.",
+    "b": "Colistin does.",
+    "c": "They differ."
+   },
+   "level": "Core",
+   "drugs": [
+    "colistin"
+   ],
+   "organisms": [],
+   "source": "idsa-amr-2026",
+   "reviewed": false
+  },
+  {
+   "id": "q3-load",
+   "stem": "Why is a polymyxin loading dose given?",
+   "options": [
+    {
+     "id": "a",
+     "text": "To reach effective levels quickly"
+    },
+    {
+     "id": "b",
+     "text": "To reduce nephrotoxicity"
+    },
+    {
+     "id": "c",
+     "text": "To prevent allergy"
+    },
+    {
+     "id": "d",
+     "text": "Because it is required only in children"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Without loading, colistin takes days to reach target levels.",
+   "why_not": {
+    "b": "It does not.",
+    "c": "Not the reason.",
+    "d": "Needed in adults too."
+   },
+   "level": "Core",
+   "drugs": [
+    "colistin",
+    "polymyxin-b"
+   ],
+   "organisms": [],
+   "source": "sanford",
+   "reviewed": false
+  },
+  {
+   "id": "q4-test",
+   "stem": "Which method is reliable for testing polymyxin susceptibility?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Gradient strip"
+    },
+    {
+     "id": "b",
+     "text": "Gram stain"
+    },
+    {
+     "id": "c",
+     "text": "Broth microdilution"
+    },
+    {
+     "id": "d",
+     "text": "Disc diffusion"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Polymyxins diffuse poorly in agar.",
+   "why_not": {
+    "a": "Unreliable.",
+    "b": "Not a susceptibility test.",
+    "d": "Unreliable."
+   },
+   "level": "Core",
+   "drugs": [
+    "colistin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-combo",
+   "stem": "How are polymyxins usually used for serious CRE or CRAB infection?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Alone at low dose"
+    },
+    {
+     "id": "b",
+     "text": "In combination with another active or partly active drug"
+    },
+    {
+     "id": "c",
+     "text": "Only topically"
+    },
+    {
+     "id": "d",
+     "text": "Orally"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Monotherapy fails more often and selects resistance.",
+   "why_not": {
+    "a": "Low doses fail.",
+    "c": "Systemic use is needed.",
+    "d": "Not absorbed orally."
+   },
+   "level": "Core",
+   "drugs": [
+    "colistin",
+    "polymyxin-b"
+   ],
+   "organisms": [
+    "crab"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q6-pref",
+   "stem": "For an NDM Klebsiella susceptible to aztreonam-avibactam, which is preferred over colistin?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Aztreonam-avibactam"
+    },
+    {
+     "id": "b",
+     "text": "Colistin alone"
+    },
+    {
+     "id": "c",
+     "text": "Tigecycline alone"
+    },
+    {
+     "id": "d",
+     "text": "Ertapenem"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Newer β-lactams are safer and more effective than polymyxins when active.",
+   "why_not": {
+    "b": "More toxic and less effective.",
+    "c": "Low blood levels.",
+    "d": "NDM destroys carbapenems."
+   },
+   "level": "Core",
+   "drugs": [
+    "aztreonam-avibactam"
+   ],
+   "organisms": [
+    "cre-ndm"
+   ],
+   "source": "idsa-amr-2026",
+   "reviewed": false
+  }
+ ]
+}

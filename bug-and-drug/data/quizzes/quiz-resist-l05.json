@@ -1,0 +1,229 @@
+{
+ "id": "quiz-resist-l05",
+ "module": "how-bugs-fight-back",
+ "lesson": "l05-carbapenemases",
+ "questions": [
+  {
+   "id": "q1-ndm",
+   "stem": "An NDM-producing Klebsiella causes bacteraemia. Which regimen is appropriate?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ceftazidime-avibactam plus aztreonam"
+    },
+    {
+     "id": "b",
+     "text": "Ertapenem"
+    },
+    {
+     "id": "c",
+     "text": "Ceftazidime-avibactam alone"
+    },
+    {
+     "id": "d",
+     "text": "Meropenem-vaborbactam"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Aztreonam escapes NDM; avibactam protects it from co-carried enzymes.",
+   "why_not": {
+    "b": "NDM destroys carbapenems.",
+    "c": "Avibactam does not block NDM.",
+    "d": "Vaborbactam does not block NDM."
+   },
+   "level": "Core",
+   "drugs": [
+    "ceftazidime-avibactam",
+    "aztreonam"
+   ],
+   "organisms": [
+    "cre-ndm"
+   ],
+   "source": "idsa-amr-2026",
+   "reviewed": false
+  },
+  {
+   "id": "q2-oxa",
+   "stem": "Which drug covers OXA-48 but not NDM?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Meropenem-vaborbactam"
+    },
+    {
+     "id": "b",
+     "text": "Cefiderocol"
+    },
+    {
+     "id": "c",
+     "text": "Ceftazidime-avibactam"
+    },
+    {
+     "id": "d",
+     "text": "Aztreonam-avibactam"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Avibactam blocks OXA-48 and KPC.",
+   "why_not": {
+    "a": "Covers neither OXA-48 nor NDM.",
+    "b": "Covers both.",
+    "d": "Covers both."
+   },
+   "level": "Core",
+   "drugs": [
+    "ceftazidime-avibactam"
+   ],
+   "organisms": [
+    "cre-oxa-48"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-kpc",
+   "stem": "In which region is KPC relatively uncommon compared with NDM and OXA-48?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The USA"
+    },
+    {
+     "id": "b",
+     "text": "Italy"
+    },
+    {
+     "id": "c",
+     "text": "India"
+    },
+    {
+     "id": "d",
+     "text": "Greece"
+    }
+   ],
+   "answer": "c",
+   "explanation": "KPC dominates in the USA and southern Europe.",
+   "why_not": {
+    "a": "KPC is common.",
+    "b": "KPC is common.",
+    "d": "KPC is common."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "cre-kpc"
+   ],
+   "source": "icmr-amrsn",
+   "reviewed": false
+  },
+  {
+   "id": "q4-swab",
+   "stem": "A CRE grows from a rectal screening swab in an afebrile patient. What is appropriate?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Colistin"
+    },
+    {
+     "id": "b",
+     "text": "Isolation and contact precautions without treatment"
+    },
+    {
+     "id": "c",
+     "text": "Oral fosfomycin"
+    },
+    {
+     "id": "d",
+     "text": "Ceftazidime-avibactam"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Colonisation needs infection control, not antibiotics.",
+   "why_not": {
+    "a": "Not indicated.",
+    "c": "Not indicated.",
+    "d": "Not indicated."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "cre-ndm"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-test",
+   "stem": "Which test most quickly guides drug choice for a CRE isolate?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A Gram stain"
+    },
+    {
+     "id": "b",
+     "text": "A urine dipstick"
+    },
+    {
+     "id": "c",
+     "text": "A blood film"
+    },
+    {
+     "id": "d",
+     "text": "A rapid carbapenemase test"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Immunochromatographic or PCR tests identify the enzyme within hours.",
+   "why_not": {
+    "a": "Does not identify enzymes.",
+    "b": "Not relevant.",
+    "c": "Not relevant."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "idsa-amr-2026",
+   "reviewed": false
+  },
+  {
+   "id": "q6-both",
+   "stem": "Many Indian CRE isolates carry both NDM and OXA-48. Which option covers both?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Meropenem-vaborbactam"
+    },
+    {
+     "id": "b",
+     "text": "Imipenem-relebactam"
+    },
+    {
+     "id": "c",
+     "text": "Ceftazidime-avibactam alone"
+    },
+    {
+     "id": "d",
+     "text": "Aztreonam-avibactam"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Aztreonam escapes NDM; avibactam blocks OXA-48.",
+   "why_not": {
+    "a": "Fails against both NDM and OXA-48.",
+    "b": "Fails against both.",
+    "c": "Fails against NDM."
+   },
+   "level": "Core",
+   "drugs": [
+    "aztreonam-avibactam"
+   ],
+   "organisms": [
+    "cre-ndm",
+    "cre-oxa-48"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

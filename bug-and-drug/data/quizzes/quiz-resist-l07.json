@@ -1,0 +1,232 @@
+{
+ "id": "quiz-resist-l07",
+ "module": "how-bugs-fight-back",
+ "lesson": "l07-vre",
+ "questions": [
+  {
+   "id": "q1-mech",
+   "stem": "How does VRE resist vancomycin?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It pumps vancomycin out"
+    },
+    {
+     "id": "b",
+     "text": "It changes D-Ala-D-Ala to D-Ala-D-Lac"
+    },
+    {
+     "id": "c",
+     "text": "It produces a vancomycinase"
+    },
+    {
+     "id": "d",
+     "text": "It closes porins"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Vancomycin binds the altered target about a thousand times less well.",
+   "why_not": {
+    "a": "Not the mechanism.",
+    "c": "No such enzyme.",
+    "d": "Enterococci are Gram-positive."
+   },
+   "level": "Core",
+   "drugs": [
+    "vancomycin"
+   ],
+   "organisms": [
+    "vre"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-vanb",
+   "stem": "Which VRE type is usually still susceptible to teicoplanin?",
+   "options": [
+    {
+     "id": "a",
+     "text": "VanB"
+    },
+    {
+     "id": "b",
+     "text": "VanA"
+    },
+    {
+     "id": "c",
+     "text": "Neither"
+    },
+    {
+     "id": "d",
+     "text": "Both"
+    }
+   ],
+   "answer": "a",
+   "explanation": "VanA resists both.",
+   "why_not": {
+    "b": "Resists teicoplanin.",
+    "c": "VanB usually remains susceptible.",
+    "d": "VanA resists teicoplanin."
+   },
+   "level": "Core",
+   "drugs": [
+    "teicoplanin"
+   ],
+   "organisms": [
+    "vre"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-faecalis",
+   "stem": "VRE E. faecalis that is ampicillin-susceptible is best treated with:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ampicillin"
+    },
+    {
+     "id": "b",
+     "text": "Tigecycline"
+    },
+    {
+     "id": "c",
+     "text": "Linezolid"
+    },
+    {
+     "id": "d",
+     "text": "Daptomycin"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Use ampicillin when it is active.",
+   "why_not": {
+    "b": "Low blood levels.",
+    "c": "An alternative, not the first choice.",
+    "d": "An alternative."
+   },
+   "level": "Core",
+   "drugs": [
+    "ampicillin"
+   ],
+   "organisms": [
+    "enterococcus-faecalis"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-bact",
+   "stem": "What is a main treatment for VRE faecium bacteraemia?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ceftriaxone"
+    },
+    {
+     "id": "b",
+     "text": "Teicoplanin for VanA"
+    },
+    {
+     "id": "c",
+     "text": "Ampicillin"
+    },
+    {
+     "id": "d",
+     "text": "Linezolid or high-dose daptomycin"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Combined with source control.",
+   "why_not": {
+    "a": "Enterococci resist cephalosporins.",
+    "b": "VanA resists teicoplanin.",
+    "c": "Most E. faecium resist ampicillin."
+   },
+   "level": "Core",
+   "drugs": [
+    "linezolid",
+    "daptomycin"
+   ],
+   "organisms": [
+    "vre"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-col",
+   "stem": "VRE grows from urine of a catheterised patient with no symptoms. What should you do?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Change the catheter; do not treat"
+    },
+    {
+     "id": "b",
+     "text": "Start daptomycin"
+    },
+    {
+     "id": "c",
+     "text": "Start nitrofurantoin"
+    },
+    {
+     "id": "d",
+     "text": "Start linezolid"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Asymptomatic bacteriuria should not be treated in most patients.",
+   "why_not": {
+    "b": "Not indicated.",
+    "c": "Not indicated.",
+    "d": "Not indicated."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "vre"
+   ],
+   "source": "idsa-uti-asb-2019",
+   "reviewed": false
+  },
+  {
+   "id": "q6-risk",
+   "stem": "Which exposure most increases the risk of VRE?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Prolonged broad-spectrum antibiotics in hospital"
+    },
+    {
+     "id": "b",
+     "text": "Oral nitrofurantoin for 5 days"
+    },
+    {
+     "id": "c",
+     "text": "Doxycycline for acne"
+    },
+    {
+     "id": "d",
+     "text": "A single dose of benzathine penicillin"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Vancomycin, cephalosporins and carbapenems all select VRE.",
+   "why_not": {
+    "b": "Low risk.",
+    "c": "Low risk.",
+    "d": "Low risk."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "vre"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

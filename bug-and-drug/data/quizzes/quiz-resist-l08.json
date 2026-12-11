@@ -1,0 +1,227 @@
+{
+ "id": "quiz-resist-l08",
+ "module": "how-bugs-fight-back",
+ "lesson": "l08-efflux-porins-and-pseudomonas",
+ "questions": [
+  {
+   "id": "q1-dtr",
+   "stem": "What does \"DTR Pseudomonas\" mean?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Resistant to aminoglycosides only"
+    },
+    {
+     "id": "b",
+     "text": "Resistant to all first-line anti-pseudomonal β-lactams and fluoroquinolones"
+    },
+    {
+     "id": "c",
+     "text": "Susceptible to everything"
+    },
+    {
+     "id": "d",
+     "text": "Resistant to colistin only"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Difficult-to-treat resistance.",
+   "why_not": {
+    "a": "Not the definition.",
+    "c": "The opposite.",
+    "d": "Not the definition."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "pseudomonas-aeruginosa-dtr"
+   ],
+   "source": "idsa-amr-2026",
+   "reviewed": false
+  },
+  {
+   "id": "q2-cefto",
+   "stem": "Which drug is usually active against DTR Pseudomonas without a carbapenemase?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ceftriaxone"
+    },
+    {
+     "id": "b",
+     "text": "Tigecycline"
+    },
+    {
+     "id": "c",
+     "text": "Ertapenem"
+    },
+    {
+     "id": "d",
+     "text": "Ceftolozane-tazobactam"
+    }
+   ],
+   "answer": "d",
+   "explanation": "It resists Pseudomonas AmpC and efflux.",
+   "why_not": {
+    "a": "Intrinsically inactive.",
+    "b": "Intrinsically inactive.",
+    "c": "Intrinsically inactive."
+   },
+   "level": "Core",
+   "drugs": [
+    "ceftolozane-tazobactam"
+   ],
+   "organisms": [
+    "pseudomonas-aeruginosa-dtr"
+   ],
+   "source": "idsa-amr-2026",
+   "reviewed": false
+  },
+  {
+   "id": "q3-mbl",
+   "stem": "A carbapenem-resistant Pseudomonas carries VIM. Which drug fails?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Cefiderocol"
+    },
+    {
+     "id": "b",
+     "text": "Ceftolozane-tazobactam"
+    },
+    {
+     "id": "c",
+     "text": "Aztreonam (if no other enzymes)"
+    },
+    {
+     "id": "d",
+     "text": "Colistin"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Metallo-β-lactamases destroy ceftolozane and ceftazidime-avibactam.",
+   "why_not": {
+    "a": "Often active.",
+    "c": "Aztreonam escapes metallo-enzymes.",
+    "d": "Often active."
+   },
+   "level": "Core",
+   "drugs": [
+    "ceftolozane-tazobactam"
+   ],
+   "organisms": [
+    "pseudomonas-aeruginosa-dtr"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-colon",
+   "stem": "Pseudomonas grows from the sputum of a ventilated patient with no new infiltrate and stable oxygenation. What is best?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Start two anti-pseudomonal drugs"
+    },
+    {
+     "id": "b",
+     "text": "Start meropenem"
+    },
+    {
+     "id": "c",
+     "text": "Do not treat; observe"
+    },
+    {
+     "id": "d",
+     "text": "Start colistin"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Airway colonisation is common.",
+   "why_not": {
+    "a": "Not indicated.",
+    "b": "Not indicated.",
+    "d": "Not indicated."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "pseudomonas-aeruginosa"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-emerge",
+   "stem": "Why should Pseudomonas be re-cultured when fever recurs during a long treatment course?",
+   "options": [
+    {
+     "id": "a",
+     "text": "To check the Gram stain"
+    },
+    {
+     "id": "b",
+     "text": "Resistance often emerges during treatment"
+    },
+    {
+     "id": "c",
+     "text": "To confirm the species only"
+    },
+    {
+     "id": "d",
+     "text": "Pseudomonas never changes"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Mutations in porins, pumps and AmpC accumulate.",
+   "why_not": {
+    "a": "Not enough.",
+    "c": "Susceptibility matters more.",
+    "d": "It frequently changes."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "pseudomonas-aeruginosa"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q6-single",
+   "stem": "Once susceptibility is known for a Pseudomonas bacteraemia, how many active drugs are usually needed?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Two drugs for the whole course"
+    },
+    {
+     "id": "b",
+     "text": "None after source control"
+    },
+    {
+     "id": "c",
+     "text": "One active drug"
+    },
+    {
+     "id": "d",
+     "text": "Three drugs"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Combination therapy is mainly for the empirical phase or special situations.",
+   "why_not": {
+    "a": "Not needed for most infections.",
+    "b": "Bacteraemia needs treatment.",
+    "d": "Not needed."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "pseudomonas-aeruginosa"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

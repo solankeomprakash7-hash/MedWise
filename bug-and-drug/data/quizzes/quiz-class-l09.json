@@ -1,0 +1,228 @@
+{
+ "id": "quiz-class-l09",
+ "module": "drug-class-deep-dives",
+ "lesson": "l09-glycopeptides-and-lipoglycopeptides",
+ "questions": [
+  {
+   "id": "q1-mssa",
+   "stem": "Why should MSSA bacteraemia be switched from vancomycin to cloxacillin or cefazolin?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Vancomycin is not active against MSSA"
+    },
+    {
+     "id": "b",
+     "text": "β-lactams kill MSSA faster and outcomes are better"
+    },
+    {
+     "id": "c",
+     "text": "Vancomycin is more expensive"
+    },
+    {
+     "id": "d",
+     "text": "To reduce the hospital stay only"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Vancomycin is active but inferior.",
+   "why_not": {
+    "a": "It is active, just inferior.",
+    "c": "Cost is not the main reason.",
+    "d": "Outcomes are the reason."
+   },
+   "level": "Core",
+   "drugs": [
+    "vancomycin",
+    "cloxacillin"
+   ],
+   "organisms": [
+    "mssa"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-rate",
+   "stem": "Flushing and itch during a fast vancomycin infusion is best managed by:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Giving adrenaline"
+    },
+    {
+     "id": "b",
+     "text": "Labelling the patient as allergic"
+    },
+    {
+     "id": "c",
+     "text": "Switching to teicoplanin permanently"
+    },
+    {
+     "id": "d",
+     "text": "Slowing the infusion"
+    }
+   ],
+   "answer": "d",
+   "explanation": "It is histamine release from fast infusion, not allergy.",
+   "why_not": {
+    "a": "Not anaphylaxis.",
+    "b": "It is not allergy.",
+    "c": "Usually not needed."
+   },
+   "level": "Core",
+   "drugs": [
+    "vancomycin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-oral",
+   "stem": "When is oral vancomycin used?",
+   "options": [
+    {
+     "id": "a",
+     "text": "MRSA pneumonia"
+    },
+    {
+     "id": "b",
+     "text": "MRSA bacteraemia step-down"
+    },
+    {
+     "id": "c",
+     "text": "Streptococcal pharyngitis"
+    },
+    {
+     "id": "d",
+     "text": "Clostridioides difficile infection"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Oral vancomycin is not absorbed, so it acts only in the gut.",
+   "why_not": {
+    "a": "Not absorbed.",
+    "b": "Not absorbed.",
+    "c": "Not indicated."
+   },
+   "level": "Core",
+   "drugs": [
+    "vancomycin"
+   ],
+   "organisms": [
+    "clostridioides-difficile"
+   ],
+   "source": "idsa-cdi-2021",
+   "reviewed": false
+  },
+  {
+   "id": "q4-auc",
+   "stem": "What is the current preferred target for vancomycin monitoring in serious MRSA infection?",
+   "options": [
+    {
+     "id": "a",
+     "text": "No monitoring needed"
+    },
+    {
+     "id": "b",
+     "text": "Peak above 40 mg/L"
+    },
+    {
+     "id": "c",
+     "text": "AUC 400–600 mg·h/L"
+    },
+    {
+     "id": "d",
+     "text": "Trough above 25 mg/L"
+    }
+   ],
+   "answer": "c",
+   "explanation": "AUC-guided dosing reduces kidney injury compared with high troughs.",
+   "why_not": {
+    "a": "Monitoring is needed.",
+    "b": "Peaks are not the target.",
+    "d": "Too high; more kidney injury."
+   },
+   "level": "Core",
+   "drugs": [
+    "vancomycin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-teico",
+   "stem": "Which is an advantage of teicoplanin over vancomycin?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Activity against Gram-negatives"
+    },
+    {
+     "id": "b",
+     "text": "No loading dose needed"
+    },
+    {
+     "id": "c",
+     "text": "Activity against VanA VRE"
+    },
+    {
+     "id": "d",
+     "text": "Once-daily dosing and less nephrotoxicity"
+    }
+   ],
+   "answer": "d",
+   "explanation": "It needs loading doses but then is given once a day.",
+   "why_not": {
+    "a": "No Gram-negative activity.",
+    "b": "Loading doses are needed.",
+    "c": "VanA strains resist teicoplanin."
+   },
+   "level": "Core",
+   "drugs": [
+    "teicoplanin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q6-day3",
+   "stem": "On day 3, cultures are negative, there is no MRSA risk and the patient is improving on vancomycin plus piperacillin-tazobactam. What is best?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Add linezolid"
+    },
+    {
+     "id": "b",
+     "text": "Continue both for 14 days"
+    },
+    {
+     "id": "c",
+     "text": "Change vancomycin to teicoplanin"
+    },
+    {
+     "id": "d",
+     "text": "Stop vancomycin"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Empirical MRSA cover should stop when MRSA is not found.",
+   "why_not": {
+    "a": "No indication.",
+    "b": "No indication and more kidney injury.",
+    "c": "Still unnecessary."
+   },
+   "level": "Core",
+   "drugs": [
+    "vancomycin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

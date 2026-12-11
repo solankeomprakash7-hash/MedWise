@@ -20,64 +20,72 @@
       "title": "Four ways to survive an antibiotic",
       "subtitle": "Destroy, change, block or pump out",
       "minutes": 10,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-resist-l01"
     },
     {
       "slug": "l02-lactamases-made-simple",
       "title": "β-lactamases made simple",
       "subtitle": "A family tree you can remember",
       "minutes": 12,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-resist-l02"
     },
     {
       "slug": "l03-esbl",
       "title": "ESBL",
       "subtitle": "The resistance you will meet every week",
       "minutes": 12,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-resist-l03"
     },
     {
       "slug": "l04-ampc",
       "title": "AmpC",
       "subtitle": "The hidden inducer",
       "minutes": 10,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-resist-l04"
     },
     {
       "slug": "l05-carbapenemases",
       "title": "Carbapenemases",
       "subtitle": "NDM, OXA-48 and KPC",
       "minutes": 14,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-resist-l05"
     },
     {
       "slug": "l06-mrsa",
       "title": "MRSA",
       "subtitle": "One altered PBP, a whole class lost",
       "minutes": 10,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-resist-l06"
     },
     {
       "slug": "l07-vre",
       "title": "VRE",
       "subtitle": "When the wall target changes",
       "minutes": 10,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-resist-l07"
     },
     {
       "slug": "l08-efflux-porins-and-pseudomonas",
       "title": "Efflux, porins and Pseudomonas",
       "subtitle": "Many small doors closing",
       "minutes": 10,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-resist-l08"
     }
   ]
 }

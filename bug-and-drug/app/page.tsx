@@ -26,7 +26,7 @@ export default function Landing() {
   const different = [
     { icon: MapPin, title: 'India first', body: 'Built around Indian resistance (ESBL and carbapenemases in our hospitals), tropical fevers like scrub typhus and enteric fever, the national treatment guidelines, and the WHO AWaRe group of every drug.' },
     { icon: Layers, title: 'The Redundancy Detector', body: 'Pick two or more drugs and their overlapping cover lights up, followed by one question: what does the second drug add?' },
-    { icon: BookOpen, title: 'Mapped to the Indian curriculum', body: 'Every lesson is tagged with its NMC CBME competency code, so it fits your syllabus and exam preparation.' },
+    { icon: BookOpen, title: 'One routine for every decision', body: 'Every lesson plugs into the same eight-step bedside checklist, so what you learn turns into what you prescribe.' },
     { icon: Stethoscope, title: 'Written by a practising physician', body: 'Each lesson carries an author’s note from the ward: the pearl you would otherwise learn from a senior at 3 a.m.' },
   ];
 

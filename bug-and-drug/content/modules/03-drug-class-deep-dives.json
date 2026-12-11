@@ -20,96 +20,108 @@
       "title": "Penicillins",
       "subtitle": "From penicillin G to piperacillin-tazobactam",
       "minutes": 14,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-class-l01"
     },
     {
       "slug": "l02-cephalosporins",
       "title": "Cephalosporins",
       "subtitle": "Five generations without the confusion",
       "minutes": 14,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-class-l02"
     },
     {
       "slug": "l03-carbapenems-and-monobactams",
       "title": "Carbapenems and monobactams",
       "subtitle": "The drugs to protect",
       "minutes": 12,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-class-l03"
     },
     {
       "slug": "l04-newer-lactam-combinations",
       "title": "Newer β-lactam combinations",
       "subtitle": "Avibactam, relebactam and friends",
       "minutes": 12,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-class-l04"
     },
     {
       "slug": "l05-aminoglycosides",
       "title": "Aminoglycosides",
       "subtitle": "Fast killers with a narrow margin",
       "minutes": 12,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-class-l05"
     },
     {
       "slug": "l06-fluoroquinolones",
       "title": "Fluoroquinolones",
       "subtitle": "Great absorption, many traps",
       "minutes": 12,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-class-l06"
     },
     {
       "slug": "l07-macrolides-and-lincosamides",
       "title": "Macrolides and lincosamides",
       "subtitle": "Atypicals, toxins and the QT interval",
       "minutes": 10,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-class-l07"
     },
     {
       "slug": "l08-tetracyclines",
       "title": "Tetracyclines",
       "subtitle": "Doxycycline, minocycline and tigecycline",
       "minutes": 10,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-class-l08"
     },
     {
       "slug": "l09-glycopeptides-and-lipoglycopeptides",
       "title": "Glycopeptides and lipoglycopeptides",
       "subtitle": "Vancomycin, teicoplanin and beyond",
       "minutes": 12,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-class-l09"
     },
     {
       "slug": "l10-oxazolidinones",
       "title": "Oxazolidinones",
       "subtitle": "Linezolid and tedizolid",
       "minutes": 10,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-class-l10"
     },
     {
       "slug": "l11-polymyxins",
       "title": "Polymyxins",
       "subtitle": "Colistin and polymyxin B, the last line",
       "minutes": 12,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-class-l11"
     },
     {
       "slug": "l12-the-others",
       "title": "The others",
       "subtitle": "Metronidazole, nitrofurantoin, fosfomycin and co-trimoxazole",
       "minutes": 12,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-class-l12"
     }
   ]
 }

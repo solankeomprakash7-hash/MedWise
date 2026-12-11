@@ -1,0 +1,231 @@
+{
+ "id": "quiz-resist-l04",
+ "module": "how-bugs-fight-back",
+ "lesson": "l04-ampc",
+ "questions": [
+  {
+   "id": "q1-highrisk",
+   "stem": "Which organism is high-risk for clinically significant inducible AmpC?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Enterobacter cloacae"
+    },
+    {
+     "id": "b",
+     "text": "Escherichia coli"
+    },
+    {
+     "id": "c",
+     "text": "Salmonella Typhi"
+    },
+    {
+     "id": "d",
+     "text": "Proteus mirabilis"
+    }
+   ],
+   "answer": "a",
+   "explanation": "E. cloacae, K. aerogenes and C. freundii.",
+   "why_not": {
+    "b": "Low-level, non-inducible AmpC.",
+    "c": "Not an AmpC concern.",
+    "d": "Lacks chromosomal AmpC."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "enterobacter-cloacae"
+   ],
+   "source": "idsa-amr-2026",
+   "reviewed": false
+  },
+  {
+   "id": "q2-drug",
+   "stem": "For E. cloacae bacteraemia without an ESBL, which drug is preferred?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ceftriaxone"
+    },
+    {
+     "id": "b",
+     "text": "Amoxicillin-clavulanate"
+    },
+    {
+     "id": "c",
+     "text": "Cefepime"
+    },
+    {
+     "id": "d",
+     "text": "Piperacillin-tazobactam"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Cefepime is stable against AmpC.",
+   "why_not": {
+    "a": "Can fail through derepression.",
+    "b": "Intrinsic resistance.",
+    "d": "Less reliable for serious infection."
+   },
+   "level": "Core",
+   "drugs": [
+    "cefepime"
+   ],
+   "organisms": [
+    "enterobacter-cloacae"
+   ],
+   "source": "idsa-amr-2026",
+   "reviewed": false
+  },
+  {
+   "id": "q3-relapse",
+   "stem": "Why can E. cloacae relapse on ceftriaxone after an initial susceptible report?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The lab made an error"
+    },
+    {
+     "id": "b",
+     "text": "Ceftriaxone levels fall over time"
+    },
+    {
+     "id": "c",
+     "text": "Derepressed AmpC mutants are selected during treatment"
+    },
+    {
+     "id": "d",
+     "text": "A new plasmid is always acquired"
+    }
+   ],
+   "answer": "c",
+   "explanation": "The population shifts to constant AmpC producers.",
+   "why_not": {
+    "a": "This is a recognised biological pattern.",
+    "b": "Levels stay steady.",
+    "d": "No new gene is needed."
+   },
+   "level": "Core",
+   "drugs": [
+    "ceftriaxone"
+   ],
+   "organisms": [
+    "enterobacter-cloacae"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-esbl",
+   "stem": "An Enterobacter isolate carries both AmpC and an ESBL. Which drug is most reliable for serious infection?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Piperacillin-tazobactam"
+    },
+    {
+     "id": "b",
+     "text": "Meropenem"
+    },
+    {
+     "id": "c",
+     "text": "Cefepime"
+    },
+    {
+     "id": "d",
+     "text": "Ceftriaxone"
+    }
+   ],
+   "answer": "b",
+   "explanation": "ESBLs can destroy cefepime.",
+   "why_not": {
+    "a": "Unreliable.",
+    "c": "Unreliable with an ESBL.",
+    "d": "Destroyed."
+   },
+   "level": "Core",
+   "drugs": [
+    "meropenem"
+   ],
+   "organisms": [
+    "enterobacter-cloacae"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-serratia",
+   "stem": "Which statement about Serratia and AmpC is correct?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Serratia is colistin-susceptible"
+    },
+    {
+     "id": "b",
+     "text": "Serratia has no AmpC"
+    },
+    {
+     "id": "c",
+     "text": "Clinically significant derepression is less common than in Enterobacter"
+    },
+    {
+     "id": "d",
+     "text": "Serratia always needs a carbapenem"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Many guidelines allow ceftriaxone for mild Serratia infection.",
+   "why_not": {
+    "a": "Serratia is intrinsically colistin-resistant.",
+    "b": "It carries chromosomal AmpC.",
+    "d": "Not always."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "serratia-marcescens"
+   ],
+   "source": "idsa-amr-2026",
+   "reviewed": false
+  },
+  {
+   "id": "q6-plasmid",
+   "stem": "Which result suggests plasmid AmpC rather than an ESBL in E. coli?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Vancomycin resistance"
+    },
+    {
+     "id": "b",
+     "text": "Cefoxitin resistance"
+    },
+    {
+     "id": "c",
+     "text": "Ampicillin susceptibility"
+    },
+    {
+     "id": "d",
+     "text": "Meropenem resistance"
+    }
+   ],
+   "answer": "b",
+   "explanation": "ESBLs spare cephamycins such as cefoxitin; AmpC destroys them.",
+   "why_not": {
+    "a": "Irrelevant to E. coli.",
+    "c": "Would argue against both.",
+    "d": "Suggests a carbapenemase."
+   },
+   "level": "Core",
+   "drugs": [
+    "cefoxitin"
+   ],
+   "organisms": [
+    "escherichia-coli"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

@@ -1,0 +1,229 @@
+{
+ "id": "quiz-class-l10",
+ "module": "drug-class-deep-dives",
+ "lesson": "l10-oxazolidinones",
+ "questions": [
+  {
+   "id": "q1-plt",
+   "stem": "Which adverse effect is most common with linezolid courses beyond 2 weeks?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ototoxicity"
+    },
+    {
+     "id": "b",
+     "text": "Nephrotoxicity"
+    },
+    {
+     "id": "c",
+     "text": "Hyperkalaemia"
+    },
+    {
+     "id": "d",
+     "text": "Thrombocytopenia"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Check a full blood count weekly on long courses.",
+   "why_not": {
+    "a": "Not typical.",
+    "b": "Not typical.",
+    "c": "That is trimethoprim."
+   },
+   "level": "Core",
+   "drugs": [
+    "linezolid"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-ssri",
+   "stem": "Which drug combination with linezolid risks serotonin syndrome?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Metformin"
+    },
+    {
+     "id": "b",
+     "text": "Sertraline"
+    },
+    {
+     "id": "c",
+     "text": "Paracetamol"
+    },
+    {
+     "id": "d",
+     "text": "Omeprazole"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Linezolid is a weak MAO inhibitor.",
+   "why_not": {
+    "a": "No interaction.",
+    "c": "No interaction.",
+    "d": "No interaction."
+   },
+   "level": "Core",
+   "drugs": [
+    "linezolid"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-oral",
+   "stem": "Why can linezolid be switched from IV to oral at the same dose?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Oral bioavailability is close to 100%"
+    },
+    {
+     "id": "b",
+     "text": "It is not absorbed, so dose does not matter"
+    },
+    {
+     "id": "c",
+     "text": "Oral forms last longer"
+    },
+    {
+     "id": "d",
+     "text": "Oral tablets are more potent"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Same dose by both routes.",
+   "why_not": {
+    "b": "It is well absorbed.",
+    "c": "Not true.",
+    "d": "Same drug, same potency."
+   },
+   "level": "Core",
+   "drugs": [
+    "linezolid"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-vre",
+   "stem": "Which drug is a main treatment for VRE bacteraemia?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ceftriaxone"
+    },
+    {
+     "id": "b",
+     "text": "Linezolid"
+    },
+    {
+     "id": "c",
+     "text": "Ampicillin for E. faecium"
+    },
+    {
+     "id": "d",
+     "text": "Teicoplanin"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Linezolid or high-dose daptomycin.",
+   "why_not": {
+    "a": "Enterococci resist cephalosporins.",
+    "c": "Most E. faecium are ampicillin-resistant.",
+    "d": "VanA VRE resist it."
+   },
+   "level": "Core",
+   "drugs": [
+    "linezolid"
+   ],
+   "organisms": [
+    "vre"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-gn",
+   "stem": "Linezolid has no useful activity against:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Escherichia coli"
+    },
+    {
+     "id": "b",
+     "text": "Nocardia"
+    },
+    {
+     "id": "c",
+     "text": "Streptococcus pneumoniae"
+    },
+    {
+     "id": "d",
+     "text": "MRSA"
+    }
+   ],
+   "answer": "a",
+   "explanation": "It is a Gram-positive drug.",
+   "why_not": {
+    "b": "Active.",
+    "c": "Covered.",
+    "d": "Covered."
+   },
+   "level": "Core",
+   "drugs": [
+    "linezolid"
+   ],
+   "organisms": [
+    "escherichia-coli"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q6-tb",
+   "stem": "Why should linezolid be protected in India?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It is very expensive"
+    },
+    {
+     "id": "b",
+     "text": "It is a core drug for drug-resistant TB"
+    },
+    {
+     "id": "c",
+     "text": "It is a Reserve drug for Gram-negatives"
+    },
+    {
+     "id": "d",
+     "text": "It is the only drug for MSSA"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Casual use risks resistance in a key MDR-TB drug.",
+   "why_not": {
+    "a": "Generics are cheap.",
+    "c": "No Gram-negative activity.",
+    "d": "Many drugs treat MSSA."
+   },
+   "level": "Core",
+   "drugs": [
+    "linezolid"
+   ],
+   "organisms": [
+    "mycobacterium-tuberculosis"
+   ],
+   "source": "ntep-dr-tb",
+   "reviewed": false
+  }
+ ]
+}

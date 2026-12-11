@@ -19,6 +19,9 @@ export function MiniMatrix({ data, showDrafts, sources }: { data: MatrixData; sh
   let lastGroup = '';
   return (
     <div>
+      {data.drugs.length > 4 && (
+        <p className="label mb-2 !text-[0.6rem] text-muted md:hidden">Swipe sideways for all {data.drugs.length} drugs →</p>
+      )}
       <div className="relative overflow-x-auto overscroll-x-contain border border-rule bg-cream-raised">
         <table className="border-separate border-spacing-0">
           <thead>
@@ -27,8 +30,8 @@ export function MiniMatrix({ data, showDrafts, sources }: { data: MatrixData; sh
                 <span className="label !text-[0.6rem] text-muted">Organism ↓ · Drug →</span>
               </th>
               {data.drugs.map((d) => (
-                <th key={d.id} scope="col" className="h-36 min-w-11 border-b border-rule p-0 align-bottom">
-                  <div className="mx-auto flex h-full w-11 items-end justify-center pb-2">
+                <th key={d.id} scope="col" className="h-48 w-11 min-w-11 max-w-11 border-b border-rule p-0 align-bottom">
+                  <div className="mx-auto flex h-full w-11 items-end justify-center overflow-hidden pb-2">
                     <span className="label rotate-180 !text-[0.66rem] !tracking-[0.06em] text-ink [writing-mode:vertical-rl]">{d.name}</span>
                   </div>
                 </th>

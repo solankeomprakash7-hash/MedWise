@@ -1,0 +1,229 @@
+{
+ "id": "quiz-class-l03",
+ "module": "drug-class-deep-dives",
+ "lesson": "l03-carbapenems-and-monobactams",
+ "questions": [
+  {
+   "id": "q1-ertapenem",
+   "stem": "Which carbapenem lacks activity against Pseudomonas and Acinetobacter?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Meropenem"
+    },
+    {
+     "id": "b",
+     "text": "Doripenem"
+    },
+    {
+     "id": "c",
+     "text": "Ertapenem"
+    },
+    {
+     "id": "d",
+     "text": "Imipenem-cilastatin"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Ertapenem is ideal for ESBL Enterobacterales in stable patients but misses non-fermenters.",
+   "why_not": {
+    "a": "Meropenem covers both.",
+    "b": "Doripenem covers Pseudomonas.",
+    "d": "Imipenem covers both."
+   },
+   "level": "Core",
+   "drugs": [
+    "ertapenem"
+   ],
+   "organisms": [
+    "pseudomonas-aeruginosa"
+   ],
+   "source": "eucast-expected",
+   "reviewed": false
+  },
+  {
+   "id": "q2-gap",
+   "stem": "Which organism is NOT covered by any carbapenem?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Stenotrophomonas maltophilia"
+    },
+    {
+     "id": "b",
+     "text": "Enterobacter cloacae"
+    },
+    {
+     "id": "c",
+     "text": "ESBL E. coli"
+    },
+    {
+     "id": "d",
+     "text": "Bacteroides fragilis"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Stenotrophomonas makes an intrinsic metallo-β-lactamase; co-trimoxazole is first-line.",
+   "why_not": {
+    "b": "Carbapenems are stable to AmpC.",
+    "c": "Carbapenems are the drugs of choice for serious ESBL infection.",
+    "d": "Carbapenems cover anaerobes well."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "stenotrophomonas-maltophilia"
+   ],
+   "source": "eucast-expected",
+   "reviewed": false
+  },
+  {
+   "id": "q3-seizure",
+   "stem": "Which carbapenem carries the highest seizure risk, especially in kidney failure?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Doripenem"
+    },
+    {
+     "id": "b",
+     "text": "Meropenem"
+    },
+    {
+     "id": "c",
+     "text": "Ertapenem"
+    },
+    {
+     "id": "d",
+     "text": "Imipenem-cilastatin"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Meropenem is preferred in meningitis and in patients prone to seizures.",
+   "why_not": {
+    "a": "Lower risk than imipenem.",
+    "b": "Lower seizure risk than imipenem.",
+    "c": "Lower risk than imipenem."
+   },
+   "level": "Core",
+   "drugs": [
+    "imipenem-cilastatin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-aztreonam-ndm",
+   "stem": "Why is aztreonam useful against NDM-producing Enterobacterales?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It blocks efflux pumps"
+    },
+    {
+     "id": "b",
+     "text": "Metallo-β-lactamases cannot hydrolyse it"
+    },
+    {
+     "id": "c",
+     "text": "It is a carbapenem"
+    },
+    {
+     "id": "d",
+     "text": "It binds PBP2a"
+    }
+   ],
+   "answer": "b",
+   "explanation": "NDM spares aztreonam, but co-carried ESBLs and AmpC do not, so avibactam is added.",
+   "why_not": {
+    "a": "It has no effect on pumps.",
+    "c": "It is a monobactam.",
+    "d": "PBP2a is a staphylococcal target."
+   },
+   "level": "Core",
+   "drugs": [
+    "aztreonam"
+   ],
+   "organisms": [
+    "cre-ndm"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-stepdown",
+   "stem": "A patient on meropenem for ESBL E. coli bacteraemia is stable on day 4. Which step-down is usually appropriate?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ceftriaxone"
+    },
+    {
+     "id": "b",
+     "text": "Colistin"
+    },
+    {
+     "id": "c",
+     "text": "Ertapenem"
+    },
+    {
+     "id": "d",
+     "text": "Amoxicillin-clavulanate"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Ertapenem keeps ESBL cover and spares anti-pseudomonal carbapenems.",
+   "why_not": {
+    "a": "ESBLs destroy ceftriaxone.",
+    "b": "A last-line toxic drug that is not needed here.",
+    "d": "Unreliable against ESBL in bacteraemia."
+   },
+   "level": "Core",
+   "drugs": [
+    "ertapenem"
+   ],
+   "organisms": [
+    "esbl-e-coli"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q6-faropenem",
+   "stem": "What is the main concern with routine use of oral faropenem in India?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It is too narrow"
+    },
+    {
+     "id": "b",
+     "text": "It is only available IV"
+    },
+    {
+     "id": "c",
+     "text": "It covers MRSA too well"
+    },
+    {
+     "id": "d",
+     "text": "It may spread carbapenem resistance in the community"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Faropenem is a penem; overuse in the community risks selecting carbapenem resistance.",
+   "why_not": {
+    "a": "It is broad.",
+    "b": "It is an oral drug.",
+    "c": "It does not cover MRSA."
+   },
+   "level": "Core",
+   "drugs": [
+    "faropenem"
+   ],
+   "organisms": [],
+   "source": "ncdc-icmr-2025",
+   "reviewed": false
+  }
+ ]
+}

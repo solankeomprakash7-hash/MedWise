@@ -1,0 +1,235 @@
+{
+ "id": "quiz-class-l07",
+ "module": "drug-class-deep-dives",
+ "lesson": "l07-macrolides-and-lincosamides",
+ "questions": [
+  {
+   "id": "q1-atyp",
+   "stem": "Why is a macrolide added to a β-lactam in hospitalised community-acquired pneumonia?",
+   "options": [
+    {
+     "id": "a",
+     "text": "To cover atypical organisms such as Legionella and Mycoplasma"
+    },
+    {
+     "id": "b",
+     "text": "To cover Pseudomonas"
+    },
+    {
+     "id": "c",
+     "text": "To cover MRSA"
+    },
+    {
+     "id": "d",
+     "text": "To reduce β-lactam toxicity"
+    }
+   ],
+   "answer": "a",
+   "explanation": "β-lactams do not cover atypicals.",
+   "why_not": {
+    "b": "Macrolides have no anti-pseudomonal activity.",
+    "c": "Macrolides are unreliable for MRSA.",
+    "d": "Not the reason."
+   },
+   "level": "Core",
+   "drugs": [
+    "azithromycin"
+   ],
+   "organisms": [
+    "legionella-pneumophila",
+    "mycoplasma-pneumoniae"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-clari-cyp",
+   "stem": "Which macrolide strongly inhibits CYP3A4 and causes many drug interactions?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Azithromycin"
+    },
+    {
+     "id": "b",
+     "text": "Clarithromycin"
+    },
+    {
+     "id": "c",
+     "text": "None of them"
+    },
+    {
+     "id": "d",
+     "text": "All macrolides equally"
+    }
+   ],
+   "answer": "b",
+   "explanation": "It raises levels of statins, colchicine and calcium-channel blockers.",
+   "why_not": {
+    "a": "Azithromycin has few CYP interactions.",
+    "c": "Clarithromycin and erythromycin do.",
+    "d": "They differ."
+   },
+   "level": "Core",
+   "drugs": [
+    "clarithromycin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-dtest",
+   "stem": "An S. aureus isolate is erythromycin-resistant and clindamycin-susceptible. What test should be done before using clindamycin?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A D-test for inducible clindamycin resistance"
+    },
+    {
+     "id": "b",
+     "text": "A cefoxitin disc"
+    },
+    {
+     "id": "c",
+     "text": "A coagulase test"
+    },
+    {
+     "id": "d",
+     "text": "An oxidase test"
+    }
+   ],
+   "answer": "a",
+   "explanation": "A positive D-test means clindamycin may fail during treatment.",
+   "why_not": {
+    "b": "Detects methicillin resistance.",
+    "c": "Identifies S. aureus, not this resistance.",
+    "d": "Used for Gram-negatives."
+   },
+   "level": "Core",
+   "drugs": [
+    "clindamycin"
+   ],
+   "organisms": [
+    "mssa",
+    "mrsa"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-toxin",
+   "stem": "Why is clindamycin added in streptococcal toxic shock?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It covers Pseudomonas"
+    },
+    {
+     "id": "b",
+     "text": "It suppresses toxin production"
+    },
+    {
+     "id": "c",
+     "text": "It speeds up penicillin killing"
+    },
+    {
+     "id": "d",
+     "text": "It prevents nephrotoxicity"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Protein synthesis inhibitors switch off toxin production.",
+   "why_not": {
+    "a": "No anti-pseudomonal activity.",
+    "c": "Not the mechanism.",
+    "d": "No such effect."
+   },
+   "level": "Core",
+   "drugs": [
+    "clindamycin"
+   ],
+   "organisms": [
+    "streptococcus-pyogenes"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-cdi",
+   "stem": "Which antibiotic carries one of the highest risks of C. difficile infection?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Doxycycline"
+    },
+    {
+     "id": "b",
+     "text": "Benzathine penicillin"
+    },
+    {
+     "id": "c",
+     "text": "Clindamycin"
+    },
+    {
+     "id": "d",
+     "text": "Nitrofurantoin"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Clindamycin, fluoroquinolones, cephalosporins and carbapenems carry the highest risk.",
+   "why_not": {
+    "a": "Relatively low risk.",
+    "b": "Low risk.",
+    "d": "Low risk."
+   },
+   "level": "Core",
+   "drugs": [
+    "clindamycin"
+   ],
+   "organisms": [
+    "clostridioides-difficile"
+   ],
+   "source": "idsa-cdi-2021",
+   "reviewed": false
+  },
+  {
+   "id": "q6-pneumo",
+   "stem": "Why is azithromycin alone not enough for pneumococcal pneumonia in India?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It is only bacteriostatic"
+    },
+    {
+     "id": "b",
+     "text": "It does not reach the lungs"
+    },
+    {
+     "id": "c",
+     "text": "Pneumococcal macrolide resistance is substantial"
+    },
+    {
+     "id": "d",
+     "text": "It is too expensive"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Use it as an atypical add-on to a β-lactam.",
+   "why_not": {
+    "a": "Many bacteriostatic drugs work; resistance is the issue.",
+    "b": "Lung levels are high.",
+    "d": "Cost is not the reason."
+   },
+   "level": "Core",
+   "drugs": [
+    "azithromycin"
+   ],
+   "organisms": [
+    "streptococcus-pneumoniae"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

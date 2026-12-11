@@ -1,0 +1,42 @@
+---
+title: Newer β-lactam combinations
+hook: "The report says 'Klebsiella pneumoniae, carbapenem-resistant'. The consultant asks one question before choosing a drug: 'Which carbapenemase?' Why does that one word decide everything?"
+minutes: 12
+takeaways:
+  - "New β-lactamase inhibitors differ in which carbapenemases they block: avibactam blocks KPC and OXA-48, vaborbactam and relebactam block KPC but not OXA-48, and none of them block NDM."
+  - "For NDM producers, aztreonam plus avibactam (or cefiderocol) is the usual answer; ceftazidime-avibactam alone fails."
+  - "Ceftolozane-tazobactam is a Pseudomonas drug, not a CRE drug; sulbactam-durlobactam is an Acinetobacter drug."
+  - "These are Reserve drugs: use them for proven or strongly suspected resistant infection, guided by a carbapenemase test."
+---
+
+## Match the inhibitor to the enzyme
+
+The old inhibitors (clavulanate, sulbactam, tazobactam) do not stop carbapenemases. The new ones do, but only some of them.
+
+| Drug | KPC | OXA-48 | NDM (metallo) | Main use |
+|---|---|---|---|---|
+| Ceftazidime-avibactam | Yes | Yes | No | KPC or OXA-48 CRE |
+| Meropenem-vaborbactam | Yes | No | No | KPC CRE |
+| Imipenem-relebactam | Yes | No | No | KPC CRE, some DTR *Pseudomonas* |
+| Aztreonam-avibactam | Yes | Yes | Yes | NDM CRE |
+| Cefiderocol | Yes | Yes | Yes | NDM CRE, some CRAB |
+| Ceftolozane-tazobactam | No | No | No | DTR *Pseudomonas* |
+| Sulbactam-durlobactam | n/a | n/a | n/a | CRAB |
+
+<MiniSpectrum drugs="ceftazidime-avibactam, meropenem-vaborbactam, aztreonam-avibactam, cefiderocol, ceftolozane-tazobactam, sulbactam-durlobactam" orgs="cre-kpc, cre-oxa-48, cre-ndm, pseudomonas-aeruginosa-dtr, crab" />
+
+## Why NDM is different
+
+NDM is a **metallo-β-lactamase**: it uses zinc, and none of the serine-enzyme inhibitors touch it. But metallo-enzymes cannot break **aztreonam**. NDM strains usually also carry ESBLs and AmpC, which do break aztreonam, so avibactam is added to protect it. Where aztreonam-avibactam is not available, the same effect comes from giving **ceftazidime-avibactam with aztreonam** together.
+
+<Sorter prompt="Which drug for this report?" bins="Ceftazidime-avibactam | Aztreonam + avibactam | Ceftolozane-tazobactam | Sulbactam-durlobactam" items="CRE Klebsiella, OXA-48 detected = 0 :: Avibactam inhibits OXA-48. ; CRE Klebsiella, NDM detected = 1 :: Only aztreonam escapes NDM. ; Pseudomonas resistant to meropenem, pip-taz and cefepime, no carbapenemase = 2 :: Often active when resistance is from porin loss and efflux. ; Carbapenem-resistant Acinetobacter = 3 :: Durlobactam protects sulbactam, which itself kills Acinetobacter. ; CRE E. coli, KPC detected = 0 :: Avibactam inhibits KPC; vaborbactam or relebactam combinations also work." />
+
+<IndiaNote>
+In India, NDM and OXA-48 are far more common than KPC, and many isolates carry both. Ask your lab for a rapid carbapenemase test (immunochromatographic or PCR). Without it, ceftazidime-avibactam plus aztreonam is a common empirical choice for sick patients with CRE, but always discuss it with the microbiologist and ID team.
+</IndiaNote>
+
+<WardNote>
+These drugs are expensive and precious. I ask three things before starting one: is this infection or colonisation, which carbapenemase, and is source control done? A drained abscess or a removed line does more than any new molecule.
+</WardNote>
+
+<SourceLine ids="idsa-amr-2026, ncdc-icmr-2025, who-aware-2023, icmr-amrsn" />

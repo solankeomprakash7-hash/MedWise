@@ -1,0 +1,225 @@
+{
+ "id": "quiz-resist-l03",
+ "module": "how-bugs-fight-back",
+ "lesson": "l03-esbl",
+ "questions": [
+  {
+   "id": "q1-merino",
+   "stem": "What did the MERINO trial show?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Higher mortality with piperacillin-tazobactam than meropenem for ceftriaxone-resistant E. coli and Klebsiella bacteraemia"
+    },
+    {
+     "id": "b",
+     "text": "Lower mortality with piperacillin-tazobactam"
+    },
+    {
+     "id": "c",
+     "text": "Equal outcomes"
+    },
+    {
+     "id": "d",
+     "text": "Ceftriaxone was best"
+    }
+   ],
+   "answer": "a",
+   "explanation": "That is why carbapenems are preferred for serious ESBL infection.",
+   "why_not": {
+    "b": "The opposite.",
+    "c": "Outcomes were not equal.",
+    "d": "Ceftriaxone was not studied as a treatment."
+   },
+   "level": "Core",
+   "drugs": [
+    "meropenem",
+    "piperacillin-tazobactam"
+   ],
+   "organisms": [
+    "esbl-e-coli"
+   ],
+   "source": "merino-2018",
+   "reviewed": false
+  },
+  {
+   "id": "q2-cystitis",
+   "stem": "What is the best treatment for ESBL E. coli cystitis in a well patient?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ceftriaxone"
+    },
+    {
+     "id": "b",
+     "text": "Meropenem"
+    },
+    {
+     "id": "c",
+     "text": "Colistin"
+    },
+    {
+     "id": "d",
+     "text": "Nitrofurantoin or fosfomycin"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Oral bladder drugs remain active against most ESBL E. coli.",
+   "why_not": {
+    "a": "ESBLs destroy it.",
+    "b": "Unnecessarily broad for cystitis.",
+    "c": "Toxic and unnecessary."
+   },
+   "level": "Core",
+   "drugs": [
+    "nitrofurantoin",
+    "fosfomycin-oral"
+   ],
+   "organisms": [
+    "esbl-e-coli"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-stepdown",
+   "stem": "A stable patient on meropenem for ESBL bacteraemia can usually step down to:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ceftriaxone"
+    },
+    {
+     "id": "b",
+     "text": "Ertapenem or an active oral drug"
+    },
+    {
+     "id": "c",
+     "text": "Cefixime"
+    },
+    {
+     "id": "d",
+     "text": "Amoxicillin"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Ertapenem is narrower among the carbapenems.",
+   "why_not": {
+    "a": "Destroyed by ESBL.",
+    "c": "Destroyed by ESBL.",
+    "d": "Destroyed by ESBL."
+   },
+   "level": "Core",
+   "drugs": [
+    "ertapenem"
+   ],
+   "organisms": [
+    "esbl-e-coli"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-colonised",
+   "stem": "An ESBL producer is found on a rectal screening swab in a well patient. What should you do?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Start meropenem"
+    },
+    {
+     "id": "b",
+     "text": "Start colistin"
+    },
+    {
+     "id": "c",
+     "text": "Apply contact precautions; do not treat"
+    },
+    {
+     "id": "d",
+     "text": "Repeat the swab daily and treat if still positive"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Colonisation is not infection.",
+   "why_not": {
+    "a": "Treatment of colonisation is not indicated.",
+    "b": "Not indicated.",
+    "d": "Persistence does not mean infection."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-genes",
+   "stem": "ESBL plasmids often also carry resistance to:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Carbapenems only"
+    },
+    {
+     "id": "b",
+     "text": "Fluoroquinolones, aminoglycosides and co-trimoxazole"
+    },
+    {
+     "id": "c",
+     "text": "Metronidazole"
+    },
+    {
+     "id": "d",
+     "text": "Vancomycin"
+    }
+   ],
+   "answer": "b",
+   "explanation": "This is why ESBL producers are often multidrug-resistant.",
+   "why_not": {
+    "a": "Not usually.",
+    "c": "Not relevant.",
+    "d": "Irrelevant to Gram-negatives."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q6-type",
+   "stem": "The commonest ESBL type in India is:",
+   "options": [
+    {
+     "id": "a",
+     "text": "VanA"
+    },
+    {
+     "id": "b",
+     "text": "NDM"
+    },
+    {
+     "id": "c",
+     "text": "CTX-M-15"
+    },
+    {
+     "id": "d",
+     "text": "KPC"
+    }
+   ],
+   "answer": "c",
+   "explanation": "CTX-M enzymes dominate worldwide and in India.",
+   "why_not": {
+    "a": "A vancomycin resistance gene.",
+    "b": "A carbapenemase.",
+    "d": "A carbapenemase."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "icmr-amrsn",
+   "reviewed": false
+  }
+ ]
+}

@@ -1,0 +1,231 @@
+{
+ "id": "quiz-class-l06",
+ "module": "drug-class-deep-dives",
+ "lesson": "l06-fluoroquinolones",
+ "questions": [
+  {
+   "id": "q1-cipro-pneumo",
+   "stem": "Why is ciprofloxacin a poor choice for community-acquired pneumonia?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It is only available IV"
+    },
+    {
+     "id": "b",
+     "text": "It is weak against Streptococcus pneumoniae"
+    },
+    {
+     "id": "c",
+     "text": "It covers Pseudomonas"
+    },
+    {
+     "id": "d",
+     "text": "It does not reach the lungs"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Levofloxacin or moxifloxacin are the respiratory fluoroquinolones.",
+   "why_not": {
+    "a": "It is available orally.",
+    "c": "Pseudomonas cover is not a reason to avoid it.",
+    "d": "Lung penetration is good."
+   },
+   "level": "Core",
+   "drugs": [
+    "ciprofloxacin"
+   ],
+   "organisms": [
+    "streptococcus-pneumoniae"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-moxi",
+   "stem": "Which fluoroquinolone has no useful anti-pseudomonal activity?",
+   "options": [
+    {
+     "id": "a",
+     "text": "All have equal activity"
+    },
+    {
+     "id": "b",
+     "text": "Levofloxacin"
+    },
+    {
+     "id": "c",
+     "text": "Ciprofloxacin"
+    },
+    {
+     "id": "d",
+     "text": "Moxifloxacin"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Moxifloxacin adds anaerobes but loses Pseudomonas and reaches low urinary levels.",
+   "why_not": {
+    "a": "They differ.",
+    "b": "Active at high dose.",
+    "c": "The most anti-pseudomonal of the class."
+   },
+   "level": "Core",
+   "drugs": [
+    "moxifloxacin"
+   ],
+   "organisms": [
+    "pseudomonas-aeruginosa"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-tb",
+   "stem": "Why should fluoroquinolones be avoided for chronic cough before TB is excluded?",
+   "options": [
+    {
+     "id": "a",
+     "text": "They can partly treat TB, delay diagnosis and select resistance"
+    },
+    {
+     "id": "b",
+     "text": "They worsen asthma"
+    },
+    {
+     "id": "c",
+     "text": "They cause TB reactivation"
+    },
+    {
+     "id": "d",
+     "text": "They interfere with sputum smears"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Fluoroquinolone-resistant TB removes a key drug for MDR-TB.",
+   "why_not": {
+    "b": "Not a recognised effect.",
+    "c": "They do not reactivate TB.",
+    "d": "Not the main concern."
+   },
+   "level": "Core",
+   "drugs": [
+    "levofloxacin",
+    "moxifloxacin"
+   ],
+   "organisms": [
+    "mycobacterium-tuberculosis"
+   ],
+   "source": "ncdc-icmr-2025",
+   "reviewed": false
+  },
+  {
+   "id": "q4-chelation",
+   "stem": "A patient on oral ciprofloxacin also takes calcium tablets. What should you advise?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Separate the doses by several hours"
+    },
+    {
+     "id": "b",
+     "text": "Stop the calcium permanently"
+    },
+    {
+     "id": "c",
+     "text": "Take them together with milk"
+    },
+    {
+     "id": "d",
+     "text": "Switch ciprofloxacin to IV"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Polyvalent cations chelate fluoroquinolones and cut absorption.",
+   "why_not": {
+    "b": "Separation is enough.",
+    "c": "Milk and calcium reduce absorption.",
+    "d": "Not needed."
+   },
+   "level": "Core",
+   "drugs": [
+    "ciprofloxacin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-harm",
+   "stem": "Which harm is linked to fluoroquinolones?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Aortic aneurysm and dissection"
+    },
+    {
+     "id": "b",
+     "text": "Red man syndrome"
+    },
+    {
+     "id": "c",
+     "text": "Hyperkalaemia"
+    },
+    {
+     "id": "d",
+     "text": "Grey baby syndrome"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Regulators warn about aortic risk, especially in older patients with vascular disease.",
+   "why_not": {
+    "b": "A vancomycin infusion reaction.",
+    "c": "Trimethoprim.",
+    "d": "Chloramphenicol in neonates."
+   },
+   "level": "Core",
+   "drugs": [
+    "ciprofloxacin",
+    "levofloxacin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q6-cystitis",
+   "stem": "What is the best option for uncomplicated cystitis in a healthy woman?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Nitrofurantoin"
+    },
+    {
+     "id": "b",
+     "text": "Ciprofloxacin"
+    },
+    {
+     "id": "c",
+     "text": "Levofloxacin"
+    },
+    {
+     "id": "d",
+     "text": "Moxifloxacin"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Fluoroquinolones are reserved for when no safer option exists.",
+   "why_not": {
+    "b": "Effective but carries serious harms; not first-line.",
+    "c": "Same concern.",
+    "d": "Low urinary levels."
+   },
+   "level": "Core",
+   "drugs": [
+    "nitrofurantoin"
+   ],
+   "organisms": [],
+   "source": "ncdc-icmr-2025",
+   "reviewed": false
+  }
+ ]
+}

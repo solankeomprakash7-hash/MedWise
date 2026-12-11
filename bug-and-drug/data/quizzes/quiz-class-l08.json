@@ -1,0 +1,229 @@
+{
+ "id": "quiz-class-l08",
+ "module": "drug-class-deep-dives",
+ "lesson": "l08-tetracyclines",
+ "questions": [
+  {
+   "id": "q1-scrub",
+   "stem": "What is the drug of choice for scrub typhus in a non-pregnant adult?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Meropenem"
+    },
+    {
+     "id": "b",
+     "text": "Amikacin"
+    },
+    {
+     "id": "c",
+     "text": "Doxycycline"
+    },
+    {
+     "id": "d",
+     "text": "Ceftriaxone"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Most patients improve within 48 hours.",
+   "why_not": {
+    "a": "β-lactams do not treat Orientia.",
+    "b": "Not active against Orientia.",
+    "d": "β-lactams do not treat Orientia."
+   },
+   "level": "Core",
+   "drugs": [
+    "doxycycline"
+   ],
+   "organisms": [
+    "orientia-tsutsugamushi"
+   ],
+   "source": "ncdc-icmr-2025",
+   "reviewed": false
+  },
+  {
+   "id": "q2-preg",
+   "stem": "Which drug is preferred for scrub typhus in pregnancy?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Azithromycin"
+    },
+    {
+     "id": "b",
+     "text": "Ciprofloxacin"
+    },
+    {
+     "id": "c",
+     "text": "Doxycycline"
+    },
+    {
+     "id": "d",
+     "text": "Chloramphenicol"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Tetracyclines are avoided in pregnancy.",
+   "why_not": {
+    "b": "Not a treatment for scrub typhus.",
+    "c": "Avoided in pregnancy.",
+    "d": "Effective, but avoided near term (grey baby syndrome) and less safe."
+   },
+   "level": "Core",
+   "drugs": [
+    "azithromycin"
+   ],
+   "organisms": [
+    "orientia-tsutsugamushi"
+   ],
+   "source": "ncdc-icmr-2025",
+   "reviewed": false
+  },
+  {
+   "id": "q3-oesoph",
+   "stem": "How can doxycycline pill oesophagitis be prevented?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Take with milk"
+    },
+    {
+     "id": "b",
+     "text": "Crush the tablet"
+    },
+    {
+     "id": "c",
+     "text": "Take with a full glass of water and stay upright for 30 minutes"
+    },
+    {
+     "id": "d",
+     "text": "Take at bedtime lying down"
+    }
+   ],
+   "answer": "c",
+   "explanation": "The tablet can lodge in the oesophagus and cause ulcers.",
+   "why_not": {
+    "a": "Calcium reduces absorption.",
+    "b": "Not recommended.",
+    "d": "This causes oesophagitis."
+   },
+   "level": "Core",
+   "drugs": [
+    "doxycycline"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-tige",
+   "stem": "Which organism is NOT covered by tigecycline?",
+   "options": [
+    {
+     "id": "a",
+     "text": "ESBL Klebsiella"
+    },
+    {
+     "id": "b",
+     "text": "MRSA"
+    },
+    {
+     "id": "c",
+     "text": "VRE"
+    },
+    {
+     "id": "d",
+     "text": "Pseudomonas aeruginosa"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Tigecycline misses Pseudomonas and Proteus.",
+   "why_not": {
+    "a": "Covered.",
+    "b": "Covered.",
+    "c": "Covered."
+   },
+   "level": "Core",
+   "drugs": [
+    "tigecycline"
+   ],
+   "organisms": [
+    "pseudomonas-aeruginosa"
+   ],
+   "source": "eucast-expected",
+   "reviewed": false
+  },
+  {
+   "id": "q5-bact",
+   "stem": "Why is tigecycline a poor choice as a single drug for bacteraemia?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It is only oral"
+    },
+    {
+     "id": "b",
+     "text": "It is narrow-spectrum"
+    },
+    {
+     "id": "c",
+     "text": "It reaches low blood levels"
+    },
+    {
+     "id": "d",
+     "text": "It is nephrotoxic"
+    }
+   ],
+   "answer": "c",
+   "explanation": "It distributes into tissues; a mortality signal was seen in trials.",
+   "why_not": {
+    "a": "It is IV.",
+    "b": "It is broad.",
+    "d": "Not typically nephrotoxic."
+   },
+   "level": "Core",
+   "drugs": [
+    "tigecycline"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q6-eschar",
+   "stem": "Where should you look for an eschar in suspected scrub typhus?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Only the face"
+    },
+    {
+     "id": "b",
+     "text": "Only the palms"
+    },
+    {
+     "id": "c",
+     "text": "Groin, axilla, under the breasts and along the waistband"
+    },
+    {
+     "id": "d",
+     "text": "Only the scalp"
+    }
+   ],
+   "answer": "c",
+   "explanation": "It is painless, so patients rarely mention it.",
+   "why_not": {
+    "a": "Too narrow a search.",
+    "b": "Unusual site.",
+    "d": "Possible but not the usual site."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "orientia-tsutsugamushi"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

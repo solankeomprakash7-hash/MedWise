@@ -1,0 +1,233 @@
+{
+ "id": "quiz-class-l01",
+ "module": "drug-class-deep-dives",
+ "lesson": "l01-penicillins",
+ "questions": [
+  {
+   "id": "q1-gas",
+   "stem": "What is the drug of choice for confirmed group A streptococcal cellulitis?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Benzylpenicillin or amoxicillin"
+    },
+    {
+     "id": "b",
+     "text": "Piperacillin-tazobactam"
+    },
+    {
+     "id": "c",
+     "text": "Vancomycin"
+    },
+    {
+     "id": "d",
+     "text": "Meropenem"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Group A streptococcus has never developed penicillin resistance; the narrowest drug is best.",
+   "why_not": {
+    "b": "Far broader than needed; it selects resistance in the gut.",
+    "c": "Kept for MRSA or severe allergy; slower than a penicillin.",
+    "d": "A carbapenem is never needed for this."
+   },
+   "level": "Core",
+   "drugs": [
+    "benzylpenicillin"
+   ],
+   "organisms": [
+    "streptococcus-pyogenes"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-mssa",
+   "stem": "Why is cloxacillin active against MSSA when benzylpenicillin is not?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Its bulky side chain resists staphylococcal penicillinase"
+    },
+    {
+     "id": "b",
+     "text": "It is a β-lactamase inhibitor"
+    },
+    {
+     "id": "c",
+     "text": "It is given at higher doses"
+    },
+    {
+     "id": "d",
+     "text": "It binds PBP2a"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Most S. aureus make penicillinase, which destroys benzylpenicillin but not cloxacillin.",
+   "why_not": {
+    "b": "Cloxacillin is not an inhibitor.",
+    "c": "Dose does not overcome the enzyme.",
+    "d": "PBP2a is the MRSA mechanism, and cloxacillin does not bind it."
+   },
+   "level": "Core",
+   "drugs": [
+    "cloxacillin"
+   ],
+   "organisms": [
+    "mssa"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-listeria",
+   "stem": "Which drug is the backbone of treatment for Listeria meningitis?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Aztreonam"
+    },
+    {
+     "id": "b",
+     "text": "Ampicillin"
+    },
+    {
+     "id": "c",
+     "text": "Ceftriaxone"
+    },
+    {
+     "id": "d",
+     "text": "Cloxacillin"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Ampicillin, often with gentamicin. Listeria is intrinsically resistant to cephalosporins.",
+   "why_not": {
+    "a": "Aztreonam has no Gram-positive activity.",
+    "c": "Cephalosporins do not cover Listeria.",
+    "d": "Cloxacillin is an anti-staphylococcal drug with poor Listeria activity."
+   },
+   "level": "Core",
+   "drugs": [
+    "ampicillin"
+   ],
+   "organisms": [
+    "listeria-monocytogenes"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-pseudo",
+   "stem": "Which penicillin reliably covers Pseudomonas aeruginosa?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Piperacillin-tazobactam"
+    },
+    {
+     "id": "b",
+     "text": "Cloxacillin"
+    },
+    {
+     "id": "c",
+     "text": "Amoxicillin-clavulanate"
+    },
+    {
+     "id": "d",
+     "text": "Ampicillin-sulbactam"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Piperacillin is the only anti-pseudomonal penicillin in common use.",
+   "why_not": {
+    "b": "No Gram-negative activity.",
+    "c": "Amoxicillin has no anti-pseudomonal activity.",
+    "d": "Ampicillin has no anti-pseudomonal activity."
+   },
+   "level": "Core",
+   "drugs": [
+    "piperacillin-tazobactam"
+   ],
+   "organisms": [
+    "pseudomonas-aeruginosa"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-coamox-liver",
+   "stem": "Which adverse effect is classically linked to amoxicillin-clavulanate?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Tendon rupture"
+    },
+    {
+     "id": "b",
+     "text": "Ototoxicity"
+    },
+    {
+     "id": "c",
+     "text": "QT prolongation"
+    },
+    {
+     "id": "d",
+     "text": "Cholestatic hepatitis"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Clavulanate-related cholestatic hepatitis, often in older men, can appear weeks after the course.",
+   "why_not": {
+    "a": "That is a fluoroquinolone effect.",
+    "b": "That is an aminoglycoside effect.",
+    "c": "That is a macrolide or fluoroquinolone effect."
+   },
+   "level": "Core",
+   "drugs": [
+    "amoxicillin-clavulanate"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q6-allergy",
+   "stem": "A patient labelled \"penicillin allergic\" had a mild non-urticarial rash as a child. What is the best approach for MSSA bacteraemia?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Use vancomycin without further thought"
+    },
+    {
+     "id": "b",
+     "text": "Give ciprofloxacin"
+    },
+    {
+     "id": "c",
+     "text": "Take a careful history; cefazolin is usually safe"
+    },
+    {
+     "id": "d",
+     "text": "Avoid all β-lactams for life"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Low-risk histories rarely mean true allergy, and cefazolin has very low cross-reactivity.",
+   "why_not": {
+    "a": "Vancomycin is inferior for MSSA and should not be the reflex.",
+    "b": "Ciprofloxacin is not a reliable MSSA bacteraemia drug.",
+    "d": "Most labels do not reflect true IgE-mediated allergy."
+   },
+   "level": "Core",
+   "drugs": [
+    "cefazolin"
+   ],
+   "organisms": [
+    "mssa"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

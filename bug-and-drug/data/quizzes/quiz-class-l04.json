@@ -1,0 +1,227 @@
+{
+ "id": "quiz-class-l04",
+ "module": "drug-class-deep-dives",
+ "lesson": "l04-newer-lactam-combinations",
+ "questions": [
+  {
+   "id": "q1-oxa48",
+   "stem": "Which drug is active against OXA-48-producing Klebsiella?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Imipenem-relebactam"
+    },
+    {
+     "id": "b",
+     "text": "Ceftazidime-avibactam"
+    },
+    {
+     "id": "c",
+     "text": "Meropenem-vaborbactam"
+    },
+    {
+     "id": "d",
+     "text": "Ceftolozane-tazobactam"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Avibactam inhibits OXA-48; vaborbactam and relebactam do not.",
+   "why_not": {
+    "a": "Relebactam does not inhibit OXA-48.",
+    "c": "Vaborbactam does not inhibit OXA-48.",
+    "d": "A Pseudomonas drug with no carbapenemase activity."
+   },
+   "level": "Core",
+   "drugs": [
+    "ceftazidime-avibactam"
+   ],
+   "organisms": [
+    "cre-oxa-48"
+   ],
+   "source": "idsa-amr-2026",
+   "reviewed": false
+  },
+  {
+   "id": "q2-ndm",
+   "stem": "Which option treats an NDM-producing Klebsiella?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ceftolozane-tazobactam"
+    },
+    {
+     "id": "b",
+     "text": "Meropenem-vaborbactam"
+    },
+    {
+     "id": "c",
+     "text": "Ceftazidime-avibactam alone"
+    },
+    {
+     "id": "d",
+     "text": "Aztreonam-avibactam"
+    }
+   ],
+   "answer": "d",
+   "explanation": "No serine inhibitor blocks NDM; aztreonam escapes it and avibactam protects aztreonam from other enzymes.",
+   "why_not": {
+    "a": "Not active against carbapenemase producers.",
+    "b": "Vaborbactam does not inhibit NDM.",
+    "c": "Avibactam does not inhibit metallo-β-lactamases."
+   },
+   "level": "Core",
+   "drugs": [
+    "aztreonam-avibactam"
+   ],
+   "organisms": [
+    "cre-ndm"
+   ],
+   "source": "idsa-amr-2026",
+   "reviewed": false
+  },
+  {
+   "id": "q3-cefto",
+   "stem": "What is ceftolozane-tazobactam mainly used for?",
+   "options": [
+    {
+     "id": "a",
+     "text": "NDM CRE"
+    },
+    {
+     "id": "b",
+     "text": "MRSA"
+    },
+    {
+     "id": "c",
+     "text": "Difficult-to-treat Pseudomonas without a carbapenemase"
+    },
+    {
+     "id": "d",
+     "text": "Carbapenem-resistant Acinetobacter"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Ceftolozane resists Pseudomonas AmpC and efflux; it does not overcome carbapenemases.",
+   "why_not": {
+    "a": "It is destroyed by NDM.",
+    "b": "No MRSA activity.",
+    "d": "Not active against CRAB."
+   },
+   "level": "Core",
+   "drugs": [
+    "ceftolozane-tazobactam"
+   ],
+   "organisms": [
+    "pseudomonas-aeruginosa-dtr"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-crab",
+   "stem": "Which newer combination is designed for carbapenem-resistant Acinetobacter baumannii?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Meropenem-vaborbactam"
+    },
+    {
+     "id": "b",
+     "text": "Ceftazidime-avibactam"
+    },
+    {
+     "id": "c",
+     "text": "Cefepime-enmetazobactam"
+    },
+    {
+     "id": "d",
+     "text": "Sulbactam-durlobactam"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Durlobactam protects sulbactam, which itself kills Acinetobacter.",
+   "why_not": {
+    "a": "Not active against CRAB.",
+    "b": "Little useful activity against CRAB.",
+    "c": "An ESBL-directed drug."
+   },
+   "level": "Core",
+   "drugs": [
+    "sulbactam-durlobactam"
+   ],
+   "organisms": [
+    "crab"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-india",
+   "stem": "Which carbapenemases are most common in Indian Enterobacterales?",
+   "options": [
+    {
+     "id": "a",
+     "text": "IMP and GES"
+    },
+    {
+     "id": "b",
+     "text": "KPC only"
+    },
+    {
+     "id": "c",
+     "text": "NDM and OXA-48"
+    },
+    {
+     "id": "d",
+     "text": "VIM only"
+    }
+   ],
+   "answer": "c",
+   "explanation": "This is why ceftazidime-avibactam alone is often insufficient in India.",
+   "why_not": {
+    "a": "Rare.",
+    "b": "KPC is uncommon in India.",
+    "d": "VIM is seen but is not the main type."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "icmr-amrsn",
+   "reviewed": false
+  },
+  {
+   "id": "q6-test",
+   "stem": "What should you ask the lab for before choosing a drug for CRE?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A carbapenemase test that identifies the enzyme"
+    },
+    {
+     "id": "b",
+     "text": "A procalcitonin"
+    },
+    {
+     "id": "c",
+     "text": "A repeat Gram stain"
+    },
+    {
+     "id": "d",
+     "text": "An ESR"
+    }
+   ],
+   "answer": "a",
+   "explanation": "The enzyme type decides the drug.",
+   "why_not": {
+    "b": "Does not guide drug choice here.",
+    "c": "Does not identify the enzyme.",
+    "d": "Not useful here."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "idsa-amr-2026",
+   "reviewed": false
+  }
+ ]
+}

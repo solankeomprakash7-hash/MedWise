@@ -5,8 +5,8 @@ import { Lock } from 'lucide-react';
 import { TakeawaysCard } from '@/components/lesson/Callouts';
 import { LessonComplete } from '@/components/learn/ProgressBits';
 import { Quiz } from '@/components/learn/Quiz';
-import { Badge, ButtonLink, Container, Kicker, Ruler } from '@/components/ui';
-import { loadCompetencies, loadModule, loadModules, loadQuizzes, loadSettings } from '@/lib/content';
+import { ButtonLink, Container, Kicker, Ruler } from '@/components/ui';
+import { loadModule, loadModules, loadQuizzes, loadSettings } from '@/lib/content';
 import { compileLesson } from '@/lib/lesson';
 import { isLessonFree } from '@/lib/stats';
 
@@ -41,16 +41,12 @@ export default async function LessonPage({ params }: Props) {
     </nav>
   );
 
-  const header = (minutes: number, competencies: string[]) => {
-    const comps = loadCompetencies().filter((c) => competencies.includes(c.code));
+  const header = (minutes: number) => {
     return (
       <>
         <Link href={`/learn/${m.id}`} className="label text-muted hover:text-ink">← {m.title}</Link>
         <div className="mt-6 flex flex-wrap items-center gap-2">
           <span className="label !text-[0.65rem] text-muted">Lesson {idx + 1} of {m.lessons.length} · {minutes} min read</span>
-          {comps.map((c) => (
-            <span key={c.code} title={`${c.subject}: ${c.text}`}><Badge tone="muted">NMC {c.code}</Badge></span>
-          ))}
         </div>
       </>
     );
@@ -59,7 +55,7 @@ export default async function LessonPage({ params }: Props) {
   if (!open || ref.status !== 'written') {
     return (
       <Container narrow className="py-10 sm:py-14">
-        {header(ref.minutes, ref.competencies)}
+        {header(ref.minutes)}
         <h1 className="mt-4 text-4xl">{ref.title}</h1>
         <p className="mt-2 text-xl text-ink-soft">{ref.subtitle}</p>
         <div className="mt-10 border border-rule bg-cream-raised p-6">
@@ -84,7 +80,7 @@ export default async function LessonPage({ params }: Props) {
 
   return (
     <Container narrow className="py-10 sm:py-14">
-      {header(lesson.meta.minutes, lesson.meta.competencies)}
+      {header(lesson.meta.minutes)}
       <h1 className="mt-4 text-4xl sm:text-5xl">{lesson.meta.title}</h1>
       <div className="mt-6 border-y border-ink py-5">
         <Kicker>The case</Kicker>

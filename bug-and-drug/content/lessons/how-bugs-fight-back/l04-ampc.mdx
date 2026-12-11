@@ -1,0 +1,37 @@
+---
+title: AmpC
+hook: "Enterobacter cloacae grows from blood and the report shows it susceptible to ceftriaxone. Four days into treatment, the fever returns and the repeat culture shows the same organism, now resistant. Nothing new was acquired. Something was switched on."
+minutes: 10
+takeaways:
+  - "AmpC enzymes destroy penicillins, cephamycins and cephalosporins up to ceftriaxone, and are not blocked by clavulanate or tazobactam."
+  - "Enterobacter cloacae, Klebsiella aerogenes and Citrobacter freundii have inducible chromosomal AmpC that can be switched on during ceftriaxone therapy."
+  - "For serious infection with these organisms, use cefepime (or a carbapenem if an ESBL is also present), not ceftriaxone, even when the report says susceptible."
+  - "Plasmid AmpC can appear in E. coli and Klebsiella and looks like an ESBL on the report."
+---
+
+## Inducible AmpC: the hidden inducer
+
+Some Enterobacterales carry a chromosomal *ampC* gene that is normally kept quiet. Exposure to certain β-lactams can **induce** it, and mutant bacteria that produce AmpC all the time (**derepressed** mutants) are **selected** during treatment. The isolate looked susceptible on day 0; by day 4 the population is resistant.
+
+<RevealGrid>
+  <RevealCard front="High-risk organisms" back="Enterobacter cloacae complex, Klebsiella aerogenes, Citrobacter freundii. Clinically significant AmpC derepression is most common in these three." />
+  <RevealCard front="Lower-risk organisms" back="Serratia marcescens, Morganella morganii and Providencia carry AmpC, but clinically significant derepression is less common. Many guidelines allow ceftriaxone for mild infection." />
+  <RevealCard front="What AmpC spares" back="Cefepime is a poor substrate and stays active; carbapenems are stable. Piperacillin-tazobactam is less reliable for serious infection." />
+  <RevealCard front="Plasmid AmpC" back="E. coli and Klebsiella can acquire AmpC genes on plasmids (CMY, DHA). The report then looks like an ESBL but cefoxitin is resistant too." />
+</RevealGrid>
+
+<MiniSpectrum drugs="ceftriaxone, piperacillin-tazobactam, cefepime, meropenem, ciprofloxacin, co-trimoxazole" orgs="enterobacter-cloacae, citrobacter-freundii, serratia-marcescens, morganella-morganii" />
+
+## What to prescribe
+
+<Sorter prompt="Enterobacter cloacae: best choice?" bins="Cefepime | Carbapenem | Oral step-down" items="Bacteraemia, stable, no ESBL = 0 :: Stable against AmpC. ; Bacteraemia with septic shock, ESBL also present = 1 :: Cefepime is unreliable with an ESBL. ; Uncomplicated cystitis, susceptible to co-trimoxazole = 2 :: Oral co-trimoxazole or nitrofurantoin. ; Day 5 of cefepime for pneumonia, improving, susceptible to ciprofloxacin = 2 :: Oral ciprofloxacin is reasonable. ; Meningitis after neurosurgery = 1 :: Meropenem for reliable CSF levels; cefepime is an alternative." />
+
+<IndiaNote>
+Most Indian laboratories do not test or report AmpC. Learn the three high-risk organism names and treat them as AmpC producers whatever the ceftriaxone result says. Many Indian *Enterobacter* isolates also carry ESBLs or carbapenemases, so read the whole report.
+</IndiaNote>
+
+<WardNote>
+When I see "Enterobacter" on a blood culture and the patient is on ceftriaxone, I change to cefepime that day. The early susceptible report gives false comfort; relapse on ceftriaxone is a well-documented pattern.
+</WardNote>
+
+<SourceLine ids="idsa-amr-2026, harrison-22, eucast-expected" />

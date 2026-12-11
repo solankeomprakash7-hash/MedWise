@@ -1,0 +1,228 @@
+{
+ "id": "quiz-resist-l06",
+ "module": "how-bugs-fight-back",
+ "lesson": "l06-mrsa",
+ "questions": [
+  {
+   "id": "q1-gene",
+   "stem": "Which gene encodes PBP2a in MRSA?",
+   "options": [
+    {
+     "id": "a",
+     "text": "mecA"
+    },
+    {
+     "id": "b",
+     "text": "blaNDM"
+    },
+    {
+     "id": "c",
+     "text": "blaCTX-M"
+    },
+    {
+     "id": "d",
+     "text": "vanA"
+    }
+   ],
+   "answer": "a",
+   "explanation": "It is carried on the SCCmec element.",
+   "why_not": {
+    "b": "A carbapenemase gene.",
+    "c": "An ESBL gene.",
+    "d": "Vancomycin resistance in enterococci."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "mrsa"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-lab",
+   "stem": "How is methicillin resistance usually reported?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Oxacillin or cefoxitin resistance"
+    },
+    {
+     "id": "b",
+     "text": "Coagulase positivity"
+    },
+    {
+     "id": "c",
+     "text": "Penicillin resistance"
+    },
+    {
+     "id": "d",
+     "text": "Vancomycin resistance"
+    }
+   ],
+   "answer": "a",
+   "explanation": "A cefoxitin disc or mecA PCR detects it.",
+   "why_not": {
+    "b": "Identifies S. aureus, not MRSA.",
+    "c": "Most S. aureus are penicillin-resistant.",
+    "d": "That is VRSA, very rare."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "mrsa"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-abscess",
+   "stem": "What is the main treatment of a simple MRSA skin abscess?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Oral linezolid for 6 weeks"
+    },
+    {
+     "id": "b",
+     "text": "IV vancomycin"
+    },
+    {
+     "id": "c",
+     "text": "Topical mupirocin"
+    },
+    {
+     "id": "d",
+     "text": "Incision and drainage"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Antibiotics are added for extensive disease or systemic signs.",
+   "why_not": {
+    "a": "Not needed.",
+    "b": "Not needed for a simple abscess.",
+    "c": "Not a treatment for an abscess."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "mrsa"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-beta",
+   "stem": "Which β-lactam treats MRSA?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Cefepime"
+    },
+    {
+     "id": "b",
+     "text": "Ceftaroline"
+    },
+    {
+     "id": "c",
+     "text": "Meropenem"
+    },
+    {
+     "id": "d",
+     "text": "Piperacillin-tazobactam"
+    }
+   ],
+   "answer": "b",
+   "explanation": "It binds PBP2a.",
+   "why_not": {
+    "a": "MRSA resists cefepime.",
+    "c": "MRSA resists carbapenems.",
+    "d": "MRSA resists pip-taz."
+   },
+   "level": "Core",
+   "drugs": [
+    "ceftaroline"
+   ],
+   "organisms": [
+    "mrsa"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-oral",
+   "stem": "Which oral drug is a reasonable option for MRSA cellulitis if susceptible?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Amoxicillin-clavulanate"
+    },
+    {
+     "id": "b",
+     "text": "Co-trimoxazole"
+    },
+    {
+     "id": "c",
+     "text": "Cefalexin"
+    },
+    {
+     "id": "d",
+     "text": "Ciprofloxacin"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Doxycycline or clindamycin are alternatives.",
+   "why_not": {
+    "a": "MRSA resists it.",
+    "c": "MRSA resists cephalosporins.",
+    "d": "Unreliable and selects resistance."
+   },
+   "level": "Core",
+   "drugs": [
+    "co-trimoxazole"
+   ],
+   "organisms": [
+    "mrsa"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q6-bundle",
+   "stem": "Which step is part of the S. aureus bacteraemia bundle?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Routine MRI of the spine"
+    },
+    {
+     "id": "b",
+     "text": "Repeat blood cultures and an echocardiogram"
+    },
+    {
+     "id": "c",
+     "text": "A urine culture only"
+    },
+    {
+     "id": "d",
+     "text": "A single culture only"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Plus line removal and specialist review.",
+   "why_not": {
+    "a": "Only if symptoms suggest it.",
+    "c": "Not enough.",
+    "d": "Repeat cultures are needed."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "mrsa",
+    "mssa"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

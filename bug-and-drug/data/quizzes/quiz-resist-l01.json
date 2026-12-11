@@ -1,0 +1,223 @@
+{
+ "id": "quiz-resist-l01",
+ "module": "how-bugs-fight-back",
+ "lesson": "l01-four-ways-to-survive-an-antibiotic",
+ "questions": [
+  {
+   "id": "q1-mech",
+   "stem": "MRSA resists cloxacillin mainly by:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Pumping the drug out"
+    },
+    {
+     "id": "b",
+     "text": "Changing the target (PBP2a)"
+    },
+    {
+     "id": "c",
+     "text": "Destroying the drug"
+    },
+    {
+     "id": "d",
+     "text": "Closing porins"
+    }
+   ],
+   "answer": "b",
+   "explanation": "PBP2a binds β-lactams poorly.",
+   "why_not": {
+    "a": "Efflux is not the main mechanism.",
+    "c": "Penicillinase explains penicillin resistance, not methicillin resistance.",
+    "d": "S. aureus has no outer-membrane porins."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "mrsa"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-intrinsic",
+   "stem": "Which is an example of intrinsic resistance?",
+   "options": [
+    {
+     "id": "a",
+     "text": "MRSA and cloxacillin"
+    },
+    {
+     "id": "b",
+     "text": "Enterococci and cephalosporins"
+    },
+    {
+     "id": "c",
+     "text": "ESBL E. coli and ceftriaxone"
+    },
+    {
+     "id": "d",
+     "text": "NDM Klebsiella and meropenem"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Intrinsic resistance belongs to the whole species.",
+   "why_not": {
+    "a": "Acquired (mecA).",
+    "c": "Acquired on a plasmid.",
+    "d": "Acquired on a plasmid."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "enterococcus-faecalis"
+   ],
+   "source": "eucast-expected",
+   "reviewed": false
+  },
+  {
+   "id": "q3-plasmid",
+   "stem": "Why can a fluoroquinolone course select for an ESBL producer?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Fluoroquinolones induce ESBL genes"
+    },
+    {
+     "id": "b",
+     "text": "It cannot"
+    },
+    {
+     "id": "c",
+     "text": "ESBLs destroy fluoroquinolones"
+    },
+    {
+     "id": "d",
+     "text": "Resistance genes often travel together on one plasmid"
+    }
+   ],
+   "answer": "d",
+   "explanation": "This is co-selection.",
+   "why_not": {
+    "a": "They do not induce ESBLs.",
+    "b": "It can, through co-selection.",
+    "c": "ESBLs do not act on fluoroquinolones."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-porin",
+   "stem": "Loss of the OprD porin in Pseudomonas causes resistance mainly to:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ceftazidime"
+    },
+    {
+     "id": "b",
+     "text": "Gentamicin"
+    },
+    {
+     "id": "c",
+     "text": "Imipenem"
+    },
+    {
+     "id": "d",
+     "text": "Colistin"
+    }
+   ],
+   "answer": "c",
+   "explanation": "OprD is the door imipenem uses.",
+   "why_not": {
+    "a": "Affected mainly by AmpC and efflux.",
+    "b": "Affected by modifying enzymes.",
+    "d": "Not affected."
+   },
+   "level": "Core",
+   "drugs": [
+    "imipenem-cilastatin"
+   ],
+   "organisms": [
+    "pseudomonas-aeruginosa"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-rif",
+   "stem": "Which drug selects resistance by a single-step mutation, so it is never used alone for S. aureus?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Rifampicin"
+    },
+    {
+     "id": "b",
+     "text": "Linezolid"
+    },
+    {
+     "id": "c",
+     "text": "Cefazolin"
+    },
+    {
+     "id": "d",
+     "text": "Vancomycin"
+    }
+   ],
+   "answer": "a",
+   "explanation": "One mutation in RNA polymerase is enough.",
+   "why_not": {
+    "b": "Resistance is rare.",
+    "c": "Not a single-step problem.",
+    "d": "Resistance develops slowly."
+   },
+   "level": "Core",
+   "drugs": [
+    "rifampicin"
+   ],
+   "organisms": [
+    "mssa"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q6-ask",
+   "stem": "A report says \"resistant to meropenem\". What is the most useful next question?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Can we double the dose?"
+    },
+    {
+     "id": "b",
+     "text": "Was the Gram stain correct?"
+    },
+    {
+     "id": "c",
+     "text": "What is the ESR?"
+    },
+    {
+     "id": "d",
+     "text": "Is a carbapenemase present, and which one?"
+    }
+   ],
+   "answer": "d",
+   "explanation": "The mechanism decides the next drug.",
+   "why_not": {
+    "a": "Rarely overcomes a carbapenemase.",
+    "b": "Does not help choose the drug.",
+    "c": "Not relevant."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "idsa-amr-2026",
+   "reviewed": false
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+---
+title: VRE
+hook: "A liver transplant patient on day 20 of meropenem and vancomycin spikes a fever. The blood culture grows Enterococcus faecium, resistant to ampicillin and vancomycin. The drugs given to protect him helped select this organism."
+minutes: 10
+takeaways:
+  - "VRE changes the end of its wall building blocks from D-Ala-D-Ala to D-Ala-D-Lac, so vancomycin binds about a thousand times less well."
+  - "VanA strains resist vancomycin and teicoplanin; VanB strains resist vancomycin but usually not teicoplanin."
+  - "Linezolid and high-dose daptomycin are the main treatments for VRE bacteraemia; nitrofurantoin or fosfomycin may treat VRE cystitis."
+  - "VRE is mostly E. faecium, follows broad antibiotic exposure, and spreads in hospitals on hands and surfaces."
+---
+
+## When the target changes
+
+Vancomycin works by binding the **D-Ala-D-Ala** end of the wall's building blocks. VRE carry *van* gene clusters that build **D-Ala-D-Lac** instead. A single atom change, oxygen in place of nitrogen, loses a key hydrogen bond, and vancomycin binds about 1,000 times less well.
+
+<Mechanism target="cell_wall" />
+
+<RevealGrid>
+  <RevealCard front="VanA" back="High-level resistance to vancomycin and teicoplanin. The commonest type worldwide." />
+  <RevealCard front="VanB" back="Resistance to vancomycin; usually susceptible to teicoplanin, though resistance can emerge on treatment." />
+  <RevealCard front="E. faecium vs E. faecalis" back="Most VRE are E. faecium, which is usually ampicillin-resistant too. E. faecalis VRE is often still ampicillin-susceptible, which makes it far easier to treat." />
+</RevealGrid>
+
+<MiniSpectrum drugs="ampicillin, vancomycin, teicoplanin, linezolid, daptomycin, tigecycline, nitrofurantoin, fosfomycin-oral" orgs="enterococcus-faecalis, enterococcus-faecium, vre" />
+
+## Treatment
+
+<Sorter prompt="VRE: what would you use?" bins="Linezolid or daptomycin | Ampicillin | Bladder drug | No antibiotic" items="VRE faecium bacteraemia = 0 :: Linezolid or high-dose daptomycin. ; VRE faecalis bacteraemia, ampicillin-susceptible = 1 :: Ampicillin is still best when active. ; VRE cystitis = 2 :: Nitrofurantoin or fosfomycin if susceptible. ; VRE on a rectal screening swab, no symptoms = 3 :: Colonisation: infection control, not treatment. ; VRE in urine from a catheter, no symptoms = 3 :: Change the catheter; do not treat asymptomatic bacteriuria." />
+
+<IndiaNote>
+VRE remains less common in India than ESBL or CRE, but rates are rising in tertiary ICUs, haematology and transplant units. Heavy empirical use of vancomycin, third-generation cephalosporins and carbapenems all select it.
+</IndiaNote>
+
+<WardNote>
+Enterococci are often found in mixed abdominal cultures and urine, and many are passengers. Before treating VRE, ask whether it is the cause of this infection: a blood culture, a pure growth from a drained collection, or symptoms that fit.
+</WardNote>
+
+<SourceLine ids="harrison-22, idsa-amr-2026, eucast-expected, sanford" />

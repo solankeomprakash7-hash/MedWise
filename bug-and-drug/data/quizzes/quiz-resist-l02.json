@@ -1,0 +1,225 @@
+{
+ "id": "quiz-resist-l02",
+ "module": "how-bugs-fight-back",
+ "lesson": "l02-lactamases-made-simple",
+ "questions": [
+  {
+   "id": "q1-class-b",
+   "stem": "Which β-lactamase class uses zinc in its active site?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Class D"
+    },
+    {
+     "id": "b",
+     "text": "Class B (metallo-β-lactamases)"
+    },
+    {
+     "id": "c",
+     "text": "Class A"
+    },
+    {
+     "id": "d",
+     "text": "Class C"
+    }
+   ],
+   "answer": "b",
+   "explanation": "NDM, VIM and IMP are class B.",
+   "why_not": {
+    "a": "Serine enzymes.",
+    "c": "Serine enzymes.",
+    "d": "Serine enzymes."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-ampc-inhib",
+   "stem": "Which inhibitor is active against AmpC?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Avibactam"
+    },
+    {
+     "id": "b",
+     "text": "Sulbactam"
+    },
+    {
+     "id": "c",
+     "text": "Clavulanate"
+    },
+    {
+     "id": "d",
+     "text": "Tazobactam"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Classic inhibitors do not block AmpC.",
+   "why_not": {
+    "b": "Does not block AmpC.",
+    "c": "Does not block AmpC.",
+    "d": "Does not reliably block AmpC."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-escape-ampc",
+   "stem": "Which β-lactam usually escapes AmpC?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Cefepime"
+    },
+    {
+     "id": "b",
+     "text": "Cefoxitin"
+    },
+    {
+     "id": "c",
+     "text": "Ceftriaxone"
+    },
+    {
+     "id": "d",
+     "text": "Amoxicillin-clavulanate"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Cefepime is a poor AmpC substrate.",
+   "why_not": {
+    "b": "Hydrolysed by AmpC.",
+    "c": "Hydrolysed by AmpC.",
+    "d": "Hydrolysed by AmpC."
+   },
+   "level": "Core",
+   "drugs": [
+    "cefepime"
+   ],
+   "organisms": [
+    "enterobacter-cloacae"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-escape-ndm",
+   "stem": "Which β-lactam escapes NDM?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ceftazidime"
+    },
+    {
+     "id": "b",
+     "text": "Meropenem"
+    },
+    {
+     "id": "c",
+     "text": "Aztreonam"
+    },
+    {
+     "id": "d",
+     "text": "Piperacillin"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Metallo-β-lactamases do not hydrolyse monobactams.",
+   "why_not": {
+    "a": "Hydrolysed.",
+    "b": "Hydrolysed.",
+    "d": "Hydrolysed."
+   },
+   "level": "Core",
+   "drugs": [
+    "aztreonam"
+   ],
+   "organisms": [
+    "cre-ndm"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-esbl-spares",
+   "stem": "Which drug class reliably escapes ESBLs?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Aminopenicillins"
+    },
+    {
+     "id": "b",
+     "text": "Carbapenems"
+    },
+    {
+     "id": "c",
+     "text": "Monobactams"
+    },
+    {
+     "id": "d",
+     "text": "Third-generation cephalosporins"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Carbapenems are stable to ESBLs.",
+   "why_not": {
+    "a": "Hydrolysed.",
+    "c": "Aztreonam is hydrolysed by ESBLs.",
+    "d": "Hydrolysed."
+   },
+   "level": "Core",
+   "drugs": [
+    "meropenem"
+   ],
+   "organisms": [
+    "esbl-e-coli"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q6-read",
+   "stem": "An E. coli is resistant to ceftriaxone and cefepime but susceptible to meropenem. The most likely enzyme is:",
+   "options": [
+    {
+     "id": "a",
+     "text": "ESBL"
+    },
+    {
+     "id": "b",
+     "text": "Penicillinase only"
+    },
+    {
+     "id": "c",
+     "text": "AmpC alone"
+    },
+    {
+     "id": "d",
+     "text": "NDM"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Cefepime resistance points to an ESBL rather than AmpC.",
+   "why_not": {
+    "b": "Would not affect cephalosporins.",
+    "c": "AmpC usually spares cefepime.",
+    "d": "NDM would destroy meropenem."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "esbl-e-coli"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

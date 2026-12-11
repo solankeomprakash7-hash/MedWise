@@ -1,0 +1,229 @@
+{
+ "id": "quiz-class-l05",
+ "module": "drug-class-deep-dives",
+ "lesson": "l05-aminoglycosides",
+ "questions": [
+  {
+   "id": "q1-once",
+   "stem": "Why are aminoglycosides given once daily?",
+   "options": [
+    {
+     "id": "a",
+     "text": "They have a very long half-life"
+    },
+    {
+     "id": "b",
+     "text": "To reduce cost only"
+    },
+    {
+     "id": "c",
+     "text": "They are time-dependent"
+    },
+    {
+     "id": "d",
+     "text": "Killing is concentration-dependent with a long post-antibiotic effect"
+    }
+   ],
+   "answer": "d",
+   "explanation": "A high peak kills more, and a drug-free interval reduces kidney uptake.",
+   "why_not": {
+    "a": "Their half-life is short (2–3 hours).",
+    "b": "Cost is not the reason.",
+    "c": "That describes β-lactams."
+   },
+   "level": "Core",
+   "drugs": [
+    "gentamicin"
+   ],
+   "organisms": [],
+   "source": "sanford",
+   "reviewed": false
+  },
+  {
+   "id": "q2-anaerobe",
+   "stem": "Why are aminoglycosides ineffective against Bacteroides fragilis?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Bacteroides lacks ribosomes"
+    },
+    {
+     "id": "b",
+     "text": "They are too large to enter"
+    },
+    {
+     "id": "c",
+     "text": "They are destroyed by β-lactamase"
+    },
+    {
+     "id": "d",
+     "text": "Their uptake needs oxygen-dependent transport"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Anaerobes are intrinsically resistant.",
+   "why_not": {
+    "a": "All bacteria have ribosomes.",
+    "b": "Size is not the reason.",
+    "c": "β-lactamases do not act on aminoglycosides."
+   },
+   "level": "Core",
+   "drugs": [
+    "gentamicin"
+   ],
+   "organisms": [
+    "bacteroides-fragilis"
+   ],
+   "source": "eucast-expected",
+   "reviewed": false
+  },
+  {
+   "id": "q3-oto",
+   "stem": "Which aminoglycoside toxicity is most likely to be permanent?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Acute kidney injury"
+    },
+    {
+     "id": "b",
+     "text": "Ototoxicity and vestibular damage"
+    },
+    {
+     "id": "c",
+     "text": "Diarrhoea"
+    },
+    {
+     "id": "d",
+     "text": "Rash"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Hearing and balance loss is often irreversible; kidney injury usually recovers.",
+   "why_not": {
+    "a": "Usually reversible.",
+    "c": "Uncommon.",
+    "d": "Uncommon."
+   },
+   "level": "Core",
+   "drugs": [
+    "gentamicin",
+    "amikacin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-amikacin",
+   "stem": "Which aminoglycoside most often stays active against ESBL Enterobacterales?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Streptomycin"
+    },
+    {
+     "id": "b",
+     "text": "Spectinomycin"
+    },
+    {
+     "id": "c",
+     "text": "Amikacin"
+    },
+    {
+     "id": "d",
+     "text": "Neomycin"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Amikacin resists more modifying enzymes than gentamicin.",
+   "why_not": {
+    "a": "Used mainly for plague and TB.",
+    "b": "Not an aminoglycoside used for this.",
+    "d": "Topical or oral gut use only."
+   },
+   "level": "Core",
+   "drugs": [
+    "amikacin"
+   ],
+   "organisms": [
+    "esbl-e-coli"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-synergy",
+   "stem": "In which situation is gentamicin used for synergy rather than as the main active drug?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Plague"
+    },
+    {
+     "id": "b",
+     "text": "E. coli pyelonephritis"
+    },
+    {
+     "id": "c",
+     "text": "Pseudomonas bacteraemia"
+    },
+    {
+     "id": "d",
+     "text": "Enterococcal endocarditis with ampicillin"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Alone it does not kill enterococci; with a wall-active drug it does.",
+   "why_not": {
+    "a": "Gentamicin or streptomycin is a main treatment.",
+    "b": "Gentamicin is active alone here.",
+    "c": "An active drug in its own right."
+   },
+   "level": "Core",
+   "drugs": [
+    "gentamicin",
+    "ampicillin"
+   ],
+   "organisms": [
+    "enterococcus-faecalis"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q6-duration",
+   "stem": "What is the best way to limit aminoglycoside toxicity in empirical therapy?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Give with vancomycin"
+    },
+    {
+     "id": "b",
+     "text": "Give smaller doses three times a day"
+    },
+    {
+     "id": "c",
+     "text": "Stop at 48–72 hours once cultures are back, unless clearly needed"
+    },
+    {
+     "id": "d",
+     "text": "Give with furosemide"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Short courses with once-daily dosing are safest.",
+   "why_not": {
+    "a": "Adds kidney toxicity.",
+    "b": "Old dosing is less effective and no safer.",
+    "d": "Loop diuretics add toxicity."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+---
+title: Efflux, porins and Pseudomonas
+hook: "A ventilated patient's Pseudomonas was sensitive to everything on day 1. By day 12 it is resistant to meropenem, then pip-taz, then ciprofloxacin. No carbapenemase is found. The organism has not learned one big trick; it has closed many small doors."
+minutes: 10
+takeaways:
+  - "Pseudomonas aeruginosa resists drugs mainly by losing porins (OprD loss gives imipenem resistance), overproducing efflux pumps, and derepressing its own AmpC."
+  - "These mechanisms add together and can emerge during treatment, so repeat cultures and susceptibility tests matter in long ICU stays."
+  - "Difficult-to-treat resistance (DTR) means resistance to all first-line anti-pseudomonal β-lactams and fluoroquinolones; ceftolozane-tazobactam, ceftazidime-avibactam or imipenem-relebactam are the usual options."
+  - "Avoid giving the same anti-pseudomonal class again and again; source control and removal of devices matter."
+---
+
+## The doors and pumps of Gram-negatives
+
+Gram-negatives have an outer membrane that drugs must cross through **porins**. *Pseudomonas* already has fewer, narrower porins than *E. coli*, and many **efflux pumps** that push drugs back out. That is why it is intrinsically resistant to ceftriaxone, ertapenem, tigecycline and many others.
+
+<RevealGrid>
+  <RevealCard front="Porin loss (OprD)" back="OprD is the door imipenem uses. Losing it makes imipenem fail, and meropenem MICs rise too, without any carbapenemase." />
+  <RevealCard front="Efflux pumps (MexAB-OprM and others)" back="Pump out β-lactams, fluoroquinolones, aminoglycosides and tetracyclines. Overproduction raises resistance to several classes at once." />
+  <RevealCard front="Chromosomal AmpC" back="Pseudomonas has its own AmpC. Derepression destroys piperacillin and ceftazidime. Ceftolozane resists it." />
+  <RevealCard front="Acquired enzymes" back="Some strains acquire metallo-β-lactamases (VIM, NDM) or ESBLs, which call for different drugs (often cefiderocol or combinations)." />
+</RevealGrid>
+
+<MiniSpectrum drugs="piperacillin-tazobactam, ceftazidime, cefepime, meropenem, ciprofloxacin, amikacin, ceftolozane-tazobactam, ceftazidime-avibactam, colistin" orgs="pseudomonas-aeruginosa, pseudomonas-aeruginosa-dtr" />
+
+## Practical rules
+
+<Sorter prompt="Good practice with Pseudomonas?" bins="Good | Poor" items="Repeat culture and susceptibility when fever recurs on day 10 = 0 :: Resistance often emerges during treatment. ; Treating Pseudomonas in sputum from a well, ventilated patient with no new infiltrate = 1 :: Colonisation of the airway is common. ; Ceftolozane-tazobactam for DTR Pseudomonas without a carbapenemase = 0 :: Usually active against porin and efflux mutants. ; Double anti-pseudomonal cover for a full course after susceptibility is known = 1 :: Once susceptibility is known, one active drug is enough for most infections. ; Removing an infected central line = 0 :: Source control is essential." />
+
+<IndiaNote>
+Carbapenem-resistant *Pseudomonas* is common in Indian ICUs, and a minority carries metallo-β-lactamases (VIM, NDM), against which ceftolozane-tazobactam and ceftazidime-avibactam fail. Ask the lab whether a carbapenemase is present before choosing the newer drug.
+</IndiaNote>
+
+<WardNote>
+Pseudomonas in the sputum of a ventilated patient is often a passenger. I look for a new infiltrate, more secretions, worse oxygenation or fever before I treat it. Treating colonisation is how we breed the DTR strain we fear later.
+</WardNote>
+
+<SourceLine ids="idsa-amr-2026, harrison-22, eucast-expected, icmr-amrsn" />

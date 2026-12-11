@@ -1,0 +1,231 @@
+{
+ "id": "quiz-class-l02",
+ "module": "drug-class-deep-dives",
+ "lesson": "l02-cephalosporins",
+ "questions": [
+  {
+   "id": "q1-pseudo",
+   "stem": "Which cephalosporin does NOT cover Pseudomonas aeruginosa?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ceftriaxone"
+    },
+    {
+     "id": "b",
+     "text": "Cefepime"
+    },
+    {
+     "id": "c",
+     "text": "Ceftolozane-tazobactam"
+    },
+    {
+     "id": "d",
+     "text": "Ceftazidime"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Ceftriaxone has no useful anti-pseudomonal activity.",
+   "why_not": {
+    "b": "Cefepime is anti-pseudomonal.",
+    "c": "Ceftolozane-tazobactam is among the most active anti-pseudomonal drugs.",
+    "d": "Ceftazidime is anti-pseudomonal."
+   },
+   "level": "Core",
+   "drugs": [
+    "ceftriaxone"
+   ],
+   "organisms": [
+    "pseudomonas-aeruginosa"
+   ],
+   "source": "eucast-expected",
+   "reviewed": false
+  },
+  {
+   "id": "q2-entero",
+   "stem": "Which organism is intrinsically resistant to all cephalosporins?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Streptococcus pneumoniae"
+    },
+    {
+     "id": "b",
+     "text": "Haemophilus influenzae"
+    },
+    {
+     "id": "c",
+     "text": "Neisseria meningitidis"
+    },
+    {
+     "id": "d",
+     "text": "Enterococcus faecalis"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Enterococci (and Listeria) resist all cephalosporins.",
+   "why_not": {
+    "a": "Ceftriaxone is a first-line drug for pneumococcus.",
+    "b": "Ceftriaxone covers Haemophilus well.",
+    "c": "Ceftriaxone is first-line for meningococcus."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "enterococcus-faecalis"
+   ],
+   "source": "eucast-expected",
+   "reviewed": false
+  },
+  {
+   "id": "q3-mrsa",
+   "stem": "Which cephalosporin is active against MRSA?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ceftaroline"
+    },
+    {
+     "id": "b",
+     "text": "Cefepime"
+    },
+    {
+     "id": "c",
+     "text": "Cefazolin"
+    },
+    {
+     "id": "d",
+     "text": "Ceftriaxone"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Ceftaroline (and ceftobiprole) binds PBP2a.",
+   "why_not": {
+    "b": "MRSA resists cefepime.",
+    "c": "MRSA resists cefazolin.",
+    "d": "MRSA resists ceftriaxone."
+   },
+   "level": "Core",
+   "drugs": [
+    "ceftaroline"
+   ],
+   "organisms": [
+    "mrsa"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-cefepime-neuro",
+   "stem": "A 75-year-old with an eGFR of 20 becomes confused and myoclonic on day 3 of full-dose cefepime. What is the most likely cause?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Red man reaction"
+    },
+    {
+     "id": "b",
+     "text": "Cefepime neurotoxicity"
+    },
+    {
+     "id": "c",
+     "text": "Serotonin syndrome"
+    },
+    {
+     "id": "d",
+     "text": "Disulfiram reaction"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Cefepime accumulates in kidney failure and causes encephalopathy and non-convulsive seizures. Reduce or stop it.",
+   "why_not": {
+    "a": "That is a vancomycin infusion reaction.",
+    "c": "Linked to linezolid with serotonergic drugs.",
+    "d": "Linked to metronidazole with alcohol."
+   },
+   "level": "Core",
+   "drugs": [
+    "cefepime"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-scrub",
+   "stem": "Why does ceftriaxone fail in scrub typhus?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The dose is too low"
+    },
+    {
+     "id": "b",
+     "text": "Ceftriaxone does not reach the blood"
+    },
+    {
+     "id": "c",
+     "text": "Orientia is intracellular and has no β-lactam target"
+    },
+    {
+     "id": "d",
+     "text": "Orientia makes ESBLs"
+    }
+   ],
+   "answer": "c",
+   "explanation": "β-lactams do not treat rickettsial and other intracellular infections; doxycycline or azithromycin do.",
+   "why_not": {
+    "a": "No dose of ceftriaxone treats Orientia.",
+    "b": "Ceftriaxone reaches high blood levels.",
+    "d": "ESBLs are not the reason."
+   },
+   "level": "Core",
+   "drugs": [
+    "ceftriaxone"
+   ],
+   "organisms": [
+    "orientia-tsutsugamushi"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q6-cefazolin",
+   "stem": "Which cephalosporin is first-line for MSSA bacteraemia and surgical prophylaxis?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ceftazidime"
+    },
+    {
+     "id": "b",
+     "text": "Cefazolin"
+    },
+    {
+     "id": "c",
+     "text": "Cefixime"
+    },
+    {
+     "id": "d",
+     "text": "Ceftriaxone"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Cefazolin is equivalent to cloxacillin for MSSA and is the standard prophylaxis drug.",
+   "why_not": {
+    "a": "Weak against Gram-positives.",
+    "c": "An oral drug with weak staphylococcal activity.",
+    "d": "Not recommended for S. aureus bacteraemia."
+   },
+   "level": "Core",
+   "drugs": [
+    "cefazolin"
+   ],
+   "organisms": [
+    "mssa"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

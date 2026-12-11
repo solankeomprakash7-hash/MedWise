@@ -1,0 +1,232 @@
+{
+ "id": "quiz-class-l12",
+ "module": "drug-class-deep-dives",
+ "lesson": "l12-the-others",
+ "questions": [
+  {
+   "id": "q1-nitro-pyelo",
+   "stem": "Why is nitrofurantoin not used for pyelonephritis?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It is IV only"
+    },
+    {
+     "id": "b",
+     "text": "It does not reach useful levels in kidney tissue or blood"
+    },
+    {
+     "id": "c",
+     "text": "It is too broad"
+    },
+    {
+     "id": "d",
+     "text": "It does not cover E. coli"
+    }
+   ],
+   "answer": "b",
+   "explanation": "It is a bladder-only drug.",
+   "why_not": {
+    "a": "It is oral.",
+    "c": "It is narrow.",
+    "d": "It covers most E. coli."
+   },
+   "level": "Core",
+   "drugs": [
+    "nitrofurantoin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-steno",
+   "stem": "What is the drug of choice for Stenotrophomonas maltophilia?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Meropenem"
+    },
+    {
+     "id": "b",
+     "text": "Metronidazole"
+    },
+    {
+     "id": "c",
+     "text": "Co-trimoxazole"
+    },
+    {
+     "id": "d",
+     "text": "Nitrofurantoin"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Carbapenems do not work against Stenotrophomonas.",
+   "why_not": {
+    "a": "Intrinsic resistance.",
+    "b": "No aerobic activity.",
+    "d": "Not a systemic drug."
+   },
+   "level": "Core",
+   "drugs": [
+    "co-trimoxazole"
+   ],
+   "organisms": [
+    "stenotrophomonas-maltophilia"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-k",
+   "stem": "Which laboratory change is expected with high-dose co-trimoxazole?",
+   "options": [
+    {
+     "id": "a",
+     "text": "High calcium"
+    },
+    {
+     "id": "b",
+     "text": "Low sodium only"
+    },
+    {
+     "id": "c",
+     "text": "A rise in potassium and creatinine"
+    },
+    {
+     "id": "d",
+     "text": "Low magnesium"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Trimethoprim acts like amiloride and blocks tubular creatinine secretion.",
+   "why_not": {
+    "a": "Not typical.",
+    "b": "Can occur, but potassium is the key one.",
+    "d": "Not typical."
+   },
+   "level": "Core",
+   "drugs": [
+    "co-trimoxazole"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-metro-cdi",
+   "stem": "What is the current first-line treatment for a first episode of C. difficile infection?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Clindamycin"
+    },
+    {
+     "id": "b",
+     "text": "Oral metronidazole"
+    },
+    {
+     "id": "c",
+     "text": "Oral vancomycin or fidaxomicin"
+    },
+    {
+     "id": "d",
+     "text": "IV vancomycin"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Metronidazole is now second-line.",
+   "why_not": {
+    "a": "A cause, not a treatment.",
+    "b": "Now used only where the others are unavailable.",
+    "d": "IV vancomycin does not reach the colon."
+   },
+   "level": "Core",
+   "drugs": [
+    "fidaxomicin",
+    "vancomycin"
+   ],
+   "organisms": [
+    "clostridioides-difficile"
+   ],
+   "source": "idsa-cdi-2021",
+   "reviewed": false
+  },
+  {
+   "id": "q5-fosfo",
+   "stem": "Which option treats ESBL E. coli cystitis as a single oral dose?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Fosfomycin 3 g"
+    },
+    {
+     "id": "b",
+     "text": "Cefixime"
+    },
+    {
+     "id": "c",
+     "text": "Amoxicillin"
+    },
+    {
+     "id": "d",
+     "text": "Ceftriaxone"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Oral fosfomycin remains active against most community ESBL E. coli.",
+   "why_not": {
+    "b": "Destroyed by ESBL.",
+    "c": "Destroyed by ESBL.",
+    "d": "IV, and destroyed by ESBL."
+   },
+   "level": "Core",
+   "drugs": [
+    "fosfomycin-oral"
+   ],
+   "organisms": [
+    "esbl-e-coli"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q6-metro-gap",
+   "stem": "Metronidazole does NOT cover which organism?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Clostridium perfringens"
+    },
+    {
+     "id": "b",
+     "text": "Bacteroides fragilis"
+    },
+    {
+     "id": "c",
+     "text": "Fusobacterium"
+    },
+    {
+     "id": "d",
+     "text": "Actinomyces"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Actinomyces is treated with penicillin.",
+   "why_not": {
+    "a": "Covered.",
+    "b": "Covered.",
+    "c": "Covered."
+   },
+   "level": "Core",
+   "drugs": [
+    "metronidazole"
+   ],
+   "organisms": [
+    "actinomyces"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

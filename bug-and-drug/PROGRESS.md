@@ -10,8 +10,8 @@ Read this first in any new session. It records what is done, what is next, and e
 | 2 | Spectrum Matrix v1 (full drug and organism lists, coverage, REVIEW-SHEET.csv) | Done. All 6,816 cells approved by the specialists (11 Dec 2026) |
 | 3 | Compare mode, Redundancy Detector, drug and organism pages | Done (checked) |
 | 4 | Reel Mode | **Skipped at Dr. Solanke's request** (the monitor icon in the header is a placeholder; remove or reuse later) |
-| 5 | Learn engine; write Modules 0, 1, 2 in full | **Done, awaiting Dr. Solanke's check** |
-| 6 | Remaining modules (3–4, 5–7, 8–10) | Next |
+| 5 | Learn engine; write Modules 0, 1, 2 in full | Done (checked) |
+| 6 | Remaining modules (3–4, 5–7, 8–10) | **Batch 1 (Modules 3–4) done, awaiting Dr. Solanke's check**; next: Modules 5–7, then 8–10 |
 | 7 | Practice: cases, quiz bank, flashcards, Daily Challenge, labs | |
 | 8 | Accounts, plans, Razorpay (test), learning paths | |
 | 9 | Growth: /links, share images, OG images, UTM, admin | |
@@ -56,6 +56,15 @@ Read this first in any new session. It records what is done, what is next, and e
 32. **Lesson building blocks** (plain-string props in MDX): `<Sorter>` (tap-to-sort; items separated by " ; "), `<BedsideChecklist current="N">`, `<GramSteps>`, `<MiniSpectrum drugs="…" orgs="…">` (live from the matrix data), `<Mechanism target="…">`, `<RevealGrid>`/`<RevealCard>`, `<WardNote>`, `<IndiaNote>`, `<SourceLine ids="…">`. Tables in lessons are supported (remark-gfm) and scroll sideways on phones.
 33. **The content check now reads inside lessons:** unknown drug, organism, source or mechanism ids, bad Sorter bin numbers, and any written lesson without an interactive element, an Author's note or a quiz stop the build.
 34. **`previewAllLessons: true`** in `content/settings.json` opens premium lessons for checking (they show a small "open to you for checking before launch" note). **Must be `false` at launch**, together with `showDraftRatings`.
+
+35. **NMC competency tags dropped (Dr. Solanke, 11 Dec 2026):** new lessons carry no NMC codes, lesson pages no longer show them, and the homepage tile "Mapped to the Indian curriculum" was replaced by "One routine for every decision". The codes already written in Modules 0–2 and `content/competencies.json` are left in the files, unused, in case a college edition needs them later.
+36. **Lesson tables vs the mini matrix:** lesson-table styles apply only inside `.table-wrap` (an earlier, wider rule stretched the mini matrix columns to 7rem). The mini matrix fixes each drug column at 2.75rem and shows "Swipe sideways for all N drugs →" on phones when it has more than 4 drugs.
+
+## Phase 6, batch 1 numbers
+
+- Module 3 (Drug Class Deep Dives): 12 lessons, 142 min · Module 4 (How Bugs Fight Back): 8 lessons, 88 min
+- 120 new quiz questions (6 per lesson, all `reviewed: false`, level Core)
+- Every lesson statement about coverage was checked against the reviewed matrix before writing
 
 ## Phase 5 numbers
 

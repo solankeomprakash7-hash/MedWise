@@ -1,0 +1,46 @@
+---
+title: β-lactamases made simple
+hook: "TEM, SHV, CTX-M, AmpC, KPC, OXA-48, NDM, VIM. The alphabet soup is enough to make anyone give up. You only need one family tree and three questions to make sense of all of it."
+minutes: 12
+takeaways:
+  - "β-lactamases fall into four molecular classes: A, C and D use serine in the active site; class B (metallo-β-lactamases) uses zinc."
+  - "As you move from penicillinases to ESBLs, AmpC and carbapenemases, more β-lactams are destroyed and fewer inhibitors work."
+  - "Classic inhibitors (clavulanate, tazobactam) block many class A enzymes; avibactam adds class C and some class D; nothing in common use blocks class B."
+  - "Aztreonam survives class B enzymes, which is why it is paired with avibactam against NDM."
+---
+
+## The family tree
+
+| Class | Active site | Examples | Destroys | Blocked by |
+|---|---|---|---|---|
+| A | Serine | Penicillinase, TEM-1; ESBLs (CTX-M); KPC | Penicillins → cephalosporins → (KPC) carbapenems | Clavulanate, tazobactam (not KPC); avibactam, vaborbactam, relebactam |
+| B | Zinc | NDM, VIM, IMP | Almost all β-lactams except aztreonam | None in routine use |
+| C | Serine | AmpC | Cephalosporins up to ceftriaxone, cephamycins | Avibactam, not clavulanate |
+| D | Serine | OXA-48; OXA-23 in Acinetobacter | Penicillins, carbapenems (weakly) | Avibactam (OXA-48) |
+
+## Three questions for any β-lactamase
+
+1. **What does it destroy?** Penicillins only, cephalosporins too, or carbapenems as well?
+2. **What blocks it?** Is there an inhibitor that protects a partner drug?
+3. **What escapes it?** Which β-lactam does it not touch (cefepime for AmpC, aztreonam for NDM)?
+
+<RevealGrid>
+  <RevealCard front="Penicillinase" back="Destroys penicillin and amoxicillin. Blocked by clavulanate. Most S. aureus have it, which is why cloxacillin was designed." />
+  <RevealCard front="ESBL" back="Destroys penicillins and all cephalosporins up to cefepime, and aztreonam. Carbapenems escape. Partly blocked by tazobactam, but not reliably in serious infection." />
+  <RevealCard front="AmpC" back="Destroys cephalosporins up to ceftriaxone. Cefepime and carbapenems escape. Not blocked by clavulanate or tazobactam." />
+  <RevealCard front="Carbapenemase" back="Destroys carbapenems and most other β-lactams. KPC and OXA-48 are blocked by avibactam; NDM by nothing in routine use, but aztreonam escapes it." />
+</RevealGrid>
+
+<MiniSpectrum drugs="amoxicillin-clavulanate, ceftriaxone, cefepime, piperacillin-tazobactam, meropenem, ceftazidime-avibactam, aztreonam-avibactam" orgs="escherichia-coli, esbl-e-coli, enterobacter-cloacae, cre-kpc, cre-oxa-48, cre-ndm" />
+
+Read down each column: as the enzymes get stronger, fewer drugs survive, and the ones that do are newer, more expensive and more precious.
+
+<IndiaNote>
+The commonest β-lactamases in Indian Enterobacterales are CTX-M-15 (an ESBL), NDM and OXA-48-like carbapenemases. KPC, common in the USA, is rare in India. Choose new drugs with this local mix in mind.
+</IndiaNote>
+
+<WardNote>
+I teach residents to read a culture report as an enzyme guess. Resistant to ceftriaxone but sensitive to cefepime and pip-taz? Think AmpC. Resistant to all cephalosporins, sensitive to carbapenems? Think ESBL. Resistant to carbapenems? Ask the lab which carbapenemase.
+</WardNote>
+
+<SourceLine ids="harrison-22, idsa-amr-2026, icmr-amrsn" />
