@@ -1,0 +1,103 @@
+/* Checks every content file and the links between them. Returns a list of plain-English problems. */
+import fs from 'node:fs';
+import path from 'node:path';
+import * as C from './content';
+
+export function validateContent(): { problems: string[]; summary: Record<string, number> } {
+  const problems: string[] = [];
+  const attempt = <T,>(label: string, fn: () => T): T | undefined => {
+    try { return fn(); } catch (e) { problems.push(`${label}: ${e instanceof Error ? e.message : String(e)}`); return undefined; }
+  };
+
+  const sources = attempt('data/sources.json', C.loadSources) ?? [];
+  const classes = attempt('data/drug-classes.json', C.loadDrugClasses) ?? [];
+  const groups = attempt('data/organism-groups.json', C.loadOrganismGroups) ?? [];
+  const drugs = attempt('data/drugs.json', C.loadDrugs) ?? [];
+  const orgs = attempt('data/organisms.json', C.loadOrganisms) ?? [];
+  const coverage = attempt('data/coverage.json', C.loadCoverage) ?? [];
+  const modules = attempt('content/modules', C.loadAllModules) ?? [];
+  const paths = attempt('content/paths.json', C.loadPaths) ?? [];
+  const tools = attempt('content/tools.json', C.loadTools) ?? [];
+  const comps = attempt('content/competencies.json', C.loadCompetencies) ?? [];
+  const quizzes = attempt('data/quizzes', C.loadQuizzes) ?? [];
+  const cases = attempt('data/cases', C.loadCases) ?? [];
+  const challenges = attempt('data/challenges.json', C.loadChallenges) ?? [];
+  const cards = attempt('data/flashcards.json', C.loadFlashcards) ?? [];
+  attempt('content/settings.json', C.loadSettings);
+
+  const sourceIds = new Set(sources.map((s) => s.id));
+  const drugIds = new Set(drugs.map((d) => d.id));
+  const orgIds = new Set(orgs.map((o) => o.id));
+  const moduleIds = new Set(modules.map((m) => m.id));
+  const quizIds = new Set(quizzes.map((q) => q.id));
+  const compCodes = new Set(comps.map((c) => c.code));
+
+  const dupes = (label: string, ids: string[]) => {
+    const seen = new Set<string>();
+    for (const i of ids) { if (seen.has(i)) problems.push(`${label}: "${i}" appears twice`); seen.add(i); }
+  };
+  dupes('sources', sources.map((s) => s.id));
+  dupes('drugs', drugs.map((d) => d.id));
+  dupes('organisms', orgs.map((o) => o.id));
+  dupes('modules', modules.map((m) => m.id));
+  dupes('coverage', coverage.map((c) => `${c.drug} × ${c.organism}`));
+
+  const src = (where: string, id: string) => { if (!sourceIds.has(id)) problems.push(`${where}: unknown source "${id}" (add it to data/sources.json)`); };
+  const drug = (where: string, id: string) => { if (!drugIds.has(id)) problems.push(`${where}: unknown drug "${id}"`); };
+  const org = (where: string, id: string) => { if (!orgIds.has(id)) problems.push(`${where}: unknown organism "${id}"`); };
+
+  for (const d of drugs) {
+    if (!classes.some((c) => c.id === d.class)) problems.push(`drug ${d.id}: unknown class "${d.class}"`);
+    d.sources.forEach((s) => src(`drug ${d.id}`, s));
+  }
+  for (const o of orgs) {
+    if (!groups.some((g) => g.id === o.group)) problems.push(`organism ${o.id}: unknown group "${o.group}"`);
+    o.sources.forEach((s) => src(`organism ${o.id}`, s));
+  }
+  for (const c of coverage) {
+    const where = `coverage ${c.drug} × ${c.organism}`;
+    drug(where, c.drug); org(where, c.organism); src(where, c.source);
+  }
+  for (const m of modules) {
+    dupes(`module ${m.id} lessons`, m.lessons.map((l) => l.slug));
+    for (const l of m.lessons) {
+      const where = `module ${m.id}, lesson ${l.slug}`;
+      if (l.quiz && !quizIds.has(l.quiz)) problems.push(`${where}: unknown quiz "${l.quiz}"`);
+      l.competencies.forEach((code) => { if (!compCodes.has(code)) problems.push(`${where}: competency "${code}" is not in content/competencies.json`); });
+      const file = C.lessonFilePath(m.id, l.slug);
+      if (l.status === 'written' && !fs.existsSync(file)) problems.push(`${where}: marked written but ${path.relative(C.ROOT, file)} is missing`);
+    }
+  }
+  for (const p of paths) p.modules.forEach((id) => { if (!moduleIds.has(id)) problems.push(`path ${p.id}: unknown module "${id}"`); });
+  const checkQ = (where: string, q: { options: { id: string }[]; answer: string; why_not: Record<string, string>; drugs: string[]; organisms: string[]; source: string }) => {
+    const optIds = q.options.map((o) => o.id);
+    if (!optIds.includes(q.answer)) problems.push(`${where}: the answer "${q.answer}" is not one of the options`);
+    for (const o of optIds) if (o !== q.answer && !q.why_not[o]) problems.push(`${where}: no "why not" explanation for option ${o}`);
+    q.drugs.forEach((d) => drug(where, d)); q.organisms.forEach((o) => org(where, o)); src(where, q.source);
+  };
+  for (const qz of quizzes) {
+    if (!moduleIds.has(qz.module)) problems.push(`quiz ${qz.id}: unknown module "${qz.module}"`);
+    qz.questions.forEach((q) => checkQ(`quiz ${qz.id}, question ${q.id}`, q));
+  }
+  challenges.forEach((c) => checkQ(`challenge ${c.id}`, c.question));
+  for (const f of cards) { f.drugs.forEach((d) => drug(`flashcard ${f.id}`, d)); f.organisms.forEach((o) => org(`flashcard ${f.id}`, o)); src(`flashcard ${f.id}`, f.source); }
+  for (const cs of cases) {
+    cs.sources.forEach((s) => src(`case ${cs.id}`, s));
+    for (const st of cs.steps) {
+      if (st.choices.filter((c) => c.ideal).length !== 1) problems.push(`case ${cs.id}, day ${st.day}: exactly one choice must be marked ideal`);
+      st.choices.forEach((c) => c.drugs.forEach((d) => drug(`case ${cs.id}, day ${st.day}`, d)));
+    }
+  }
+  if (tools.length === 0) problems.push('content/tools.json: no tools listed');
+
+  return {
+    problems,
+    summary: {
+      drugs: drugs.length, organisms: orgs.length, coverageCells: coverage.length,
+      unreviewedCells: coverage.filter((c) => !c.reviewed).length,
+      modules: modules.filter((m) => m.visibility === 'live').length,
+      lessonsWritten: modules.flatMap((m) => m.lessons).filter((l) => l.status === 'written').length,
+      quizzes: quizzes.length, cases: cases.length, challenges: challenges.length, flashcards: cards.length,
+    },
+  };
+}

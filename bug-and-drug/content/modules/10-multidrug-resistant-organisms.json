@@ -1,0 +1,67 @@
+{
+  "id": "multidrug-resistant-organisms",
+  "number": 10,
+  "title": "Multidrug-Resistant Organisms",
+  "summary": "CRE, CRAB, DTR Pseudomonas, reserve drugs and combination therapy.",
+  "promise": "Plan treatment for the organisms that resist almost everything.",
+  "intro": "Carbapenem-resistant Gram-negatives are now an everyday ICU problem in India. This module matches each resistance mechanism to the reserve drugs that still work, and shows when combinations help.",
+  "level": "Advanced",
+  "icon": "biohazard",
+  "visibility": "live",
+  "objectives": [
+    "Choose therapy for CRE by carbapenemase type",
+    "Treat carbapenem-resistant Acinetobacter and DTR Pseudomonas",
+    "Use reserve antibiotics appropriately",
+    "Decide when combination therapy is justified"
+  ],
+  "lessons": [
+    {
+      "slug": "l01-the-cre-playbook",
+      "title": "The CRE playbook",
+      "subtitle": "Know the enzyme, pick the drug",
+      "minutes": 14,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l02-crab",
+      "title": "CRAB",
+      "subtitle": "Carbapenem-resistant Acinetobacter",
+      "minutes": 12,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l03-dtr-pseudomonas",
+      "title": "DTR Pseudomonas",
+      "subtitle": "Difficult-to-treat resistance",
+      "minutes": 12,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l04-reserve-drugs",
+      "title": "Reserve drugs",
+      "subtitle": "The AWaRe Reserve group in practice",
+      "minutes": 12,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l05-combination-therapy",
+      "title": "Combination therapy",
+      "subtitle": "When two drugs help, and when they only harm",
+      "minutes": 10,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l06-stopping-the-spread",
+      "title": "Stopping the spread",
+      "subtitle": "Infection control for MDROs",
+      "minutes": 10,
+      "status": "planned",
+      "competencies": []
+    }
+  ]
+}

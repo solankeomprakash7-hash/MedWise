@@ -1,0 +1,250 @@
+/* The shape of every content and data file. scripts/validate-content.ts checks all files against these
+   before each build, so a typo in a JSON file stops the build instead of reaching the live site. */
+import { z } from 'zod';
+
+export const RATINGS = ['preferred', 'active', 'urinary_only', 'combination_only', 'variable', 'not_active'] as const;
+export type Rating = (typeof RATINGS)[number];
+
+export const LEVELS = ['Foundation', 'Core', 'Advanced'] as const;
+export type Level = (typeof LEVELS)[number];
+
+export const AWARE = ['Access', 'Watch', 'Reserve', 'Not classified'] as const;
+
+const id = z.string().regex(/^[a-z0-9][a-z0-9-]*$/, 'ids are lower-case words joined by hyphens');
+
+/* ---------- Sources ---------- */
+export const SourceSchema = z.object({
+  id,
+  short: z.string(),
+  full: z.string(),
+  url: z.string().url().optional(),
+  note: z.string().optional(),
+});
+
+/* ---------- Drugs and organisms ---------- */
+export const DrugClassSchema = z.object({
+  id,
+  name: z.string(),
+  order: z.number(),
+  /** Antifungals and antituberculous drugs come in phase 2 of the content. */
+  domain: z.enum(['antibacterial', 'antifungal', 'antituberculous']),
+});
+
+export const MECHANISMS = ['cell_wall', 'cell_membrane', 'ribosome_30s', 'ribosome_50s', 'dna', 'rna', 'folate', 'other'] as const;
+
+export const DrugSchema = z.object({
+  id,
+  name: z.string(),
+  aka: z.string().optional(),
+  class: id,
+  aware: z.enum(AWARE),
+  routes: z.array(z.enum(['IV', 'IM', 'Oral', 'Inhaled', 'Topical'])).min(1),
+  mechanism: z.enum(MECHANISMS),
+  summary: z.string(),
+  dose_adult: z.string().optional(),
+  renal_adjustment: z.string().optional(),
+  toxicities: z.array(z.string()).default([]),
+  interactions: z.array(z.string()).default([]),
+  quirks: z.array(z.string()).default([]),
+  india_notes: z.array(z.string()).default([]),
+  sources: z.array(id).min(1),
+  reviewed: z.boolean(),
+});
+
+export const OrganismGroupSchema = z.object({
+  id,
+  name: z.string(),
+  order: z.number(),
+  domain: z.enum(['bacteria', 'fungi']),
+});
+
+export const OrganismSchema = z.object({
+  id,
+  name: z.string(),
+  short: z.string(),
+  /** Set when the row is a resistance phenotype of another organism, such as MRSA or ESBL E. coli. */
+  phenotype_of: id.optional(),
+  group: id,
+  gram: z.enum(['positive', 'negative', 'not applicable']),
+  shape: z.string(),
+  oxygen: z.string(),
+  habitat: z.array(z.string()).default([]),
+  infections: z.array(z.string()).default([]),
+  intrinsic_resistance: z.array(z.string()).default([]),
+  india_resistance: z.string().optional(),
+  drugs_of_choice: z.array(z.string()).default([]),
+  sources: z.array(id).min(1),
+  reviewed: z.boolean(),
+});
+
+/* ---------- Coverage: one entry per drug × organism ---------- */
+export const CoverageSchema = z.object({
+  drug: id,
+  organism: id,
+  rating: z.enum(RATINGS),
+  reason: z.string().min(5),
+  india_note: z.string().optional(),
+  source: id,
+  reviewed: z.boolean(),
+  review_note: z.string().optional(),
+});
+export type Coverage = z.infer<typeof CoverageSchema>;
+
+/* ---------- Learn ---------- */
+export const CompetencySchema = z.object({
+  code: z.string(),
+  subject: z.enum(['Pharmacology', 'Microbiology', 'General Medicine', 'Paediatrics', 'Surgery']),
+  text: z.string(),
+  /** false until the code and its wording are checked against the current NMC CBME document */
+  verified: z.boolean(),
+});
+
+export const LessonRefSchema = z.object({
+  slug: id,
+  title: z.string(),
+  subtitle: z.string(),
+  minutes: z.number().int().positive(),
+  /** Has the lesson file been written yet? */
+  status: z.enum(['written', 'planned']),
+  quiz: id.optional(),
+  competencies: z.array(z.string()).default([]),
+});
+
+export const ModuleSchema = z.object({
+  id,
+  number: z.number().int(),
+  title: z.string(),
+  summary: z.string(),
+  promise: z.string(),
+  intro: z.string(),
+  level: z.enum(LEVELS),
+  icon: z.string(),
+  /** 'later' modules (antifungals, TB) exist in the data model but are hidden from the catalogue. */
+  visibility: z.enum(['live', 'later']),
+  objectives: z.array(z.string()).min(1),
+  lessons: z.array(LessonRefSchema).min(1),
+});
+export type Module = z.infer<typeof ModuleSchema>;
+export type LessonRef = z.infer<typeof LessonRefSchema>;
+
+export const PathSchema = z.object({
+  id,
+  title: z.string(),
+  audience: z.string(),
+  summary: z.string(),
+  modules: z.array(id).min(1),
+  /** NEET PG / NExT rapid revision uses quizzes and flashcards only */
+  mode: z.enum(['full', 'revision']),
+});
+
+export const LessonFrontmatterSchema = z.object({
+  title: z.string(),
+  hook: z.string(),
+  minutes: z.number(),
+  competencies: z.array(z.string()).default([]),
+  takeaways: z.array(z.string()).min(3).max(5),
+});
+
+/* ---------- Practice ---------- */
+export const QuestionSchema = z.object({
+  id,
+  stem: z.string(),
+  options: z.array(z.object({ id: z.string(), text: z.string() })).min(3).max(6),
+  answer: z.string(),
+  explanation: z.string(),
+  /** Why each wrong option is wrong, keyed by option id */
+  why_not: z.record(z.string(), z.string()),
+  level: z.enum(LEVELS),
+  drugs: z.array(id).default([]),
+  organisms: z.array(id).default([]),
+  source: id,
+  reviewed: z.boolean(),
+});
+
+export const QuizSchema = z.object({
+  id,
+  module: id,
+  lesson: id.optional(),
+  questions: z.array(QuestionSchema).min(1),
+});
+
+export const ChallengeSchema = z.object({
+  id,
+  question: QuestionSchema.omit({ id: true }),
+});
+
+export const FlashcardSchema = z.object({
+  id,
+  deck: z.enum(['spectrum', 'toxicity', 'dose', 'mechanism', 'resistance']),
+  front: z.string(),
+  back: z.string(),
+  drugs: z.array(id).default([]),
+  organisms: z.array(id).default([]),
+  source: id,
+  reviewed: z.boolean(),
+});
+
+const CaseChoiceSchema = z.object({
+  id: z.string(),
+  label: z.string(),
+  drugs: z.array(id).default([]),
+  feedback: z.string(),
+  /** Scores 0–100 for the five meters: higher Outcome is better; for the rest lower is better. */
+  scores: z.object({
+    outcome: z.number().min(0).max(100),
+    spectrum: z.number().min(0).max(100),
+    collateral: z.number().min(0).max(100),
+    cost: z.number().min(0).max(100),
+    toxicity: z.number().min(0).max(100),
+  }),
+  ideal: z.boolean(),
+});
+
+export const CaseSchema = z.object({
+  id,
+  title: z.string(),
+  syndrome: z.string(),
+  free: z.boolean(),
+  patient: z.string(),
+  steps: z.array(z.object({
+    day: z.number().int().min(0).max(14),
+    title: z.string(),
+    situation: z.string(),
+    question: z.string(),
+    choices: z.array(CaseChoiceSchema).min(2),
+  })).min(1),
+  debrief: z.string(),
+  sources: z.array(id).min(1),
+  reviewed: z.boolean(),
+});
+
+export const ToolSchema = z.object({
+  id,
+  name: z.string(),
+  section: z.enum(['Learn', 'Practice', 'Reference']),
+  summary: z.string(),
+  phase: z.number().int(),
+});
+
+/* ---------- Site settings (prices live here) ---------- */
+export const SettingsSchema = z.object({
+  brand: z.object({ product: z.string(), tagline: z.string() }),
+  freeLessonsPerModule: z.number().int().min(0),
+  offer: z.object({
+    name: z.string(),
+    currency: z.literal('INR'),
+    introPrice: z.number().int().positive(),
+    introLimit: z.number().int().positive(),
+    introBilling: z.string(),
+    regularPrice: z.number().int().positive(),
+    regularBilling: z.string(),
+    bannerText: z.string(),
+    /** Shorter version shown on phones */
+    bannerTextShort: z.string(),
+  }),
+  footerDisclaimer: z.string(),
+  /** While building, unreviewed cells show their draft rating (marked as draft). Must be false at launch. */
+  showDraftRatings: z.boolean(),
+  _showDraftRatings_note: z.string().optional(),
+});
+export type Settings = z.infer<typeof SettingsSchema>;

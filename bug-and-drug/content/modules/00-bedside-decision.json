@@ -1,0 +1,79 @@
+{
+  "id": "bedside-decision",
+  "number": 0,
+  "title": "The Bedside Antibiotic Decision",
+  "summary": "The MedWise checklist for every antibiotic decision, from \"is this infection?\" to the stop date.",
+  "promise": "Walk up to any febrile patient with a calm, repeatable eight-step routine.",
+  "intro": "Most antibiotic mistakes are not knowledge gaps but skipped steps. This module gives you one checklist that works for every patient, on every ward, and every other module plugs into it.",
+  "level": "Foundation",
+  "icon": "stethoscope",
+  "visibility": "live",
+  "objectives": [
+    "Decide whether a patient has an infection, or something that only looks like one",
+    "Locate the source before choosing a drug",
+    "Predict the likely organisms from the site and the setting",
+    "Match the urgency of treatment to how sick the patient is",
+    "Choose the narrowest effective drug, dose and route, and set a review date"
+  ],
+  "lessons": [
+    {
+      "slug": "l01-is-it-really-an-infection",
+      "title": "Is it really an infection?",
+      "subtitle": "Fever, raised counts and their many mimics",
+      "minutes": 10,
+      "status": "written",
+      "competencies": [
+        "PH1.43"
+      ],
+      "quiz": "quiz-bedside-l01"
+    },
+    {
+      "slug": "l02-where-is-the-fire",
+      "title": "Where is the fire?",
+      "subtitle": "Finding the source before the drug",
+      "minutes": 10,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l03-which-bugs-live-there",
+      "title": "Which bugs live there?",
+      "subtitle": "Likely organisms by site and setting",
+      "minutes": 12,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l04-how-sick-and-how-fast",
+      "title": "How sick, and how fast?",
+      "subtitle": "Sepsis, shock and the timing of the first dose",
+      "minutes": 10,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l05-what-does-your-hospital-grow",
+      "title": "What does your hospital grow?",
+      "subtitle": "Local resistance and MDR risk factors",
+      "minutes": 12,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l06-narrowest-drug-right-dose-right-route",
+      "title": "Narrowest drug, right dose, right route",
+      "subtitle": "Turning the first five answers into a prescription",
+      "minutes": 12,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l07-the-review-and-the-stop-date",
+      "title": "The review and the stop date",
+      "subtitle": "Writing the plan for day 3 on day 0",
+      "minutes": 10,
+      "status": "planned",
+      "competencies": []
+    }
+  ]
+}

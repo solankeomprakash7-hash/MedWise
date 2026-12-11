@@ -1,0 +1,39 @@
+/* Reads the content and data files. Server-side only (it uses the file system). */
+import fs from 'node:fs';
+import path from 'node:path';
+import { z } from 'zod';
+import {
+  CaseSchema, ChallengeSchema, CompetencySchema, CoverageSchema, DrugClassSchema, DrugSchema, FlashcardSchema,
+  ModuleSchema, OrganismGroupSchema, OrganismSchema, PathSchema, QuizSchema, SettingsSchema, SourceSchema, ToolSchema,
+  type Module, type Settings,
+} from './schema';
+
+export const ROOT = process.cwd();
+const read = (rel: string) => JSON.parse(fs.readFileSync(path.join(/*turbopackIgnore: true*/ ROOT, rel), 'utf8'));
+const readDir = (rel: string) =>
+  fs.readdirSync(path.join(/*turbopackIgnore: true*/ ROOT, rel)).filter((f) => f.endsWith('.json')).sort().map((f) => ({ file: `${rel}/${f}`, data: read(`${rel}/${f}`) }));
+
+export const loadSettings = (): Settings => SettingsSchema.parse(read('content/settings.json'));
+export const loadSources = () => z.array(SourceSchema).parse(read('data/sources.json'));
+export const loadDrugClasses = () => z.array(DrugClassSchema).parse(read('data/drug-classes.json')).sort((a, b) => a.order - b.order);
+export const loadOrganismGroups = () => z.array(OrganismGroupSchema).parse(read('data/organism-groups.json')).sort((a, b) => a.order - b.order);
+export const loadDrugs = () => z.array(DrugSchema).parse(read('data/drugs.json'));
+export const loadOrganisms = () => z.array(OrganismSchema).parse(read('data/organisms.json'));
+export const loadCoverage = () => z.array(CoverageSchema).parse(read('data/coverage.json'));
+export const loadPaths = () => z.array(PathSchema).parse(read('content/paths.json'));
+export const loadTools = () => z.array(ToolSchema).parse(read('content/tools.json'));
+export const loadCompetencies = () => z.array(CompetencySchema).parse(read('content/competencies.json'));
+export const loadChallenges = () => z.array(ChallengeSchema).parse(read('data/challenges.json'));
+export const loadFlashcards = () => z.array(FlashcardSchema).parse(read('data/flashcards.json'));
+export const loadQuizzes = () => readDir('data/quizzes').map((f) => QuizSchema.parse(f.data));
+export const loadCases = () => readDir('data/cases').map((f) => CaseSchema.parse(f.data));
+
+/** Every module, including the hidden 'later' ones, in catalogue order. */
+export const loadAllModules = (): Module[] =>
+  readDir('content/modules').map((f) => ModuleSchema.parse(f.data)).sort((a, b) => a.number - b.number);
+/** The modules shown in the catalogue. */
+export const loadModules = (): Module[] => loadAllModules().filter((m) => m.visibility === 'live');
+export const loadModule = (id: string) => loadModules().find((m) => m.id === id);
+
+export const lessonFilePath = (moduleId: string, lessonSlug: string) =>
+  path.join(/*turbopackIgnore: true*/ ROOT, 'content/lessons', moduleId, `${lessonSlug}.mdx`);

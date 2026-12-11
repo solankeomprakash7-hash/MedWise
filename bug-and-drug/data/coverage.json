@@ -1,0 +1,649 @@
+[
+ {
+  "drug": "benzylpenicillin",
+  "organism": "streptococcus-pyogenes",
+  "rating": "preferred",
+  "reason": "Universally penicillin-susceptible; the drug of choice.",
+  "source": "harrison-22",
+  "reviewed": false
+ },
+ {
+  "drug": "benzylpenicillin",
+  "organism": "streptococcus-pneumoniae",
+  "rating": "active",
+  "reason": "Active against penicillin-susceptible strains; meningitis needs the MIC checked.",
+  "source": "harrison-22",
+  "reviewed": false
+ },
+ {
+  "drug": "benzylpenicillin",
+  "organism": "mssa",
+  "rating": "not_active",
+  "reason": "Almost all S. aureus make penicillinase, which destroys it.",
+  "source": "harrison-22",
+  "reviewed": false
+ },
+ {
+  "drug": "benzylpenicillin",
+  "organism": "mrsa",
+  "rating": "not_active",
+  "reason": "PBP2a does not bind penicillin.",
+  "source": "harrison-22",
+  "reviewed": false
+ },
+ {
+  "drug": "benzylpenicillin",
+  "organism": "enterococcus-faecalis",
+  "rating": "active",
+  "reason": "Active, but ampicillin is the usual choice; serious infection needs a synergy partner.",
+  "source": "harrison-22",
+  "reviewed": false
+ },
+ {
+  "drug": "benzylpenicillin",
+  "organism": "escherichia-coli",
+  "rating": "not_active",
+  "reason": "Does not reach its targets well through the Gram-negative outer membrane.",
+  "source": "sanford",
+  "reviewed": false
+ },
+ {
+  "drug": "benzylpenicillin",
+  "organism": "esbl-e-coli",
+  "rating": "not_active",
+  "reason": "Hydrolysed by ESBL.",
+  "source": "sanford",
+  "reviewed": false
+ },
+ {
+  "drug": "benzylpenicillin",
+  "organism": "pseudomonas-aeruginosa",
+  "rating": "not_active",
+  "reason": "Intrinsically resistant.",
+  "source": "eucast-expected",
+  "reviewed": false
+ },
+ {
+  "drug": "benzylpenicillin",
+  "organism": "orientia-tsutsugamushi",
+  "rating": "not_active",
+  "reason": "Obligate intracellular organism; β-lactams do not work.",
+  "source": "harrison-22",
+  "reviewed": false
+ },
+ {
+  "drug": "benzylpenicillin",
+  "organism": "bacteroides-fragilis",
+  "rating": "not_active",
+  "reason": "β-lactamase producer.",
+  "source": "eucast-expected",
+  "reviewed": false
+ },
+ {
+  "drug": "amoxicillin",
+  "organism": "streptococcus-pyogenes",
+  "rating": "preferred",
+  "reason": "Equivalent to penicillin; a first-line oral choice for streptococcal pharyngitis.",
+  "source": "harrison-22",
+  "reviewed": false
+ },
+ {
+  "drug": "amoxicillin",
+  "organism": "streptococcus-pneumoniae",
+  "rating": "preferred",
+  "reason": "High-dose amoxicillin is a first choice for non-severe community-acquired pneumonia.",
+  "source": "ncdc-icmr-2025",
+  "reviewed": false
+ },
+ {
+  "drug": "amoxicillin",
+  "organism": "mssa",
+  "rating": "not_active",
+  "reason": "Destroyed by staphylococcal penicillinase.",
+  "source": "harrison-22",
+  "reviewed": false
+ },
+ {
+  "drug": "amoxicillin",
+  "organism": "mrsa",
+  "rating": "not_active",
+  "reason": "PBP2a does not bind it.",
+  "source": "harrison-22",
+  "reviewed": false
+ },
+ {
+  "drug": "amoxicillin",
+  "organism": "enterococcus-faecalis",
+  "rating": "preferred",
+  "reason": "The drug of choice for ampicillin-susceptible E. faecalis.",
+  "source": "harrison-22",
+  "reviewed": false
+ },
+ {
+  "drug": "amoxicillin",
+  "organism": "escherichia-coli",
+  "rating": "variable",
+  "reason": "Active only if the isolate lacks a β-lactamase; most do not in India.",
+  "source": "sanford",
+  "reviewed": false,
+  "india_note": "Ampicillin resistance is very common in Indian E. coli isolates."
+ },
+ {
+  "drug": "amoxicillin",
+  "organism": "esbl-e-coli",
+  "rating": "not_active",
+  "reason": "Hydrolysed by ESBL.",
+  "source": "sanford",
+  "reviewed": false
+ },
+ {
+  "drug": "amoxicillin",
+  "organism": "pseudomonas-aeruginosa",
+  "rating": "not_active",
+  "reason": "Intrinsically resistant.",
+  "source": "eucast-expected",
+  "reviewed": false
+ },
+ {
+  "drug": "amoxicillin",
+  "organism": "orientia-tsutsugamushi",
+  "rating": "not_active",
+  "reason": "Obligate intracellular organism; β-lactams do not work.",
+  "source": "harrison-22",
+  "reviewed": false
+ },
+ {
+  "drug": "amoxicillin",
+  "organism": "bacteroides-fragilis",
+  "rating": "not_active",
+  "reason": "β-lactamase producer.",
+  "source": "eucast-expected",
+  "reviewed": false
+ },
+ {
+  "drug": "ceftriaxone",
+  "organism": "streptococcus-pyogenes",
+  "rating": "active",
+  "reason": "Reliably active.",
+  "source": "harrison-22",
+  "reviewed": false
+ },
+ {
+  "drug": "ceftriaxone",
+  "organism": "streptococcus-pneumoniae",
+  "rating": "preferred",
+  "reason": "First choice for severe pneumonia and pneumococcal meningitis.",
+  "source": "ncdc-icmr-2025",
+  "reviewed": false
+ },
+ {
+  "drug": "ceftriaxone",
+  "organism": "mssa",
+  "rating": "active",
+  "reason": "Active in vitro but weaker than cefazolin or cloxacillin; avoid for S. aureus bacteraemia.",
+  "source": "sanford",
+  "reviewed": false
+ },
+ {
+  "drug": "ceftriaxone",
+  "organism": "mrsa",
+  "rating": "not_active",
+  "reason": "PBP2a does not bind it.",
+  "source": "harrison-22",
+  "reviewed": false
+ },
+ {
+  "drug": "ceftriaxone",
+  "organism": "enterococcus-faecalis",
+  "rating": "not_active",
+  "reason": "Enterococci are intrinsically resistant to all cephalosporins. The one exception is E. faecalis endocarditis, where ceftriaxone is paired with ampicillin because the two block different PBPs.",
+  "source": "eucast-expected",
+  "reviewed": false
+ },
+ {
+  "drug": "ceftriaxone",
+  "organism": "escherichia-coli",
+  "rating": "active",
+  "reason": "Active when the isolate is susceptible.",
+  "source": "harrison-22",
+  "reviewed": false,
+  "india_note": "Check the culture: ceftriaxone resistance is common in Indian hospital E. coli."
+ },
+ {
+  "drug": "ceftriaxone",
+  "organism": "esbl-e-coli",
+  "rating": "not_active",
+  "reason": "ESBLs hydrolyse third-generation cephalosporins.",
+  "source": "idsa-amr-2026",
+  "reviewed": false
+ },
+ {
+  "drug": "ceftriaxone",
+  "organism": "pseudomonas-aeruginosa",
+  "rating": "not_active",
+  "reason": "Intrinsically resistant.",
+  "source": "eucast-expected",
+  "reviewed": false
+ },
+ {
+  "drug": "ceftriaxone",
+  "organism": "orientia-tsutsugamushi",
+  "rating": "not_active",
+  "reason": "Obligate intracellular organism; β-lactams do not work.",
+  "source": "harrison-22",
+  "reviewed": false
+ },
+ {
+  "drug": "ceftriaxone",
+  "organism": "bacteroides-fragilis",
+  "rating": "not_active",
+  "reason": "Inactive against the B. fragilis group.",
+  "source": "sanford",
+  "reviewed": false
+ },
+ {
+  "drug": "piperacillin-tazobactam",
+  "organism": "streptococcus-pyogenes",
+  "rating": "active",
+  "reason": "Reliably active, but far broader than needed.",
+  "source": "sanford",
+  "reviewed": false
+ },
+ {
+  "drug": "piperacillin-tazobactam",
+  "organism": "streptococcus-pneumoniae",
+  "rating": "active",
+  "reason": "Active.",
+  "source": "sanford",
+  "reviewed": false
+ },
+ {
+  "drug": "piperacillin-tazobactam",
+  "organism": "mssa",
+  "rating": "active",
+  "reason": "Tazobactam protects it from penicillinase; narrower drugs are preferred once MSSA is confirmed.",
+  "source": "sanford",
+  "reviewed": false
+ },
+ {
+  "drug": "piperacillin-tazobactam",
+  "organism": "mrsa",
+  "rating": "not_active",
+  "reason": "PBP2a does not bind it.",
+  "source": "harrison-22",
+  "reviewed": false
+ },
+ {
+  "drug": "piperacillin-tazobactam",
+  "organism": "enterococcus-faecalis",
+  "rating": "active",
+  "reason": "Active against ampicillin-susceptible E. faecalis.",
+  "source": "sanford",
+  "reviewed": false
+ },
+ {
+  "drug": "piperacillin-tazobactam",
+  "organism": "escherichia-coli",
+  "rating": "active",
+  "reason": "Active when susceptible.",
+  "source": "sanford",
+  "reviewed": false
+ },
+ {
+  "drug": "piperacillin-tazobactam",
+  "organism": "esbl-e-coli",
+  "rating": "variable",
+  "reason": "Often susceptible in the lab, but did worse than meropenem for ESBL bacteraemia (MERINO).",
+  "source": "merino-2018",
+  "reviewed": false,
+  "india_note": "Use a carbapenem for serious ESBL infection in India."
+ },
+ {
+  "drug": "piperacillin-tazobactam",
+  "organism": "pseudomonas-aeruginosa",
+  "rating": "active",
+  "reason": "Anti-pseudomonal when susceptible.",
+  "source": "harrison-22",
+  "reviewed": false,
+  "india_note": "Resistance is frequent in Indian ICU isolates."
+ },
+ {
+  "drug": "piperacillin-tazobactam",
+  "organism": "orientia-tsutsugamushi",
+  "rating": "not_active",
+  "reason": "Obligate intracellular organism; β-lactams do not work.",
+  "source": "harrison-22",
+  "reviewed": false
+ },
+ {
+  "drug": "piperacillin-tazobactam",
+  "organism": "bacteroides-fragilis",
+  "rating": "active",
+  "reason": "Tazobactam covers the B. fragilis β-lactamase.",
+  "source": "sanford",
+  "reviewed": false
+ },
+ {
+  "drug": "meropenem",
+  "organism": "streptococcus-pyogenes",
+  "rating": "active",
+  "reason": "Active, but far broader than needed.",
+  "source": "sanford",
+  "reviewed": false
+ },
+ {
+  "drug": "meropenem",
+  "organism": "streptococcus-pneumoniae",
+  "rating": "active",
+  "reason": "Active.",
+  "source": "sanford",
+  "reviewed": false
+ },
+ {
+  "drug": "meropenem",
+  "organism": "mssa",
+  "rating": "active",
+  "reason": "Active, but never the right drug for MSSA alone.",
+  "source": "sanford",
+  "reviewed": false
+ },
+ {
+  "drug": "meropenem",
+  "organism": "mrsa",
+  "rating": "not_active",
+  "reason": "PBP2a does not bind it.",
+  "source": "harrison-22",
+  "reviewed": false
+ },
+ {
+  "drug": "meropenem",
+  "organism": "enterococcus-faecalis",
+  "rating": "not_active",
+  "reason": "Weak activity against E. faecalis; not a reliable choice.",
+  "source": "sanford",
+  "reviewed": false
+ },
+ {
+  "drug": "meropenem",
+  "organism": "escherichia-coli",
+  "rating": "active",
+  "reason": "Active, but keep it for resistant organisms.",
+  "source": "sanford",
+  "reviewed": false
+ },
+ {
+  "drug": "meropenem",
+  "organism": "esbl-e-coli",
+  "rating": "preferred",
+  "reason": "The drug of choice for serious ESBL infection.",
+  "source": "idsa-amr-2026",
+  "reviewed": false,
+  "india_note": "Indian national guidelines also reserve carbapenems for proven or strongly suspected ESBL infection."
+ },
+ {
+  "drug": "meropenem",
+  "organism": "pseudomonas-aeruginosa",
+  "rating": "variable",
+  "reason": "Active against susceptible strains; resistance is common.",
+  "source": "harrison-22",
+  "reviewed": false,
+  "india_note": "Carbapenem-resistant Pseudomonas is frequent in Indian ICUs."
+ },
+ {
+  "drug": "meropenem",
+  "organism": "orientia-tsutsugamushi",
+  "rating": "not_active",
+  "reason": "Obligate intracellular organism; β-lactams do not work.",
+  "source": "harrison-22",
+  "reviewed": false
+ },
+ {
+  "drug": "meropenem",
+  "organism": "bacteroides-fragilis",
+  "rating": "active",
+  "reason": "Reliably active against anaerobes.",
+  "source": "sanford",
+  "reviewed": false
+ },
+ {
+  "drug": "vancomycin",
+  "organism": "streptococcus-pyogenes",
+  "rating": "active",
+  "reason": "Active; for penicillin-allergic patients.",
+  "source": "sanford",
+  "reviewed": false
+ },
+ {
+  "drug": "vancomycin",
+  "organism": "streptococcus-pneumoniae",
+  "rating": "active",
+  "reason": "Active; added in meningitis when penicillin resistance is possible.",
+  "source": "harrison-22",
+  "reviewed": false
+ },
+ {
+  "drug": "vancomycin",
+  "organism": "mssa",
+  "rating": "active",
+  "reason": "Active, but slower and less effective than a β-lactam: switch once MSSA is confirmed.",
+  "source": "harrison-22",
+  "reviewed": false
+ },
+ {
+  "drug": "vancomycin",
+  "organism": "mrsa",
+  "rating": "preferred",
+  "reason": "The standard first-line drug for serious MRSA infection.",
+  "source": "harrison-22",
+  "reviewed": false
+ },
+ {
+  "drug": "vancomycin",
+  "organism": "enterococcus-faecalis",
+  "rating": "active",
+  "reason": "Active for most E. faecalis; used when ampicillin cannot be.",
+  "source": "sanford",
+  "reviewed": false
+ },
+ {
+  "drug": "vancomycin",
+  "organism": "escherichia-coli",
+  "rating": "not_active",
+  "reason": "Gram-negative outer membrane keeps it out (intrinsic resistance).",
+  "source": "eucast-expected",
+  "reviewed": false
+ },
+ {
+  "drug": "vancomycin",
+  "organism": "esbl-e-coli",
+  "rating": "not_active",
+  "reason": "Gram-negative outer membrane keeps it out (intrinsic resistance).",
+  "source": "eucast-expected",
+  "reviewed": false
+ },
+ {
+  "drug": "vancomycin",
+  "organism": "pseudomonas-aeruginosa",
+  "rating": "not_active",
+  "reason": "Gram-negative outer membrane keeps it out (intrinsic resistance).",
+  "source": "eucast-expected",
+  "reviewed": false
+ },
+ {
+  "drug": "vancomycin",
+  "organism": "orientia-tsutsugamushi",
+  "rating": "not_active",
+  "reason": "Gram-negative outer membrane keeps it out (intrinsic resistance).",
+  "source": "eucast-expected",
+  "reviewed": false
+ },
+ {
+  "drug": "vancomycin",
+  "organism": "bacteroides-fragilis",
+  "rating": "not_active",
+  "reason": "Gram-negative outer membrane keeps it out (intrinsic resistance).",
+  "source": "eucast-expected",
+  "reviewed": false
+ },
+ {
+  "drug": "nitrofurantoin",
+  "organism": "streptococcus-pyogenes",
+  "rating": "not_active",
+  "reason": "Not used: it only reaches useful levels in urine.",
+  "source": "sanford",
+  "reviewed": false
+ },
+ {
+  "drug": "nitrofurantoin",
+  "organism": "streptococcus-pneumoniae",
+  "rating": "not_active",
+  "reason": "Not used: it only reaches useful levels in urine.",
+  "source": "sanford",
+  "reviewed": false
+ },
+ {
+  "drug": "nitrofurantoin",
+  "organism": "mssa",
+  "rating": "urinary_only",
+  "reason": "Active in urine only. S. aureus in urine often means bacteraemia, so look for a source in the blood.",
+  "source": "sanford",
+  "reviewed": false
+ },
+ {
+  "drug": "nitrofurantoin",
+  "organism": "mrsa",
+  "rating": "urinary_only",
+  "reason": "Active in urine only. S. aureus in urine often means bacteraemia, so look for a source in the blood.",
+  "source": "sanford",
+  "reviewed": false
+ },
+ {
+  "drug": "nitrofurantoin",
+  "organism": "enterococcus-faecalis",
+  "rating": "urinary_only",
+  "reason": "Active in urine, including many vancomycin-resistant strains.",
+  "source": "sanford",
+  "reviewed": false
+ },
+ {
+  "drug": "nitrofurantoin",
+  "organism": "escherichia-coli",
+  "rating": "urinary_only",
+  "reason": "A first choice for uncomplicated cystitis; no use in pyelonephritis.",
+  "source": "ncdc-icmr-2025",
+  "reviewed": false
+ },
+ {
+  "drug": "nitrofurantoin",
+  "organism": "esbl-e-coli",
+  "rating": "urinary_only",
+  "reason": "Keeps activity against most ESBL E. coli, for cystitis only.",
+  "source": "ncdc-icmr-2025",
+  "reviewed": false,
+  "india_note": "Valuable in India, where ESBL cystitis is common."
+ },
+ {
+  "drug": "nitrofurantoin",
+  "organism": "pseudomonas-aeruginosa",
+  "rating": "not_active",
+  "reason": "Intrinsically resistant.",
+  "source": "sanford",
+  "reviewed": false
+ },
+ {
+  "drug": "nitrofurantoin",
+  "organism": "orientia-tsutsugamushi",
+  "rating": "not_active",
+  "reason": "Not relevant: no tissue levels.",
+  "source": "sanford",
+  "reviewed": false
+ },
+ {
+  "drug": "nitrofurantoin",
+  "organism": "bacteroides-fragilis",
+  "rating": "not_active",
+  "reason": "Not relevant: no tissue levels.",
+  "source": "sanford",
+  "reviewed": false
+ },
+ {
+  "drug": "doxycycline",
+  "organism": "streptococcus-pyogenes",
+  "rating": "variable",
+  "reason": "Tetracycline resistance is common in S. pyogenes; not a choice for pharyngitis.",
+  "source": "sanford",
+  "reviewed": false
+ },
+ {
+  "drug": "doxycycline",
+  "organism": "streptococcus-pneumoniae",
+  "rating": "variable",
+  "reason": "An alternative for non-severe pneumonia, but resistance is significant.",
+  "source": "sanford",
+  "reviewed": false
+ },
+ {
+  "drug": "doxycycline",
+  "organism": "mssa",
+  "rating": "variable",
+  "reason": "An oral option for skin infection when susceptible.",
+  "source": "sanford",
+  "reviewed": false
+ },
+ {
+  "drug": "doxycycline",
+  "organism": "mrsa",
+  "rating": "variable",
+  "reason": "An oral option for community MRSA skin infection when susceptible.",
+  "source": "sanford",
+  "reviewed": false
+ },
+ {
+  "drug": "doxycycline",
+  "organism": "enterococcus-faecalis",
+  "rating": "not_active",
+  "reason": "Not a reliable choice.",
+  "source": "sanford",
+  "reviewed": false
+ },
+ {
+  "drug": "doxycycline",
+  "organism": "escherichia-coli",
+  "rating": "not_active",
+  "reason": "Not a reliable Gram-negative drug.",
+  "source": "sanford",
+  "reviewed": false
+ },
+ {
+  "drug": "doxycycline",
+  "organism": "esbl-e-coli",
+  "rating": "not_active",
+  "reason": "Not a reliable Gram-negative drug.",
+  "source": "sanford",
+  "reviewed": false
+ },
+ {
+  "drug": "doxycycline",
+  "organism": "pseudomonas-aeruginosa",
+  "rating": "not_active",
+  "reason": "Intrinsically resistant.",
+  "source": "eucast-expected",
+  "reviewed": false
+ },
+ {
+  "drug": "doxycycline",
+  "organism": "orientia-tsutsugamushi",
+  "rating": "preferred",
+  "reason": "The drug of choice for scrub typhus.",
+  "source": "ncdc-icmr-2025",
+  "reviewed": false
+ },
+ {
+  "drug": "doxycycline",
+  "organism": "bacteroides-fragilis",
+  "rating": "not_active",
+  "reason": "Resistance is common; not used for anaerobes.",
+  "source": "sanford",
+  "reviewed": false
+ }
+]

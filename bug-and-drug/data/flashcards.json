@@ -1,0 +1,7 @@
+[
+  { "id": "f001", "deck": "spectrum", "front": "Three gaps in ceftriaxone's spectrum", "back": "Enterococci, Pseudomonas and anaerobes (plus MRSA, atypicals and ESBL producers).", "drugs": ["ceftriaxone"], "organisms": [], "source": "harrison-22", "reviewed": false },
+  { "id": "f002", "deck": "spectrum", "front": "Drug of choice for scrub typhus", "back": "Doxycycline. Azithromycin in pregnancy and young children.", "drugs": ["doxycycline"], "organisms": ["orientia-tsutsugamushi"], "source": "ncdc-icmr-2025", "reviewed": false },
+  { "id": "f003", "deck": "toxicity", "front": "Meropenem and valproate", "back": "Meropenem sharply lowers valproate levels; seizures can follow. Avoid the combination.", "drugs": ["meropenem"], "organisms": [], "source": "harrison-22", "reviewed": false },
+  { "id": "f004", "deck": "mechanism", "front": "Why vancomycin cannot treat E. coli", "back": "It is too large to cross the Gram-negative outer membrane.", "drugs": ["vancomycin"], "organisms": ["escherichia-coli"], "source": "eucast-expected", "reviewed": false },
+  { "id": "f005", "deck": "resistance", "front": "Which β-lactam is preferred for serious ESBL infection?", "back": "A carbapenem (meropenem; ertapenem if Pseudomonas is not a concern). Piperacillin-tazobactam did worse in MERINO.", "drugs": ["meropenem", "piperacillin-tazobactam"], "organisms": ["esbl-e-coli"], "source": "merino-2018", "reviewed": false }
+]

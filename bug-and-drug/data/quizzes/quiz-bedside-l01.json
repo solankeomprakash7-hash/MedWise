@@ -1,0 +1,97 @@
+{
+  "id": "quiz-bedside-l01",
+  "module": "bedside-decision",
+  "lesson": "l01-is-it-really-an-infection",
+  "questions": [
+    {
+      "id": "q1-postop-fever",
+      "stem": "A 58-year-old has a temperature of 38.2 °C 20 hours after an uncomplicated laparoscopic cholecystectomy. The wound is clean, the chest is clear and the patient looks well. What is the best next step?",
+      "options": [
+        { "id": "a", "text": "Start piperacillin-tazobactam" },
+        { "id": "b", "text": "Examine and observe; no antibiotic for now" },
+        { "id": "c", "text": "Start meropenem after blood cultures" },
+        { "id": "d", "text": "Send procalcitonin and start ceftriaxone" }
+      ],
+      "answer": "b",
+      "explanation": "Fever in the first 48 hours after surgery is usually caused by tissue injury, not infection. With a clean wound, a clear chest and a well patient, examine and observe.",
+      "why_not": {
+        "a": "There is no source to treat. An antibiotic here adds harm without benefit.",
+        "c": "A carbapenem for an unexplained early post-operative fever in a well patient is never justified.",
+        "d": "A test result does not replace finding a source, and an antibiotic is not indicated yet."
+      },
+      "level": "Foundation", "drugs": [], "organisms": [], "source": "harrison-22", "reviewed": false
+    },
+    {
+      "id": "q2-drug-fever",
+      "stem": "On day 9 of IV piperacillin-tazobactam for a liver abscess, now drained, a patient has a new fever. The pulse is 78/min, the drain output is minimal and the eosinophil count is raised. What is the most likely cause?",
+      "options": [
+        { "id": "a", "text": "Treatment failure, needing escalation" },
+        { "id": "b", "text": "Drug fever" },
+        { "id": "c", "text": "Candidaemia" },
+        { "id": "d", "text": "A new hospital-acquired pneumonia" }
+      ],
+      "answer": "b",
+      "explanation": "A new fever late in a β-lactam course, with a relatively slow pulse and eosinophilia, in a patient whose source is controlled, suggests drug fever.",
+      "why_not": {
+        "a": "The source is drained and improving; escalation would add more of the likely culprit class.",
+        "c": "Possible in principle, but nothing here points to it, and eosinophilia does not fit.",
+        "d": "There are no respiratory findings to support pneumonia."
+      },
+      "level": "Foundation", "drugs": ["piperacillin-tazobactam"], "organisms": [], "source": "harrison-22", "reviewed": false
+    },
+    {
+      "id": "q3-gout",
+      "stem": "A 66-year-old on furosemide has a hot, swollen, painful knee with a temperature of 38 °C. What separates septic arthritis from crystal arthritis?",
+      "options": [
+        { "id": "a", "text": "The level of CRP" },
+        { "id": "b", "text": "The serum uric acid" },
+        { "id": "c", "text": "Joint aspiration for Gram stain, culture and crystals" },
+        { "id": "d", "text": "A plain X-ray of the knee" }
+      ],
+      "answer": "c",
+      "explanation": "Only the synovial fluid can separate them: Gram stain and culture for infection, polarised microscopy for crystals.",
+      "why_not": {
+        "a": "CRP is raised in both.",
+        "b": "Uric acid can be normal during an acute gout attack, and a high level does not exclude infection.",
+        "d": "Early in either condition the X-ray is usually normal."
+      },
+      "level": "Foundation", "drugs": [], "organisms": [], "source": "harrison-22", "reviewed": false
+    },
+    {
+      "id": "q4-shock",
+      "stem": "A patient with fever, confusion, a blood pressure of 80/50 mmHg and a lactate of 4.5 mmol/L has no obvious source. What should happen first?",
+      "options": [
+        { "id": "a", "text": "Find the source before starting antibiotics" },
+        { "id": "b", "text": "Take blood cultures and give broad empirical antibiotics now, then keep looking for the source" },
+        { "id": "c", "text": "Wait for the procalcitonin result" },
+        { "id": "d", "text": "Give fluids only and reassess in six hours" }
+      ],
+      "answer": "b",
+      "explanation": "In probable septic shock, antibiotics should start immediately, ideally within an hour, after blood cultures. The search for the source continues alongside.",
+      "why_not": {
+        "a": "Asking whether it is infection must never delay treatment in shock.",
+        "c": "Waiting for a test delays life-saving treatment.",
+        "d": "Fluids alone do not treat the infection, and a six-hour delay is dangerous."
+      },
+      "level": "Foundation", "drugs": [], "organisms": [], "source": "ncdc-icmr-2025", "reviewed": false
+    },
+    {
+      "id": "q5-pancreatitis",
+      "stem": "A 40-year-old has acute pancreatitis on day 2, with a temperature of 38.3 °C and a white count of 16,000. There is no sign of necrosis or cholangitis. What is the right antibiotic plan?",
+      "options": [
+        { "id": "a", "text": "Prophylactic meropenem" },
+        { "id": "b", "text": "No antibiotic; supportive care and close watch" },
+        { "id": "c", "text": "Ceftriaxone and metronidazole" },
+        { "id": "d", "text": "Piperacillin-tazobactam for 7 days" }
+      ],
+      "answer": "b",
+      "explanation": "Early fever and leucocytosis in pancreatitis are inflammatory. Prophylactic antibiotics are not recommended; treat proven infection, such as infected necrosis or cholangitis, when it occurs.",
+      "why_not": {
+        "a": "Prophylactic carbapenems have not been shown to help and select resistant organisms.",
+        "c": "There is no infection to treat yet.",
+        "d": "There is no infection to treat yet, and a fixed course has no basis here."
+      },
+      "level": "Foundation", "drugs": ["meropenem"], "organisms": [], "source": "harrison-22", "reviewed": false
+    }
+  ]
+}

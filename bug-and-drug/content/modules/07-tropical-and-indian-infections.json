@@ -1,0 +1,67 @@
+{
+  "id": "tropical-and-indian-infections",
+  "number": 7,
+  "title": "Tropical and Indian Infections",
+  "summary": "Scrub typhus, enteric fever, leptospirosis, melioidosis and rickettsial fevers.",
+  "promise": "Recognise and treat the fevers that textbooks from abroad underplay.",
+  "intro": "Acute undifferentiated fever is one of the commonest reasons for admission in India. This module covers the treatable bacterial causes and how to pick the right drug before the tests come back.",
+  "level": "Core",
+  "icon": "sun",
+  "visibility": "live",
+  "objectives": [
+    "Build a differential for acute undifferentiated fever in India",
+    "Recognise scrub typhus, leptospirosis and enteric fever clinically",
+    "Choose empirical therapy when the cause is not yet known",
+    "Treat melioidosis with the correct intensive and eradication phases"
+  ],
+  "lessons": [
+    {
+      "slug": "l01-acute-undifferentiated-fever",
+      "title": "Acute undifferentiated fever",
+      "subtitle": "An Indian approach",
+      "minutes": 12,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l02-scrub-typhus",
+      "title": "Scrub typhus",
+      "subtitle": "Find the eschar",
+      "minutes": 12,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l03-enteric-fever",
+      "title": "Enteric fever",
+      "subtitle": "Resistance has changed the rules",
+      "minutes": 12,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l04-leptospirosis",
+      "title": "Leptospirosis",
+      "subtitle": "After the monsoon",
+      "minutes": 10,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l05-melioidosis",
+      "title": "Melioidosis",
+      "subtitle": "The great mimicker",
+      "minutes": 12,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l06-spotted-fevers-and-murine-typhus",
+      "title": "Spotted fevers and murine typhus",
+      "subtitle": "The other rickettsial fevers",
+      "minutes": 10,
+      "status": "planned",
+      "competencies": []
+    }
+  ]
+}

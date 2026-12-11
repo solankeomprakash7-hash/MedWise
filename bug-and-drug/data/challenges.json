@@ -1,0 +1,23 @@
+[
+  { "id": "c001-mrsa-ceftriaxone", "question": {
+    "stem": "Does ceftriaxone cover MRSA?",
+    "options": [ { "id": "a", "text": "Yes" }, { "id": "b", "text": "No" }, { "id": "c", "text": "Only at high doses" } ],
+    "answer": "b",
+    "explanation": "MRSA's altered penicillin-binding protein (PBP2a) does not bind ceftriaxone, whatever the dose.",
+    "why_not": { "a": "PBP2a makes MRSA resistant to ceftriaxone.", "c": "A higher dose does not overcome an altered target." },
+    "level": "Foundation", "drugs": ["ceftriaxone"], "organisms": ["mrsa"], "source": "harrison-22", "reviewed": false } },
+  { "id": "c002-scrub-typhus", "question": {
+    "stem": "A farmer from the hills has fever, a black eschar in the groin and a falling platelet count. Which drug is first-line?",
+    "options": [ { "id": "a", "text": "Ceftriaxone" }, { "id": "b", "text": "Doxycycline" }, { "id": "c", "text": "Piperacillin-tazobactam" }, { "id": "d", "text": "Amoxicillin" } ],
+    "answer": "b",
+    "explanation": "This is scrub typhus. Orientia lives inside cells, where β-lactams do not work; doxycycline is the drug of choice.",
+    "why_not": { "a": "β-lactams do not treat scrub typhus.", "c": "β-lactams do not treat scrub typhus.", "d": "β-lactams do not treat scrub typhus." },
+    "level": "Foundation", "drugs": ["doxycycline"], "organisms": ["orientia-tsutsugamushi"], "source": "ncdc-icmr-2025", "reviewed": false } },
+  { "id": "c003-nitrofurantoin", "question": {
+    "stem": "A patient with an ESBL E. coli pyelonephritis is started on nitrofurantoin. What is wrong with this plan?",
+    "options": [ { "id": "a", "text": "Nothing; nitrofurantoin covers ESBL E. coli" }, { "id": "b", "text": "Nitrofurantoin does not reach useful levels in kidney tissue or blood" }, { "id": "c", "text": "ESBL producers are always nitrofurantoin-resistant" } ],
+    "answer": "b",
+    "explanation": "Nitrofurantoin concentrates in the bladder only. It is for cystitis, not pyelonephritis or bacteraemia.",
+    "why_not": { "a": "It does cover many ESBL E. coli, but only in the bladder.", "c": "Many ESBL E. coli remain susceptible to nitrofurantoin." },
+    "level": "Foundation", "drugs": ["nitrofurantoin"], "organisms": ["esbl-e-coli"], "source": "ncdc-icmr-2025", "reviewed": false } }
+]

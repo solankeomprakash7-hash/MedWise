@@ -1,0 +1,75 @@
+{
+  "id": "reading-the-micro-report",
+  "number": 6,
+  "title": "Reading the Micro Report",
+  "summary": "Cultures, colonisation versus infection, MIC and antibiograms.",
+  "promise": "Turn a culture report into a treatment decision, and know when to ignore it.",
+  "intro": "A culture report is evidence, not an instruction. This module teaches you to judge the sample, the organism and the susceptibility pattern before you act on them.",
+  "level": "Core",
+  "icon": "file-search",
+  "visibility": "live",
+  "objectives": [
+    "Collect the right samples before the first dose",
+    "Separate infection from colonisation and contamination",
+    "Interpret MIC values and breakpoints",
+    "Use a hospital antibiogram to choose empirical therapy"
+  ],
+  "lessons": [
+    {
+      "slug": "l01-sending-the-right-sample",
+      "title": "Sending the right sample",
+      "subtitle": "Garbage in, garbage out",
+      "minutes": 10,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l02-infection-colonisation-or-contamination",
+      "title": "Infection, colonisation or contamination?",
+      "subtitle": "Three answers to one positive culture",
+      "minutes": 12,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l03-blood-cultures",
+      "title": "Blood cultures",
+      "subtitle": "Volume, sets and time to positivity",
+      "minutes": 10,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l04-mic-and-breakpoints",
+      "title": "MIC and breakpoints",
+      "subtitle": "What the numbers mean",
+      "minutes": 12,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l05-s-i-and-r",
+      "title": "S, I and R",
+      "subtitle": "Including \"susceptible, increased exposure\"",
+      "minutes": 10,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l06-reading-an-antibiogram",
+      "title": "Reading an antibiogram",
+      "subtitle": "Your hospital in one table",
+      "minutes": 12,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l07-cascade-reporting",
+      "title": "Cascade reporting",
+      "subtitle": "What the lab hides from you, and why",
+      "minutes": 8,
+      "status": "planned",
+      "competencies": []
+    }
+  ]
+}

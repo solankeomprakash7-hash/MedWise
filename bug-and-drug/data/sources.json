@@ -1,0 +1,65 @@
+[
+  {
+    "id": "ncdc-icmr-2025",
+    "short": "NCDC–ICMR 2025",
+    "full": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes, version 2.0. National Centre for Disease Control and Indian Council of Medical Research, MoHFW, Government of India, 2025.",
+    "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+    "note": "The main Indian source for regimens."
+  },
+  {
+    "id": "icmr-2019",
+    "short": "ICMR 2019",
+    "full": "Treatment Guidelines for Antimicrobial Use in Common Syndromes, 2nd edition. Indian Council of Medical Research, New Delhi, 2019.",
+    "url": "https://www.icmr.gov.in/icmrobject/custom_data/pdf/resource-guidelines/Treatment_Guidelines_2019_Final.pdf"
+  },
+  {
+    "id": "icmr-amrsn",
+    "short": "ICMR AMRSN report",
+    "full": "Antimicrobial Resistance Research and Surveillance Network, Annual Report. Indian Council of Medical Research (latest available year).",
+    "note": "Used for Indian resistance context. The year is confirmed at review."
+  },
+  {
+    "id": "who-aware-2023",
+    "short": "WHO AWaRe 2023",
+    "full": "WHO AWaRe (Access, Watch, Reserve) classification of antibiotics for evaluation and monitoring of use, 2023."
+  },
+  {
+    "id": "harrison-22",
+    "short": "Harrison's 22e",
+    "full": "Harrison's Principles of Internal Medicine, 22nd edition. McGraw Hill."
+  },
+  {
+    "id": "sanford",
+    "short": "Sanford Guide",
+    "full": "The Sanford Guide to Antimicrobial Therapy (current edition; the year is confirmed at review)."
+  },
+  {
+    "id": "eucast-expected",
+    "short": "EUCAST expected phenotypes",
+    "full": "EUCAST Expected Resistant Phenotypes (intrinsic resistance tables), European Committee on Antimicrobial Susceptibility Testing.",
+    "url": "https://www.eucast.org/expert_rules_and_expected_phenotypes"
+  },
+  {
+    "id": "idsa-amr-2026",
+    "short": "IDSA AMR guidance",
+    "full": "IDSA Guidance on the Treatment of Antimicrobial-Resistant Gram-Negative Infections. Written for the United States; used where Indian guidance is silent.",
+    "url": "https://www.idsociety.org/practice-guideline/amr-guidance/"
+  },
+  {
+    "id": "merino-2018",
+    "short": "MERINO, JAMA 2018",
+    "full": "Harris PNA et al. Effect of piperacillin-tazobactam vs meropenem on 30-day mortality for patients with E. coli or Klebsiella pneumoniae bloodstream infection and ceftriaxone resistance. JAMA 2018;320(10):984–994.",
+    "url": "https://doi.org/10.1001/jama.2018.12163"
+  },
+  {
+    "id": "nmc-cbme",
+    "short": "NMC CBME",
+    "full": "Competency Based Undergraduate Curriculum for the Indian Medical Graduate. National Medical Commission (edition confirmed at review)."
+  },
+  {
+    "id": "balance-2025",
+    "short": "BALANCE, NEJM 2025",
+    "full": "BALANCE Investigators. Antibiotic Treatment for 7 versus 14 Days in Patients with Bloodstream Infections. N Engl J Med 2025;392:1065–1078.",
+    "url": "https://doi.org/10.1056/NEJMoa2404991"
+  }
+]

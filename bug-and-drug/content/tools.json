@@ -1,0 +1,11 @@
+[
+  { "id": "spectrum-matrix", "name": "Spectrum Matrix", "section": "Reference", "summary": "Every drug against every organism, on one interactive chart.", "phase": 2 },
+  { "id": "redundancy-detector", "name": "Redundancy Detector", "section": "Reference", "summary": "Pick two or more drugs and see where their cover overlaps.", "phase": 3 },
+  { "id": "case-simulator", "name": "Case Simulator", "section": "Practice", "summary": "Treat a patient from day 0 to day 7 and see the consequences.", "phase": 7 },
+  { "id": "quiz-bank", "name": "Quiz Bank", "section": "Practice", "summary": "Single-best-answer questions by module, drug, organism and level.", "phase": 7 },
+  { "id": "flashcards", "name": "Flashcards", "section": "Practice", "summary": "Spaced repetition for spectra, toxicities and doses.", "phase": 7 },
+  { "id": "daily-challenge", "name": "Daily Bug Challenge", "section": "Practice", "summary": "One question a day, with a streak and a shareable result.", "phase": 7 },
+  { "id": "gram-stain-lab", "name": "Gram Stain Lab", "section": "Practice", "summary": "Stain a virtual slide step by step and read the result.", "phase": 7 },
+  { "id": "mechanism-theatre", "name": "Mechanism Theatre", "section": "Practice", "summary": "Watch each drug class hit its target, and the bug fight back.", "phase": 7 },
+  { "id": "build-a-regimen", "name": "Build-a-Regimen", "section": "Practice", "summary": "Drag drugs onto a syndrome and see the gaps and overlaps live.", "phase": 7 }
+]

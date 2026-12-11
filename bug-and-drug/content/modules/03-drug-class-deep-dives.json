@@ -1,0 +1,115 @@
+{
+  "id": "drug-class-deep-dives",
+  "number": 3,
+  "title": "Drug Class Deep Dives",
+  "summary": "One lesson per antibiotic class: spectrum, strengths, traps and Indian context.",
+  "promise": "Know each class well enough to defend your choice on a ward round.",
+  "intro": "Each lesson takes one class apart: what it covers, where it fails, what it does to the patient, and how it is used in India today.",
+  "level": "Core",
+  "icon": "pill",
+  "visibility": "live",
+  "objectives": [
+    "Describe the spectrum of each major class",
+    "Recall the key toxicities and interactions of each class",
+    "Pick the right member within a class",
+    "Place each drug in its WHO AWaRe group"
+  ],
+  "lessons": [
+    {
+      "slug": "l01-penicillins",
+      "title": "Penicillins",
+      "subtitle": "From penicillin G to piperacillin-tazobactam",
+      "minutes": 14,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l02-cephalosporins",
+      "title": "Cephalosporins",
+      "subtitle": "Five generations without the confusion",
+      "minutes": 14,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l03-carbapenems-and-monobactams",
+      "title": "Carbapenems and monobactams",
+      "subtitle": "The drugs to protect",
+      "minutes": 12,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l04-newer-lactam-combinations",
+      "title": "Newer β-lactam combinations",
+      "subtitle": "Avibactam, relebactam and friends",
+      "minutes": 12,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l05-aminoglycosides",
+      "title": "Aminoglycosides",
+      "subtitle": "Fast killers with a narrow margin",
+      "minutes": 12,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l06-fluoroquinolones",
+      "title": "Fluoroquinolones",
+      "subtitle": "Great absorption, many traps",
+      "minutes": 12,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l07-macrolides-and-lincosamides",
+      "title": "Macrolides and lincosamides",
+      "subtitle": "Atypicals, toxins and the QT interval",
+      "minutes": 10,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l08-tetracyclines",
+      "title": "Tetracyclines",
+      "subtitle": "Doxycycline, minocycline and tigecycline",
+      "minutes": 10,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l09-glycopeptides-and-lipoglycopeptides",
+      "title": "Glycopeptides and lipoglycopeptides",
+      "subtitle": "Vancomycin, teicoplanin and beyond",
+      "minutes": 12,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l10-oxazolidinones",
+      "title": "Oxazolidinones",
+      "subtitle": "Linezolid and tedizolid",
+      "minutes": 10,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l11-polymyxins",
+      "title": "Polymyxins",
+      "subtitle": "Colistin and polymyxin B, the last line",
+      "minutes": 12,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l12-the-others",
+      "title": "The others",
+      "subtitle": "Metronidazole, nitrofurantoin, fosfomycin and co-trimoxazole",
+      "minutes": 12,
+      "status": "planned",
+      "competencies": []
+    }
+  ]
+}

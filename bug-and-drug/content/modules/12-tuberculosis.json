@@ -1,0 +1,24 @@
+{
+  "id": "tuberculosis",
+  "number": 12,
+  "title": "Tuberculosis Drugs",
+  "summary": "First- and second-line antituberculous drugs. Coming in phase 2 of the content.",
+  "promise": "Coming later.",
+  "intro": "Coming later.",
+  "level": "Core",
+  "icon": "wind",
+  "visibility": "later",
+  "objectives": [
+    "Coming later"
+  ],
+  "lessons": [
+    {
+      "slug": "l01-coming-later",
+      "title": "Coming later",
+      "subtitle": "To be written",
+      "minutes": 10,
+      "status": "planned",
+      "competencies": []
+    }
+  ]
+}

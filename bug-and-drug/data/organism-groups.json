@@ -1,0 +1,12 @@
+[
+  { "id": "gp-cocci", "name": "Gram-positive cocci", "order": 1, "domain": "bacteria" },
+  { "id": "gp-bacilli", "name": "Gram-positive bacilli", "order": 2, "domain": "bacteria" },
+  { "id": "enterobacterales", "name": "Enterobacterales", "order": 3, "domain": "bacteria" },
+  { "id": "non-fermenters", "name": "Non-fermenters", "order": 4, "domain": "bacteria" },
+  { "id": "other-gn", "name": "Other Gram-negatives", "order": 5, "domain": "bacteria" },
+  { "id": "atypicals", "name": "Atypicals and intracellular", "order": 6, "domain": "bacteria" },
+  { "id": "spirochaetes", "name": "Spirochaetes", "order": 7, "domain": "bacteria" },
+  { "id": "anaerobes", "name": "Anaerobes", "order": 8, "domain": "bacteria" },
+  { "id": "mycobacteria", "name": "Mycobacteria", "order": 9, "domain": "bacteria" },
+  { "id": "fungi", "name": "Fungi", "order": 20, "domain": "fungi" }
+]

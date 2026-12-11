@@ -1,0 +1,84 @@
+[
+  {
+    "id": "benzylpenicillin", "name": "Benzylpenicillin", "aka": "Penicillin G", "class": "penicillins", "aware": "Access",
+    "routes": ["IV", "IM"], "mechanism": "cell_wall",
+    "summary": "The original β-lactam: narrow, cheap and still the drug of choice for streptococci and syphilis.",
+    "renal_adjustment": "Reduce the dose in severe renal impairment.",
+    "toxicities": ["Allergy, from rash to anaphylaxis", "Seizures at very high doses in renal failure"],
+    "quirks": ["Destroyed by staphylococcal penicillinase, so it does not cover S. aureus."],
+    "india_notes": [],
+    "sources": ["harrison-22", "who-aware-2023"], "reviewed": false
+  },
+  {
+    "id": "amoxicillin", "name": "Amoxicillin", "aka": "Ampicillin (IV)", "class": "penicillins", "aware": "Access",
+    "routes": ["Oral", "IV"], "mechanism": "cell_wall",
+    "summary": "An aminopenicillin: penicillin's streptococcal cover plus Enterococcus faecalis and Listeria.",
+    "renal_adjustment": "Reduce the dose in severe renal impairment.",
+    "toxicities": ["Allergy", "Maculopapular rash in infectious mononucleosis"],
+    "quirks": ["Most E. coli in Indian hospitals are resistant: never rely on it for Gram-negative infection without a culture."],
+    "india_notes": ["High-dose amoxicillin remains a first choice for non-severe community-acquired pneumonia."],
+    "sources": ["harrison-22", "ncdc-icmr-2025", "who-aware-2023"], "reviewed": false
+  },
+  {
+    "id": "ceftriaxone", "name": "Ceftriaxone", "class": "cephalosporins", "aware": "Watch",
+    "routes": ["IV", "IM"], "mechanism": "cell_wall",
+    "summary": "Third-generation cephalosporin and the ward workhorse for pneumonia, meningitis and pyelonephritis.",
+    "renal_adjustment": "No adjustment for renal impairment alone.",
+    "toxicities": ["Biliary sludge (pseudolithiasis)", "Clostridioides difficile infection"],
+    "quirks": ["No cover for enterococci, Pseudomonas or anaerobes.", "Do not mix with calcium-containing infusions in neonates."],
+    "india_notes": ["Inactive against ESBL producers, which are common in Indian hospitals: check the culture."],
+    "sources": ["harrison-22", "ncdc-icmr-2025", "who-aware-2023"], "reviewed": false
+  },
+  {
+    "id": "piperacillin-tazobactam", "name": "Piperacillin-tazobactam", "class": "penicillins", "aware": "Watch",
+    "routes": ["IV"], "mechanism": "cell_wall",
+    "summary": "A broad anti-pseudomonal penicillin with a β-lactamase inhibitor, covering anaerobes as well.",
+    "renal_adjustment": "Reduce the dose when creatinine clearance is below 40 mL/min.",
+    "toxicities": ["Acute kidney injury, more often when combined with vancomycin", "Cytopenias with long courses"],
+    "quirks": ["Extended or continuous infusion improves target attainment in the critically ill."],
+    "india_notes": ["For bacteraemia with a ceftriaxone-resistant E. coli or Klebsiella, a carbapenem did better in the MERINO trial."],
+    "sources": ["harrison-22", "merino-2018", "who-aware-2023"], "reviewed": false
+  },
+  {
+    "id": "meropenem", "name": "Meropenem", "class": "carbapenems", "aware": "Watch",
+    "routes": ["IV"], "mechanism": "cell_wall",
+    "summary": "A carbapenem: the drug of choice for serious ESBL infection, and the one to protect.",
+    "renal_adjustment": "Reduce the dose when creatinine clearance is below 50 mL/min.",
+    "toxicities": ["Seizures (less often than imipenem)", "C. difficile infection"],
+    "interactions": ["Drops valproate levels sharply: seizures can follow."],
+    "quirks": ["Does not cover MRSA, Enterococcus faecium or atypicals."],
+    "india_notes": ["Carbapenem resistance (mostly NDM and OXA-48 types) is common in Indian ICUs."],
+    "sources": ["harrison-22", "ncdc-icmr-2025", "who-aware-2023"], "reviewed": false
+  },
+  {
+    "id": "vancomycin", "name": "Vancomycin", "class": "glycopeptides", "aware": "Watch",
+    "routes": ["IV", "Oral"], "mechanism": "cell_wall",
+    "summary": "A glycopeptide for MRSA and other resistant Gram-positives; oral only for C. difficile.",
+    "renal_adjustment": "Dose by levels (AUC or trough) and renal function.",
+    "toxicities": ["Nephrotoxicity", "Infusion reaction (flushing) if infused too fast"],
+    "quirks": ["Slower and less effective than a β-lactam for MSSA: switch once MSSA is confirmed.", "Too large to cross the Gram-negative outer membrane."],
+    "india_notes": [],
+    "sources": ["harrison-22", "who-aware-2023"], "reviewed": false
+  },
+  {
+    "id": "nitrofurantoin", "name": "Nitrofurantoin", "class": "others", "aware": "Access",
+    "routes": ["Oral"], "mechanism": "dna",
+    "summary": "A urinary antiseptic: high levels in the bladder, almost none in blood or kidney tissue.",
+    "renal_adjustment": "Avoid when creatinine clearance is very low: it stops reaching the urine and toxicity rises.",
+    "toxicities": ["Nausea", "Pulmonary reactions and neuropathy with long-term use"],
+    "quirks": ["For cystitis only: no use in pyelonephritis or bacteraemia."],
+    "india_notes": ["Keeps activity against many ESBL-producing E. coli, so it is valuable for cystitis in India."],
+    "sources": ["harrison-22", "ncdc-icmr-2025", "who-aware-2023"], "reviewed": false
+  },
+  {
+    "id": "doxycycline", "name": "Doxycycline", "class": "tetracyclines", "aware": "Access",
+    "routes": ["Oral", "IV"], "mechanism": "ribosome_30s",
+    "summary": "An oral tetracycline for atypicals and rickettsiae: the drug of choice for scrub typhus.",
+    "renal_adjustment": "No adjustment needed.",
+    "toxicities": ["Pill oesophagitis: take with water, sitting up", "Photosensitivity"],
+    "interactions": ["Absorption falls with antacids, iron and calcium."],
+    "quirks": ["Not reliable for Enterobacterales or Pseudomonas."],
+    "india_notes": ["First-line for scrub typhus in Indian national guidelines."],
+    "sources": ["harrison-22", "ncdc-icmr-2025", "who-aware-2023"], "reviewed": false
+  }
+]

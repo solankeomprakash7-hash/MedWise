@@ -1,0 +1,96 @@
+[
+  {
+    "id": "streptococcus-pyogenes", "name": "Streptococcus pyogenes", "short": "S. pyogenes", "group": "gp-cocci",
+    "gram": "positive", "shape": "Cocci in chains", "oxygen": "Facultative anaerobe",
+    "habitat": ["Throat", "Skin"],
+    "infections": ["Pharyngitis", "Cellulitis and erysipelas", "Necrotising fasciitis", "Streptococcal toxic shock"],
+    "intrinsic_resistance": [],
+    "drugs_of_choice": ["Benzylpenicillin or amoxicillin", "Add clindamycin for toxin suppression in necrotising infection"],
+    "sources": ["harrison-22"], "reviewed": false
+  },
+  {
+    "id": "streptococcus-pneumoniae", "name": "Streptococcus pneumoniae", "short": "S. pneumoniae", "group": "gp-cocci",
+    "gram": "positive", "shape": "Lancet-shaped diplococci", "oxygen": "Facultative anaerobe",
+    "habitat": ["Nasopharynx"],
+    "infections": ["Community-acquired pneumonia", "Meningitis", "Otitis media and sinusitis"],
+    "intrinsic_resistance": [],
+    "drugs_of_choice": ["Amoxicillin (non-severe pneumonia)", "Ceftriaxone (severe pneumonia, meningitis)"],
+    "sources": ["harrison-22", "ncdc-icmr-2025"], "reviewed": false
+  },
+  {
+    "id": "mssa", "name": "Staphylococcus aureus, methicillin-susceptible", "short": "MSSA", "phenotype_of": "staphylococcus-aureus", "group": "gp-cocci",
+    "gram": "positive", "shape": "Cocci in clusters", "oxygen": "Facultative anaerobe",
+    "habitat": ["Anterior nares", "Skin"],
+    "infections": ["Skin and soft-tissue infection", "Bacteraemia and endocarditis", "Osteomyelitis and septic arthritis"],
+    "intrinsic_resistance": [],
+    "drugs_of_choice": ["Cloxacillin", "Cefazolin"],
+    "sources": ["harrison-22"], "reviewed": false
+  },
+  {
+    "id": "mrsa", "name": "Staphylococcus aureus, methicillin-resistant", "short": "MRSA", "phenotype_of": "staphylococcus-aureus", "group": "gp-cocci",
+    "gram": "positive", "shape": "Cocci in clusters", "oxygen": "Facultative anaerobe",
+    "habitat": ["Anterior nares", "Skin", "Hospital environment"],
+    "infections": ["Skin and soft-tissue infection", "Bacteraemia and endocarditis", "Hospital-acquired pneumonia"],
+    "intrinsic_resistance": ["All β-lactams except anti-MRSA cephalosporins (altered PBP2a)"],
+    "india_resistance": "MRSA is a large share of S. aureus isolates in Indian hospital surveillance.",
+    "drugs_of_choice": ["Vancomycin", "Linezolid (pneumonia, skin infection)"],
+    "sources": ["harrison-22", "icmr-amrsn"], "reviewed": false
+  },
+  {
+    "id": "enterococcus-faecalis", "name": "Enterococcus faecalis", "short": "E. faecalis", "group": "gp-cocci",
+    "gram": "positive", "shape": "Cocci in pairs and short chains", "oxygen": "Facultative anaerobe",
+    "habitat": ["Gut"],
+    "infections": ["Urinary tract infection", "Endocarditis", "Intra-abdominal infection"],
+    "intrinsic_resistance": ["All cephalosporins", "Low-level aminoglycoside resistance (synergy only)", "Clindamycin"],
+    "drugs_of_choice": ["Ampicillin or amoxicillin", "Ampicillin with ceftriaxone or gentamicin for endocarditis"],
+    "sources": ["harrison-22", "eucast-expected"], "reviewed": false
+  },
+  {
+    "id": "escherichia-coli", "name": "Escherichia coli (no ESBL)", "short": "E. coli", "group": "enterobacterales",
+    "gram": "negative", "shape": "Bacilli", "oxygen": "Facultative anaerobe",
+    "habitat": ["Gut"],
+    "infections": ["Urinary tract infection", "Intra-abdominal infection", "Bacteraemia", "Neonatal meningitis"],
+    "intrinsic_resistance": ["Glycopeptides", "Linezolid", "Macrolides (most)"],
+    "india_resistance": "Resistance to ampicillin and fluoroquinolones is very common in India.",
+    "drugs_of_choice": ["Guided by culture; ceftriaxone when susceptible"],
+    "sources": ["harrison-22", "icmr-amrsn"], "reviewed": false
+  },
+  {
+    "id": "esbl-e-coli", "name": "Escherichia coli, ESBL-producing", "short": "ESBL E. coli", "phenotype_of": "escherichia-coli", "group": "enterobacterales",
+    "gram": "negative", "shape": "Bacilli", "oxygen": "Facultative anaerobe",
+    "habitat": ["Gut"],
+    "infections": ["Urinary tract infection and urosepsis", "Intra-abdominal infection", "Bacteraemia"],
+    "intrinsic_resistance": ["Penicillins and third-generation cephalosporins (acquired ESBL)"],
+    "india_resistance": "ESBL production is common among E. coli from Indian hospitals.",
+    "drugs_of_choice": ["Meropenem or ertapenem (serious infection)", "Nitrofurantoin or fosfomycin (cystitis only)"],
+    "sources": ["harrison-22", "idsa-amr-2026", "icmr-amrsn"], "reviewed": false
+  },
+  {
+    "id": "pseudomonas-aeruginosa", "name": "Pseudomonas aeruginosa", "short": "P. aeruginosa", "group": "non-fermenters",
+    "gram": "negative", "shape": "Bacilli", "oxygen": "Aerobe",
+    "habitat": ["Water and moist hospital surfaces", "Colonises airways in ventilated and bronchiectatic patients"],
+    "infections": ["Ventilator-associated pneumonia", "Catheter-associated UTI", "Burn wound infection", "Febrile neutropenia"],
+    "intrinsic_resistance": ["Ampicillin, amoxicillin and most cephalosporins except ceftazidime and cefepime", "Ceftriaxone", "Ertapenem", "Tetracyclines and tigecycline"],
+    "india_resistance": "Carbapenem resistance is frequent in Indian ICU isolates.",
+    "drugs_of_choice": ["Guided by culture: piperacillin-tazobactam, ceftazidime, cefepime or meropenem when susceptible"],
+    "sources": ["harrison-22", "eucast-expected", "icmr-amrsn"], "reviewed": false
+  },
+  {
+    "id": "orientia-tsutsugamushi", "name": "Orientia tsutsugamushi", "short": "Scrub typhus", "group": "atypicals",
+    "gram": "negative", "shape": "Obligate intracellular coccobacilli", "oxygen": "Not applicable (intracellular)",
+    "habitat": ["Larval trombiculid mites (chiggers) in scrub vegetation"],
+    "infections": ["Scrub typhus: fever, eschar, pneumonitis, meningoencephalitis"],
+    "intrinsic_resistance": ["β-lactams", "Aminoglycosides"],
+    "drugs_of_choice": ["Doxycycline", "Azithromycin (pregnancy, children)"],
+    "sources": ["harrison-22", "ncdc-icmr-2025"], "reviewed": false
+  },
+  {
+    "id": "bacteroides-fragilis", "name": "Bacteroides fragilis group", "short": "B. fragilis", "group": "anaerobes",
+    "gram": "negative", "shape": "Bacilli", "oxygen": "Obligate anaerobe",
+    "habitat": ["Colon"],
+    "infections": ["Intra-abdominal abscess", "Peritonitis after perforation", "Diabetic foot infection"],
+    "intrinsic_resistance": ["Penicillins and most cephalosporins (β-lactamase)", "Aminoglycosides"],
+    "drugs_of_choice": ["Metronidazole", "β-lactam/β-lactamase inhibitor or carbapenem when combined cover is needed"],
+    "sources": ["harrison-22", "eucast-expected"], "reviewed": false
+  }
+]

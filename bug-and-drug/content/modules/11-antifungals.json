@@ -1,0 +1,24 @@
+{
+  "id": "antifungals",
+  "number": 11,
+  "title": "Antifungals",
+  "summary": "Azoles, echinocandins and polyenes. Coming in phase 2 of the content.",
+  "promise": "Coming later.",
+  "intro": "Coming later.",
+  "level": "Core",
+  "icon": "sprout",
+  "visibility": "later",
+  "objectives": [
+    "Coming later"
+  ],
+  "lessons": [
+    {
+      "slug": "l01-coming-later",
+      "title": "Coming later",
+      "subtitle": "To be written",
+      "minutes": 10,
+      "status": "planned",
+      "competencies": []
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+@import 'tailwindcss';
+
+/* ============================================================
+   MedWise Bug & Drug design system
+   Editorial: Playfair Display headings, EB Garamond reading text,
+   DM Mono for labels, numbers and matrix headers.
+   Cream paper, ink text, MedWise red accent, gold for offers.
+   ============================================================ */
+
+@theme {
+  --font-display: 'Playfair Display Variable', 'Playfair Display', Georgia, serif;
+  --font-serif: 'EB Garamond Variable', 'EB Garamond', Georgia, serif;
+  --font-mono: 'DM Mono', ui-monospace, Menlo, monospace;
+
+  --color-cream: #f5f0e6;
+  --color-cream-raised: #fbf8f2;
+  --color-paper: #ede5d5;
+  --color-ink: #1c1a17;
+  --color-ink-soft: #4b463e;
+  --color-muted: #6a6357;
+  --color-rule: #d8cdb8;
+  --color-rule-strong: #b3a68c;
+
+  --color-red: #a8221b;
+  --color-red-deep: #861a14;
+  --color-red-wash: #f5e1dc;
+  --color-gold: #b98a2e;
+  --color-gold-wash: #f4e7c6;
+  --color-gold-ink: #66480f;
+  --color-green: #2f6b45;
+
+  /* Spectrum Matrix legend (Okabe–Ito based; each also carries a symbol) */
+  --color-r-preferred: #0072b2;
+  --color-r-active: #56b4e9;
+  --color-r-urinary: #cc79a7;
+  --color-r-combination: #009e73;
+  --color-r-variable: #e69f00;
+  --color-r-none: #e9e1d1;
+  --color-r-unreviewed: #c4beb3;
+
+  --radius-card: 4px;
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-family: var(--font-serif);
+    font-size: 1.125rem; /* 18px: EB Garamond reads small */
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-gold-wash); color: var(--color-ink); }
+  :focus-visible { outline: 2px solid var(--color-red); outline-offset: 2px; border-radius: 2px; }
+}
+
+@layer components {
+  /* A label in DM Mono capitals: kickers, badges, matrix headers */
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .hairline { border-color: var(--color-rule); }
+
+  /* Long-form lesson text */
+  .prose-mw { font-size: 1.1875rem; line-height: 1.65; }
+  .prose-mw h2 { font-size: 1.6rem; margin: 2.25rem 0 0.75rem; }
+  .prose-mw h3 { font-size: 1.25rem; margin: 1.75rem 0 0.5rem; }
+  .prose-mw p { margin: 0 0 1rem; }
+  .prose-mw ul { list-style: disc; padding-left: 1.25rem; margin: 0 0 1rem; }
+  .prose-mw ol { list-style: decimal; padding-left: 1.25rem; margin: 0 0 1rem; }
+  .prose-mw li { margin: 0.25rem 0; }
+  .prose-mw strong { font-weight: 600; }
+  .prose-mw a { color: var(--color-red); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Unreviewed matrix cells: grey with fine diagonal hatching */
+  .cell-unreviewed {
+    background-color: var(--color-r-unreviewed);
+    background-image: repeating-linear-gradient(135deg, transparent 0 3px, rgb(255 255 255 / 0.35) 3px 5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

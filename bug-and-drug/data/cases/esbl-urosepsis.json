@@ -1,0 +1,45 @@
+{
+  "id": "esbl-urosepsis",
+  "title": "The diabetic woman with flank pain",
+  "syndrome": "Urosepsis",
+  "free": true,
+  "patient": "A 68-year-old woman with type 2 diabetes. Admitted two months ago for pneumonia and treated with ceftriaxone. Now three days of fever, rigors and right flank pain. Blood pressure 88/56 mmHg after one litre of fluid, pulse 118/min, lactate 3.8 mmol/L. Urine: plenty of pus cells. Creatinine 1.6 mg/dL.",
+  "steps": [
+    {
+      "day": 0, "title": "Day 0: the first dose",
+      "situation": "Blood and urine cultures have been sent. An ultrasound of the kidneys is booked.",
+      "question": "Which empirical regimen do you start?",
+      "choices": [
+        { "id": "a", "label": "Ceftriaxone", "drugs": ["ceftriaxone"], "feedback": "She is in shock and had a hospital stay with ceftriaxone two months ago: an ESBL producer is likely, and ceftriaxone would not cover it.", "scores": { "outcome": 35, "spectrum": 30, "collateral": 30, "cost": 15, "toxicity": 15 }, "ideal": false },
+        { "id": "b", "label": "Meropenem", "drugs": ["meropenem"], "feedback": "Right for urosepsis with shock and a high risk of ESBL. Plan to narrow once the culture is back.", "scores": { "outcome": 90, "spectrum": 65, "collateral": 55, "cost": 55, "toxicity": 25 }, "ideal": true },
+        { "id": "c", "label": "Meropenem, vancomycin and colistin", "drugs": ["meropenem", "vancomycin"], "feedback": "Nothing here suggests MRSA or a carbapenem-resistant organism. The extra drugs add kidney injury and resistance pressure without benefit.", "scores": { "outcome": 85, "spectrum": 100, "collateral": 95, "cost": 95, "toxicity": 90 }, "ideal": false },
+        { "id": "d", "label": "Piperacillin-tazobactam", "drugs": ["piperacillin-tazobactam"], "feedback": "Reasonable in many urinary infections, but if this is an ESBL bacteraemia a carbapenem did better in the MERINO trial.", "scores": { "outcome": 65, "spectrum": 60, "collateral": 55, "cost": 45, "toxicity": 30 }, "ideal": false }
+      ]
+    },
+    {
+      "day": 2, "title": "Day 2: the culture report",
+      "situation": "Blood and urine both grow ESBL-producing E. coli. Susceptible: meropenem, ertapenem, amikacin, nitrofurantoin, piperacillin-tazobactam. Resistant: ceftriaxone, ciprofloxacin, co-trimoxazole. She has been afebrile for 24 hours, is eating, and the ultrasound shows no obstruction.",
+      "question": "What do you do with the antibiotic?",
+      "choices": [
+        { "id": "a", "label": "Continue meropenem", "drugs": ["meropenem"], "feedback": "It works, but its anti-pseudomonal cover is no longer needed.", "scores": { "outcome": 90, "spectrum": 65, "collateral": 55, "cost": 55, "toxicity": 25 }, "ideal": false },
+        { "id": "b", "label": "Switch to ertapenem once daily", "drugs": [], "feedback": "A narrower carbapenem with no Pseudomonas pressure, once daily. A good step down when no oral option is active.", "scores": { "outcome": 90, "spectrum": 45, "collateral": 40, "cost": 45, "toxicity": 20 }, "ideal": true },
+        { "id": "c", "label": "Switch to oral nitrofurantoin", "drugs": ["nitrofurantoin"], "feedback": "Nitrofurantoin does not reach useful levels in blood or kidney. This is a bacteraemic pyelonephritis.", "scores": { "outcome": 20, "spectrum": 15, "collateral": 15, "cost": 5, "toxicity": 10 }, "ideal": false },
+        { "id": "d", "label": "Switch to piperacillin-tazobactam because it is susceptible", "drugs": ["piperacillin-tazobactam"], "feedback": "For ESBL bacteraemia, a lab 'S' for piperacillin-tazobactam did not translate into equal outcomes in MERINO.", "scores": { "outcome": 60, "spectrum": 60, "collateral": 55, "cost": 40, "toxicity": 30 }, "ideal": false }
+      ]
+    },
+    {
+      "day": 5, "title": "Day 5: the stop date",
+      "situation": "She is well, afebrile for four days, with normal blood pressure and falling inflammatory markers.",
+      "question": "How long should the total course be?",
+      "choices": [
+        { "id": "a", "label": "Stop today (5 days)", "drugs": [], "feedback": "Too short for a Gram-negative bacteraemia on current evidence.", "scores": { "outcome": 70, "spectrum": 20, "collateral": 20, "cost": 15, "toxicity": 10 }, "ideal": false },
+        { "id": "b", "label": "7 days in total", "drugs": [], "feedback": "With the source controlled and a good response, 7 days was as good as 14 for bloodstream infection in the BALANCE trial.", "scores": { "outcome": 90, "spectrum": 30, "collateral": 30, "cost": 25, "toxicity": 15 }, "ideal": true },
+        { "id": "c", "label": "14 days in total", "drugs": [], "feedback": "Not wrong in the past, but no better than 7 days here, with more side effects and resistance pressure.", "scores": { "outcome": 90, "spectrum": 50, "collateral": 55, "cost": 50, "toxicity": 30 }, "ideal": false },
+        { "id": "d", "label": "Until the CRP is normal", "drugs": [], "feedback": "CRP lags behind clinical recovery. Tie the stop date to the patient, not the marker.", "scores": { "outcome": 85, "spectrum": 55, "collateral": 60, "cost": 55, "toxicity": 35 }, "ideal": false }
+      ]
+    }
+  ],
+  "debrief": "Shock plus recent hospital antibiotics meant ESBL until proven otherwise, so a carbapenem was right on day 0. Once the culture confirmed ESBL E. coli and she improved, ertapenem narrowed the spectrum. Seven days in total was enough with the source controlled.",
+  "sources": ["ncdc-icmr-2025", "idsa-amr-2026", "merino-2018", "balance-2025"],
+  "reviewed": false
+}

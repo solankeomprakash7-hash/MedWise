@@ -1,0 +1,76 @@
+{
+  "id": "stewardship-in-practice",
+  "number": 8,
+  "title": "Stewardship in Practice",
+  "summary": "The 48–72 hour review, de-escalation, IV-to-oral switch, duration and AWaRe.",
+  "promise": "Prescribe like an antimicrobial steward on every ward round.",
+  "intro": "Stewardship is not a committee; it is what you do at the 48-hour review. This module turns its principles into specific bedside habits.",
+  "level": "Advanced",
+  "icon": "recycle",
+  "visibility": "live",
+  "objectives": [
+    "Run a structured 48–72 hour antibiotic review",
+    "De-escalate safely using culture results",
+    "Switch from IV to oral at the right time",
+    "Choose evidence-based durations and stop dates",
+    "Use AWaRe groups in everyday prescribing"
+  ],
+  "lessons": [
+    {
+      "slug": "l01-the-48-72-hour-review",
+      "title": "The 48–72 hour review",
+      "subtitle": "Five questions on every chart",
+      "minutes": 10,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l02-de-escalation",
+      "title": "De-escalation",
+      "subtitle": "Narrowing without fear",
+      "minutes": 12,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l03-iv-to-oral-switch",
+      "title": "IV-to-oral switch",
+      "subtitle": "Criteria and good oral options",
+      "minutes": 10,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l04-how-long-is-enough",
+      "title": "How long is enough?",
+      "subtitle": "Shorter courses that work",
+      "minutes": 12,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l05-collateral-damage",
+      "title": "Collateral damage",
+      "subtitle": "C. difficile, resistance and the microbiome",
+      "minutes": 10,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l06-aware-in-daily-practice",
+      "title": "AWaRe in daily practice",
+      "subtitle": "Access first",
+      "minutes": 8,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l07-talking-about-stopping",
+      "title": "Talking about stopping",
+      "subtitle": "Conversations with seniors and families",
+      "minutes": 8,
+      "status": "planned",
+      "competencies": []
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "id": "syndrome-playbooks",
+  "number": 5,
+  "title": "Syndrome Playbooks",
+  "summary": "Empirical therapy, de-escalation and duration for the infections you see every day.",
+  "promise": "Start the right empirical regimen, and know when and how to narrow it.",
+  "intro": "Each playbook follows the bedside checklist for one syndrome: likely organisms, what must be covered, the Indian guideline regimen, and the day-3 review.",
+  "level": "Core",
+  "icon": "clipboard-list",
+  "visibility": "live",
+  "objectives": [
+    "Choose empirical therapy for each common syndrome",
+    "Adjust for severity, setting and MDR risk",
+    "Plan de-escalation once cultures return",
+    "Set evidence-based durations"
+  ],
+  "lessons": [
+    {
+      "slug": "l01-community-acquired-pneumonia",
+      "title": "Community-acquired pneumonia",
+      "subtitle": "Outpatient, ward and ICU",
+      "minutes": 14,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l02-hap-and-vap",
+      "title": "HAP and VAP",
+      "subtitle": "Hospital pneumonia in a resistant world",
+      "minutes": 14,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l03-the-uti-spectrum",
+      "title": "The UTI spectrum",
+      "subtitle": "From cystitis to urosepsis",
+      "minutes": 14,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l04-intra-abdominal-infection",
+      "title": "Intra-abdominal infection",
+      "subtitle": "Source control first",
+      "minutes": 12,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l05-skin-and-soft-tissue",
+      "title": "Skin and soft tissue",
+      "subtitle": "Cellulitis, abscess and necrotising infection",
+      "minutes": 12,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l06-meningitis",
+      "title": "Meningitis",
+      "subtitle": "Minutes matter",
+      "minutes": 12,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l07-endocarditis",
+      "title": "Endocarditis",
+      "subtitle": "Long courses, high stakes",
+      "minutes": 14,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l08-febrile-neutropenia",
+      "title": "Febrile neutropenia",
+      "subtitle": "The one-hour rule",
+      "minutes": 12,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l09-sepsis-with-no-obvious-source",
+      "title": "Sepsis with no obvious source",
+      "subtitle": "Cover broadly, then find it",
+      "minutes": 12,
+      "status": "planned",
+      "competencies": []
+    }
+  ]
+}

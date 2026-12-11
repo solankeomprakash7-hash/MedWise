@@ -1,0 +1,21 @@
+{
+  "brand": {
+    "product": "MedWise Bug & Drug",
+    "tagline": "Learn antibiotics the way you will use them: bug by bug, drug by drug, patient by patient."
+  },
+  "freeLessonsPerModule": 2,
+  "offer": {
+    "name": "Founding Member",
+    "currency": "INR",
+    "introPrice": 499,
+    "introLimit": 500,
+    "introBilling": "for your first year",
+    "regularPrice": 999,
+    "regularBilling": "per year",
+    "bannerText": "Founding Member offer: everything unlocked for ₹499 for the first 500 members",
+    "bannerTextShort": "Founding Member: ₹499 for the first 500"
+  },
+  "footerDisclaimer": "For education only. Follow your local antibiogram, hospital policy and treating consultant.",
+  "showDraftRatings": true,
+  "_showDraftRatings_note": "true while building: cells not yet reviewed show their draft rating with a 'draft' mark. Set to false before launch: they then show the grey 'Not yet reviewed' state."
+}

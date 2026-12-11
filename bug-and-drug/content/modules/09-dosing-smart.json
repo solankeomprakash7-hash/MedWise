@@ -1,0 +1,83 @@
+{
+  "id": "dosing-smart",
+  "number": 9,
+  "title": "Dosing Smart",
+  "summary": "PK/PD, loading doses, renal and hepatic adjustment, and TDM.",
+  "promise": "Dose antibiotics for the patient in front of you, not the textbook adult.",
+  "intro": "The right drug at the wrong dose is the wrong drug. This module covers the pharmacology that changes outcomes in sick, obese and renally impaired patients.",
+  "level": "Advanced",
+  "icon": "gauge",
+  "visibility": "live",
+  "objectives": [
+    "Apply time-dependent and concentration-dependent killing",
+    "Give loading doses when they matter",
+    "Adjust doses for renal and hepatic impairment",
+    "Interpret vancomycin and aminoglycoside levels"
+  ],
+  "lessons": [
+    {
+      "slug": "l01-time-or-concentration",
+      "title": "Time or concentration?",
+      "subtitle": "The PK/PD triangle",
+      "minutes": 12,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l02-loading-doses",
+      "title": "Loading doses",
+      "subtitle": "Why the first dose is different",
+      "minutes": 10,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l03-renal-adjustment",
+      "title": "Renal adjustment",
+      "subtitle": "Which drugs, and how",
+      "minutes": 12,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l04-hepatic-adjustment",
+      "title": "Hepatic adjustment",
+      "subtitle": "The few that matter",
+      "minutes": 8,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l05-extended-and-continuous-infusions",
+      "title": "Extended and continuous infusions",
+      "subtitle": "β-lactams in the ICU",
+      "minutes": 10,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l06-vancomycin-monitoring",
+      "title": "Vancomycin monitoring",
+      "subtitle": "AUC, troughs and toxicity",
+      "minutes": 12,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l07-aminoglycoside-dosing",
+      "title": "Aminoglycoside dosing",
+      "subtitle": "Once daily and levels",
+      "minutes": 10,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l08-special-patients",
+      "title": "Special patients",
+      "subtitle": "Obesity, augmented clearance and dialysis",
+      "minutes": 12,
+      "status": "planned",
+      "competencies": []
+    }
+  ]
+}

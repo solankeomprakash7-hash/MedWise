@@ -1,0 +1,20 @@
+[
+  { "id": "penicillins", "name": "Penicillins", "order": 1, "domain": "antibacterial" },
+  { "id": "cephalosporins", "name": "Cephalosporins", "order": 2, "domain": "antibacterial" },
+  { "id": "carbapenems", "name": "Carbapenems", "order": 3, "domain": "antibacterial" },
+  { "id": "monobactams", "name": "Monobactams", "order": 4, "domain": "antibacterial" },
+  { "id": "newer-bl-bli", "name": "Newer β-lactam combinations", "order": 5, "domain": "antibacterial" },
+  { "id": "aminoglycosides", "name": "Aminoglycosides", "order": 6, "domain": "antibacterial" },
+  { "id": "fluoroquinolones", "name": "Fluoroquinolones", "order": 7, "domain": "antibacterial" },
+  { "id": "macrolides", "name": "Macrolides and lincosamides", "order": 8, "domain": "antibacterial" },
+  { "id": "tetracyclines", "name": "Tetracyclines", "order": 9, "domain": "antibacterial" },
+  { "id": "glycopeptides", "name": "Glycopeptides and lipoglycopeptides", "order": 10, "domain": "antibacterial" },
+  { "id": "oxazolidinones", "name": "Oxazolidinones", "order": 11, "domain": "antibacterial" },
+  { "id": "polymyxins", "name": "Polymyxins", "order": 12, "domain": "antibacterial" },
+  { "id": "others", "name": "Others", "order": 13, "domain": "antibacterial" },
+  { "id": "azoles", "name": "Azoles", "order": 20, "domain": "antifungal" },
+  { "id": "echinocandins", "name": "Echinocandins", "order": 21, "domain": "antifungal" },
+  { "id": "polyenes", "name": "Polyenes", "order": 22, "domain": "antifungal" },
+  { "id": "first-line-tb", "name": "First-line antituberculous drugs", "order": 30, "domain": "antituberculous" },
+  { "id": "second-line-tb", "name": "Second-line antituberculous drugs", "order": 31, "domain": "antituberculous" }
+]

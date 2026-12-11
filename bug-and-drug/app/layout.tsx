@@ -1,0 +1,38 @@
+import type { Metadata, Viewport } from 'next';
+import '@fontsource-variable/playfair-display';
+import '@fontsource-variable/playfair-display/wght-italic.css';
+import '@fontsource-variable/eb-garamond';
+import '@fontsource-variable/eb-garamond/wght-italic.css';
+import '@fontsource/dm-mono/400.css';
+import '@fontsource/dm-mono/500.css';
+import './globals.css';
+import { MobileTabBar, OfferBanner, SiteHeader } from '@/components/SiteHeader';
+import { SiteFooter } from '@/components/SiteFooter';
+import { loadSettings } from '@/lib/content';
+
+const settings = loadSettings();
+
+export const metadata: Metadata = {
+  title: { default: `${settings.brand.product}: learn antibiotics properly`, template: `%s · MedWise Bug & Drug` },
+  description: settings.brand.tagline,
+  icons: { icon: '/brand/icon-32.png', apple: '/brand/apple-touch-icon.png' },
+};
+
+export const viewport: Viewport = { themeColor: '#f5f0e6', width: 'device-width', initialScale: 1, viewportFit: 'cover' };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en-IN">
+      <body className="min-h-dvh">
+        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:bg-ink focus:px-3 focus:py-2 focus:text-cream">
+          Skip to content
+        </a>
+        <OfferBanner text={settings.offer.bannerText} short={settings.offer.bannerTextShort} />
+        <SiteHeader />
+        <main id="main">{children}</main>
+        <SiteFooter disclaimer={settings.footerDisclaimer} />
+        <MobileTabBar />
+      </body>
+    </html>
+  );
+}

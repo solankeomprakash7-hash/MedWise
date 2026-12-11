@@ -1,0 +1,75 @@
+{
+  "id": "bacteria-you-must-know",
+  "number": 1,
+  "title": "Bacteria You Must Know",
+  "summary": "Gram stain, shape, oxygen needs and home ground of the bacteria that matter on the ward.",
+  "promise": "Read a Gram stain report and know which family of bugs you are dealing with.",
+  "intro": "Antibiotic choices only make sense once you can picture the organism. This module sorts the bacteria you will meet into a few families and shows where each one lives in the body.",
+  "level": "Foundation",
+  "icon": "microscope",
+  "visibility": "live",
+  "objectives": [
+    "Explain what the Gram stain shows and why it matters for drug choice",
+    "Classify bacteria by shape, arrangement and oxygen needs",
+    "Name the main organisms of each body site",
+    "Recognise the organisms that never show on a Gram stain"
+  ],
+  "lessons": [
+    {
+      "slug": "l01-the-gram-stain-in-one-sitting",
+      "title": "The Gram stain in one sitting",
+      "subtitle": "Two colours, one decision",
+      "minutes": 10,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l02-shapes-and-arrangements",
+      "title": "Shapes and arrangements",
+      "subtitle": "Cocci, bacilli, chains and clusters",
+      "minutes": 10,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l03-oxygen-and-where-bugs-live",
+      "title": "Oxygen and where bugs live",
+      "subtitle": "Aerobes, anaerobes and the body map",
+      "minutes": 10,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l04-gram-positive-cocci",
+      "title": "Gram-positive cocci",
+      "subtitle": "Staphylococci, streptococci and enterococci",
+      "minutes": 12,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l05-the-enterobacterales-family",
+      "title": "The Enterobacterales family",
+      "subtitle": "E. coli, Klebsiella and their relatives",
+      "minutes": 12,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l06-the-non-fermenters",
+      "title": "The non-fermenters",
+      "subtitle": "Pseudomonas and Acinetobacter",
+      "minutes": 10,
+      "status": "planned",
+      "competencies": []
+    },
+    {
+      "slug": "l07-anaerobes-atypicals-and-intracellular-bu",
+      "title": "Anaerobes, atypicals and intracellular bugs",
+      "subtitle": "The organisms the Gram stain misses",
+      "minutes": 12,
+      "status": "planned",
+      "competencies": []
+    }
+  ]
+}
