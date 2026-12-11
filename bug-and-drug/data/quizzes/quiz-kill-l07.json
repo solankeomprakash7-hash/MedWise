@@ -1,0 +1,217 @@
+{
+ "id": "quiz-kill-l07",
+ "module": "how-antibiotics-kill",
+ "lesson": "l07-killing-versus-stopping",
+ "questions": [
+  {
+   "id": "q1-cidal-needed",
+   "stem": "In which infection does a bactericidal drug matter most?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Infective endocarditis"
+    },
+    {
+     "id": "b",
+     "text": "Acne"
+    },
+    {
+     "id": "c",
+     "text": "Mild cellulitis"
+    },
+    {
+     "id": "d",
+     "text": "Uncomplicated cystitis"
+    }
+   ],
+   "answer": "a",
+   "explanation": "In endocarditis and meningitis, and in neutropenia, the immune system cannot clear the bacteria.",
+   "why_not": {
+    "b": "Not critical.",
+    "c": "Not critical.",
+    "d": "Bacteriostatic drugs work well here."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-conc-dependent",
+   "stem": "Which drug shows concentration-dependent killing?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Meropenem"
+    },
+    {
+     "id": "b",
+     "text": "Ceftriaxone"
+    },
+    {
+     "id": "c",
+     "text": "Gentamicin"
+    },
+    {
+     "id": "d",
+     "text": "Cloxacillin"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Aminoglycosides are given as one large daily dose for a high peak.",
+   "why_not": {
+    "a": "Time-dependent.",
+    "b": "Time-dependent.",
+    "d": "Time-dependent."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "gentamicin"
+   ],
+   "organisms": [],
+   "source": "sanford",
+   "reviewed": false
+  },
+  {
+   "id": "q3-pae",
+   "stem": "What is the post-antibiotic effect?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Resistance after a long course"
+    },
+    {
+     "id": "b",
+     "text": "A rash after stopping"
+    },
+    {
+     "id": "c",
+     "text": "Bacterial growth stays suppressed after drug levels fall below the MIC"
+    },
+    {
+     "id": "d",
+     "text": "A fever after the first dose"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Aminoglycosides and fluoroquinolones have a long post-antibiotic effect against Gram-negatives, which supports once-daily dosing.",
+   "why_not": {
+    "a": "Resistance after a long course is selection pressure, a different concept.",
+    "b": "A rash after stopping is a delayed drug reaction, not a pharmacological effect.",
+    "d": "Fever after the first dose suggests a Jarisch–Herxheimer reaction or drug fever."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-extended",
+   "stem": "Why is meropenem sometimes given as a 3-hour infusion?",
+   "options": [
+    {
+     "id": "a",
+     "text": "To reduce cost"
+    },
+    {
+     "id": "b",
+     "text": "To reduce seizures"
+    },
+    {
+     "id": "c",
+     "text": "To keep levels above the MIC for longer"
+    },
+    {
+     "id": "d",
+     "text": "Because it is unstable when given fast"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Time above MIC drives β-lactam killing.",
+   "why_not": {
+    "a": "Not the reason.",
+    "b": "Not the main reason.",
+    "d": "It is the opposite: long infusions need a stable drug."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "meropenem"
+   ],
+   "organisms": [],
+   "source": "balance-2025",
+   "reviewed": false
+  },
+  {
+   "id": "q5-auc",
+   "stem": "For vancomycin, which measure best predicts effect?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Trough alone"
+    },
+    {
+     "id": "b",
+     "text": "Peak/MIC"
+    },
+    {
+     "id": "c",
+     "text": "AUC/MIC"
+    },
+    {
+     "id": "d",
+     "text": "Time above MIC only"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Current guidance targets an AUC of 400–600 mg·h/L for MRSA.",
+   "why_not": {
+    "a": "Trough is an older, less accurate proxy.",
+    "b": "That is aminoglycosides.",
+    "d": "That is β-lactams."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "vancomycin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q6-static-ok",
+   "stem": "Which statement about bacteriostatic drugs is true?",
+   "options": [
+    {
+     "id": "a",
+     "text": "They cannot be used in sepsis"
+    },
+    {
+     "id": "b",
+     "text": "They are always inferior to bactericidal drugs"
+    },
+    {
+     "id": "c",
+     "text": "They work well in most infections when the host immune system is intact"
+    },
+    {
+     "id": "d",
+     "text": "They never cure infection"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Linezolid and doxycycline cure most infections; \"static\" is a lab definition.",
+   "why_not": {
+    "a": "Not true.",
+    "b": "Not in most infections.",
+    "d": "They cure most infections."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

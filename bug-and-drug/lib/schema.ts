@@ -264,6 +264,9 @@ export const SettingsSchema = z.object({
   /** While building, unreviewed cells show their draft rating (marked as draft). Must be false at launch. */
   showDraftRatings: z.boolean(),
   _showDraftRatings_note: z.string().optional(),
+  /** While building, premium lessons open for checking. Must be false at launch. */
+  previewAllLessons: z.boolean().default(false),
+  _previewAllLessons_note: z.string().optional(),
 });
 export type Settings = z.infer<typeof SettingsSchema>;
 

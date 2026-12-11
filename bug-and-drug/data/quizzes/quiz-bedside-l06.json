@@ -1,0 +1,220 @@
+{
+ "id": "quiz-bedside-l06",
+ "module": "bedside-decision",
+ "lesson": "l06-narrowest-drug-right-dose-right-route",
+ "questions": [
+  {
+   "id": "q1-cellulitis",
+   "stem": "A well 45-year-old has non-purulent cellulitis of the leg with no MRSA risk factors. What is the best choice?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Oral cefalexin"
+    },
+    {
+     "id": "b",
+     "text": "IV meropenem"
+    },
+    {
+     "id": "c",
+     "text": "Oral ciprofloxacin"
+    },
+    {
+     "id": "d",
+     "text": "IV vancomycin plus piperacillin-tazobactam"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Non-purulent cellulitis is caused by streptococci and sometimes MSSA. Cefalexin covers both and is an Access drug.",
+   "why_not": {
+    "b": "Meropenem adds unneeded Gram-negative and anaerobic cover.",
+    "c": "Ciprofloxacin is weak against streptococci.",
+    "d": "There is no MRSA risk and no reason for Gram-negative cover."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "cefalexin"
+   ],
+   "organisms": [
+    "streptococcus-pyogenes",
+    "mssa"
+   ],
+   "source": "who-aware-book-2022",
+   "reviewed": false
+  },
+  {
+   "id": "q2-aware",
+   "stem": "Which of these is a WHO AWaRe Access drug?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Colistin"
+    },
+    {
+     "id": "b",
+     "text": "Meropenem"
+    },
+    {
+     "id": "c",
+     "text": "Ceftriaxone"
+    },
+    {
+     "id": "d",
+     "text": "Amoxicillin"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Amoxicillin is an Access drug: a first or second choice for many common infections.",
+   "why_not": {
+    "a": "Colistin is a Reserve drug.",
+    "b": "Meropenem is a Watch drug.",
+    "c": "Ceftriaxone is a Watch drug."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [],
+   "source": "who-aware-2023",
+   "reviewed": false
+  },
+  {
+   "id": "q3-oral-bioavail",
+   "stem": "Which antibiotic reaches blood levels by mouth close to those given intravenously?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Oral gentamicin"
+    },
+    {
+     "id": "b",
+     "text": "Oral vancomycin"
+    },
+    {
+     "id": "c",
+     "text": "Oral ceftriaxone"
+    },
+    {
+     "id": "d",
+     "text": "Linezolid"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Linezolid is almost completely absorbed by mouth, as are fluoroquinolones, doxycycline, metronidazole and co-trimoxazole.",
+   "why_not": {
+    "a": "Aminoglycosides are not absorbed from the gut.",
+    "b": "Oral vancomycin is not absorbed; it is used only for C. difficile in the gut.",
+    "c": "Ceftriaxone is not available or absorbed orally."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "linezolid"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-allergy",
+   "stem": "A patient says she is \"allergic to penicillin\". What is the most useful next question?",
+   "options": [
+    {
+     "id": "a",
+     "text": "What exactly happened, and when?"
+    },
+    {
+     "id": "b",
+     "text": "Have you had antibiotics this year?"
+    },
+    {
+     "id": "c",
+     "text": "Which brand was it?"
+    },
+    {
+     "id": "d",
+     "text": "Is anyone in your family allergic?"
+    }
+   ],
+   "answer": "a",
+   "explanation": "The type and timing of the reaction separate a true IgE-mediated allergy from intolerance or a childhood rash, and decide what can be given safely.",
+   "why_not": {
+    "b": "Useful for resistance risk, but not for the allergy question.",
+    "c": "The brand rarely matters.",
+    "d": "Family history does not predict penicillin allergy."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-csf",
+   "stem": "Which consideration is most important when treating meningitis?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Using oral therapy from day 1"
+    },
+    {
+     "id": "b",
+     "text": "Using a drug and dose that achieve adequate CSF levels"
+    },
+    {
+     "id": "c",
+     "text": "Using a bacteriostatic drug"
+    },
+    {
+     "id": "d",
+     "text": "Using the lowest dose to avoid toxicity"
+    }
+   ],
+   "answer": "b",
+   "explanation": "The blood–brain barrier limits drug entry, so meningitis needs high doses of drugs that cross it, such as ceftriaxone 2 g every 12 hours.",
+   "why_not": {
+    "a": "Meningitis is treated intravenously.",
+    "c": "Bactericidal drugs are preferred in meningitis.",
+    "d": "Low doses fail to reach effective CSF levels."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "ceftriaxone"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q6-renal",
+   "stem": "Which statement about kidney function and antibiotic dosing is correct?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The first dose should usually be given in full; later doses are adjusted"
+    },
+    {
+     "id": "b",
+     "text": "Dose adjustment is never needed for β-lactams"
+    },
+    {
+     "id": "c",
+     "text": "All antibiotics need dose reduction in kidney impairment"
+    },
+    {
+     "id": "d",
+     "text": "Kidney function only matters for oral drugs"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Volume of distribution, not clearance, decides the first dose. Kidney function decides the maintenance dose or interval.",
+   "why_not": {
+    "b": "Most β-lactams need adjustment, apart from ceftriaxone, cloxacillin and a few others.",
+    "c": "Some drugs (ceftriaxone, doxycycline, linezolid) need no adjustment.",
+    "d": "Kidney function matters for IV drugs too."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [],
+   "source": "sanford",
+   "reviewed": false
+  }
+ ]
+}

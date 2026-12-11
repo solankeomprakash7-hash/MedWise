@@ -1,0 +1,211 @@
+{
+ "id": "quiz-bedside-l02",
+ "module": "bedside-decision",
+ "lesson": "l02-where-is-the-fire",
+ "questions": [
+  {
+   "id": "q1-source-first",
+   "stem": "Why does the MedWise checklist ask \"Where?\" before choosing a drug?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Because guidelines are organised alphabetically by drug"
+    },
+    {
+     "id": "b",
+     "text": "Because cultures cannot be taken until the source is known"
+    },
+    {
+     "id": "c",
+     "text": "Because the source is only needed for the discharge summary"
+    },
+    {
+     "id": "d",
+     "text": "Because the site predicts the organisms, the drug that reaches it, the dose and the duration"
+    }
+   ],
+   "answer": "d",
+   "explanation": "The source drives every later decision: likely bugs, drug penetration, dose and how long to treat.",
+   "why_not": {
+    "a": "Guidelines are organised by syndrome precisely because the site matters, not by drug name.",
+    "b": "Blood cultures are taken before the source is known; site samples follow once you suspect one.",
+    "c": "The source changes the treatment today, not just the paperwork."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-dipstick-elderly",
+   "stem": "An 84-year-old from a care home is drowsy with a temperature of 38.1 °C. The urine dipstick is positive for leucocytes and nitrites. The respiratory rate is 28/min with crackles at the left base. What is the most likely source?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The skin"
+    },
+    {
+     "id": "b",
+     "text": "The chest"
+    },
+    {
+     "id": "c",
+     "text": "The urine, because the dipstick is positive"
+    },
+    {
+     "id": "d",
+     "text": "No infection: the fever is from dehydration"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Asymptomatic bacteriuria is common in older adults, so a positive dipstick is often a bystander. Tachypnoea and focal crackles point to pneumonia.",
+   "why_not": {
+    "a": "Nothing in the history or examination points to the skin.",
+    "c": "A positive dipstick in an older person often reflects colonisation; the chest findings are the stronger clue.",
+    "d": "Tachypnoea and focal crackles make infection likely; do not attribute them to dehydration."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [],
+   "source": "idsa-uti-asb-2019",
+   "reviewed": false
+  },
+  {
+   "id": "q3-asb-pregnancy",
+   "stem": "Asymptomatic bacteriuria should be treated in which patient?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A care-home resident with new confusion and no urinary symptoms"
+    },
+    {
+     "id": "b",
+     "text": "A man with diabetes before a hernia repair"
+    },
+    {
+     "id": "c",
+     "text": "A pregnant woman at 14 weeks"
+    },
+    {
+     "id": "d",
+     "text": "A 75-year-old with a long-term urinary catheter"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Pregnancy is the main group where screening and treating asymptomatic bacteriuria prevents pyelonephritis and adverse outcomes. (The other recognised indication is before urological procedures that breach the mucosa.)",
+   "why_not": {
+    "a": "Confusion alone is not a reason to treat bacteriuria; look for another cause first.",
+    "b": "Diabetes is not an indication, and a hernia repair is not a urological procedure.",
+    "d": "Bacteriuria with a long-term catheter is near universal and should not be treated without symptoms."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [],
+   "source": "idsa-uti-asb-2019",
+   "reviewed": false
+  },
+  {
+   "id": "q4-source-control",
+   "stem": "A patient with a liver abscess is febrile after 5 days of appropriate IV antibiotics. The abscess is 8 cm and has not been drained. What is the best next step?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Arrange drainage of the abscess"
+    },
+    {
+     "id": "b",
+     "text": "Switch to meropenem"
+    },
+    {
+     "id": "c",
+     "text": "Add vancomycin"
+    },
+    {
+     "id": "d",
+     "text": "Add an antifungal"
+    }
+   ],
+   "answer": "a",
+   "explanation": "A large undrained collection needs source control. Antibiotics penetrate pus poorly; changing the drug will not fix it.",
+   "why_not": {
+    "b": "Escalation treats the antibiogram, not the abscess. The drug was not the problem.",
+    "c": "There is no reason to suspect MRSA; adding cover does not drain pus.",
+    "d": "Nothing suggests a fungal cause; the failure is mechanical."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-samples-timing",
+   "stem": "A stable patient with suspected pyelonephritis has a BP of 128/76 and is eating. What should happen before the first antibiotic dose?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A CT scan of the abdomen"
+    },
+    {
+     "id": "b",
+     "text": "Nothing: give the first dose immediately"
+    },
+    {
+     "id": "c",
+     "text": "Procalcitonin, then wait for the result"
+    },
+    {
+     "id": "d",
+     "text": "A urine culture, and blood cultures if febrile"
+    }
+   ],
+   "answer": "d",
+   "explanation": "In a stable patient, taking the right samples first takes minutes and greatly increases the chance of a useful culture.",
+   "why_not": {
+    "a": "Imaging is for complicated cases (obstruction, no response); it is not needed before the first dose.",
+    "b": "Samples taken after antibiotics have a much lower yield; a stable patient can wait the few minutes needed.",
+    "c": "Procalcitonin does not replace a culture and should not delay treatment of a clear infection."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q6-sweep",
+   "stem": "Which of these sources is most often missed in a febrile inpatient?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The lungs"
+    },
+    {
+     "id": "b",
+     "text": "The urine"
+    },
+    {
+     "id": "c",
+     "text": "An intravenous cannula or central line"
+    },
+    {
+     "id": "d",
+     "text": "The meninges"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Lines are easily forgotten because they are \"part of the furniture\". Inspect every cannula site and ask how long each line has been in.",
+   "why_not": {
+    "a": "Chest infection is usually considered; it is rarely the missed source.",
+    "b": "Urine is, if anything, over-blamed.",
+    "d": "Meningitis in an inpatient is uncommon and usually prompted by obvious signs."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

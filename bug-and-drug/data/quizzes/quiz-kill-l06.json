@@ -1,0 +1,226 @@
+{
+ "id": "quiz-kill-l06",
+ "module": "how-antibiotics-kill",
+ "lesson": "l06-attacking-the-membrane",
+ "questions": [
+  {
+   "id": "q1-colistin-tox",
+   "stem": "Which adverse effects limit colistin?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Hepatotoxicity"
+    },
+    {
+     "id": "b",
+     "text": "Thrombocytopenia"
+    },
+    {
+     "id": "c",
+     "text": "Nephrotoxicity and neurotoxicity"
+    },
+    {
+     "id": "d",
+     "text": "QT prolongation"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Kidney injury is common; monitor creatinine daily.",
+   "why_not": {
+    "a": "Colistin is cleared by the kidney, not the liver, and liver injury is rare.",
+    "b": "Low platelets are linked to linezolid, not colistin.",
+    "d": "Colistin has no meaningful effect on the QT interval."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "colistin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-dapto-lung",
+   "stem": "Why is daptomycin not used for pneumonia?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It causes ARDS"
+    },
+    {
+     "id": "b",
+     "text": "It does not cover S. aureus"
+    },
+    {
+     "id": "c",
+     "text": "It does not enter the lungs"
+    },
+    {
+     "id": "d",
+     "text": "Lung surfactant inactivates it"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Surfactant binds daptomycin.",
+   "why_not": {
+    "a": "Not the reason.",
+    "b": "It does.",
+    "c": "Not the reason; surfactant is."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "daptomycin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-dapto-ck",
+   "stem": "What should you monitor weekly in a patient on daptomycin?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Thyroid function"
+    },
+    {
+     "id": "b",
+     "text": "Serum amylase"
+    },
+    {
+     "id": "c",
+     "text": "Visual acuity"
+    },
+    {
+     "id": "d",
+     "text": "Creatine kinase"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Daptomycin can cause myopathy, especially with statins.",
+   "why_not": {
+    "a": "Daptomycin does not affect the thyroid.",
+    "b": "Daptomycin does not affect the pancreas.",
+    "c": "Vision checks are needed with linezolid and ethambutol, not daptomycin."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "daptomycin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-polymyxin-intrinsic",
+   "stem": "Which organism is intrinsically resistant to colistin?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Pseudomonas aeruginosa"
+    },
+    {
+     "id": "b",
+     "text": "Proteus mirabilis"
+    },
+    {
+     "id": "c",
+     "text": "Acinetobacter baumannii"
+    },
+    {
+     "id": "d",
+     "text": "Klebsiella pneumoniae"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Proteus, Providencia, Morganella, Serratia and Burkholderia are intrinsically colistin-resistant.",
+   "why_not": {
+    "a": "Usually susceptible.",
+    "c": "Usually susceptible.",
+    "d": "Usually susceptible."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "colistin"
+   ],
+   "organisms": [
+    "proteus-mirabilis"
+   ],
+   "source": "eucast-expected",
+   "reviewed": false
+  },
+  {
+   "id": "q5-colistin-load",
+   "stem": "Why is a loading dose of colistin given?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It reaches effective levels slowly without one"
+    },
+    {
+     "id": "b",
+     "text": "It reduces nephrotoxicity"
+    },
+    {
+     "id": "c",
+     "text": "It prevents allergy"
+    },
+    {
+     "id": "d",
+     "text": "It is required by law"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Without a load it can take days to reach target levels.",
+   "why_not": {
+    "b": "It does not.",
+    "c": "Not the reason.",
+    "d": "It is a pharmacology reason."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "colistin"
+   ],
+   "organisms": [],
+   "source": "sanford",
+   "reviewed": false
+  },
+  {
+   "id": "q6-polyb-urine",
+   "stem": "Which polymyxin is preferred for lower urinary tract infection with a CRE?",
+   "options": [
+    {
+     "id": "a",
+     "text": "They are equal"
+    },
+    {
+     "id": "b",
+     "text": "Polymyxin B"
+    },
+    {
+     "id": "c",
+     "text": "Neither reaches urine"
+    },
+    {
+     "id": "d",
+     "text": "Colistin"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Colistin is given as a prodrug cleared by the kidney, so urine levels are higher. Polymyxin B is preferred elsewhere.",
+   "why_not": {
+    "a": "They differ.",
+    "b": "Polymyxin B is not cleared by the kidney, so urine levels are low.",
+    "c": "Colistin reaches urine."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "colistin",
+    "polymyxin-b"
+   ],
+   "organisms": [],
+   "source": "idsa-amr-2026",
+   "reviewed": false
+  }
+ ]
+}

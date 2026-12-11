@@ -1,0 +1,228 @@
+{
+ "id": "quiz-kill-l04",
+ "module": "how-antibiotics-kill",
+ "lesson": "l04-cutting-the-dna",
+ "questions": [
+  {
+   "id": "q1-fq-target",
+   "stem": "In Gram-negative bacteria, the main target of ciprofloxacin is:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Topoisomerase IV"
+    },
+    {
+     "id": "b",
+     "text": "DNA gyrase"
+    },
+    {
+     "id": "c",
+     "text": "Dihydrofolate reductase"
+    },
+    {
+     "id": "d",
+     "text": "RNA polymerase"
+    }
+   ],
+   "answer": "b",
+   "explanation": "In Gram-negatives the main target is gyrase; in Gram-positives it is often topoisomerase IV.",
+   "why_not": {
+    "a": "The main target in Gram-positives.",
+    "c": "That is trimethoprim.",
+    "d": "That is rifampicin."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "ciprofloxacin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-fq-tox",
+   "stem": "Which adverse effect led to warnings against routine fluoroquinolone use in simple infections?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Tendon rupture, neuropathy and aortic aneurysm"
+    },
+    {
+     "id": "b",
+     "text": "Optic neuritis"
+    },
+    {
+     "id": "c",
+     "text": "Grey baby syndrome"
+    },
+    {
+     "id": "d",
+     "text": "Red man reaction"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Regulators restrict fluoroquinolones in simple infections because of these disabling effects.",
+   "why_not": {
+    "b": "That is ethambutol or linezolid.",
+    "c": "That is chloramphenicol.",
+    "d": "That is vancomycin."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "ciprofloxacin",
+    "levofloxacin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-fq-typhoid",
+   "stem": "Why is ciprofloxacin no longer reliable for enteric fever in India?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Widespread fluoroquinolone resistance in Salmonella Typhi"
+    },
+    {
+     "id": "b",
+     "text": "It does not reach the gut"
+    },
+    {
+     "id": "c",
+     "text": "It is too toxic in young adults"
+    },
+    {
+     "id": "d",
+     "text": "Typhoid is viral"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Most Indian isolates show reduced fluoroquinolone susceptibility. Ceftriaxone or azithromycin are used.",
+   "why_not": {
+    "b": "It reaches the gut well.",
+    "c": "Not the reason.",
+    "d": "It is bacterial."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "ciprofloxacin"
+   ],
+   "organisms": [
+    "salmonella-typhi"
+   ],
+   "source": "ncdc-icmr-2025",
+   "reviewed": false
+  },
+  {
+   "id": "q4-metro",
+   "stem": "How does metronidazole work?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It binds PBPs"
+    },
+    {
+     "id": "b",
+     "text": "It inhibits the 50S ribosome"
+    },
+    {
+     "id": "c",
+     "text": "It is reduced inside anaerobes to radicals that break DNA"
+    },
+    {
+     "id": "d",
+     "text": "It blocks folate synthesis"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Activation needs the low redox potential found only in anaerobes and some protozoa.",
+   "why_not": {
+    "a": "That is a β-lactam.",
+    "b": "That is clindamycin.",
+    "d": "That is co-trimoxazole."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "metronidazole"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-rif",
+   "stem": "Why is rifampicin never used alone for staphylococcal infection?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It is inactive against S. aureus"
+    },
+    {
+     "id": "b",
+     "text": "It does not reach tissues"
+    },
+    {
+     "id": "c",
+     "text": "It causes red urine"
+    },
+    {
+     "id": "d",
+     "text": "Resistance emerges rapidly by a single mutation"
+    }
+   ],
+   "answer": "d",
+   "explanation": "A single step mutation in RNA polymerase gives resistance, so it is always combined.",
+   "why_not": {
+    "a": "It is very active.",
+    "b": "It reaches tissues and biofilms well.",
+    "c": "Red urine is harmless and not the reason."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "rifampicin"
+   ],
+   "organisms": [
+    "mssa"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q6-chelation",
+   "stem": "Oral levofloxacin should be separated from which medicine?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Omeprazole"
+    },
+    {
+     "id": "b",
+     "text": "Antacids, calcium or iron"
+    },
+    {
+     "id": "c",
+     "text": "Insulin"
+    },
+    {
+     "id": "d",
+     "text": "Paracetamol"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Polyvalent cations chelate fluoroquinolones and cut absorption.",
+   "why_not": {
+    "a": "No important interaction with absorption.",
+    "c": "Watch glucose, but no absorption issue.",
+    "d": "No important interaction."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "levofloxacin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

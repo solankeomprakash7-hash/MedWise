@@ -1,0 +1,224 @@
+{
+ "id": "quiz-kill-l03",
+ "module": "how-antibiotics-kill",
+ "lesson": "l03-jamming-the-ribosome",
+ "questions": [
+  {
+   "id": "q1-linezolid-tox",
+   "stem": "Which adverse effect is typical of linezolid courses longer than 2 weeks?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ototoxicity"
+    },
+    {
+     "id": "b",
+     "text": "Tendon rupture"
+    },
+    {
+     "id": "c",
+     "text": "Thrombocytopenia"
+    },
+    {
+     "id": "d",
+     "text": "Red man reaction"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Linezolid causes myelosuppression, mainly low platelets, plus neuropathy with long courses.",
+   "why_not": {
+    "a": "That is an aminoglycoside.",
+    "b": "That is a fluoroquinolone.",
+    "d": "That is vancomycin."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "linezolid"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-amg-bactericidal",
+   "stem": "Which group of ribosomal drugs is rapidly bactericidal?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Lincosamides"
+    },
+    {
+     "id": "b",
+     "text": "Macrolides"
+    },
+    {
+     "id": "c",
+     "text": "Aminoglycosides"
+    },
+    {
+     "id": "d",
+     "text": "Tetracyclines"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Aminoglycosides cause mistranslation and kill bacteria fast, in a concentration-dependent way.",
+   "why_not": {
+    "a": "Clindamycin is mainly bacteriostatic.",
+    "b": "Macrolides are mainly bacteriostatic.",
+    "d": "Tetracyclines are bacteriostatic."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "gentamicin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-clinda-toxin",
+   "stem": "Why is clindamycin added to a β-lactam in necrotising fasciitis due to group A streptococcus?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It prevents C. difficile"
+    },
+    {
+     "id": "b",
+     "text": "It suppresses toxin production"
+    },
+    {
+     "id": "c",
+     "text": "It improves β-lactam absorption"
+    },
+    {
+     "id": "d",
+     "text": "It covers MRSA in all cases"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Protein synthesis inhibitors switch off toxin production.",
+   "why_not": {
+    "a": "Clindamycin increases C. difficile risk.",
+    "c": "Not the reason.",
+    "d": "Not reliably, and not the reason."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "clindamycin"
+   ],
+   "organisms": [
+    "streptococcus-pyogenes"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-doxy-tooth",
+   "stem": "Which statement about doxycycline is correct?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It is given only intravenously"
+    },
+    {
+     "id": "b",
+     "text": "It covers Pseudomonas"
+    },
+    {
+     "id": "c",
+     "text": "It is safe throughout pregnancy"
+    },
+    {
+     "id": "d",
+     "text": "It treats scrub typhus, leptospirosis and atypical pneumonia"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Doxycycline is a key drug for tropical intracellular infections in India.",
+   "why_not": {
+    "a": "It is mainly oral.",
+    "b": "It does not.",
+    "c": "Tetracyclines are avoided in pregnancy."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "doxycycline"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-macrolide-qt",
+   "stem": "Which risk applies to azithromycin and clarithromycin?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Nephrotoxicity"
+    },
+    {
+     "id": "b",
+     "text": "Bone-marrow aplasia"
+    },
+    {
+     "id": "c",
+     "text": "QT prolongation"
+    },
+    {
+     "id": "d",
+     "text": "Ototoxicity in all patients"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Check the ECG and interacting drugs. Clarithromycin also inhibits CYP3A4.",
+   "why_not": {
+    "a": "Macrolides are not nephrotoxic.",
+    "b": "Aplasia is linked to chloramphenicol.",
+    "d": "Reversible hearing loss can occur with high-dose macrolides, but it is rare and not the key risk."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "azithromycin",
+    "clarithromycin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q6-amg-anaerobe",
+   "stem": "Aminoglycosides need what to enter bacteria?",
+   "options": [
+    {
+     "id": "a",
+     "text": "β-lactamase"
+    },
+    {
+     "id": "b",
+     "text": "Porin loss"
+    },
+    {
+     "id": "c",
+     "text": "Oxygen-dependent transport"
+    },
+    {
+     "id": "d",
+     "text": "A low pH"
+    }
+   ],
+   "answer": "c",
+   "explanation": "This is why they fail against anaerobes and in acidic abscess cavities.",
+   "why_not": {
+    "a": "β-lactamases destroy β-lactams and have nothing to do with aminoglycoside entry.",
+    "b": "Porin loss reduces entry rather than enabling it.",
+    "d": "Acid lowers their activity, which is why they work poorly in abscesses."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

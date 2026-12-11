@@ -32,48 +32,71 @@
       "title": "Where is the fire?",
       "subtitle": "Finding the source before the drug",
       "minutes": 10,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [
+        "PH1.43",
+        "IM4.1"
+      ],
+      "quiz": "quiz-bedside-l02"
     },
     {
       "slug": "l03-which-bugs-live-there",
       "title": "Which bugs live there?",
       "subtitle": "Likely organisms by site and setting",
       "minutes": 12,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [
+        "PH1.43",
+        "MI1.1"
+      ],
+      "quiz": "quiz-bedside-l03"
     },
     {
       "slug": "l04-how-sick-and-how-fast",
       "title": "How sick, and how fast?",
       "subtitle": "Sepsis, shock and the timing of the first dose",
       "minutes": 10,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [
+        "PH1.43",
+        "IM4.1"
+      ],
+      "quiz": "quiz-bedside-l04"
     },
     {
       "slug": "l05-what-does-your-hospital-grow",
       "title": "What does your hospital grow?",
       "subtitle": "Local resistance and MDR risk factors",
       "minutes": 12,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [
+        "PH1.43",
+        "MI1.6"
+      ],
+      "quiz": "quiz-bedside-l05"
     },
     {
       "slug": "l06-narrowest-drug-right-dose-right-route",
       "title": "Narrowest drug, right dose, right route",
       "subtitle": "Turning the first five answers into a prescription",
       "minutes": 12,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [
+        "PH1.42",
+        "PH1.43"
+      ],
+      "quiz": "quiz-bedside-l06"
     },
     {
       "slug": "l07-the-review-and-the-stop-date",
       "title": "The review and the stop date",
       "subtitle": "Writing the plan for day 3 on day 0",
       "minutes": 10,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [
+        "PH1.43"
+      ],
+      "quiz": "quiz-bedside-l07"
     }
   ]
 }

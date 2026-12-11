@@ -1,0 +1,229 @@
+{
+ "id": "quiz-bacteria-l05",
+ "module": "bacteria-you-must-know",
+ "lesson": "l05-the-enterobacterales-family",
+ "questions": [
+  {
+   "id": "q1-esbl-drug",
+   "stem": "What is the drug of choice for serious bacteraemia caused by an ESBL-producing E. coli?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ceftriaxone"
+    },
+    {
+     "id": "b",
+     "text": "Piperacillin-tazobactam"
+    },
+    {
+     "id": "c",
+     "text": "Amoxicillin-clavulanate"
+    },
+    {
+     "id": "d",
+     "text": "Meropenem"
+    }
+   ],
+   "answer": "d",
+   "explanation": "In the MERINO trial, meropenem gave lower mortality than piperacillin-tazobactam for ceftriaxone-resistant E. coli and Klebsiella bacteraemia.",
+   "why_not": {
+    "a": "ESBLs destroy ceftriaxone.",
+    "b": "Piperacillin-tazobactam did worse than meropenem in MERINO.",
+    "c": "Not reliable against ESBL producers in serious infection."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "meropenem"
+   ],
+   "organisms": [
+    "esbl-e-coli"
+   ],
+   "source": "merino-2018",
+   "reviewed": false
+  },
+  {
+   "id": "q2-ampc",
+   "stem": "Which organism carries chromosomal, inducible AmpC that can cause failure of ceftriaxone during treatment?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Escherichia coli"
+    },
+    {
+     "id": "b",
+     "text": "Salmonella Typhi"
+    },
+    {
+     "id": "c",
+     "text": "Proteus mirabilis"
+    },
+    {
+     "id": "d",
+     "text": "Enterobacter cloacae"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Enterobacter cloacae, Klebsiella aerogenes and Citrobacter freundii are the high-risk AmpC organisms.",
+   "why_not": {
+    "a": "E. coli has a low-level, non-inducible AmpC.",
+    "b": "Not an AmpC concern.",
+    "c": "Proteus mirabilis lacks chromosomal AmpC."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [
+    "enterobacter-cloacae"
+   ],
+   "source": "idsa-amr-2026",
+   "reviewed": false
+  },
+  {
+   "id": "q3-ampc-drug",
+   "stem": "Which drug is stable to AmpC and suitable for serious Enterobacter infection?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Cefixime"
+    },
+    {
+     "id": "b",
+     "text": "Ampicillin"
+    },
+    {
+     "id": "c",
+     "text": "Ceftriaxone"
+    },
+    {
+     "id": "d",
+     "text": "Cefepime"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Cefepime is a poor substrate for AmpC; carbapenems are also reliable.",
+   "why_not": {
+    "a": "Cefixime is hydrolysed.",
+    "b": "Enterobacter is intrinsically resistant.",
+    "c": "Ceftriaxone can fail through AmpC induction or selection."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "cefepime"
+   ],
+   "organisms": [
+    "enterobacter-cloacae"
+   ],
+   "source": "idsa-amr-2026",
+   "reviewed": false
+  },
+  {
+   "id": "q4-ndm",
+   "stem": "A Klebsiella produces NDM (a metallo-β-lactamase). Which option is active?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Meropenem-vaborbactam"
+    },
+    {
+     "id": "b",
+     "text": "Aztreonam-avibactam"
+    },
+    {
+     "id": "c",
+     "text": "Ceftazidime-avibactam alone"
+    },
+    {
+     "id": "d",
+     "text": "Ertapenem"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Metallo-β-lactamases do not hydrolyse aztreonam; avibactam protects aztreonam from the ESBLs and AmpC that usually travel with NDM.",
+   "why_not": {
+    "a": "Vaborbactam does not inhibit metallo-β-lactamases.",
+    "c": "Avibactam does not inhibit metallo-β-lactamases.",
+    "d": "Carbapenems are destroyed by NDM."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "aztreonam-avibactam"
+   ],
+   "organisms": [
+    "cre-ndm"
+   ],
+   "source": "idsa-amr-2026",
+   "reviewed": false
+  },
+  {
+   "id": "q5-proteus",
+   "stem": "Proteus mirabilis is linked to which kind of urinary infection?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Asymptomatic bacteriuria in pregnancy only"
+    },
+    {
+     "id": "b",
+     "text": "Infection with stones, because it splits urea"
+    },
+    {
+     "id": "c",
+     "text": "Urethritis"
+    },
+    {
+     "id": "d",
+     "text": "Viral cystitis"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Urease raises urine pH and promotes struvite stones.",
+   "why_not": {
+    "a": "It is not specific to pregnancy.",
+    "c": "Urethritis is caused by gonorrhoea and chlamydia.",
+    "d": "Proteus is a bacterium."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [
+    "proteus-mirabilis"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q6-family",
+   "stem": "Which organism belongs to the Enterobacterales?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Pseudomonas aeruginosa"
+    },
+    {
+     "id": "b",
+     "text": "Klebsiella pneumoniae"
+    },
+    {
+     "id": "c",
+     "text": "Acinetobacter baumannii"
+    },
+    {
+     "id": "d",
+     "text": "Stenotrophomonas maltophilia"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Klebsiella is a member of the Enterobacterales; the others are non-fermenters.",
+   "why_not": {
+    "a": "Pseudomonas is a non-fermenter.",
+    "c": "Acinetobacter is a non-fermenter.",
+    "d": "Stenotrophomonas is a non-fermenter."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [
+    "klebsiella-pneumoniae"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

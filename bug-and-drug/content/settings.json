@@ -17,5 +17,7 @@
   },
   "footerDisclaimer": "For education only. Follow your local antibiogram, hospital policy and treating consultant.",
   "showDraftRatings": true,
-  "_showDraftRatings_note": "true while building: cells not yet reviewed show their draft rating with a 'draft' mark. Set to false before launch: they then show the grey 'Not yet reviewed' state."
+  "_showDraftRatings_note": "true while building: cells not yet reviewed show their draft rating with a 'draft' mark. Set to false before launch: they then show the grey 'Not yet reviewed' state.",
+  "previewAllLessons": true,
+  "_previewAllLessons_note": "true while building, so every written lesson can be checked without an account. Set to false at launch: only the free lessons open without the paid plan."
 }

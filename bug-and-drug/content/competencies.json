@@ -1,4 +1,9 @@
 [
   { "code": "PH1.42", "subject": "Pharmacology", "text": "Describe general principles of chemotherapy", "verified": false },
-  { "code": "PH1.43", "subject": "Pharmacology", "text": "Describe and discuss the rational use of antimicrobials including antibiotic stewardship program", "verified": false }
+  { "code": "PH1.43", "subject": "Pharmacology", "text": "Describe and discuss the rational use of antimicrobials including antibiotic stewardship program", "verified": false },
+  { "code": "MI1.1", "subject": "Microbiology", "text": "Describe the different causative agents of infectious diseases, the methods used in their detection, and discuss the role of microbes in health and disease", "verified": false },
+  { "code": "MI1.2", "subject": "Microbiology", "text": "Perform and identify the different causative agents of infectious diseases by Gram stain, ZN stain and stool routine microscopy", "verified": false },
+  { "code": "MI1.6", "subject": "Microbiology", "text": "Describe the mechanisms of drug resistance, and the methods of antimicrobial susceptibility testing and monitoring of antimicrobial therapy", "verified": false },
+  { "code": "IM4.1", "subject": "General Medicine", "text": "Describe and discuss the febrile response and the influence of host immune status, risk factors and comorbidities on the febrile response", "verified": false },
+  { "code": "IM4.3", "subject": "General Medicine", "text": "Discuss and describe the common causes, pathophysiology and manifestations of fever in various regions in India including bacterial, parasitic and viral causes", "verified": false }
 ]

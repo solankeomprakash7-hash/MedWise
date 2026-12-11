@@ -1,0 +1,219 @@
+{
+ "id": "quiz-bedside-l05",
+ "module": "bedside-decision",
+ "lesson": "l05-what-does-your-hospital-grow",
+ "questions": [
+  {
+   "id": "q1-threshold",
+   "stem": "As a rule of thumb, an empirical drug for a serious infection should be expected to cover what share of the likely isolates?",
+   "options": [
+    {
+     "id": "a",
+     "text": "At least 80–90%"
+    },
+    {
+     "id": "b",
+     "text": "At least 50%"
+    },
+    {
+     "id": "c",
+     "text": "Any share, as long as it is a Watch drug"
+    },
+    {
+     "id": "d",
+     "text": "100%"
+    }
+   ],
+   "answer": "a",
+   "explanation": "For serious infection aim for 80–90% or more. For mild infections that you will review, a lower figure can be acceptable.",
+   "why_not": {
+    "b": "A coin toss is not good enough for a serious infection.",
+    "c": "The AWaRe group says nothing about local susceptibility.",
+    "d": "No empirical drug covers 100%; aiming for it pushes everyone onto Reserve drugs."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-nitrofurantoin-site",
+   "stem": "Your antibiogram shows 92% of urinary E. coli are susceptible to nitrofurantoin. In which patient is nitrofurantoin appropriate?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A patient with E. coli bacteraemia from the urine"
+    },
+    {
+     "id": "b",
+     "text": "A man with pyelonephritis and rigors"
+    },
+    {
+     "id": "c",
+     "text": "A woman with uncomplicated cystitis"
+    },
+    {
+     "id": "d",
+     "text": "A patient with a creatinine clearance of 20 mL/min and cystitis"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Nitrofurantoin concentrates in the bladder. It is excellent for cystitis but does not reach useful levels in the kidney or blood.",
+   "why_not": {
+    "a": "Nitrofurantoin does not treat bacteraemia.",
+    "b": "Pyelonephritis needs a drug with tissue and blood levels.",
+    "d": "With poor kidney function, urinary levels fall and toxicity rises."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "nitrofurantoin"
+   ],
+   "organisms": [
+    "escherichia-coli"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-previous-abx",
+   "stem": "Which single factor best predicts that a patient's next Gram-negative isolate will be resistant to a drug class?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A high CRP"
+    },
+    {
+     "id": "b",
+     "text": "Age over 65"
+    },
+    {
+     "id": "c",
+     "text": "Exposure to that class in the past 90 days"
+    },
+    {
+     "id": "d",
+     "text": "Diabetes"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Recent exposure to a class selects for resistance to it. Ask what the patient received recently, including from outside clinics.",
+   "why_not": {
+    "a": "CRP reflects inflammation, not resistance.",
+    "b": "Age is a weak predictor on its own.",
+    "d": "Diabetes raises infection risk but is not the strongest predictor of resistance."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-old-cultures",
+   "stem": "A patient with suspected urosepsis grew an ESBL-producing Klebsiella from urine four months ago. How should this change your empirical choice?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Choose a drug active against ESBL producers, such as a carbapenem if the patient is septic"
+    },
+    {
+     "id": "b",
+     "text": "Add vancomycin"
+    },
+    {
+     "id": "c",
+     "text": "Use ceftriaxone, since ESBL is a lab artefact"
+    },
+    {
+     "id": "d",
+     "text": "Ignore it, because it was months ago"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Previous colonisation or infection with a resistant organism is one of the best predictors of what is causing infection now.",
+   "why_not": {
+    "b": "Vancomycin does not cover Gram-negatives.",
+    "c": "ESBLs are real enzymes that destroy ceftriaxone.",
+    "d": "Colonisation with ESBL organisms often persists for months."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "meropenem"
+   ],
+   "organisms": [
+    "esbl-k-pneumoniae"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-icu-vs-ward",
+   "stem": "Why do many laboratories publish separate antibiograms for the ICU?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Because ICU isolates are usually more resistant than ward isolates"
+    },
+    {
+     "id": "b",
+     "text": "Because ICU isolates are tested with different methods"
+    },
+    {
+     "id": "c",
+     "text": "Because ICU cultures are always contaminated"
+    },
+    {
+     "id": "d",
+     "text": "Because ICU patients need different units"
+    }
+   ],
+   "answer": "a",
+   "explanation": "ICU flora is shaped by heavy antibiotic use and long stays, so resistance is usually higher. A hospital-wide figure can mislead in the ICU.",
+   "why_not": {
+    "b": "Methods are the same; the populations differ.",
+    "c": "ICU cultures are not always contaminated.",
+    "d": "Units are the same; the difference is resistance."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q6-no-antibiogram",
+   "stem": "Your hospital has no antibiogram. What is the best step?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Rely on international guidelines unchanged"
+    },
+    {
+     "id": "b",
+     "text": "Stop sending cultures"
+    },
+    {
+     "id": "c",
+     "text": "Ask microbiology to build one, and meanwhile use national guidance with your patients' recent cultures"
+    },
+    {
+     "id": "d",
+     "text": "Use Reserve drugs for every serious infection"
+    }
+   ],
+   "answer": "c",
+   "explanation": "National guidance plus local culture data and patient risk factors is the safest substitute until a local antibiogram exists.",
+   "why_not": {
+    "a": "International guidelines may not match Indian resistance patterns.",
+    "b": "Cultures are what build an antibiogram.",
+    "d": "That accelerates resistance and harms patients."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [],
+   "source": "ncdc-icmr-2025",
+   "reviewed": false
+  }
+ ]
+}

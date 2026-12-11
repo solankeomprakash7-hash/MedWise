@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Lock } from 'lucide-react';
 import { TakeawaysCard } from '@/components/lesson/Callouts';
+import { LessonComplete } from '@/components/learn/ProgressBits';
+import { Quiz } from '@/components/learn/Quiz';
 import { Badge, ButtonLink, Container, Kicker, Ruler } from '@/components/ui';
 import { loadCompetencies, loadModule, loadModules, loadQuizzes, loadSettings } from '@/lib/content';
 import { compileLesson } from '@/lib/lesson';
@@ -26,7 +28,9 @@ export default async function LessonPage({ params }: Props) {
   const idx = m?.lessons.findIndex((l) => l.slug === p.lesson) ?? -1;
   if (!m || idx < 0) notFound();
   const ref = m.lessons[idx];
-  const free = isLessonFree(idx, loadSettings().freeLessonsPerModule);
+  const settings = loadSettings();
+  const free = isLessonFree(idx, settings.freeLessonsPerModule);
+  const open = free || settings.previewAllLessons;
   const prev = m.lessons[idx - 1];
   const next = m.lessons[idx + 1];
 
@@ -52,14 +56,14 @@ export default async function LessonPage({ params }: Props) {
     );
   };
 
-  if (!free || ref.status !== 'written') {
+  if (!open || ref.status !== 'written') {
     return (
       <Container narrow className="py-10 sm:py-14">
         {header(ref.minutes, ref.competencies)}
         <h1 className="mt-4 text-4xl">{ref.title}</h1>
         <p className="mt-2 text-xl text-ink-soft">{ref.subtitle}</p>
         <div className="mt-10 border border-rule bg-cream-raised p-6">
-          {!free ? (
+          {!open ? (
             <>
               <p className="label flex items-center gap-2 text-ink"><Lock className="size-4" aria-hidden />Premium lesson</p>
               <p className="mt-2 text-ink-soft">This lesson unlocks with the Founding Member plan.</p>
@@ -87,14 +91,10 @@ export default async function LessonPage({ params }: Props) {
         <p className="mt-2 font-display text-[1.35rem] italic leading-snug">{lesson.meta.hook}</p>
       </div>
       <article className="prose-mw mt-8">{lesson.content}</article>
-      {quiz && (
-        <section className="mt-10 border border-rule bg-cream-raised p-6">
-          <Kicker>Quiz</Kicker>
-          <p className="mt-2 font-display text-xl">{quiz.questions.length} questions</p>
-          <p className="mt-1 text-ink-soft">The interactive quiz, with instant feedback on every option, arrives in Phase 5.</p>
-        </section>
-      )}
-      <TakeawaysCard items={lesson.meta.takeaways} />
+      {!free && <p className="label mt-6 border border-dashed border-gold px-3 py-2 !text-[0.6rem] text-gold-ink">Premium lesson · open to you for checking before launch</p>}
+      {quiz && <Quiz questions={quiz.questions} progressKey={`${m.id}/${ref.slug}`} />}
+      <TakeawaysCard items={lesson.meta.takeaways} title={lesson.meta.title} kicker={`${m.title} · Lesson ${idx + 1}`} slug={ref.slug} />
+      <LessonComplete moduleId={m.id} slug={ref.slug} title={lesson.meta.title} nextHref={next ? `/learn/${m.id}/${next.slug}` : undefined} nextTitle={next?.title} />
       <Ruler />
       {nav}
     </Container>

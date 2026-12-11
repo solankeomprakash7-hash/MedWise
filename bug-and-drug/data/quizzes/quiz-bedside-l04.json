@@ -1,0 +1,218 @@
+{
+ "id": "quiz-bedside-l04",
+ "module": "bedside-decision",
+ "lesson": "l04-how-sick-and-how-fast",
+ "questions": [
+  {
+   "id": "q1-shock-timing",
+   "stem": "A patient has septic shock from a suspected abdominal source. When should the first antibiotic dose be given?",
+   "options": [
+    {
+     "id": "a",
+     "text": "After the surgical team has reviewed"
+    },
+    {
+     "id": "b",
+     "text": "Within one hour, after blood cultures if they do not cause delay"
+    },
+    {
+     "id": "c",
+     "text": "After the CT scan confirms the source"
+    },
+    {
+     "id": "d",
+     "text": "Once the lactate result returns"
+    }
+   ],
+   "answer": "b",
+   "explanation": "In septic shock, delay in effective antibiotics is linked to higher mortality. Give the first dose within the hour.",
+   "why_not": {
+    "a": "Surgical review runs in parallel; the antibiotic does not wait.",
+    "c": "Imaging must not delay the first dose in shock.",
+    "d": "The lactate helps assess severity but does not change the need to treat now."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [],
+   "source": "ssc-2021",
+   "reviewed": false
+  },
+  {
+   "id": "q2-stable",
+   "stem": "For an adult with possible sepsis but no shock, the Surviving Sepsis Campaign suggests:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Antibiotics only if procalcitonin is raised"
+    },
+    {
+     "id": "b",
+     "text": "Antibiotics within 15 minutes"
+    },
+    {
+     "id": "c",
+     "text": "No antibiotics until cultures are positive"
+    },
+    {
+     "id": "d",
+     "text": "A rapid assessment, and antibiotics within 3 hours if infection remains likely"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Without shock, the guideline allows time to assess and decide, giving antibiotics within 3 hours if infection is still the likely cause.",
+   "why_not": {
+    "a": "Procalcitonin alone should not decide whether to start antibiotics.",
+    "b": "That timeline is not required for stable patients and encourages reflex prescribing.",
+    "c": "Waiting for positive cultures is unsafe when infection is likely."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [],
+   "source": "ssc-2021",
+   "reviewed": false
+  },
+  {
+   "id": "q3-neutropenia",
+   "stem": "A patient 10 days after chemotherapy has a temperature of 38.5 °C and a neutrophil count of 0.2 × 10⁹/L, but a normal blood pressure. What is the right approach?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Observe for 24 hours because the observations are normal"
+    },
+    {
+     "id": "b",
+     "text": "Treat as an emergency with an anti-pseudomonal β-lactam within the hour"
+    },
+    {
+     "id": "c",
+     "text": "Give oral amoxicillin and review in clinic"
+    },
+    {
+     "id": "d",
+     "text": "Wait for blood cultures before starting treatment"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Febrile neutropenia can deteriorate fast and silently. It is an emergency regardless of blood pressure.",
+   "why_not": {
+    "a": "Normal observations do not make neutropenic fever safe to observe.",
+    "c": "Amoxicillin does not cover Pseudomonas or most Gram-negatives.",
+    "d": "Blood cultures are taken first but must not delay treatment."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "piperacillin-tazobactam",
+    "cefepime"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-meningococcal",
+   "stem": "A 19-year-old has fever, headache and a non-blanching rash. A lumbar puncture will take an hour to arrange. What should you do?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Take blood cultures and give ceftriaxone now"
+    },
+    {
+     "id": "b",
+     "text": "Wait for the lumbar puncture so the CSF culture is not spoiled"
+    },
+    {
+     "id": "c",
+     "text": "Start dexamethasone alone"
+    },
+    {
+     "id": "d",
+     "text": "Give oral penicillin and arrange the scan"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Suspected meningococcal disease is treated immediately. Blood cultures (and later PCR) can still make the diagnosis.",
+   "why_not": {
+    "b": "Delaying treatment for a test risks death; the diagnosis can be made in other ways.",
+    "c": "Dexamethasone is an adjunct for pneumococcal meningitis, never a substitute for antibiotics.",
+    "d": "Oral treatment is not appropriate for suspected meningococcal sepsis."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "ceftriaxone"
+   ],
+   "organisms": [
+    "neisseria-meningitidis"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-qsofa",
+   "stem": "Which set lists the three qSOFA items?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Heart rate, temperature, white count"
+    },
+    {
+     "id": "b",
+     "text": "Respiratory rate ≥22/min, altered mentation, systolic BP ≤100 mmHg"
+    },
+    {
+     "id": "c",
+     "text": "Oxygen saturation, CRP, creatinine"
+    },
+    {
+     "id": "d",
+     "text": "Lactate, urine output, platelet count"
+    }
+   ],
+   "answer": "b",
+   "explanation": "qSOFA uses three bedside signs. It flags risk but does not replace clinical judgement or repeated review.",
+   "why_not": {
+    "a": "These are the older SIRS-type criteria and are not specific.",
+    "c": "These are not qSOFA items.",
+    "d": "These are useful markers of organ dysfunction, but not the qSOFA items."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q6-severity-breadth",
+   "stem": "Why is the first regimen broader in septic shock than in a stable patient with the same infection?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Because cultures are not useful in shock"
+    },
+    {
+     "id": "b",
+     "text": "Because broad drugs are always more effective"
+    },
+    {
+     "id": "c",
+     "text": "Because missing a resistant organism in shock is more likely to be fatal, so you accept broader cover until cultures return"
+    },
+    {
+     "id": "d",
+     "text": "Because narrow drugs cannot be given intravenously"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Severity changes the cost of being wrong. The breadth is temporary: the 48–72 hour review narrows it.",
+   "why_not": {
+    "a": "Cultures are essential in shock; they guide de-escalation.",
+    "b": "Broader drugs are not more effective against susceptible organisms; they cover more organisms.",
+    "d": "Many narrow drugs are given IV."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

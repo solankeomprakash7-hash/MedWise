@@ -3,7 +3,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowRight, Lock } from 'lucide-react';
 import { ModuleIcon } from '@/components/ModuleIcon';
-import { Badge, ButtonLink, Container, Kicker, LevelBadge, Ruler, cx } from '@/components/ui';
+import { LessonTick, ModuleBar, ModuleStart } from '@/components/learn/ProgressBits';
+import { Badge, Container, Kicker, LevelBadge, Ruler, cx } from '@/components/ui';
 import { loadModule, loadModules, loadQuizzes, loadSettings } from '@/lib/content';
 import { isLessonFree, moduleMinutes } from '@/lib/stats';
 
@@ -20,9 +21,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ModulePage({ params }: Props) {
   const m = loadModule((await params).module);
   if (!m) notFound();
-  const { freeLessonsPerModule } = loadSettings();
+  const { freeLessonsPerModule, previewAllLessons } = loadSettings();
+  const canOpen = (i: number) => isLessonFree(i, freeLessonsPerModule) || previewAllLessons;
   const quizCounts = new Map(loadQuizzes().map((q) => [q.id, q.questions.length]));
-  const firstOpen = m.lessons.find((l, i) => l.status === 'written' && isLessonFree(i, freeLessonsPerModule));
+  const firstOpen = m.lessons.find((l, i) => l.status === 'written' && canOpen(i));
 
   return (
     <>
@@ -37,12 +39,13 @@ export default async function ModulePage({ params }: Props) {
           <h1 className="mt-4 text-4xl sm:text-5xl">{m.title}</h1>
           <p className="mt-3 font-display text-xl italic text-red">{m.promise}</p>
           <p className="mt-4 max-w-2xl text-ink-soft">{m.intro}</p>
-          <div className="mt-7">
-            {firstOpen ? (
-              <ButtonLink href={`/learn/${m.id}/${firstOpen.slug}`} size="lg">Start learning</ButtonLink>
-            ) : (
-              <span className="label text-muted">Lessons for this module are being written</span>
-            )}
+          <div className="mt-7 max-w-md">
+            <ModuleStart
+              moduleId={m.id}
+              lessons={m.lessons.map((l, i) => ({ slug: l.slug, title: l.title, open: l.status === 'written' && canOpen(i) }))}
+              fallbackHref={firstOpen ? `/learn/${m.id}/${firstOpen.slug}` : undefined}
+            />
+            <div className="mt-5"><ModuleBar moduleId={m.id} slugs={m.lessons.map((l) => l.slug)} showLabel /></div>
           </div>
         </Container>
       </section>
@@ -68,10 +71,10 @@ export default async function ModulePage({ params }: Props) {
           <ol className="mt-2">
             {m.lessons.map((l, i) => {
               const free = isLessonFree(i, freeLessonsPerModule);
-              const open = free && l.status === 'written';
+              const open = canOpen(i) && l.status === 'written';
               const quizN = l.quiz ? quizCounts.get(l.quiz) : undefined;
               const body = (
-                <div className={cx('flex items-center gap-4 border-b border-rule py-4', !free && 'opacity-60')}>
+                <div className={cx('flex items-center gap-4 border-b border-rule py-4', !open && !free && 'opacity-60')}>
                   <span className="w-7 font-mono text-sm text-muted tabular-nums">{String(i + 1).padStart(2, '0')}</span>
                   <div className="min-w-0 flex-1">
                     <p className="font-display text-lg leading-snug">{l.title}</p>
@@ -80,6 +83,7 @@ export default async function ModulePage({ params }: Props) {
                       {free ? <Badge tone="gold">Free</Badge> : <Badge tone="muted"><Lock className="size-3" aria-hidden />Premium</Badge>}
                       <span className="label !text-[0.6rem] text-muted">{l.minutes} min{quizN ? ` · ${quizN}-question quiz` : ''}</span>
                       {l.status === 'planned' && <span className="label !text-[0.6rem] text-muted">· In writing</span>}
+                      <LessonTick moduleId={m.id} slug={l.slug} />
                     </div>
                   </div>
                   {open ? <ArrowRight className="size-5 shrink-0 text-red" aria-hidden /> : !free ? <Lock className="size-4 shrink-0 text-muted" aria-label="Locked" /> : null}

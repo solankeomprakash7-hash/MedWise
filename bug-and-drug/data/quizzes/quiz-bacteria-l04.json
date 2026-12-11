@@ -1,0 +1,230 @@
+{
+ "id": "quiz-bacteria-l04",
+ "module": "bacteria-you-must-know",
+ "lesson": "l04-gram-positive-cocci",
+ "questions": [
+  {
+   "id": "q1-mssa-drug",
+   "stem": "What is the preferred treatment for MSSA bacteraemia?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ceftriaxone"
+    },
+    {
+     "id": "b",
+     "text": "Cloxacillin or cefazolin"
+    },
+    {
+     "id": "c",
+     "text": "Vancomycin"
+    },
+    {
+     "id": "d",
+     "text": "Linezolid"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Anti-staphylococcal β-lactams kill MSSA faster and give better outcomes than vancomycin.",
+   "why_not": {
+    "a": "Ceftriaxone is not recommended for S. aureus bacteraemia.",
+    "c": "Vancomycin is inferior for MSSA.",
+    "d": "Linezolid is not first-line for bacteraemia."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "cloxacillin",
+    "cefazolin"
+   ],
+   "organisms": [
+    "mssa"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-mrsa-mech",
+   "stem": "What makes MRSA resistant to nearly all β-lactams?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Loss of porins"
+    },
+    {
+     "id": "b",
+     "text": "An altered penicillin-binding protein (PBP2a) encoded by mecA"
+    },
+    {
+     "id": "c",
+     "text": "A β-lactamase that destroys them"
+    },
+    {
+     "id": "d",
+     "text": "Efflux pumps"
+    }
+   ],
+   "answer": "b",
+   "explanation": "PBP2a binds most β-lactams poorly, so the wall keeps being built.",
+   "why_not": {
+    "a": "S. aureus is Gram-positive and has no outer-membrane porins.",
+    "c": "Penicillinase explains penicillin resistance, not methicillin resistance.",
+    "d": "Efflux is not the mechanism."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [
+    "mrsa"
+   ],
+   "source": "eucast-expected",
+   "reviewed": false
+  },
+  {
+   "id": "q3-enterococcus-ceph",
+   "stem": "Which drug class is intrinsically inactive against enterococci?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Cephalosporins"
+    },
+    {
+     "id": "b",
+     "text": "Oxazolidinones"
+    },
+    {
+     "id": "c",
+     "text": "Penicillins"
+    },
+    {
+     "id": "d",
+     "text": "Glycopeptides"
+    }
+   ],
+   "answer": "a",
+   "explanation": "All cephalosporins lack useful activity against enterococci.",
+   "why_not": {
+    "b": "Linezolid treats enterococci including VRE.",
+    "c": "Ampicillin treats E. faecalis.",
+    "d": "Vancomycin treats most enterococci."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [
+    "enterococcus-faecalis"
+   ],
+   "source": "eucast-expected",
+   "reviewed": false
+  },
+  {
+   "id": "q4-cons-contaminant",
+   "stem": "A coagulase-negative staphylococcus grows in one of two blood culture sets from a well patient without a line. What is most likely?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Skin contamination"
+    },
+    {
+     "id": "b",
+     "text": "MRSA bacteraemia"
+    },
+    {
+     "id": "c",
+     "text": "True bacteraemia needing vancomycin"
+    },
+    {
+     "id": "d",
+     "text": "Endocarditis"
+    }
+   ],
+   "answer": "a",
+   "explanation": "A single positive set of a skin organism in a well patient without a device is usually contamination.",
+   "why_not": {
+    "b": "Coagulase-negative staphylococci are not S. aureus.",
+    "c": "Treatment is not indicated on one set without other evidence.",
+    "d": "There is nothing to suggest endocarditis."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [
+    "coagulase-negative-staphylococci"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-vre",
+   "stem": "Which drug treats vancomycin-resistant Enterococcus faecium?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ampicillin"
+    },
+    {
+     "id": "b",
+     "text": "Linezolid"
+    },
+    {
+     "id": "c",
+     "text": "Ceftriaxone"
+    },
+    {
+     "id": "d",
+     "text": "Teicoplanin"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Linezolid (or daptomycin) is used for VRE.",
+   "why_not": {
+    "a": "E. faecium is usually ampicillin-resistant.",
+    "c": "Cephalosporins do not treat enterococci.",
+    "d": "VanA VRE are resistant to teicoplanin too."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "linezolid"
+   ],
+   "organisms": [
+    "vre"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q6-gas",
+   "stem": "Which statement about Streptococcus pyogenes is true?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It is treated with vancomycin first-line"
+    },
+    {
+     "id": "b",
+     "text": "It is a Gram-negative coccus"
+    },
+    {
+     "id": "c",
+     "text": "Penicillin resistance is common"
+    },
+    {
+     "id": "d",
+     "text": "It remains universally susceptible to penicillin"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Penicillin resistance has never been reported in group A streptococcus.",
+   "why_not": {
+    "a": "Penicillin is first-line; vancomycin is for severe allergy.",
+    "b": "It is Gram-positive.",
+    "c": "It has not been reported."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "benzylpenicillin"
+   ],
+   "organisms": [
+    "streptococcus-pyogenes"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

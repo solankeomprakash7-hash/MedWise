@@ -1,0 +1,41 @@
+---
+title: Jamming the ribosome
+hook: "A patient on day 18 of linezolid for an MRSA bone infection has a platelet count that has fallen from 240 to 70. Another, on gentamicin for 10 days, now complains that the room spins when he turns his head."
+minutes: 12
+competencies: ["PH1.42"]
+takeaways:
+  - "30S inhibitors: aminoglycosides (bactericidal, concentration-dependent) and tetracyclines and tigecycline (mostly bacteriostatic)."
+  - "50S inhibitors: macrolides, lincosamides (clindamycin), oxazolidinones (linezolid) and chloramphenicol."
+  - "Clindamycin and linezolid reduce toxin production, so they are added in toxin-mediated disease (necrotising fasciitis, toxic shock)."
+  - "Ribosome drugs carry class toxicities: aminoglycosides harm the kidney and inner ear; linezolid causes marrow suppression and neuropathy with long courses; macrolides prolong the QT."
+---
+
+## A factory with two halves
+
+Bacteria build proteins on **70S ribosomes**, made of a small **30S** and a large **50S** subunit. Ours are 80S, so the drugs can be selective, but our **mitochondria** contain bacterial-type ribosomes, which explains several side effects.
+
+<Mechanism target="ribosome_30s" />
+
+## The 30S drugs
+
+- **Aminoglycosides** (gentamicin, amikacin, tobramycin) cause misreading of the genetic code. They are **bactericidal** and **concentration-dependent**: one large daily dose gives a high peak, kills fast, and has a long post-antibiotic effect. They need oxygen to enter the cell, so they do **nothing against anaerobes**. Toxicity: kidney injury and permanent damage to the inner ear (hearing and balance), linked to trough levels and duration.
+- **Tetracyclines** (doxycycline, minocycline) and **tigecycline** block the docking of transfer RNA. Mostly bacteriostatic, with a broad spectrum that includes atypicals, rickettsiae and spirochaetes. Avoid in pregnancy and young children (teeth and bone).
+
+## The 50S drugs
+
+- **Macrolides** (azithromycin, clarithromycin, erythromycin): atypicals, *Campylobacter*, *Salmonella* Typhi (azithromycin), and some streptococci, though pneumococcal resistance is common. They prolong the QT interval, and clarithromycin and erythromycin cause many drug interactions.
+- **Clindamycin**: Gram-positives and anaerobes; strongly linked with *C. difficile*.
+- **Linezolid**: MRSA and VRE, with near-complete oral absorption. Courses beyond about two weeks bring thrombocytopenia, anaemia, and optic and peripheral neuropathy (mitochondrial toxicity); it interacts with serotonergic drugs.
+- **Chloramphenicol**: broad, cheap, now rarely used because of rare fatal aplastic anaemia.
+
+## Switching off toxins
+
+Because they stop protein synthesis, clindamycin and linezolid also stop bacteria making **toxins**. That is why clindamycin is added to a β-lactam in necrotising fasciitis and streptococcal toxic shock, even though the β-lactam does the killing.
+
+<Sorter prompt="30S or 50S?" bins="30S | 50S" items="Amikacin = 0 :: An aminoglycoside. ; Clarithromycin = 1 :: A macrolide. ; Doxycycline = 0 :: A tetracycline. ; Linezolid = 1 :: An oxazolidinone: blocks formation of the initiation complex on the 50S. ; Clindamycin = 1 :: A lincosamide. ; Tigecycline = 0 :: A glycylcycline, a tetracycline derivative." />
+
+<WardNote>
+For anyone on an aminoglycoside beyond 3–5 days or on linezolid beyond 10–14 days, I write the monitoring in the plan: levels and creatinine for the first, a weekly blood count for the second, and a question about hearing, balance, vision and tingling at every review.
+</WardNote>
+
+<SourceLine ids="harrison-22, sanford" />

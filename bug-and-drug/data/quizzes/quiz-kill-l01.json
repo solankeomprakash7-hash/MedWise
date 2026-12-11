@@ -1,0 +1,226 @@
+{
+ "id": "quiz-kill-l01",
+ "module": "how-antibiotics-kill",
+ "lesson": "l01-targets-not-names",
+ "questions": [
+  {
+   "id": "q1-target-wall",
+   "stem": "Which pair of drugs both act on the bacterial cell wall?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Gentamicin and linezolid"
+    },
+    {
+     "id": "b",
+     "text": "Ciprofloxacin and metronidazole"
+    },
+    {
+     "id": "c",
+     "text": "Ceftriaxone and vancomycin"
+    },
+    {
+     "id": "d",
+     "text": "Azithromycin and doxycycline"
+    }
+   ],
+   "answer": "c",
+   "explanation": "β-lactams block the PBPs that cross-link peptidoglycan; vancomycin binds the building blocks before they are added.",
+   "why_not": {
+    "a": "Both act on the ribosome.",
+    "b": "Both act on DNA.",
+    "d": "Both act on the ribosome."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "ceftriaxone",
+    "vancomycin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-target-dna",
+   "stem": "Which drug acts on bacterial DNA gyrase and topoisomerase IV?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Clindamycin"
+    },
+    {
+     "id": "b",
+     "text": "Colistin"
+    },
+    {
+     "id": "c",
+     "text": "Levofloxacin"
+    },
+    {
+     "id": "d",
+     "text": "Co-trimoxazole"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Fluoroquinolones trap gyrase and topoisomerase IV on cut DNA.",
+   "why_not": {
+    "a": "Clindamycin acts on the 50S ribosome.",
+    "b": "Colistin acts on the outer membrane.",
+    "d": "Co-trimoxazole blocks folate synthesis."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "levofloxacin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-humans",
+   "stem": "Why do β-lactams have so little direct toxicity to human cells?",
+   "options": [
+    {
+     "id": "a",
+     "text": "They are destroyed in human blood"
+    },
+    {
+     "id": "b",
+     "text": "They cannot enter tissues"
+    },
+    {
+     "id": "c",
+     "text": "Human cells have no peptidoglycan wall"
+    },
+    {
+     "id": "d",
+     "text": "Human cells pump them out"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Their target exists only in bacteria. Allergy, not target toxicity, is their main problem.",
+   "why_not": {
+    "a": "They are stable enough in blood to work.",
+    "b": "They reach most tissues well.",
+    "d": "That is not the reason."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-two-targets",
+   "stem": "Why does adding gentamicin to ampicillin kill Enterococcus faecalis in endocarditis better than either alone?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The wall damage from ampicillin lets gentamicin reach the ribosome"
+    },
+    {
+     "id": "b",
+     "text": "They compete for the same target"
+    },
+    {
+     "id": "c",
+     "text": "Ampicillin lowers gentamicin toxicity"
+    },
+    {
+     "id": "d",
+     "text": "Gentamicin inhibits β-lactamases"
+    }
+   ],
+   "answer": "a",
+   "explanation": "This is synergy: ampicillin opens the way for gentamicin to enter.",
+   "why_not": {
+    "b": "They act on different targets.",
+    "c": "Ampicillin does not reduce nephrotoxicity.",
+    "d": "Gentamicin is not a β-lactamase inhibitor."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "ampicillin",
+    "gentamicin"
+   ],
+   "organisms": [
+    "enterococcus-faecalis"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-class-redundant",
+   "stem": "Why is ceftriaxone plus piperacillin-tazobactam a poor combination?",
+   "options": [
+    {
+     "id": "a",
+     "text": "They inactivate each other in the drip"
+    },
+    {
+     "id": "b",
+     "text": "They hit the same target, so the second adds little"
+    },
+    {
+     "id": "c",
+     "text": "Both cause ototoxicity"
+    },
+    {
+     "id": "d",
+     "text": "Ceftriaxone blocks tazobactam"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Two β-lactams share the same target and most of the same spectrum. The Redundancy Detector flags it.",
+   "why_not": {
+    "a": "Not the main problem.",
+    "c": "Neither is ototoxic.",
+    "d": "There is no such effect."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "ceftriaxone",
+    "piperacillin-tazobactam"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q6-ribosome",
+   "stem": "Which drug acts on the 30S ribosomal subunit?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Linezolid"
+    },
+    {
+     "id": "b",
+     "text": "Doxycycline"
+    },
+    {
+     "id": "c",
+     "text": "Clindamycin"
+    },
+    {
+     "id": "d",
+     "text": "Azithromycin"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Tetracyclines and aminoglycosides act on the 30S subunit.",
+   "why_not": {
+    "a": "Linezolid acts on the 50S subunit.",
+    "c": "Clindamycin acts on the 50S subunit.",
+    "d": "Macrolides act on the 50S subunit."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "doxycycline"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

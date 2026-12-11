@@ -1,0 +1,219 @@
+{
+ "id": "quiz-bedside-l07",
+ "module": "bedside-decision",
+ "lesson": "l07-the-review-and-the-stop-date",
+ "questions": [
+  {
+   "id": "q1-review-when",
+   "stem": "When should the first structured review of empirical antibiotics take place?",
+   "options": [
+    {
+     "id": "a",
+     "text": "At 48–72 hours"
+    },
+    {
+     "id": "b",
+     "text": "After 7 days"
+    },
+    {
+     "id": "c",
+     "text": "Only if the patient deteriorates"
+    },
+    {
+     "id": "d",
+     "text": "At discharge"
+    }
+   ],
+   "answer": "a",
+   "explanation": "By 48–72 hours, cultures and the clinical course allow narrowing, switching to oral or stopping.",
+   "why_not": {
+    "b": "Waiting a week wastes days of unnecessary broad therapy.",
+    "c": "A review is needed for improving patients too: they are the ones you can de-escalate.",
+    "d": "Discharge is far too late."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [],
+   "source": "ncdc-icmr-2025",
+   "reviewed": false
+  },
+  {
+   "id": "q2-cap-duration",
+   "stem": "A patient with community-acquired pneumonia has been afebrile and stable for 48 hours. What is the usual total duration of antibiotics?",
+   "options": [
+    {
+     "id": "a",
+     "text": "3 days"
+    },
+    {
+     "id": "b",
+     "text": "14 days"
+    },
+    {
+     "id": "c",
+     "text": "5 days"
+    },
+    {
+     "id": "d",
+     "text": "10 days"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Five days is enough for most community-acquired pneumonia once the patient is stable.",
+   "why_not": {
+    "a": "Three days can be enough in some trials, but 5 days is the standard in most guidance.",
+    "b": "14 days is reserved for specific organisms or complications.",
+    "d": "10 days is longer than needed for most patients."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [],
+   "source": "idsa-amr-2026",
+   "reviewed": false
+  },
+  {
+   "id": "q3-gnb",
+   "stem": "An E. coli bacteraemia from a urinary source is responding well. What total duration is supported by trials?",
+   "options": [
+    {
+     "id": "a",
+     "text": "14 days"
+    },
+    {
+     "id": "b",
+     "text": "28 days"
+    },
+    {
+     "id": "c",
+     "text": "7 days"
+    },
+    {
+     "id": "d",
+     "text": "21 days"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Randomised trials showed 7 days is as good as 14 days for uncomplicated Gram-negative bacteraemia with source control.",
+   "why_not": {
+    "a": "14 days is the older standard; 7 days is now supported.",
+    "b": "Far too long; that is closer to osteomyelitis durations.",
+    "d": "Far too long for uncomplicated Gram-negative bacteraemia."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [
+    "escherichia-coli"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-mssa-switch",
+   "stem": "A septic patient on vancomycin and piperacillin-tazobactam has blood cultures growing MSSA. What is the best change?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Stop piperacillin-tazobactam and continue vancomycin"
+    },
+    {
+     "id": "b",
+     "text": "Add linezolid"
+    },
+    {
+     "id": "c",
+     "text": "Switch to cefazolin or cloxacillin"
+    },
+    {
+     "id": "d",
+     "text": "Continue both drugs"
+    }
+   ],
+   "answer": "c",
+   "explanation": "For MSSA, an anti-staphylococcal β-lactam is superior to vancomycin. The Gram-negative cover is no longer needed.",
+   "why_not": {
+    "a": "Vancomycin is inferior to a β-lactam for MSSA.",
+    "b": "Adding a second Gram-positive drug adds toxicity, not benefit.",
+    "d": "Continuing both keeps unnecessary breadth and an inferior MSSA drug."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "cefazolin",
+    "cloxacillin",
+    "vancomycin"
+   ],
+   "organisms": [
+    "mssa"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-not-infection",
+   "stem": "On day 3, a CT shows the \"pneumonia\" was a pulmonary embolism, and cultures are negative. What should happen to the antibiotics?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Switch to oral and complete 5 days"
+    },
+    {
+     "id": "b",
+     "text": "Complete a 7-day course"
+    },
+    {
+     "id": "c",
+     "text": "Narrow to amoxicillin for 5 days"
+    },
+    {
+     "id": "d",
+     "text": "Stop them"
+    }
+   ],
+   "answer": "d",
+   "explanation": "There is no infection to treat. There is no benefit in \"completing a course\" for an infection that never existed.",
+   "why_not": {
+    "a": "Switching route does not make an unnecessary drug necessary.",
+    "b": "A course is not needed for a non-infection.",
+    "c": "Narrowing is for real infections."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q6-iv-oral",
+   "stem": "Which patient is ready for an IV-to-oral switch?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A patient still in shock on noradrenaline"
+    },
+    {
+     "id": "b",
+     "text": "A patient vomiting after every meal"
+    },
+    {
+     "id": "c",
+     "text": "A patient with S. aureus endocarditis on day 2"
+    },
+    {
+     "id": "d",
+     "text": "A patient with improving pneumonia, afebrile for 24 hours, eating, with a working gut"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Clinical improvement, a working gut and an oral drug that covers the organism are the conditions for switching.",
+   "why_not": {
+    "a": "Shock needs IV therapy.",
+    "b": "Vomiting means oral absorption is unreliable.",
+    "c": "Endocarditis needs prolonged IV therapy at first, at least in the early phase."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

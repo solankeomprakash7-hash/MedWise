@@ -1,0 +1,221 @@
+{
+ "id": "quiz-kill-l02",
+ "module": "how-antibiotics-kill",
+ "lesson": "l02-breaking-the-wall",
+ "questions": [
+  {
+   "id": "q1-pbp",
+   "stem": "What do β-lactam antibiotics bind?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Lipid A"
+    },
+    {
+     "id": "b",
+     "text": "DNA gyrase"
+    },
+    {
+     "id": "c",
+     "text": "The 50S ribosome"
+    },
+    {
+     "id": "d",
+     "text": "Penicillin-binding proteins"
+    }
+   ],
+   "answer": "d",
+   "explanation": "PBPs are the enzymes that cross-link peptidoglycan; β-lactams inactivate them.",
+   "why_not": {
+    "a": "Polymyxins act there.",
+    "b": "Fluoroquinolones act there.",
+    "c": "Macrolides and others act there."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-vanco-mech",
+   "stem": "How does vancomycin act?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It binds the D-Ala-D-Ala end of the wall building blocks"
+    },
+    {
+     "id": "b",
+     "text": "It disrupts the cell membrane"
+    },
+    {
+     "id": "c",
+     "text": "It inhibits β-lactamase"
+    },
+    {
+     "id": "d",
+     "text": "It inhibits PBP2a"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Vancomycin caps D-Ala-D-Ala, so the blocks cannot be added to the wall. VRE swap it for D-Ala-D-Lac.",
+   "why_not": {
+    "b": "That is daptomycin or polymyxins.",
+    "c": "That is what clavulanate and tazobactam do.",
+    "d": "That is ceftaroline."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "vancomycin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-inhibitor",
+   "stem": "What is the role of tazobactam in piperacillin-tazobactam?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It treats MRSA"
+    },
+    {
+     "id": "b",
+     "text": "It protects piperacillin from many β-lactamases"
+    },
+    {
+     "id": "c",
+     "text": "It adds anaerobic cover on its own"
+    },
+    {
+     "id": "d",
+     "text": "It reduces kidney injury"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Tazobactam is a β-lactamase inhibitor with little useful activity of its own.",
+   "why_not": {
+    "a": "Neither component treats MRSA.",
+    "c": "The anaerobic activity comes from the combination, not tazobactam alone.",
+    "d": "It has no renal-protective effect."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "piperacillin-tazobactam"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-ceftaroline",
+   "stem": "Which β-lactam is active against MRSA?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Cloxacillin"
+    },
+    {
+     "id": "b",
+     "text": "Ceftaroline"
+    },
+    {
+     "id": "c",
+     "text": "Ceftriaxone"
+    },
+    {
+     "id": "d",
+     "text": "Meropenem"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Ceftaroline binds PBP2a.",
+   "why_not": {
+    "a": "MRSA is by definition resistant.",
+    "c": "It does not bind PBP2a.",
+    "d": "It does not bind PBP2a."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "ceftaroline"
+   ],
+   "organisms": [
+    "mrsa"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-aztreonam",
+   "stem": "Which β-lactam has a very low cross-reactivity with penicillin allergy (except with ceftazidime)?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Cefazolin"
+    },
+    {
+     "id": "b",
+     "text": "Cloxacillin"
+    },
+    {
+     "id": "c",
+     "text": "Amoxicillin"
+    },
+    {
+     "id": "d",
+     "text": "Aztreonam"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Aztreonam is a monobactam; it shares a side chain with ceftazidime but otherwise rarely cross-reacts.",
+   "why_not": {
+    "a": "Cross-reactivity is low but it is not the best answer.",
+    "b": "It is a penicillin.",
+    "c": "It is a penicillin."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "aztreonam"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q6-time",
+   "stem": "Which feature best predicts how well a β-lactam works?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The level in the urine"
+    },
+    {
+     "id": "b",
+     "text": "The peak level"
+    },
+    {
+     "id": "c",
+     "text": "The time the free drug level stays above the MIC"
+    },
+    {
+     "id": "d",
+     "text": "The total daily dose given once"
+    }
+   ],
+   "answer": "c",
+   "explanation": "β-lactams are time-dependent. This is why extended infusions are used in sick patients.",
+   "why_not": {
+    "a": "Only relevant to urinary infection.",
+    "b": "Peak level drives aminoglycosides.",
+    "d": "Not for β-lactams."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [],
+   "source": "sanford",
+   "reviewed": false
+  }
+ ]
+}

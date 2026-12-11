@@ -1,0 +1,42 @@
+---
+title: Targets, not names
+hook: "A pharmacy shelf in India holds more than a hundred antibiotic brands. A final-year student is asked to name them all. The better question is: how many different things can an antibiotic do to a bacterium?"
+minutes: 10
+competencies: ["PH1.42"]
+takeaways:
+  - "Antibiotics hit a handful of targets: the cell wall, the cell membrane, the ribosome (30S or 50S), DNA replication, RNA synthesis and the folate pathway."
+  - "Each target is something bacteria have and our cells lack, or have in a different form: that is what makes the drug selective."
+  - "Knowing the target predicts the spectrum, the main resistance mechanisms and many side effects."
+  - "Two drugs on the same target usually add nothing to each other; two different targets can be synergistic."
+---
+
+## Learn the targets, then the drugs
+
+There are many antibiotics but only a few targets. If you know which target a drug hits, you can predict a lot about it: which bugs it reaches, how bacteria escape it, and some of its side effects.
+
+## The map
+
+<RevealGrid>
+  <RevealCard front="1 · Cell wall" back="β-lactams (penicillins, cephalosporins, carbapenems, monobactams), glycopeptides (vancomycin, teicoplanin) and fosfomycin. Human cells have no peptidoglycan wall, so these drugs are among the safest." />
+  <RevealCard front="2 · Cell membrane" back="Polymyxins (colistin, polymyxin B) on the outer membrane of Gram-negatives; daptomycin on the membrane of Gram-positives. Membranes are similar across life, so toxicity is higher." />
+  <RevealCard front="3 · Ribosome" back="30S: aminoglycosides, tetracyclines, tigecycline. 50S: macrolides, clindamycin, linezolid, chloramphenicol. Bacterial ribosomes (70S) differ from ours (80S), but our mitochondria have bacterial-type ribosomes, which explains some toxicity." />
+  <RevealCard front="4 · DNA" back="Fluoroquinolones block DNA gyrase and topoisomerase IV. Metronidazole and nitrofurantoin are activated inside the bacterium into compounds that damage DNA." />
+  <RevealCard front="5 · RNA polymerase" back="Rifampicin (and rifaximin, fidaxomicin) blocks bacterial RNA polymerase. Resistance comes from a single mutation, so rifampicin is never used alone." />
+  <RevealCard front="6 · Folate pathway" back="Sulfamethoxazole and trimethoprim block two steps in folate synthesis. Bacteria must make folate; we take ours from food." />
+</RevealGrid>
+
+## Try it
+
+<Sorter prompt="Which target does it hit?" bins="Cell wall | Ribosome | DNA or folate" items="Ceftriaxone = 0 :: A third-generation cephalosporin: a β-lactam. ; Azithromycin = 1 :: A macrolide, on the 50S subunit. ; Ciprofloxacin = 2 :: A fluoroquinolone: DNA gyrase and topoisomerase IV. ; Vancomycin = 0 :: A glycopeptide that binds the wall's building blocks. ; Gentamicin = 1 :: An aminoglycoside on the 30S subunit. ; Co-trimoxazole = 2 :: Two steps of the folate pathway. ; Doxycycline = 1 :: A tetracycline on the 30S subunit. ; Meropenem = 0 :: A carbapenem: a β-lactam." />
+
+## Why targets matter at the bedside
+
+- **Redundancy:** piperacillin-tazobactam with meropenem means two drugs on the same target. The second adds side effects, not cover.
+- **Synergy:** a wall-active drug (ampicillin) lets an aminoglycoside (gentamicin) into *Enterococcus*. Different targets can work together.
+- **Resistance:** a bacterium that changes its target (MRSA's altered penicillin-binding protein, a mutated gyrase) defeats a whole class at once.
+
+<WardNote>
+When I read a prescription with two antibiotics, I translate it into targets: "wall plus wall" or "wall plus ribosome". "Wall plus wall" is usually a mistake, unless it is a deliberate pairing like ampicillin with ceftriaxone for *E. faecalis* endocarditis.
+</WardNote>
+
+<SourceLine ids="harrison-22, sanford" />

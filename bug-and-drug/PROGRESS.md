@@ -7,11 +7,11 @@ Read this first in any new session. It records what is done, what is next, and e
 | Phase | What | Status |
 |---|---|---|
 | 1 | Foundation: setup, design system, navigation, landing shell, content structures with samples | Done |
-| 2 | Spectrum Matrix v1 (full drug and organism lists, coverage, REVIEW-SHEET.csv) | Done (checked by Dr. Solanke; cells still `reviewed: false` until the specialists return the sheet) |
-| 3 | Compare mode, Redundancy Detector, drug and organism pages | **Done, awaiting Dr. Solanke's check** |
-| 4 | Reel Mode | Next |
-| 5 | Learn engine; write Modules 0, 1, 2 in full | |
-| 6 | Remaining modules (3–4, 5–7, 8–10) | |
+| 2 | Spectrum Matrix v1 (full drug and organism lists, coverage, REVIEW-SHEET.csv) | Done. All 6,816 cells approved by the specialists (11 Dec 2026) |
+| 3 | Compare mode, Redundancy Detector, drug and organism pages | Done (checked) |
+| 4 | Reel Mode | **Skipped at Dr. Solanke's request** (the monitor icon in the header is a placeholder; remove or reuse later) |
+| 5 | Learn engine; write Modules 0, 1, 2 in full | **Done, awaiting Dr. Solanke's check** |
+| 6 | Remaining modules (3–4, 5–7, 8–10) | Next |
 | 7 | Practice: cases, quiz bank, flashcards, Daily Challenge, labs | |
 | 8 | Accounts, plans, Razorpay (test), learning paths | |
 | 9 | Growth: /links, share images, OG images, UTM, admin | |
@@ -49,9 +49,22 @@ Read this first in any new session. It records what is done, what is next, and e
 26. **Stewardship ordering:** drug lists for an organism run Preferred → Active → conditional; within each, **Access → Watch → Reserve, then narrowest first**. (Narrowest alone put polymyxin B at the top for ESBL *Klebsiella*.)
 27. **Doses are for learning,** with normal kidney function, and every page says to check the formulary, weight, kidney function and levels. They are part of the specialist review.
 
+28. **Specialist review import (11 Dec 2026):** the returned workbook used "APPROVED" for every row, so the importer now also accepts APPROVED and CHANGED. All 6,816 rows were approved with no changed ratings; about 300 "reason" cells only differed because Excel had garbled characters such as β and ≤, which were ignored. No reviewer names were given, so `reviewed_by` is empty. An audit copy is kept in `data/reviews/2026-12-11-specialist-review.csv`. **Tip for next time:** send the sheet back as .xlsx or "CSV UTF-8" to avoid the garbled characters.
+29. **Not yet reviewed (not in the sheet):** drug-level fields: AWaRe groups for the 19 drugs listed below, the adult doses, the 13 redundancy pearls, and all quiz questions (`reviewed: false`). A second, smaller review sheet for these is planned.
+30. **Learn engine (Phase 5):** progress is saved on the device (`lib/progress.ts`, localStorage) and will sync to accounts in Phase 8. The quiz (`components/learn/Quiz.tsx`, scoring in `lib/quiz.ts`) gives instant feedback, why the right answer is right and why every other option is wrong, keeps the best score, and offers "Retry the ones I missed". "Mark complete" plus a progress bar on module cards, the module page and a "Continue where you left off" card.
+31. **Export for Instagram** (`components/learn/shareImage.ts`) draws the key-takeaways card as a 1080×1350 PNG in the browser (no server needed); on phones it opens the share sheet, elsewhere it downloads.
+32. **Lesson building blocks** (plain-string props in MDX): `<Sorter>` (tap-to-sort; items separated by " ; "), `<BedsideChecklist current="N">`, `<GramSteps>`, `<MiniSpectrum drugs="…" orgs="…">` (live from the matrix data), `<Mechanism target="…">`, `<RevealGrid>`/`<RevealCard>`, `<WardNote>`, `<IndiaNote>`, `<SourceLine ids="…">`. Tables in lessons are supported (remark-gfm) and scroll sideways on phones.
+33. **The content check now reads inside lessons:** unknown drug, organism, source or mechanism ids, bad Sorter bin numbers, and any written lesson without an interactive element, an Author's note or a quiz stop the build.
+34. **`previewAllLessons: true`** in `content/settings.json` opens premium lessons for checking (they show a small "open to you for checking before launch" note). **Must be `false` at launch**, together with `showDraftRatings`.
+
+## Phase 5 numbers
+
+- Modules 0, 1 and 2 written in full: **21 lessons**, each with a hook, at least two interactive elements, an Author's note from the ward, an India note where relevant, sources, 4 takeaways and a **6-question quiz** (126 questions, all `reviewed: false`)
+- NMC codes used: PH1.42, PH1.43, MI1.1, MI1.2, MI1.6, IM4.1, IM4.3 (still `verified: false`)
+
 ## Phase 2 numbers
 
-- 96 drugs × 71 organisms = **6,816 cells, all with a reason and a source; 6,816 unreviewed**
+- 96 drugs × 71 organisms = **6,816 cells, all with a reason and a source; all approved by the specialists on 11 Dec 2026**
 - Draft ratings: Preferred 89 · Active 899 · Variable 464 · Combination only 86 · Urinary only 43 · Not active 5,235
 - 51 cells carry a note for the reviewer (mostly Indian-market drugs with limited international data: faropenem, prulifloxacin, levonadifloxacin, ornidazole, secnidazole)
 - AWaRe group to be confirmed for 19 drugs: cefoxitin, faropenem, aztreonam-avibactam, sulbactam-durlobactam, cefepime-enmetazobactam, tobramycin, streptomycin, netilmicin, nalidixic acid, prulifloxacin, gemifloxacin, levonadifloxacin (not in the WHO list), roxithromycin, minocycline, ornidazole, tinidazole, secnidazole, methenamine, oral fosfomycin
@@ -87,5 +100,6 @@ Read this first in any new session. It records what is done, what is next, and e
 - Is ₹499 a one-time payment or the first-year price? (Currently shown as "for your first year".)
 - Approve or edit the draft lesson outlines.
 - Keep the typographic wordmark, or use the navy/teal logo?
-- Who are the reviewers (microbiologist, ID specialist)? Their names can appear as "Reviewed by" on the site if they agree.
+- Who are the reviewers (microbiologist, ID specialist)? Their names can appear as "Reviewed by" on the site if they agree (the returned sheet had no names).
+- Check the Modules 0–2 "statements to double-check" list (given in chat at the end of Phase 5).
 - Should topical agents (mupirocin, fusidic acid cream, silver sulfadiazine) get their own small table later?

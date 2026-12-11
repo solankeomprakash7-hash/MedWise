@@ -76,9 +76,9 @@ export function applyReview(coverage: Coverage[], csv: string, sourceIds: Set<st
     if (!cell) { errors.push(`Row ${line}: no cell for ${get('drug')} × ${get('org')}`); return; }
     const reviewer = get('reviewer') || undefined;
 
-    if (decision === 'APPROVE' || decision === 'A' || decision === 'OK') {
+    if (decision === 'APPROVE' || decision === 'APPROVED' || decision === 'A' || decision === 'OK') {
       cell.reviewed = true; delete cell.review_note; if (reviewer) cell.reviewed_by = reviewer; approved++;
-    } else if (decision === 'CHANGE' || decision === 'C') {
+    } else if (decision === 'CHANGE' || decision === 'CHANGED' || decision === 'C') {
       const ratingText = get('rating');
       const rating = ratingText ? parseRating(ratingText) : cell.rating;
       if (!rating) { errors.push(`Row ${line}: "${ratingText}" is not a rating. Use: ${RATING_HELP}`); return; }

@@ -20,56 +20,83 @@
       "title": "The Gram stain in one sitting",
       "subtitle": "Two colours, one decision",
       "minutes": 10,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [
+        "MI1.1",
+        "MI1.2"
+      ],
+      "quiz": "quiz-bacteria-l01"
     },
     {
       "slug": "l02-shapes-and-arrangements",
       "title": "Shapes and arrangements",
       "subtitle": "Cocci, bacilli, chains and clusters",
       "minutes": 10,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [
+        "MI1.1",
+        "MI1.2"
+      ],
+      "quiz": "quiz-bacteria-l02"
     },
     {
       "slug": "l03-oxygen-and-where-bugs-live",
       "title": "Oxygen and where bugs live",
       "subtitle": "Aerobes, anaerobes and the body map",
       "minutes": 10,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [
+        "MI1.1"
+      ],
+      "quiz": "quiz-bacteria-l03"
     },
     {
       "slug": "l04-gram-positive-cocci",
       "title": "Gram-positive cocci",
       "subtitle": "Staphylococci, streptococci and enterococci",
       "minutes": 12,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [
+        "MI1.1",
+        "PH1.42"
+      ],
+      "quiz": "quiz-bacteria-l04"
     },
     {
       "slug": "l05-the-enterobacterales-family",
       "title": "The Enterobacterales family",
       "subtitle": "E. coli, Klebsiella and their relatives",
       "minutes": 12,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [
+        "MI1.1",
+        "MI1.6"
+      ],
+      "quiz": "quiz-bacteria-l05"
     },
     {
       "slug": "l06-the-non-fermenters",
       "title": "The non-fermenters",
       "subtitle": "Pseudomonas and Acinetobacter",
       "minutes": 10,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [
+        "MI1.1",
+        "MI1.6"
+      ],
+      "quiz": "quiz-bacteria-l06"
     },
     {
       "slug": "l07-anaerobes-atypicals-and-intracellular-bu",
       "title": "Anaerobes, atypicals and intracellular bugs",
       "subtitle": "The organisms the Gram stain misses",
       "minutes": 12,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [
+        "MI1.1",
+        "IM4.3"
+      ],
+      "quiz": "quiz-bacteria-l07"
     }
   ]
 }

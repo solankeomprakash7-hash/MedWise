@@ -1,0 +1,230 @@
+{
+ "id": "quiz-bacteria-l06",
+ "module": "bacteria-you-must-know",
+ "lesson": "l06-the-non-fermenters",
+ "questions": [
+  {
+   "id": "q1-pseudo-drug",
+   "stem": "Which drug has no useful activity against Pseudomonas aeruginosa?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Piperacillin-tazobactam"
+    },
+    {
+     "id": "b",
+     "text": "Cefepime"
+    },
+    {
+     "id": "c",
+     "text": "Ertapenem"
+    },
+    {
+     "id": "d",
+     "text": "Amikacin"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Ertapenem lacks anti-pseudomonal activity, unlike meropenem and imipenem.",
+   "why_not": {
+    "a": "Piperacillin-tazobactam is anti-pseudomonal.",
+    "b": "Cefepime is anti-pseudomonal.",
+    "d": "Amikacin is active against most Pseudomonas."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "ertapenem"
+   ],
+   "organisms": [
+    "pseudomonas-aeruginosa"
+   ],
+   "source": "eucast-expected",
+   "reviewed": false
+  },
+  {
+   "id": "q2-steno",
+   "stem": "What is the drug of choice for Stenotrophomonas maltophilia?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Co-trimoxazole"
+    },
+    {
+     "id": "b",
+     "text": "Ceftriaxone"
+    },
+    {
+     "id": "c",
+     "text": "Meropenem"
+    },
+    {
+     "id": "d",
+     "text": "Gentamicin"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Stenotrophomonas is intrinsically resistant to carbapenems; co-trimoxazole is first-line.",
+   "why_not": {
+    "b": "Not active.",
+    "c": "Intrinsically resistant.",
+    "d": "Not reliable."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "co-trimoxazole"
+   ],
+   "organisms": [
+    "stenotrophomonas-maltophilia"
+   ],
+   "source": "idsa-amr-2026",
+   "reviewed": false
+  },
+  {
+   "id": "q3-colonisation",
+   "stem": "A ventilated patient who is improving on every measure grows carbapenem-resistant Acinetobacter from a tracheal aspirate. What is the best action?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Start colistin"
+    },
+    {
+     "id": "b",
+     "text": "Treat as colonisation and keep monitoring"
+    },
+    {
+     "id": "c",
+     "text": "Change the endotracheal tube and start meropenem"
+    },
+    {
+     "id": "d",
+     "text": "Start cefiderocol"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Without clinical signs of infection, this is colonisation. Treating it adds toxicity and selects resistance.",
+   "why_not": {
+    "a": "Colistin would add kidney injury without benefit.",
+    "c": "Meropenem would not work and there is no infection.",
+    "d": "There is no infection to treat."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [
+    "crab"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-melioid",
+   "stem": "A diabetic farmer from coastal Karnataka has pneumonia and a splenic abscess after the monsoon. Which organism should you consider?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Streptococcus pyogenes"
+    },
+    {
+     "id": "b",
+     "text": "Burkholderia pseudomallei"
+    },
+    {
+     "id": "c",
+     "text": "Mycoplasma pneumoniae"
+    },
+    {
+     "id": "d",
+     "text": "Legionella pneumophila"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Melioidosis: soil exposure, diabetes, the monsoon and abscesses in the spleen or prostate.",
+   "why_not": {
+    "a": "Not this picture.",
+    "c": "Not this picture.",
+    "d": "Legionella does not cause splenic abscesses."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [
+    "burkholderia-pseudomallei"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-melioid-rx",
+   "stem": "What is the initial treatment of severe melioidosis?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ceftazidime or meropenem"
+    },
+    {
+     "id": "b",
+     "text": "Ceftriaxone"
+    },
+    {
+     "id": "c",
+     "text": "Azithromycin"
+    },
+    {
+     "id": "d",
+     "text": "Doxycycline alone"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Intensive phase with ceftazidime or meropenem, then months of co-trimoxazole eradication therapy.",
+   "why_not": {
+    "b": "Ceftriaxone is associated with higher mortality in melioidosis.",
+    "c": "Not effective.",
+    "d": "Doxycycline alone is not adequate for severe disease."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "ceftazidime",
+    "meropenem"
+   ],
+   "organisms": [
+    "burkholderia-pseudomallei"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q6-pseudo-intrinsic",
+   "stem": "Pseudomonas aeruginosa is intrinsically resistant to which drug?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ceftazidime"
+    },
+    {
+     "id": "b",
+     "text": "Ceftriaxone"
+    },
+    {
+     "id": "c",
+     "text": "Ciprofloxacin"
+    },
+    {
+     "id": "d",
+     "text": "Tobramycin"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Ceftriaxone has no useful activity against Pseudomonas.",
+   "why_not": {
+    "a": "Ceftazidime is anti-pseudomonal.",
+    "c": "Ciprofloxacin is anti-pseudomonal.",
+    "d": "Tobramycin is anti-pseudomonal."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [
+    "pseudomonas-aeruginosa"
+   ],
+   "source": "eucast-expected",
+   "reviewed": false
+  }
+ ]
+}

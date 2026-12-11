@@ -72,6 +72,16 @@ describe('review sheet round trip', () => {
     const csv = toCsv([['a', 'b, c', 'line\nbreak', 'say "hi"']]);
     expect(parseCsv(csv)[0]).toEqual(['a', 'b, c', 'line\nbreak', 'say "hi"']);
   });
+  it('accepts the spelling the reviewers used (APPROVED / CHANGED)', () => {
+    const csv = toCsv([
+      header,
+      [cov[0].drug, cov[0].organism, 'APPROVED', '', '', '', '', ''],
+      [cov[1].drug, cov[1].organism, 'changed', 'Variable', 'Depends on the local antibiogram.', '', '', ''],
+    ]);
+    const r = applyReview(loadCoverage(), csv, sources);
+    expect(r).toMatchObject({ approved: 1, changed: 1, errors: [] });
+  });
+
   it('approves and changes cells, and reports mistakes', () => {
     const csv = toCsv([
       header,
@@ -88,7 +98,8 @@ describe('review sheet round trip', () => {
     const get = (c: (typeof cov)[number]) => r.coverage.find((x) => x.drug === c.drug && x.organism === c.organism)!;
     expect(get(cov[0])).toMatchObject({ reviewed: true, reviewed_by: 'Dr A' });
     expect(get(cov[1])).toMatchObject({ rating: 'variable', reviewed: true, reviewed_by: 'Dr B' });
-    expect(get(cov[2]).reviewed).toBe(false);
+    // A rejected row leaves the cell exactly as it was.
+    expect(get(cov[2])).toEqual(loadCoverage().find((x) => x.drug === cov[2].drug && x.organism === cov[2].organism));
   });
 });
 

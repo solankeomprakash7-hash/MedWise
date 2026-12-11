@@ -1,0 +1,226 @@
+{
+ "id": "quiz-bacteria-l02",
+ "module": "bacteria-you-must-know",
+ "lesson": "l02-shapes-and-arrangements",
+ "questions": [
+  {
+   "id": "q1-gpb-csf",
+   "stem": "CSF from a 70-year-old shows Gram-positive bacilli. Which drug must be added to ceftriaxone?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ampicillin"
+    },
+    {
+     "id": "b",
+     "text": "Vancomycin"
+    },
+    {
+     "id": "c",
+     "text": "Metronidazole"
+    },
+    {
+     "id": "d",
+     "text": "Azithromycin"
+    }
+   ],
+   "answer": "a",
+   "explanation": "This is Listeria until proven otherwise. Cephalosporins do not cover it; ampicillin does.",
+   "why_not": {
+    "b": "Vancomycin covers resistant pneumococci, not Listeria reliably.",
+    "c": "Metronidazole has no activity against Listeria.",
+    "d": "Azithromycin is not a treatment for Listeria meningitis."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "ampicillin",
+    "ceftriaxone"
+   ],
+   "organisms": [
+    "listeria-monocytogenes"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-gndc",
+   "stem": "Gram-negative intracellular diplococci are seen in urethral discharge. The organism is most likely:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Escherichia coli"
+    },
+    {
+     "id": "b",
+     "text": "Chlamydia trachomatis"
+    },
+    {
+     "id": "c",
+     "text": "Staphylococcus saprophyticus"
+    },
+    {
+     "id": "d",
+     "text": "Neisseria gonorrhoeae"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Gram-negative intracellular diplococci in urethral pus are diagnostic of gonorrhoea in men.",
+   "why_not": {
+    "a": "E. coli is a Gram-negative rod.",
+    "b": "Chlamydia is intracellular and does not Gram stain.",
+    "c": "S. saprophyticus is Gram-positive."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [
+    "neisseria-gonorrhoeae"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-lancet",
+   "stem": "Lancet-shaped Gram-positive diplococci in sputum suggest:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Haemophilus influenzae"
+    },
+    {
+     "id": "b",
+     "text": "Streptococcus pneumoniae"
+    },
+    {
+     "id": "c",
+     "text": "Staphylococcus aureus"
+    },
+    {
+     "id": "d",
+     "text": "Moraxella catarrhalis"
+    }
+   ],
+   "answer": "b",
+   "explanation": "That is the classic pneumococcal appearance.",
+   "why_not": {
+    "a": "Haemophilus is a Gram-negative coccobacillus.",
+    "c": "S. aureus forms clusters.",
+    "d": "Moraxella is a Gram-negative diplococcus."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [
+    "streptococcus-pneumoniae"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-curved",
+   "stem": "Which organism is a Gram-negative curved rod?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Vibrio cholerae"
+    },
+    {
+     "id": "b",
+     "text": "Listeria monocytogenes"
+    },
+    {
+     "id": "c",
+     "text": "Klebsiella pneumoniae"
+    },
+    {
+     "id": "d",
+     "text": "Bacteroides fragilis"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Vibrio, Campylobacter and Helicobacter are curved or spiral Gram-negative rods.",
+   "why_not": {
+    "b": "Listeria is Gram-positive.",
+    "c": "Klebsiella is a straight Gram-negative rod.",
+    "d": "Bacteroides is a pleomorphic Gram-negative anaerobic rod."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [
+    "vibrio-cholerae"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-chains",
+   "stem": "Gram-positive cocci in chains from a necrotising skin infection are most likely:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Streptococcus pyogenes"
+    },
+    {
+     "id": "b",
+     "text": "Corynebacterium"
+    },
+    {
+     "id": "c",
+     "text": "Staphylococcus epidermidis"
+    },
+    {
+     "id": "d",
+     "text": "Enterococcus faecium"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Group A streptococcus causes necrotising fasciitis and grows in chains.",
+   "why_not": {
+    "b": "Corynebacterium are bacilli.",
+    "c": "Coagulase-negative staphylococci form clusters and rarely cause necrotising infection.",
+    "d": "Enterococci are not a usual cause of necrotising fasciitis."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [
+    "streptococcus-pyogenes"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q6-cephalosporin-listeria",
+   "stem": "Which statement about Listeria and cephalosporins is correct?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Listeria is intrinsically resistant to all cephalosporins"
+    },
+    {
+     "id": "b",
+     "text": "Ceftriaxone is the drug of choice"
+    },
+    {
+     "id": "c",
+     "text": "Resistance is acquired and rare"
+    },
+    {
+     "id": "d",
+     "text": "Only first-generation cephalosporins are inactive"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Listeria is intrinsically resistant to cephalosporins, which is why ampicillin is added.",
+   "why_not": {
+    "b": "Ceftriaxone does not treat Listeria.",
+    "c": "It is intrinsic, not acquired.",
+    "d": "All generations are inactive."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [
+    "listeria-monocytogenes"
+   ],
+   "source": "eucast-expected",
+   "reviewed": false
+  }
+ ]
+}

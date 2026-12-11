@@ -2,6 +2,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import * as C from './content';
+import { MECHANISMS } from './schema';
+import { parseSorter } from './sorter';
 
 export function validateContent(): { problems: string[]; summary: Record<string, number> } {
   const problems: string[] = [];
@@ -67,6 +69,46 @@ export function validateContent(): { problems: string[]; summary: Record<string,
   let missing = 0;
   for (const d of drugs) for (const o of orgs) if (!have.has(`${d.id}|${o.id}`)) { if (missing++ < 10) problems.push(`coverage: no cell for ${d.id} × ${o.id}`); }
   if (missing > 10) problems.push(`coverage: ${missing - 10} more missing cells (run npm run seed:matrix)`);
+  // Interactive pieces inside lesson MDX: unknown ids would otherwise be dropped silently on the page.
+  const KNOWN_EMBEDS = new Set(['RevealCard', 'RevealGrid', 'WardNote', 'IndiaNote', 'SourceLine', 'Sorter', 'BedsideChecklist', 'GramSteps', 'MiniSpectrum', 'Mechanism']);
+  const drugIdSet = new Set(drugs.map((d) => d.id));
+  const orgIdSet = new Set(orgs.map((o) => o.id));
+  const sourceIdSet = new Set(sources.map((s) => s.id));
+  const attr = (tag: string, name: string) => tag.match(new RegExp(`${name}="([^"]*)"`))?.[1];
+  const list = (v?: string) => (v ?? '').split(',').map((x) => x.trim()).filter(Boolean);
+  function checkLessonEmbeds(where: string, mdx: string) {
+    const body = mdx.replace(/^---[\s\S]*?---/, '');
+    for (const m of body.matchAll(/<([A-Z][A-Za-z]*)\b([^>]*)>/g)) {
+      const [, name, tag] = m;
+      if (!KNOWN_EMBEDS.has(name)) { problems.push(`${where}: unknown lesson component <${name}>`); continue; }
+      if (name === 'MiniSpectrum') {
+        const ds = list(attr(tag, 'drugs')); const os = list(attr(tag, 'orgs'));
+        if (!ds.length || !os.length) problems.push(`${where}: <MiniSpectrum> needs both drugs and orgs`);
+        ds.forEach((d) => { if (!drugIdSet.has(d)) problems.push(`${where}: <MiniSpectrum> unknown drug "${d}"`); });
+        os.forEach((o) => { if (!orgIdSet.has(o)) problems.push(`${where}: <MiniSpectrum> unknown organism "${o}"`); });
+      }
+      if (name === 'Mechanism') {
+        const t = attr(tag, 'target');
+        if (!t || !(MECHANISMS as readonly string[]).includes(t)) problems.push(`${where}: <Mechanism> unknown target "${t}"`);
+      }
+      if (name === 'Sorter') {
+        const b = attr(tag, 'bins'); const it = attr(tag, 'items');
+        if (!b || !it) { problems.push(`${where}: <Sorter> needs bins and items`); continue; }
+        const parsed = parseSorter(b, it);
+        if (parsed.bins.length < 2) problems.push(`${where}: <Sorter> needs at least 2 bins`);
+        parsed.items.forEach((x) => { if (!x.label || !Number.isInteger(x.bin) || x.bin < 0 || x.bin >= parsed.bins.length) problems.push(`${where}: <Sorter> item "${x.label}" has a bad bin number`); });
+      }
+      if (name === 'BedsideChecklist') {
+        const c = attr(tag, 'current');
+        if (c && !(Number(c) >= 1 && Number(c) <= 8)) problems.push(`${where}: <BedsideChecklist> current must be 1–8`);
+      }
+      if (name === 'SourceLine') {
+        const ids = list(attr(tag, 'ids'));
+        if (!ids.length) problems.push(`${where}: <SourceLine> needs ids`);
+        ids.forEach((id) => { if (!sourceIdSet.has(id)) problems.push(`${where}: <SourceLine> unknown source "${id}"`); });
+      }
+    }
+  }
   for (const m of modules) {
     dupes(`module ${m.id} lessons`, m.lessons.map((l) => l.slug));
     for (const l of m.lessons) {
@@ -75,6 +117,15 @@ export function validateContent(): { problems: string[]; summary: Record<string,
       l.competencies.forEach((code) => { if (!compCodes.has(code)) problems.push(`${where}: competency "${code}" is not in content/competencies.json`); });
       const file = C.lessonFilePath(m.id, l.slug);
       if (l.status === 'written' && !fs.existsSync(file)) problems.push(`${where}: marked written but ${path.relative(C.ROOT, file)} is missing`);
+      if (fs.existsSync(file)) {
+        const mdx = fs.readFileSync(file, 'utf8');
+        checkLessonEmbeds(where, mdx);
+        if (l.status === 'written') {
+          if (!/<(Sorter|MiniSpectrum|Mechanism|GramSteps|RevealGrid|RevealCard|BedsideChecklist)\b/.test(mdx)) problems.push(`${where}: needs at least one interactive element`);
+          if (!/<WardNote\b/.test(mdx)) problems.push(`${where}: needs an Author's note from the ward`);
+          if (!l.quiz) problems.push(`${where}: written lessons need a quiz`);
+        }
+      }
     }
   }
   for (const p of paths) p.modules.forEach((id) => { if (!moduleIds.has(id)) problems.push(`path ${p.id}: unknown module "${id}"`); });

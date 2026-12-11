@@ -1,0 +1,222 @@
+{
+ "id": "quiz-bedside-l03",
+ "module": "bedside-decision",
+ "lesson": "l03-which-bugs-live-there",
+ "questions": [
+  {
+   "id": "q1-cap-bugs",
+   "stem": "Which organism is the commonest bacterial cause of community-acquired pneumonia?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Staphylococcus aureus"
+    },
+    {
+     "id": "b",
+     "text": "Streptococcus pneumoniae"
+    },
+    {
+     "id": "c",
+     "text": "Pseudomonas aeruginosa"
+    },
+    {
+     "id": "d",
+     "text": "Klebsiella pneumoniae"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Pneumococcus remains the leading bacterial cause of community-acquired pneumonia.",
+   "why_not": {
+    "a": "S. aureus pneumonia occurs mainly after influenza or in hospital.",
+    "c": "Pseudomonas causes pneumonia in hospital, after recent antibiotics or in structural lung disease, not usually in the community.",
+    "d": "Klebsiella causes some community pneumonia, especially in people with alcohol use or diabetes, but far less than pneumococcus."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [
+    "streptococcus-pneumoniae"
+   ],
+   "source": "ncdc-icmr-2025",
+   "reviewed": false
+  },
+  {
+   "id": "q2-hap-definition",
+   "stem": "A pneumonia is called hospital-acquired when it begins:",
+   "options": [
+    {
+     "id": "a",
+     "text": "48 hours or more after admission"
+    },
+    {
+     "id": "b",
+     "text": "Only in a ventilated patient"
+    },
+    {
+     "id": "c",
+     "text": "At any time in hospital"
+    },
+    {
+     "id": "d",
+     "text": "Only in the ICU"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Hospital-acquired pneumonia starts 48 hours or more after admission and was not incubating at admission. Ventilator-associated pneumonia is a subset.",
+   "why_not": {
+    "b": "That describes ventilator-associated pneumonia, a subset of HAP.",
+    "c": "Infections in the first 48 hours were usually acquired in the community.",
+    "d": "HAP can occur on any ward."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-uti-community",
+   "stem": "Which organism causes most community urinary tract infections?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Escherichia coli"
+    },
+    {
+     "id": "b",
+     "text": "Enterococcus faecalis"
+    },
+    {
+     "id": "c",
+     "text": "Pseudomonas aeruginosa"
+    },
+    {
+     "id": "d",
+     "text": "Proteus mirabilis"
+    }
+   ],
+   "answer": "a",
+   "explanation": "E. coli causes about three-quarters or more of community UTIs.",
+   "why_not": {
+    "b": "Enterococci cause more hospital and catheter-related UTI.",
+    "c": "Pseudomonas is a hospital and catheter organism.",
+    "d": "Proteus is a minority cause, linked to stones."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [
+    "escherichia-coli"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-meningitis-listeria",
+   "stem": "A 68-year-old presents with bacterial meningitis. Which organism must the empirical regimen cover in addition to pneumococcus and meningococcus?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Listeria monocytogenes"
+    },
+    {
+     "id": "b",
+     "text": "Staphylococcus aureus"
+    },
+    {
+     "id": "c",
+     "text": "Escherichia coli"
+    },
+    {
+     "id": "d",
+     "text": "Haemophilus influenzae"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Over about 50 years, and in pregnancy or immunosuppression, Listeria is added to the list. Cephalosporins do not cover it, so ampicillin is added.",
+   "why_not": {
+    "b": "S. aureus meningitis follows neurosurgery or bacteraemia, not community onset.",
+    "c": "E. coli is a neonatal meningitis organism.",
+    "d": "H. influenzae is now uncommon in adults and is covered by ceftriaxone anyway."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "ampicillin"
+   ],
+   "organisms": [
+    "listeria-monocytogenes"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-intra-abdominal",
+   "stem": "A perforated sigmoid diverticulum causes peritonitis. Which pair of organism groups must an empirical regimen cover?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Pseudomonas and MRSA"
+    },
+    {
+     "id": "b",
+     "text": "Gram-positive cocci and atypicals"
+    },
+    {
+     "id": "c",
+     "text": "Enterobacterales and anaerobes"
+    },
+    {
+     "id": "d",
+     "text": "Fungi and streptococci"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Colonic contents are dominated by anaerobes (Bacteroides) and Enterobacterales (E. coli).",
+   "why_not": {
+    "a": "These are hospital organisms; they are not routine targets in community peritonitis.",
+    "b": "Atypicals are respiratory organisms; streptococci are only part of the picture.",
+    "d": "Candida matters in recurrent or hospital peritonitis, not as standard first cover."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [
+    "bacteroides-fragilis",
+    "escherichia-coli"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q6-name-bugs",
+   "stem": "Why write down the two or three likely organisms before choosing a drug?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Because it replaces the need for cultures"
+    },
+    {
+     "id": "b",
+     "text": "Because it proves the infection is bacterial"
+    },
+    {
+     "id": "c",
+     "text": "Because naming the targets lets you choose the narrowest drug that covers them"
+    },
+    {
+     "id": "d",
+     "text": "Because the microbiology form asks for it"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Once the bugs are named, the drug can be matched to them instead of to fear of the unknown.",
+   "why_not": {
+    "a": "Cultures confirm or correct the prediction; they are still needed.",
+    "b": "A list of likely organisms is a prediction; it does not prove anything.",
+    "d": "The reason is clinical, not administrative."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

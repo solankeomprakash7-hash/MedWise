@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Stethoscope } from 'lucide-react';
+import { ExportButton } from '../learn/ExportButton';
 
 export function WardNote({ children }: { children: ReactNode }) {
   return (
@@ -20,12 +21,12 @@ export function IndiaNote({ children }: { children: ReactNode }) {
   );
 }
 
-export function TakeawaysCard({ items }: { items: string[] }) {
+export function TakeawaysCard({ items, title, kicker, slug }: { items: string[]; title?: string; kicker?: string; slug?: string }) {
   return (
     <section aria-labelledby="takeaways" className="my-10 bg-ink p-6 text-cream sm:p-8">
       <p className="label !text-[0.65rem] text-gold">MedWise · Key takeaways</p>
       <h2 id="takeaways" className="sr-only">Key takeaways</h2>
-      <ol className="mt-4 space-y-3">
+      <ol className="list-none p-0 mt-4 space-y-3">
         {items.map((t, i) => (
           <li key={t} className="flex gap-3 text-[1.1rem] leading-snug">
             <span className="font-mono text-sm text-gold tabular-nums">{i + 1}</span>
@@ -33,7 +34,7 @@ export function TakeawaysCard({ items }: { items: string[] }) {
           </li>
         ))}
       </ol>
-      <p className="label mt-6 !text-[0.6rem] text-cream/60">Export for Instagram arrives in Phase 5</p>
+      {title && <ExportButton content={{ kicker: kicker ?? 'Key takeaways', title, items }} filename={`medwise-${slug ?? 'takeaways'}`} />}
     </section>
   );
 }

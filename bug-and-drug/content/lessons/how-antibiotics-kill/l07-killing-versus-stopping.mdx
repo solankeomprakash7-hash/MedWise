@@ -1,0 +1,50 @@
+---
+title: Killing versus stopping
+hook: "A junior refuses to use linezolid for an MRSA skin infection because it is \"only bacteriostatic\", and wants to stay on vancomycin, which is \"cidal\". Is that a good reason?"
+minutes: 8
+competencies: ["PH1.42"]
+takeaways:
+  - "Bactericidal drugs kill in the test tube; bacteriostatic drugs stop growth and leave the killing to the immune system."
+  - "For most infections in people with a working immune system, the distinction does not change outcomes."
+  - "It matters in endocarditis, meningitis and neutropenia, where host defences cannot clear the bacteria; use bactericidal drugs there."
+  - "How the drug kills matters more for dosing: time-dependent drugs need time above the MIC; concentration-dependent drugs need a high peak."
+---
+
+## Two words with fuzzy edges
+
+In the laboratory, a drug is called **bactericidal** if it kills 99.9% of an inoculum in 24 hours, and **bacteriostatic** if it only stops growth. The labels are less fixed than they sound. The same drug can kill one species and only inhibit another (linezolid kills streptococci but is mostly static against staphylococci), and at higher concentrations some "static" drugs kill.
+
+<RevealGrid>
+  <RevealCard front="Usually bactericidal" back="β-lactams, glycopeptides (slowly), aminoglycosides, fluoroquinolones, daptomycin, polymyxins, metronidazole, co-trimoxazole (as a combination)." />
+  <RevealCard front="Usually bacteriostatic" back="Tetracyclines, macrolides, clindamycin, linezolid (against staphylococci and enterococci), chloramphenicol (except against meningitis pathogens)." />
+</RevealGrid>
+
+## Does it matter?
+
+In randomised trials of common infections (pneumonia, skin and soft tissue, intra-abdominal), bacteriostatic and bactericidal drugs give similar cure rates. Linezolid, for example, matches or beats vancomycin in MRSA skin infection. The junior's reason in the hook is not a good one.
+
+It **does** matter where host defences cannot help:
+
+- **Endocarditis:** bacteria in a vegetation are shielded from white cells.
+- **Meningitis:** the CSF has few white cells and little complement.
+- **Severe neutropenia:** there are no neutrophils to finish the job.
+
+In these settings, choose bactericidal drugs.
+
+## The more useful distinction: how the drug kills
+
+| Killing pattern | Drugs | What it means for dosing |
+|---|---|---|
+| Time-dependent | β-lactams | Keep levels above the MIC for most of the dosing interval: frequent doses or extended infusions |
+| Concentration-dependent | Aminoglycosides, fluoroquinolones, daptomycin, metronidazole | Give a high peak: one large daily dose for aminoglycosides |
+| Exposure (AUC)-dependent | Vancomycin, linezolid, tetracyclines | Total daily exposure matters: vancomycin is dosed to an AUC target |
+
+This links directly to Module 9, Dosing Smart.
+
+<Sorter prompt="Time or peak?" bins="Time above MIC | High peak" items="Meropenem = 0 :: A β-lactam: extended infusions keep levels above the MIC. ; Gentamicin = 1 :: Once-daily dosing gives a high peak and a long post-antibiotic effect. ; Piperacillin-tazobactam = 0 :: A β-lactam: dose every 6 hours or by extended infusion. ; Levofloxacin = 1 :: Concentration-dependent: once-daily, high-dose. ; Amikacin = 1 :: An aminoglycoside. ; Ceftriaxone = 0 :: A β-lactam, but its long half-life keeps levels up with once-daily dosing." />
+
+<WardNote>
+I almost never choose between two drugs because one is "cidal". I choose by spectrum, the site, toxicity and the route. I only make it the deciding factor in endocarditis, meningitis and neutropenic sepsis.
+</WardNote>
+
+<SourceLine ids="harrison-22, sanford" />

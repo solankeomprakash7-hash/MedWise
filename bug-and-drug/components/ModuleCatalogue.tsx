@@ -5,9 +5,10 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import type { Level } from '@/lib/schema';
 import { ModuleIcon } from './ModuleIcon';
+import { ModuleBar } from './learn/ProgressBits';
 import { Badge, LevelBadge, cx } from './ui';
 
-export type CatalogueCard = { id: string; number: number; title: string; summary: string; level: Level; icon: string; lessons: number; minutes: number; free: number };
+export type CatalogueCard = { id: string; number: number; title: string; summary: string; level: Level; icon: string; lessons: number; minutes: number; free: number; slugs: string[] };
 const FILTERS = ['All', 'Foundation', 'Core', 'Advanced'] as const;
 
 export function ModuleCatalogue({ cards }: { cards: CatalogueCard[] }) {
@@ -56,8 +57,7 @@ export function ModuleCatalogue({ cards }: { cards: CatalogueCard[] }) {
                     <Badge tone="gold">{c.free} free</Badge>
                     <span className="label !text-[0.62rem] text-muted">{c.lessons} lessons · {c.minutes} min</span>
                   </div>
-                  {/* Progress bar: fills for signed-in learners from Phase 8 */}
-                  <div className="mt-4 h-[3px] w-full bg-rule" aria-hidden><div className="h-full w-0 bg-red" /></div>
+                  <div className="mt-4"><ModuleBar moduleId={c.id} slugs={c.slugs} /></div>
                   <span className="label mt-3 inline-flex items-center gap-1 !text-[0.65rem] text-ink group-hover:text-red">
                     Open module <ArrowRight className="size-3.5" />
                   </span>

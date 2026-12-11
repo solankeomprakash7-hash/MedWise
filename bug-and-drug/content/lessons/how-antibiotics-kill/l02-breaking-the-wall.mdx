@@ -1,0 +1,46 @@
+---
+title: Breaking the wall
+hook: "A patient with MSSA bacteraemia is on vancomycin because \"it covers everything Gram-positive\". The microbiologist suggests switching to cefazolin. The resident asks why a narrower drug would be better."
+minutes: 12
+competencies: ["PH1.42"]
+takeaways:
+  - "β-lactams bind penicillin-binding proteins (PBPs) and stop the cross-linking of peptidoglycan; the weakened cell bursts."
+  - "Glycopeptides bind the D-Ala-D-Ala end of the wall's building blocks instead; they are slower, larger, and do not cross the Gram-negative outer membrane."
+  - "β-lactams kill best when levels stay above the MIC for long enough: time-dependent killing, hence frequent doses and extended infusions."
+  - "Bacteria escape by β-lactamases, altered PBPs (MRSA, penicillin-resistant pneumococci) and closed porins; VRE changes D-Ala-D-Ala to D-Ala-D-Lac."
+---
+
+## The target
+
+The bacterial cell wall is a mesh of **peptidoglycan**: sugar chains cross-linked by short peptides. Bacteria keep remodelling it as they grow, using enzymes called **penicillin-binding proteins (PBPs)**. Block the cross-linking while the cell grows, and the wall fails under the pressure inside the cell.
+
+<Mechanism target="cell_wall" />
+
+## β-lactams
+
+Penicillins, cephalosporins, carbapenems and monobactams all share the **β-lactam ring**, which mimics the end of the peptide chain and binds PBPs irreversibly.
+
+- They are **bactericidal**, but only against growing bacteria.
+- Their killing is **time-dependent**: what matters is how long the drug level stays above the MIC (minimum inhibitory concentration), not how high it peaks. That is why ceftriaxone is given once a day thanks to its long half-life, while benzylpenicillin needs dosing every 4 hours, and why piperacillin-tazobactam and meropenem are often given as extended infusions in the critically ill.
+- They are among the **safest** antibiotics: allergy is the main problem.
+
+## Glycopeptides
+
+Vancomycin and teicoplanin do not bind PBPs. They wrap around the **D-alanyl-D-alanine** end of the wall's building blocks, so the blocks cannot be added. They are large molecules that cannot pass the outer membrane of Gram-negatives, so they treat **Gram-positives only**. They kill more slowly than β-lactams, which is why MSSA does better on cefazolin or cloxacillin.
+
+## How bacteria fight back
+
+<RevealGrid>
+  <RevealCard front="β-lactamases" back="Enzymes that break the β-lactam ring: penicillinase in S. aureus, ESBLs and AmpC in Enterobacterales, carbapenemases in CRE. Inhibitors (clavulanate, tazobactam, avibactam) protect the partner drug from some of them." />
+  <RevealCard front="Altered PBPs" back="MRSA makes PBP2a, which β-lactams barely bind (ceftaroline and ceftobiprole are exceptions). Penicillin-resistant pneumococci have altered PBPs too." />
+  <RevealCard front="Closed porins and pumps" back="Gram-negatives can reduce the porin channels that let drugs in, or pump them out, often adding to a β-lactamase." />
+  <RevealCard front="A changed target for vancomycin" back="VRE swaps D-Ala-D-Ala for D-Ala-D-Lac. Vancomycin binds about a thousand times less well." />
+</RevealGrid>
+
+<MiniSpectrum drugs="cloxacillin, cefazolin, vancomycin, ceftaroline, linezolid" orgs="mssa, mrsa, streptococcus-pyogenes, enterococcus-faecalis, vre" />
+
+<WardNote>
+"Vancomycin covers MSSA" is true on the matrix and misleading at the bedside. In trials and cohorts, MSSA bacteraemia treated with vancomycin does worse than with cloxacillin or cefazolin. When the report says MSSA, switch the same day.
+</WardNote>
+
+<SourceLine ids="harrison-22, sanford, eucast-expected" />

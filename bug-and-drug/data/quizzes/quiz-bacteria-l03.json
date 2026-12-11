@@ -1,0 +1,220 @@
+{
+ "id": "quiz-bacteria-l03",
+ "module": "bacteria-you-must-know",
+ "lesson": "l03-oxygen-and-where-bugs-live",
+ "questions": [
+  {
+   "id": "q1-anaerobe-clues",
+   "stem": "Which finding most strongly suggests anaerobic infection?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Foul-smelling pus with gas in the tissue"
+    },
+    {
+     "id": "b",
+     "text": "A positive urine dipstick"
+    },
+    {
+     "id": "c",
+     "text": "A clear, odourless discharge"
+    },
+    {
+     "id": "d",
+     "text": "A raised white count"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Foul smell, gas and necrosis are the classic clues to anaerobes.",
+   "why_not": {
+    "b": "Not related to anaerobes.",
+    "c": "Clear, odourless discharge does not point to anaerobes.",
+    "d": "Non-specific."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-facultative",
+   "stem": "Which organism is a facultative anaerobe?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Clostridium perfringens"
+    },
+    {
+     "id": "b",
+     "text": "Escherichia coli"
+    },
+    {
+     "id": "c",
+     "text": "Bacteroides fragilis"
+    },
+    {
+     "id": "d",
+     "text": "Pseudomonas aeruginosa"
+    }
+   ],
+   "answer": "b",
+   "explanation": "E. coli grows with or without oxygen.",
+   "why_not": {
+    "a": "Clostridium is an obligate anaerobe.",
+    "c": "Bacteroides is an obligate anaerobe.",
+    "d": "Pseudomonas is an obligate aerobe."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [
+    "escherichia-coli"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-ceftriaxone-bfrag",
+   "stem": "Why is metronidazole added to ceftriaxone for perforated appendicitis?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ceftriaxone does not cover E. coli"
+    },
+    {
+     "id": "b",
+     "text": "Metronidazole covers Pseudomonas"
+    },
+    {
+     "id": "c",
+     "text": "Ceftriaxone does not reliably cover Bacteroides fragilis"
+    },
+    {
+     "id": "d",
+     "text": "Metronidazole prevents C. difficile"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Ceftriaxone covers the Enterobacterales; metronidazole adds the anaerobes.",
+   "why_not": {
+    "a": "Ceftriaxone covers susceptible E. coli well.",
+    "b": "Metronidazole has no activity against Pseudomonas.",
+    "d": "Metronidazole does not prevent C. difficile."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "ceftriaxone",
+    "metronidazole"
+   ],
+   "organisms": [
+    "bacteroides-fragilis"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-sterile",
+   "stem": "Which site is normally sterile?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Cerebrospinal fluid"
+    },
+    {
+     "id": "b",
+     "text": "Vagina"
+    },
+    {
+     "id": "c",
+     "text": "Mouth"
+    },
+    {
+     "id": "d",
+     "text": "Colon"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Any organism from properly collected CSF is significant until proven otherwise.",
+   "why_not": {
+    "b": "The vagina has a resident flora.",
+    "c": "The mouth has a rich flora.",
+    "d": "The colon has the densest flora in the body."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-anaerobe-sample",
+   "stem": "What is the best sample for anaerobic culture from an abscess?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A urine sample"
+    },
+    {
+     "id": "b",
+     "text": "A dry swab of the skin over it"
+    },
+    {
+     "id": "c",
+     "text": "Pus aspirated into a syringe and sent quickly"
+    },
+    {
+     "id": "d",
+     "text": "A sample taken after 3 days of metronidazole"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Anaerobes die on exposure to air. Aspirated pus, sent fast, gives the best yield.",
+   "why_not": {
+    "a": "Unrelated to an abscess.",
+    "b": "A surface swab grows skin flora and dries the anaerobes.",
+    "d": "Prior treatment lowers the yield."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q6-aminoglycoside-anaerobe",
+   "stem": "Why do aminoglycosides not work against anaerobes?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Aminoglycoside uptake needs oxygen-dependent transport"
+    },
+    {
+     "id": "b",
+     "text": "Anaerobes lack ribosomes"
+    },
+    {
+     "id": "c",
+     "text": "Aminoglycosides do not reach the abdomen"
+    },
+    {
+     "id": "d",
+     "text": "Anaerobes all make aminoglycoside enzymes"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Entry of aminoglycosides into bacteria needs oxygen-driven transport, which anaerobes lack.",
+   "why_not": {
+    "b": "All bacteria have ribosomes.",
+    "c": "Penetration is not the reason.",
+    "d": "The reason is intrinsic uptake, not enzymes."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "gentamicin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

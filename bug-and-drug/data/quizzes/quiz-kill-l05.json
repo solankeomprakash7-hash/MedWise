@@ -1,0 +1,223 @@
+{
+ "id": "quiz-kill-l05",
+ "module": "how-antibiotics-kill",
+ "lesson": "l05-starving-the-folate-pathway",
+ "questions": [
+  {
+   "id": "q1-ctx-mech",
+   "stem": "How does co-trimoxazole block folate synthesis?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Sulfamethoxazole blocks dihydropteroate synthase; trimethoprim blocks dihydrofolate reductase"
+    },
+    {
+     "id": "b",
+     "text": "It blocks folate uptake from food"
+    },
+    {
+     "id": "c",
+     "text": "Both block the same enzyme"
+    },
+    {
+     "id": "d",
+     "text": "It destroys folate in the gut"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Two steps of one pathway are blocked in sequence.",
+   "why_not": {
+    "b": "Bacteria make their own folate.",
+    "c": "They act at different steps.",
+    "d": "Not the mechanism."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "co-trimoxazole"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-ctx-humans",
+   "stem": "Why do humans tolerate sulfonamides?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Human cells have walls"
+    },
+    {
+     "id": "b",
+     "text": "Humans lack ribosomes"
+    },
+    {
+     "id": "c",
+     "text": "Humans take folate from food and do not make it"
+    },
+    {
+     "id": "d",
+     "text": "Sulfonamides are not absorbed"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Bacteria must make their own folate; humans absorb it.",
+   "why_not": {
+    "a": "Human cells have no wall.",
+    "b": "Humans have ribosomes.",
+    "d": "They are well absorbed."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-ctx-k",
+   "stem": "Which laboratory effect of trimethoprim should you watch for?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Raised amylase"
+    },
+    {
+     "id": "b",
+     "text": "Low calcium"
+    },
+    {
+     "id": "c",
+     "text": "Hyperkalaemia and a rise in creatinine"
+    },
+    {
+     "id": "d",
+     "text": "Hypoglycaemia only"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Trimethoprim blocks the ENaC channel (like amiloride) and tubular creatinine secretion.",
+   "why_not": {
+    "a": "Not typical.",
+    "b": "Not typical.",
+    "d": "Hypoglycaemia can occur but potassium is the key one."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "co-trimoxazole"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-ctx-uses",
+   "stem": "For which organism is co-trimoxazole a drug of choice?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Stenotrophomonas maltophilia"
+    },
+    {
+     "id": "b",
+     "text": "Bacteroides fragilis"
+    },
+    {
+     "id": "c",
+     "text": "Enterococcus faecalis"
+    },
+    {
+     "id": "d",
+     "text": "Pseudomonas aeruginosa"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Co-trimoxazole is first-line for Stenotrophomonas and Pneumocystis.",
+   "why_not": {
+    "b": "Not reliable.",
+    "c": "Not reliable in vivo for enterococci.",
+    "d": "Intrinsically resistant."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "co-trimoxazole"
+   ],
+   "organisms": [
+    "stenotrophomonas-maltophilia"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-ctx-pregnancy",
+   "stem": "When is co-trimoxazole usually avoided in pregnancy?",
+   "options": [
+    {
+     "id": "a",
+     "text": "First trimester and near term"
+    },
+    {
+     "id": "b",
+     "text": "Never"
+    },
+    {
+     "id": "c",
+     "text": "Second trimester only"
+    },
+    {
+     "id": "d",
+     "text": "Only when breastfeeding"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Folate antagonism early on and kernicterus risk near term.",
+   "why_not": {
+    "b": "It does carry risks.",
+    "c": "Both ends of pregnancy matter.",
+    "d": "Not the main concern."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "co-trimoxazole"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q6-ctx-skin",
+   "stem": "Which serious reaction is linked to sulfonamides?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Red man syndrome"
+    },
+    {
+     "id": "b",
+     "text": "Tendinopathy"
+    },
+    {
+     "id": "c",
+     "text": "Disulfiram reaction"
+    },
+    {
+     "id": "d",
+     "text": "Stevens–Johnson syndrome"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Stop the drug at the first sign of mucosal involvement or blistering.",
+   "why_not": {
+    "a": "That is vancomycin.",
+    "b": "That is a fluoroquinolone.",
+    "c": "That is metronidazole with alcohol."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "co-trimoxazole"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

@@ -20,56 +20,77 @@
       "title": "Targets, not names",
       "subtitle": "A map of the five main targets",
       "minutes": 10,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [
+        "PH1.42"
+      ],
+      "quiz": "quiz-kill-l01"
     },
     {
       "slug": "l02-breaking-the-wall",
       "title": "Breaking the wall",
       "subtitle": "β-lactams and glycopeptides",
       "minutes": 12,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [
+        "PH1.42"
+      ],
+      "quiz": "quiz-kill-l02"
     },
     {
       "slug": "l03-jamming-the-ribosome",
       "title": "Jamming the ribosome",
       "subtitle": "30S and 50S inhibitors",
       "minutes": 12,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [
+        "PH1.42"
+      ],
+      "quiz": "quiz-kill-l03"
     },
     {
       "slug": "l04-cutting-the-dna",
       "title": "Cutting the DNA",
       "subtitle": "Quinolones, metronidazole and nitrofurantoin",
       "minutes": 10,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [
+        "PH1.42"
+      ],
+      "quiz": "quiz-kill-l04"
     },
     {
       "slug": "l05-starving-the-folate-pathway",
       "title": "Starving the folate pathway",
       "subtitle": "Co-trimoxazole",
       "minutes": 8,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [
+        "PH1.42"
+      ],
+      "quiz": "quiz-kill-l05"
     },
     {
       "slug": "l06-attacking-the-membrane",
       "title": "Attacking the membrane",
       "subtitle": "Polymyxins and daptomycin",
       "minutes": 8,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [
+        "PH1.42"
+      ],
+      "quiz": "quiz-kill-l06"
     },
     {
       "slug": "l07-killing-versus-stopping",
       "title": "Killing versus stopping",
       "subtitle": "Bactericidal, bacteriostatic and what matters at the bedside",
       "minutes": 8,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [
+        "PH1.42"
+      ],
+      "quiz": "quiz-kill-l07"
     }
   ]
 }

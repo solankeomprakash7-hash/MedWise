@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { ModuleCatalogue } from '@/components/ModuleCatalogue';
+import { ContinueCard } from '@/components/learn/ProgressBits';
 import { Container, Kicker, StatTile } from '@/components/ui';
 import { loadModules, loadSettings, loadTools } from '@/lib/content';
 import { catalogueStats, moduleMinutes } from '@/lib/stats';
@@ -12,7 +13,7 @@ export default function LearnPage() {
   const stats = catalogueStats(modules, loadTools().length);
   const cards = modules.map((m) => ({
     id: m.id, number: m.number, title: m.title, summary: m.summary, level: m.level, icon: m.icon,
-    lessons: m.lessons.length, minutes: moduleMinutes(m), free: Math.min(settings.freeLessonsPerModule, m.lessons.length),
+    lessons: m.lessons.length, minutes: moduleMinutes(m), free: Math.min(settings.freeLessonsPerModule, m.lessons.length), slugs: m.lessons.map((l) => l.slug),
   }));
   return (
     <Container className="py-10 sm:py-14">
@@ -26,6 +27,8 @@ export default function LearnPage() {
         <StatTile value={stats.hours} label="Hours" />
         <StatTile value={stats.tools} label="Interactive tools" />
       </div>
+
+      <ContinueCard titles={Object.fromEntries(modules.map((m) => [m.id, m.title]))} />
 
       <div className="mt-10 border border-gold bg-gold-wash/50 px-5 py-4">
         <p className="text-[1.05rem]">

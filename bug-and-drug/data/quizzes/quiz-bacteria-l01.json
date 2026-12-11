@@ -1,0 +1,220 @@
+{
+ "id": "quiz-bacteria-l01",
+ "module": "bacteria-you-must-know",
+ "lesson": "l01-the-gram-stain-in-one-sitting",
+ "questions": [
+  {
+   "id": "q1-decolouriser",
+   "stem": "Which step of the Gram stain decides whether a bacterium ends up Gram-positive or Gram-negative?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Iodine"
+    },
+    {
+     "id": "b",
+     "text": "Decolouriser (alcohol or acetone)"
+    },
+    {
+     "id": "c",
+     "text": "Safranin"
+    },
+    {
+     "id": "d",
+     "text": "Crystal violet"
+    }
+   ],
+   "answer": "b",
+   "explanation": "The decolouriser washes the dye complex out of Gram-negatives, with their thin wall and outer membrane, but not out of the thick wall of Gram-positives.",
+   "why_not": {
+    "a": "Iodine fixes the dye in every cell.",
+    "c": "Safranin only shows the cells that were decolourised.",
+    "d": "Crystal violet stains every cell purple."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-vanco-gn",
+   "stem": "Why does vancomycin not treat Gram-negative bacteria?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The large vancomycin molecule cannot cross the outer membrane"
+    },
+    {
+     "id": "b",
+     "text": "Gram-negatives lack peptidoglycan"
+    },
+    {
+     "id": "c",
+     "text": "Gram-negatives all make vancomycinase"
+    },
+    {
+     "id": "d",
+     "text": "Vancomycin only works in acid conditions"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Gram-negatives do have peptidoglycan, but vancomycin cannot pass the outer membrane to reach it.",
+   "why_not": {
+    "b": "They have a thin peptidoglycan layer.",
+    "c": "There is no such enzyme; the barrier is the outer membrane.",
+    "d": "Not a reason."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "vancomycin"
+   ],
+   "organisms": [],
+   "source": "eucast-expected",
+   "reviewed": false
+  },
+  {
+   "id": "q3-gpc-clusters",
+   "stem": "A blood culture shows Gram-positive cocci in clusters. Which organism is most likely?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Staphylococcus"
+    },
+    {
+     "id": "b",
+     "text": "Enterococcus"
+    },
+    {
+     "id": "c",
+     "text": "Streptococcus pyogenes"
+    },
+    {
+     "id": "d",
+     "text": "Neisseria meningitidis"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Clusters are the staphylococcal pattern: S. aureus or a coagulase-negative staphylococcus.",
+   "why_not": {
+    "b": "Enterococci form pairs and short chains.",
+    "c": "Streptococci form chains.",
+    "d": "Neisseria are Gram-negative diplococci."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [
+    "mssa",
+    "coagulase-negative-staphylococci"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-no-stain",
+   "stem": "Which organism will not be seen on a routine Gram stain?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Mycoplasma pneumoniae"
+    },
+    {
+     "id": "b",
+     "text": "Escherichia coli"
+    },
+    {
+     "id": "c",
+     "text": "Staphylococcus aureus"
+    },
+    {
+     "id": "d",
+     "text": "Pseudomonas aeruginosa"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Mycoplasma has no cell wall and does not Gram stain.",
+   "why_not": {
+    "b": "E. coli stains as a Gram-negative rod.",
+    "c": "S. aureus stains as Gram-positive cocci in clusters.",
+    "d": "Pseudomonas stains as a Gram-negative rod."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [
+    "mycoplasma-pneumoniae"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-colistin-gn",
+   "stem": "Which drug acts only on Gram-negatives because it targets the outer membrane?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Daptomycin"
+    },
+    {
+     "id": "b",
+     "text": "Vancomycin"
+    },
+    {
+     "id": "c",
+     "text": "Linezolid"
+    },
+    {
+     "id": "d",
+     "text": "Colistin"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Polymyxins bind lipid A of the Gram-negative outer membrane.",
+   "why_not": {
+    "a": "Daptomycin acts on the Gram-positive membrane.",
+    "b": "Vancomycin acts on Gram-positives only.",
+    "c": "Linezolid is a Gram-positive drug."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "colistin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q6-over-decolour",
+   "stem": "A smear from a patient on antibiotics shows \"Gram-variable\" cocci. What is the most likely explanation?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A new Gram-variable species"
+    },
+    {
+     "id": "b",
+     "text": "Contamination with Gram-negatives"
+    },
+    {
+     "id": "c",
+     "text": "A fungal infection"
+    },
+    {
+     "id": "d",
+     "text": "Gram-positive cells damaged by treatment or over-decolourised"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Antibiotic-damaged or old Gram-positive cells can lose dye and look variable. Culture will clarify.",
+   "why_not": {
+    "a": "Real Gram-variable organisms are uncommon and usually bacilli.",
+    "b": "Contamination would show a separate population, not variable cocci.",
+    "c": "Yeasts look different and stain Gram-positive."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

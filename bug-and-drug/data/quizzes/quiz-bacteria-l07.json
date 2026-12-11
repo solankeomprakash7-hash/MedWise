@@ -1,0 +1,228 @@
+{
+ "id": "quiz-bacteria-l07",
+ "module": "bacteria-you-must-know",
+ "lesson": "l07-anaerobes-atypicals-and-intracellular-bu",
+ "questions": [
+  {
+   "id": "q1-scrub",
+   "stem": "A farm worker has fever for a week, an eschar in the groin and no response to ceftriaxone. What is the best treatment?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Meropenem"
+    },
+    {
+     "id": "b",
+     "text": "Vancomycin"
+    },
+    {
+     "id": "c",
+     "text": "Doxycycline"
+    },
+    {
+     "id": "d",
+     "text": "Amikacin"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Scrub typhus responds to doxycycline (or azithromycin), usually within 48 hours.",
+   "why_not": {
+    "a": "β-lactams do not treat Orientia.",
+    "b": "Not active against Orientia.",
+    "d": "Not active against Orientia."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "doxycycline"
+   ],
+   "organisms": [
+    "orientia-tsutsugamushi"
+   ],
+   "source": "ncdc-icmr-2025",
+   "reviewed": false
+  },
+  {
+   "id": "q2-mycoplasma",
+   "stem": "Why do β-lactams not treat Mycoplasma pneumoniae?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It makes ESBLs"
+    },
+    {
+     "id": "b",
+     "text": "It has no cell wall"
+    },
+    {
+     "id": "c",
+     "text": "It is a virus"
+    },
+    {
+     "id": "d",
+     "text": "It lives in the gut"
+    }
+   ],
+   "answer": "b",
+   "explanation": "β-lactams act on peptidoglycan, which Mycoplasma lacks.",
+   "why_not": {
+    "a": "ESBLs are not the reason.",
+    "c": "It is a bacterium.",
+    "d": "It is a respiratory organism."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [
+    "mycoplasma-pneumoniae"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-legionella",
+   "stem": "Which feature is typical of Legionella pneumonia?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Gram-positive cocci in sputum"
+    },
+    {
+     "id": "b",
+     "text": "Hyponatraemia and diarrhoea"
+    },
+    {
+     "id": "c",
+     "text": "Rapid response to amoxicillin"
+    },
+    {
+     "id": "d",
+     "text": "A painless eschar"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Legionella often causes confusion, diarrhoea, hyponatraemia and deranged liver tests.",
+   "why_not": {
+    "a": "Legionella does not appear on a routine Gram stain.",
+    "c": "β-lactams do not treat Legionella.",
+    "d": "An eschar suggests scrub typhus."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [
+    "legionella-pneumophila"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-lepto",
+   "stem": "A patient has fever, myalgia, jaundice and kidney injury after wading through flood water. Which antibiotic is appropriate for severe disease?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Metronidazole"
+    },
+    {
+     "id": "b",
+     "text": "Vancomycin"
+    },
+    {
+     "id": "c",
+     "text": "Ceftriaxone or benzylpenicillin"
+    },
+    {
+     "id": "d",
+     "text": "Colistin"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Severe leptospirosis is treated with IV penicillin or ceftriaxone; doxycycline for milder disease.",
+   "why_not": {
+    "a": "Not active against Leptospira.",
+    "b": "Not active against Leptospira.",
+    "d": "Not active against Leptospira."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "ceftriaxone",
+    "benzylpenicillin"
+   ],
+   "organisms": [
+    "leptospira"
+   ],
+   "source": "ncdc-icmr-2025",
+   "reviewed": false
+  },
+  {
+   "id": "q5-anaerobe-drug",
+   "stem": "Which drug reliably covers Bacteroides fragilis?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ceftriaxone"
+    },
+    {
+     "id": "b",
+     "text": "Ciprofloxacin"
+    },
+    {
+     "id": "c",
+     "text": "Metronidazole"
+    },
+    {
+     "id": "d",
+     "text": "Gentamicin"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Metronidazole is consistently active against B. fragilis.",
+   "why_not": {
+    "a": "Ceftriaxone is unreliable against B. fragilis.",
+    "b": "Ciprofloxacin is not an anaerobic drug.",
+    "d": "Aminoglycosides do not work against anaerobes."
+   },
+   "level": "Foundation",
+   "drugs": [
+    "metronidazole"
+   ],
+   "organisms": [
+    "bacteroides-fragilis"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q6-no-response",
+   "stem": "A febrile patient has not improved after 4 days of a β-lactam, and cultures are negative. Which cause should you consider early in India?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Only ESBL organisms"
+    },
+    {
+     "id": "b",
+     "text": "That the β-lactam dose was too low, so double it"
+    },
+    {
+     "id": "c",
+     "text": "Only MRSA"
+    },
+    {
+     "id": "d",
+     "text": "An atypical, rickettsial or leptospiral infection, or a non-bacterial cause"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Failure of a β-lactam with negative cultures points to organisms β-lactams miss, or to a non-bacterial cause such as malaria or dengue.",
+   "why_not": {
+    "a": "ESBL is one possibility, but it does not explain negative cultures.",
+    "b": "Dose is rarely the reason.",
+    "c": "MRSA is one possibility, but not the only one."
+   },
+   "level": "Foundation",
+   "drugs": [],
+   "organisms": [],
+   "source": "ncdc-icmr-2025",
+   "reviewed": false
+  }
+ ]
+}
