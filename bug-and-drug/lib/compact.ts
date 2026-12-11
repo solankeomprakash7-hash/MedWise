@@ -43,14 +43,17 @@ export function drugBreadth(m: CompactMatrix): number[] {
   });
 }
 
-/** Drugs that cover an organism: preferred first, then active, each narrowest first. Then the conditional ratings. */
+/** Stewardship order: Access before Watch before Reserve, so a Reserve drug never tops a list just for being narrow. */
+const AWARE_RANK: Record<string, number> = { Access: 0, Watch: 1, 'Not classified': 2, Reserve: 3 };
+
+/** Drugs that cover an organism: preferred first, then active; within each, Access → Watch → Reserve, then narrowest first. Then the conditional ratings. */
 export function drugsForOrganism(m: CompactMatrix, oi: number, showDrafts: boolean) {
   const breadth = drugBreadth(m);
   const rank: Record<string, number> = { preferred: 0, active: 1, urinary_only: 2, combination_only: 3, variable: 4 };
   return m.drugs
     .map((d, di) => ({ di, drug: d, shown: shownAt(m, cellIndex(m, di, oi), showDrafts), breadth: breadth[di] }))
     .filter((x) => x.shown in rank)
-    .sort((a, b) => rank[a.shown] - rank[b.shown] || a.breadth - b.breadth || a.drug.name.localeCompare(b.drug.name));
+    .sort((a, b) => rank[a.shown] - rank[b.shown] || (AWARE_RANK[a.drug.aware] ?? 3) - (AWARE_RANK[b.drug.aware] ?? 3) || a.breadth - b.breadth || a.drug.name.localeCompare(b.drug.name));
 }
 
 /** Organisms a drug covers, by rating. */

@@ -4,7 +4,7 @@ import path from 'node:path';
 import { z } from 'zod';
 import {
   CaseSchema, ChallengeSchema, CompetencySchema, CoverageSchema, DrugClassSchema, DrugSchema, FlashcardSchema,
-  ModuleSchema, OrganismGroupSchema, OrganismSchema, PathSchema, QuizSchema, SettingsSchema, SourceSchema, ToolSchema,
+  ModuleSchema, OrganismGroupSchema, OrganismSchema, PathSchema, PearlSchema, QuizSchema, SettingsSchema, SourceSchema, ToolSchema,
   type Module, type Settings,
 } from './schema';
 
@@ -19,6 +19,7 @@ export const loadDrugClasses = () => z.array(DrugClassSchema).parse(read('data/d
 export const loadOrganismGroups = () => z.array(OrganismGroupSchema).parse(read('data/organism-groups.json')).sort((a, b) => a.order - b.order);
 export const loadDrugs = () => z.array(DrugSchema).parse(read('data/drugs.json'));
 export const loadOrganisms = () => z.array(OrganismSchema).parse(read('data/organisms.json'));
+export const loadPearls = () => z.array(PearlSchema).parse(read('data/redundancy-pearls.json'));
 export const loadCoverage = () => z.array(CoverageSchema).parse(read('data/coverage.json'));
 export const loadPaths = () => z.array(PathSchema).parse(read('content/paths.json'));
 export const loadTools = () => z.array(ToolSchema).parse(read('content/tools.json'));

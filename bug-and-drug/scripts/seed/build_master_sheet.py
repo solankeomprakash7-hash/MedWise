@@ -13,6 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 from organisms import ORGANISMS          # noqa: E402
 from drugs import DRUGS                  # noqa: E402
+from doses import DOSES
 from spectrum import SPECTRUM            # noqa: E402
 
 E, H = 'eucast-expected', 'harrison-22'
@@ -204,6 +205,9 @@ def main():
     d.update({'class': cls, 'aware': aware})
     if x.get('aware_note'): d['aware_note'] = x['aware_note']
     d.update(routes=routes, mechanism=mech, summary=summary)
+    if did in DOSES:
+      d['doses'] = [OrderedDict(setting=a, dose=b) for a, b in DOSES[did][1]]
+      d['dose_source'] = DOSES[did][0]
     if x.get('renal'): d['renal_adjustment'] = x['renal']
     d.update(toxicities=x.get('tox', []), interactions=x.get('inter', []), quirks=x.get('quirks', []), india_notes=x.get('india', []),
              sources=['harrison-22', 'sanford', 'who-aware-2023'], reviewed=False)

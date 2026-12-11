@@ -1,0 +1,158 @@
+[
+ {
+  "id": "piptaz-metro",
+  "drugs": [
+   "piperacillin-tazobactam",
+   "metronidazole"
+  ],
+  "verdict": "redundant",
+  "title": "Double anaerobic cover",
+  "note": "Piperacillin-tazobactam already covers Bacteroides and the other gut anaerobes. Adding metronidazole adds pills, cost and side effects, but no coverage. The exception is a separate reason for metronidazole, such as an amoebic liver abscess.",
+  "source": "sanford",
+  "reviewed": false
+ },
+ {
+  "id": "mero-metro",
+  "drugs": [
+   "meropenem",
+   "metronidazole"
+  ],
+  "verdict": "redundant",
+  "title": "Double anaerobic cover",
+  "note": "Carbapenems are among the most reliable anti-anaerobic drugs. Metronidazole on top adds nothing for intra-abdominal infection.",
+  "source": "sanford",
+  "reviewed": false
+ },
+ {
+  "id": "erta-metro",
+  "drugs": [
+   "ertapenem",
+   "metronidazole"
+  ],
+  "verdict": "redundant",
+  "title": "Double anaerobic cover",
+  "note": "Ertapenem covers gut anaerobes on its own. Metronidazole adds no coverage.",
+  "source": "sanford",
+  "reviewed": false
+ },
+ {
+  "id": "coamox-metro",
+  "drugs": [
+   "amoxicillin-clavulanate",
+   "metronidazole"
+  ],
+  "verdict": "redundant",
+  "title": "Double anaerobic cover",
+  "note": "Clavulanate restores amoxicillin's activity against β-lactamase-producing anaerobes such as Bacteroides. Metronidazole adds no coverage.",
+  "source": "sanford",
+  "reviewed": false
+ },
+ {
+  "id": "clinda-metro",
+  "drugs": [
+   "clindamycin",
+   "metronidazole"
+  ],
+  "verdict": "depends",
+  "title": "Two anaerobic drugs",
+  "note": "Both are used for anaerobes, but Bacteroides fragilis is often resistant to clindamycin, so metronidazole is the one to keep for gut anaerobes. Clindamycin earns its place only for another reason, such as toxin suppression in a necrotising infection.",
+  "source": "sanford",
+  "reviewed": false
+ },
+ {
+  "id": "piptaz-clinda",
+  "drugs": [
+   "piperacillin-tazobactam",
+   "clindamycin"
+  ],
+  "verdict": "depends",
+  "title": "Redundant for anaerobes, deliberate for toxins",
+  "note": "For anaerobes, clindamycin adds nothing. In necrotising fasciitis or streptococcal toxic shock it is added on purpose, because it switches off toxin production. Stop it once that reason has passed.",
+  "source": "harrison-22",
+  "reviewed": false
+ },
+ {
+  "id": "vanc-lzd",
+  "drugs": [
+   "vancomycin",
+   "linezolid"
+  ],
+  "verdict": "redundant",
+  "title": "Double MRSA cover",
+  "note": "When the target is MRSA, they cover the same ground. Together they add toxicity (kidney injury, marrow suppression), not benefit. Choose one.",
+  "source": "sanford",
+  "reviewed": false
+ },
+ {
+  "id": "piptaz-mero",
+  "drugs": [
+   "piperacillin-tazobactam",
+   "meropenem"
+  ],
+  "verdict": "redundant",
+  "title": "Two β-lactams",
+  "note": "Meropenem covers everything piperacillin-tazobactam covers, and more. When escalating, switch; do not add.",
+  "source": "sanford",
+  "reviewed": false
+ },
+ {
+  "id": "levo-azithro",
+  "drugs": [
+   "levofloxacin",
+   "azithromycin"
+  ],
+  "verdict": "redundant",
+  "title": "Double atypical cover in pneumonia",
+  "note": "For pneumonia, a respiratory fluoroquinolone already covers pneumococcus, Mycoplasma, Chlamydia and Legionella. Azithromycin adds nothing for the lungs, and both prolong the QT interval.",
+  "source": "sanford",
+  "reviewed": false
+ },
+ {
+  "id": "cro-azithro",
+  "drugs": [
+   "ceftriaxone",
+   "azithromycin"
+  ],
+  "verdict": "complementary",
+  "title": "Each drug earns its place",
+  "note": "In severe community-acquired pneumonia, ceftriaxone covers pneumococcus and Haemophilus, and azithromycin adds the atypicals, which no β-lactam covers. Stop azithromycin once Legionella is excluded, if the patient is improving.",
+  "source": "ncdc-icmr-2025",
+  "reviewed": false
+ },
+ {
+  "id": "vanc-piptaz",
+  "drugs": [
+   "vancomycin",
+   "piperacillin-tazobactam"
+  ],
+  "verdict": "complementary",
+  "title": "Complementary, but watch the kidneys",
+  "note": "Vancomycin covers MRSA, and piperacillin-tazobactam covers Gram-negatives and anaerobes. Each adds something. This pair causes more acute kidney injury than vancomycin with cefepime or meropenem, so review the need for vancomycin at 48 hours.",
+  "source": "sanford",
+  "reviewed": false
+ },
+ {
+  "id": "amp-gent",
+  "drugs": [
+   "ampicillin",
+   "gentamicin"
+  ],
+  "verdict": "synergy",
+  "title": "Synergy, not redundancy",
+  "note": "Gentamicin alone does not treat Enterococcus, but with ampicillin it kills enterococci in endocarditis. Its job is synergy, so the matrix rates it 'combination only'.",
+  "source": "harrison-22",
+  "reviewed": false
+ },
+ {
+  "id": "amp-cro",
+  "drugs": [
+   "ampicillin",
+   "ceftriaxone"
+  ],
+  "verdict": "synergy",
+  "title": "A dual β-lactam that works",
+  "note": "Ceftriaxone alone does not treat E. faecalis, yet ampicillin plus ceftriaxone is a standard regimen for E. faecalis endocarditis, with less kidney injury than ampicillin plus gentamicin.",
+  "source": "harrison-22",
+  "reviewed": false
+ }
+]

@@ -43,7 +43,9 @@ export const DrugSchema = z.object({
   routes: z.array(z.enum(['IV', 'IM', 'Oral', 'Inhaled', 'Topical'])).min(1),
   mechanism: z.enum(MECHANISMS),
   summary: z.string(),
-  dose_adult: z.string().optional(),
+  /** Usual adult doses with normal kidney function */
+  doses: z.array(z.object({ setting: z.string(), dose: z.string() })).default([]),
+  dose_source: id.optional(),
   renal_adjustment: z.string().optional(),
   toxicities: z.array(z.string()).default([]),
   interactions: z.array(z.string()).default([]),
@@ -52,6 +54,18 @@ export const DrugSchema = z.object({
   sources: z.array(id).min(1),
   reviewed: z.boolean(),
 });
+
+/** Teaching pearls for the Redundancy Detector: classic pairs and what the second drug adds. */
+export const PearlSchema = z.object({
+  id,
+  drugs: z.array(id).min(2).max(3),
+  verdict: z.enum(['redundant', 'complementary', 'synergy', 'depends']),
+  title: z.string(),
+  note: z.string(),
+  source: id,
+  reviewed: z.boolean(),
+});
+export type Pearl = z.infer<typeof PearlSchema>;
 
 export const OrganismGroupSchema = z.object({
   id,
@@ -252,3 +266,7 @@ export const SettingsSchema = z.object({
   _showDraftRatings_note: z.string().optional(),
 });
 export type Settings = z.infer<typeof SettingsSchema>;
+
+export type Drug = z.infer<typeof DrugSchema>;
+export type Organism = z.infer<typeof OrganismSchema>;
+export type Source = z.infer<typeof SourceSchema>;

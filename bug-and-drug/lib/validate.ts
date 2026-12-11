@@ -15,6 +15,7 @@ export function validateContent(): { problems: string[]; summary: Record<string,
   const drugs = attempt('data/drugs.json', C.loadDrugs) ?? [];
   const orgs = attempt('data/organisms.json', C.loadOrganisms) ?? [];
   const coverage = attempt('data/coverage.json', C.loadCoverage) ?? [];
+  const pearls = attempt('data/redundancy-pearls.json', C.loadPearls) ?? [];
   const modules = attempt('content/modules', C.loadAllModules) ?? [];
   const paths = attempt('content/paths.json', C.loadPaths) ?? [];
   const tools = attempt('content/tools.json', C.loadTools) ?? [];
@@ -58,6 +59,9 @@ export function validateContent(): { problems: string[]; summary: Record<string,
     const where = `coverage ${c.drug} × ${c.organism}`;
     drug(where, c.drug); org(where, c.organism); src(where, c.source);
   }
+  dupes('redundancy pearls', pearls.map((p) => p.id));
+  for (const p of pearls) { p.drugs.forEach((d) => drug(`pearl ${p.id}`, d)); src(`pearl ${p.id}`, p.source); }
+  for (const d of drugs) if (d.dose_source) src(`drug ${d.id} doses`, d.dose_source);
   // The matrix must be complete: exactly one cell for every drug × organism.
   const have = new Set(coverage.map((c) => `${c.drug}|${c.organism}`));
   let missing = 0;

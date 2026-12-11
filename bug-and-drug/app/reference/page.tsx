@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { SpectrumMatrix } from '@/components/SpectrumMatrix';
+import { ReferenceTabs } from '@/components/reference';
 import { Container, Kicker } from '@/components/ui';
-import { loadSettings } from '@/lib/content';
+import { loadPearls, loadSettings } from '@/lib/content';
 import { getCompactMatrix } from '@/lib/matrixData';
 
 export const metadata: Metadata = {
@@ -20,9 +21,10 @@ export default function ReferencePage() {
       <h1 className="mt-3 text-4xl sm:text-5xl">The Spectrum Matrix</h1>
       <p className="mt-3 max-w-2xl text-ink-soft">
         {m.drugs.length} antibiotics across the top, {m.orgs.length} organisms down the side. Tap any cell for the rating, the
-        reason, the India note and its source. Tap a drug or an organism name to see everything it covers.
+        reason, the India note and its source. Tap a drug or an organism name to see everything it covers, or switch on Compare to see where two drugs overlap.
       </p>
-      <p className="label mt-3 !text-[0.62rem] text-muted">
+      <div className="mt-5"><ReferenceTabs active="/reference" /></div>
+      <p className="label mt-4 !text-[0.62rem] text-muted">
         {cells.toLocaleString('en-IN')} cells · {reviewed.toLocaleString('en-IN')} reviewed by specialists
       </p>
       {showDraftRatings && reviewed < cells && (
@@ -32,7 +34,7 @@ export default function ReferencePage() {
         </p>
       )}
       <div className="mt-6">
-        <SpectrumMatrix m={m} showDrafts={showDraftRatings} />
+        <SpectrumMatrix m={m} showDrafts={showDraftRatings} pearls={loadPearls().map(({ id, drugs, verdict, title, note }) => ({ id, drugs, verdict, title, note }))} />
       </div>
     </Container>
   );

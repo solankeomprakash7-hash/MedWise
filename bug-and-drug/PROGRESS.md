@@ -7,9 +7,9 @@ Read this first in any new session. It records what is done, what is next, and e
 | Phase | What | Status |
 |---|---|---|
 | 1 | Foundation: setup, design system, navigation, landing shell, content structures with samples | Done |
-| 2 | Spectrum Matrix v1 (full drug and organism lists, coverage, REVIEW-SHEET.csv) | **Done, awaiting Dr. Solanke's check** |
-| 3 | Compare mode, Redundancy Detector, drug and organism pages | Next |
-| 4 | Reel Mode | |
+| 2 | Spectrum Matrix v1 (full drug and organism lists, coverage, REVIEW-SHEET.csv) | Done (checked by Dr. Solanke; cells still `reviewed: false` until the specialists return the sheet) |
+| 3 | Compare mode, Redundancy Detector, drug and organism pages | **Done, awaiting Dr. Solanke's check** |
+| 4 | Reel Mode | Next |
 | 5 | Learn engine; write Modules 0, 1, 2 in full | |
 | 6 | Remaining modules (3–4, 5–7, 8–10) | |
 | 7 | Practice: cases, quiz bank, flashcards, Daily Challenge, labs | |
@@ -42,6 +42,13 @@ Read this first in any new session. It records what is done, what is next, and e
 20. **The full matrix is sent to the browser in a packed form** (`lib/compact.ts`: one letter per cell, each repeated reason stored once). The page is about 66 KB compressed. Tapping a cell redraws only the highlight, not the 6,816-cell grid, so it stays smooth on budget phones.
 21. **Review workflow:** `npm run review:export` writes `REVIEW-SHEET.csv` (Excel-friendly, UTF-8 with BOM). Reviewers fill in APPROVE/CHANGE (see `REVIEWERS.md`). `npm run review:import -- <file.csv>` checks the file and reports problems (dry run), and `npm run review:import -- <file.csv> --write` saves it to `data/coverage.json`.
 
+22. **Compare mode** lives inside the matrix: tap Compare, then 2–3 drug names. The picked columns turn gold, the cells both drugs cover pulse red, and a tray at the bottom answers "What does the second drug add?" (`lib/redundancy.ts`). "Covers" counts only Preferred and Active. The tray starts folded on phones so the grid stays visible. Deep links: `/reference?compare=a,b`, `/reference?drug=x`, `/reference?organism=y`.
+23. **Redundancy pearls** (`data/redundancy-pearls.json`, 13 pairs, all `reviewed: false`) add the teaching verdict: redundant, complementary, synergy or "it depends". Each pearl was checked against the matrix so the tray never contradicts it (ampicillin-sulbactam + metronidazole was dropped because the matrix does not rate ampicillin-sulbactam as reliable for *B. fragilis*).
+24. **Drug pages** (`/reference/drugs/[id]`, 96 pages): class, AWaRe, routes, summary, the spectrum grouped by organism family, usual adult doses (new `doses` field from `scripts/seed/doses.py`, with a source), kidney adjustment, toxicities, interactions, quirks and traps, India notes, an animated mechanism sketch (`components/MechanismDiagram.tsx`), the pearls that involve the drug, same-class drugs and sources.
+25. **Organism pages** (`/reference/organisms/[id]`, 71 pages): Gram stain, shape, oxygen, related resistant forms, India resistance, habitat, infections, intrinsic resistance, drugs of choice, then every other drug that covers it.
+26. **Stewardship ordering:** drug lists for an organism run Preferred → Active → conditional; within each, **Access → Watch → Reserve, then narrowest first**. (Narrowest alone put polymyxin B at the top for ESBL *Klebsiella*.)
+27. **Doses are for learning,** with normal kidney function, and every page says to check the formulary, weight, kidney function and levels. They are part of the specialist review.
+
 ## Phase 2 numbers
 
 - 96 drugs × 71 organisms = **6,816 cells, all with a reason and a source; 6,816 unreviewed**
@@ -58,6 +65,7 @@ Read this first in any new session. It records what is done, what is next, and e
 - `data/drugs.json`, `data/organisms.json`, `data/coverage.json`, `data/sources.json`, `data/drug-classes.json`, `data/organism-groups.json`
 - `data/quizzes/*.json`, `data/cases/*.json`, `data/challenges.json`, `data/flashcards.json`
 - `scripts/seed/`: the master-sheet knowledge base (Python) · `REVIEW-SHEET.csv`, `REVIEWERS.md`: the review pack
+- `app/reference/drugs/`, `app/reference/organisms/`: index and detail pages · `lib/reference.ts`: their data · `lib/redundancy.ts`: the Redundancy Detector · `data/redundancy-pearls.json`: teaching pairs · `scripts/seed/doses.py`: adult doses
 - `components/SpectrumMatrix.tsx`: the full matrix · `lib/compact.ts`: packed matrix helpers · `lib/review.ts`: review CSV export/import
 - `tests/`: Vitest (`npm test`)
 

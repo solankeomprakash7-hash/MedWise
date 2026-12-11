@@ -2,13 +2,17 @@
 /* The full Spectrum Matrix: ~95 drugs × ~70 organisms.
    Built for budget phones: cells are plain elements with one shared click handler, and selection
    highlights are drawn with a generated stylesheet, so tapping a cell never re-renders the grid. */
-import { memo, useCallback, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Minus, Plus, RotateCw, Search, X } from 'lucide-react';
+import { ChevronDown, GitCompareArrows, Minus, Plus, RotateCw, Search, X } from 'lucide-react';
+import Link from 'next/link';
 import { RATING_META, type DisplayRating } from '@/lib/ratings';
 import { cellIndex, drugBreadth, drugsForOrganism, organismsForDrug, shownAt, visibleIndices, type CompactMatrix } from '@/lib/compact';
 import { CELL_CLASS, Legend, RatingSwatch } from './Legend';
+import { compareDrugs, findPearls } from '@/lib/redundancy';
 import { cx } from './ui';
+
+export type PearlLite = { id: string; drugs: string[]; verdict: 'redundant' | 'complementary' | 'synergy' | 'depends'; title: string; note: string };
 
 type Sel = { kind: 'cell'; di: number; oi: number } | { kind: 'drug'; di: number } | { kind: 'org'; oi: number } | null;
 const ZOOM = ['16px', '24px', '32px'];
@@ -35,16 +39,34 @@ const Row = memo(function Row({ m, oi, drugs, showDrafts }: { m: CompactMatrix; 
   );
 });
 
-export function SpectrumMatrix({ m, showDrafts }: { m: CompactMatrix; showDrafts: boolean }) {
+export function SpectrumMatrix({ m, showDrafts, pearls = [] }: { m: CompactMatrix; showDrafts: boolean; pearls?: PearlLite[] }) {
   const [query, setQuery] = useState('');
   const [cls, setCls] = useState('');
   const [accessOnly, setAccessOnly] = useState(false);
   const [zoom, setZoom] = useState(1);
   const [sel, setSel] = useState<Sel>(null);
+  const [compare, setCompare] = useState(false);
+  const [picked, setPicked] = useState<number[]>([]);
+  const [onlyPicked, setOnlyPicked] = useState(false);
+  const [notice, setNotice] = useState('');
   const scrollRef = useRef<HTMLDivElement>(null);
   const theadRef = useRef<HTMLTableSectionElement>(null);
 
-  const vis = useMemo(() => visibleIndices(m, { query, cls, accessOnly }), [m, query, cls, accessOnly]);
+  const vis = useMemo(() => {
+    const v = visibleIndices(m, { query, cls, accessOnly });
+    if (compare && onlyPicked && picked.length) return { ...v, drugs: m.drugs.map((_, i) => i).filter((i) => picked.includes(i)) };
+    return v;
+  }, [m, query, cls, accessOnly, compare, onlyPicked, picked]);
+  const cmp = useMemo(() => (picked.length >= 2 ? compareDrugs(m, picked, showDrafts) : null), [m, picked, showDrafts]);
+
+  const togglePick = useCallback((di: number) => {
+    setPicked((p) => {
+      if (p.includes(di)) return p.filter((x) => x !== di);
+      if (p.length >= 3) { setNotice('Compare up to 3 drugs at a time. Remove one first.'); return p; }
+      setNotice('');
+      return [...p, di];
+    });
+  }, []);
   const classSpans = useMemo(() => {
     const spans: { id: string; name: string; n: number }[] = [];
     for (const di of vis.drugs) {
@@ -61,14 +83,40 @@ export function SpectrumMatrix({ m, showDrafts }: { m: CompactMatrix; showDrafts
     if (!k) return;
     const [t, a, b] = k.split(':');
     if (t === 'c') setSel({ kind: 'cell', di: +a, oi: +b });
-    else if (t === 'd') setSel({ kind: 'drug', di: +a });
+    else if (t === 'd') { if (compare) togglePick(+a); else setSel({ kind: 'drug', di: +a }); }
     else if (t === 'o') setSel({ kind: 'org', oi: +a });
-  }, []);
+  }, [compare, togglePick]);
 
   const jumpTo = (groupId: string) => {
     const row = scrollRef.current?.querySelector<HTMLElement>(`[data-group="${groupId}"]`);
     if (row && scrollRef.current) scrollRef.current.scrollTo({ top: row.offsetTop - (theadRef.current?.offsetHeight ?? 0), behavior: 'smooth' });
   };
+
+  // Deep links from drug and organism pages: ?drug=, ?organism=, ?compare=a,b
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const di = (id: string | null) => (id ? m.drugs.findIndex((d) => d.id === id) : -1);
+    const box = scrollRef.current;
+    const cmpIds = q.get('compare')?.split(',').map((x) => di(x.trim())).filter((x) => x >= 0).slice(0, 3);
+    if (cmpIds?.length) { setCompare(true); setPicked(cmpIds); }
+    const d = di(q.get('drug'));
+    const o = m.orgs.findIndex((x) => x.id === q.get('organism'));
+    if (d >= 0) setSel({ kind: 'drug', di: d });
+    if (o >= 0) setSel({ kind: 'org', oi: o });
+    const focusDrug = d >= 0 ? d : cmpIds?.[0];
+    requestAnimationFrame(() => {
+      if (!box) return;
+      if (q.size) box.scrollIntoView({ block: 'start' });
+      if (focusDrug !== undefined && focusDrug >= 0) {
+        const th = box.querySelector<HTMLElement>(`th[data-dh="${focusDrug}"]`);
+        if (th) box.scrollLeft = th.offsetLeft - box.clientWidth / 2;
+      }
+      if (o >= 0) {
+        const tr = box.querySelector<HTMLElement>(`tr[data-o="${o}"]`);
+        if (tr) box.scrollTop = tr.offsetTop - (theadRef.current?.offsetHeight ?? 0) - 40;
+      }
+    });
+  }, [m]);
 
   // Selection highlight as a tiny stylesheet: no grid re-render on tap.
   const hl = 'background-color: rgb(168 34 27 / 0.12)';
@@ -77,6 +125,13 @@ export function SpectrumMatrix({ m, showDrafts }: { m: CompactMatrix; showDrafts
     : sel.kind === 'drug'
       ? `.mx td[data-d="${sel.di}"]{${hl}} .mx th[data-dh="${sel.di}"] button{color:var(--color-red)}`
       : `.mx tr[data-o="${sel.oi}"]>td{${hl}} .mx tr[data-o="${sel.oi}"] th button{color:var(--color-red)}`;
+  // Compare mode: picked columns in gold; cells where two or more picked drugs overlap pulse red.
+  const cmpCss = !compare ? '' : [
+    picked.map((di) => `.mx td[data-d="${di}"],.mx th[data-dh="${di}"]{background-color:var(--color-gold-wash)} .mx th[data-dh="${di}"] button{color:var(--color-red)}`).join(' '),
+    cmp ? cmp.overlap.map((oi) => picked.map((di) => `.mx [data-k="c:${di}:${oi}"]`).join(',')).join(',') + '{animation:mx-pulse 1.6s ease-in-out infinite;box-shadow:0 0 0 2px var(--color-red)}' : '',
+    cmp ? cmp.overlap.map((oi) => `.mx tr[data-o="${oi}"] th button`).join(',') + '{color:var(--color-red);font-style:normal}' : '',
+    `.mx th[data-dh] button{cursor:copy}`,
+  ].join(' ');
 
   let lastGroup = '';
   return (
@@ -112,6 +167,14 @@ export function SpectrumMatrix({ m, showDrafts }: { m: CompactMatrix; showDrafts
           >
             AWaRe: Access only
           </button>
+          <button
+            type="button"
+            aria-pressed={compare}
+            onClick={() => { setCompare((v) => !v); setSel(null); setNotice(''); }}
+            className={cx('label inline-flex min-h-11 items-center gap-2 border px-3 !text-[0.65rem] transition-colors', compare ? 'border-red bg-red text-cream-raised' : 'border-ink text-ink hover:border-red hover:text-red')}
+          >
+            <GitCompareArrows className="size-4" aria-hidden /> Compare
+          </button>
           <div className="flex items-center border border-rule-strong" role="group" aria-label="Zoom">
             <button type="button" aria-label="Zoom out" disabled={zoom === 0} onClick={() => setZoom((z) => z - 1)} className="flex size-11 items-center justify-center disabled:opacity-30"><Minus className="size-4" /></button>
             <span className="label w-8 text-center !text-[0.6rem] text-muted">{['S', 'M', 'L'][zoom]}</span>
@@ -137,6 +200,11 @@ export function SpectrumMatrix({ m, showDrafts }: { m: CompactMatrix; showDrafts
       </p>
 
       {vis.noMatch && <p className="mt-4 text-ink-soft">Nothing matches “{query}”.</p>}
+      {compare && (
+        <p className="mt-3 border-l-2 border-red bg-red-wash/60 px-3 py-2 text-[0.98rem]">
+          <strong>Compare mode.</strong> Tap 2 or 3 drug names at the top of the grid. Rows that both drugs cover will pulse red.
+        </p>
+      )}
 
       {/* The grid */}
       <div
@@ -146,7 +214,7 @@ export function SpectrumMatrix({ m, showDrafts }: { m: CompactMatrix; showDrafts
         className="mx relative mt-3 overflow-auto overscroll-contain border border-ink bg-cream-raised"
         style={{ '--cell': ZOOM[zoom], height: 'clamp(420px, calc(100dvh - 9rem), 920px)' } as CSSProperties}
       >
-        <style>{css}</style>
+        <style>{css + cmpCss}</style>
         <table className="border-separate border-spacing-0">
           <thead ref={theadRef}>
             <tr>
@@ -191,8 +259,133 @@ export function SpectrumMatrix({ m, showDrafts }: { m: CompactMatrix; showDrafts
         </table>
       </div>
 
+      {compare && (
+        <CompareTray
+          m={m} picked={picked} cmp={cmp} notice={notice} pearls={pearls}
+          onlyPicked={onlyPicked} setOnlyPicked={setOnlyPicked}
+          remove={togglePick} clear={() => { setPicked([]); setNotice(''); }} close={() => { setCompare(false); setOnlyPicked(false); }}
+        />
+      )}
       <DetailPanel m={m} sel={sel} setSel={setSel} showDrafts={showDrafts} />
     </div>
+  );
+}
+
+/* ---------- Compare tray: the Redundancy Detector ---------- */
+const VERDICT_TONE: Record<PearlLite['verdict'], [string, string]> = {
+  redundant: ['Redundant', 'text-red'],
+  depends: ['It depends', 'text-gold-ink'],
+  complementary: ['Complementary', 'text-green'],
+  synergy: ['Synergy', 'text-green'],
+};
+
+function CompareTray({ m, picked, cmp, notice, pearls, onlyPicked, setOnlyPicked, remove, clear, close }: {
+  m: CompactMatrix; picked: number[]; cmp: ReturnType<typeof compareDrugs> | null; notice: string; pearls: PearlLite[];
+  onlyPicked: boolean; setOnlyPicked: (v: boolean) => void; remove: (di: number) => void; clear: () => void; close: () => void;
+}) {
+  const reduce = useReducedMotion();
+  // Folded on phones so the pulsing grid stays visible; one tap unfolds the details.
+  const [open, setOpen] = useState(() => typeof window === 'undefined' || window.innerWidth >= 768);
+  const names = picked.map((di) => m.drugs[di].name);
+  const matched = findPearls(pearls, picked.map((di) => m.drugs[di].id));
+  const orgChips = (list: number[]) => (
+    <ul className="mt-1.5 flex flex-wrap gap-1">
+      {list.map((oi) => <li key={oi} className="border border-rule bg-cream px-1.5 text-[0.9rem] italic">{m.orgs[oi].short}</li>)}
+    </ul>
+  );
+  const question = picked.length >= 2 ? `What does ${names[1]} add?` : '';
+
+  return (
+    <motion.section
+      aria-label="Compare drugs"
+      initial={reduce ? false : { y: 30, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+      className="fixed inset-x-0 bottom-[calc(3.5rem+1px+env(safe-area-inset-bottom))] z-40 border-t-2 border-red bg-cream-raised shadow-[0_-10px_30px_rgb(0_0_0/0.14)] md:bottom-0 md:pb-[env(safe-area-inset-bottom)]"
+    >
+      <div className="mx-auto max-w-6xl px-4 py-3 sm:px-8">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="label mr-1 hidden !text-[0.6rem] text-red sm:inline">Redundancy Detector</span>
+          {picked.map((di, k) => (
+            <button key={di} type="button" onClick={() => remove(di)} className="label inline-flex min-h-9 max-w-[46vw] items-center gap-1.5 border border-ink bg-gold-wash pl-2 pr-1 !text-[0.6rem] sm:max-w-none" aria-label={`Remove ${m.drugs[di].name}`}>
+              <span className="text-muted">{k + 1}</span><span className="truncate">{m.drugs[di].name}</span><X className="size-3.5 shrink-0" aria-hidden />
+            </button>
+          ))}
+          {picked.length < 3 && <span className="label !text-[0.58rem] text-muted">{picked.length === 0 ? 'Tap drug names in the grid' : 'Add another drug'}</span>}
+          <span className="ml-auto flex items-center gap-1">
+            {picked.length > 0 && (
+              <button type="button" onClick={() => setOnlyPicked(!onlyPicked)} aria-pressed={onlyPicked} className={cx('label min-h-9 border px-2 !text-[0.58rem]', onlyPicked ? 'border-ink bg-ink text-cream' : 'border-rule-strong text-ink-soft')}>
+                Only these
+              </button>
+            )}
+            {picked.length > 0 && <button type="button" onClick={clear} className="label min-h-9 px-2 !text-[0.58rem] text-muted hover:text-ink">Clear</button>}
+            {cmp && (
+              <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={open ? 'Hide details' : 'Show details'} className="flex size-9 items-center justify-center text-ink">
+                <ChevronDown className={cx('size-5 transition-transform', !open && 'rotate-180')} />
+              </button>
+            )}
+            <button type="button" onClick={close} aria-label="Leave compare mode" className="flex size-9 items-center justify-center text-muted hover:text-ink"><X className="size-5" /></button>
+          </span>
+        </div>
+        {notice && <p className="mt-1 text-[0.92rem] text-red">{notice}</p>}
+
+        {cmp && (
+          <>
+            <button type="button" onClick={() => setOpen(!open)} className="mt-2 block text-left font-display text-xl leading-tight sm:text-2xl">
+              <span className="text-red">{cmp.overlap.length}</span> organism{cmp.overlap.length === 1 ? '' : 's'} covered twice.{' '}
+              <span className="italic underline decoration-rule-strong underline-offset-4 md:no-underline">{question}</span>
+            </button>
+            <AnimatePresence initial={false}>
+              {open && (
+                <motion.div
+                  initial={reduce ? false : { height: 0, opacity: 0 }}
+                  animate={{ height: 'auto', opacity: 1 }}
+                  exit={reduce ? undefined : { height: 0, opacity: 0 }}
+                  className="overflow-hidden"
+                >
+                  <div className="mt-3 grid max-h-[42dvh] gap-4 md:max-h-[34dvh] overflow-y-auto pb-1 md:grid-cols-2">
+                    <div className="space-y-3">
+                      {cmp.adds.map((a) => (
+                        <div key={a.di}>
+                          {a.orgs.length === 0 ? (
+                            <p className="text-[1.02rem] leading-snug"><strong className="text-red">{m.drugs[a.di].name} adds nothing</strong> that {picked.slice(0, picked.indexOf(a.di)).map((di) => m.drugs[di].name).join(' and ')} {picked.indexOf(a.di) > 1 ? 'do' : 'does'} not already cover.</p>
+                          ) : (
+                            <>
+                              <p className="text-[1.02rem] leading-snug"><strong>{m.drugs[a.di].name} adds</strong> {a.orgs.length} organism{a.orgs.length === 1 ? '' : 's'}:</p>
+                              {orgChips(a.orgs)}
+                            </>
+                          )}
+                        </div>
+                      ))}
+                      {cmp.overlap.length > 0 && (
+                        <div>
+                          <p className="label !text-[0.58rem] text-red">Covered twice</p>
+                          {orgChips(cmp.overlap)}
+                        </div>
+                      )}
+                    </div>
+                    <div className="space-y-3">
+                      {matched.map((pl) => (
+                        <div key={pl.id} className="border border-rule bg-cream p-3">
+                          <p className={cx('label !text-[0.58rem]', VERDICT_TONE[pl.verdict][1])}>{VERDICT_TONE[pl.verdict][0]} · {pl.title}</p>
+                          <p className="mt-1 text-[0.98rem] leading-snug">{pl.note}</p>
+                        </div>
+                      ))}
+                      <p className="text-[0.88rem] leading-snug text-muted">
+                        Coverage counts only Preferred and Active ratings. Overlap is not always wrong: synergy (for example, ampicillin with gentamicin for enterococcal endocarditis) is deliberate.
+                      </p>
+                      <p className="flex flex-wrap gap-x-4">
+                        {picked.map((di) => <Link key={di} href={`/reference/drugs/${m.drugs[di].id}`} className="label inline-flex min-h-9 items-center !text-[0.58rem] text-red hover:underline">{m.drugs[di].name} page →</Link>)}
+                      </p>
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </>
+        )}
+      </div>
+    </motion.section>
   );
 }
 
@@ -297,7 +490,7 @@ function panelBody(m: CompactMatrix, sel: NonNullable<Sel>, setSel: (s: Sel) => 
         {cov.preferred.length > 0 && <><p className="label mt-4 !text-[0.6rem] text-ink">First-line choice for</p>{chips(cov.preferred)}</>}
         {cov.active.length > 0 && <><p className="label mt-4 !text-[0.6rem] text-ink">Also reliably covers</p>{chips(cov.active)}</>}
         {cov.conditional.length > 0 && <><p className="label mt-4 !text-[0.6rem] text-ink">Only in urine, in combination, or depending on susceptibility</p>{chips(cov.conditional)}</>}
-        <p className="label mt-5 !text-[0.58rem] text-muted">Full drug page arrives in Phase 3</p>
+        <Link href={`/reference/drugs/${d.id}`} className="label mt-5 inline-flex min-h-11 items-center bg-ink px-4 !text-[0.62rem] text-cream hover:bg-red">Open the {d.name} page →</Link>
       </div>
     );
   }
@@ -309,7 +502,7 @@ function panelBody(m: CompactMatrix, sel: NonNullable<Sel>, setSel: (s: Sel) => 
       <p className="label !text-[0.6rem] text-muted">{m.groups.find((g) => g.id === o.group)?.name}</p>
       <p className="mt-1 font-display text-2xl italic leading-tight">{o.name}</p>
       {o.india && <p className="mt-2 border-l-2 border-gold pl-3 text-[0.98rem] leading-snug text-ink-soft"><span className="label mr-1 !text-[0.58rem] text-gold-ink">India</span>{o.india}</p>}
-      <p className="label mt-4 !text-[0.6rem] text-ink">Drugs that cover it, narrowest first</p>
+      <p className="label mt-4 !text-[0.6rem] text-ink">Drugs that cover it · Access first, then narrowest</p>
       {list.length === 0 && <p className="mt-2 text-ink-soft">{showDrafts ? 'No drug in the matrix reliably covers it.' : 'Ratings are awaiting review.'}</p>}
       <ul className="mt-2 divide-y divide-rule border-y border-rule">
         {list.map((x) => (
@@ -322,7 +515,7 @@ function panelBody(m: CompactMatrix, sel: NonNullable<Sel>, setSel: (s: Sel) => 
           </li>
         ))}
       </ul>
-      <p className="label mt-5 !text-[0.58rem] text-muted">Full organism page arrives in Phase 3</p>
+      <Link href={`/reference/organisms/${o.id}`} className="label mt-5 inline-flex min-h-11 items-center bg-ink px-4 !text-[0.62rem] text-cream hover:bg-red">Open the {o.short} page →</Link>
     </div>
   );
 }

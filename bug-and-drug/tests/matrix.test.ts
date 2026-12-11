@@ -91,3 +91,13 @@ describe('review sheet round trip', () => {
     expect(get(cov[2]).reviewed).toBe(false);
   });
 });
+
+describe('stewardship ordering', () => {
+  it('lists Access drugs before Reserve drugs, even when the Reserve drug is narrower', () => {
+    const m = getCompactMatrix();
+    const oi = m.orgs.findIndex((o) => o.id === 'esbl-k-pneumoniae');
+    const active = drugsForOrganism(m, oi, true).filter((x) => x.shown === 'active');
+    const order = { Access: 0, Watch: 1, 'Not classified': 2, Reserve: 3 } as Record<string, number>;
+    for (let i = 1; i < active.length; i++) expect(order[active[i].drug.aware]).toBeGreaterThanOrEqual(order[active[i - 1].drug.aware]);
+  });
+});
