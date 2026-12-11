@@ -68,6 +68,7 @@ describe('Link previews', () => {
     const m = loadModules()[0];
     expect(lessonCard(m.id, m.lessons[0].slug)?.title).toBe(m.lessons[0].title);
     expect(drugCard('meropenem')?.strip?.length).toBeGreaterThan(40);
-    expect(organismCard('klebsiella-pneumoniae')?.list?.length).toBeGreaterThan(0);
+    expect(organismCard('streptococcus-pyogenes')?.list?.length).toBeGreaterThan(0);
+    expect(organismCard('klebsiella-pneumoniae')?.list).toEqual([]);
   });
 });

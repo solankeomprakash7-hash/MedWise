@@ -61,7 +61,7 @@ export type OgCard = {
 
 export function ogImage(card: OgCard) {
   const title = plain(card.title);
-  const titleSize = title.length > 48 ? 58 : title.length > 28 ? 70 : 84;
+  const titleSize = title.length > 48 ? 56 : title.length > 28 ? 64 : 84;
   return new ImageResponse(
     (
       <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', background: C.cream, padding: '56px 72px', fontFamily: 'Garamond', color: C.ink }}>

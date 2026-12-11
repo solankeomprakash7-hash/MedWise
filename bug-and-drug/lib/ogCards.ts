@@ -57,12 +57,13 @@ export function organismCard(id: string): OgCard | null {
   const o = p.org;
   // Same order as the organism page: Access first, then narrowest.
   const first = p.ranked.filter((x) => x.shown === 'preferred').map((x) => x.name);
-  const choice = first.length ? first : p.ranked.filter((x) => x.shown === 'active').map((x) => x.name);
+  const active = p.ranked.filter((x) => x.shown === 'active').length;
   return {
     kicker: `${o.gram === 'positive' ? 'Gram-positive' : o.gram === 'negative' ? 'Gram-negative' : 'Not Gram-stained'} · ${o.shape}`,
     title: o.name,
-    subtitle: choice.length ? (first.length ? 'Drugs of choice' : 'Reliably active') : 'Which antibiotics cover it?',
-    list: choice.slice(0, 4),
+    // Only named first-line drugs are shown; otherwise a count, so no drug looks like a recommendation.
+    subtitle: first.length ? 'Drugs of choice' : `Which antibiotics cover it? ${active} reliably active, chosen by susceptibility`,
+    list: first.slice(0, 3),
     meta: [o.oxygen],
   };
 }
