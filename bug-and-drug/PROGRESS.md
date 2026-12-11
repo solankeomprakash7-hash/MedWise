@@ -14,7 +14,7 @@ Read this first in any new session. It records what is done, what is next, and e
 | 6 | Remaining modules (3–4, 5–7, 8–10) | Done: all 11 modules, 84 lessons, 84 quizzes written |
 | 7 | Practice: cases, quiz bank, flashcards, Daily Challenge, labs | Done: 6 cases, 459-question bank, 396 flashcards, Daily Challenge, Gram Stain Lab, Mechanism Theatre, Build-a-Regimen |
 | 8 | Accounts, plans, Razorpay (test), learning paths | Done in code. Goes live once the hosting settings in `SETUP.md` are filled in |
-| 9 | Growth: /links, share images, OG images, UTM, admin | |
+| 9 | Growth: /links, share images, OG images, UTM, admin | Done in code (admin figures appear once Firebase is connected) |
 | 10 | Launch checklist | |
 
 ## Decisions
@@ -81,6 +81,13 @@ Read this first in any new session. It records what is done, what is next, and e
 54. **Progress sync:** progress stays in the browser and is merged with the account copy at sign-in (the furthest progress wins), then saved to `users/{uid}/bugdrug/state` through the server only.
 55. **firestore.rules** (shared with the ECG course) now also protects `bugDrug`, `bugDrugUtm`, `bugDrugJoined`, `users/{uid}/bugdrug/*`, `bdPayments` and `bdStats` from browser writes. It must be published in the Firebase console (SETUP.md step 3).
 56. **Learning paths** live in `content/paths.json`; each path page lists its modules in order with progress, and the NEET PG/NExT path links to the quiz bank and flashcards.
+
+57. **Link previews:** every page, module, lesson, drug and organism has its own 1200×630 preview image, drawn at build time from the content files (`lib/og.tsx`, `lib/ogCards.ts`). Drug cards show the drug's spectrum as a strip of matrix colours. Fonts for them live in `assets/og-fonts/` (open-licence copies of the site fonts). The live address must be set as `NEXT_PUBLIC_SITE_URL` so previews use full links.
+58. **Link-in-bio page** at `/links`: matrix, today's challenge, free lessons, offer. Use `/links?utm_source=instagram&utm_medium=bio` as the Instagram bio link; for a Reel's caption link add `&utm_campaign=<reel-name>`.
+59. **Anonymous counters** (`/api/track`, stored in `bdDaily/{day}` and `bdStats/lessons`, `bdStats/answers`): one visit per browser session with its source, each "Mark complete", and each quiz, bank and challenge answer (right or wrong). No names, emails or device ids. Unknown lessons or questions are ignored.
+60. **Admin page** `/admin`: only emails listed in the hosting setting `ADMIN_EMAILS` can open it; anyone else sees "page not found". Shows sign-ups per day, visits/sign-ups/payments/revenue by source and by Reel (utm_campaign), paid vs free accounts, revenue, Founding places sold, completion of every lesson, College edition enquiries and the 15 most-missed questions. `ADMIN_DEMO=1` shows made-up figures, only on a copy with no database connected.
+61. **College edition** enquiries are saved in `bdLeads` (server only) and listed on the admin page.
+62. **Business details** for the policy pages (legal name, support email, phone, address, WhatsApp and Instagram links) are read from hosting settings, not stored in the code.
 
 ## Phase 6, batches 2–3 numbers
 

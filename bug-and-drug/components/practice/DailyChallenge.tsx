@@ -8,6 +8,7 @@ import { KEYS, readStore, useStore, writeStore } from '@/lib/store';
 import { shareCard } from '../learn/shareImage';
 import { QuestionCard, type BankQuestion } from './QuestionCard';
 import { Button, cx } from '../ui';
+import { trackAnswer } from '@/lib/track';
 
 type DailyState = Streak & { picks?: Record<string, string> };
 const EMPTY: DailyState = { ...EMPTY_STREAK, picks: {} };
@@ -32,6 +33,7 @@ export function DailyChallenge({ pool, sources }: { pool: BankQuestion[]; source
     const s = readStore<DailyState>(KEYS.daily, EMPTY);
     if (s.history[day] !== undefined) return;
     const next = playDaily(s, day, id === q.answer);
+    trackAnswer(q.key, id === q.answer);
     writeStore(KEYS.daily, EMPTY, { ...next, picks: { ...s.picks, [day]: id } });
   };
 

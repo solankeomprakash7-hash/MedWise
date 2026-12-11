@@ -4,6 +4,8 @@ import { Badge, ButtonLink, Container, Kicker, Ruler, SectionHeading } from '@/c
 import { loadModules, loadSettings, loadTools } from '@/lib/content';
 import { getMatrixData } from '@/lib/matrixData';
 import { catalogueStats } from '@/lib/stats';
+import { CollegeSignup } from '@/components/CollegeSignup';
+import { business } from '@/lib/business';
 
 export default function Landing() {
   const settings = loadSettings();
@@ -169,22 +171,9 @@ export default function Landing() {
           <SectionHeading
             kicker="College edition"
             title="For medical colleges and departments"
-            intro="Curriculum-mapped lessons, cohort progress and stewardship teaching for your students and residents. Leave your email to hear when it opens."
+            intro="Lessons, cases and cohort progress tracking for teaching antibiotic stewardship to your students and residents. Leave your email to hear when it opens."
           />
-          <form className="mt-6 flex max-w-lg flex-col gap-3 sm:flex-row" aria-describedby="college-note">
-            <label htmlFor="college-email" className="sr-only">Email address</label>
-            <input
-              id="college-email"
-              type="email"
-              disabled
-              placeholder="you@college.edu.in"
-              className="min-h-12 flex-1 border border-ink bg-cream-raised px-4 font-mono text-sm placeholder:text-muted disabled:opacity-70"
-            />
-            <button type="submit" disabled className="min-h-12 rounded-[3px] bg-ink px-6 font-mono text-[0.75rem] uppercase tracking-[0.1em] text-cream opacity-70">
-              Notify me
-            </button>
-          </form>
-          <p id="college-note" className="label mt-3 !text-[0.62rem] text-muted">Sign-up opens at launch</p>
+          <CollegeSignup fallbackEmail={business().email} />
         </Container>
       </section>
     </>

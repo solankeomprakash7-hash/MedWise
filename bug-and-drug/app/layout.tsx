@@ -14,6 +14,10 @@ import { loadSettings } from '@/lib/content';
 const settings = loadSettings();
 
 export const metadata: Metadata = {
+  // The live address (set NEXT_PUBLIC_SITE_URL in hosting) so link previews use full URLs.
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3100'),
+  openGraph: { siteName: 'MedWise Bug & Drug', type: 'website', locale: 'en_IN' },
+  twitter: { card: 'summary_large_image' },
   title: { default: `${settings.brand.product}: learn antibiotics properly`, template: `%s · MedWise Bug & Drug` },
   description: settings.brand.tagline,
   icons: { icon: '/brand/icon-32.png', apple: '/brand/apple-touch-icon.png' },

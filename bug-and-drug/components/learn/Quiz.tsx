@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Check, RotateCcw, X } from 'lucide-react';
 import { recordQuiz } from '@/lib/progress';
+import { trackAnswer } from '@/lib/track';
 import { quizVerdict, scoreQuiz } from '@/lib/quiz';
 import { cx } from '../ui';
 
@@ -27,6 +28,7 @@ export function Quiz({ questions, progressKey }: { questions: QuizItem[]; progre
     if (answers[q.id]) return;
     const next = { ...answers, [q.id]: opt };
     setAnswers(next);
+    if (progressKey) trackAnswer(`${progressKey}#${q.id}`, opt === q.answer);
     const r = scoreQuiz(questions, next);
     if (r.done && progressKey) recordQuiz(progressKey, r.score, r.total);
   };

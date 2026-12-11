@@ -7,6 +7,7 @@ import { Clock, RotateCcw } from 'lucide-react';
 import { KEYS, readStore, useStore, writeStore } from '@/lib/store';
 import { QuestionCard, type BankQuestion } from './QuestionCard';
 import { Button, cx } from '../ui';
+import { trackAnswer } from '@/lib/track';
 
 type Opt = { id: string; name: string; count?: number };
 const LEVELS = ['Foundation', 'Core', 'Advanced'] as const;
@@ -111,6 +112,7 @@ function Session({ list, timed, sources, onExit, onRetry }: { list: BankQuestion
     setAnswers((a) => ({ ...a, [question.key]: pick }));
     const m = readStore<string[]>(KEYS.missed, NO_MISSED);
     const right = pick === question.answer;
+    trackAnswer(question.key, right);
     const next = right ? m.filter((k) => k !== question.key) : m.includes(question.key) ? m : [...m, question.key];
     writeStore(KEYS.missed, NO_MISSED, next);
   }

@@ -38,6 +38,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
             </div>
           </dl>
           <div className="mt-8 flex flex-wrap gap-3">
+            {v.admin && <ButtonLink href="/admin" variant="secondary">Admin dashboard</ButtonLink>}
             {!v.pro && <ButtonLink href="/pricing" variant="gold">Unlock everything</ButtonLink>}
             <ButtonLink href="/learn" variant="secondary">Continue learning</ButtonLink>
             <SignOut />

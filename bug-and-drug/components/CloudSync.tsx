@@ -6,6 +6,7 @@ import { EMPTY_STREAK } from '@/lib/practice';
 import { readProgress, replaceProgress } from '@/lib/progress';
 import { KEYS, readStore, replaceStore } from '@/lib/store';
 import { captureUtm } from '@/lib/utm';
+import { trackVisit } from '@/lib/track';
 
 function local(): SyncState {
   return {
@@ -20,6 +21,7 @@ function local(): SyncState {
 export function CloudSync() {
   useEffect(() => {
     captureUtm();
+    trackVisit();
     if (!document.cookie.split('; ').includes('mw_si=1')) return;
     let timer: ReturnType<typeof setTimeout> | undefined;
     let ready = false;

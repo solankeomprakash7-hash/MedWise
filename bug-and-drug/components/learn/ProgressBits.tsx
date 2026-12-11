@@ -6,6 +6,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Check, CircleCheck } from 'lucide-react';
 import { lessonKey, markVisited, moduleShare, updateLesson, useProgress } from '@/lib/progress';
 import { cx } from '../ui';
+import { trackLesson } from '@/lib/track';
 
 /** On a lesson page: records the visit and offers "Mark complete". */
 export function LessonComplete({ moduleId, slug, title, nextHref, nextTitle }: { moduleId: string; slug: string; title: string; nextHref?: string; nextTitle?: string }) {
@@ -18,7 +19,10 @@ export function LessonComplete({ moduleId, slug, title, nextHref, nextTitle }: {
     <div className="mt-10 flex flex-col items-start gap-4 border-y border-rule py-6 sm:flex-row sm:items-center sm:justify-between">
       <button
         type="button"
-        onClick={() => updateLesson(key, { completedAt: done ? undefined : Date.now() })}
+        onClick={() => {
+          if (!done) trackLesson(key);
+          updateLesson(key, { completedAt: done ? undefined : Date.now() });
+        }}
         aria-pressed={done}
         className={cx('label inline-flex min-h-12 items-center gap-2 border-2 px-5 !text-[0.66rem] transition-colors', done ? 'border-green bg-green text-cream' : 'border-ink hover:border-green hover:text-green')}
       >
