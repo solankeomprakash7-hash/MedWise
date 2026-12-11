@@ -1,0 +1,50 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:#1a1c49}
+.c{position:relative;overflow:hidden;background:#fff6f2}
+.sq{width:1080px;height:1080px;padding:70px}
+.wd{width:1600px;height:900px;padding:70px 80px;display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
+.top{display:flex;align-items:center;gap:16px}
+.top img{height:84px}
+.tag{font-size:22px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#0b7466;background:#e3f6f3;border-radius:40px;padding:10px 22px}
+.tag.free{background:#18ab97;color:#fff}
+h1{font-weight:800;letter-spacing:-1.5px;line-height:1.02}
+h1 span{color:#18ab97}
+.sq h1{font-size:96px;margin:34px 0 16px}
+.wd h1{font-size:82px;margin:30px 0 18px}
+.sub{font-size:30px;color:#5f6485;line-height:1.35}
+.letters{display:flex;gap:12px;margin:34px 0 26px}
+.letters div{flex:1;background:#fff;border:2px solid #e2e5ee;border-radius:18px;padding:14px 0 12px;text-align:center}
+.letters b{display:block;font-size:64px;font-weight:800;color:#18ab97;line-height:1}
+.letters span{font-size:18px;color:#5f6485;font-weight:600}
+.stats{display:flex;gap:14px}
+.stats div{flex:1;background:#1a1c49;color:#fff;border-radius:16px;padding:16px 18px}
+.stats b{display:block;color:#e2a946;font-size:40px;line-height:1.05}
+.stats span{font-size:19px;opacity:.9}
+.pages{position:absolute;right:60px;bottom:-90px;width:520px;height:560px}
+.pages img{position:absolute;width:360px;border-radius:10px;box-shadow:0 20px 50px rgba(26,28,73,.22);border:1px solid #e2e5ee}
+.foot{position:absolute;left:70px;bottom:46px;font-size:21px;color:#5f6485;width:380px}
+.wd .pages{position:relative;right:auto;bottom:auto;width:100%;height:700px}
+.wd .pages img{width:400px}
+</style></head><body>
+<div class="c sq" id="square">
+  <div class="top"><img src="logo-full.png"><span class="tag free">Free PDF</span></div>
+  <h1>The <span>HEART</span> score</h1>
+  <p class="sub">Who can safely go home with chest pain?<br>Score it in 2 minutes.</p>
+  <div class="letters"><div><b>H</b><span>History</span></div><div><b>E</b><span>ECG</span></div><div><b>A</b><span>Age</span></div><div><b>R</b><span>Risk factors</span></div><div><b>T</b><span>Troponin</span></div></div>
+  <div class="stats" style="width:390px;flex-direction:column"><div><b>25,266</b><span>patients</span></div><div><b>96%</b><span>sensitivity</span></div><div><b>99%</b><span>NPV, low score</span></div></div>
+  <div class="foot">Scoring table · risk bands · when not to use it · references</div>
+  <div class="pages"><img src="heart-pdf-2.png" style="left:150px;top:10px;transform:rotate(7deg)"><img src="heart-pdf-1.png" style="left:20px;top:50px;transform:rotate(-4deg)"></div>
+</div>
+<div style="height:40px"></div>
+<div class="c wd" id="wide">
+  <div>
+    <div class="top"><img src="logo-full.png"><span class="tag free">Free PDF</span></div>
+    <h1>The <span>HEART</span> score</h1>
+    <p class="sub">Who can safely go home with chest pain? Score it in 2 minutes.</p>
+    <div class="letters"><div><b>H</b><span>History</span></div><div><b>E</b><span>ECG</span></div><div><b>A</b><span>Age</span></div><div><b>R</b><span>Risk</span></div><div><b>T</b><span>Troponin</span></div></div>
+    <div class="stats"><div><b>25,266</b><span>patients</span></div><div><b>96%</b><span>sensitivity</span></div><div><b>99%</b><span>NPV, low score</span></div></div>
+  </div>
+  <div class="pages"><img src="heart-pdf-2.png" style="left:150px;top:40px;transform:rotate(7deg)"><img src="heart-pdf-1.png" style="left:10px;top:90px;transform:rotate(-4deg)"></div>
+</div>
+</body></html>
