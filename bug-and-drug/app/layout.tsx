@@ -8,6 +8,7 @@ import '@fontsource/dm-mono/500.css';
 import './globals.css';
 import { MobileTabBar, OfferBanner, SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
+import { CloudSync } from '@/components/CloudSync';
 import { loadSettings } from '@/lib/content';
 
 const settings = loadSettings();
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <SiteFooter disclaimer={settings.footerDisclaimer} />
         <MobileTabBar />
+        <CloudSync />
       </body>
     </html>
   );

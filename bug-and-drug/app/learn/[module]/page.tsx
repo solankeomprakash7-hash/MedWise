@@ -7,6 +7,8 @@ import { LessonTick, ModuleBar, ModuleStart } from '@/components/learn/ProgressB
 import { Badge, Container, Kicker, LevelBadge, Ruler, cx } from '@/components/ui';
 import { loadModule, loadModules, loadQuizzes, loadSettings } from '@/lib/content';
 import { isLessonFree, moduleMinutes } from '@/lib/stats';
+import { lessonOpen } from '@/lib/access';
+import { getViewer } from '@/lib/server/viewer';
 
 type Props = { params: Promise<{ module: string }> };
 
@@ -21,8 +23,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ModulePage({ params }: Props) {
   const m = loadModule((await params).module);
   if (!m) notFound();
-  const { freeLessonsPerModule, previewAllLessons } = loadSettings();
-  const canOpen = (i: number) => isLessonFree(i, freeLessonsPerModule) || previewAllLessons;
+  const settings = loadSettings();
+  const { freeLessonsPerModule } = settings;
+  const viewer = await getViewer();
+  const canOpen = (i: number) => lessonOpen(i, settings, viewer);
   const quizCounts = new Map(loadQuizzes().map((q) => [q.id, q.questions.length]));
   const firstOpen = m.lessons.find((l, i) => l.status === 'written' && canOpen(i));
 
@@ -80,7 +84,7 @@ export default async function ModulePage({ params }: Props) {
                     <p className="font-display text-lg leading-snug">{l.title}</p>
                     <p className="text-[0.98rem] text-ink-soft">{l.subtitle}</p>
                     <div className="mt-1.5 flex flex-wrap items-center gap-2">
-                      {free ? <Badge tone="gold">Free</Badge> : <Badge tone="muted"><Lock className="size-3" aria-hidden />Premium</Badge>}
+                      {free ? <Badge tone="gold">Free</Badge> : viewer?.pro ? null : <Badge tone="muted"><Lock className="size-3" aria-hidden />Premium</Badge>}
                       <span className="label !text-[0.6rem] text-muted">{l.minutes} min{quizN ? ` · ${quizN}-question quiz` : ''}</span>
                       {l.status === 'planned' && <span className="label !text-[0.6rem] text-muted">· In writing</span>}
                       <LessonTick moduleId={m.id} slug={l.slug} />

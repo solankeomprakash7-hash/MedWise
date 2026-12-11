@@ -1,0 +1,31 @@
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
+import { loadModules, loadPaths } from '@/lib/content';
+import { moduleMinutes } from '@/lib/stats';
+
+export function pathStats(moduleIds: string[]) {
+  const mods = loadModules().filter((m) => moduleIds.includes(m.id));
+  const minutes = mods.reduce((n, m) => n + moduleMinutes(m), 0);
+  return { modules: mods.length, hours: Math.max(1, Math.round(minutes / 60)) };
+}
+
+export function PathGrid() {
+  return (
+    <ul className="mt-10 grid gap-px border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-3">
+      {loadPaths().map((p) => {
+        const st = pathStats(p.modules);
+        return (
+          <li key={p.id} className="bg-cream">
+            <Link href={`/learn/paths/${p.id}`} className="group flex h-full flex-col p-6 hover:bg-cream-raised">
+              <p className="label !text-[0.58rem] text-red">{p.mode === 'revision' ? 'Quizzes and flashcards' : `${st.modules} modules · about ${st.hours} h`}</p>
+              <h2 className="mt-2 text-2xl group-hover:text-red">{p.title}</h2>
+              <p className="mt-1 text-[0.98rem] text-muted">{p.audience}</p>
+              <p className="mt-3 flex-1 text-ink-soft">{p.summary}</p>
+              <ArrowRight className="mt-4 size-5 text-red transition-transform group-hover:translate-x-1" aria-hidden />
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}

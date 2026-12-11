@@ -5,7 +5,8 @@ import { useSyncExternalStore } from 'react';
 export type LessonProgress = { completedAt?: number; quizScore?: number; quizTotal?: number; visitedAt?: number };
 export type Progress = { v: 1; lessons: Record<string, LessonProgress>; last?: { module: string; lesson: string; title: string; at: number } };
 
-const KEY = 'mw-bug-drug-progress';
+export const PROGRESS_KEY = 'mw-bug-drug-progress';
+const KEY = PROGRESS_KEY;
 const EMPTY: Progress = { v: 1, lessons: {} };
 const listeners = new Set<() => void>();
 let cache: Progress | null = null;
@@ -28,6 +29,7 @@ function write(next: Progress) {
   cache = next;
   try { window.localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* private mode: keep in memory */ }
   listeners.forEach((l) => l());
+  window.dispatchEvent(new Event('mw-local-change'));
 }
 
 export function updateLesson(key: string, patch: Partial<LessonProgress>) {
@@ -64,3 +66,7 @@ export function moduleShare(p: Progress, moduleId: string, slugs: string[]) {
   if (!slugs.length) return 0;
   return slugs.filter((s) => p.lessons[lessonKey(moduleId, s)]?.completedAt).length / slugs.length;
 }
+
+/** Replace the saved progress (used when merging with the account). */
+export function replaceProgress(next: Progress) { cache = next; try { window.localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* ignore */ } listeners.forEach((l) => l()); }
+export const readProgress = () => read();

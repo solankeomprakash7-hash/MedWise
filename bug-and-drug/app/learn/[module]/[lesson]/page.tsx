@@ -1,14 +1,15 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Lock } from 'lucide-react';
 import { TakeawaysCard } from '@/components/lesson/Callouts';
 import { LessonComplete } from '@/components/learn/ProgressBits';
 import { Quiz } from '@/components/learn/Quiz';
-import { ButtonLink, Container, Kicker, Ruler } from '@/components/ui';
+import { Container, Kicker, Ruler } from '@/components/ui';
 import { loadModule, loadModules, loadQuizzes, loadSettings } from '@/lib/content';
 import { compileLesson } from '@/lib/lesson';
-import { isLessonFree } from '@/lib/stats';
+import { lessonOpen } from '@/lib/access';
+import { getViewer } from '@/lib/server/viewer';
+import { Paywall } from '@/components/account/Paywall';
 
 type Props = { params: Promise<{ module: string; lesson: string }> };
 
@@ -29,8 +30,9 @@ export default async function LessonPage({ params }: Props) {
   if (!m || idx < 0) notFound();
   const ref = m.lessons[idx];
   const settings = loadSettings();
-  const free = isLessonFree(idx, settings.freeLessonsPerModule);
-  const open = free || settings.previewAllLessons;
+  const viewer = await getViewer();
+  const free = idx < settings.freeLessonsPerModule;
+  const open = lessonOpen(idx, settings, viewer);
   const prev = m.lessons[idx - 1];
   const next = m.lessons[idx + 1];
 
@@ -58,17 +60,11 @@ export default async function LessonPage({ params }: Props) {
         {header(ref.minutes)}
         <h1 className="mt-4 text-4xl">{ref.title}</h1>
         <p className="mt-2 text-xl text-ink-soft">{ref.subtitle}</p>
-        <div className="mt-10 border border-rule bg-cream-raised p-6">
-          {!open ? (
-            <>
-              <p className="label flex items-center gap-2 text-ink"><Lock className="size-4" aria-hidden />Premium lesson</p>
-              <p className="mt-2 text-ink-soft">This lesson unlocks with the Founding Member plan.</p>
-              <ButtonLink href="/#offer" variant="gold" className="mt-5">View offer</ButtonLink>
-            </>
-          ) : (
-            <p className="text-ink-soft">This lesson is being written.</p>
-          )}
-        </div>
+        {!open ? (
+          <Paywall title="Premium lesson" body={`The first ${settings.freeLessonsPerModule} lessons of every module are free. This one, and every other lesson, case and quiz, unlocks with the Founding Member plan.`} signedIn={!!viewer} />
+        ) : (
+          <div className="mt-10 border border-rule bg-cream-raised p-6"><p className="text-ink-soft">This lesson is being written.</p></div>
+        )}
         {nav}
       </Container>
     );
@@ -87,7 +83,7 @@ export default async function LessonPage({ params }: Props) {
         <p className="mt-2 font-display text-[1.35rem] italic leading-snug">{lesson.meta.hook}</p>
       </div>
       <article className="prose-mw mt-8">{lesson.content}</article>
-      {!free && <p className="label mt-6 border border-dashed border-gold px-3 py-2 !text-[0.6rem] text-gold-ink">Premium lesson · open to you for checking before launch</p>}
+      {!free && settings.previewAllLessons && !viewer?.pro && <p className="label mt-6 border border-dashed border-gold px-3 py-2 !text-[0.6rem] text-gold-ink">Premium lesson · open to you for checking before launch</p>}
       {quiz && <Quiz questions={quiz.questions} progressKey={`${m.id}/${ref.slug}`} />}
       <TakeawaysCard items={lesson.meta.takeaways} title={lesson.meta.title} kicker={`${m.title} · Lesson ${idx + 1}`} slug={ref.slug} />
       <LessonComplete moduleId={m.id} slug={ref.slug} title={lesson.meta.title} nextHref={next ? `/learn/${m.id}/${next.slug}` : undefined} nextTitle={next?.title} />

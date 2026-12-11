@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { BookOpen, FlaskConical, Grid3x3, Home } from 'lucide-react';
+import { BookOpen, FlaskConical, Grid3x3, Home, UserRound } from 'lucide-react';
 import { cx } from './ui';
 
 export const NAV = [
@@ -27,7 +27,7 @@ export function OfferBanner({ text, short }: { text: string; short: string }) {
     <div className="bg-ink text-cream">
       <div className="mx-auto flex max-w-6xl items-center justify-center gap-3 px-5 py-2 text-center">
         <span className="font-mono text-[0.7rem] tracking-[0.06em] sm:text-[0.75rem]"><span className="sm:hidden">{short}</span><span className="hidden sm:inline">{text}</span></span>
-        <Link href="/#offer" className="label shrink-0 !text-[0.65rem] text-gold underline underline-offset-4">View offer</Link>
+        <Link href="/pricing" className="label shrink-0 !text-[0.65rem] text-gold underline underline-offset-4">View offer</Link>
       </div>
     </div>
   );
@@ -54,6 +54,9 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
+        <Link href="/account" aria-label="Your account" className={cx('inline-flex size-11 items-center justify-center rounded-[3px] hover:text-red', isActive(path, '/account') ? 'text-red' : 'text-muted')}>
+          <UserRound className="size-5" strokeWidth={1.6} />
+        </Link>
       </div>
     </header>
   );

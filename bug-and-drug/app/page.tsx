@@ -35,9 +35,10 @@ export default function Landing() {
     { feature: 'Lessons', free: `${settings.freeLessonsPerModule} in every module`, paid: 'All' },
     { feature: 'Case Simulator', free: '1 case', paid: 'All cases' },
     { feature: 'Daily Bug Challenge and share cards', free: true, paid: true },
-    { feature: 'Quiz Bank and flashcards', free: false, paid: true },
-    { feature: 'Interactive labs', free: false, paid: true },
-    { feature: 'Progress tracking and learning paths', free: false, paid: true },
+    { feature: 'Quiz Bank and flashcards', free: 'Free-lesson questions, Spectrum deck', paid: 'Everything' },
+    { feature: 'Gram Stain Lab and Mechanism Theatre', free: true, paid: true },
+    { feature: 'Build-a-Regimen', free: '3 syndromes', paid: 'Every syndrome' },
+    { feature: 'Learning paths and progress on every device', free: true, paid: true },
   ];
   const cell = (v: string | boolean) =>
     v === true ? <Check aria-label="Included" className="mx-auto size-5 text-green" /> : v === false ? <Minus aria-label="Not included" className="mx-auto size-5 text-rule-strong" /> : <span className="text-[0.95rem]">{v}</span>;

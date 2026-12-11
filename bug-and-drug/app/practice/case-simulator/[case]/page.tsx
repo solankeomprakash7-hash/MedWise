@@ -5,6 +5,10 @@ import { PracticeHead } from '@/components/practice/PracticeHead';
 import { Badge, Container } from '@/components/ui';
 import { loadCases, loadPearls, loadSources } from '@/lib/content';
 import { getLiteMatrix } from '@/lib/matrixData';
+import { caseOpen } from '@/lib/access';
+import { loadSettings } from '@/lib/content';
+import { getViewer } from '@/lib/server/viewer';
+import { Paywall } from '@/components/account/Paywall';
 
 export function generateStaticParams() {
   return loadCases().map((c) => ({ case: c.id }));
@@ -20,12 +24,15 @@ export default async function CasePage({ params }: { params: Promise<{ case: str
   const id = (await params).case;
   const c = loadCases().find((x) => x.id === id);
   if (!c) notFound();
+  const viewer = await getViewer();
   const sources = Object.fromEntries(loadSources().map((s) => [s.id, { short: s.short, url: s.url ?? undefined }]));
   const pearls = loadPearls().map(({ drugs, title, note, verdict }) => ({ drugs, title, note, verdict }));
   return (
     <Container narrow className="py-10 sm:py-14">
       <PracticeHead kicker={`Case Simulator · ${c.syndrome}`} title={c.title} intro={<span className="inline-flex gap-2">{c.free ? <Badge tone="green">Free case</Badge> : <Badge tone="gold">Premium case</Badge>}</span>} back={{ href: '/practice/case-simulator', label: 'All cases' }} />
-      <CaseRunner data={c} matrix={getLiteMatrix()} pearls={pearls} sources={sources} />
+      {caseOpen(c, loadSettings(), viewer)
+        ? <CaseRunner data={c} matrix={getLiteMatrix()} pearls={pearls} sources={sources} />
+        : <><p className="mt-8 text-[1.1rem] leading-relaxed">{c.patient}</p><Paywall title="Premium case" body="One case is free. This patient, and every other case, unlocks with the Founding Member plan." signedIn={!!viewer} /></>}
     </Container>
   );
 }

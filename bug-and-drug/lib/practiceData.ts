@@ -14,6 +14,12 @@ export function bankQuestions(): BankQuestion[] {
   return qs;
 }
 
+/** Questions from each module's free lessons (by lesson position). */
+export function freeQuestions(qs: BankQuestion[], freePerModule: number): BankQuestion[] {
+  const free = new Set(loadAllModules().flatMap((m) => m.lessons.slice(0, freePerModule).map((l) => `${m.id}/${l.slug}`)));
+  return qs.filter((q) => q.module && q.lesson && free.has(`${q.module}/${q.lesson}`));
+}
+
 export function challengePool(): BankQuestion[] {
   const own: BankQuestion[] = loadChallenges().map((c) => ({ key: `challenge:${c.id}`, ...c.question }));
   return [...own, ...bankQuestions()].map(({ key, stem, options, answer, explanation, why_not, level, drugs, organisms, module, lesson, source }) => ({ key, stem, options, answer, explanation, why_not, level, drugs, organisms, module, lesson, source }));

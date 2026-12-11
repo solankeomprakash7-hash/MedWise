@@ -1,0 +1,10 @@
+{
+  "apiKey": "AIzaSyDokxhZi3IFo94JabdMAnv7DFQxBsBwFSo",
+  "authDomain": "medwise-ecg.firebaseapp.com",
+  "projectId": "medwise-ecg",
+  "firestoreDatabaseId": "(default)",
+  "storageBucket": "medwise-ecg.firebasestorage.app",
+  "messagingSenderId": "1061080069651",
+  "appId": "1:1061080069651:web:7ec2fcd11a0f6c5c1bb1e6",
+  "measurementId": "G-ZD7XMXG429"
+}

@@ -29,6 +29,7 @@ export function writeStore<T>(key: string, empty: T, next: T) {
   e.cache = next;
   try { window.localStorage.setItem(key, JSON.stringify(next)); } catch { /* private mode: keep in memory */ }
   e.listeners.forEach((l) => l());
+  window.dispatchEvent(new Event('mw-local-change'));
 }
 
 export function useStore<T>(key: string, empty: T): T {
@@ -51,3 +52,11 @@ export const KEYS = {
   missed: 'mw-bd-missed',
   cases: 'mw-bd-cases',
 } as const;
+
+/** Overwrite a store without announcing a local change (used when merging with the account). */
+export function replaceStore<T>(key: string, empty: T, next: T) {
+  const e = entry(key, empty);
+  e.cache = next;
+  try { window.localStorage.setItem(key, JSON.stringify(next)); } catch { /* ignore */ }
+  e.listeners.forEach((l) => l());
+}

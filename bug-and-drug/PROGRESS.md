@@ -13,7 +13,7 @@ Read this first in any new session. It records what is done, what is next, and e
 | 5 | Learn engine; write Modules 0, 1, 2 in full | Done (checked) |
 | 6 | Remaining modules (3–4, 5–7, 8–10) | Done: all 11 modules, 84 lessons, 84 quizzes written |
 | 7 | Practice: cases, quiz bank, flashcards, Daily Challenge, labs | Done: 6 cases, 459-question bank, 396 flashcards, Daily Challenge, Gram Stain Lab, Mechanism Theatre, Build-a-Regimen |
-| 8 | Accounts, plans, Razorpay (test), learning paths | |
+| 8 | Accounts, plans, Razorpay (test), learning paths | Done in code. Goes live once the hosting settings in `SETUP.md` are filled in |
 | 9 | Growth: /links, share images, OG images, UTM, admin | |
 | 10 | Launch checklist | |
 
@@ -73,6 +73,14 @@ Read this first in any new session. It records what is done, what is next, and e
 46. **Mechanism Theatre** content lives in `data/mechanism-theatre.json` (10 drug classes, each with its attack and 1–4 counter-moves). **Gram Stain Lab** uses every Gram-stainable base organism (no resistance variants, acid-fast, intracellular-only or spirochaete organisms) and teaches over- and under-decolourising artefacts.
 47. **New sources:** ATS/IDSA CAP 2019, STOP-IT (NEJM 2015), IDSA SSTI 2014, INTREST (NEJM 2023), IDSA febrile neutropenia 2010/2011.
 48. **Premium cases** show a "Premium" badge; access control comes with accounts in Phase 8. The ESBL urosepsis case stays the free one.
+49. **One MedWise account:** Bug & Drug reuses the ECG course's Firebase project (`medwise-ecg`) and Razorpay account, so the same Google or email login works for both. The Bug & Drug plan is stored separately at `users/{uid}.bugDrug` ({plan, since, until}), so buying one product never unlocks the other.
+50. **Separate payment records:** Bug & Drug orders go in Firestore `bdPayments` and carry the note `product: bug-drug`; the founding counter is `bdStats/founding.sold`. Payment is confirmed twice (the browser's signed reply and Razorpay's webhook); whichever arrives first unlocks, and the second does nothing.
+51. **Sign-in session:** the server checks the Firebase token once (verified email, signed in within 5 minutes) and sets a 14-day httpOnly `__session` cookie. Locked pages are decided on the server, so a paid lesson's text is never sent to a free visitor.
+52. **Free plan:** full matrix and drug/organism pages; first 2 lessons in every module; the ESBL urosepsis case; quiz bank questions from the free lessons; the Spectrum flashcard deck; 3 Build-a-Regimen syndromes; Daily Challenge, Gram Stain Lab, Mechanism Theatre; progress synced to the account.
+53. **Prices** come from `content/settings.json` (₹499 for the first 500 Founding Members, then ₹999/year). One payment buys one year; there is **no auto-renewal** (Indian RBI e-mandate rules make card auto-debit fragile; a reminder is simpler). Paying again extends from the current end date.
+54. **Progress sync:** progress stays in the browser and is merged with the account copy at sign-in (the furthest progress wins), then saved to `users/{uid}/bugdrug/state` through the server only.
+55. **firestore.rules** (shared with the ECG course) now also protects `bugDrug`, `bugDrugUtm`, `bugDrugJoined`, `users/{uid}/bugdrug/*`, `bdPayments` and `bdStats` from browser writes. It must be published in the Firebase console (SETUP.md step 3).
+56. **Learning paths** live in `content/paths.json`; each path page lists its modules in order with progress, and the NEET PG/NExT path links to the quiz bank and flashcards.
 
 ## Phase 6, batches 2–3 numbers
 

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { ModuleCatalogue } from '@/components/ModuleCatalogue';
+import { PathGrid } from '@/components/learn/Paths';
 import { ContinueCard } from '@/components/learn/ProgressBits';
 import { Container, Kicker, StatTile } from '@/components/ui';
 import { loadModules, loadSettings, loadTools } from '@/lib/content';
@@ -33,13 +34,20 @@ export default function LearnPage() {
       <div className="mt-10 border border-gold bg-gold-wash/50 px-5 py-4">
         <p className="text-[1.05rem]">
           Start with <strong>{settings.freeLessonsPerModule} free lessons in every module</strong> · Unlock everything with the{' '}
-          <a href="/#offer" className="font-semibold text-gold-ink underline underline-offset-4">{settings.offer.name} offer</a>
+          <a href="/pricing" className="font-semibold text-gold-ink underline underline-offset-4">{settings.offer.name} offer</a>
         </p>
       </div>
 
       <div className="mt-10">
         <ModuleCatalogue cards={cards} />
       </div>
+
+      <section className="mt-16">
+        <Kicker>Learning paths</Kicker>
+        <h2 className="mt-3 text-3xl sm:text-4xl">Not sure where to start?</h2>
+        <p className="mt-2 max-w-2xl text-ink-soft">Pick the path for your stage: the right modules, in the right order.</p>
+        <PathGrid />
+      </section>
     </Container>
   );
 }
