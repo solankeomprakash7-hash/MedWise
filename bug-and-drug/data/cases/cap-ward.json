@@ -1,0 +1,227 @@
+{
+  "id": "cap-ward",
+  "title": "The shopkeeper who could not finish a sentence",
+  "syndrome": "Community-acquired pneumonia",
+  "free": false,
+  "patient": "A 58-year-old shopkeeper with four days of fever and a cough with rusty sputum. No hospital stay or antibiotics in the past three months. Respiratory rate 32/min, blood pressure 112/70 mmHg, SpO2 92% on air, alert. Urea 54 mg/dL. Chest X-ray: right lower lobe consolidation. CURB-65 score 2: admitted to the ward.",
+  "steps": [
+    {
+      "day": 0,
+      "title": "Day 0: the first dose",
+      "situation": "Blood cultures, a sputum Gram stain and culture, and a urinary pneumococcal antigen have been sent. A sputum test for TB is planned.",
+      "question": "Which empirical regimen do you start?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Ceftriaxone plus azithromycin",
+          "drugs": [
+            "ceftriaxone",
+            "azithromycin"
+          ],
+          "feedback": "A β-lactam for pneumococcus plus a macrolide for atypical organisms: the standard ward regimen for moderate CAP.",
+          "scores": {
+            "outcome": 90,
+            "spectrum": 45,
+            "collateral": 40,
+            "cost": 30,
+            "toxicity": 20
+          },
+          "ideal": true
+        },
+        {
+          "id": "b",
+          "label": "Oral amoxicillin alone",
+          "drugs": [
+            "amoxicillin"
+          ],
+          "feedback": "Right for a well outpatient, but he has CURB-65 of 2 and is hypoxic. He needs IV therapy and atypical cover.",
+          "scores": {
+            "outcome": 60,
+            "spectrum": 20,
+            "collateral": 20,
+            "cost": 10,
+            "toxicity": 10
+          },
+          "ideal": false
+        },
+        {
+          "id": "c",
+          "label": "Piperacillin-tazobactam plus vancomycin",
+          "drugs": [
+            "piperacillin-tazobactam",
+            "vancomycin"
+          ],
+          "feedback": "Nothing suggests Pseudomonas or MRSA: no recent hospital stay, no structural lung disease, no necrotising pneumonia. This adds kidney injury and resistance pressure.",
+          "scores": {
+            "outcome": 80,
+            "spectrum": 95,
+            "collateral": 90,
+            "cost": 85,
+            "toxicity": 75
+          },
+          "ideal": false
+        },
+        {
+          "id": "d",
+          "label": "Levofloxacin alone",
+          "drugs": [
+            "levofloxacin"
+          ],
+          "feedback": "It covers CAP, but in India a fluoroquinolone can partly treat and mask tuberculosis. Keep it for patients with a serious β-lactam allergy, after sending sputum for TB.",
+          "scores": {
+            "outcome": 85,
+            "spectrum": 55,
+            "collateral": 60,
+            "cost": 30,
+            "toxicity": 40
+          },
+          "ideal": false
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "title": "Day 2: the results",
+      "situation": "Blood cultures grow Streptococcus pneumoniae, susceptible to penicillin. The urinary pneumococcal antigen is positive. He has been afebrile for 36 hours, his oxygen saturation is 96% on air, and he is eating.",
+      "question": "What do you do with the antibiotics?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Switch to oral amoxicillin",
+          "drugs": [
+            "amoxicillin"
+          ],
+          "feedback": "Penicillin-susceptible pneumococcus: the narrowest effective drug, by mouth, now that he is stable. Azithromycin can stop because the cause is known.",
+          "scores": {
+            "outcome": 92,
+            "spectrum": 15,
+            "collateral": 15,
+            "cost": 5,
+            "toxicity": 10
+          },
+          "ideal": true
+        },
+        {
+          "id": "b",
+          "label": "Continue IV ceftriaxone plus azithromycin",
+          "drugs": [
+            "ceftriaxone",
+            "azithromycin"
+          ],
+          "feedback": "It works, but he no longer needs IV therapy or atypical cover.",
+          "scores": {
+            "outcome": 90,
+            "spectrum": 45,
+            "collateral": 40,
+            "cost": 35,
+            "toxicity": 20
+          },
+          "ideal": false
+        },
+        {
+          "id": "c",
+          "label": "Switch to oral cefixime",
+          "drugs": [
+            "cefixime"
+          ],
+          "feedback": "Cefixime is poorly absorbed and weak against pneumococcus. A poor step-down.",
+          "scores": {
+            "outcome": 60,
+            "spectrum": 30,
+            "collateral": 35,
+            "cost": 10,
+            "toxicity": 10
+          },
+          "ideal": false
+        },
+        {
+          "id": "d",
+          "label": "Switch to oral moxifloxacin",
+          "drugs": [
+            "moxifloxacin"
+          ],
+          "feedback": "Active, but much broader than needed, and it can mask TB.",
+          "scores": {
+            "outcome": 88,
+            "spectrum": 55,
+            "collateral": 55,
+            "cost": 20,
+            "toxicity": 35
+          },
+          "ideal": false
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "title": "Day 5: the stop date",
+      "situation": "He has been stable for more than 48 hours, walking on the ward, with a falling CRP. The chest X-ray still shows shadowing.",
+      "question": "When do you stop?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Stop after 5 days in total",
+          "drugs": [],
+          "feedback": "Five days is enough for CAP once the patient has been stable for 48 hours. The X-ray takes weeks to clear and is not a reason to continue.",
+          "scores": {
+            "outcome": 92,
+            "spectrum": 10,
+            "collateral": 10,
+            "cost": 5,
+            "toxicity": 5
+          },
+          "ideal": true
+        },
+        {
+          "id": "b",
+          "label": "Continue to 10 days",
+          "drugs": [],
+          "feedback": "No better than 5 days in trials, with more side effects.",
+          "scores": {
+            "outcome": 90,
+            "spectrum": 25,
+            "collateral": 30,
+            "cost": 15,
+            "toxicity": 15
+          },
+          "ideal": false
+        },
+        {
+          "id": "c",
+          "label": "Continue until the X-ray is clear",
+          "drugs": [],
+          "feedback": "Radiological clearing lags behind recovery by 4–6 weeks. Repeat the X-ray at 6 weeks in a smoker over 50 to exclude cancer instead.",
+          "scores": {
+            "outcome": 88,
+            "spectrum": 45,
+            "collateral": 50,
+            "cost": 30,
+            "toxicity": 25
+          },
+          "ideal": false
+        },
+        {
+          "id": "d",
+          "label": "Continue for 14 days because there was bacteraemia",
+          "drugs": [],
+          "feedback": "Uncomplicated pneumococcal bacteraemia with a quick response does not need a long course.",
+          "scores": {
+            "outcome": 88,
+            "spectrum": 40,
+            "collateral": 45,
+            "cost": 25,
+            "toxicity": 20
+          },
+          "ideal": false
+        }
+      ]
+    }
+  ],
+  "debrief": "A ward-level CAP needed a β-lactam plus atypical cover. The blood culture and antigen named pneumococcus, so the regimen narrowed to oral amoxicillin, and five days in total was enough once he was stable.",
+  "sources": [
+    "ats-idsa-cap-2019",
+    "ncdc-icmr-2025",
+    "harrison-22"
+  ],
+  "reviewed": false
+}

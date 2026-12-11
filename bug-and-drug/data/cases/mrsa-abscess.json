@@ -1,0 +1,226 @@
+{
+  "id": "mrsa-abscess",
+  "title": "The abscess that came back",
+  "syndrome": "Skin abscess with cellulitis (MRSA risk)",
+  "free": false,
+  "patient": "A 35-year-old man with a painful, fluctuant 4 cm swelling on his thigh and 8 cm of surrounding redness. Temperature 38.3 °C; otherwise well, with a normal blood pressure. Last year an abscess on his arm grew MRSA.",
+  "steps": [
+    {
+      "day": 0,
+      "title": "Day 0: the first plan",
+      "situation": "He can take tablets and is not septic.",
+      "question": "What do you do?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Incision and drainage, send pus for culture, and start oral co-trimoxazole",
+          "drugs": [
+            "co-trimoxazole"
+          ],
+          "feedback": "Drainage is the main treatment. With previous MRSA and surrounding cellulitis, an oral MRSA-active drug is reasonable (co-trimoxazole, doxycycline or clindamycin).",
+          "scores": {
+            "outcome": 90,
+            "spectrum": 25,
+            "collateral": 30,
+            "cost": 10,
+            "toxicity": 20
+          },
+          "ideal": true
+        },
+        {
+          "id": "b",
+          "label": "Admit for IV vancomycin plus piperacillin-tazobactam",
+          "drugs": [
+            "vancomycin",
+            "piperacillin-tazobactam"
+          ],
+          "feedback": "He is not septic and does not need IV therapy. Pip-taz adds nothing for a skin abscess.",
+          "scores": {
+            "outcome": 80,
+            "spectrum": 90,
+            "collateral": 85,
+            "cost": 85,
+            "toxicity": 70
+          },
+          "ideal": false
+        },
+        {
+          "id": "c",
+          "label": "Oral cefalexin, no drainage",
+          "drugs": [
+            "cefalexin"
+          ],
+          "feedback": "An undrained abscess needs drainage, and cefalexin does not cover MRSA.",
+          "scores": {
+            "outcome": 40,
+            "spectrum": 20,
+            "collateral": 20,
+            "cost": 5,
+            "toxicity": 10
+          },
+          "ideal": false
+        },
+        {
+          "id": "d",
+          "label": "Oral linezolid, no drainage",
+          "drugs": [
+            "linezolid"
+          ],
+          "feedback": "Drainage is the key step, and linezolid is a Reserve drug. Keep it for when nothing else works.",
+          "scores": {
+            "outcome": 60,
+            "spectrum": 45,
+            "collateral": 40,
+            "cost": 60,
+            "toxicity": 40
+          },
+          "ideal": false
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "title": "Day 2: the pus culture",
+      "situation": "Pus grows MRSA, susceptible to co-trimoxazole, doxycycline, clindamycin, linezolid and vancomycin, and resistant to erythromycin and ciprofloxacin. The redness is receding and the fever has gone.",
+      "question": "What next?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Continue oral co-trimoxazole",
+          "drugs": [
+            "co-trimoxazole"
+          ],
+          "feedback": "Active, oral and narrow. Check potassium and creatinine if he is older or on ACE inhibitors.",
+          "scores": {
+            "outcome": 92,
+            "spectrum": 25,
+            "collateral": 25,
+            "cost": 10,
+            "toxicity": 20
+          },
+          "ideal": true
+        },
+        {
+          "id": "b",
+          "label": "Switch to linezolid to be safe",
+          "drugs": [
+            "linezolid"
+          ],
+          "feedback": "He is improving on an active drug. Switching to a Reserve drug adds cost and toxicity for nothing.",
+          "scores": {
+            "outcome": 88,
+            "spectrum": 45,
+            "collateral": 40,
+            "cost": 60,
+            "toxicity": 40
+          },
+          "ideal": false
+        },
+        {
+          "id": "c",
+          "label": "Switch to IV vancomycin",
+          "drugs": [
+            "vancomycin"
+          ],
+          "feedback": "He does not need IV therapy.",
+          "scores": {
+            "outcome": 85,
+            "spectrum": 40,
+            "collateral": 40,
+            "cost": 55,
+            "toxicity": 45
+          },
+          "ideal": false
+        },
+        {
+          "id": "d",
+          "label": "Add ciprofloxacin",
+          "drugs": [
+            "co-trimoxazole",
+            "ciprofloxacin"
+          ],
+          "feedback": "The MRSA is resistant to ciprofloxacin, and it adds C. difficile risk.",
+          "scores": {
+            "outcome": 85,
+            "spectrum": 60,
+            "collateral": 65,
+            "cost": 30,
+            "toxicity": 35
+          },
+          "ideal": false
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "title": "Day 5: the stop date",
+      "situation": "The wound is granulating, the redness has almost gone, and he is back at work.",
+      "question": "How long should the course be?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "5–7 days in total, guided by the response",
+          "drugs": [],
+          "feedback": "After good drainage, a short course is enough for most skin abscesses with cellulitis.",
+          "scores": {
+            "outcome": 92,
+            "spectrum": 10,
+            "collateral": 10,
+            "cost": 5,
+            "toxicity": 10
+          },
+          "ideal": true
+        },
+        {
+          "id": "b",
+          "label": "14 days",
+          "drugs": [],
+          "feedback": "Longer than needed after drainage.",
+          "scores": {
+            "outcome": 88,
+            "spectrum": 30,
+            "collateral": 35,
+            "cost": 20,
+            "toxicity": 25
+          },
+          "ideal": false
+        },
+        {
+          "id": "c",
+          "label": "Until the wound is fully healed",
+          "drugs": [],
+          "feedback": "Healing takes weeks; the infection does not need antibiotics that long.",
+          "scores": {
+            "outcome": 85,
+            "spectrum": 45,
+            "collateral": 50,
+            "cost": 30,
+            "toxicity": 35
+          },
+          "ideal": false
+        },
+        {
+          "id": "d",
+          "label": "21 days, then decolonisation for all his family",
+          "drugs": [],
+          "feedback": "Too long. Decolonisation is considered only for recurrent infections despite good hygiene measures.",
+          "scores": {
+            "outcome": 85,
+            "spectrum": 55,
+            "collateral": 60,
+            "cost": 40,
+            "toxicity": 40
+          },
+          "ideal": false
+        }
+      ]
+    }
+  ],
+  "debrief": "Drainage treated the abscess. An oral MRSA-active Access drug, confirmed by the culture, was enough, and a short course finished the job.",
+  "sources": [
+    "idsa-ssti-2014",
+    "ncdc-icmr-2025",
+    "harrison-22"
+  ],
+  "reviewed": false
+}

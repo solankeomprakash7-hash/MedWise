@@ -68,3 +68,9 @@ export function getCompactMatrix(): CompactMatrix {
 }
 
 export const sourceShortNames = (): Record<string, string> => Object.fromEntries(loadSources().map((s) => [s.id, s.short]));
+
+/** Ratings only (no reasons or sources): enough for Build-a-Regimen and the case simulator's Redundancy Detector. */
+export function getLiteMatrix(): CompactMatrix {
+  const m = getCompactMatrix();
+  return { ...m, reason: [], reasons: [], source: [], sources: [], india: {} };
+}

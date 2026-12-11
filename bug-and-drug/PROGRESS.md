@@ -9,10 +9,10 @@ Read this first in any new session. It records what is done, what is next, and e
 | 1 | Foundation: setup, design system, navigation, landing shell, content structures with samples | Done |
 | 2 | Spectrum Matrix v1 (full drug and organism lists, coverage, REVIEW-SHEET.csv) | Done. All 6,816 cells approved by the specialists (11 Dec 2026) |
 | 3 | Compare mode, Redundancy Detector, drug and organism pages | Done (checked) |
-| 4 | Reel Mode | **Skipped at Dr. Solanke's request** (the monitor icon in the header is a placeholder; remove or reuse later) |
+| 4 | Reel Mode | **Skipped at Dr. Solanke's request** (the header placeholder icon was removed in Phase 7) |
 | 5 | Learn engine; write Modules 0, 1, 2 in full | Done (checked) |
 | 6 | Remaining modules (3–4, 5–7, 8–10) | Done: all 11 modules, 84 lessons, 84 quizzes written |
-| 7 | Practice: cases, quiz bank, flashcards, Daily Challenge, labs | |
+| 7 | Practice: cases, quiz bank, flashcards, Daily Challenge, labs | Done: 6 cases, 459-question bank, 396 flashcards, Daily Challenge, Gram Stain Lab, Mechanism Theatre, Build-a-Regimen |
 | 8 | Accounts, plans, Razorpay (test), learning paths | |
 | 9 | Growth: /links, share images, OG images, UTM, admin | |
 | 10 | Launch checklist | |
@@ -63,6 +63,16 @@ Read this first in any new session. It records what is done, what is next, and e
 37. **Working style (Dr. Solanke, 11 Dec 2026): "Go ahead, don't ask step by step."** Build continuously through the remaining phases and report at the end, instead of stopping for "go" after each phase.
 38. **Quizzes for Modules 5–10 have 5 questions each** (Modules 0–4 have 6–8); all within the 5–8 rule.
 39. **Extended infusion evidence:** cited as BLING III (Dulhunty et al., JAMA 2024), not BALANCE (BALANCE was the 7- vs 14-day bacteraemia trial). Fixed in Module 2, Lesson 7 quiz and Module 9, Lesson 1.
+
+40. **Practice routes** use the tool ids: `/practice/case-simulator`, `/quiz-bank`, `/flashcards`, `/daily-challenge`, `/gram-stain-lab`, `/mechanism-theatre`, `/build-a-regimen`. Scores, streaks, missed questions and flashcard boxes are saved on the device (`lib/store.ts`) until accounts arrive in Phase 8.
+41. **Case scoring** (`lib/practice.ts`): the five meters are the average of the choices so far; the steward score is half Outcome and half restraint (100 minus the average of the four harm meters). A test checks that, at every step of every case, the ideal choice scores best.
+42. **Redundancy Detector in cases:** any multi-drug choice whose drugs overlap on at least one organism (Preferred or Active) opens the detector, listing what each extra drug adds and any matching pearl; the learner keeps the regimen or thinks again. It also fires for justified pairs such as ceftriaxone + azithromycin, where it shows what azithromycin adds (the atypicals).
+43. **Flashcards are built from the data files** (`lib/flashcards.ts`): a spectrum card per drug (organisms it is Preferred for), toxicity, dose and mechanism cards per drug, and an intrinsic-resistance card per organism, plus the hand-written cards in `data/flashcards.json`. Editing a drug updates its cards. Intervals: 1, 3, 7, 14 days; 20 new cards per session.
+44. **Daily Challenge** draws from the hand-written challenges plus every lesson question, in a fixed shuffled order that changes at midnight India time and does not repeat until the whole pool has been used (about 15 months).
+45. **Build-a-Regimen syndromes** live in `data/syndromes.json` (must-cover and consider organisms, an example regimen, note and source). In a urinary syndrome, "Urinary only" counts as cover. A test checks every example regimen covers every must-cover organism; this caught that *Proteus* resists nitrofurantoin (now "consider" in cystitis) and that, with the reviewed ratings, no single drug covers Pseudomonas and Acinetobacter in an Indian ICU (HAP/VAP example is now meropenem + amikacin, Acinetobacter "consider").
+46. **Mechanism Theatre** content lives in `data/mechanism-theatre.json` (10 drug classes, each with its attack and 1–4 counter-moves). **Gram Stain Lab** uses every Gram-stainable base organism (no resistance variants, acid-fast, intracellular-only or spirochaete organisms) and teaches over- and under-decolourising artefacts.
+47. **New sources:** ATS/IDSA CAP 2019, STOP-IT (NEJM 2015), IDSA SSTI 2014, INTREST (NEJM 2023), IDSA febrile neutropenia 2010/2011.
+48. **Premium cases** show a "Premium" badge; access control comes with accounts in Phase 8. The ESBL urosepsis case stays the free one.
 
 ## Phase 6, batches 2–3 numbers
 

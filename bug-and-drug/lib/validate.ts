@@ -25,6 +25,8 @@ export function validateContent(): { problems: string[]; summary: Record<string,
   const quizzes = attempt('data/quizzes', C.loadQuizzes) ?? [];
   const cases = attempt('data/cases', C.loadCases) ?? [];
   const challenges = attempt('data/challenges.json', C.loadChallenges) ?? [];
+  const acts = attempt('data/mechanism-theatre.json', C.loadMechanismActs) ?? [];
+  const syndromes = attempt('data/syndromes.json', C.loadSyndromes) ?? [];
   const cards = attempt('data/flashcards.json', C.loadFlashcards) ?? [];
   attempt('content/settings.json', C.loadSettings);
 
@@ -148,6 +150,15 @@ export function validateContent(): { problems: string[]; summary: Record<string,
       st.choices.forEach((c) => c.drugs.forEach((d) => drug(`case ${cs.id}, day ${st.day}`, d)));
     }
   }
+  dupes('case', cases.map((c) => c.id));
+  dupes('syndrome', syndromes.map((s) => s.id));
+  for (const sy of syndromes) {
+    sy.organisms.forEach((o) => org(`syndrome ${sy.id}`, o.id));
+    sy.example.forEach((d) => drug(`syndrome ${sy.id}, example`, d));
+    src(`syndrome ${sy.id}`, sy.source);
+    dupes(`syndrome ${sy.id} organism`, sy.organisms.map((o) => o.id));
+  }
+  for (const a of acts) { a.examples.forEach((d) => drug(`mechanism theatre ${a.id}`, d)); src(`mechanism theatre ${a.id}`, a.source); }
   if (tools.length === 0) problems.push('content/tools.json: no tools listed');
 
   return {
@@ -157,7 +168,7 @@ export function validateContent(): { problems: string[]; summary: Record<string,
       unreviewedCells: coverage.filter((c) => !c.reviewed).length,
       modules: modules.filter((m) => m.visibility === 'live').length,
       lessonsWritten: modules.flatMap((m) => m.lessons).filter((l) => l.status === 'written').length,
-      quizzes: quizzes.length, cases: cases.length, challenges: challenges.length, flashcards: cards.length,
+      quizzes: quizzes.length, cases: cases.length, syndromes: syndromes.length, challenges: challenges.length, flashcards: cards.length,
     },
   };
 }

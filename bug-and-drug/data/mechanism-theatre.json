@@ -1,0 +1,62 @@
+[
+  { "id": "beta-lactams", "name": "β-lactams", "target": "cell_wall", "examples": ["amoxicillin", "ceftriaxone", "piperacillin-tazobactam", "meropenem"],
+    "attack": "β-lactams bind the penicillin-binding proteins (PBPs) that cross-link the peptidoglycan wall. The wall weakens as the cell grows, and the cell bursts. They kill growing bacteria.",
+    "counters": [
+      { "kind": "enzyme", "name": "β-lactamases", "how": "Enzymes that cut the β-lactam ring before the drug reaches its target. ESBLs destroy cephalosporins; carbapenemases (NDM, OXA-48, KPC) destroy carbapenems too.", "seen_in": "ESBL E. coli and Klebsiella, CRE" },
+      { "kind": "target", "name": "Altered PBPs", "how": "A new or changed penicillin-binding protein that β-lactams cannot hold. MRSA carries PBP2a (mecA); penicillin-resistant pneumococci have mosaic PBPs.", "seen_in": "MRSA, penicillin-resistant S. pneumoniae" },
+      { "kind": "porin", "name": "Porin loss", "how": "Gram-negatives close the channels in their outer membrane, so less drug gets in. Loss of OprD makes Pseudomonas resistant to imipenem.", "seen_in": "Pseudomonas, Enterobacter, Klebsiella" },
+      { "kind": "efflux", "name": "Efflux pumps", "how": "Pumps throw the drug back out across the membrane.", "seen_in": "Pseudomonas (MexAB-OprM)" }
+    ], "source": "harrison-22", "lesson": "/learn/how-bugs-fight-back" },
+  { "id": "glycopeptides", "name": "Glycopeptides", "target": "cell_wall", "examples": ["vancomycin", "teicoplanin"],
+    "attack": "Vancomycin binds the D-Ala-D-Ala end of the wall building blocks, so they cannot be added to the wall. Too large to cross the Gram-negative outer membrane, it works only against Gram-positives.",
+    "counters": [
+      { "kind": "target", "name": "D-Ala-D-Lac", "how": "vanA and vanB genes rebuild the end of the building block as D-Ala-D-Lac, which vancomycin barely binds.", "seen_in": "VRE (E. faecium)" },
+      { "kind": "wall", "name": "A thicker wall", "how": "Extra layers of wall trap vancomycin before it reaches the growing edge, raising the MIC.", "seen_in": "VISA and hVISA" }
+    ], "source": "harrison-22", "lesson": "/learn/how-bugs-fight-back" },
+  { "id": "aminoglycosides", "name": "Aminoglycosides", "target": "ribosome_30s", "examples": ["gentamicin", "amikacin"],
+    "attack": "Aminoglycosides bind the 30S subunit and make the ribosome misread the genetic code. Faulty proteins damage the membrane and the cell dies quickly. Uptake needs oxygen, so they do not work against anaerobes.",
+    "counters": [
+      { "kind": "enzyme", "name": "Modifying enzymes", "how": "Enzymes attach chemical groups to the drug so it no longer binds. Amikacin resists most of them.", "seen_in": "Enterobacterales, Pseudomonas, enterococci" },
+      { "kind": "target", "name": "16S rRNA methylases", "how": "The ribosome is chemically marked so no aminoglycoside binds. Often travels with NDM.", "seen_in": "NDM-producing CRE" },
+      { "kind": "efflux", "name": "Efflux pumps", "how": "Pumps remove the drug.", "seen_in": "Pseudomonas, Acinetobacter" }
+    ], "source": "harrison-22", "lesson": "/learn/how-bugs-fight-back" },
+  { "id": "macrolides", "name": "Macrolides and lincosamides", "target": "ribosome_50s", "examples": ["azithromycin", "clarithromycin", "clindamycin"],
+    "attack": "They bind the 50S subunit and block the tunnel the growing protein leaves through. Protein synthesis stops; the effect is mostly bacteriostatic.",
+    "counters": [
+      { "kind": "target", "name": "erm methylation", "how": "An erm gene marks the ribosome so macrolides and clindamycin cannot bind. Inducible erm explains the D-test.", "seen_in": "S. aureus, streptococci, pneumococci" },
+      { "kind": "efflux", "name": "mef efflux", "how": "A pump removes macrolides (not clindamycin).", "seen_in": "S. pneumoniae, S. pyogenes" }
+    ], "source": "harrison-22", "lesson": "/learn/how-bugs-fight-back" },
+  { "id": "tetracyclines", "name": "Tetracyclines", "target": "ribosome_30s", "examples": ["doxycycline", "minocycline", "tigecycline"],
+    "attack": "They bind the 30S subunit and stop new building blocks reaching the ribosome. They reach inside cells, which is why doxycycline treats scrub typhus and rickettsiae.",
+    "counters": [
+      { "kind": "efflux", "name": "tet efflux pumps", "how": "Pumps such as tet(A) push tetracycline out. Tigecycline was designed to escape most of them.", "seen_in": "Enterobacterales, staphylococci" },
+      { "kind": "target", "name": "Ribosomal protection", "how": "Proteins such as tet(M) dislodge the drug from the ribosome.", "seen_in": "Streptococci, enterococci, staphylococci" }
+    ], "source": "harrison-22", "lesson": "/learn/how-bugs-fight-back" },
+  { "id": "oxazolidinones", "name": "Oxazolidinones", "target": "ribosome_50s", "examples": ["linezolid", "tedizolid"],
+    "attack": "Linezolid binds the 50S subunit and stops the ribosome assembling at the start of protein synthesis. It works against MRSA and VRE.",
+    "counters": [
+      { "kind": "target", "name": "23S rRNA mutations and cfr", "how": "Mutations in the ribosome, or the cfr gene that marks it, stop linezolid binding. Long courses select for them.", "seen_in": "MRSA, VRE, coagulase-negative staphylococci" }
+    ], "source": "harrison-22", "lesson": "/learn/how-bugs-fight-back" },
+  { "id": "fluoroquinolones", "name": "Fluoroquinolones", "target": "dna", "examples": ["ciprofloxacin", "levofloxacin", "moxifloxacin"],
+    "attack": "They trap DNA gyrase and topoisomerase IV on the DNA, causing breaks the cell cannot repair. Rapidly bactericidal.",
+    "counters": [
+      { "kind": "target", "name": "Gyrase and topoisomerase mutations", "how": "Step-by-step mutations in gyrA and parC lower binding; each step raises the MIC.", "seen_in": "E. coli, Salmonella Typhi, gonococcus" },
+      { "kind": "efflux", "name": "Efflux pumps", "how": "Pumps reduce the drug inside the cell.", "seen_in": "Pseudomonas, Enterobacterales" },
+      { "kind": "bypass", "name": "qnr protection", "how": "Qnr proteins shield the gyrase from the drug, giving low-level resistance that helps mutations take hold.", "seen_in": "Enterobacterales" }
+    ], "source": "harrison-22", "lesson": "/learn/how-bugs-fight-back" },
+  { "id": "folate", "name": "Folate inhibitors", "target": "folate", "examples": ["co-trimoxazole", "trimethoprim"],
+    "attack": "Sulfamethoxazole and trimethoprim block two steps in the folate pathway that bacteria need to make DNA. Together they are much stronger than either alone.",
+    "counters": [
+      { "kind": "bypass", "name": "Drug-resistant enzymes", "how": "Plasmid sul and dfr genes add new versions of the enzymes that the drugs do not block: the cell simply goes around them.", "seen_in": "E. coli, Klebsiella, Shigella" }
+    ], "source": "harrison-22", "lesson": "/learn/how-bugs-fight-back" },
+  { "id": "polymyxins", "name": "Polymyxins", "target": "cell_membrane", "examples": ["colistin", "polymyxin-b"],
+    "attack": "Positively charged polymyxins bind the negative lipid A of the outer membrane, push the membrane apart and make the cell leak.",
+    "counters": [
+      { "kind": "target", "name": "Lipid A modification", "how": "The cell adds positive groups to lipid A so the drug is repelled. mcr genes on plasmids do this and spread between bacteria; mgrB mutations do it in Klebsiella.", "seen_in": "CRE, Acinetobacter" }
+    ], "source": "harrison-22", "lesson": "/learn/how-bugs-fight-back" },
+  { "id": "rifamycins", "name": "Rifamycins", "target": "rna", "examples": ["rifampicin"],
+    "attack": "Rifampicin blocks the RNA polymerase that reads DNA into RNA. It penetrates biofilm and cells.",
+    "counters": [
+      { "kind": "target", "name": "rpoB mutations", "how": "One mutation in the polymerase gene is enough. That is why rifampicin is never used alone.", "seen_in": "S. aureus, M. tuberculosis" }
+    ], "source": "harrison-22", "lesson": "/learn/how-bugs-fight-back" }
+]

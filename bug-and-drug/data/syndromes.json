@@ -1,0 +1,407 @@
+[
+  {
+    "id": "cap-ward",
+    "name": "Community-acquired pneumonia (ward)",
+    "setting": "Adult admitted to the ward, no recent hospital stay or antibiotics.",
+    "urinary": false,
+    "organisms": [
+      {
+        "id": "streptococcus-pneumoniae",
+        "need": "must"
+      },
+      {
+        "id": "haemophilus-influenzae",
+        "need": "must"
+      },
+      {
+        "id": "mycoplasma-pneumoniae",
+        "need": "must"
+      },
+      {
+        "id": "legionella-pneumophila",
+        "need": "must"
+      },
+      {
+        "id": "chlamydia-pneumoniae",
+        "need": "must"
+      },
+      {
+        "id": "moraxella-catarrhalis",
+        "need": "consider"
+      },
+      {
+        "id": "mssa",
+        "need": "consider"
+      },
+      {
+        "id": "klebsiella-pneumoniae",
+        "need": "consider"
+      }
+    ],
+    "example": [
+      "ceftriaxone",
+      "azithromycin"
+    ],
+    "note": "A β-lactam for pneumococcus plus a macrolide or doxycycline for atypical organisms. Think of TB before reaching for a fluoroquinolone.",
+    "source": "ncdc-icmr-2025",
+    "reviewed": false
+  },
+  {
+    "id": "cystitis",
+    "name": "Uncomplicated cystitis",
+    "setting": "Non-pregnant woman, bladder symptoms only, no fever or flank pain.",
+    "urinary": true,
+    "organisms": [
+      {
+        "id": "escherichia-coli",
+        "need": "must"
+      },
+      {
+        "id": "klebsiella-pneumoniae",
+        "need": "must"
+      },
+      {
+        "id": "proteus-mirabilis",
+        "need": "consider"
+      },
+      {
+        "id": "staphylococcus-saprophyticus",
+        "need": "must"
+      },
+      {
+        "id": "esbl-e-coli",
+        "need": "consider"
+      },
+      {
+        "id": "enterococcus-faecalis",
+        "need": "consider"
+      }
+    ],
+    "example": [
+      "nitrofurantoin"
+    ],
+    "note": "Drugs that work only in urine count here. Nitrofurantoin or oral fosfomycin are first choices; keep fluoroquinolones for other infections. Proteus is naturally resistant to nitrofurantoin: if it grows, switch by susceptibility.",
+    "source": "ncdc-icmr-2025",
+    "reviewed": false
+  },
+  {
+    "id": "pyelonephritis",
+    "name": "Pyelonephritis",
+    "setting": "Fever and flank pain; infection in kidney tissue, often in the blood.",
+    "urinary": false,
+    "organisms": [
+      {
+        "id": "escherichia-coli",
+        "need": "must"
+      },
+      {
+        "id": "klebsiella-pneumoniae",
+        "need": "must"
+      },
+      {
+        "id": "proteus-mirabilis",
+        "need": "must"
+      },
+      {
+        "id": "esbl-e-coli",
+        "need": "consider"
+      },
+      {
+        "id": "esbl-k-pneumoniae",
+        "need": "consider"
+      },
+      {
+        "id": "enterococcus-faecalis",
+        "need": "consider"
+      }
+    ],
+    "example": [
+      "ceftriaxone"
+    ],
+    "note": "Drugs that work only in urine do not count: they do not reach kidney tissue or blood. With sepsis or ESBL risk, a carbapenem or an aminoglycoside covers ESBL producers.",
+    "source": "ncdc-icmr-2025",
+    "reviewed": false
+  },
+  {
+    "id": "intra-abdominal-community",
+    "name": "Intra-abdominal infection (community)",
+    "setting": "Perforated appendix or diverticulum, no recent hospital stay; source control planned.",
+    "urinary": false,
+    "organisms": [
+      {
+        "id": "escherichia-coli",
+        "need": "must"
+      },
+      {
+        "id": "klebsiella-pneumoniae",
+        "need": "must"
+      },
+      {
+        "id": "bacteroides-fragilis",
+        "need": "must"
+      },
+      {
+        "id": "anaerobic-gram-positive-cocci",
+        "need": "must"
+      },
+      {
+        "id": "proteus-mirabilis",
+        "need": "consider"
+      },
+      {
+        "id": "prevotella",
+        "need": "consider"
+      },
+      {
+        "id": "enterococcus-faecalis",
+        "need": "consider"
+      }
+    ],
+    "example": [
+      "ceftriaxone",
+      "metronidazole"
+    ],
+    "note": "Gut Enterobacterales plus anaerobes. Enterococcal cover is not needed in community infection with good source control.",
+    "source": "ncdc-icmr-2025",
+    "reviewed": false
+  },
+  {
+    "id": "cellulitis",
+    "name": "Cellulitis (non-purulent)",
+    "setting": "Spreading redness without pus; no MRSA risk factors.",
+    "urinary": false,
+    "organisms": [
+      {
+        "id": "streptococcus-pyogenes",
+        "need": "must"
+      },
+      {
+        "id": "streptococcus-agalactiae",
+        "need": "must"
+      },
+      {
+        "id": "mssa",
+        "need": "must"
+      },
+      {
+        "id": "mrsa",
+        "need": "consider"
+      }
+    ],
+    "example": [
+      "cefalexin"
+    ],
+    "note": "Streptococci cause most non-purulent cellulitis. Add MRSA cover only for pus, previous MRSA, or failure of β-lactam treatment.",
+    "source": "idsa-ssti-2014",
+    "reviewed": false
+  },
+  {
+    "id": "meningitis-adult",
+    "name": "Bacterial meningitis (adult, community)",
+    "setting": "Adult with fever, headache and neck stiffness. Coverage only; this matrix does not show CSF penetration.",
+    "urinary": false,
+    "organisms": [
+      {
+        "id": "streptococcus-pneumoniae",
+        "need": "must"
+      },
+      {
+        "id": "neisseria-meningitidis",
+        "need": "must"
+      },
+      {
+        "id": "streptococcus-pneumoniae-pen-r",
+        "need": "must"
+      },
+      {
+        "id": "listeria-monocytogenes",
+        "need": "consider"
+      },
+      {
+        "id": "haemophilus-influenzae",
+        "need": "consider"
+      }
+    ],
+    "example": [
+      "ceftriaxone",
+      "vancomycin"
+    ],
+    "note": "Ceftriaxone, with vancomycin where penicillin-resistant pneumococci are a concern. Add ampicillin for Listeria over 50 years, in pregnancy or with immunosuppression.",
+    "source": "harrison-22",
+    "reviewed": false
+  },
+  {
+    "id": "hap-vap-india",
+    "name": "HAP or VAP (Indian ICU)",
+    "setting": "Pneumonia after 5 days in an ICU with high ESBL and Acinetobacter rates.",
+    "urinary": false,
+    "organisms": [
+      {
+        "id": "pseudomonas-aeruginosa",
+        "need": "must"
+      },
+      {
+        "id": "klebsiella-pneumoniae",
+        "need": "must"
+      },
+      {
+        "id": "esbl-k-pneumoniae",
+        "need": "must"
+      },
+      {
+        "id": "acinetobacter-baumannii",
+        "need": "consider"
+      },
+      {
+        "id": "mssa",
+        "need": "must"
+      },
+      {
+        "id": "mrsa",
+        "need": "consider"
+      },
+      {
+        "id": "crab",
+        "need": "consider"
+      },
+      {
+        "id": "cre-oxa-48",
+        "need": "consider"
+      }
+    ],
+    "example": [
+      "meropenem",
+      "amikacin"
+    ],
+    "note": "In many Indian ICUs, no single drug reliably covers Pseudomonas and Acinetobacter: your unit's antibiogram decides. A carbapenem with an aminoglycoside until susceptibilities return is a common start. Add MRSA cover for MRSA colonisation or high local rates; add CRE or CRAB cover only with colonisation or a high local rate in a deteriorating patient.",
+    "source": "ncdc-icmr-2025",
+    "reviewed": false
+  },
+  {
+    "id": "febrile-neutropenia",
+    "name": "Febrile neutropenia",
+    "setting": "Stable patient, no focus, neutrophils below 500/µL.",
+    "urinary": false,
+    "organisms": [
+      {
+        "id": "pseudomonas-aeruginosa",
+        "need": "must"
+      },
+      {
+        "id": "escherichia-coli",
+        "need": "must"
+      },
+      {
+        "id": "klebsiella-pneumoniae",
+        "need": "must"
+      },
+      {
+        "id": "esbl-e-coli",
+        "need": "consider"
+      },
+      {
+        "id": "esbl-k-pneumoniae",
+        "need": "consider"
+      },
+      {
+        "id": "viridans-streptococci",
+        "need": "consider"
+      },
+      {
+        "id": "mssa",
+        "need": "consider"
+      },
+      {
+        "id": "coagulase-negative-staphylococci",
+        "need": "consider"
+      }
+    ],
+    "example": [
+      "piperacillin-tazobactam"
+    ],
+    "note": "An anti-pseudomonal β-lactam alone. Vancomycin only for line or skin infection, pneumonia, instability or known MRSA.",
+    "source": "idsa-fn-2011",
+    "reviewed": false
+  },
+  {
+    "id": "tropical-fever",
+    "name": "Acute undifferentiated fever (India)",
+    "setting": "Fever for 5–7 days in the monsoon, no clear focus, malaria and dengue tests negative.",
+    "urinary": false,
+    "organisms": [
+      {
+        "id": "orientia-tsutsugamushi",
+        "need": "must"
+      },
+      {
+        "id": "rickettsia",
+        "need": "must"
+      },
+      {
+        "id": "leptospira",
+        "need": "must"
+      },
+      {
+        "id": "salmonella-typhi",
+        "need": "must"
+      },
+      {
+        "id": "burkholderia-pseudomallei",
+        "need": "consider"
+      }
+    ],
+    "example": [
+      "doxycycline",
+      "ceftriaxone"
+    ],
+    "note": "Doxycycline covers scrub typhus, rickettsiae and leptospirosis; ceftriaxone adds enteric fever and severe leptospirosis. Melioidosis needs ceftazidime or meropenem.",
+    "source": "ncdc-icmr-2025",
+    "reviewed": false
+  },
+  {
+    "id": "diabetic-foot-moderate",
+    "name": "Diabetic foot infection (moderate)",
+    "setting": "Ulcer with cellulitis over 2 cm, no sepsis, no recent antibiotics.",
+    "urinary": false,
+    "organisms": [
+      {
+        "id": "mssa",
+        "need": "must"
+      },
+      {
+        "id": "streptococcus-pyogenes",
+        "need": "must"
+      },
+      {
+        "id": "streptococcus-agalactiae",
+        "need": "must"
+      },
+      {
+        "id": "escherichia-coli",
+        "need": "consider"
+      },
+      {
+        "id": "proteus-mirabilis",
+        "need": "consider"
+      },
+      {
+        "id": "anaerobic-gram-positive-cocci",
+        "need": "consider"
+      },
+      {
+        "id": "mrsa",
+        "need": "consider"
+      },
+      {
+        "id": "pseudomonas-aeruginosa",
+        "need": "consider"
+      }
+    ],
+    "example": [
+      "amoxicillin-clavulanate"
+    ],
+    "note": "Gram-positive cocci first. Pseudomonas cover is rarely needed unless it has grown or the foot has been soaked; send a deep tissue sample, not a swab.",
+    "source": "harrison-22",
+    "reviewed": false
+  }
+]

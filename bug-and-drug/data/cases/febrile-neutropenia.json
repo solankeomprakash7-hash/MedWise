@@ -1,0 +1,305 @@
+{
+  "id": "febrile-neutropenia",
+  "title": "Fever on day 10 of chemotherapy",
+  "syndrome": "Febrile neutropenia",
+  "free": false,
+  "patient": "A 24-year-old man with acute myeloid leukaemia, on day 10 of induction chemotherapy. Temperature 38.6 °C, pulse 108/min, blood pressure 114/72 mmHg. Absolute neutrophil count 200/µL. Mild mucositis; his PICC line site looks clean. No known colonisation with resistant organisms. The hospital antibiogram shows ESBL rates above 60% in Klebsiella and carbapenem resistance near 15%.",
+  "steps": [
+    {
+      "day": 0,
+      "title": "Day 0: the first hour",
+      "situation": "Two sets of blood cultures (one from the line, one peripheral) and a urine culture are sent. A chest X-ray is clear.",
+      "question": "Which empirical regimen do you start within the hour?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Piperacillin-tazobactam alone",
+          "drugs": [
+            "piperacillin-tazobactam"
+          ],
+          "feedback": "An anti-pseudomonal β-lactam alone is the standard start for a stable patient. Many Indian centres with high ESBL rates start with a carbapenem instead; follow your local protocol.",
+          "scores": {
+            "outcome": 85,
+            "spectrum": 65,
+            "collateral": 60,
+            "cost": 45,
+            "toxicity": 30
+          },
+          "ideal": true
+        },
+        {
+          "id": "b",
+          "label": "Ceftriaxone alone",
+          "drugs": [
+            "ceftriaxone"
+          ],
+          "feedback": "No Pseudomonas cover, which is essential in febrile neutropenia.",
+          "scores": {
+            "outcome": 45,
+            "spectrum": 40,
+            "collateral": 45,
+            "cost": 20,
+            "toxicity": 15
+          },
+          "ideal": false
+        },
+        {
+          "id": "c",
+          "label": "Piperacillin-tazobactam plus vancomycin plus amikacin",
+          "drugs": [
+            "piperacillin-tazobactam",
+            "vancomycin",
+            "amikacin"
+          ],
+          "feedback": "Vancomycin is not routine: no line infection, skin infection, pneumonia or instability. Amikacin adds kidney and ear toxicity for a stable patient.",
+          "scores": {
+            "outcome": 85,
+            "spectrum": 95,
+            "collateral": 90,
+            "cost": 80,
+            "toxicity": 80
+          },
+          "ideal": false
+        },
+        {
+          "id": "d",
+          "label": "Meropenem plus colistin",
+          "drugs": [
+            "meropenem",
+            "colistin"
+          ],
+          "feedback": "Colistin is for known CRE colonisation or a deteriorating patient in a high-CRE unit, not a stable first fever.",
+          "scores": {
+            "outcome": 85,
+            "spectrum": 100,
+            "collateral": 100,
+            "cost": 90,
+            "toxicity": 90
+          },
+          "ideal": false
+        }
+      ]
+    },
+    {
+      "day": 1,
+      "title": "Day 1: he deteriorates",
+      "situation": "At night his blood pressure falls to 84/50 mmHg despite fluids. The lab calls: Gram-negative bacilli in both blood culture bottles.",
+      "question": "What do you do?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Escalate to meropenem; consider a dose of amikacin; call the ICU",
+          "drugs": [
+            "meropenem",
+            "amikacin"
+          ],
+          "feedback": "Shock with Gram-negative bacteraemia in a high-ESBL unit: escalate to a carbapenem. One aminoglycoside dose widens cover until susceptibilities return.",
+          "scores": {
+            "outcome": 90,
+            "spectrum": 75,
+            "collateral": 70,
+            "cost": 60,
+            "toxicity": 45
+          },
+          "ideal": true
+        },
+        {
+          "id": "b",
+          "label": "Add vancomycin to piperacillin-tazobactam",
+          "drugs": [
+            "piperacillin-tazobactam",
+            "vancomycin"
+          ],
+          "feedback": "Vancomycin does not treat Gram-negative bacilli. The likely gap is an ESBL producer.",
+          "scores": {
+            "outcome": 55,
+            "spectrum": 75,
+            "collateral": 70,
+            "cost": 60,
+            "toxicity": 55
+          },
+          "ideal": false
+        },
+        {
+          "id": "c",
+          "label": "Continue piperacillin-tazobactam unchanged",
+          "drugs": [
+            "piperacillin-tazobactam"
+          ],
+          "feedback": "In shock with a likely ESBL producer, waiting for susceptibilities is dangerous.",
+          "scores": {
+            "outcome": 50,
+            "spectrum": 60,
+            "collateral": 55,
+            "cost": 40,
+            "toxicity": 30
+          },
+          "ideal": false
+        },
+        {
+          "id": "d",
+          "label": "Add colistin and tigecycline to piperacillin-tazobactam",
+          "drugs": [
+            "piperacillin-tazobactam",
+            "colistin",
+            "tigecycline"
+          ],
+          "feedback": "Without CRE colonisation, these toxic Reserve drugs are not the first escalation. Tigecycline also has poor blood levels.",
+          "scores": {
+            "outcome": 70,
+            "spectrum": 100,
+            "collateral": 100,
+            "cost": 95,
+            "toxicity": 90
+          },
+          "ideal": false
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "title": "Day 3: the culture report",
+      "situation": "Blood cultures grow ESBL-producing Klebsiella pneumoniae, susceptible to meropenem, ertapenem and amikacin; resistant to piperacillin-tazobactam, ceftriaxone, cefepime and ciprofloxacin. His blood pressure is normal off vasopressors and he has been afebrile for 24 hours. Neutrophils are still below 500/µL.",
+      "question": "What next?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Continue meropenem alone; stop amikacin",
+          "drugs": [
+            "meropenem"
+          ],
+          "feedback": "Targeted therapy for an ESBL bacteraemia; the aminoglycoside is no longer needed.",
+          "scores": {
+            "outcome": 92,
+            "spectrum": 60,
+            "collateral": 55,
+            "cost": 50,
+            "toxicity": 25
+          },
+          "ideal": true
+        },
+        {
+          "id": "b",
+          "label": "Continue meropenem and amikacin for 14 days",
+          "drugs": [
+            "meropenem",
+            "amikacin"
+          ],
+          "feedback": "Amikacin adds kidney and ear toxicity now that the organism is known to be susceptible to meropenem.",
+          "scores": {
+            "outcome": 88,
+            "spectrum": 70,
+            "collateral": 65,
+            "cost": 60,
+            "toxicity": 65
+          },
+          "ideal": false
+        },
+        {
+          "id": "c",
+          "label": "Switch to oral ciprofloxacin",
+          "drugs": [
+            "ciprofloxacin"
+          ],
+          "feedback": "The organism is resistant to ciprofloxacin.",
+          "scores": {
+            "outcome": 25,
+            "spectrum": 40,
+            "collateral": 45,
+            "cost": 10,
+            "toxicity": 30
+          },
+          "ideal": false
+        },
+        {
+          "id": "d",
+          "label": "Stop all antibiotics because he is afebrile",
+          "drugs": [],
+          "feedback": "He has a documented bacteraemia and is still neutropenic: it needs a full course.",
+          "scores": {
+            "outcome": 30,
+            "spectrum": 5,
+            "collateral": 5,
+            "cost": 5,
+            "toxicity": 5
+          },
+          "ideal": false
+        }
+      ]
+    },
+    {
+      "day": 7,
+      "title": "Day 7: the stop date",
+      "situation": "Afebrile for five days, repeat blood cultures negative, the line site is clean. Neutrophils are 400/µL and rising slowly.",
+      "question": "How long should he be treated?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Complete a defined course for the bacteraemia (about 7–14 days), then stop if well, even if neutrophils are still low",
+          "drugs": [],
+          "feedback": "Documented infections are treated for a defined course. Continuing until the count recovers adds days of carbapenem without benefit, but watch closely and restart promptly if fever returns.",
+          "scores": {
+            "outcome": 90,
+            "spectrum": 30,
+            "collateral": 30,
+            "cost": 25,
+            "toxicity": 20
+          },
+          "ideal": true
+        },
+        {
+          "id": "b",
+          "label": "Continue until neutrophils recover, however long",
+          "drugs": [],
+          "feedback": "The older approach: longer carbapenem exposure, C. difficile and fungal risk without clear benefit in a stable patient.",
+          "scores": {
+            "outcome": 88,
+            "spectrum": 60,
+            "collateral": 65,
+            "cost": 50,
+            "toxicity": 35
+          },
+          "ideal": false
+        },
+        {
+          "id": "c",
+          "label": "Stop today and give ciprofloxacin prophylaxis",
+          "drugs": [
+            "ciprofloxacin"
+          ],
+          "feedback": "His Klebsiella is ciprofloxacin-resistant, and seven days may be short for this bacteraemia in neutropenia.",
+          "scores": {
+            "outcome": 70,
+            "spectrum": 35,
+            "collateral": 40,
+            "cost": 15,
+            "toxicity": 25
+          },
+          "ideal": false
+        },
+        {
+          "id": "d",
+          "label": "Continue meropenem for 6 weeks",
+          "drugs": [],
+          "feedback": "Far longer than needed.",
+          "scores": {
+            "outcome": 85,
+            "spectrum": 90,
+            "collateral": 95,
+            "cost": 80,
+            "toxicity": 60
+          },
+          "ideal": false
+        }
+      ]
+    }
+  ],
+  "debrief": "A stable first fever needed an anti-pseudomonal β-lactam within the hour. Shock with Gram-negative bacteraemia in a high-ESBL unit justified escalation to meropenem, which became targeted therapy once the ESBL Klebsiella was confirmed. A defined course, not the neutrophil count, set the stop date.",
+  "sources": [
+    "idsa-fn-2011",
+    "ncdc-icmr-2025",
+    "icmr-amrsn",
+    "harrison-22"
+  ],
+  "reviewed": false
+}

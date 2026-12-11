@@ -1,0 +1,230 @@
+{
+  "id": "scrub-typhus-ards",
+  "title": "The farmer who could not breathe",
+  "syndrome": "Severe scrub typhus",
+  "free": false,
+  "patient": "A 38-year-old woman who works in the fields in the hills. Seven days of fever and headache, now breathless. A black eschar in her left axilla. SpO2 86% on air, respiratory rate 34/min, blood pressure 100/62 mmHg. Platelets 58,000/µL, AST 180 U/L, creatinine 1.4 mg/dL. Chest X-ray: bilateral infiltrates. Not pregnant.",
+  "steps": [
+    {
+      "day": 0,
+      "title": "Day 0: the first dose",
+      "situation": "Blood cultures, a scrub typhus IgM ELISA, and tests for dengue, malaria and leptospirosis are sent. She is started on oxygen by high-flow nasal cannula.",
+      "question": "Which treatment do you start?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "IV doxycycline plus IV azithromycin",
+          "drugs": [
+            "doxycycline",
+            "azithromycin"
+          ],
+          "feedback": "In the INTREST trial in severe scrub typhus, the combination reduced the composite of death, complications and persistent illness compared with either drug alone.",
+          "scores": {
+            "outcome": 92,
+            "spectrum": 25,
+            "collateral": 20,
+            "cost": 25,
+            "toxicity": 20
+          },
+          "ideal": true
+        },
+        {
+          "id": "b",
+          "label": "IV doxycycline alone",
+          "drugs": [
+            "doxycycline"
+          ],
+          "feedback": "Doxycycline is the drug of choice and treats scrub typhus, but in severe disease the combination did better in INTREST.",
+          "scores": {
+            "outcome": 82,
+            "spectrum": 20,
+            "collateral": 15,
+            "cost": 20,
+            "toxicity": 15
+          },
+          "ideal": false
+        },
+        {
+          "id": "c",
+          "label": "Meropenem plus vancomycin",
+          "drugs": [
+            "meropenem",
+            "vancomycin"
+          ],
+          "feedback": "Orientia lives inside cells; neither drug treats it. She would keep getting worse.",
+          "scores": {
+            "outcome": 20,
+            "spectrum": 90,
+            "collateral": 85,
+            "cost": 80,
+            "toxicity": 60
+          },
+          "ideal": false
+        },
+        {
+          "id": "d",
+          "label": "Ceftriaxone plus doxycycline",
+          "drugs": [
+            "ceftriaxone",
+            "doxycycline"
+          ],
+          "feedback": "Doxycycline treats the scrub typhus; ceftriaxone adds nothing unless leptospirosis is still likely. A reasonable bridge only while leptospirosis tests are pending.",
+          "scores": {
+            "outcome": 85,
+            "spectrum": 45,
+            "collateral": 40,
+            "cost": 30,
+            "toxicity": 20
+          },
+          "ideal": false
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "title": "Day 2: the results",
+      "situation": "The scrub typhus IgM ELISA is positive. Dengue, malaria and leptospirosis tests are negative; blood cultures are negative. The fever is settling and her oxygen requirement is falling.",
+      "question": "What do you do?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Continue the same treatment and switch to oral once she can swallow",
+          "drugs": [
+            "doxycycline",
+            "azithromycin"
+          ],
+          "feedback": "She is responding. Oral doxycycline is fully absorbed.",
+          "scores": {
+            "outcome": 92,
+            "spectrum": 25,
+            "collateral": 20,
+            "cost": 15,
+            "toxicity": 20
+          },
+          "ideal": true
+        },
+        {
+          "id": "b",
+          "label": "Add meropenem for \"secondary sepsis\"",
+          "drugs": [
+            "doxycycline",
+            "azithromycin",
+            "meropenem"
+          ],
+          "feedback": "No evidence of bacterial sepsis: blood cultures are negative and she is improving.",
+          "scores": {
+            "outcome": 85,
+            "spectrum": 80,
+            "collateral": 75,
+            "cost": 65,
+            "toxicity": 35
+          },
+          "ideal": false
+        },
+        {
+          "id": "c",
+          "label": "Switch to chloramphenicol",
+          "drugs": [
+            "chloramphenicol"
+          ],
+          "feedback": "It works, but it is less effective and more toxic than doxycycline, which she is responding to.",
+          "scores": {
+            "outcome": 75,
+            "spectrum": 30,
+            "collateral": 30,
+            "cost": 15,
+            "toxicity": 55
+          },
+          "ideal": false
+        },
+        {
+          "id": "d",
+          "label": "Switch to ciprofloxacin",
+          "drugs": [
+            "ciprofloxacin"
+          ],
+          "feedback": "Fluoroquinolones have been linked with treatment failure in scrub typhus. Avoid.",
+          "scores": {
+            "outcome": 45,
+            "spectrum": 45,
+            "collateral": 45,
+            "cost": 15,
+            "toxicity": 30
+          },
+          "ideal": false
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "title": "Day 5: the stop date",
+      "situation": "Afebrile for 48 hours, off oxygen, eating, platelets rising.",
+      "question": "How long should the treatment be?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "7 days in total, by mouth",
+          "drugs": [],
+          "feedback": "INTREST used 7 days for severe scrub typhus. Mild cases often need less.",
+          "scores": {
+            "outcome": 92,
+            "spectrum": 15,
+            "collateral": 10,
+            "cost": 5,
+            "toxicity": 10
+          },
+          "ideal": true
+        },
+        {
+          "id": "b",
+          "label": "Stop today",
+          "drugs": [],
+          "feedback": "Short courses work in mild scrub typhus, but severe disease was treated for 7 days in the trial.",
+          "scores": {
+            "outcome": 80,
+            "spectrum": 5,
+            "collateral": 5,
+            "cost": 5,
+            "toxicity": 5
+          },
+          "ideal": false
+        },
+        {
+          "id": "c",
+          "label": "14 days",
+          "drugs": [],
+          "feedback": "Longer than needed.",
+          "scores": {
+            "outcome": 90,
+            "spectrum": 30,
+            "collateral": 25,
+            "cost": 15,
+            "toxicity": 20
+          },
+          "ideal": false
+        },
+        {
+          "id": "d",
+          "label": "Until the platelet count is normal",
+          "drugs": [],
+          "feedback": "Platelets recover on their own schedule; tie the stop date to the trial evidence.",
+          "scores": {
+            "outcome": 88,
+            "spectrum": 30,
+            "collateral": 25,
+            "cost": 15,
+            "toxicity": 20
+          },
+          "ideal": false
+        }
+      ]
+    }
+  ],
+  "debrief": "An eschar, fever and lung involvement in a farmer meant severe scrub typhus. Intravenous doxycycline with azithromycin was right on day 0, oral therapy followed once she improved, and seven days in total was enough.",
+  "sources": [
+    "intrest-2023",
+    "ncdc-icmr-2025",
+    "harrison-22"
+  ],
+  "reviewed": false
+}

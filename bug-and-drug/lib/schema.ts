@@ -236,6 +236,34 @@ export const CaseSchema = z.object({
   reviewed: z.boolean(),
 });
 
+export type Case = z.infer<typeof CaseSchema>;
+
+export const MechanismActSchema = z.object({
+  id,
+  name: z.string(),
+  target: z.enum(['cell_wall', 'cell_membrane', 'ribosome_30s', 'ribosome_50s', 'dna', 'rna', 'folate', 'other']),
+  examples: z.array(id),
+  attack: z.string(),
+  counters: z.array(z.object({ kind: z.enum(['enzyme', 'target', 'porin', 'efflux', 'bypass', 'wall']), name: z.string(), how: z.string(), seen_in: z.string() })).min(1),
+  source: id,
+  lesson: z.string(),
+});
+export type MechanismAct = z.infer<typeof MechanismActSchema>;
+
+export const SyndromeSchema = z.object({
+  id,
+  name: z.string(),
+  setting: z.string(),
+  /** true when drugs that work only in urine count as cover */
+  urinary: z.boolean(),
+  organisms: z.array(z.object({ id, need: z.enum(['must', 'consider']) })).min(1),
+  example: z.array(id).min(1),
+  note: z.string(),
+  source: id,
+  reviewed: z.boolean(),
+});
+export type Syndrome = z.infer<typeof SyndromeSchema>;
+
 export const ToolSchema = z.object({
   id,
   name: z.string(),
@@ -273,3 +301,4 @@ export type Settings = z.infer<typeof SettingsSchema>;
 export type Drug = z.infer<typeof DrugSchema>;
 export type Organism = z.infer<typeof OrganismSchema>;
 export type Source = z.infer<typeof SourceSchema>;
+export type Flashcard = z.infer<typeof FlashcardSchema>;

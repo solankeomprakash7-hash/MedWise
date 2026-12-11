@@ -1,0 +1,227 @@
+{
+  "id": "peritonitis",
+  "title": "The appendix that burst",
+  "syndrome": "Secondary peritonitis",
+  "free": false,
+  "patient": "A 32-year-old man with three days of abdominal pain, now rigid and tender all over. Temperature 38.8 °C, pulse 116/min, blood pressure 108/68 mmHg after fluids. CT: a perforated appendix with free fluid and pus. No recent antibiotics or hospital stay.",
+  "steps": [
+    {
+      "day": 0,
+      "title": "Day 0: the plan",
+      "situation": "Blood cultures are sent. The surgeons are available.",
+      "question": "What is the most important first decision, alongside antibiotics?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Ceftriaxone plus metronidazole, and surgery today for source control",
+          "drugs": [
+            "ceftriaxone",
+            "metronidazole"
+          ],
+          "feedback": "Community-acquired peritonitis: Enterobacterales and anaerobes. And no antibiotic replaces removing the source.",
+          "scores": {
+            "outcome": 92,
+            "spectrum": 40,
+            "collateral": 40,
+            "cost": 30,
+            "toxicity": 20
+          },
+          "ideal": true
+        },
+        {
+          "id": "b",
+          "label": "Piperacillin-tazobactam plus metronidazole, and surgery today",
+          "drugs": [
+            "piperacillin-tazobactam",
+            "metronidazole"
+          ],
+          "feedback": "Surgery is right, but pip-taz already covers anaerobes. Metronidazole adds nothing but side effects, and pip-taz is broader than this community infection needs.",
+          "scores": {
+            "outcome": 90,
+            "spectrum": 70,
+            "collateral": 65,
+            "cost": 55,
+            "toxicity": 40
+          },
+          "ideal": false
+        },
+        {
+          "id": "c",
+          "label": "Meropenem alone, and review for surgery in 48 hours",
+          "drugs": [
+            "meropenem"
+          ],
+          "feedback": "Delaying source control is the real error. Meropenem is also broader than needed for a community infection without risk factors.",
+          "scores": {
+            "outcome": 55,
+            "spectrum": 75,
+            "collateral": 70,
+            "cost": 60,
+            "toxicity": 30
+          },
+          "ideal": false
+        },
+        {
+          "id": "d",
+          "label": "Ceftriaxone alone, and surgery today",
+          "drugs": [
+            "ceftriaxone"
+          ],
+          "feedback": "Surgery is right, but ceftriaxone does not cover Bacteroides fragilis and other gut anaerobes.",
+          "scores": {
+            "outcome": 65,
+            "spectrum": 35,
+            "collateral": 35,
+            "cost": 25,
+            "toxicity": 15
+          },
+          "ideal": false
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "title": "Day 2: after surgery",
+      "situation": "An appendicectomy and washout were done on day 0. Peritoneal fluid grows E. coli susceptible to ceftriaxone, amoxicillin-clavulanate and ciprofloxacin, with mixed anaerobes. He is afebrile, the wound is clean, and he is starting to eat.",
+      "question": "What do you do?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Continue, and plan to stop about 4 days after surgery",
+          "drugs": [
+            "ceftriaxone",
+            "metronidazole"
+          ],
+          "feedback": "The STOP-IT trial: with good source control, about 4 days was as good as a longer course. An oral switch to amoxicillin-clavulanate is also reasonable once he eats.",
+          "scores": {
+            "outcome": 92,
+            "spectrum": 40,
+            "collateral": 35,
+            "cost": 25,
+            "toxicity": 20
+          },
+          "ideal": true
+        },
+        {
+          "id": "b",
+          "label": "Escalate to meropenem because E. coli grew",
+          "drugs": [
+            "meropenem"
+          ],
+          "feedback": "E. coli susceptible to ceftriaxone needs no carbapenem. This adds resistance pressure without benefit.",
+          "scores": {
+            "outcome": 88,
+            "spectrum": 80,
+            "collateral": 75,
+            "cost": 60,
+            "toxicity": 30
+          },
+          "ideal": false
+        },
+        {
+          "id": "c",
+          "label": "Add vancomycin for enterococci",
+          "drugs": [
+            "ceftriaxone",
+            "metronidazole",
+            "vancomycin"
+          ],
+          "feedback": "Enterococcal cover is not needed in community-acquired peritonitis with good source control.",
+          "scores": {
+            "outcome": 88,
+            "spectrum": 75,
+            "collateral": 70,
+            "cost": 60,
+            "toxicity": 55
+          },
+          "ideal": false
+        },
+        {
+          "id": "d",
+          "label": "Stop antibiotics now",
+          "drugs": [],
+          "feedback": "Too early: two days after surgery for generalised purulent peritonitis is shorter than the evidence supports, and risks a residual abscess.",
+          "scores": {
+            "outcome": 60,
+            "spectrum": 10,
+            "collateral": 10,
+            "cost": 5,
+            "toxicity": 5
+          },
+          "ideal": false
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "title": "Day 4: the stop date",
+      "situation": "Four days after surgery. Afebrile for 72 hours, eating, walking, normal white cell count.",
+      "question": "When do you stop?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Stop now: about 4 days after source control",
+          "drugs": [],
+          "feedback": "STOP-IT: fixed short courses of about 4 days after adequate source control matched longer courses.",
+          "scores": {
+            "outcome": 92,
+            "spectrum": 10,
+            "collateral": 10,
+            "cost": 5,
+            "toxicity": 5
+          },
+          "ideal": true
+        },
+        {
+          "id": "b",
+          "label": "Continue until the drain is removed",
+          "drugs": [],
+          "feedback": "Drains are not a reason to continue antibiotics.",
+          "scores": {
+            "outcome": 88,
+            "spectrum": 35,
+            "collateral": 40,
+            "cost": 25,
+            "toxicity": 20
+          },
+          "ideal": false
+        },
+        {
+          "id": "c",
+          "label": "Continue for 10 days",
+          "drugs": [],
+          "feedback": "No better than 4 days after source control, with more harm.",
+          "scores": {
+            "outcome": 88,
+            "spectrum": 40,
+            "collateral": 45,
+            "cost": 30,
+            "toxicity": 25
+          },
+          "ideal": false
+        },
+        {
+          "id": "d",
+          "label": "Continue for 14 days with oral drugs",
+          "drugs": [],
+          "feedback": "Longer than needed.",
+          "scores": {
+            "outcome": 88,
+            "spectrum": 50,
+            "collateral": 55,
+            "cost": 30,
+            "toxicity": 30
+          },
+          "ideal": false
+        }
+      ]
+    }
+  ],
+  "debrief": "Source control on day 0 was the decisive treatment. Ceftriaxone with metronidazole covered the gut flora without unnecessary breadth, and about four days after surgery was enough.",
+  "sources": [
+    "stop-it-2015",
+    "ncdc-icmr-2025",
+    "harrison-22"
+  ],
+  "reviewed": false
+}

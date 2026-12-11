@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { BookOpen, FlaskConical, Grid3x3, Home, MonitorPlay } from 'lucide-react';
+import { BookOpen, FlaskConical, Grid3x3, Home } from 'lucide-react';
 import { cx } from './ui';
 
 export const NAV = [
@@ -54,15 +54,6 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <button
-          type="button"
-          disabled
-          title="Reel Mode arrives in Phase 4"
-          aria-label="Reel Mode (coming in Phase 4)"
-          className="inline-flex size-11 items-center justify-center rounded-[3px] text-muted opacity-60"
-        >
-          <MonitorPlay className="size-5" strokeWidth={1.6} />
-        </button>
       </div>
     </header>
   );
