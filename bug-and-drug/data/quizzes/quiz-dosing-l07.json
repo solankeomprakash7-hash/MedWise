@@ -1,0 +1,181 @@
+{
+ "id": "quiz-dosing-l07",
+ "module": "dosing-smart",
+ "lesson": "l07-aminoglycoside-dosing",
+ "questions": [
+  {
+   "id": "q1-gent",
+   "stem": "What is a typical once-daily gentamicin dose?",
+   "options": [
+    {
+     "id": "a",
+     "text": "5–7 mg/kg"
+    },
+    {
+     "id": "b",
+     "text": "80 mg regardless of weight"
+    },
+    {
+     "id": "c",
+     "text": "15–20 mg/kg"
+    },
+    {
+     "id": "d",
+     "text": "1 mg/kg"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Amikacin is 15–20 mg/kg.",
+   "why_not": {
+    "b": "Not weight-based.",
+    "c": "That is amikacin.",
+    "d": "That is synergy dosing for endocarditis, not once-daily."
+   },
+   "level": "Core",
+   "drugs": [
+    "gentamicin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-trough",
+   "stem": "For once-daily gentamicin, what trough level is generally targeted?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Above 2 mg/L"
+    },
+    {
+     "id": "b",
+     "text": "Below 1 mg/L"
+    },
+    {
+     "id": "c",
+     "text": "10–20 mg/L"
+    },
+    {
+     "id": "d",
+     "text": "Above 5 mg/L"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Low troughs reduce kidney and ear toxicity.",
+   "why_not": {
+    "a": "Too high.",
+    "c": "Those are vancomycin numbers.",
+    "d": "Too high; toxic."
+   },
+   "level": "Core",
+   "drugs": [
+    "gentamicin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-obese",
+   "stem": "Which weight should be used for aminoglycoside dosing in obesity?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ideal weight minus 10%"
+    },
+    {
+     "id": "b",
+     "text": "Actual body weight"
+    },
+    {
+     "id": "c",
+     "text": "Adjusted body weight"
+    },
+    {
+     "id": "d",
+     "text": "Lean weight only"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Aminoglycosides distribute poorly into fat.",
+   "why_not": {
+    "a": "Not a standard method.",
+    "b": "Overdoses.",
+    "d": "Underdoses."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-dur",
+   "stem": "How long do most empirical aminoglycoside courses last?",
+   "options": [
+    {
+     "id": "a",
+     "text": "48–72 hours"
+    },
+    {
+     "id": "b",
+     "text": "21 days"
+    },
+    {
+     "id": "c",
+     "text": "14 days"
+    },
+    {
+     "id": "d",
+     "text": "Until discharge"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Toxicity rises sharply with longer courses.",
+   "why_not": {
+    "b": "Too long.",
+    "c": "Too long.",
+    "d": "Not a stop rule."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-tox",
+   "stem": "Which aminoglycoside toxicity is often irreversible?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ototoxicity (hearing and balance)"
+    },
+    {
+     "id": "b",
+     "text": "Hepatotoxicity"
+    },
+    {
+     "id": "c",
+     "text": "Rash"
+    },
+    {
+     "id": "d",
+     "text": "Nephrotoxicity"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Kidney injury usually recovers; inner-ear damage often does not.",
+   "why_not": {
+    "b": "Not typical.",
+    "c": "Uncommon.",
+    "d": "Usually reversible."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

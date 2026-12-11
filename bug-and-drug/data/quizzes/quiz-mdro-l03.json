@@ -1,0 +1,185 @@
+{
+ "id": "quiz-mdro-l03",
+ "module": "multidrug-resistant-organisms",
+ "lesson": "l03-dtr-pseudomonas",
+ "questions": [
+  {
+   "id": "q1-def",
+   "stem": "What does \"DTR\" Pseudomonas mean?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Non-susceptible to all first-line β-lactams, carbapenems and fluoroquinolones"
+    },
+    {
+     "id": "b",
+     "text": "Resistant to colistin"
+    },
+    {
+     "id": "c",
+     "text": "Resistant to aminoglycosides only"
+    },
+    {
+     "id": "d",
+     "text": "Resistant only to ceftazidime"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Difficult-to-treat resistance.",
+   "why_not": {
+    "b": "Not the definition.",
+    "c": "Not the definition.",
+    "d": "Too narrow."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "pseudomonas-aeruginosa-dtr"
+   ],
+   "source": "idsa-amr-2026",
+   "reviewed": false
+  },
+  {
+   "id": "q2-nocarb",
+   "stem": "Which drug is preferred for DTR Pseudomonas without a carbapenemase?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ceftriaxone"
+    },
+    {
+     "id": "b",
+     "text": "Tigecycline"
+    },
+    {
+     "id": "c",
+     "text": "Ertapenem"
+    },
+    {
+     "id": "d",
+     "text": "Ceftolozane-tazobactam"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Ceftazidime-avibactam and imipenem-relebactam are alternatives.",
+   "why_not": {
+    "a": "Inactive.",
+    "b": "Intrinsically inactive.",
+    "c": "Never active against Pseudomonas."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "pseudomonas-aeruginosa-dtr"
+   ],
+   "source": "idsa-amr-2026",
+   "reviewed": false
+  },
+  {
+   "id": "q3-mbl",
+   "stem": "DTR Pseudomonas produces VIM (a metallo-β-lactamase). Which drug is most reliable?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ceftazidime-avibactam"
+    },
+    {
+     "id": "b",
+     "text": "Ceftolozane-tazobactam"
+    },
+    {
+     "id": "c",
+     "text": "Cefiderocol"
+    },
+    {
+     "id": "d",
+     "text": "Imipenem-relebactam"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Metallo-β-lactamases destroy the others.",
+   "why_not": {
+    "a": "Avibactam does not inhibit MBLs.",
+    "b": "Hydrolysed by MBLs.",
+    "d": "Relebactam does not inhibit MBLs."
+   },
+   "level": "Core",
+   "drugs": [
+    "cefiderocol"
+   ],
+   "organisms": [],
+   "source": "idsa-amr-2026",
+   "reviewed": false
+  },
+  {
+   "id": "q4-tige",
+   "stem": "Why is tigecycline not used for Pseudomonas?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It is only oral"
+    },
+    {
+     "id": "b",
+     "text": "It is too nephrotoxic"
+    },
+    {
+     "id": "c",
+     "text": "Pseudomonas is intrinsically resistant to it"
+    },
+    {
+     "id": "d",
+     "text": "It is too expensive"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Efflux pumps expel it.",
+   "why_not": {
+    "a": "It is IV only.",
+    "b": "Not nephrotoxic.",
+    "d": "Not the reason."
+   },
+   "level": "Core",
+   "drugs": [
+    "tigecycline"
+   ],
+   "organisms": [],
+   "source": "idsa-amr-2026",
+   "reviewed": false
+  },
+  {
+   "id": "q5-cys",
+   "stem": "DTR Pseudomonas causes cystitis and is tobramycin-susceptible. What is an option?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A single dose of an active aminoglycoside"
+    },
+    {
+     "id": "b",
+     "text": "No treatment ever"
+    },
+    {
+     "id": "c",
+     "text": "Nitrofurantoin"
+    },
+    {
+     "id": "d",
+     "text": "Fosfomycin by mouth for 14 days"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Aminoglycosides concentrate in urine.",
+   "why_not": {
+    "b": "Symptomatic cystitis is treated.",
+    "c": "Pseudomonas is resistant.",
+    "d": "Not reliable for Pseudomonas."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "idsa-amr-2026",
+   "reviewed": false
+  }
+ ]
+}

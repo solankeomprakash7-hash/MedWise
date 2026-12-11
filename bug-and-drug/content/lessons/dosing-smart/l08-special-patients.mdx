@@ -1,0 +1,30 @@
+---
+title: Special patients
+hook: "Three patients, one drug: a 140 kg man with cellulitis, a 22-year-old with head trauma whose creatinine clearance is 180 mL/min, and a woman on haemodialysis. A standard dose would be wrong for all three."
+minutes: 12
+takeaways:
+  - "Obesity: use actual body weight for vancomycin loading, adjusted body weight for aminoglycosides, and higher β-lactam doses; consider levels."
+  - "Augmented renal clearance (creatinine clearance above 130 mL/min) in young, trauma, burns or sepsis patients clears β-lactams fast: use higher doses or extended infusions."
+  - "Haemodialysis: give renally cleared drugs after dialysis; continuous renal replacement therapy (CRRT) often needs near-normal doses."
+  - "Pregnancy, children and the elderly need specific checks; when in doubt, ask the pharmacist."
+---
+
+<RevealGrid>
+  <RevealCard front="Obesity" back="Vancomycin loading by actual weight (capped), aminoglycosides by adjusted weight, high-dose cefazolin (3 g) for surgical prophylaxis above 120 kg. Monitor levels where possible." />
+  <RevealCard front="Augmented renal clearance" back="Common in young patients with trauma, burns, pancreatitis or early sepsis. Standard β-lactam doses leave levels low; use the top of the dose range or extended infusions." />
+  <RevealCard front="Intermittent haemodialysis" back="Many drugs are removed by dialysis. Give doses after the session; check vancomycin and aminoglycoside levels before dialysis." />
+  <RevealCard front="CRRT" back="Continuous filtration removes drugs steadily. Underdosing is more common than overdosing; most β-lactams need near-normal doses." />
+  <RevealCard front="ECMO" back="The circuit can absorb lipophilic drugs and increase volume of distribution; levels guide dosing." />
+</RevealGrid>
+
+<Sorter prompt="Higher or lower than standard?" bins="Higher dose or longer infusion | Standard dose | Lower dose or longer interval" items="Meropenem in a 22-year-old with burns and CrCl 180 = 0 :: Augmented clearance. ; Gentamicin interval in CrCl 25 = 2 :: Extend the interval. ; Ceftriaxone in a patient on haemodialysis = 1 :: No change needed. ; Pip-taz on CRRT = 0 :: CRRT removes it steadily; underdosing is common. ; Cefazolin prophylaxis in a 140 kg patient = 0 :: 3 g dose." />
+
+<IndiaNote>
+Therapeutic drug monitoring for β-lactams is rarely available in India, so dosing in augmented renal clearance and CRRT relies on protocols. A clinical pharmacist on ICU rounds is one of the most effective stewardship investments a hospital can make.
+</IndiaNote>
+
+<WardNote>
+Young trauma patients with "normal" creatinine often clear antibiotics far faster than older patients. I measure a timed urine creatinine clearance in these patients; it changes the dose more often than you would expect.
+</WardNote>
+
+<SourceLine ids="sanford, product-label, harrison-22" />

@@ -1,0 +1,33 @@
+---
+title: Vancomycin monitoring
+hook: "The trough came back at 8 mg/L. The resident doubles the dose. Two days later the trough is 28 and the creatinine has tripled. Vancomycin monitoring is a balance between too little and too much."
+minutes: 12
+takeaways:
+  - "For serious MRSA infection, aim for an AUC of 400–600 mg·h/L; higher exposure adds kidney injury without better cure."
+  - "AUC can be estimated from two levels, or with Bayesian software from one; trough-only dosing (10–20 mg/L) is older and less precise."
+  - "Give a loading dose, then adjust maintenance doses to levels and kidney function."
+  - "Nephrotoxicity risk rises with high troughs, long courses, piperacillin-tazobactam co-administration and other nephrotoxins."
+---
+
+## Why AUC replaced trough targets
+
+Vancomycin's effect follows the **AUC/MIC**. High troughs (15–20 mg/L) were once targeted as a proxy, but this overshot the AUC in many patients and caused kidney injury. The 2020 consensus guideline moved to **AUC 400–600 mg·h/L** for MRSA infections, estimated with Bayesian software or two levels.
+
+<RevealGrid>
+  <RevealCard front="Bayesian dosing" back="Software combines population data with one or two measured levels to estimate the patient's AUC and suggest a dose." />
+  <RevealCard front="Two-level method" back="A peak (1–2 hours after the end of the infusion) and a trough give the AUC by simple equations." />
+  <RevealCard front="Trough-only (older)" back="10–15 mg/L for most infections, 15–20 mg/L for serious ones. Still common where AUC tools are unavailable." />
+  <RevealCard front="Continuous infusion" back="Target a steady-state level of about 20–25 mg/L. Useful in the ICU, and easy to monitor with one level." />
+</RevealGrid>
+
+<Sorter prompt="What is the best action?" bins="Increase the dose | Keep the dose | Reduce or hold" items="AUC 300 in MRSA bacteraemia, kidney function stable = 0 :: Below target. ; AUC 520, improving = 1 :: On target. ; Trough 28 with a rising creatinine = 2 :: Hold and recheck; consider an alternative. ; AUC 650 with stable kidney function = 2 :: Above target; reduce. ; Level not yet checked on day 3 = 1 :: Check a level before changing the dose." />
+
+<IndiaNote>
+Bayesian tools are increasingly available as free apps and web calculators. Where only troughs are available, aim for 10–15 mg/L for most infections and 15–20 mg/L only for serious ones, and watch the creatinine closely.
+</IndiaNote>
+
+<WardNote>
+Timing is everything: a trough drawn two hours after a dose is not a trough. I ask nurses to write the exact dose time and level time on the form, so the number can be interpreted.
+</WardNote>
+
+<SourceLine ids="sanford, idsa-amr-2026, product-label" />

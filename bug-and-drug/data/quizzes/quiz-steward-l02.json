@@ -1,0 +1,187 @@
+{
+ "id": "quiz-steward-l02",
+ "module": "stewardship-in-practice",
+ "lesson": "l02-de-escalation",
+ "questions": [
+  {
+   "id": "q1-def",
+   "stem": "What does de-escalation mean?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Narrowing the spectrum, stopping unneeded drugs, or stopping altogether once more is known"
+    },
+    {
+     "id": "b",
+     "text": "Reducing the dose of the same drug"
+    },
+    {
+     "id": "c",
+     "text": "Stopping cultures"
+    },
+    {
+     "id": "d",
+     "text": "Switching from IV to oral only"
+    }
+   ],
+   "answer": "a",
+   "explanation": "It is about spectrum and need, guided by cultures and the clinical course.",
+   "why_not": {
+    "b": "That is dose reduction.",
+    "c": "Not related.",
+    "d": "Related but separate."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-safe",
+   "stem": "Is de-escalation safe in ICU patients?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Only after 14 days"
+    },
+    {
+     "id": "b",
+     "text": "No; ICU patients must stay on broad cover"
+    },
+    {
+     "id": "c",
+     "text": "Yes; studies show no increase in mortality when it is guided by cultures and response"
+    },
+    {
+     "id": "d",
+     "text": "Only in children"
+    }
+   ],
+   "answer": "c",
+   "explanation": "It also reduces resistance selection.",
+   "why_not": {
+    "a": "No such rule.",
+    "b": "Not supported by evidence.",
+    "d": "No such rule."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-mssa",
+   "stem": "Blood cultures grow MSSA in a patient on vancomycin plus pip-taz. What should the regimen become?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Continue both"
+    },
+    {
+     "id": "b",
+     "text": "Vancomycin alone"
+    },
+    {
+     "id": "c",
+     "text": "Cefazolin or cloxacillin alone"
+    },
+    {
+     "id": "d",
+     "text": "Linezolid"
+    }
+   ],
+   "answer": "c",
+   "explanation": "β-lactams are more effective than vancomycin for MSSA.",
+   "why_not": {
+    "a": "Unneeded breadth.",
+    "b": "Inferior for MSSA.",
+    "d": "Reserve drug; not needed."
+   },
+   "level": "Core",
+   "drugs": [
+    "cefazolin",
+    "cloxacillin"
+   ],
+   "organisms": [
+    "mssa"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-ecoli",
+   "stem": "Urine and blood grow E. coli susceptible to ceftriaxone in a patient on meropenem, who is now improving. Best step?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Add amikacin"
+    },
+    {
+     "id": "b",
+     "text": "Switch to colistin"
+    },
+    {
+     "id": "c",
+     "text": "Switch to ceftriaxone, or an oral agent once stable"
+    },
+    {
+     "id": "d",
+     "text": "Continue meropenem for 14 days"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Narrow to the narrowest active drug.",
+   "why_not": {
+    "a": "No added benefit.",
+    "b": "Toxic and unnecessary.",
+    "d": "Unnecessary carbapenem exposure."
+   },
+   "level": "Core",
+   "drugs": [
+    "ceftriaxone",
+    "meropenem"
+   ],
+   "organisms": [
+    "escherichia-coli"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-negcx",
+   "stem": "A patient improving on vancomycin, meropenem and amikacin has negative cultures on day 3. Which statement is right?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Cultures must be repeated before any change"
+    },
+    {
+     "id": "b",
+     "text": "Only amikacin can be stopped"
+    },
+    {
+     "id": "c",
+     "text": "Negative cultures mean all drugs must continue"
+    },
+    {
+     "id": "d",
+     "text": "Negative cultures in an improving patient still allow de-escalation"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Stop MRSA and anti-pseudomonal cover if there is no reason for them.",
+   "why_not": {
+    "a": "Not needed before deciding.",
+    "b": "Others can often be stopped too.",
+    "c": "The opposite is true."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

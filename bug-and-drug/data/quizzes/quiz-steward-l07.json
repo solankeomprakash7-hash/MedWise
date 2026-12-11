@@ -1,0 +1,177 @@
+{
+ "id": "quiz-steward-l07",
+ "module": "stewardship-in-practice",
+ "lesson": "l07-talking-about-stopping",
+ "questions": [
+  {
+   "id": "q1-senior",
+   "stem": "How should you propose stopping an antibiotic to a senior who prefers to continue?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Wait for the next team"
+    },
+    {
+     "id": "b",
+     "text": "Lead with the patient's data and a specific proposal"
+    },
+    {
+     "id": "c",
+     "text": "Stop it without discussion"
+    },
+    {
+     "id": "d",
+     "text": "Quote a general stewardship rule"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Data plus a clear plan persuades best.",
+   "why_not": {
+    "a": "Delays the decision.",
+    "c": "Unsafe and unprofessional.",
+    "d": "Less persuasive than the patient's own data."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-family",
+   "stem": "A family asks for a \"stronger antibiotic\". What is the best explanation?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The right antibiotic is the targeted one, and unnecessary antibiotics cause harm"
+    },
+    {
+     "id": "b",
+     "text": "Ask them to buy it outside"
+    },
+    {
+     "id": "c",
+     "text": "Stronger antibiotics are always better"
+    },
+    {
+     "id": "d",
+     "text": "Antibiotics have no side effects"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Explain targeted therapy in plain words.",
+   "why_not": {
+    "b": "Inappropriate.",
+    "c": "Not true.",
+    "d": "Not true."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-doc",
+   "stem": "Why should the antibiotic plan and its reasoning be documented?",
+   "options": [
+    {
+     "id": "a",
+     "text": "So the next team continues the plan"
+    },
+    {
+     "id": "b",
+     "text": "It is not necessary"
+    },
+    {
+     "id": "c",
+     "text": "Only for Reserve drugs"
+    },
+    {
+     "id": "d",
+     "text": "Only for audits"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Undocumented plans are reversed by the next shift.",
+   "why_not": {
+    "b": "It is necessary.",
+    "c": "All antibiotics.",
+    "d": "Audits matter, but continuity matters more."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-fear",
+   "stem": "What drives most unnecessary continuation of antibiotics?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Laboratory errors"
+    },
+    {
+     "id": "b",
+     "text": "Fear of missing infection and lack of a clear decision point"
+    },
+    {
+     "id": "c",
+     "text": "Patient preference alone"
+    },
+    {
+     "id": "d",
+     "text": "Drug shortages"
+    }
+   ],
+   "answer": "b",
+   "explanation": "A structured review with a stop date addresses this.",
+   "why_not": {
+    "a": "Uncommon.",
+    "c": "A factor, but not the main one.",
+    "d": "Rarely."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-time",
+   "stem": "When is the easiest moment to set a stop date?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Only at discharge"
+    },
+    {
+     "id": "b",
+     "text": "At the start, and confirm it at the 48–72 hour review"
+    },
+    {
+     "id": "c",
+     "text": "On the last day"
+    },
+    {
+     "id": "d",
+     "text": "Never; decide day by day"
+    }
+   ],
+   "answer": "b",
+   "explanation": "A planned stop date makes stopping the default.",
+   "why_not": {
+    "a": "Too late.",
+    "c": "Too late to plan.",
+    "d": "Leads to drift."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

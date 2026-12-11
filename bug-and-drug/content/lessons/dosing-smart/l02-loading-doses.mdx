@@ -1,0 +1,34 @@
+---
+title: Loading doses
+hook: "A patient in septic shock with a creatinine of 3 gets half-dose vancomycin 'because of the kidneys'. On day 3 the level is still far below target, and the MRSA bacteraemia persists."
+minutes: 10
+takeaways:
+  - "A loading dose fills the volume of distribution and reaches target levels quickly; it depends on body size and volume, not on kidney function."
+  - "Give full loading doses even in kidney failure; adjust only the maintenance doses."
+  - "Common loading doses: vancomycin 20–35 mg/kg, colistin 9 million units, polymyxin B 2–2.5 mg/kg, teicoplanin several high doses, and a full first dose of every β-lactam in sepsis."
+  - "Sepsis increases the volume of distribution, making loading even more important."
+---
+
+## Why loading matters
+
+A drug's level after a dose depends on the **volume of distribution**. Drugs with long half-lives (vancomycin, teicoplanin) or slow conversion (colistin) take days to reach a steady state without a load. In sepsis, capillary leak and fluids expand the volume, so standard first doses produce low levels.
+
+<RevealGrid>
+  <RevealCard front="Vancomycin" back="20–35 mg/kg (actual body weight), often capped around 3 g, then maintenance by kidney function and levels." />
+  <RevealCard front="Teicoplanin" back="High doses every 12 hours for 3–5 doses (for example 6–12 mg/kg), then daily maintenance." />
+  <RevealCard front="Colistin" back="9 million units of colistimethate as a load, then maintenance adjusted for kidney function." />
+  <RevealCard front="Polymyxin B" back="2–2.5 mg/kg load, then 1.25–1.5 mg/kg every 12 hours; no kidney adjustment usually needed." />
+  <RevealCard front="β-lactams" back="Always give a full first dose, whatever the kidneys, and consider an extended infusion after a bolus load." />
+</RevealGrid>
+
+<Sorter prompt="Full loading dose or reduced?" bins="Full loading dose | Reduce the load" items="Vancomycin in septic shock with acute kidney injury = 0 :: The load ignores kidney function. ; First dose of meropenem in a dialysis patient = 0 :: Full first dose; adjust later doses. ; Colistin in a patient with creatinine 2.5 = 0 :: Load fully; adjust maintenance. ; Maintenance vancomycin dose in kidney failure = 1 :: Maintenance is adjusted, guided by levels. ; Polymyxin B in a 50 kg patient = 0 :: Load by weight." />
+
+<IndiaNote>
+Many Indian ICUs give the first dose of colistin or vancomycin already adjusted for kidney function. This reflex leads to days of underdosing in the patients most at risk. Pharmacist-led loading dose protocols fix it.
+</IndiaNote>
+
+<WardNote>
+I remind juniors: the kidneys decide how fast a drug leaves, not how much is needed to fill the tank. Fill the tank first.
+</WardNote>
+
+<SourceLine ids="sanford, idsa-amr-2026, product-label" />

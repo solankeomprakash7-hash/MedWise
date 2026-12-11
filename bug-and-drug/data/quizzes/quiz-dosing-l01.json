@@ -1,0 +1,183 @@
+{
+ "id": "quiz-dosing-l01",
+ "module": "dosing-smart",
+ "lesson": "l01-time-or-concentration",
+ "questions": [
+  {
+   "id": "q1-bl",
+   "stem": "Which PK/PD measure best predicts β-lactam effect?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Trough level"
+    },
+    {
+     "id": "b",
+     "text": "Peak concentration to MIC (Cmax/MIC)"
+    },
+    {
+     "id": "c",
+     "text": "Total daily dose only"
+    },
+    {
+     "id": "d",
+     "text": "Time the free drug stays above the MIC (fT>MIC)"
+    }
+   ],
+   "answer": "d",
+   "explanation": "β-lactams are time-dependent.",
+   "why_not": {
+    "a": "Not the main measure.",
+    "b": "That is aminoglycosides.",
+    "c": "Not the main driver."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-ag",
+   "stem": "Which drug class is concentration-dependent?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Cephalosporins"
+    },
+    {
+     "id": "b",
+     "text": "Aminoglycosides"
+    },
+    {
+     "id": "c",
+     "text": "Carbapenems"
+    },
+    {
+     "id": "d",
+     "text": "Penicillins"
+    }
+   ],
+   "answer": "b",
+   "explanation": "A high peak kills more; hence once-daily dosing.",
+   "why_not": {
+    "a": "Time-dependent.",
+    "c": "Time-dependent.",
+    "d": "Time-dependent."
+   },
+   "level": "Core",
+   "drugs": [
+    "gentamicin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-auc",
+   "stem": "Which drug is dosed to an AUC/MIC target?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ceftriaxone"
+    },
+    {
+     "id": "b",
+     "text": "Vancomycin"
+    },
+    {
+     "id": "c",
+     "text": "Gentamicin"
+    },
+    {
+     "id": "d",
+     "text": "Meropenem"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Fluoroquinolones and linezolid also follow AUC/MIC.",
+   "why_not": {
+    "a": "Time-dependent.",
+    "c": "Peak-dependent.",
+    "d": "Time-dependent."
+   },
+   "level": "Core",
+   "drugs": [
+    "vancomycin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-practice",
+   "stem": "How does the time-dependent pattern change β-lactam dosing?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Frequent doses or prolonged infusions"
+    },
+    {
+     "id": "b",
+     "text": "Lower doses at night"
+    },
+    {
+     "id": "c",
+     "text": "One large daily dose"
+    },
+    {
+     "id": "d",
+     "text": "Doses only when febrile"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Keep levels above the MIC for more of the dosing interval.",
+   "why_not": {
+    "b": "Not a dosing principle.",
+    "c": "Suits aminoglycosides, not β-lactams (ceftriaxone is an exception because of its long half-life).",
+    "d": "Not a dosing principle."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-cef",
+   "stem": "Why can ceftriaxone be given once daily despite being a β-lactam?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It is an AUC drug"
+    },
+    {
+     "id": "b",
+     "text": "It is concentration-dependent"
+    },
+    {
+     "id": "c",
+     "text": "Its long half-life keeps levels above the MIC"
+    },
+    {
+     "id": "d",
+     "text": "It does not need to stay above the MIC"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Half-life about 8 hours, with high protein binding.",
+   "why_not": {
+    "a": "No.",
+    "b": "It is time-dependent.",
+    "d": "It does."
+   },
+   "level": "Core",
+   "drugs": [
+    "ceftriaxone"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

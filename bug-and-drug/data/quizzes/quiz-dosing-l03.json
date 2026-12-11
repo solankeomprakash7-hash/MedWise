@@ -1,0 +1,184 @@
+{
+ "id": "quiz-dosing-l03",
+ "module": "dosing-smart",
+ "lesson": "l03-renal-adjustment",
+ "questions": [
+  {
+   "id": "q1-hidden",
+   "stem": "An 80-year-old woman weighing 40 kg has a creatinine of 1.0 mg/dL. What is her creatinine clearance likely to be?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Normal"
+    },
+    {
+     "id": "b",
+     "text": "It cannot be estimated"
+    },
+    {
+     "id": "c",
+     "text": "High"
+    },
+    {
+     "id": "d",
+     "text": "Low, about 30 mL/min"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Cockcroft–Gault: low muscle mass hides poor clearance.",
+   "why_not": {
+    "a": "A normal creatinine misleads here.",
+    "b": "Cockcroft–Gault estimates it.",
+    "c": "Not true."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-noadj",
+   "stem": "Which drug needs NO renal adjustment?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Vancomycin"
+    },
+    {
+     "id": "b",
+     "text": "Ceftriaxone"
+    },
+    {
+     "id": "c",
+     "text": "Levofloxacin"
+    },
+    {
+     "id": "d",
+     "text": "Meropenem"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Also doxycycline, linezolid, clindamycin, metronidazole, azithromycin, moxifloxacin and polymyxin B.",
+   "why_not": {
+    "a": "Adjust.",
+    "c": "Adjust.",
+    "d": "Adjust."
+   },
+   "level": "Core",
+   "drugs": [
+    "ceftriaxone"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-nitro",
+   "stem": "Why is nitrofurantoin avoided when creatinine clearance is very low?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It causes hyperkalaemia"
+    },
+    {
+     "id": "b",
+     "text": "It becomes nephrotoxic"
+    },
+    {
+     "id": "c",
+     "text": "It interacts with dialysis"
+    },
+    {
+     "id": "d",
+     "text": "Urinary levels become too low to work and toxicity rises"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Thresholds vary by guideline (about 30–45 mL/min).",
+   "why_not": {
+    "a": "That is trimethoprim.",
+    "b": "Not the main concern.",
+    "c": "Not the reason."
+   },
+   "level": "Core",
+   "drugs": [
+    "nitrofurantoin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-early",
+   "stem": "In septic acute kidney injury, how should β-lactam doses be handled in the first 24–48 hours?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Switch to oral"
+    },
+    {
+     "id": "b",
+     "text": "Avoid cutting doses early; kidney function often recovers"
+    },
+    {
+     "id": "c",
+     "text": "Halve all doses immediately"
+    },
+    {
+     "id": "d",
+     "text": "Stop β-lactams"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Underdosing early is more dangerous than brief high levels for most β-lactams.",
+   "why_not": {
+    "a": "Not appropriate.",
+    "c": "Risks underdosing.",
+    "d": "Not appropriate."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-polyb",
+   "stem": "Why is polymyxin B preferred over colistin for non-urinary infections in kidney impairment?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It is not renally cleared, so dosing is simpler"
+    },
+    {
+     "id": "b",
+     "text": "It is not nephrotoxic"
+    },
+    {
+     "id": "c",
+     "text": "It is cheaper everywhere"
+    },
+    {
+     "id": "d",
+     "text": "It reaches higher urine levels"
+    }
+   ],
+   "answer": "a",
+   "explanation": "It is still nephrotoxic; monitor kidneys.",
+   "why_not": {
+    "b": "It is nephrotoxic.",
+    "c": "Not the reason.",
+    "d": "The opposite: low urine levels."
+   },
+   "level": "Core",
+   "drugs": [
+    "polymyxin-b",
+    "colistin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

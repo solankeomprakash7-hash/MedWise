@@ -110,5 +110,11 @@
   "id": "who-aware-book-2022",
   "short": "WHO AWaRe antibiotic book 2022",
   "full": "World Health Organization. The WHO AWaRe (Access, Watch, Reserve) antibiotic book. Geneva: WHO; 2022."
+ },
+ {
+  "id": "bling3-2024",
+  "short": "BLING III, JAMA 2024",
+  "full": "Dulhunty JM et al. Continuous vs intermittent β-lactam antibiotic infusions in critically ill patients with sepsis: the BLING III randomized clinical trial. JAMA 2024;332(8):629–637.",
+  "url": "https://doi.org/10.1001/jama.2024.9779"
  }
 ]

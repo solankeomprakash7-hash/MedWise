@@ -1,0 +1,182 @@
+{
+ "id": "quiz-mdro-l06",
+ "module": "multidrug-resistant-organisms",
+ "lesson": "l06-stopping-the-spread",
+ "questions": [
+  {
+   "id": "q1-hh",
+   "stem": "What is the single most effective measure against the spread of MDROs?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Prophylactic antibiotics"
+    },
+    {
+     "id": "b",
+     "text": "Hand hygiene at the five moments"
+    },
+    {
+     "id": "c",
+     "text": "Daily cultures for all patients"
+    },
+    {
+     "id": "d",
+     "text": "Closing the ward"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Alcohol rub; soap and water for C. difficile.",
+   "why_not": {
+    "a": "Selects resistance.",
+    "c": "Not effective by itself.",
+    "d": "A last resort."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "ncdc-icmr-2025",
+   "reviewed": false
+  },
+  {
+   "id": "q2-cdi",
+   "stem": "For which organism is soap and water needed instead of alcohol rub?",
+   "options": [
+    {
+     "id": "a",
+     "text": "CRE"
+    },
+    {
+     "id": "b",
+     "text": "C. difficile"
+    },
+    {
+     "id": "c",
+     "text": "MRSA"
+    },
+    {
+     "id": "d",
+     "text": "VRE"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Alcohol does not kill spores.",
+   "why_not": {
+    "a": "Alcohol rub works.",
+    "c": "Alcohol rub works.",
+    "d": "Alcohol rub works."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "clostridioides-difficile"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-screen",
+   "stem": "What does rectal screening for CRE on ICU admission achieve?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It replaces hand hygiene"
+    },
+    {
+     "id": "b",
+     "text": "It detects carriers early so contact precautions can start"
+    },
+    {
+     "id": "c",
+     "text": "It is required before any antibiotic"
+    },
+    {
+     "id": "d",
+     "text": "It treats carriers"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Carriers are a reservoir.",
+   "why_not": {
+    "a": "It does not.",
+    "c": "Not required.",
+    "d": "Screening does not treat."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-env",
+   "stem": "What was a source in many CRE outbreaks?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Sink drains and shared equipment"
+    },
+    {
+     "id": "b",
+     "text": "Food from home"
+    },
+    {
+     "id": "c",
+     "text": "Visitors' clothes only"
+    },
+    {
+     "id": "d",
+     "text": "Air conditioning only"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Clean and manage sinks and dedicate equipment.",
+   "why_not": {
+    "b": "Uncommon.",
+    "c": "Uncommon.",
+    "d": "Uncommon."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-chg",
+   "stem": "What does daily chlorhexidine bathing in the ICU reduce?",
+   "options": [
+    {
+     "id": "a",
+     "text": "C. difficile spores"
+    },
+    {
+     "id": "b",
+     "text": "Antibiotic doses"
+    },
+    {
+     "id": "c",
+     "text": "The need for hand hygiene"
+    },
+    {
+     "id": "d",
+     "text": "MRSA and VRE acquisition and bloodstream infections"
+    }
+   ],
+   "answer": "d",
+   "explanation": "It is an add-on to hand hygiene, not a substitute.",
+   "why_not": {
+    "a": "Chlorhexidine does not kill spores.",
+    "b": "Not related.",
+    "c": "It does not."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "mrsa",
+    "vre"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

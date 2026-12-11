@@ -1,0 +1,32 @@
+---
+title: Renal adjustment
+hook: "A 78-year-old, 45 kg woman has a serum creatinine of 1.1, which looks 'normal'. Her calculated creatinine clearance is 30 mL/min. Her full-dose cefepime is about to make her confused."
+minutes: 12
+takeaways:
+  - "Estimate kidney function with Cockcroft–Gault (creatinine clearance) or eGFR; a 'normal' creatinine can hide low clearance in small or older patients."
+  - "Adjust most β-lactams, vancomycin, aminoglycosides, levofloxacin, ciprofloxacin, co-trimoxazole and colistin; avoid nitrofurantoin when clearance is low."
+  - "No adjustment is needed for ceftriaxone, doxycycline, linezolid, clindamycin, metronidazole, azithromycin, moxifloxacin and polymyxin B."
+  - "In septic acute kidney injury, avoid cutting doses in the first 24–48 hours: kidney function often recovers, and underdosing kills."
+---
+
+## Estimating kidney function
+
+**Cockcroft–Gault**: CrCl = (140 − age) × weight (kg) ÷ (72 × serum creatinine in mg/dL), × 0.85 for women. Most drug labels use it. In unstable acute kidney injury, any formula is unreliable; base decisions on urine output and the trend.
+
+<RevealGrid>
+  <RevealCard front="Adjust" back="Penicillins (high-dose), cephalosporins except ceftriaxone, carbapenems, aztreonam, vancomycin, teicoplanin, aminoglycosides, ciprofloxacin, levofloxacin, co-trimoxazole, colistin, fluconazole, aciclovir." />
+  <RevealCard front="No adjustment" back="Ceftriaxone, doxycycline, minocycline, linezolid, clindamycin, metronidazole, azithromycin, moxifloxacin, rifampicin, polymyxin B, tigecycline." />
+  <RevealCard front="Avoid when clearance is low" back="Nitrofurantoin (ineffective and toxic below about 30–45 mL/min), tetracycline (not doxycycline), methenamine." />
+</RevealGrid>
+
+<Sorter prompt="Adjust for CrCl 25 mL/min?" bins="Adjust the dose | No adjustment | Avoid" items="Cefepime = 0 :: Accumulation causes neurotoxicity. ; Ceftriaxone = 1 :: Dual hepatic and renal clearance. ; Nitrofurantoin = 2 :: Low urine levels and more toxicity. ; Linezolid = 1 :: No adjustment, though platelets drop more often. ; Meropenem = 0 :: Reduce frequency or dose. ; Doxycycline = 1 :: No adjustment." />
+
+<IndiaNote>
+Creatinine-based formulas overestimate kidney function in thin, older Indian women and malnourished patients with low muscle mass. When in doubt, calculate creatinine clearance with actual weight and check drug levels where available.
+</IndiaNote>
+
+<WardNote>
+In septic shock with a rising creatinine, I give full doses for the first day or two, then adjust. Kidney injury often reverses with resuscitation, and a reduced dose on day 1 can mean the infection wins.
+</WardNote>
+
+<SourceLine ids="sanford, product-label, harrison-22" />

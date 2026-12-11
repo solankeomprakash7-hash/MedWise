@@ -1,0 +1,36 @@
+---
+title: Time or concentration?
+hook: "Two drugs, two dosing patterns. Gentamicin: one big dose a day. Meropenem: every 8 hours, sometimes over 3 hours. The reason is how each one kills."
+minutes: 12
+takeaways:
+  - "β-lactams are time-dependent: what matters is the time the free drug stays above the MIC (fT>MIC)."
+  - "Aminoglycosides are concentration-dependent: a high peak relative to the MIC (Cmax/MIC) kills more."
+  - "Vancomycin, fluoroquinolones and linezolid follow the total exposure: the AUC/MIC ratio."
+  - "The pattern decides the dosing: frequent doses or long infusions for β-lactams, once-daily for aminoglycosides, total daily dose for AUC drugs."
+---
+
+## The PK/PD triangle
+
+<RevealGrid>
+  <RevealCard front="Time-dependent: fT>MIC" back="β-lactams (penicillins, cephalosporins, carbapenems). Aim for the free drug to stay above the MIC for 40–70% of the dosing interval, and often 100% in critically ill patients. Give often, or by extended infusion." />
+  <RevealCard front="Concentration-dependent: Cmax/MIC" back="Aminoglycosides (and daptomycin). A peak 8–10 times the MIC kills fast; a long post-antibiotic effect covers the trough. Give once daily." />
+  <RevealCard front="Exposure-dependent: AUC/MIC" back="Vancomycin, fluoroquinolones, linezolid, tigecycline, azithromycin. The total exposure over 24 hours matters more than the peak or the timing." />
+</RevealGrid>
+
+<Sorter prompt="Which PK/PD target?" bins="Time above MIC | Peak/MIC | AUC/MIC" items="Meropenem = 0 :: A β-lactam. ; Gentamicin = 1 :: Concentration-dependent. ; Vancomycin = 2 :: Target AUC 400–600 for MRSA. ; Piperacillin-tazobactam = 0 :: Extended infusions help. ; Levofloxacin = 2 :: AUC/MIC drives effect. ; Amikacin = 1 :: Once daily, high peak." />
+
+## Why it matters at the bedside
+
+- Giving meropenem as one large dose a day would leave long periods below the MIC: the bacteria regrow.
+- Giving gentamicin three times a day at a lower dose blunts the peak and increases kidney uptake.
+- In the critically ill, fluid shifts and higher clearance lower drug levels; PK/PD-guided dosing protects against underdosing.
+
+<IndiaNote>
+Therapeutic drug monitoring for β-lactams is rarely available in India, so dosing relies on PK/PD principles. Monitoring for vancomycin and aminoglycosides is more widely available; use it where you can.
+</IndiaNote>
+
+<WardNote>
+When a resistant organism has an MIC near the breakpoint, I think in PK/PD terms: more time above the MIC for a β-lactam (extended infusion), a higher peak for an aminoglycoside. It often avoids a switch to a last-line drug.
+</WardNote>
+
+<SourceLine ids="sanford, harrison-22, bling3-2024" />

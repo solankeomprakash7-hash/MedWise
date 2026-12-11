@@ -1,0 +1,185 @@
+{
+ "id": "quiz-mdro-l04",
+ "module": "multidrug-resistant-organisms",
+ "lesson": "l04-reserve-drugs",
+ "questions": [
+  {
+   "id": "q1-def",
+   "stem": "What is a WHO Reserve antibiotic?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A drug kept for children"
+    },
+    {
+     "id": "b",
+     "text": "Any IV antibiotic"
+    },
+    {
+     "id": "c",
+     "text": "A last-resort drug for confirmed or strongly suspected multidrug-resistant infection"
+    },
+    {
+     "id": "d",
+     "text": "Any expensive antibiotic"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Protect them by using them only when needed.",
+   "why_not": {
+    "a": "Not the definition.",
+    "b": "Not the definition.",
+    "d": "Not the definition."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "who-aware-2023",
+   "reviewed": false
+  },
+  {
+   "id": "q2-list",
+   "stem": "Which of these is a Reserve antibiotic?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Amikacin"
+    },
+    {
+     "id": "b",
+     "text": "Cefiderocol"
+    },
+    {
+     "id": "c",
+     "text": "Doxycycline"
+    },
+    {
+     "id": "d",
+     "text": "Ceftriaxone"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Also polymyxins, linezolid, tigecycline, daptomycin and the new β-lactam combinations.",
+   "why_not": {
+    "a": "Access.",
+    "c": "Access.",
+    "d": "Watch."
+   },
+   "level": "Core",
+   "drugs": [
+    "cefiderocol"
+   ],
+   "organisms": [],
+   "source": "who-aware-2023",
+   "reviewed": false
+  },
+  {
+   "id": "q3-inappr",
+   "stem": "Which Reserve drug use is inappropriate?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Daptomycin for VRE bacteraemia"
+    },
+    {
+     "id": "b",
+     "text": "Ceftazidime-avibactam for OXA-48 Klebsiella bacteraemia"
+    },
+    {
+     "id": "c",
+     "text": "Linezolid for MSSA cellulitis"
+    },
+    {
+     "id": "d",
+     "text": "Cefiderocol for NDM bacteraemia"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Cefalexin or cloxacillin works for MSSA cellulitis.",
+   "why_not": {
+    "a": "Appropriate.",
+    "b": "Appropriate.",
+    "d": "Appropriate."
+   },
+   "level": "Core",
+   "drugs": [
+    "linezolid"
+   ],
+   "organisms": [],
+   "source": "idsa-amr-2026",
+   "reviewed": false
+  },
+  {
+   "id": "q4-mon",
+   "stem": "Which monitoring goes with linezolid courses beyond 10–14 days?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Weekly blood counts"
+    },
+    {
+     "id": "b",
+     "text": "Daily ECG"
+    },
+    {
+     "id": "c",
+     "text": "Urine output only"
+    },
+    {
+     "id": "d",
+     "text": "Weekly CK"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Myelosuppression rises with duration.",
+   "why_not": {
+    "b": "Not routine.",
+    "c": "Not the main concern.",
+    "d": "That is daptomycin."
+   },
+   "level": "Core",
+   "drugs": [
+    "linezolid"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-dapto",
+   "stem": "Which test monitors daptomycin toxicity?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Creatine kinase (CK)"
+    },
+    {
+     "id": "b",
+     "text": "Audiometry"
+    },
+    {
+     "id": "c",
+     "text": "Blood counts"
+    },
+    {
+     "id": "d",
+     "text": "Liver biopsy"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Daptomycin can cause myopathy; stop statins if possible.",
+   "why_not": {
+    "b": "That is aminoglycosides.",
+    "c": "That is linezolid.",
+    "d": "Not needed."
+   },
+   "level": "Core",
+   "drugs": [
+    "daptomycin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

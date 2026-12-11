@@ -1,0 +1,191 @@
+{
+ "id": "quiz-mdro-l05",
+ "module": "multidrug-resistant-organisms",
+ "lesson": "l05-combination-therapy",
+ "questions": [
+  {
+   "id": "q1-ag",
+   "stem": "What does adding an aminoglycoside to a β-lactam for susceptible Gram-negative bacteraemia achieve after cultures return?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Better survival"
+    },
+    {
+     "id": "b",
+     "text": "Less resistance"
+    },
+    {
+     "id": "c",
+     "text": "Faster cure"
+    },
+    {
+     "id": "d",
+     "text": "More kidney injury without better survival"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Once susceptibility is known, one active drug is usually enough.",
+   "why_not": {
+    "a": "Not shown in trials.",
+    "b": "Not shown.",
+    "c": "Not shown."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "idsa-amr-2026",
+   "reviewed": false
+  },
+  {
+   "id": "q2-ef",
+   "stem": "Which combination gives true synergy in E. faecalis endocarditis?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ampicillin plus ceftriaxone"
+    },
+    {
+     "id": "b",
+     "text": "Ceftriaxone alone"
+    },
+    {
+     "id": "c",
+     "text": "Vancomycin plus pip-taz"
+    },
+    {
+     "id": "d",
+     "text": "Ampicillin plus metronidazole"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Gentamicin plus ampicillin is the alternative.",
+   "why_not": {
+    "b": "Enterococci are resistant to ceftriaxone alone.",
+    "c": "Not a synergy regimen.",
+    "d": "No synergy."
+   },
+   "level": "Core",
+   "drugs": [
+    "ampicillin",
+    "ceftriaxone"
+   ],
+   "organisms": [
+    "enterococcus-faecalis"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-red",
+   "stem": "Why is adding metronidazole to pip-taz for an abdominal infection redundant?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Pip-taz already covers anaerobes including B. fragilis"
+    },
+    {
+     "id": "b",
+     "text": "Pip-taz inactivates metronidazole"
+    },
+    {
+     "id": "c",
+     "text": "Metronidazole is only oral"
+    },
+    {
+     "id": "d",
+     "text": "Metronidazole is inactive against anaerobes"
+    }
+   ],
+   "answer": "a",
+   "explanation": "The Redundancy Detector flags this overlap.",
+   "why_not": {
+    "b": "Not true.",
+    "c": "It is available IV.",
+    "d": "Metronidazole is very active."
+   },
+   "level": "Core",
+   "drugs": [
+    "piperacillin-tazobactam",
+    "metronidazole"
+   ],
+   "organisms": [
+    "bacteroides-fragilis"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-tox",
+   "stem": "Why is clindamycin added to a β-lactam in necrotising fasciitis?",
+   "options": [
+    {
+     "id": "a",
+     "text": "To reduce the β-lactam dose"
+    },
+    {
+     "id": "b",
+     "text": "To suppress toxin production"
+    },
+    {
+     "id": "c",
+     "text": "To cover MRSA only"
+    },
+    {
+     "id": "d",
+     "text": "To cover Pseudomonas"
+    }
+   ],
+   "answer": "b",
+   "explanation": "It works by inhibiting protein synthesis.",
+   "why_not": {
+    "a": "Not the reason.",
+    "c": "Not the main reason.",
+    "d": "Inactive against Pseudomonas."
+   },
+   "level": "Core",
+   "drugs": [
+    "clindamycin"
+   ],
+   "organisms": [
+    "streptococcus-pyogenes"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-rif",
+   "stem": "How should rifampicin be used?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Alone for staphylococcal infections"
+    },
+    {
+     "id": "b",
+     "text": "Always in combination, for example for biofilm on prosthetic material"
+    },
+    {
+     "id": "c",
+     "text": "Alone for urinary infections"
+    },
+    {
+     "id": "d",
+     "text": "Only as a single dose"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Resistance develops rapidly when it is used alone.",
+   "why_not": {
+    "a": "Resistance develops quickly.",
+    "c": "Not a urinary drug.",
+    "d": "Not a single-dose drug."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

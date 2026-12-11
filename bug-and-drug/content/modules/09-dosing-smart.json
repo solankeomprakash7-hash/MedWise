@@ -20,64 +20,72 @@
       "title": "Time or concentration?",
       "subtitle": "The PK/PD triangle",
       "minutes": 12,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-dosing-l01"
     },
     {
       "slug": "l02-loading-doses",
       "title": "Loading doses",
       "subtitle": "Why the first dose is different",
       "minutes": 10,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-dosing-l02"
     },
     {
       "slug": "l03-renal-adjustment",
       "title": "Renal adjustment",
       "subtitle": "Which drugs, and how",
       "minutes": 12,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-dosing-l03"
     },
     {
       "slug": "l04-hepatic-adjustment",
       "title": "Hepatic adjustment",
       "subtitle": "The few that matter",
       "minutes": 8,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-dosing-l04"
     },
     {
       "slug": "l05-extended-and-continuous-infusions",
       "title": "Extended and continuous infusions",
       "subtitle": "β-lactams in the ICU",
       "minutes": 10,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-dosing-l05"
     },
     {
       "slug": "l06-vancomycin-monitoring",
       "title": "Vancomycin monitoring",
       "subtitle": "AUC, troughs and toxicity",
       "minutes": 12,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-dosing-l06"
     },
     {
       "slug": "l07-aminoglycoside-dosing",
       "title": "Aminoglycoside dosing",
       "subtitle": "Once daily and levels",
       "minutes": 10,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-dosing-l07"
     },
     {
       "slug": "l08-special-patients",
       "title": "Special patients",
       "subtitle": "Obesity, augmented clearance and dialysis",
       "minutes": 12,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-dosing-l08"
     }
   ]
 }

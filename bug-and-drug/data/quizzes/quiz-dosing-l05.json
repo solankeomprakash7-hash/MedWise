@@ -1,0 +1,177 @@
+{
+ "id": "quiz-dosing-l05",
+ "module": "dosing-smart",
+ "lesson": "l05-extended-and-continuous-infusions",
+ "questions": [
+  {
+   "id": "q1-why",
+   "stem": "Why do extended infusions help β-lactams?",
+   "options": [
+    {
+     "id": "a",
+     "text": "They keep levels above the MIC for more of the day"
+    },
+    {
+     "id": "b",
+     "text": "They lower toxicity of aminoglycosides"
+    },
+    {
+     "id": "c",
+     "text": "They reduce the dose needed to zero"
+    },
+    {
+     "id": "d",
+     "text": "They raise the peak"
+    }
+   ],
+   "answer": "a",
+   "explanation": "β-lactams are time-dependent.",
+   "why_not": {
+    "b": "Not related.",
+    "c": "Not true.",
+    "d": "Peaks matter for aminoglycosides."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-who",
+   "stem": "Who benefits most from extended or continuous β-lactam infusion?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Outpatients with cystitis"
+    },
+    {
+     "id": "b",
+     "text": "Children with otitis"
+    },
+    {
+     "id": "c",
+     "text": "Critically ill patients and organisms with higher MICs"
+    },
+    {
+     "id": "d",
+     "text": "Patients on oral therapy"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Altered PK and higher MICs make time above MIC harder to achieve.",
+   "why_not": {
+    "a": "Little benefit.",
+    "b": "Little benefit.",
+    "d": "Not applicable."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-load",
+   "stem": "What should come before a continuous β-lactam infusion?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A loading dose as a short infusion"
+    },
+    {
+     "id": "b",
+     "text": "A test dose only"
+    },
+    {
+     "id": "c",
+     "text": "Nothing; start the infusion directly"
+    },
+    {
+     "id": "d",
+     "text": "An aminoglycoside dose"
+    }
+   ],
+   "answer": "a",
+   "explanation": "The load reaches target levels immediately.",
+   "why_not": {
+    "b": "Not a substitute.",
+    "c": "Levels would take hours to reach target.",
+    "d": "Not related."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-bling",
+   "stem": "What did the BLING III trial (2024) show?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Continuous infusion doubled mortality"
+    },
+    {
+     "id": "b",
+     "text": "A non-significant reduction in 90-day mortality with continuous infusion"
+    },
+    {
+     "id": "c",
+     "text": "Continuous infusion was inferior"
+    },
+    {
+     "id": "d",
+     "text": "No difference in any outcome, including cure"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Meta-analyses including it suggest a survival benefit.",
+   "why_not": {
+    "a": "Not true.",
+    "c": "Not true.",
+    "d": "Clinical cure was higher with continuous infusion."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-practical",
+   "stem": "Which is a practical requirement for continuous infusion?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Checking drug stability and line compatibility, and not interrupting the infusion"
+    },
+    {
+     "id": "b",
+     "text": "Stopping all other IV drugs"
+    },
+    {
+     "id": "c",
+     "text": "Using it only for aminoglycosides"
+    },
+    {
+     "id": "d",
+     "text": "Giving it only at night"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Meropenem, for example, is less stable at room temperature; change bags more often.",
+   "why_not": {
+    "b": "Not required.",
+    "c": "The wrong class.",
+    "d": "Not required."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

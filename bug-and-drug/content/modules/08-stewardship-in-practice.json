@@ -21,56 +21,63 @@
       "title": "The 48–72 hour review",
       "subtitle": "Five questions on every chart",
       "minutes": 10,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-steward-l01"
     },
     {
       "slug": "l02-de-escalation",
       "title": "De-escalation",
       "subtitle": "Narrowing without fear",
       "minutes": 12,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-steward-l02"
     },
     {
       "slug": "l03-iv-to-oral-switch",
       "title": "IV-to-oral switch",
       "subtitle": "Criteria and good oral options",
       "minutes": 10,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-steward-l03"
     },
     {
       "slug": "l04-how-long-is-enough",
       "title": "How long is enough?",
       "subtitle": "Shorter courses that work",
       "minutes": 12,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-steward-l04"
     },
     {
       "slug": "l05-collateral-damage",
       "title": "Collateral damage",
       "subtitle": "C. difficile, resistance and the microbiome",
       "minutes": 10,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-steward-l05"
     },
     {
       "slug": "l06-aware-in-daily-practice",
       "title": "AWaRe in daily practice",
       "subtitle": "Access first",
       "minutes": 8,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-steward-l06"
     },
     {
       "slug": "l07-talking-about-stopping",
       "title": "Talking about stopping",
       "subtitle": "Conversations with seniors and families",
       "minutes": 8,
-      "status": "planned",
-      "competencies": []
+      "status": "written",
+      "competencies": [],
+      "quiz": "quiz-steward-l07"
     }
   ]
 }

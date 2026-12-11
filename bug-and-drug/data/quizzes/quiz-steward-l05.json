@@ -1,0 +1,185 @@
+{
+ "id": "quiz-steward-l05",
+ "module": "stewardship-in-practice",
+ "lesson": "l05-collateral-damage",
+ "questions": [
+  {
+   "id": "q1-def",
+   "stem": "What is collateral damage of antibiotics?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Kidney injury"
+    },
+    {
+     "id": "b",
+     "text": "Drug allergy"
+    },
+    {
+     "id": "c",
+     "text": "Effects on bacteria beyond the infection: C. difficile, resistance selection and candida overgrowth"
+    },
+    {
+     "id": "d",
+     "text": "Drug interactions"
+    }
+   ],
+   "answer": "c",
+   "explanation": "It affects gut, skin and airway flora.",
+   "why_not": {
+    "a": "Toxicity, not collateral damage.",
+    "b": "A side effect, but not collateral damage in this sense.",
+    "d": "A separate issue."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-cdi",
+   "stem": "Which antibiotic carries the highest risk of C. difficile infection?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Nitrofurantoin"
+    },
+    {
+     "id": "b",
+     "text": "Clindamycin"
+    },
+    {
+     "id": "c",
+     "text": "Gentamicin"
+    },
+    {
+     "id": "d",
+     "text": "Doxycycline"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Also fluoroquinolones, cephalosporins and carbapenems.",
+   "why_not": {
+    "a": "Low risk.",
+    "c": "Low risk.",
+    "d": "Low risk."
+   },
+   "level": "Core",
+   "drugs": [
+    "clindamycin"
+   ],
+   "organisms": [
+    "clostridioides-difficile"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-cre",
+   "stem": "Which exposure most strongly selects for carbapenem-resistant Enterobacterales?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Previous doxycycline use"
+    },
+    {
+     "id": "b",
+     "text": "Previous amoxicillin use"
+    },
+    {
+     "id": "c",
+     "text": "Previous carbapenem use"
+    },
+    {
+     "id": "d",
+     "text": "Previous nitrofurantoin use"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Carbapenem pressure selects carbapenemase producers.",
+   "why_not": {
+    "a": "Weak association.",
+    "b": "Weaker association.",
+    "d": "Weak association."
+   },
+   "level": "Core",
+   "drugs": [
+    "meropenem"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-prev",
+   "stem": "What is the best prevention of collateral damage?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Adding probiotics to every course"
+    },
+    {
+     "id": "b",
+     "text": "Rotating antibiotics weekly"
+    },
+    {
+     "id": "c",
+     "text": "Not giving antibiotics that are not needed, and the narrowest drug for the shortest time"
+    },
+    {
+     "id": "d",
+     "text": "Giving antifungals with every course"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Exposure drives damage.",
+   "why_not": {
+    "a": "Evidence is limited and it does not replace stewardship.",
+    "b": "Not effective for individual patients.",
+    "d": "Adds harm."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-cand",
+   "stem": "A patient on two weeks of meropenem develops candidaemia. What is the link?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Meropenem directly causes fungal infection"
+    },
+    {
+     "id": "b",
+     "text": "No link"
+    },
+    {
+     "id": "c",
+     "text": "Meropenem is contaminated"
+    },
+    {
+     "id": "d",
+     "text": "Broad-spectrum antibiotics suppress bacterial flora and allow candida overgrowth"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Broad antibiotics, central lines and parenteral nutrition are major risk factors.",
+   "why_not": {
+    "a": "Not directly.",
+    "b": "A well-recognised link.",
+    "c": "Not true."
+   },
+   "level": "Core",
+   "drugs": [
+    "meropenem"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

@@ -1,0 +1,185 @@
+{
+ "id": "quiz-steward-l06",
+ "module": "stewardship-in-practice",
+ "lesson": "l06-aware-in-daily-practice",
+ "questions": [
+  {
+   "id": "q1-groups",
+   "stem": "What are the three WHO AWaRe groups?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Access, Watch, Reserve"
+    },
+    {
+     "id": "b",
+     "text": "Approved, Waiting, Rejected"
+    },
+    {
+     "id": "c",
+     "text": "Alert, Warn, Restrict"
+    },
+    {
+     "id": "d",
+     "text": "Active, Weak, Resistant"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Access first, Watch for specific uses, Reserve as last resort.",
+   "why_not": {
+    "b": "Not the WHO groups.",
+    "c": "Not the WHO groups.",
+    "d": "Not the WHO groups."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-target",
+   "stem": "What share of human antibiotic use do WHO and the UN aim to be Access drugs?",
+   "options": [
+    {
+     "id": "a",
+     "text": "100%"
+    },
+    {
+     "id": "b",
+     "text": "At least 30%"
+    },
+    {
+     "id": "c",
+     "text": "At least 50%"
+    },
+    {
+     "id": "d",
+     "text": "At least 70%"
+    }
+   ],
+   "answer": "d",
+   "explanation": "The 2024 UN political declaration adopted the 70% target.",
+   "why_not": {
+    "a": "Not realistic; Watch drugs have roles.",
+    "b": "Too low.",
+    "c": "Too low."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-access",
+   "stem": "Which of these is an Access antibiotic?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Linezolid"
+    },
+    {
+     "id": "b",
+     "text": "Ceftriaxone"
+    },
+    {
+     "id": "c",
+     "text": "Nitrofurantoin"
+    },
+    {
+     "id": "d",
+     "text": "Meropenem"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Access includes amoxicillin, cefalexin, cefazolin, doxycycline, co-trimoxazole, gentamicin and others.",
+   "why_not": {
+    "a": "Reserve.",
+    "b": "Watch.",
+    "d": "Watch."
+   },
+   "level": "Core",
+   "drugs": [
+    "nitrofurantoin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-reserve",
+   "stem": "Which of these is a Reserve antibiotic?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Azithromycin"
+    },
+    {
+     "id": "b",
+     "text": "Colistin"
+    },
+    {
+     "id": "c",
+     "text": "Amikacin"
+    },
+    {
+     "id": "d",
+     "text": "Ciprofloxacin"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Reserve drugs are last-resort options for multidrug-resistant infections.",
+   "why_not": {
+    "a": "Watch.",
+    "c": "Access.",
+    "d": "Watch."
+   },
+   "level": "Core",
+   "drugs": [
+    "colistin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-choose",
+   "stem": "A young woman has uncomplicated cystitis. Which choice best fits AWaRe?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ciprofloxacin"
+    },
+    {
+     "id": "b",
+     "text": "Cefixime"
+    },
+    {
+     "id": "c",
+     "text": "Nitrofurantoin"
+    },
+    {
+     "id": "d",
+     "text": "Levofloxacin"
+    }
+   ],
+   "answer": "c",
+   "explanation": "An Access drug that covers the likely organisms comes first.",
+   "why_not": {
+    "a": "Watch, and resistance is high in India.",
+    "b": "Watch.",
+    "d": "Watch."
+   },
+   "level": "Core",
+   "drugs": [
+    "nitrofurantoin"
+   ],
+   "organisms": [
+    "escherichia-coli"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

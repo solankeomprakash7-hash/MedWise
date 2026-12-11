@@ -1,0 +1,37 @@
+---
+title: Combination therapy
+hook: "'Add amikacin for synergy' is written on half the ICU charts. For a susceptible Pseudomonas bacteraemia, trials show the second drug adds kidney injury, not survival. For other infections, a second drug is essential. Knowing which is which is the skill."
+minutes: 10
+takeaways:
+  - "Combinations widen empirical cover in sick patients until cultures return; once susceptibility is known, one active drug is usually enough."
+  - "True synergy matters in a few settings: enterococcal endocarditis, NDM producers (ceftazidime-avibactam plus aztreonam), CRAB, and polymyxin-based regimens."
+  - "Some combinations add toxicity without benefit: aminoglycoside plus β-lactam for susceptible Gram-negative bacteraemia, vancomycin plus piperacillin-tazobactam beyond 48–72 hours."
+  - "Rifampicin is added to treat biofilm infections of prosthetic material, never alone."
+---
+
+## When two drugs help
+
+<RevealGrid>
+  <RevealCard front="Empirical breadth" back="Septic shock with high resistance rates: a β-lactam plus an aminoglycoside or a second agent until cultures return." />
+  <RevealCard front="Synergy" back="Ampicillin plus ceftriaxone (or gentamicin) for E. faecalis endocarditis; ceftazidime-avibactam plus aztreonam for NDM." />
+  <RevealCard front="Resistance prevention" back="Rifampicin always in combination; TB regimens; polymyxins in combination for CRAB." />
+  <RevealCard front="Toxin suppression" back="Clindamycin added to a β-lactam in necrotising fasciitis and toxic shock." />
+</RevealGrid>
+
+## When two drugs only harm
+
+<Sorter prompt="Does the second drug help?" bins="Helps | Mostly harm" items="Ampicillin plus ceftriaxone for E. faecalis endocarditis = 0 :: Double β-lactam synergy. ; Amikacin added for 10 days to pip-taz for susceptible Pseudomonas bacteraemia = 1 :: No survival benefit, more kidney injury. ; Clindamycin plus benzylpenicillin for streptococcal toxic shock = 0 :: Toxin suppression. ; Metronidazole added to pip-taz for abdominal infection = 1 :: Pip-taz already covers anaerobes. ; Rifampicin plus vancomycin for a prosthetic joint MR-CoNS infection = 0 :: Biofilm activity. ; Vancomycin continued with pip-taz on day 5, no MRSA = 1 :: More kidney injury, no benefit." />
+
+<MiniSpectrum drugs="piperacillin-tazobactam, metronidazole, meropenem, clindamycin" orgs="bacteroides-fragilis, escherichia-coli" />
+
+The matrix shows the redundancy: piperacillin-tazobactam and meropenem already cover *B. fragilis*, so adding metronidazole adds nothing but side effects. The Spectrum Matrix's compare mode (Redundancy Detector) flags these overlaps.
+
+<IndiaNote>
+Double and triple antibiotic combinations are common on Indian charts. A daily "does each drug add something?" check, using the Redundancy Detector in the Reference section, catches most of them.
+</IndiaNote>
+
+<WardNote>
+For each extra drug on a chart, I ask the team to finish this sentence: "This drug is here because…" If nobody can, it goes.
+</WardNote>
+
+<SourceLine ids="idsa-amr-2026, harrison-22, sanford" />

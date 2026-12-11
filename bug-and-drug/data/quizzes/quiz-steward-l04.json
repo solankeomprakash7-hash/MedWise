@@ -1,0 +1,179 @@
+{
+ "id": "quiz-steward-l04",
+ "module": "stewardship-in-practice",
+ "lesson": "l04-how-long-is-enough",
+ "questions": [
+  {
+   "id": "q1-cap",
+   "stem": "How long should most patients with CAP who respond be treated?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Until CRP is normal"
+    },
+    {
+     "id": "b",
+     "text": "5 days"
+    },
+    {
+     "id": "c",
+     "text": "10 days"
+    },
+    {
+     "id": "d",
+     "text": "14 days"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Trials support 5 days once stable.",
+   "why_not": {
+    "a": "CRP is not a stop rule by itself.",
+    "c": "Longer than needed.",
+    "d": "Longer than needed."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-gnb",
+   "stem": "How long for uncomplicated Gram-negative bacteraemia with source control and a good response?",
+   "options": [
+    {
+     "id": "a",
+     "text": "7 days"
+    },
+    {
+     "id": "b",
+     "text": "14 days"
+    },
+    {
+     "id": "c",
+     "text": "21 days"
+    },
+    {
+     "id": "d",
+     "text": "3 days"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Randomised trials found 7 days equal to 14.",
+   "why_not": {
+    "b": "No added benefit.",
+    "c": "Longer than needed.",
+    "d": "Too short; not studied."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-iai",
+   "stem": "After adequate source control for an intra-abdominal infection, how long are antibiotics usually needed?",
+   "options": [
+    {
+     "id": "a",
+     "text": "14 days"
+    },
+    {
+     "id": "b",
+     "text": "About 4 days"
+    },
+    {
+     "id": "c",
+     "text": "21 days"
+    },
+    {
+     "id": "d",
+     "text": "Until drains are removed"
+    }
+   ],
+   "answer": "b",
+   "explanation": "The STOP-IT trial.",
+   "why_not": {
+    "a": "Longer than needed.",
+    "c": "Longer than needed.",
+    "d": "Not a reliable rule."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-long",
+   "stem": "Which infection still needs a long course?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Cystitis"
+    },
+    {
+     "id": "b",
+     "text": "Cellulitis"
+    },
+    {
+     "id": "c",
+     "text": "S. aureus bacteraemia"
+    },
+    {
+     "id": "d",
+     "text": "CAP"
+    }
+   ],
+   "answer": "c",
+   "explanation": "At least 14 days, longer if complicated.",
+   "why_not": {
+    "a": "3–5 days.",
+    "b": "5–6 days.",
+    "d": "5 days."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "mssa"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-harm",
+   "stem": "What does each unnecessary extra day of antibiotics add?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A safety margin against relapse"
+    },
+    {
+     "id": "b",
+     "text": "Better tissue penetration"
+    },
+    {
+     "id": "c",
+     "text": "Nothing at all"
+    },
+    {
+     "id": "d",
+     "text": "Side effects, C. difficile risk and resistance without adding cure"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Shorter is safer when the patient has responded.",
+   "why_not": {
+    "a": "Trials show no relapse benefit.",
+    "b": "Not true.",
+    "c": "Harm accumulates."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

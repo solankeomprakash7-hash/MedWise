@@ -1,0 +1,183 @@
+{
+ "id": "quiz-dosing-l04",
+ "module": "dosing-smart",
+ "lesson": "l04-hepatic-adjustment",
+ "questions": [
+  {
+   "id": "q1-few",
+   "stem": "Which statement about liver disease and antibiotic dosing is right?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Child–Pugh score gives exact doses for every drug"
+    },
+    {
+     "id": "b",
+     "text": "All antibiotics must be halved"
+    },
+    {
+     "id": "c",
+     "text": "Liver disease never affects antibiotics"
+    },
+    {
+     "id": "d",
+     "text": "Few antibiotics need dose changes, and there is no simple liver equivalent of creatinine clearance"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Know the few that do matter.",
+   "why_not": {
+    "a": "Not for most drugs.",
+    "b": "Not true.",
+    "c": "Some drugs are affected."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-tige",
+   "stem": "Which drug needs a reduced maintenance dose in severe liver disease?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Tigecycline"
+    },
+    {
+     "id": "b",
+     "text": "Meropenem"
+    },
+    {
+     "id": "c",
+     "text": "Gentamicin"
+    },
+    {
+     "id": "d",
+     "text": "Ceftriaxone"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Child–Pugh C: reduce the maintenance dose.",
+   "why_not": {
+    "b": "Renal, not hepatic.",
+    "c": "Renal, not hepatic.",
+    "d": "No change."
+   },
+   "level": "Core",
+   "drugs": [
+    "tigecycline"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-cholest",
+   "stem": "Which antibiotic is a classic cause of cholestatic hepatitis, sometimes weeks after the course?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Amoxicillin-clavulanate"
+    },
+    {
+     "id": "b",
+     "text": "Vancomycin"
+    },
+    {
+     "id": "c",
+     "text": "Gentamicin"
+    },
+    {
+     "id": "d",
+     "text": "Amoxicillin"
+    }
+   ],
+   "answer": "a",
+   "explanation": "The clavulanate component is responsible.",
+   "why_not": {
+    "b": "Not hepatotoxic.",
+    "c": "Not hepatotoxic.",
+    "d": "Rarely."
+   },
+   "level": "Core",
+   "drugs": [
+    "amoxicillin-clavulanate"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-sbp",
+   "stem": "Which antibiotic is standard for spontaneous bacterial peritonitis in cirrhosis?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ceftriaxone"
+    },
+    {
+     "id": "b",
+     "text": "Tigecycline"
+    },
+    {
+     "id": "c",
+     "text": "Gentamicin"
+    },
+    {
+     "id": "d",
+     "text": "Nitrofurantoin"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Avoid aminoglycosides: cirrhotic patients are prone to kidney injury.",
+   "why_not": {
+    "b": "Not standard.",
+    "c": "Nephrotoxic; avoid in cirrhosis.",
+    "d": "Not used."
+   },
+   "level": "Core",
+   "drugs": [
+    "ceftriaxone"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-tb",
+   "stem": "Which TB drugs are most hepatotoxic?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ethambutol and streptomycin"
+    },
+    {
+     "id": "b",
+     "text": "Amikacin and kanamycin"
+    },
+    {
+     "id": "c",
+     "text": "Isoniazid, rifampicin and pyrazinamide"
+    },
+    {
+     "id": "d",
+     "text": "Linezolid and bedaquiline"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Monitor liver tests in patients at risk.",
+   "why_not": {
+    "a": "Not mainly hepatotoxic.",
+    "b": "Other toxicities.",
+    "d": "Other toxicities."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

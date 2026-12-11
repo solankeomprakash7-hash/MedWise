@@ -1,0 +1,183 @@
+{
+ "id": "quiz-dosing-l02",
+ "module": "dosing-smart",
+ "lesson": "l02-loading-doses",
+ "questions": [
+  {
+   "id": "q1-dep",
+   "stem": "What determines a loading dose?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Volume of distribution and body size"
+    },
+    {
+     "id": "b",
+     "text": "Kidney function"
+    },
+    {
+     "id": "c",
+     "text": "Liver function"
+    },
+    {
+     "id": "d",
+     "text": "Age alone"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Maintenance doses depend on clearance; the load does not.",
+   "why_not": {
+    "b": "Affects maintenance doses only.",
+    "c": "Rarely relevant.",
+    "d": "Not the main factor."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-aki",
+   "stem": "A septic patient with acute kidney injury needs vancomycin. What about the loading dose?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Halve the loading dose"
+    },
+    {
+     "id": "b",
+     "text": "Wait for kidney function to recover"
+    },
+    {
+     "id": "c",
+     "text": "Skip the loading dose"
+    },
+    {
+     "id": "d",
+     "text": "Give the full loading dose; adjust only maintenance doses"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Underdosing in sepsis kills.",
+   "why_not": {
+    "a": "Leads to low levels.",
+    "b": "Delays treatment.",
+    "c": "Leads to low levels."
+   },
+   "level": "Core",
+   "drugs": [
+    "vancomycin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-vanc",
+   "stem": "What is a typical vancomycin loading dose in a sick patient?",
+   "options": [
+    {
+     "id": "a",
+     "text": "50 mg/kg"
+    },
+    {
+     "id": "b",
+     "text": "20–35 mg/kg"
+    },
+    {
+     "id": "c",
+     "text": "1 g regardless of weight"
+    },
+    {
+     "id": "d",
+     "text": "5 mg/kg"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Based on actual body weight, often capped (commonly at 3 g).",
+   "why_not": {
+    "a": "Too high.",
+    "c": "Too low for many patients.",
+    "d": "Too low."
+   },
+   "level": "Core",
+   "drugs": [
+    "vancomycin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-col",
+   "stem": "What is the usual colistin loading dose?",
+   "options": [
+    {
+     "id": "a",
+     "text": "9 million units"
+    },
+    {
+     "id": "b",
+     "text": "3 million units"
+    },
+    {
+     "id": "c",
+     "text": "1 million units"
+    },
+    {
+     "id": "d",
+     "text": "No loading dose is used"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Polymyxin B is loaded at 2–2.5 mg/kg.",
+   "why_not": {
+    "b": "Too low.",
+    "c": "Too low.",
+    "d": "A loading dose is recommended."
+   },
+   "level": "Core",
+   "drugs": [
+    "colistin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-sepsis",
+   "stem": "Why does sepsis make loading doses more important?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Sepsis slows absorption only"
+    },
+    {
+     "id": "b",
+     "text": "Fluid resuscitation and capillary leak increase the volume of distribution"
+    },
+    {
+     "id": "c",
+     "text": "Sepsis increases protein binding"
+    },
+    {
+     "id": "d",
+     "text": "Sepsis lowers the MIC"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Hydrophilic drugs (β-lactams, aminoglycosides, vancomycin) are diluted.",
+   "why_not": {
+    "a": "Not the main reason.",
+    "c": "Binding usually falls.",
+    "d": "Not true."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

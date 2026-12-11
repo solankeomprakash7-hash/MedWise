@@ -1,0 +1,181 @@
+{
+ "id": "quiz-steward-l03",
+ "module": "stewardship-in-practice",
+ "lesson": "l03-iv-to-oral-switch",
+ "questions": [
+  {
+   "id": "q1-crit",
+   "stem": "Which patient is NOT ready for an IV-to-oral switch?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A cellulitis patient whose redness is receding"
+    },
+    {
+     "id": "b",
+     "text": "A CAP patient afebrile for 48 hours and eating"
+    },
+    {
+     "id": "c",
+     "text": "A pyelonephritis patient improving on day 2 and stable"
+    },
+    {
+     "id": "d",
+     "text": "A patient with S. aureus bacteraemia on day 3"
+    }
+   ],
+   "answer": "d",
+   "explanation": "S. aureus bacteraemia usually needs IV therapy (with selected exceptions decided by specialists).",
+   "why_not": {
+    "a": "Ready.",
+    "b": "Ready.",
+    "c": "Ready."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "mssa"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-bio",
+   "stem": "Which oral drug has near-complete bioavailability?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Oral vancomycin"
+    },
+    {
+     "id": "b",
+     "text": "Linezolid"
+    },
+    {
+     "id": "c",
+     "text": "Amoxicillin-clavulanate at high dose"
+    },
+    {
+     "id": "d",
+     "text": "Cefixime"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Linezolid, fluoroquinolones, metronidazole, co-trimoxazole and doxycycline are all highly bioavailable.",
+   "why_not": {
+    "a": "Not absorbed at all; acts only in the gut.",
+    "c": "Moderately absorbed; not near-complete.",
+    "d": "Poorly absorbed."
+   },
+   "level": "Core",
+   "drugs": [
+    "linezolid"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-cefix",
+   "stem": "Why is cefixime a weak step-down for serious infection?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It is a Reserve drug"
+    },
+    {
+     "id": "b",
+     "text": "It is too broad"
+    },
+    {
+     "id": "c",
+     "text": "It is nephrotoxic"
+    },
+    {
+     "id": "d",
+     "text": "It is poorly absorbed (about 40–50%)"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Choose a highly bioavailable oral drug the organism is susceptible to.",
+   "why_not": {
+    "a": "It is a Watch drug.",
+    "b": "It is not.",
+    "c": "It is not."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-benefit",
+   "stem": "Which is a proven benefit of early IV-to-oral switch?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Shorter hospital stay and fewer line infections with equal outcomes"
+    },
+    {
+     "id": "b",
+     "text": "No need for review"
+    },
+    {
+     "id": "c",
+     "text": "Lower mortality than IV for all infections"
+    },
+    {
+     "id": "d",
+     "text": "Higher drug levels"
+    }
+   ],
+   "answer": "a",
+   "explanation": "It also saves money and nursing time.",
+   "why_not": {
+    "b": "Review is still needed.",
+    "c": "Outcomes are equal, not better.",
+    "d": "Not true for most drugs."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-gut",
+   "stem": "Which patient should stay on IV therapy?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A patient who is elderly"
+    },
+    {
+     "id": "b",
+     "text": "A patient with a fever that settled yesterday"
+    },
+    {
+     "id": "c",
+     "text": "A patient on enteral feeds through a nasogastric tube"
+    },
+    {
+     "id": "d",
+     "text": "A patient with ongoing vomiting and ileus"
+    }
+   ],
+   "answer": "d",
+   "explanation": "The gut must be able to absorb.",
+   "why_not": {
+    "a": "Age alone is not a reason.",
+    "b": "Can switch if otherwise stable.",
+    "c": "Many oral drugs can go down a tube."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

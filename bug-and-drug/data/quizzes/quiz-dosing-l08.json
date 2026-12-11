@@ -1,0 +1,183 @@
+{
+ "id": "quiz-dosing-l08",
+ "module": "dosing-smart",
+ "lesson": "l08-special-patients",
+ "questions": [
+  {
+   "id": "q1-arc",
+   "stem": "A 25-year-old trauma patient has a creatinine clearance of 180 mL/min. What does this mean for meropenem?",
+   "options": [
+    {
+     "id": "a",
+     "text": "No change"
+    },
+    {
+     "id": "b",
+     "text": "Reduce the dose"
+    },
+    {
+     "id": "c",
+     "text": "Augmented renal clearance; use higher doses or extended infusions"
+    },
+    {
+     "id": "d",
+     "text": "Switch to oral"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Fast clearance gives low β-lactam levels.",
+   "why_not": {
+    "a": "Risks underdosing.",
+    "b": "The opposite is needed.",
+    "d": "Not appropriate."
+   },
+   "level": "Core",
+   "drugs": [
+    "meropenem"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-hd",
+   "stem": "When should renally cleared antibiotics be given to a patient on intermittent haemodialysis?",
+   "options": [
+    {
+     "id": "a",
+     "text": "After dialysis"
+    },
+    {
+     "id": "b",
+     "text": "Just before dialysis"
+    },
+    {
+     "id": "c",
+     "text": "Only on non-dialysis days"
+    },
+    {
+     "id": "d",
+     "text": "Timing does not matter"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Dialysis removes many drugs.",
+   "why_not": {
+    "b": "Much of the dose would be removed.",
+    "c": "Not a rule.",
+    "d": "It matters."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-crrt",
+   "stem": "How do doses on continuous renal replacement therapy (CRRT) compare with intermittent dialysis?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The same as anuric patients"
+    },
+    {
+     "id": "b",
+     "text": "CRRT needs the lowest doses"
+    },
+    {
+     "id": "c",
+     "text": "CRRT often needs near-normal doses"
+    },
+    {
+     "id": "d",
+     "text": "No antibiotics are given on CRRT"
+    }
+   ],
+   "answer": "c",
+   "explanation": "CRRT clears drugs continuously.",
+   "why_not": {
+    "a": "Underdoses.",
+    "b": "Underdosing is common.",
+    "d": "Not true."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-vancob",
+   "stem": "Which weight should be used for the vancomycin loading dose in obesity?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Adjusted body weight"
+    },
+    {
+     "id": "b",
+     "text": "Actual body weight (usually capped)"
+    },
+    {
+     "id": "c",
+     "text": "Ideal body weight"
+    },
+    {
+     "id": "d",
+     "text": "A fixed 1 g"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Cap commonly at 3 g.",
+   "why_not": {
+    "a": "Used for aminoglycosides.",
+    "c": "Underdoses.",
+    "d": "Underdoses."
+   },
+   "level": "Core",
+   "drugs": [
+    "vancomycin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-preg",
+   "stem": "Which antibiotic should be avoided in pregnancy?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Azithromycin"
+    },
+    {
+     "id": "b",
+     "text": "Amoxicillin"
+    },
+    {
+     "id": "c",
+     "text": "Doxycycline"
+    },
+    {
+     "id": "d",
+     "text": "Cefalexin"
+    }
+   ],
+   "answer": "c",
+   "explanation": "It affects fetal teeth and bones; azithromycin is used for scrub typhus in pregnancy.",
+   "why_not": {
+    "a": "Safe.",
+    "b": "Safe.",
+    "d": "Safe."
+   },
+   "level": "Core",
+   "drugs": [
+    "doxycycline"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

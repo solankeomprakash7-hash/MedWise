@@ -1,0 +1,189 @@
+{
+ "id": "quiz-mdro-l02",
+ "module": "multidrug-resistant-organisms",
+ "lesson": "l02-crab",
+ "questions": [
+  {
+   "id": "q1-col",
+   "stem": "CRAB grows from the tracheal aspirate of a ventilated patient with no new infiltrate, fever or rising oxygen needs. What next?",
+   "options": [
+    {
+     "id": "a",
+     "text": "No treatment; it is likely colonisation"
+    },
+    {
+     "id": "b",
+     "text": "Start tigecycline"
+    },
+    {
+     "id": "c",
+     "text": "Start cefiderocol"
+    },
+    {
+     "id": "d",
+     "text": "Start colistin"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Treat only clear infection.",
+   "why_not": {
+    "b": "Treats colonisation.",
+    "c": "Treats colonisation.",
+    "d": "Treats colonisation."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "crab"
+   ],
+   "source": "idsa-amr-2026",
+   "reviewed": false
+  },
+  {
+   "id": "q2-pref",
+   "stem": "Which is the preferred CRAB treatment where available?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Meropenem alone"
+    },
+    {
+     "id": "b",
+     "text": "Colistin alone"
+    },
+    {
+     "id": "c",
+     "text": "Ceftazidime-avibactam"
+    },
+    {
+     "id": "d",
+     "text": "Sulbactam-durlobactam with a carbapenem"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Durlobactam restores sulbactam activity.",
+   "why_not": {
+    "a": "CRAB is resistant.",
+    "b": "Monotherapy is inferior.",
+    "c": "Inactive against CRAB."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [
+    "crab"
+   ],
+   "source": "idsa-amr-2026",
+   "reviewed": false
+  },
+  {
+   "id": "q3-amp",
+   "stem": "Without sulbactam-durlobactam, what is the backbone of CRAB treatment?",
+   "options": [
+    {
+     "id": "a",
+     "text": "High-dose ampicillin-sulbactam with another active drug"
+    },
+    {
+     "id": "b",
+     "text": "Ceftriaxone"
+    },
+    {
+     "id": "c",
+     "text": "Nitrofurantoin"
+    },
+    {
+     "id": "d",
+     "text": "Standard-dose ampicillin-sulbactam alone"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Sulbactam 6–9 g a day.",
+   "why_not": {
+    "b": "Inactive.",
+    "c": "Inactive.",
+    "d": "Too low and monotherapy."
+   },
+   "level": "Core",
+   "drugs": [
+    "ampicillin-sulbactam"
+   ],
+   "organisms": [
+    "crab"
+   ],
+   "source": "idsa-amr-2026",
+   "reviewed": false
+  },
+  {
+   "id": "q4-partner",
+   "stem": "Which drug can partner high-dose sulbactam for CRAB?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Amoxicillin"
+    },
+    {
+     "id": "b",
+     "text": "Cefazolin"
+    },
+    {
+     "id": "c",
+     "text": "Polymyxin B"
+    },
+    {
+     "id": "d",
+     "text": "Ertapenem"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Minocycline, tigecycline or cefiderocol are other partners.",
+   "why_not": {
+    "a": "Inactive.",
+    "b": "Inactive.",
+    "d": "Inactive against Acinetobacter."
+   },
+   "level": "Core",
+   "drugs": [
+    "polymyxin-b"
+   ],
+   "organisms": [
+    "crab"
+   ],
+   "source": "idsa-amr-2026",
+   "reviewed": false
+  },
+  {
+   "id": "q5-ic",
+   "stem": "Why is infection control as important as drugs for CRAB?",
+   "options": [
+    {
+     "id": "a",
+     "text": "CRAB survives on surfaces and spreads easily between patients"
+    },
+    {
+     "id": "b",
+     "text": "CRAB is always community-acquired"
+    },
+    {
+     "id": "c",
+     "text": "CRAB does not spread"
+    },
+    {
+     "id": "d",
+     "text": "Drugs cure CRAB reliably"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Outbreaks are common in ICUs.",
+   "why_not": {
+    "b": "Mostly hospital-acquired.",
+    "c": "It spreads readily.",
+    "d": "Treatment often fails."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "idsa-amr-2026",
+   "reviewed": false
+  }
+ ]
+}

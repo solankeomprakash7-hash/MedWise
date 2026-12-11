@@ -1,0 +1,188 @@
+{
+ "id": "quiz-mdro-l01",
+ "module": "multidrug-resistant-organisms",
+ "lesson": "l01-the-cre-playbook",
+ "questions": [
+  {
+   "id": "q1-step",
+   "stem": "What is the first step when a CRE grows from a patient?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Repeat the culture"
+    },
+    {
+     "id": "b",
+     "text": "Decide whether it is infection or colonisation"
+    },
+    {
+     "id": "c",
+     "text": "Start ceftazidime-avibactam"
+    },
+    {
+     "id": "d",
+     "text": "Start colistin"
+    }
+   ],
+   "answer": "b",
+   "explanation": "A CRE in a rectal swab or catheter urine without symptoms needs no treatment.",
+   "why_not": {
+    "a": "Not the first step.",
+    "c": "Not before deciding.",
+    "d": "Not before deciding."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "idsa-amr-2026",
+   "reviewed": false
+  },
+  {
+   "id": "q2-kpc",
+   "stem": "Which drug is a first choice for OXA-48-producing Klebsiella bacteraemia?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Imipenem-relebactam"
+    },
+    {
+     "id": "b",
+     "text": "Ceftazidime-avibactam"
+    },
+    {
+     "id": "c",
+     "text": "Meropenem-vaborbactam"
+    },
+    {
+     "id": "d",
+     "text": "Ertapenem"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Vaborbactam and relebactam do not inhibit OXA-48.",
+   "why_not": {
+    "a": "Inactive against OXA-48.",
+    "c": "Inactive against OXA-48.",
+    "d": "Hydrolysed."
+   },
+   "level": "Core",
+   "drugs": [
+    "ceftazidime-avibactam"
+   ],
+   "organisms": [
+    "cre-oxa-48"
+   ],
+   "source": "idsa-amr-2026",
+   "reviewed": false
+  },
+  {
+   "id": "q3-ndm",
+   "stem": "Which regimen is appropriate for an NDM-producing CRE?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ertapenem plus meropenem"
+    },
+    {
+     "id": "b",
+     "text": "Ceftazidime-avibactam alone"
+    },
+    {
+     "id": "c",
+     "text": "Ceftazidime-avibactam plus aztreonam"
+    },
+    {
+     "id": "d",
+     "text": "Meropenem-vaborbactam"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Aztreonam-avibactam or cefiderocol are alternatives.",
+   "why_not": {
+    "a": "Not supported.",
+    "b": "Avibactam does not inhibit NDM.",
+    "d": "Inactive against NDM."
+   },
+   "level": "Core",
+   "drugs": [
+    "ceftazidime-avibactam",
+    "aztreonam"
+   ],
+   "organisms": [
+    "cre-ndm"
+   ],
+   "source": "idsa-amr-2026",
+   "reviewed": false
+  },
+  {
+   "id": "q4-cys",
+   "stem": "A CRE causes uncomplicated cystitis and is susceptible to amikacin. What is an option?",
+   "options": [
+    {
+     "id": "a",
+     "text": "No treatment ever"
+    },
+    {
+     "id": "b",
+     "text": "Two weeks of colistin"
+    },
+    {
+     "id": "c",
+     "text": "Cefiderocol for 14 days"
+    },
+    {
+     "id": "d",
+     "text": "A single dose of amikacin"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Aminoglycosides concentrate in urine.",
+   "why_not": {
+    "a": "Symptomatic cystitis is treated.",
+    "b": "Toxic and unnecessary.",
+    "c": "Excessive."
+   },
+   "level": "Core",
+   "drugs": [
+    "amikacin"
+   ],
+   "organisms": [],
+   "source": "idsa-amr-2026",
+   "reviewed": false
+  },
+  {
+   "id": "q5-india",
+   "stem": "Which carbapenemases are most common in India?",
+   "options": [
+    {
+     "id": "a",
+     "text": "IMP only"
+    },
+    {
+     "id": "b",
+     "text": "VIM only"
+    },
+    {
+     "id": "c",
+     "text": "NDM and OXA-48"
+    },
+    {
+     "id": "d",
+     "text": "KPC only"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Testing for the enzyme guides the drug.",
+   "why_not": {
+    "a": "Less common.",
+    "b": "Less common.",
+    "d": "KPC is uncommon in India."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "icmr-amrsn",
+   "reviewed": false
+  }
+ ]
+}

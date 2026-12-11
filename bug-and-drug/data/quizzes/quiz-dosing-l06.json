@@ -1,0 +1,188 @@
+{
+ "id": "quiz-dosing-l06",
+ "module": "dosing-smart",
+ "lesson": "l06-vancomycin-monitoring",
+ "questions": [
+  {
+   "id": "q1-target",
+   "stem": "What is the vancomycin AUC target for serious MRSA infection?",
+   "options": [
+    {
+     "id": "a",
+     "text": "100–200 mg·h/L"
+    },
+    {
+     "id": "b",
+     "text": "There is no target"
+    },
+    {
+     "id": "c",
+     "text": "400–600 mg·h/L"
+    },
+    {
+     "id": "d",
+     "text": "800–1000 mg·h/L"
+    }
+   ],
+   "answer": "c",
+   "explanation": "Higher exposure adds kidney injury without better cure.",
+   "why_not": {
+    "a": "Too low.",
+    "b": "There is a target.",
+    "d": "Too high and nephrotoxic."
+   },
+   "level": "Core",
+   "drugs": [
+    "vancomycin"
+   ],
+   "organisms": [
+    "mrsa"
+   ],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-trough",
+   "stem": "What is the older, less precise way of monitoring vancomycin?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Trough-only dosing aiming at 10–20 mg/L"
+    },
+    {
+     "id": "b",
+     "text": "Peak-only levels"
+    },
+    {
+     "id": "c",
+     "text": "Urine levels"
+    },
+    {
+     "id": "d",
+     "text": "CRP levels"
+    }
+   ],
+   "answer": "a",
+   "explanation": "Many Indian hospitals still use troughs; AUC is more precise.",
+   "why_not": {
+    "b": "Not used.",
+    "c": "Not used.",
+    "d": "Not a drug level."
+   },
+   "level": "Core",
+   "drugs": [
+    "vancomycin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-est",
+   "stem": "How can the AUC be estimated?",
+   "options": [
+    {
+     "id": "a",
+     "text": "From the dose alone"
+    },
+    {
+     "id": "b",
+     "text": "From the creatinine alone"
+    },
+    {
+     "id": "c",
+     "text": "It cannot be estimated"
+    },
+    {
+     "id": "d",
+     "text": "From two levels, or with Bayesian software from one level"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Two levels allow a calculation; Bayesian software needs fewer.",
+   "why_not": {
+    "a": "Too imprecise.",
+    "b": "Too imprecise.",
+    "c": "It can."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-nephro",
+   "stem": "Which co-prescription raises vancomycin kidney injury?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Cefazolin"
+    },
+    {
+     "id": "b",
+     "text": "Piperacillin-tazobactam"
+    },
+    {
+     "id": "c",
+     "text": "Metronidazole"
+    },
+    {
+     "id": "d",
+     "text": "Azithromycin"
+    }
+   ],
+   "answer": "b",
+   "explanation": "Reassess the need for the combination at 48–72 hours.",
+   "why_not": {
+    "a": "Not linked.",
+    "c": "Not linked.",
+    "d": "Not linked."
+   },
+   "level": "Core",
+   "drugs": [
+    "vancomycin",
+    "piperacillin-tazobactam"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-ci",
+   "stem": "What is the usual target level for continuous-infusion vancomycin?",
+   "options": [
+    {
+     "id": "a",
+     "text": "No monitoring needed"
+    },
+    {
+     "id": "b",
+     "text": "5 mg/L"
+    },
+    {
+     "id": "c",
+     "text": "40–50 mg/L"
+    },
+    {
+     "id": "d",
+     "text": "A steady-state level of about 20–25 mg/L"
+    }
+   ],
+   "answer": "d",
+   "explanation": "A steady level of 20–25 corresponds roughly to an AUC of 480–600.",
+   "why_not": {
+    "a": "Monitoring is needed.",
+    "b": "Too low.",
+    "c": "Too high."
+   },
+   "level": "Core",
+   "drugs": [
+    "vancomycin"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}

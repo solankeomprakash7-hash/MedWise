@@ -11,7 +11,7 @@ Read this first in any new session. It records what is done, what is next, and e
 | 3 | Compare mode, Redundancy Detector, drug and organism pages | Done (checked) |
 | 4 | Reel Mode | **Skipped at Dr. Solanke's request** (the monitor icon in the header is a placeholder; remove or reuse later) |
 | 5 | Learn engine; write Modules 0, 1, 2 in full | Done (checked) |
-| 6 | Remaining modules (3–4, 5–7, 8–10) | **Batch 1 (Modules 3–4) done, awaiting Dr. Solanke's check**; next: Modules 5–7, then 8–10 |
+| 6 | Remaining modules (3–4, 5–7, 8–10) | Done: all 11 modules, 84 lessons, 84 quizzes written |
 | 7 | Practice: cases, quiz bank, flashcards, Daily Challenge, labs | |
 | 8 | Accounts, plans, Razorpay (test), learning paths | |
 | 9 | Growth: /links, share images, OG images, UTM, admin | |
@@ -59,6 +59,16 @@ Read this first in any new session. It records what is done, what is next, and e
 
 35. **NMC competency tags dropped (Dr. Solanke, 11 Dec 2026):** new lessons carry no NMC codes, lesson pages no longer show them, and the homepage tile "Mapped to the Indian curriculum" was replaced by "One routine for every decision". The codes already written in Modules 0–2 and `content/competencies.json` are left in the files, unused, in case a college edition needs them later.
 36. **Lesson tables vs the mini matrix:** lesson-table styles apply only inside `.table-wrap` (an earlier, wider rule stretched the mini matrix columns to 7rem). The mini matrix fixes each drug column at 2.75rem and shows "Swipe sideways for all N drugs →" on phones when it has more than 4 drugs.
+
+37. **Working style (Dr. Solanke, 11 Dec 2026): "Go ahead, don't ask step by step."** Build continuously through the remaining phases and report at the end, instead of stopping for "go" after each phase.
+38. **Quizzes for Modules 5–10 have 5 questions each** (Modules 0–4 have 6–8); all within the 5–8 rule.
+39. **Extended infusion evidence:** cited as BLING III (Dulhunty et al., JAMA 2024), not BALANCE (BALANCE was the 7- vs 14-day bacteraemia trial). Fixed in Module 2, Lesson 7 quiz and Module 9, Lesson 1.
+
+## Phase 6, batches 2–3 numbers
+
+- Module 5 Syndrome Playbooks 9 lessons · Module 6 Reading the Micro Report 7 · Module 7 Tropical and Indian Infections 6 · Module 8 Stewardship in Practice 7 · Module 9 Dosing Smart 8 · Module 10 Multidrug-Resistant Organisms 6
+- 43 lessons, 215 new quiz questions (5 per lesson, all `reviewed: false`)
+- All 43 lessons checked on a 390px phone screen: no sideways overflow, no raw markup, no console errors
 
 ## Phase 6, batch 1 numbers
 

@@ -1,0 +1,179 @@
+{
+ "id": "quiz-steward-l01",
+ "module": "stewardship-in-practice",
+ "lesson": "l01-the-48-72-hour-review",
+ "questions": [
+  {
+   "id": "q1-when",
+   "stem": "When should every empirical antibiotic prescription have its first structured review?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Only if the patient worsens"
+    },
+    {
+     "id": "b",
+     "text": "On day 7"
+    },
+    {
+     "id": "c",
+     "text": "Only when the course ends"
+    },
+    {
+     "id": "d",
+     "text": "At 48–72 hours"
+    }
+   ],
+   "answer": "d",
+   "explanation": "By 48–72 hours cultures and the clinical course are usually known.",
+   "why_not": {
+    "a": "Improving patients need review too.",
+    "b": "Too late: days of unnecessary broad cover.",
+    "c": "Misses the chance to narrow or stop."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q2-out",
+   "stem": "Which written outcome is the commonest stewardship failure at the review?",
+   "options": [
+    {
+     "id": "a",
+     "text": "\"Switch to oral, stop on day 5\""
+    },
+    {
+     "id": "b",
+     "text": "\"Continue\" with no reason and no stop date"
+    },
+    {
+     "id": "c",
+     "text": "\"Narrow to cefazolin for MSSA\""
+    },
+    {
+     "id": "d",
+     "text": "\"Stop: not infection\""
+    }
+   ],
+   "answer": "b",
+   "explanation": "Every decision should say why and until when.",
+   "why_not": {
+    "a": "A good decision.",
+    "c": "A good decision.",
+    "d": "A good decision."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q3-five",
+   "stem": "Which is NOT one of the five review questions?",
+   "options": [
+    {
+     "id": "a",
+     "text": "How many more days?"
+    },
+    {
+     "id": "b",
+     "text": "Is it still infection?"
+    },
+    {
+     "id": "c",
+     "text": "Can I add a second drug to be safe?"
+    },
+    {
+     "id": "d",
+     "text": "Can I narrow?"
+    }
+   ],
+   "answer": "c",
+   "explanation": "The review asks whether to stop, narrow, switch or set a stop date.",
+   "why_not": {
+    "a": "One of the five.",
+    "b": "One of the five.",
+    "d": "One of the five."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q4-neg",
+   "stem": "Day 3: a patient on pip-taz for suspected pneumonia is well, afebrile, with a clear chest X-ray and negative cultures. Best decision?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Add vancomycin"
+    },
+    {
+     "id": "b",
+     "text": "Escalate to meropenem"
+    },
+    {
+     "id": "c",
+     "text": "Continue pip-taz for 7 days"
+    },
+    {
+     "id": "d",
+     "text": "Stop antibiotics and look for another cause of the first fever"
+    }
+   ],
+   "answer": "d",
+   "explanation": "No infection, no antibiotic.",
+   "why_not": {
+    "a": "No reason for MRSA cover.",
+    "b": "No reason to escalate.",
+    "c": "No evidence of infection to treat."
+   },
+   "level": "Core",
+   "drugs": [
+    "piperacillin-tazobactam"
+   ],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  },
+  {
+   "id": "q5-esc",
+   "stem": "When is escalation justified at the review?",
+   "options": [
+    {
+     "id": "a",
+     "text": "When the family asks for a stronger drug"
+    },
+    {
+     "id": "b",
+     "text": "When CRP has not fallen by 24 hours"
+    },
+    {
+     "id": "c",
+     "text": "When fever persists on day 2 with a sensitive organism and an undrained abscess"
+    },
+    {
+     "id": "d",
+     "text": "When the patient is worse and cultures show a resistant organism not covered"
+    }
+   ],
+   "answer": "d",
+   "explanation": "Escalate for a documented reason, after looking for a source that needs drainage.",
+   "why_not": {
+    "a": "Not a clinical reason.",
+    "b": "CRP lags; not a reason alone.",
+    "c": "The answer is drainage, not a broader drug."
+   },
+   "level": "Core",
+   "drugs": [],
+   "organisms": [],
+   "source": "harrison-22",
+   "reviewed": false
+  }
+ ]
+}
