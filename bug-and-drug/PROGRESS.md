@@ -15,7 +15,7 @@ Read this first in any new session. It records what is done, what is next, and e
 | 7 | Practice: cases, quiz bank, flashcards, Daily Challenge, labs | Done: 6 cases, 459-question bank, 396 flashcards, Daily Challenge, Gram Stain Lab, Mechanism Theatre, Build-a-Regimen |
 | 8 | Accounts, plans, Razorpay (test), learning paths | Done in code. Goes live once the hosting settings in `SETUP.md` are filled in |
 | 9 | Growth: /links, share images, OG images, UTM, admin | Done in code (admin figures appear once Firebase is connected) |
-| 10 | Launch checklist | |
+| 10 | Launch checklist | Done in code: policy pages, accessibility, speed, launch settings, hosting config. Remaining steps are Dr. Solanke's, in `SETUP.md` |
 
 ## Decisions
 
@@ -88,6 +88,10 @@ Read this first in any new session. It records what is done, what is next, and e
 60. **Admin page** `/admin`: only emails listed in the hosting setting `ADMIN_EMAILS` can open it; anyone else sees "page not found". Shows sign-ups per day, visits/sign-ups/payments/revenue by source and by Reel (utm_campaign), paid vs free accounts, revenue, Founding places sold, completion of every lesson, College edition enquiries and the 15 most-missed questions. `ADMIN_DEMO=1` shows made-up figures, only on a copy with no database connected.
 61. **College edition** enquiries are saved in `bdLeads` (server only) and listed on the admin page.
 62. **Business details** for the policy pages (legal name, support email, phone, address, WhatsApp and Instagram links) are read from hosting settings, not stored in the code.
+63. **Launch settings are on:** `previewAllLessons` and `showDraftRatings` are false. Owners listed in `ADMIN_EMAILS` see every lesson when signed in, so content can still be checked on the live site.
+64. **Policy pages** (Razorpay requires them): `/contact`, `/terms`, `/privacy` (written for the DPDP Act 2023), `/refunds` (7-day full refund, no auto-renewal), `/shipping` (online delivery). Linked from every page's footer and from the pricing card.
+65. **Hosting:** a second Netlify site from the same repository, Base directory `bug-and-drug` (`bug-and-drug/netlify.toml`), on a subdomain such as `bugdrug.<domain>`. The existing MedWise site, ECG course and old `/antibiotics` pages are untouched.
+66. **Checks before launch (11 Dec 2026):** accessibility scan (axe, WCAG 2.1 AA) of 25 pages at 390 px: no issues. Speed on a 390 px phone: first screen in 0.3–0.5 s on 4G, under 1.4 s on slow 4G with a 4× slower processor; about 0.5 MB per page, mostly fonts. robots.txt, sitemap.xml and security headers added.
 
 ## Phase 6, batches 2–3 numbers
 
@@ -141,7 +145,8 @@ Read this first in any new session. It records what is done, what is next, and e
 
 ## Open questions for Dr. Solanke
 
-- Is ₹499 a one-time payment or the first-year price? (Currently shown as "for your first year".)
+- Is ₹499 a one-time payment or the first-year price? (Currently shown as "for your first year"; one payment = one year, no auto-renewal.)
+- Old `/antibiotics` pages on the main site: keep, or point them to Bug & Drug once it is live?
 - Approve or edit the draft lesson outlines.
 - Keep the typographic wordmark, or use the navy/teal logo?
 - Who are the reviewers (microbiologist, ID specialist)? Their names can appear as "Reviewed by" on the site if they agree (the returned sheet had no names).

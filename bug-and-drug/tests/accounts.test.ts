@@ -25,6 +25,12 @@ describe('Pro unlocking', () => {
     expect(caseOpen({ free: false }, live, free)).toBe(false);
     expect(caseOpen({ free: false }, live, pro)).toBe(true);
     expect(hasFullAccess(live, null)).toBe(false);
+    expect(hasFullAccess(live, { ...free, admin: true })).toBe(true);
+  });
+  it('ships with the launch settings', () => {
+    const s = JSON.parse(require('node:fs').readFileSync('content/settings.json', 'utf8'));
+    expect(s.previewAllLessons).toBe(false);
+    expect(s.showDraftRatings).toBe(false);
   });
   it('counts a plan only until its end date', () => {
     const now = new Date('2026-12-11T00:00:00Z');

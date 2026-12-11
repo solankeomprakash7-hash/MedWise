@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { Check, Minus } from 'lucide-react';
 import { PayButton } from '@/components/account/PayButton';
 import { Badge, ButtonLink, Container, Kicker, Ruler } from '@/components/ui';
@@ -35,7 +36,7 @@ export default async function PricingPage() {
       <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_24rem]">
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left">
-            <thead><tr className="border-b-2 border-ink"><th className="label py-3 pr-3 !text-[0.6rem] font-medium" /><th className="label px-3 py-3 !text-[0.6rem] font-medium">Free</th><th className="label px-3 py-3 !text-[0.6rem] font-medium text-gold-ink">Full plan</th></tr></thead>
+            <thead><tr className="border-b-2 border-ink"><th className="label py-3 pr-3 !text-[0.6rem] font-medium"><span className="sr-only">Feature</span></th><th className="label px-3 py-3 !text-[0.6rem] font-medium">Free</th><th className="label px-3 py-3 !text-[0.6rem] font-medium text-gold-ink">Full plan</th></tr></thead>
             <tbody>
               {rows.map(([what, free, pro]) => (
                 <tr key={what} className="border-b border-rule">
@@ -65,7 +66,11 @@ export default async function PricingPage() {
             <li>UPI, cards and netbanking through Razorpay</li>
             <li>Unlocks at once; one payment, no auto-renewal</li>
             <li>One MedWise account for Bug & Drug and the ECG course</li>
+            <li>Full refund within 7 days if it is not for you</li>
           </ul>
+          <p className="mt-4 text-[0.85rem] text-muted">
+            By paying you agree to the <Link href="/terms" className="underline underline-offset-2">terms</Link> and <Link href="/refunds" className="underline underline-offset-2">refund policy</Link>.
+          </p>
         </aside>
       </div>
       <p className="mt-10 text-muted">Try before you pay: the full matrix, two lessons in every module and today’s challenge are free. <ButtonLink href="/learn" variant="ghost">Start learning</ButtonLink></p>

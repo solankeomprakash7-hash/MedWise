@@ -49,7 +49,7 @@ export function ModuleCatalogue({ cards }: { cards: CatalogueCard[] }) {
                   <ModuleIcon name={c.icon} className="size-7 text-red" />
                   <span className="label !text-[0.62rem] text-muted">Module {c.number}</span>
                 </div>
-                <h3 className="mt-4 text-[1.4rem]">{c.title}</h3>
+                <h2 className="mt-4 text-[1.4rem]">{c.title}</h2>
                 <p className="mt-2 line-clamp-2 text-[1.02rem] text-ink-soft">{c.summary}</p>
                 <div className="mt-auto pt-5">
                   <div className="flex flex-wrap items-center gap-2">

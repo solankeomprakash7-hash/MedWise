@@ -11,7 +11,14 @@ export function SiteFooter({ disclaimer }: { disclaimer: string }) {
           <Link href="/learn" className="label text-muted hover:text-ink">Learn</Link>
           <Link href="/practice" className="label text-muted hover:text-ink">Practice</Link>
           <Link href="/reference" className="label text-muted hover:text-ink">Reference</Link>
-          <Link href="/design" className="label text-muted hover:text-ink">Design system</Link>
+          <Link href="/pricing" className="label text-muted hover:text-ink">Pricing</Link>
+          <Link href="/contact" className="label text-muted hover:text-ink">Contact</Link>
+        </div>
+        <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+          <Link href="/terms" className="label !text-[0.6rem] text-muted hover:text-ink">Terms</Link>
+          <Link href="/privacy" className="label !text-[0.6rem] text-muted hover:text-ink">Privacy</Link>
+          <Link href="/refunds" className="label !text-[0.6rem] text-muted hover:text-ink">Refunds</Link>
+          <Link href="/shipping" className="label !text-[0.6rem] text-muted hover:text-ink">Delivery</Link>
         </div>
         <p className="label mt-8 !text-[0.62rem] text-muted">© {new Date().getFullYear()} MedWise · Written by a practising physician</p>
       </div>

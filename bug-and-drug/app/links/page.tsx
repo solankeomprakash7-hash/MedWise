@@ -24,7 +24,7 @@ export default async function LinksPage() {
   ];
   return (
     <div className="mx-auto flex max-w-md flex-col px-5 py-10">
-      <p className="text-center font-display text-4xl font-bold">MedWise</p>
+      <h1 className="text-center font-display text-4xl font-bold">MedWise</h1>
       <p className="label mt-1 text-center !text-[0.7rem] text-red">Bug &amp; Drug</p>
       <Ruler className="mx-auto mt-4 w-40" />
       <p className="mt-5 text-center text-[1.1rem] text-ink-soft">{s.brand.tagline}</p>

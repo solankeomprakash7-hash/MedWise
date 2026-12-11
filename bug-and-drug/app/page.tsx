@@ -146,9 +146,7 @@ export default function Landing() {
               ))}
             </ul>
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <span className="inline-flex min-h-13 items-center rounded-[3px] border border-gold px-7 font-mono text-[0.8125rem] uppercase tracking-[0.1em] text-gold-ink opacity-70">
-                Payments open soon
-              </span>
+              <ButtonLink href="/pricing" variant="gold" size="lg">See the offer</ButtonLink>
               <ButtonLink href="/learn" variant="ghost">Try the free lessons first</ButtonLink>
             </div>
           </div>

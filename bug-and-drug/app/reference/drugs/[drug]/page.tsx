@@ -121,7 +121,7 @@ export default async function DrugPage({ params }: Props) {
             <Section title="Quirks and traps"><Bullets items={drug.quirks} /></Section>
 
             {drug.india_notes.length > 0 && (
-              <aside className="mt-10 border border-gold bg-gold-wash/50 px-5 py-4">
+              <aside aria-label="India notes" className="mt-10 border border-gold bg-gold-wash/50 px-5 py-4">
                 <p className="label !text-[0.65rem] text-gold-ink">India note</p>
                 <div className="mt-2 space-y-2 text-[1.06rem] leading-snug">{drug.india_notes.map((n) => <p key={n}>{n}</p>)}</div>
               </aside>

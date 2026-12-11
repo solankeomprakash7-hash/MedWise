@@ -1,0 +1,11 @@
+# MedWise Bug & Drug: its own Netlify site, built from this folder (Base directory: bug-and-drug).
+# Netlify detects Next.js and adds its Next.js support automatically.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # The Firebase web API key is public by design (every Firebase web app sends it to the browser);
+  # data is protected by firestore.rules. Real secrets stay in Netlify's environment variables.
+  SECRETS_SCAN_SMART_DETECTION_OMIT_VALUES = "AIzaSyDokxhZi3IFo94JabdMAnv7DFQxBsBwFSo"

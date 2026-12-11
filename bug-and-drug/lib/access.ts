@@ -8,7 +8,8 @@ export type AccessSettings = { freeLessonsPerModule: number; previewAllLessons: 
 export const FREE_SYNDROMES = 3;
 export const FREE_FLASHCARD_DECKS = ['spectrum'];
 
-export const hasFullAccess = (s: AccessSettings, v: Viewer | null) => s.previewAllLessons || !!v?.pro;
+/** Pro members, and the owner (ADMIN_EMAILS) so every lesson can be checked on the live site. */
+export const hasFullAccess = (s: AccessSettings, v: Viewer | null) => s.previewAllLessons || !!v?.pro || !!v?.admin;
 export const lessonOpen = (index: number, s: AccessSettings, v: Viewer | null) => index < s.freeLessonsPerModule || hasFullAccess(s, v);
 export const caseOpen = (c: { free: boolean }, s: AccessSettings, v: Viewer | null) => c.free || hasFullAccess(s, v);
 

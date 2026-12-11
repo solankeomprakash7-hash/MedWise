@@ -78,7 +78,7 @@ export default async function ModulePage({ params }: Props) {
               const open = canOpen(i) && l.status === 'written';
               const quizN = l.quiz ? quizCounts.get(l.quiz) : undefined;
               const body = (
-                <div className={cx('flex items-center gap-4 border-b border-rule py-4', !open && !free && 'opacity-60')}>
+                <div className={cx('flex items-center gap-4 border-b border-rule py-4', !open && !free && 'bg-paper/40')}>
                   <span className="w-7 font-mono text-sm text-muted tabular-nums">{String(i + 1).padStart(2, '0')}</span>
                   <div className="min-w-0 flex-1">
                     <p className="font-display text-lg leading-snug">{l.title}</p>

@@ -24,12 +24,12 @@ export function Wordmark() {
 
 export function OfferBanner({ text, short }: { text: string; short: string }) {
   return (
-    <div className="bg-ink text-cream">
+    <aside aria-label="Launch offer" className="bg-ink text-cream">
       <div className="mx-auto flex max-w-6xl items-center justify-center gap-3 px-5 py-2 text-center">
         <span className="font-mono text-[0.7rem] tracking-[0.06em] sm:text-[0.75rem]"><span className="sm:hidden">{short}</span><span className="hidden sm:inline">{text}</span></span>
         <Link href="/pricing" className="label shrink-0 !text-[0.65rem] text-gold underline underline-offset-4">View offer</Link>
       </div>
-    </div>
+    </aside>
   );
 }
 
