@@ -5,6 +5,7 @@ import { ExamScreen } from '../exam/ExamScreen';
 import { CardsScreen } from '../cards/CardsScreen';
 import { MapScreen } from '../map/MapScreen';
 import { TheatreScreen } from '../theatre/TheatreScreen';
+import { TwoBodiesScreen } from '../twobodies/TwoBodies';
 
 /** A top tab that holds several screens, switched by a segmented control. The choice lives in the nav store. */
 function Container<T extends TabId>({ id, parent, fallback, options, screens }: {
@@ -32,6 +33,6 @@ export function PracticeScreen() {
 }
 
 export function LibraryScreen() {
-  return <Container id="library-sub" parent="library" fallback="cards" options={[['cards', 'Cards'], ['map', 'Coverage map'], ['theatre', 'Mechanisms']]}
-    screens={{ cards: CardsScreen, map: MapScreen, theatre: TheatreScreen }} />;
+  return <Container id="library-sub" parent="library" fallback="twobodies" options={[['twobodies', 'Two bodies'], ['cards', 'Cards'], ['map', 'Map'], ['theatre', 'Mechanisms']]}
+    screens={{ twobodies: TwoBodiesScreen, cards: CardsScreen, map: MapScreen, theatre: TheatreScreen }} />;
 }

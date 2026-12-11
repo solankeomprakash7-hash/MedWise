@@ -1,0 +1,1384 @@
+{
+ "_about": "Two bodies: what each antibiotic hits in the bug and in the patient. Edit freely; every entry is unreviewed.",
+ "source": "Standard pharmacology and ID references (Goodman & Gilman 14e, KD Tripathi 9e, ICMR 2019), paraphrased",
+ "targets": [
+  {
+   "id": "wall",
+   "name": "Cell wall builders (PBPs)",
+   "line": "Stitches the wall's mesh together. Block it and the cell bursts."
+  },
+  {
+   "id": "dala",
+   "name": "Wall bricks (D-Ala-D-Ala)",
+   "line": "The free ends of new wall bricks. Cover them and building stops."
+  },
+  {
+   "id": "membrane",
+   "name": "Membranes",
+   "line": "The cell's skin. Punch holes and its contents leak out."
+  },
+  {
+   "id": "r30",
+   "name": "30S ribosome",
+   "line": "The small half of the protein factory. Jam it and proteins misread."
+  },
+  {
+   "id": "r50",
+   "name": "50S ribosome",
+   "line": "The big half of the protein factory. Jam it and the chain stops growing."
+  },
+  {
+   "id": "dna",
+   "name": "DNA gyrase & topo IV",
+   "line": "Untwists DNA so it can copy. Freeze it and the DNA snaps."
+  },
+  {
+   "id": "folate",
+   "name": "Folate factory",
+   "line": "Bugs must make folate; we eat ours. Block it and DNA bricks run out."
+  },
+  {
+   "id": "radical",
+   "name": "DNA, by free radicals",
+   "line": "A prodrug the bug itself activates into DNA-shredding radicals."
+  }
+ ],
+ "organs": [
+  {
+   "id": "brain",
+   "name": "Brain"
+  },
+  {
+   "id": "eye",
+   "name": "Eyes"
+  },
+  {
+   "id": "ear",
+   "name": "Inner ear"
+  },
+  {
+   "id": "teeth",
+   "name": "Teeth and bone"
+  },
+  {
+   "id": "lungs",
+   "name": "Lungs"
+  },
+  {
+   "id": "heart",
+   "name": "Heart rhythm"
+  },
+  {
+   "id": "liver",
+   "name": "Liver and bile"
+  },
+  {
+   "id": "kidney",
+   "name": "Kidneys"
+  },
+  {
+   "id": "gut",
+   "name": "Gut"
+  },
+  {
+   "id": "marrow",
+   "name": "Bone marrow"
+  },
+  {
+   "id": "skin",
+   "name": "Skin and immune system"
+  },
+  {
+   "id": "muscle",
+   "name": "Muscle and nerve-muscle junction"
+  },
+  {
+   "id": "nerve",
+   "name": "Nerves"
+  },
+  {
+   "id": "tendon",
+   "name": "Tendons"
+  }
+ ],
+ "kinds": [
+  {
+   "id": "mirror",
+   "name": "Same target in you",
+   "line": "Your cells carry a look-alike of the bug's target."
+  },
+  {
+   "id": "chem",
+   "name": "Its own chemistry",
+   "line": "The molecule's shape does something else in you."
+  },
+  {
+   "id": "flora",
+   "name": "Your good bugs",
+   "line": "It kills the gut flora that keep harmful bugs in check."
+  },
+  {
+   "id": "build",
+   "name": "It piles up",
+   "line": "It concentrates in one organ, or accumulates when kidneys fail."
+  }
+ ],
+ "drugs": [
+  {
+   "id": "pen",
+   "target": "wall",
+   "kill": "Kills. Time above MIC matters, so dose often.",
+   "reach": {
+    "line": "Narrow: strep, meningococcus, spirochaetes",
+    "why": "Struggles through Gram-negative outer membranes and is destroyed by staph penicillinase."
+   },
+   "hits": [
+    {
+     "organ": "skin",
+     "kind": "chem",
+     "what": "Rash, rarely anaphylaxis",
+     "why": "The β-lactam ring bonds to your proteins and turns them into an allergen."
+    },
+    {
+     "organ": "brain",
+     "kind": "build",
+     "what": "Seizures at very high doses",
+     "why": "Blocks GABA-A once it piles up; it leaves by the kidney."
+    }
+   ],
+   "uses": [
+    {
+     "what": "Syphilis",
+     "why": "Treponema has never learned to resist it."
+    },
+    {
+     "what": "Strep throat, rheumatic fever prevention",
+     "why": "The narrowest drug that works."
+    },
+    {
+     "what": "Leptospirosis, meningococcal disease",
+     "why": "Still reliably sensitive."
+    }
+   ],
+   "avoid": [
+    {
+     "what": "Staph aureus",
+     "why": "Most strains make penicillinase."
+    }
+   ],
+   "source": "Standard pharmacology and ID references (Goodman & Gilman 14e, KD Tripathi 9e, ICMR 2019), paraphrased",
+   "reviewed": false
+  },
+  {
+   "id": "amp",
+   "target": "wall",
+   "kill": "Kills. Time-dependent.",
+   "reach": {
+    "line": "Adds some Gram-negatives",
+    "why": "An extra amino group helps it pass Gram-negative porins; β-lactamases still destroy it."
+   },
+   "hits": [
+    {
+     "organ": "skin",
+     "kind": "chem",
+     "what": "Rash, rarely anaphylaxis",
+     "why": "The β-lactam ring bonds to your proteins and turns them into an allergen."
+    },
+    {
+     "organ": "skin",
+     "kind": "chem",
+     "what": "Rash in glandular fever (EBV)",
+     "why": "A non-allergic rash in most people with EBV; it is not a true allergy."
+    }
+   ],
+   "uses": [
+    {
+     "what": "Enterococcus faecalis",
+     "why": "Drug of choice when sensitive."
+    },
+    {
+     "what": "Listeria meningitis",
+     "why": "Cephalosporins miss Listeria; ampicillin fills the gap."
+    }
+   ],
+   "avoid": [
+    {
+     "what": "Most E. coli in India",
+     "why": "β-lactamases are now common."
+    }
+   ],
+   "source": "Standard pharmacology and ID references (Goodman & Gilman 14e, KD Tripathi 9e, ICMR 2019), paraphrased",
+   "reviewed": false
+  },
+  {
+   "id": "amox",
+   "target": "wall",
+   "kill": "Kills. Time-dependent.",
+   "reach": {
+    "line": "Ampicillin's spectrum, by mouth",
+    "why": "Same molecule family, absorbed far better orally."
+   },
+   "hits": [
+    {
+     "organ": "skin",
+     "kind": "chem",
+     "what": "Rash, rarely anaphylaxis",
+     "why": "The β-lactam ring bonds to your proteins and turns them into an allergen."
+    },
+    {
+     "organ": "gut",
+     "kind": "flora",
+     "what": "Diarrhoea",
+     "why": "Unabsorbed drug disturbs gut flora."
+    }
+   ],
+   "uses": [
+    {
+     "what": "Strep throat, otitis, sinusitis",
+     "why": "High oral blood levels against strep."
+    },
+    {
+     "what": "H. pylori regimens",
+     "why": "Resistance to it stays rare."
+    }
+   ],
+   "avoid": [
+    {
+     "what": "Staph aureus",
+     "why": "Penicillinase destroys it."
+    }
+   ],
+   "source": "Standard pharmacology and ID references (Goodman & Gilman 14e, KD Tripathi 9e, ICMR 2019), paraphrased",
+   "reviewed": false
+  },
+  {
+   "id": "amc",
+   "target": "wall",
+   "kill": "Kills. Clavulanate is a decoy the enzyme eats instead.",
+   "reach": {
+    "line": "Adds β-lactamase makers and anaerobes",
+    "why": "Clavulanate ties up many β-lactamases, protecting amoxicillin."
+   },
+   "hits": [
+    {
+     "organ": "liver",
+     "kind": "chem",
+     "what": "Cholestatic jaundice, often weeks later",
+     "why": "Linked to clavulanate; more with age and long courses."
+    },
+    {
+     "organ": "gut",
+     "kind": "chem",
+     "what": "More diarrhoea than amoxicillin",
+     "why": "Clavulanate itself speeds the gut, on top of flora loss."
+    },
+    {
+     "organ": "skin",
+     "kind": "chem",
+     "what": "Rash, rarely anaphylaxis",
+     "why": "The β-lactam ring bonds to your proteins and turns them into an allergen."
+    }
+   ],
+   "uses": [
+    {
+     "what": "Bites, dental and sinus infections",
+     "why": "Covers oral anaerobes and β-lactamase makers."
+    },
+    {
+     "what": "Community pneumonia, outpatient",
+     "why": "ICMR's usual oral choice."
+    }
+   ],
+   "avoid": [
+    {
+     "what": "MRSA",
+     "why": "PBP2a doesn't bind it; clavulanate can't help."
+    }
+   ],
+   "source": "Standard pharmacology and ID references (Goodman & Gilman 14e, KD Tripathi 9e, ICMR 2019), paraphrased",
+   "reviewed": false
+  },
+  {
+   "id": "clox",
+   "target": "wall",
+   "kill": "Kills. Time-dependent.",
+   "reach": {
+    "line": "Staph and strep only",
+    "why": "A bulky side chain shields it from penicillinase but blocks Gram-negative entry."
+   },
+   "hits": [
+    {
+     "organ": "skin",
+     "kind": "chem",
+     "what": "Rash, rarely anaphylaxis",
+     "why": "The β-lactam ring bonds to your proteins and turns them into an allergen."
+    },
+    {
+     "organ": "liver",
+     "kind": "chem",
+     "what": "Cholestatic jaundice (rare)",
+     "why": "An idiosyncratic reaction of this family."
+    }
+   ],
+   "uses": [
+    {
+     "what": "MSSA skin infection, cellulitis",
+     "why": "The narrowest anti-staph drug."
+    }
+   ],
+   "avoid": [
+    {
+     "what": "MRSA",
+     "why": "PBP2a doesn't bind it."
+    }
+   ],
+   "source": "Standard pharmacology and ID references (Goodman & Gilman 14e, KD Tripathi 9e, ICMR 2019), paraphrased",
+   "reviewed": false
+  },
+  {
+   "id": "cfz",
+   "target": "wall",
+   "kill": "Kills. Time-dependent.",
+   "reach": {
+    "line": "Strong Gram-positive, some E. coli",
+    "why": "First generation: built for staph and strep."
+   },
+   "hits": [
+    {
+     "organ": "skin",
+     "kind": "chem",
+     "what": "Rash; small cross-reaction with penicillin",
+     "why": "Allergy follows side chains, which differ from penicillin's."
+    }
+   ],
+   "uses": [
+    {
+     "what": "Surgical prophylaxis",
+     "why": "Covers skin staph and strep; cheap and narrow."
+    },
+    {
+     "what": "MSSA bacteraemia",
+     "why": "As good as anti-staph penicillins, easier dosing."
+    }
+   ],
+   "avoid": [
+    {
+     "what": "Meningitis",
+     "why": "It doesn't reach the CSF."
+    }
+   ],
+   "source": "Standard pharmacology and ID references (Goodman & Gilman 14e, KD Tripathi 9e, ICMR 2019), paraphrased",
+   "reviewed": false
+  },
+  {
+   "id": "cro",
+   "target": "wall",
+   "kill": "Kills. Long half-life: once daily.",
+   "reach": {
+    "line": "Broad Gram-negative, keeps strep",
+    "why": "Third generation: stable to common β-lactamases, not to ESBL."
+   },
+   "hits": [
+    {
+     "organ": "liver",
+     "kind": "chem",
+     "what": "Biliary sludge",
+     "why": "Half leaves in bile, where it binds calcium and precipitates."
+    },
+    {
+     "organ": "gut",
+     "kind": "flora",
+     "what": "C. difficile risk",
+     "why": "Bile excretion floods the gut with drug."
+    },
+    {
+     "organ": "skin",
+     "kind": "chem",
+     "what": "Rash, rarely anaphylaxis",
+     "why": "The β-lactam ring bonds to your proteins and turns them into an allergen."
+    }
+   ],
+   "uses": [
+    {
+     "what": "Meningitis",
+     "why": "Enters CSF when the meninges are inflamed."
+    },
+    {
+     "what": "Enteric fever, severe CAP, pyelonephritis",
+     "why": "Once daily; covers Salmonella and pneumococcus."
+    }
+   ],
+   "avoid": [
+    {
+     "what": "Enterococcus and Listeria",
+     "why": "No cephalosporin binds their PBPs."
+    },
+    {
+     "what": "ESBL infections",
+     "why": "ESBLs hydrolyse it."
+    }
+   ],
+   "source": "Standard pharmacology and ID references (Goodman & Gilman 14e, KD Tripathi 9e, ICMR 2019), paraphrased",
+   "reviewed": false
+  },
+  {
+   "id": "caz",
+   "target": "wall",
+   "kill": "Kills. Time-dependent.",
+   "reach": {
+    "line": "Reaches Pseudomonas, weak on Gram-positive",
+    "why": "Its side chain trades staph and strep activity for Pseudomonas."
+   },
+   "hits": [
+    {
+     "organ": "brain",
+     "kind": "build",
+     "what": "Confusion, myoclonus in kidney failure",
+     "why": "Accumulates without renal dose cuts."
+    },
+    {
+     "organ": "skin",
+     "kind": "chem",
+     "what": "Rash, rarely anaphylaxis",
+     "why": "The β-lactam ring bonds to your proteins and turns them into an allergen."
+    }
+   ],
+   "uses": [
+    {
+     "what": "Melioidosis, intensive phase",
+     "why": "A drug of choice for Burkholderia pseudomallei."
+    },
+    {
+     "what": "Pseudomonas infections",
+     "why": "Classic anti-pseudomonal cephalosporin."
+    }
+   ],
+   "avoid": [
+    {
+     "what": "Staph and strep",
+     "why": "Weak Gram-positive activity."
+    }
+   ],
+   "source": "Standard pharmacology and ID references (Goodman & Gilman 14e, KD Tripathi 9e, ICMR 2019), paraphrased",
+   "reviewed": false
+  },
+  {
+   "id": "fep",
+   "target": "wall",
+   "kill": "Kills. Time-dependent.",
+   "reach": {
+    "line": "Gram-negative incl. Pseudomonas, plus strep",
+    "why": "Fourth generation: slips through porins fast and resists AmpC."
+   },
+   "hits": [
+    {
+     "organ": "brain",
+     "kind": "build",
+     "what": "Confusion, myoclonus, silent seizures",
+     "why": "Enters the brain and accumulates when kidneys fail."
+    },
+    {
+     "organ": "skin",
+     "kind": "chem",
+     "what": "Rash, rarely anaphylaxis",
+     "why": "The β-lactam ring bonds to your proteins and turns them into an allergen."
+    }
+   ],
+   "uses": [
+    {
+     "what": "Febrile neutropenia, hospital Gram-negatives",
+     "why": "Covers Pseudomonas and AmpC producers."
+    }
+   ],
+   "avoid": [
+    {
+     "what": "Serious ESBL infection",
+     "why": "ESBLs hydrolyse it; carbapenems do better."
+    }
+   ],
+   "source": "Standard pharmacology and ID references (Goodman & Gilman 14e, KD Tripathi 9e, ICMR 2019), paraphrased",
+   "reviewed": false
+  },
+  {
+   "id": "tzp",
+   "target": "wall",
+   "kill": "Kills. Tazobactam is the decoy.",
+   "reach": {
+    "line": "Gram-negative, Pseudomonas, anaerobes",
+    "why": "Piperacillin reaches Pseudomonas; tazobactam guards it from many enzymes."
+   },
+   "hits": [
+    {
+     "organ": "kidney",
+     "kind": "chem",
+     "what": "More AKI when combined with vancomycin",
+     "why": "Seen in many studies; the cause is unclear, so watch creatinine."
+    },
+    {
+     "organ": "marrow",
+     "kind": "chem",
+     "what": "Low counts with long courses",
+     "why": "Immune-mediated, after about two weeks."
+    },
+    {
+     "organ": "gut",
+     "kind": "flora",
+     "what": "C. difficile risk",
+     "why": "Wipes out gut anaerobes."
+    }
+   ],
+   "uses": [
+    {
+     "what": "Abdominal sepsis, hospital pneumonia",
+     "why": "Gram-negatives, Pseudomonas and anaerobes in one."
+    }
+   ],
+   "avoid": [
+    {
+     "what": "ESBL bacteraemia",
+     "why": "The MERINO trial found more deaths than with meropenem."
+    }
+   ],
+   "source": "Standard pharmacology and ID references (Goodman & Gilman 14e, KD Tripathi 9e, ICMR 2019), paraphrased",
+   "reviewed": false
+  },
+  {
+   "id": "mem",
+   "target": "wall",
+   "kill": "Kills. Stable to almost every β-lactamase.",
+   "reach": {
+    "line": "Very broad",
+    "why": "Small and stable to ESBL and AmpC; enters Pseudomonas through the OprD porin."
+   },
+   "hits": [
+    {
+     "organ": "brain",
+     "kind": "chem",
+     "what": "Wipes out valproate levels",
+     "why": "Blocks valproate recycling; levels crash within a day, so seizures return."
+    },
+    {
+     "organ": "brain",
+     "kind": "build",
+     "what": "Seizures (less than imipenem)",
+     "why": "GABA-A interference when it piles up."
+    },
+    {
+     "organ": "gut",
+     "kind": "flora",
+     "what": "C. difficile and Candida",
+     "why": "Kills nearly all gut bacteria."
+    }
+   ],
+   "uses": [
+    {
+     "what": "ESBL infections, septic shock from hospital bugs",
+     "why": "The most reliable answer to ESBL."
+    }
+   ],
+   "avoid": [
+    {
+     "what": "MRSA, VRE, Stenotrophomonas, atypicals",
+     "why": "Missing target, or an enzyme (L1) that eats it."
+    }
+   ],
+   "source": "Standard pharmacology and ID references (Goodman & Gilman 14e, KD Tripathi 9e, ICMR 2019), paraphrased",
+   "reviewed": false
+  },
+  {
+   "id": "etp",
+   "target": "wall",
+   "kill": "Kills. Once daily.",
+   "reach": {
+    "line": "Broad, but no Pseudomonas or Acinetobacter",
+    "why": "It can't get through their porins well."
+   },
+   "hits": [
+    {
+     "organ": "brain",
+     "kind": "build",
+     "what": "Seizures in kidney failure",
+     "why": "Accumulates without dose cuts."
+    },
+    {
+     "organ": "gut",
+     "kind": "flora",
+     "what": "C. difficile risk",
+     "why": "Broad gut kill."
+    }
+   ],
+   "uses": [
+    {
+     "what": "ESBL infection outside ICU",
+     "why": "Once daily, and spares meropenem for the sickest."
+    }
+   ],
+   "avoid": [
+    {
+     "what": "Pseudomonas",
+     "why": "It can't get in."
+    }
+   ],
+   "source": "Standard pharmacology and ID references (Goodman & Gilman 14e, KD Tripathi 9e, ICMR 2019), paraphrased",
+   "reviewed": false
+  },
+  {
+   "id": "cip",
+   "target": "dna",
+   "kill": "Kills. Concentration-dependent.",
+   "reach": {
+    "line": "Strong Gram-negative, weak strep",
+    "why": "Small enough to pass porins; strep is barely touched."
+   },
+   "hits": [
+    {
+     "organ": "tendon",
+     "kind": "chem",
+     "what": "Tendinitis and rupture (Achilles)",
+     "why": "Damages tendon cells; risk rises with age and steroids."
+    },
+    {
+     "organ": "heart",
+     "kind": "chem",
+     "what": "QT prolongation",
+     "why": "Blocks the hERG potassium channel."
+    },
+    {
+     "organ": "brain",
+     "kind": "chem",
+     "what": "Confusion, seizures in elderly",
+     "why": "Blocks GABA-A."
+    },
+    {
+     "organ": "nerve",
+     "kind": "chem",
+     "what": "Peripheral neuropathy, sometimes lasting",
+     "why": "Mechanism not fully known."
+    },
+    {
+     "organ": "gut",
+     "kind": "flora",
+     "what": "C. difficile",
+     "why": "Linked to hypervirulent strains."
+    }
+   ],
+   "uses": [
+    {
+     "what": "Complicated UTI when sensitive",
+     "why": "High urine levels."
+    },
+    {
+     "what": "Oral Pseudomonas cover",
+     "why": "The only oral anti-pseudomonal class."
+    }
+   ],
+   "avoid": [
+    {
+     "what": "Enteric fever in India",
+     "why": "Salmonella Typhi is widely resistant."
+    },
+    {
+     "what": "Pneumococcal pneumonia",
+     "why": "Weak strep activity."
+    }
+   ],
+   "source": "Standard pharmacology and ID references (Goodman & Gilman 14e, KD Tripathi 9e, ICMR 2019), paraphrased",
+   "reviewed": false
+  },
+  {
+   "id": "lvx",
+   "target": "dna",
+   "kill": "Kills. Concentration-dependent.",
+   "reach": {
+    "line": "Respiratory FQ: adds strep and atypicals",
+    "why": "Tuned to hit pneumococcus as well as Gram-negatives."
+   },
+   "hits": [
+    {
+     "organ": "tendon",
+     "kind": "chem",
+     "what": "Tendon rupture",
+     "why": "Same family risk."
+    },
+    {
+     "organ": "heart",
+     "kind": "chem",
+     "what": "QT prolongation",
+     "why": "Blocks hERG."
+    }
+   ],
+   "uses": [
+    {
+     "what": "Pneumonia with comorbidity",
+     "why": "Covers typical and atypical bugs."
+    },
+    {
+     "what": "Drug-resistant TB",
+     "why": "Kills M. tuberculosis."
+    }
+   ],
+   "avoid": [
+    {
+     "what": "Cough before TB is excluded",
+     "why": "Partly treats TB, delays diagnosis and breeds FQ resistance."
+    }
+   ],
+   "source": "Standard pharmacology and ID references (Goodman & Gilman 14e, KD Tripathi 9e, ICMR 2019), paraphrased",
+   "reviewed": false
+  },
+  {
+   "id": "azm",
+   "target": "r50",
+   "kill": "Mostly stops growth. Huge tissue levels.",
+   "reach": {
+    "line": "Atypicals and intracellular bugs",
+    "why": "Concentrates inside cells; most Gram-negatives keep it out."
+   },
+   "hits": [
+    {
+     "organ": "heart",
+     "kind": "chem",
+     "what": "QT prolongation",
+     "why": "Blocks hERG."
+    },
+    {
+     "organ": "gut",
+     "kind": "chem",
+     "what": "Cramps and diarrhoea",
+     "why": "Switches on motilin receptors; erythromycin is even used to empty the stomach."
+    }
+   ],
+   "uses": [
+    {
+     "what": "Atypical pneumonia",
+     "why": "Reaches Mycoplasma, Legionella, Chlamydia inside cells."
+    },
+    {
+     "what": "Scrub typhus in pregnancy",
+     "why": "Safe alternative to doxycycline."
+    }
+   ],
+   "avoid": [
+    {
+     "what": "Cough or bronchitis",
+     "why": "Usually viral: QT risk without benefit."
+    }
+   ],
+   "source": "Standard pharmacology and ID references (Goodman & Gilman 14e, KD Tripathi 9e, ICMR 2019), paraphrased",
+   "reviewed": false
+  },
+  {
+   "id": "dox",
+   "target": "r30",
+   "kill": "Stops growth.",
+   "reach": {
+    "line": "Rickettsia, scrub, leptospira, atypicals",
+    "why": "Fat-soluble, so it enters cells where these live."
+   },
+   "hits": [
+    {
+     "organ": "teeth",
+     "kind": "chem",
+     "what": "Stains growing teeth, slows bone",
+     "why": "Binds calcium; avoid under 8 years and in pregnancy."
+    },
+    {
+     "organ": "skin",
+     "kind": "chem",
+     "what": "Sunburn-like photosensitivity",
+     "why": "Absorbs UV in the skin."
+    },
+    {
+     "organ": "gut",
+     "kind": "chem",
+     "what": "Pill oesophagitis",
+     "why": "Take with water, sitting upright."
+    }
+   ],
+   "uses": [
+    {
+     "what": "Scrub typhus",
+     "why": "ICMR first choice."
+    },
+    {
+     "what": "Leptospirosis, rickettsial fevers",
+     "why": "Reaches intracellular bugs."
+    }
+   ],
+   "avoid": [
+    {
+     "what": "With milk, antacids or iron",
+     "why": "Calcium and iron bind it and stop absorption."
+    }
+   ],
+   "source": "Standard pharmacology and ID references (Goodman & Gilman 14e, KD Tripathi 9e, ICMR 2019), paraphrased",
+   "reviewed": false
+  },
+  {
+   "id": "sxt",
+   "target": "folate",
+   "kill": "Each half stops growth; together they kill.",
+   "reach": {
+    "line": "Broad, incl. Stenotrophomonas and Pneumocystis",
+    "why": "Blocks two steps of the folate line; we take folate from food."
+   },
+   "hits": [
+    {
+     "organ": "skin",
+     "kind": "chem",
+     "what": "SJS and TEN",
+     "why": "Sulfonamides are a leading cause."
+    },
+    {
+     "organ": "kidney",
+     "kind": "chem",
+     "what": "High potassium, creatinine rise",
+     "why": "Trimethoprim blocks ENaC like amiloride, and creatinine secretion."
+    },
+    {
+     "organ": "marrow",
+     "kind": "mirror",
+     "what": "Low counts, megaloblastic change",
+     "why": "Trimethoprim also touches human DHFR when folate is low."
+    }
+   ],
+   "uses": [
+    {
+     "what": "Pneumocystis treatment and prophylaxis",
+     "why": "Drug of choice."
+    },
+    {
+     "what": "Stenotrophomonas",
+     "why": "One of few active drugs."
+    },
+    {
+     "what": "Melioidosis eradication phase",
+     "why": "Clears residual Burkholderia."
+    }
+   ],
+   "avoid": [
+    {
+     "what": "Late pregnancy and newborns",
+     "why": "Pushes bilirubin off albumin into the brain."
+    }
+   ],
+   "source": "Standard pharmacology and ID references (Goodman & Gilman 14e, KD Tripathi 9e, ICMR 2019), paraphrased",
+   "reviewed": false
+  },
+  {
+   "id": "mtz",
+   "target": "radical",
+   "kill": "Kills. Concentration-dependent.",
+   "reach": {
+    "line": "Anaerobes and some protozoa only",
+    "why": "Only anaerobic enzymes switch it on; in oxygen it stays inert."
+   },
+   "hits": [
+    {
+     "organ": "nerve",
+     "kind": "chem",
+     "what": "Peripheral neuropathy on long courses",
+     "why": "Reactive metabolites injure nerves."
+    },
+    {
+     "organ": "liver",
+     "kind": "chem",
+     "what": "Flushing, vomiting with alcohol",
+     "why": "Disulfiram-like block of aldehyde breakdown."
+    },
+    {
+     "organ": "gut",
+     "kind": "chem",
+     "what": "Metallic taste, nausea",
+     "why": "Common and harmless."
+    }
+   ],
+   "uses": [
+    {
+     "what": "Anaerobes below the diaphragm",
+     "why": "Reliable against B. fragilis."
+    },
+    {
+     "what": "Amoebiasis, giardia, trichomonas",
+     "why": "Same activation in these parasites."
+    }
+   ],
+   "avoid": [
+    {
+     "what": "Aerobic bacteria",
+     "why": "Never activated in oxygen."
+    }
+   ],
+   "source": "Standard pharmacology and ID references (Goodman & Gilman 14e, KD Tripathi 9e, ICMR 2019), paraphrased",
+   "reviewed": false
+  },
+  {
+   "id": "cli",
+   "target": "r50",
+   "kill": "Stops growth, and stops toxin making.",
+   "reach": {
+    "line": "Gram-positives and anaerobes",
+    "why": "Gram-negative outer membranes keep it out."
+   },
+   "hits": [
+    {
+     "organ": "gut",
+     "kind": "flora",
+     "what": "Highest C. difficile risk",
+     "why": "Kills the gut anaerobes that hold C. diff back."
+    }
+   ],
+   "uses": [
+    {
+     "what": "Necrotising fasciitis, toxic shock (add-on)",
+     "why": "Switches off toxin production at the ribosome."
+    },
+    {
+     "what": "Dental, bone, skin infections",
+     "why": "Good bone and tissue levels."
+    }
+   ],
+   "avoid": [
+    {
+     "what": "Brain infections",
+     "why": "Poor CSF entry."
+    }
+   ],
+   "source": "Standard pharmacology and ID references (Goodman & Gilman 14e, KD Tripathi 9e, ICMR 2019), paraphrased",
+   "reviewed": false
+  },
+  {
+   "id": "gen",
+   "target": "r30",
+   "kill": "Kills. Concentration-dependent: one big daily dose.",
+   "reach": {
+    "line": "Aerobic Gram-negatives",
+    "why": "Needs oxygen-driven transport to get in, so anaerobes and acidic pus defeat it."
+   },
+   "hits": [
+    {
+     "organ": "kidney",
+     "kind": "build",
+     "what": "Acute tubular injury",
+     "why": "Builds up inside proximal tubule cells; high troughs predict harm."
+    },
+    {
+     "organ": "ear",
+     "kind": "mirror",
+     "what": "Permanent deafness, imbalance",
+     "why": "Hair cells' mitochondrial ribosomes look bacterial."
+    },
+    {
+     "organ": "muscle",
+     "kind": "chem",
+     "what": "Neuromuscular block",
+     "why": "Blocks calcium entry at nerve endings; dangerous in myasthenia."
+    }
+   ],
+   "uses": [
+    {
+     "what": "Endocarditis synergy with a β-lactam",
+     "why": "The β-lactam opens the wall, the aminoglycoside gets in."
+    }
+   ],
+   "avoid": [
+    {
+     "what": "Abscess or anaerobes alone",
+     "why": "Acid and no oxygen block its entry."
+    }
+   ],
+   "source": "Standard pharmacology and ID references (Goodman & Gilman 14e, KD Tripathi 9e, ICMR 2019), paraphrased",
+   "reviewed": false
+  },
+  {
+   "id": "amk",
+   "target": "r30",
+   "kill": "Kills. Concentration-dependent.",
+   "reach": {
+    "line": "Resistant Gram-negatives",
+    "why": "Fewer bacterial enzymes can modify it."
+   },
+   "hits": [
+    {
+     "organ": "ear",
+     "kind": "mirror",
+     "what": "Deafness",
+     "why": "Hair-cell mitochondrial ribosomes."
+    },
+    {
+     "organ": "kidney",
+     "kind": "build",
+     "what": "Tubular injury",
+     "why": "Builds up in tubule cells."
+    }
+   ],
+   "uses": [
+    {
+     "what": "Pyelonephritis, day care",
+     "why": "ICMR once-daily option; urine levels are high."
+    },
+    {
+     "what": "MDR-TB and NTM",
+     "why": "Active against mycobacteria."
+    }
+   ],
+   "avoid": [
+    {
+     "what": "Abscess alone",
+     "why": "Acidic pus blocks entry."
+    }
+   ],
+   "source": "Standard pharmacology and ID references (Goodman & Gilman 14e, KD Tripathi 9e, ICMR 2019), paraphrased",
+   "reviewed": false
+  },
+  {
+   "id": "van",
+   "target": "dala",
+   "kill": "Kills, slowly.",
+   "reach": {
+    "line": "Gram-positive only",
+    "why": "Too big to pass Gram-negative porins."
+   },
+   "hits": [
+    {
+     "organ": "skin",
+     "kind": "chem",
+     "what": "Flushing when infused fast",
+     "why": "Histamine release, not allergy: slow the drip."
+    },
+    {
+     "organ": "kidney",
+     "kind": "build",
+     "what": "AKI with high troughs or pip-taz",
+     "why": "Accumulates in tubules."
+    }
+   ],
+   "uses": [
+    {
+     "what": "MRSA infections",
+     "why": "PBP2a doesn't matter: it hits the bricks, not the builders."
+    },
+    {
+     "what": "C. difficile, by mouth",
+     "why": "Not absorbed, so it stays in the gut."
+    }
+   ],
+   "avoid": [
+    {
+     "what": "MSSA when a β-lactam works",
+     "why": "Kills slower; outcomes worse than cefazolin."
+    }
+   ],
+   "source": "Standard pharmacology and ID references (Goodman & Gilman 14e, KD Tripathi 9e, ICMR 2019), paraphrased",
+   "reviewed": false
+  },
+  {
+   "id": "tei",
+   "target": "dala",
+   "kill": "Kills, slowly. Long half-life.",
+   "reach": {
+    "line": "Gram-positive only",
+    "why": "Too big for Gram-negative porins."
+   },
+   "hits": [
+    {
+     "organ": "kidney",
+     "kind": "build",
+     "what": "Less AKI than vancomycin",
+     "why": "Still monitor creatinine."
+    },
+    {
+     "organ": "skin",
+     "kind": "chem",
+     "what": "Less flushing than vancomycin",
+     "why": "Releases less histamine."
+    }
+   ],
+   "uses": [
+    {
+     "what": "MRSA, once daily",
+     "why": "Easier for day care and OPAT."
+    }
+   ],
+   "avoid": [
+    {
+     "what": "Gram-negative infections",
+     "why": "It can't get in."
+    }
+   ],
+   "source": "Standard pharmacology and ID references (Goodman & Gilman 14e, KD Tripathi 9e, ICMR 2019), paraphrased",
+   "reviewed": false
+  },
+  {
+   "id": "lzd",
+   "target": "r50",
+   "kill": "Stops growth (staph); kills strep.",
+   "reach": {
+    "line": "Gram-positive incl. MRSA and VRE",
+    "why": "Gram-negatives pump it out."
+   },
+   "hits": [
+    {
+     "organ": "marrow",
+     "kind": "mirror",
+     "what": "Low platelets after two weeks",
+     "why": "Blocks mitochondrial ribosomes in marrow cells."
+    },
+    {
+     "organ": "eye",
+     "kind": "mirror",
+     "what": "Optic neuropathy on long courses",
+     "why": "The same mitochondrial effect in nerve cells."
+    },
+    {
+     "organ": "brain",
+     "kind": "chem",
+     "what": "Serotonin syndrome with SSRIs",
+     "why": "It is a weak MAO inhibitor."
+    }
+   ],
+   "uses": [
+    {
+     "what": "VRE, MRSA pneumonia",
+     "why": "Excellent lung levels; full oral absorption."
+    },
+    {
+     "what": "XDR-TB",
+     "why": "A core drug in modern regimens."
+    }
+   ],
+   "avoid": [
+    {
+     "what": "Courses over 2 weeks without blood counts",
+     "why": "Marrow toxicity is time-dependent."
+    }
+   ],
+   "source": "Standard pharmacology and ID references (Goodman & Gilman 14e, KD Tripathi 9e, ICMR 2019), paraphrased",
+   "reviewed": false
+  },
+  {
+   "id": "col",
+   "target": "membrane",
+   "kill": "Kills. Acts like a detergent.",
+   "reach": {
+    "line": "Gram-negatives only",
+    "why": "Binds the LPS that only Gram-negatives have. Proteus and Burkholderia resist naturally."
+   },
+   "hits": [
+    {
+     "organ": "kidney",
+     "kind": "mirror",
+     "what": "AKI in many patients",
+     "why": "Damages tubule cell membranes the same way."
+    },
+    {
+     "organ": "muscle",
+     "kind": "chem",
+     "what": "Paraesthesia, neuromuscular block",
+     "why": "Acts at nerve endings."
+    }
+   ],
+   "uses": [
+    {
+     "what": "Carbapenem-resistant Acinetobacter or Klebsiella",
+     "why": "A last-line Reserve drug."
+    }
+   ],
+   "avoid": [
+    {
+     "what": "Proteus, Serratia, Burkholderia",
+     "why": "Intrinsically resistant LPS."
+    }
+   ],
+   "source": "Standard pharmacology and ID references (Goodman & Gilman 14e, KD Tripathi 9e, ICMR 2019), paraphrased",
+   "reviewed": false
+  },
+  {
+   "id": "cza",
+   "target": "wall",
+   "kill": "Kills. Avibactam is the decoy.",
+   "reach": {
+    "line": "CRE with KPC or OXA-48",
+    "why": "Avibactam blocks these carbapenemases."
+   },
+   "hits": [
+    {
+     "organ": "brain",
+     "kind": "build",
+     "what": "Neurotoxicity in kidney failure",
+     "why": "Accumulates without dose cuts."
+    },
+    {
+     "organ": "gut",
+     "kind": "flora",
+     "what": "C. difficile risk",
+     "why": "Broad gut kill."
+    }
+   ],
+   "uses": [
+    {
+     "what": "OXA-48 or KPC CRE",
+     "why": "Common in India alongside NDM."
+    },
+    {
+     "what": "NDM, together with aztreonam",
+     "why": "Avibactam shields aztreonam from co-carried enzymes."
+    }
+   ],
+   "avoid": [
+    {
+     "what": "NDM alone",
+     "why": "Metallo-β-lactamases destroy it."
+    }
+   ],
+   "source": "Standard pharmacology and ID references (Goodman & Gilman 14e, KD Tripathi 9e, ICMR 2019), paraphrased",
+   "reviewed": false
+  },
+  {
+   "id": "nit",
+   "target": "radical",
+   "kill": "Kills, in urine.",
+   "reach": {
+    "line": "Bladder bugs only",
+    "why": "Concentrates in urine; blood levels stay near zero."
+   },
+   "hits": [
+    {
+     "organ": "lungs",
+     "kind": "chem",
+     "what": "Pneumonitis, fibrosis on long use",
+     "why": "Oxidant injury to lung tissue."
+    },
+    {
+     "organ": "nerve",
+     "kind": "chem",
+     "what": "Neuropathy, worse with low kidney function",
+     "why": "Builds up when it can't reach urine."
+    }
+   ],
+   "uses": [
+    {
+     "what": "Cystitis",
+     "why": "ICMR first line: high urine levels, little resistance."
+    }
+   ],
+   "avoid": [
+    {
+     "what": "Pyelonephritis or bacteraemia",
+     "why": "No tissue or blood levels."
+    }
+   ],
+   "source": "Standard pharmacology and ID references (Goodman & Gilman 14e, KD Tripathi 9e, ICMR 2019), paraphrased",
+   "reviewed": false
+  },
+  {
+   "id": "azt",
+   "target": "wall",
+   "kill": "Kills. Time-dependent.",
+   "reach": {
+    "line": "Gram-negatives only",
+    "why": "Binds only Gram-negative PBP3; NDM can't break it."
+   },
+   "hits": [
+    {
+     "organ": "skin",
+     "kind": "chem",
+     "what": "Safe in penicillin allergy",
+     "why": "Cross-reacts only with ceftazidime, which shares a side chain."
+    }
+   ],
+   "uses": [
+    {
+     "what": "Gram-negative cover in severe penicillin allergy",
+     "why": "Monobactams rarely cross-react."
+    },
+    {
+     "what": "NDM CRE, with ceftazidime-avibactam",
+     "why": "NDM spares it; avibactam guards it."
+    }
+   ],
+   "avoid": [
+    {
+     "what": "Gram-positives and anaerobes",
+     "why": "They lack the PBP it binds."
+    }
+   ],
+   "source": "Standard pharmacology and ID references (Goodman & Gilman 14e, KD Tripathi 9e, ICMR 2019), paraphrased",
+   "reviewed": false
+  },
+  {
+   "id": "tgc",
+   "target": "r30",
+   "kill": "Stops growth.",
+   "reach": {
+    "line": "Broad incl. MRSA, ESBL, Acinetobacter",
+    "why": "Escapes tetracycline pumps. Not Pseudomonas or Proteus."
+   },
+   "hits": [
+    {
+     "organ": "gut",
+     "kind": "chem",
+     "what": "Nausea and vomiting, very common",
+     "why": "Direct gut effect."
+    },
+    {
+     "organ": "liver",
+     "kind": "chem",
+     "what": "Hepatitis, pancreatitis",
+     "why": "Monitor in long courses."
+    }
+   ],
+   "uses": [
+    {
+     "what": "MDR skin or abdominal infection, no better option",
+     "why": "Broad tissue cover."
+    }
+   ],
+   "avoid": [
+    {
+     "what": "Bacteraemia or UTI",
+     "why": "Spreads into tissue, so blood and urine levels stay low."
+    }
+   ],
+   "source": "Standard pharmacology and ID references (Goodman & Gilman 14e, KD Tripathi 9e, ICMR 2019), paraphrased",
+   "reviewed": false
+  },
+  {
+   "id": "dap",
+   "target": "membrane",
+   "kill": "Kills fast. Concentration-dependent.",
+   "reach": {
+    "line": "Gram-positive incl. MRSA and VRE",
+    "why": "Inserts into Gram-positive membranes; the outer membrane blocks Gram-negatives."
+   },
+   "hits": [
+    {
+     "organ": "muscle",
+     "kind": "mirror",
+     "what": "Myopathy, CK rise",
+     "why": "Injures muscle cell membranes too: check CK weekly, pause statins."
+    },
+    {
+     "organ": "lungs",
+     "kind": "chem",
+     "what": "Eosinophilic pneumonia",
+     "why": "Rare immune reaction."
+    }
+   ],
+   "uses": [
+    {
+     "what": "MRSA bacteraemia and endocarditis",
+     "why": "Fast kill, high doses."
+    }
+   ],
+   "avoid": [
+    {
+     "what": "Pneumonia",
+     "why": "Lung surfactant binds and inactivates it."
+    }
+   ],
+   "source": "Standard pharmacology and ID references (Goodman & Gilman 14e, KD Tripathi 9e, ICMR 2019), paraphrased",
+   "reviewed": false
+  }
+ ]
+}

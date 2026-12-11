@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import lessonsJson from '../data/lessons.json';
 import { docs, vivas } from '../exam/content';
 import { useSrs } from '../store/srs';
+import { twoBodyCards } from '../twobodies/TwoBodies';
 import { spring } from '../design/motion';
 import { Pressable } from '../components/Pressable';
 import { Sheet } from '../components/Sheet';
@@ -25,6 +26,7 @@ const allCards: RecallCard[] = [
   ...lessonRecall,
   ...docs.map((d) => ({ id: `doc:${d.id}`, q: `Drug of choice: ${d.q}`, a: d.a, from: 'Drug of choice' })),
   ...vivas.map((v) => ({ id: `viva:${v.id}`, q: v.q, a: v.a, from: 'Viva' })),
+  ...twoBodyCards,
 ];
 const cardById = Object.fromEntries(allCards.map((c) => [c.id, c])) as Record<string, RecallCard>;
 

@@ -49,4 +49,4 @@ export const CheckIcon = (p: P) => (
   <svg {...base} {...p}><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
 );
 
-export const tabIcons = { learn: PathIcon, practice: MissionsIcon, library: CardsIcon, decide: DecideIcon, path: PathIcon, exam: ExamIcon, map: MapIcon, cards: CardsIcon, missions: MissionsIcon, hospital: HospitalIcon, theatre: TheatreIcon };
+export const tabIcons = { learn: PathIcon, practice: MissionsIcon, library: CardsIcon, decide: DecideIcon, path: PathIcon, exam: ExamIcon, map: MapIcon, cards: CardsIcon, missions: MissionsIcon, hospital: HospitalIcon, theatre: TheatreIcon, twobodies: TheatreIcon };

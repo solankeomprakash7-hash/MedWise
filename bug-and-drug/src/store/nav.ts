@@ -1,9 +1,9 @@
 import { create } from 'zustand';
 
-export type TabId = 'learn' | 'practice' | 'library' | 'decide' | 'path' | 'map' | 'cards' | 'exam' | 'missions' | 'hospital' | 'theatre';
+export type TabId = 'learn' | 'practice' | 'library' | 'decide' | 'path' | 'map' | 'cards' | 'exam' | 'missions' | 'hospital' | 'theatre' | 'twobodies';
 /** Top-level tab a screen lives under: Map, Cards and Theatre sit in Library; Missions and Exam in Practice. */
 export function parentOf(t: TabId): TabId {
-  if (t === 'map' || t === 'cards' || t === 'theatre') return 'library';
+  if (t === 'map' || t === 'cards' || t === 'theatre' || t === 'twobodies') return 'library';
   if (t === 'missions' || t === 'exam') return 'practice';
   if (t === 'path') return 'learn';
   return t;

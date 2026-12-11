@@ -44,12 +44,10 @@ function Organ({ id, on }: { id: string; on: boolean }) {
   }
 }
 
-/** A front-facing human. Tap a site to choose where the infection is. */
-export function BodyMap({ active, onPick }: { active: string | null; onPick: (id: string) => void }) {
-  const reduced = useReducedMotion();
-  const pick = (id: string) => { haptic(10); onPick(id); };
+/** The plain human outline, shared with the Two bodies screen (viewBox 360 × 460). */
+export function Silhouette() {
   return (
-    <svg viewBox="0 0 360 460" className="block w-full" role="group" aria-label="Body map: tap where the infection is">
+    <>
       {/* silhouette */}
       <g fill={BODY} stroke={EDGE} strokeWidth={1}>
         <ellipse cx="180" cy="46" rx="30" ry="36" />
@@ -62,6 +60,17 @@ export function BodyMap({ active, onPick }: { active: string | null; onPick: (id
         <polyline points="159,296 156,372 155,444" strokeWidth={28} />
         <polyline points="201,296 204,372 205,444" strokeWidth={28} />
       </g>
+    </>
+  );
+}
+
+/** A front-facing human. Tap a site to choose where the infection is. */
+export function BodyMap({ active, onPick }: { active: string | null; onPick: (id: string) => void }) {
+  const reduced = useReducedMotion();
+  const pick = (id: string) => { haptic(10); onPick(id); };
+  return (
+    <svg viewBox="0 0 360 460" className="block w-full" role="group" aria-label="Body map: tap where the infection is">
+      <Silhouette />
       {/* organs */}
       {['skin', 'lungs', 'heart', 'abdomen', 'urinary', 'gut', 'brain', 'ent', 'blood'].map((id) => <Organ key={id} id={id} on={active === id} />)}
       {/* tap points with leader lines to labels */}
