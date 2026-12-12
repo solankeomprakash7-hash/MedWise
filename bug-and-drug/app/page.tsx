@@ -195,6 +195,7 @@ export default function Landing() {
                   The Spectrum Matrix: tap any cell for the reason, the India note and the source. Pick two or three drugs and the Redundancy Detector shows where they overlap.
                 </p>
                 <ButtonLink href="/reference" variant="ghost" className="mt-4 !px-0">Open the matrix</ButtonLink>
+                <p className="hand mt-3 -rotate-2 text-[1.2rem] leading-none text-marker">watch it walk drug by drug →</p>
               </div>
               <MatrixPreview data={matrix} showDrafts={settings.showDraftRatings} />
             </div>
@@ -204,14 +205,14 @@ export default function Landing() {
                 <p className="mt-3 text-ink-soft">
                   {stats.modules} modules and {stats.lessons} short lessons, from the Gram stain to CRAB. Each has an author’s note from the ward and ends in a quiz. Two lessons in every module are free.
                 </p>
-                <span className="mt-5 inline-block font-semibold underline decoration-rule-strong underline-offset-4 group-hover:decoration-marker">Browse modules</span>
+                <span className="mt-5 flex flex-wrap items-baseline gap-x-4 gap-y-1"><span className="font-semibold underline decoration-rule-strong underline-offset-4 group-hover:decoration-marker">Browse modules</span><span className="hand -rotate-2 text-[1.15rem] leading-none text-marker">start with Module 0</span></span>
               </Link>
               <Link href="/practice" className="group bg-cream p-6 transition-colors duration-200 hover:bg-cream-raised sm:p-8">
                 <h3 className="text-3xl">Practice</h3>
                 <p className="mt-3 text-ink-soft">
                   Treat a patient from admission to the stop date, play the Daily Bug Challenge, stain a slide in the Gram Stain Lab and build regimens against real syndromes.
                 </p>
-                <span className="mt-5 inline-block font-semibold underline decoration-rule-strong underline-offset-4 group-hover:decoration-marker">Start practising</span>
+                <span className="mt-5 flex flex-wrap items-baseline gap-x-4 gap-y-1"><span className="font-semibold underline decoration-rule-strong underline-offset-4 group-hover:decoration-marker">Start practising</span><span className="hand -rotate-2 text-[1.15rem] leading-none text-marker">one case is free</span></span>
               </Link>
             </div>
           </div>

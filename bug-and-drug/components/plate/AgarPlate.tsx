@@ -76,6 +76,24 @@ function useLawn(el: React.RefObject<HTMLDivElement | null>, reduce: boolean) {
   return live;
 }
 
+/** A ruled scale under each reading: how wide the zone grew, against the widest a rating can give. */
+function ZoneGauge({ rating }: { rating: Rating }) {
+  const max = ZONE.preferred;
+  const pct = (ZONE[rating] / max) * 100;
+  return (
+    <span className="mt-2 block max-w-[16rem]" aria-hidden>
+      <span className="relative block h-2.5">
+        <span className="absolute inset-x-0 bottom-0 h-px bg-bench-rule" />
+        {Array.from({ length: 21 }, (_, k) => (
+          <span key={k} className="absolute bottom-0 w-px bg-bench-rule" style={{ left: `${k * 5}%`, height: k % 5 === 0 ? 10 : 5 }} />
+        ))}
+        <span className="absolute bottom-0 left-0 h-[3px] bg-lawn transition-[width] duration-700" style={{ width: `${pct}%` }} />
+      </span>
+      <span className="mt-1 block font-mono text-[0.6rem] text-bench-muted">zone {ZONE[rating] === 0 ? 'none' : `${Math.round(pct)}% of the widest`}</span>
+    </span>
+  );
+}
+
 export function AgarPlate({ data, defaultOrg, demo }: { data: PlateData; defaultOrg: string; demo: string[] }) {
   const reduce = useReducedMotion();
   const [org, setOrg] = useState(defaultOrg);
@@ -310,6 +328,7 @@ export function AgarPlate({ data, defaultOrg, demo }: { data: PlateData; default
                   <span className="text-bench-muted"> · </span>
                   <span className={COVERS.has(c.rating) ? 'text-lawn' : 'text-bench-muted'}>{m.symbol} {m.label}</span>
                   <span className="mt-0.5 block text-bench-muted">{c.reason}</span>
+                  <ZoneGauge rating={c.rating} />
                 </p>
               </div>
             );
