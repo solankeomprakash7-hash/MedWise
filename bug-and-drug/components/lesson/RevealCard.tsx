@@ -21,7 +21,7 @@ export function RevealCard({ front, back }: { front: string; back: string }) {
         open ? 'border-ink bg-cream-raised' : 'border-rule-strong bg-paper/60 hover:border-ink',
       )}
     >
-      <span className="label block !text-[0.6rem] text-red">{open ? 'Why it fools you' : 'Tap to reveal'}</span>
+      <span className="label block !text-[0.75rem] text-red">{open ? 'Why it fools you' : 'Tap to reveal'}</span>
       <span className="mt-1 block font-display text-lg leading-snug">{front}</span>
       <AnimatePresence initial={false}>
         {open && (
@@ -32,7 +32,7 @@ export function RevealCard({ front, back }: { front: string; back: string }) {
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             className="block overflow-hidden"
           >
-            <span className="mt-2 block text-[1.02rem] leading-relaxed text-ink-soft">{back}</span>
+            <span className="mt-2 block text-[1.0625rem] leading-relaxed text-ink-soft">{back}</span>
           </motion.span>
         )}
       </AnimatePresence>

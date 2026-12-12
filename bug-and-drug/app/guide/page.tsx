@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Container } from '@/components/ui';
 import { Legend } from '@/components/Legend';
 import { InstallButton } from '@/components/help/InstallButton';
+import { ReplayTour } from '@/components/help/Tour';
 import { loadCases, loadDrugs, loadModules, loadOrganisms, loadSettings, loadTools } from '@/lib/content';
 
 export const metadata: Metadata = {
@@ -35,11 +36,11 @@ export default function GuidePage() {
       <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-16">
         {/* Contents: a sticky list on large screens, a scrolling row of chips on phones */}
         <nav aria-label="On this page" className="min-w-0 lg:sticky lg:top-24 lg:self-start">
-          <p className="font-mono text-[0.68rem] uppercase tracking-[0.06em] text-muted">On this page</p>
+          <p className="font-mono text-[0.75rem] uppercase tracking-[0.06em] text-muted">On this page</p>
           <ul className="-mx-5 mt-3 flex gap-2 overflow-x-auto px-5 pb-1 lg:mx-0 lg:grid lg:gap-0.5 lg:overflow-visible lg:px-0">
             {SECTIONS.map(([id, label]) => (
               <li key={id} className="shrink-0">
-                <a href={`#${id}`} className="inline-flex min-h-10 items-center whitespace-nowrap rounded-full border border-rule-strong px-3.5 text-[0.92rem] text-ink-soft hover:text-ink lg:min-h-9 lg:rounded-none lg:border-0 lg:border-l-2 lg:border-rule lg:px-3 lg:hover:border-marker">{label}</a>
+                <a href={`#${id}`} className="inline-flex min-h-10 items-center whitespace-nowrap rounded-full border border-rule-strong px-3.5 text-[0.9375rem] text-ink-soft hover:text-ink lg:min-h-9 lg:rounded-none lg:border-0 lg:border-l-2 lg:border-rule lg:px-3 lg:hover:border-marker">{label}</a>
               </li>
             ))}
           </ul>
@@ -48,6 +49,7 @@ export default function GuidePage() {
         <article className="min-w-0 max-w-3xl">
           <h1 className="text-[2.4rem] leading-[1.02] sm:text-6xl">How to use Bug &amp; Drug</h1>
           <p className="mt-4 text-xl text-ink-soft">A two-minute tour. Everything below works without signing in.</p>
+          <ReplayTour className="lift mt-6 inline-flex min-h-12 items-center gap-3 rounded-[8px] border border-rule-strong bg-cream-raised pl-3 pr-5 font-semibold text-ink hover:border-ink active:scale-[0.97]" />
 
           <Section id="start" title="Where to start">
             <p>The site has three parts. Use the tabs at the top (on a phone, at the bottom of the screen).</p>
@@ -70,7 +72,7 @@ export default function GuidePage() {
               <Step n={1}><strong>Antibiotics run across the top, organisms down the side.</strong> Both stay pinned while you scroll, so you never lose your place.</Step>
               <Step n={2}><strong>The colour and symbol in each square is the rating.</strong> Every rating has its own symbol, so it reads without colour too:</Step>
             </ol>
-            <div className="my-5 rounded-[6px] border border-rule-strong bg-cream-raised p-4 sm:p-5"><Legend /></div>
+            <div className="my-5 rounded-[12px] border border-rule-strong bg-cream-raised p-4 sm:p-5"><Legend /></div>
             <ol start={3} className="grid gap-4">
               <Step n={3}><strong>Tap any square</strong> for the one-line reason, the India note, the WHO AWaRe group and the source.</Step>
               <Step n={4}><strong>Tap a drug name</strong> to see everything it covers and open its drug page: doses, kidney adjustment, toxicities and traps.</Step>
@@ -116,11 +118,11 @@ export default function GuidePage() {
           </Section>
 
           <Section id="practice" title="Practice">
-            <ul className="grid gap-px overflow-hidden rounded-[6px] border border-rule-strong bg-rule">
+            <ul className="grid gap-px overflow-hidden rounded-[12px] border border-rule-strong bg-rule">
               {tools.map((t) => (
                 <li key={t.id} className="bg-cream-raised">
                   <Link href={toolHref(t.id)} className="flex min-h-14 items-center justify-between gap-4 px-4 py-3 no-underline hover:bg-paper">
-                    <span><span className="font-semibold text-ink">{t.name}</span><span className="block text-[0.95rem] text-ink-soft">{t.summary}</span></span>
+                    <span><span className="font-semibold text-ink">{t.name}</span><span className="block text-[1rem] text-ink-soft">{t.summary}</span></span>
                     <span aria-hidden className="text-marker">→</span>
                   </Link>
                 </li>
@@ -163,7 +165,7 @@ export default function GuidePage() {
 
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
-    <section id={id} className="mt-14 scroll-mt-24 border-t border-rule pt-8 text-[1.08rem] leading-relaxed [&_a]:text-marker [&_a]:underline [&_a]:underline-offset-4">
+    <section id={id} className="reveal mt-14 scroll-mt-24 border-t border-rule pt-8 text-[1.0625rem] leading-relaxed [&_a]:text-marker [&_a]:underline [&_a]:underline-offset-4">
       <h2 className="mb-4 text-[1.9rem] leading-tight sm:text-[2.2rem]">{title}</h2>
       {children}
     </section>
@@ -173,7 +175,7 @@ function Section({ id, title, children }: { id: string; title: string; children:
 function Step({ n, children }: { n: number; children: React.ReactNode }) {
   return (
     <li className="flex gap-3.5">
-      <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full border-2 border-marker font-mono text-[0.78rem] font-semibold text-marker">{n}</span>
+      <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full border-2 border-marker font-mono text-[0.8125rem] font-semibold text-marker">{n}</span>
       <span className="pt-0.5">{children}</span>
     </li>
   );
@@ -181,10 +183,10 @@ function Step({ n, children }: { n: number; children: React.ReactNode }) {
 
 function Card({ n, title, href, cta, children }: { n: number; title: string; href: string; cta: string; children: React.ReactNode }) {
   return (
-    <li className="flex gap-4 rounded-[6px] border border-rule-strong bg-cream-raised p-4 sm:p-5">
-      <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-agar font-mono text-[0.9rem] font-semibold text-ink">{n}</span>
+    <li className="reveal flex gap-4 rounded-[12px] border border-rule-strong bg-cream-raised p-4 sm:p-5">
+      <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-agar font-mono text-[0.9375rem] font-semibold text-ink">{n}</span>
       <div>
-        <p className="text-[1.15rem] font-semibold leading-snug">{title}</p>
+        <p className="text-[1.125rem] font-semibold leading-snug">{title}</p>
         <p className="mt-1 text-ink-soft">{children}</p>
         <Link href={href} className="mt-2 inline-flex min-h-10 items-center font-semibold">{cta} →</Link>
       </div>
@@ -193,5 +195,5 @@ function Card({ n, title, href, cta, children }: { n: number; title: string; hre
 }
 
 function Tip({ children }: { children: React.ReactNode }) {
-  return <p className="mt-6 border-l-2 border-agar bg-paper/70 px-4 py-3 text-[1rem]"><span className="hand mr-2 text-[1.15rem] text-marker">tip</span>{children}</p>;
+  return <p className="mt-6 border-l-2 border-agar bg-paper/70 px-4 py-3 text-[1rem]"><span className="hand mr-2 text-[1.125rem] text-marker">tip</span>{children}</p>;
 }

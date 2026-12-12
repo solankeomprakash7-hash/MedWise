@@ -128,7 +128,7 @@ export function GramLab({ organisms }: { organisms: LabOrganism[] }) {
           <g clipPath="url(#lens)"><Cells morph={morph} fill={fill} seed={n * 31 + 7} reduce={reduce} /></g>
           <circle cx="120" cy="120" r="112" fill="none" stroke="#000" strokeWidth="2" />
         </svg>
-        <figcaption className="label mt-2 text-center !text-[0.56rem] text-muted">Oil immersion · ×1000 · slide {n + 1}</figcaption>
+        <figcaption className="label mt-2 text-center !text-[0.75rem] text-muted">Oil immersion · ×1000 · slide {n + 1}</figcaption>
       </figure>
 
       <div>
@@ -140,8 +140,8 @@ export function GramLab({ organisms }: { organisms: LabOrganism[] }) {
                 <button type="button" onClick={() => apply(r.id)} disabled={stained}
                   className={cx('flex min-h-20 w-full flex-col items-center justify-center gap-1.5 border px-2 py-2 text-center transition-colors', on ? 'border-ink bg-ink text-cream' : 'border-rule-strong bg-cream-raised hover:border-ink', stained && 'cursor-default')}>
                   <span className="size-5 rounded-full border border-black/20" style={{ background: r.colour }} aria-hidden />
-                  <span className="text-[0.95rem] leading-tight">{r.name}</span>
-                  <span className="label !text-[0.5rem] opacity-70">{on ? 'Done' : `Step ${i + 1}?`}</span>
+                  <span className="text-[1rem] leading-tight">{r.name}</span>
+                  <span className="label !text-[0.75rem] opacity-70">{on ? 'Done' : `Step ${i + 1}?`}</span>
                 </button>
               </li>
             );
@@ -149,15 +149,15 @@ export function GramLab({ organisms }: { organisms: LabOrganism[] }) {
         </ol>
         {done.length === 2 && (
           <label className="mt-4 block border border-rule bg-cream-raised p-3">
-            <span className="label !text-[0.58rem] text-muted">Decolourise for <strong className="text-ink">{secs} seconds</strong></span>
+            <span className="label !text-[0.75rem] text-muted">Decolourise for <strong className="text-ink">{secs} seconds</strong></span>
             <input type="range" min={1} max={30} value={secs} onChange={(e) => setSecs(Number(e.target.value))} className="mt-2 block w-full accent-[var(--color-red)]" aria-label="Decolourising time in seconds" />
           </label>
         )}
-        <p className="mt-4 min-h-12 text-[1.02rem] leading-snug text-ink-soft" aria-live="polite">{msg || 'Apply the reagents in the right order. Tap a bottle.'}</p>
+        <p className="mt-4 min-h-12 text-[1.0625rem] leading-snug text-ink-soft" aria-live="polite">{msg || 'Apply the reagents in the right order. Tap a bottle.'}</p>
 
         {artefact && (
           <div className="mt-4 border-l-[3px] border-red bg-red-wash/50 px-4 py-3" role="status">
-            <p className="label !text-[0.6rem] text-red">{overdone ? 'Over-decolourised' : 'Under-decolourised'}</p>
+            <p className="label !text-[0.75rem] text-red">{overdone ? 'Over-decolourised' : 'Under-decolourised'}</p>
             <p className="mt-1">{overdone
               ? `At ${decolTime} seconds the alcohol stripped the dye even from thick walls. ${org.gram === 'positive' ? 'These Gram-positive cells now look pink: a false Gram-negative.' : 'Gram-negatives look right, but Gram-positives on this slide would turn pink too.'}`
               : `At ${decolTime} seconds the dye did not wash out. ${org.gram === 'negative' ? 'These Gram-negative cells still look purple: a false Gram-positive.' : 'Gram-positives look right, but Gram-negatives on this slide would stay purple too.'}`}
@@ -169,23 +169,23 @@ export function GramLab({ organisms }: { organisms: LabOrganism[] }) {
         {stained && !artefact && (
           <div className="mt-4 border-2 border-ink bg-cream-raised p-4">
             <p className="font-display text-xl">Read your slide</p>
-            <p className="label mt-3 !text-[0.58rem] text-muted">Gram reaction</p>
+            <p className="label mt-3 !text-[0.75rem] text-muted">Gram reaction</p>
             <div className="mt-1 flex gap-2">
               {['positive', 'negative'].map((g) => (
                 <button key={g} type="button" onClick={() => setGramGuess(g)} aria-pressed={gramGuess === g}
-                  className={cx('label min-h-11 flex-1 border px-3 !text-[0.6rem]', gramGuess === g ? 'border-ink bg-ink text-cream' : 'border-rule-strong hover:border-ink')}>Gram-{g}</button>
+                  className={cx('label min-h-11 flex-1 border px-3 !text-[0.75rem]', gramGuess === g ? 'border-ink bg-ink text-cream' : 'border-rule-strong hover:border-ink')}>Gram-{g}</button>
               ))}
             </div>
-            <p className="label mt-3 !text-[0.58rem] text-muted">Shape and arrangement</p>
+            <p className="label mt-3 !text-[0.75rem] text-muted">Shape and arrangement</p>
             <div className="mt-1 grid grid-cols-2 gap-2">
               {READ_OPTIONS.map((m) => (
                 <button key={m} type="button" onClick={() => setShapeGuess(m)} aria-pressed={shapeGuess === m}
-                  className={cx('min-h-11 border px-2 text-left text-[0.95rem] leading-tight', shapeGuess === m ? 'border-ink bg-ink text-cream' : 'border-rule-strong hover:border-ink')}>{MORPH_LABEL[m]}</button>
+                  className={cx('min-h-11 border px-2 text-left text-[1rem] leading-tight', shapeGuess === m ? 'border-ink bg-ink text-cream' : 'border-rule-strong hover:border-ink')}>{MORPH_LABEL[m]}</button>
               ))}
             </div>
             {gramGuess && shapeGuess && (
               <motion.div initial={reduce ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className={cx('mt-4 border-l-[3px] px-4 py-3', correct ? 'border-green bg-green/5' : 'border-red bg-red-wash/50')} role="status">
-                <p className={cx('label !text-[0.6rem]', correct ? 'text-green' : 'text-red')}>{correct ? 'Correct reading' : 'Not quite'}</p>
+                <p className={cx('label !text-[0.75rem]', correct ? 'text-green' : 'text-red')}>{correct ? 'Correct reading' : 'Not quite'}</p>
                 <p className="mt-1">This was <Link href={`/reference/organisms/${org.id}`} className="font-medium underline underline-offset-4 hover:text-red"><em>{org.name}</em></Link>: Gram-{org.gram}, {org.shape.toLowerCase()}.
                   {!correct && gramGuess !== org.gram && ` ${org.gram === 'positive' ? 'Purple' : 'Pink'} means Gram-${org.gram}.`}
                   {!correct && shapeGuess !== morph && ` The arrangement is ${MORPH_LABEL[morph].toLowerCase()}.`}</p>

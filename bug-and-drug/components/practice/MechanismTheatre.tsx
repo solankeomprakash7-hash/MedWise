@@ -85,7 +85,7 @@ export function MechanismTheatre({ acts, drugNames }: { acts: MechanismAct[]; dr
       <div className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-2 sm:mx-0 sm:flex-wrap sm:px-0">
         {acts.map((a) => (
           <button key={a.id} type="button" onClick={() => pickAct(a.id)} aria-pressed={a.id === aid}
-            className={cx('label min-h-10 shrink-0 border px-3 !text-[0.6rem]', a.id === aid ? 'border-ink bg-ink text-cream' : 'border-rule-strong hover:border-ink')}>{a.name}</button>
+            className={cx('label min-h-10 shrink-0 border px-3 !text-[0.75rem]', a.id === aid ? 'border-ink bg-ink text-cream' : 'border-rule-strong hover:border-ink')}>{a.name}</button>
         ))}
       </div>
       <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_24rem]">
@@ -93,27 +93,27 @@ export function MechanismTheatre({ acts, drugNames }: { acts: MechanismAct[]; dr
           <Stage act={act} counter={counter} run={run} />
         </div>
         <div>
-          <p className="label !text-[0.6rem] text-red">{counter ? 'Act 2 · The counter-move' : 'Act 1 · The attack'}</p>
+          <p className="label !text-[0.75rem] text-red">{counter ? 'Act 2 · The counter-move' : 'Act 1 · The attack'}</p>
           <h2 className="mt-2 text-3xl">{counter ? counter.name : act.name}</h2>
-          <p className="mt-3 text-[1.08rem] leading-relaxed">{counter ? counter.how : act.attack}</p>
+          <p className="mt-3 text-[1.0625rem] leading-relaxed">{counter ? counter.how : act.attack}</p>
           {counter
-            ? <p className="label mt-3 !text-[0.58rem] text-muted">Seen in: {counter.seen_in}</p>
-            : <p className="label mt-3 !text-[0.58rem] text-muted">Examples: {act.examples.map((d) => drugNames[d] ?? d).join(' · ')}</p>}
+            ? <p className="label mt-3 !text-[0.75rem] text-muted">Seen in: {counter.seen_in}</p>
+            : <p className="label mt-3 !text-[0.75rem] text-muted">Examples: {act.examples.map((d) => drugNames[d] ?? d).join(' · ')}</p>}
           <div className="mt-5 flex flex-wrap gap-2">
             <Button variant={counter ? 'secondary' : 'primary'} onClick={() => pickCounter(null)}><Play className="size-4" aria-hidden /> {counter ? 'Replay the attack' : 'Play the attack'}</Button>
           </div>
-          <p className="label mt-6 !text-[0.6rem] text-muted">The bug fights back</p>
+          <p className="label mt-6 !text-[0.75rem] text-muted">The bug fights back</p>
           <ul className="mt-2 space-y-2">
             {act.counters.map((c, i) => (
               <li key={c.name}>
                 <button type="button" onClick={() => pickCounter(i)} aria-pressed={ci === i}
-                  className={cx('flex min-h-12 w-full items-center justify-between gap-3 border px-4 py-2 text-left text-[1.02rem]', ci === i ? 'border-red bg-red-wash' : 'border-rule-strong bg-cream-raised hover:border-ink')}>
-                  <span>{c.name}</span><span className="label !text-[0.5rem] text-muted">{c.kind === 'target' ? 'changes the target' : c.kind === 'enzyme' ? 'destroys the drug' : c.kind === 'efflux' ? 'pumps it out' : c.kind === 'porin' ? 'shuts the door' : c.kind === 'wall' ? 'thickens the wall' : 'goes around it'}</span>
+                  className={cx('flex min-h-12 w-full items-center justify-between gap-3 border px-4 py-2 text-left text-[1.0625rem]', ci === i ? 'border-red bg-red-wash' : 'border-rule-strong bg-cream-raised hover:border-ink')}>
+                  <span>{c.name}</span><span className="label !text-[0.75rem] text-muted">{c.kind === 'target' ? 'changes the target' : c.kind === 'enzyme' ? 'destroys the drug' : c.kind === 'efflux' ? 'pumps it out' : c.kind === 'porin' ? 'shuts the door' : c.kind === 'wall' ? 'thickens the wall' : 'goes around it'}</span>
                 </button>
               </li>
             ))}
           </ul>
-          <Link href={act.lesson} className="label mt-6 inline-block !text-[0.6rem] text-red underline underline-offset-4">Learn more in How Bugs Fight Back →</Link>
+          <Link href={act.lesson} className="label mt-6 inline-block !text-[0.75rem] text-red underline underline-offset-4">Learn more in How Bugs Fight Back →</Link>
         </div>
       </div>
     </div>

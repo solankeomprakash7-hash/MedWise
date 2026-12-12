@@ -74,8 +74,8 @@ export function CaseRunner({ data, matrix, pearls, sources }: { data: Case; matr
       <AnimatePresence mode="wait">
         {stage === -1 && (
           <motion.section key="intro" initial={reduce ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.3, ease }} className="mt-8 border-2 border-ink bg-cream-raised p-5 sm:p-6">
-            <p className="label !text-[0.62rem] text-red">The patient</p>
-            <p className="mt-3 text-[1.15rem] leading-relaxed">{data.patient}</p>
+            <p className="label !text-[0.75rem] text-red">The patient</p>
+            <p className="mt-3 text-[1.125rem] leading-relaxed">{data.patient}</p>
             <p className="mt-4 text-ink-soft">You make {steps.length} decisions, from day 0 to the stop date. Five meters track the outcome and the cost of every choice.</p>
             <Button className="mt-5" onClick={advance}>Start on day 0 <ArrowRight className="size-4" aria-hidden /></Button>
           </motion.section>
@@ -83,8 +83,8 @@ export function CaseRunner({ data, matrix, pearls, sources }: { data: Case; matr
 
         {step && (
           <motion.section key={`s${stage}`} initial={reduce ? false : { opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.3, ease }} className="mt-8">
-            <p className="label !text-[0.62rem] text-red">{step.title}</p>
-            <p className="mt-3 text-[1.1rem] leading-relaxed">{step.situation}</p>
+            <p className="label !text-[0.75rem] text-red">{step.title}</p>
+            <p className="mt-3 text-[1.125rem] leading-relaxed">{step.situation}</p>
             <h2 className="mt-5 text-2xl sm:text-3xl">{step.question}</h2>
             <ul className="mt-4 space-y-2" role="list">
               {step.choices.map((c) => {
@@ -92,14 +92,14 @@ export function CaseRunner({ data, matrix, pearls, sources }: { data: Case; matr
                 return (
                   <li key={c.id}>
                     <button type="button" disabled={!!committed} onClick={() => choose(c)} aria-pressed={c === committed || c === pending}
-                      className={cx('flex min-h-13 w-full items-start gap-3 border px-4 py-3 text-left text-[1.05rem] leading-snug transition-colors',
+                      className={cx('flex min-h-13 w-full items-start gap-3 rounded-[8px] border px-4 py-3 text-left text-[1.0625rem] leading-snug transition-colors',
                         state === 'idle' && (c === pending ? 'border-red bg-red-wash' : 'border-rule-strong bg-cream-raised hover:border-ink'),
                         state === 'right' && 'border-green bg-green/10', state === 'wrong' && 'border-red bg-red-wash',
                         state === 'ideal' && 'border-green border-dashed bg-cream-raised', state === 'other' && 'border-rule bg-cream-raised opacity-55')}>
                       <span className="flex-1">{c.label}</span>
                       {state === 'right' && <Check className="mt-0.5 size-5 shrink-0 text-green" aria-label="Ideal choice" />}
                       {state === 'wrong' && <X className="mt-0.5 size-5 shrink-0 text-red" aria-label="Not the ideal choice" />}
-                      {state === 'ideal' && <span className="label shrink-0 !text-[0.56rem] text-green">Ideal</span>}
+                      {state === 'ideal' && <span className="label shrink-0 !text-[0.75rem] text-green">Ideal</span>}
                     </button>
                   </li>
                 );
@@ -110,8 +110,8 @@ export function CaseRunner({ data, matrix, pearls, sources }: { data: Case; matr
               {pending && redundancy && (
                 <motion.div role="alertdialog" aria-labelledby="rd-title" initial={reduce ? false : { opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25, ease }}
                   className="mt-5 border-2 border-red bg-cream-raised p-5">
-                  <p id="rd-title" className="label inline-flex items-center gap-2 !text-[0.64rem] text-red"><AlertTriangle className="size-4" aria-hidden /> Redundancy Detector</p>
-                  <p className="mt-2 text-[1.05rem]">These drugs overlap on <strong>{redundancy.cmp.overlap.length}</strong> organism{redundancy.cmp.overlap.length === 1 ? '' : 's'}, including {redundancy.cmp.overlap.slice(0, 5).map(orgName).join(', ')}{redundancy.cmp.overlap.length > 5 ? '…' : '.'}</p>
+                  <p id="rd-title" className="label inline-flex items-center gap-2 !text-[0.75rem] text-red"><AlertTriangle className="size-4" aria-hidden /> Redundancy Detector</p>
+                  <p className="mt-2 text-[1.0625rem]">These drugs overlap on <strong>{redundancy.cmp.overlap.length}</strong> organism{redundancy.cmp.overlap.length === 1 ? '' : 's'}, including {redundancy.cmp.overlap.slice(0, 5).map(orgName).join(', ')}{redundancy.cmp.overlap.length > 5 ? '…' : '.'}</p>
                   <p className="mt-3 font-display text-xl">What does each extra drug add?</p>
                   <ul className="mt-2 space-y-1.5">
                     {redundancy.cmp.adds.map((a) => (
@@ -120,8 +120,8 @@ export function CaseRunner({ data, matrix, pearls, sources }: { data: Case; matr
                       </li>
                     ))}
                   </ul>
-                  {redundancy.pearl && <p className="mt-3 border-l-[3px] border-gold bg-gold-wash/40 px-3 py-2 text-[0.98rem] leading-snug"><strong>{redundancy.pearl.title}.</strong> {redundancy.pearl.note}</p>}
-                  <p className="mt-3 text-[0.95rem] text-ink-soft">Is the extra coverage needed for this patient?</p>
+                  {redundancy.pearl && <p className="mt-3 border-l-[3px] border-gold bg-gold-wash/40 px-3 py-2 text-[1rem] leading-snug"><strong>{redundancy.pearl.title}.</strong> {redundancy.pearl.note}</p>}
+                  <p className="mt-3 text-[1rem] text-ink-soft">Is the extra coverage needed for this patient?</p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     <Button onClick={() => commit(pending)}>Keep this regimen</Button>
                     <Button variant="secondary" onClick={() => setPending(null)}>Think again</Button>
@@ -134,9 +134,9 @@ export function CaseRunner({ data, matrix, pearls, sources }: { data: Case; matr
               {committed && (
                 <motion.div initial={reduce ? false : { opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, ease }}
                   className={cx('mt-5 border-l-[3px] px-4 py-3', committed.ideal ? 'border-green bg-green/5' : 'border-red bg-red-wash/50')} role="status">
-                  <p className={cx('label !text-[0.62rem]', committed.ideal ? 'text-green' : 'text-red')}>{committed.ideal ? 'The steward’s choice' : 'Not the ideal choice'}</p>
-                  <p className="mt-1 text-[1.04rem] leading-snug">{committed.feedback}</p>
-                  {committed.drugs.length > 0 && <p className="label mt-2 !text-[0.56rem] text-muted">{committed.drugs.map(drugName).join(' + ')}</p>}
+                  <p className={cx('label !text-[0.75rem]', committed.ideal ? 'text-green' : 'text-red')}>{committed.ideal ? 'The steward’s choice' : 'Not the ideal choice'}</p>
+                  <p className="mt-1 text-[1.0625rem] leading-snug">{committed.feedback}</p>
+                  {committed.drugs.length > 0 && <p className="label mt-2 !text-[0.75rem] text-muted">{committed.drugs.map(drugName).join(' + ')}</p>}
                   <Button className="mt-4" onClick={advance}>{stage + 1 < steps.length ? <>Go to day {steps[stage + 1].day} <ArrowRight className="size-4" aria-hidden /></> : 'See the debrief'}</Button>
                 </motion.div>
               )}
@@ -159,7 +159,7 @@ function Timeline({ steps, stage, chosen }: { steps: Case['steps']; stage: numbe
     <ol className="flex items-center" aria-label="Case timeline">
       {steps.map((s, i) => (
         <li key={i} className="flex flex-1 items-center last:flex-none">
-          <span className={cx('label flex h-8 min-w-8 items-center justify-center border px-1.5 !text-[0.58rem] tabular-nums',
+          <span className={cx('label flex h-8 min-w-8 items-center justify-center border px-1.5 !text-[0.75rem] tabular-nums',
             i === stage ? 'border-red bg-red text-cream-raised' : chosen[i] ? (chosen[i].ideal ? 'border-green text-green' : 'border-red text-red') : 'border-rule-strong text-muted')}
             aria-current={i === stage ? 'step' : undefined}>D{s.day}</span>
           {i < steps.length - 1 && <span className={cx('h-px flex-1', chosen[i] ? 'bg-ink' : 'bg-rule')} />}
@@ -179,12 +179,12 @@ function MeterPanel({ meters, empty }: { meters: Meters; empty: boolean }) {
         const good = meta.goodHigh ? v >= 70 : v <= 40;
         return (
           <div key={k} className="grid grid-cols-[8.5rem_1fr_2rem] items-center gap-2 sm:block">
-            <p className="label !text-[0.56rem] text-muted" title={meta.hint}>{meta.label}</p>
+            <p className="label !text-[0.75rem] text-muted" title={meta.hint}>{meta.label}</p>
             <div className="h-2 bg-rule sm:mt-1.5" role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={v} aria-label={meta.label}>
               <motion.div className={cx('h-2', empty ? 'bg-rule' : meta.goodHigh ? (good ? 'bg-green' : 'bg-gold') : good ? 'bg-green' : v >= 70 ? 'bg-red' : 'bg-gold')}
                 initial={false} animate={{ width: `${v}%` }} transition={{ duration: reduce ? 0 : 0.7, ease }} />
             </div>
-            <p className="label text-right !text-[0.58rem] tabular-nums sm:mt-1 sm:text-left">{empty ? '–' : v}</p>
+            <p className="label text-right !text-[0.75rem] tabular-nums sm:mt-1 sm:text-left">{empty ? '–' : v}</p>
           </div>
         );
       })}
@@ -200,12 +200,12 @@ function Debrief({ data, chosen, meters, sources, onRestart }: { data: Case; cho
       <div className="flex flex-col gap-5 border-2 border-ink bg-cream-raised p-5 sm:flex-row sm:items-center sm:p-6">
         <div className="text-center sm:w-40">
           <p className="font-display text-6xl tabular-nums">{score}</p>
-          <p className="label !text-[0.58rem] text-muted">Steward score</p>
+          <p className="label !text-[0.75rem] text-muted">Steward score</p>
         </div>
         <div className="flex-1">
           <p className="font-display text-2xl">{ideal} of {data.steps.length} decisions matched the ideal path</p>
           <p className="mt-1 text-ink-soft">{stewardVerdict(score, ideal, data.steps.length)}</p>
-          {data.reviewed === false && <p className="label mt-2 !text-[0.56rem] text-muted">Case awaiting specialist review</p>}
+          {data.reviewed === false && <p className="label mt-2 !text-[0.75rem] text-muted">Case awaiting specialist review</p>}
         </div>
       </div>
 
@@ -216,9 +216,9 @@ function Debrief({ data, chosen, meters, sources, onRestart }: { data: Case; cho
           const mine = chosen[i];
           return (
             <li key={i} className="border-t border-rule pt-4">
-              <p className="label !text-[0.6rem] text-red">{s.title}</p>
-              <p className="mt-1 text-[1.05rem]"><strong>{best.label}.</strong> {best.feedback}</p>
-              {mine && !mine.ideal && <p className="mt-2 text-[0.98rem] text-ink-soft"><Badge tone="muted">You chose</Badge> {mine.label}</p>}
+              <p className="label !text-[0.75rem] text-red">{s.title}</p>
+              <p className="mt-1 text-[1.0625rem]"><strong>{best.label}.</strong> {best.feedback}</p>
+              {mine && !mine.ideal && <p className="mt-2 text-[1rem] text-ink-soft"><Badge tone="muted">You chose</Badge> {mine.label}</p>}
               {mine?.ideal && <p className="mt-2"><Badge tone="green">You chose this</Badge></p>}
             </li>
           );
@@ -226,17 +226,17 @@ function Debrief({ data, chosen, meters, sources, onRestart }: { data: Case; cho
       </ol>
 
       <h2 className="mt-10 text-3xl">Debrief</h2>
-      <p className="mt-3 text-[1.1rem] leading-relaxed">{data.debrief}</p>
-      <p className="label mt-6 !text-[0.6rem] text-muted">Sources</p>
+      <p className="mt-3 text-[1.125rem] leading-relaxed">{data.debrief}</p>
+      <p className="label mt-6 !text-[0.75rem] text-muted">Sources</p>
       <ul className="mt-2 space-y-1">
         {data.sources.map((id) => {
           const s = sources[id];
-          return <li key={id} className="text-[0.98rem]">{s?.url ? <a href={s.url} target="_blank" rel="noreferrer" className="underline decoration-rule-strong underline-offset-4 hover:decoration-red">{s.short}</a> : s?.short ?? id}</li>;
+          return <li key={id} className="text-[1rem]">{s?.url ? <a href={s.url} target="_blank" rel="noreferrer" className="underline decoration-rule-strong underline-offset-4 hover:decoration-red">{s.short}</a> : s?.short ?? id}</li>;
         })}
       </ul>
       <div className="mt-8 flex flex-wrap gap-2">
         <Button onClick={onRestart}><RotateCcw className="size-4" aria-hidden /> Play again</Button>
-        <Link href="/practice/cases" className="label inline-flex min-h-11 items-center border border-ink px-5 !text-[0.7rem] hover:bg-ink hover:text-cream">All cases</Link>
+        <Link href="/practice/cases" className="label inline-flex min-h-11 items-center border border-ink px-5 !text-[0.75rem] hover:bg-ink hover:text-cream">All cases</Link>
       </div>
     </div>
   );

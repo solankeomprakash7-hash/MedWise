@@ -19,7 +19,7 @@ export function DailyChallenge({ pool, sources }: { pool: BankQuestion[]; source
   const state = useStore<DailyState>(KEYS.daily, EMPTY);
   const [status, setStatus] = useState('');
   const reduce = useReducedMotion();
-  if (day === null) return <div className="mt-8 h-96 animate-pulse bg-paper" aria-hidden />;
+  if (day === null) return <div className="mt-8 h-96 rounded-[12px] bg-paper" aria-hidden />;
 
   const q = pool[dailyIndex(day, pool.length)];
   const picked = state.picks?.[day];
@@ -55,8 +55,8 @@ export function DailyChallenge({ pool, sources }: { pool: BankQuestion[]; source
   return (
     <div className="mt-8">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b-2 border-ink pb-3">
-        <p className="label !text-[0.62rem] text-muted">{date} · question {dailyIndex(day, pool.length) + 1} of {pool.length}</p>
-        <p className="label inline-flex items-center gap-1.5 !text-[0.66rem] text-red"><Flame className="size-4" aria-hidden /> {streak}-day streak</p>
+        <p className="label !text-[0.75rem] text-muted">{date} · question {dailyIndex(day, pool.length) + 1} of {pool.length}</p>
+        <p className="label inline-flex items-center gap-1.5 !text-[0.75rem] text-red"><Flame className="size-4" aria-hidden /> {streak}-day streak</p>
       </div>
       <ol className="mt-3 flex gap-1.5" aria-label="The last seven days">
         {last7.map((d) => {
@@ -73,7 +73,7 @@ export function DailyChallenge({ pool, sources }: { pool: BankQuestion[]; source
           <p className="mt-1 text-ink-soft">Streak {streak} · best {Math.max(state.best, streak)}. Share your result to your story and challenge your batchmates.</p>
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <Button onClick={share}><Share2 className="size-4" aria-hidden /> Share result</Button>
-            <p className="label !text-[0.6rem] text-muted" aria-live="polite">{status}</p>
+            <p className="label !text-[0.75rem] text-muted" aria-live="polite">{status}</p>
           </div>
         </motion.div>
       )}

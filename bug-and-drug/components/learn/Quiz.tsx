@@ -41,10 +41,10 @@ export function Quiz({ questions, progressKey }: { questions: QuizItem[]; progre
     <section aria-labelledby="quiz-title" className="mt-12">
       <div className="flex items-end justify-between gap-4 border-b-2 border-ink pb-3">
         <div>
-          <p className="label !text-[0.65rem] text-red">Check yourself</p>
+          <p className="label !text-[0.75rem] text-red">Check yourself</p>
           <h2 id="quiz-title" className="mt-1 text-3xl">Quiz</h2>
         </div>
-        <p className="label !text-[0.62rem] text-muted" aria-live="polite">{s.answered} of {s.total} answered · {s.score} correct</p>
+        <p className="label !text-[0.75rem] text-muted" aria-live="polite">{s.answered} of {s.total} answered · {s.score} correct</p>
       </div>
 
       <ol className="mt-6 space-y-8">
@@ -53,7 +53,7 @@ export function Quiz({ questions, progressKey }: { questions: QuizItem[]; progre
           const right = picked === q.answer;
           return (
             <li key={`${q.id}-${round}`} className="scroll-mt-24">
-              <p className="flex gap-3 text-[1.12rem] leading-snug">
+              <p className="flex gap-3 text-[1.125rem] leading-snug">
                 <span className="mt-1 font-mono text-sm text-red tabular-nums">{String(qi + 1).padStart(2, '0')}</span>
                 <span>{q.stem}</span>
               </p>
@@ -70,14 +70,14 @@ export function Quiz({ questions, progressKey }: { questions: QuizItem[]; progre
                         onClick={() => choose(q, o.id)}
                         aria-pressed={isPicked}
                         className={cx(
-                          'flex min-h-12 w-full items-start gap-3 border px-3 py-2.5 text-left text-[1.04rem] leading-snug transition-colors',
+                          'flex min-h-12 w-full items-start gap-3 rounded-[8px] border px-3 py-2.5 text-left text-[1.0625rem] leading-snug transition-colors',
                           state === 'idle' && 'border-rule-strong bg-cream-raised hover:border-ink',
                           state === 'right' && 'border-green bg-green/10',
                           state === 'wrong' && 'border-red bg-red-wash',
                           state === 'other' && 'border-rule bg-cream-raised opacity-60',
                         )}
                       >
-                        <span className={cx('label mt-0.5 flex size-6 shrink-0 items-center justify-center border !text-[0.6rem]', state === 'right' ? 'border-green bg-green text-cream' : state === 'wrong' ? 'border-red bg-red text-cream' : 'border-rule-strong')}>
+                        <span className={cx('label mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-[4px] border !text-[0.75rem]', state === 'right' ? 'border-green bg-green text-cream' : state === 'wrong' ? 'border-red bg-red text-cream' : 'border-rule-strong')}>
                           {state === 'right' ? <Check className="size-3.5" aria-hidden /> : state === 'wrong' ? <X className="size-3.5" aria-hidden /> : LETTERS[oi]}
                         </span>
                         <span className="flex-1">{o.text}</span>
@@ -95,14 +95,14 @@ export function Quiz({ questions, progressKey }: { questions: QuizItem[]; progre
                     className={cx('ml-7 mt-3 border-l-[3px] px-4 py-3', right ? 'border-green bg-green/5' : 'border-red bg-red-wash/50')}
                     role="status"
                   >
-                    <p className={cx('label !text-[0.62rem]', right ? 'text-green' : 'text-red')}>{right ? 'Correct' : `Not quite: the answer is ${LETTERS[q.options.findIndex((o) => o.id === q.answer)]}`}</p>
-                    <p className="mt-1 text-[1.02rem] leading-snug">{q.explanation}</p>
+                    <p className={cx('label !text-[0.75rem]', right ? 'text-green' : 'text-red')}>{right ? 'Correct' : `Not quite: the answer is ${LETTERS[q.options.findIndex((o) => o.id === q.answer)]}`}</p>
+                    <p className="mt-1 text-[1.0625rem] leading-snug">{q.explanation}</p>
                     {!right && q.why_not[picked] && <p className="mt-2 text-[1rem] leading-snug text-ink-soft"><strong>Why not {LETTERS[q.options.findIndex((o) => o.id === picked)]}:</strong> {q.why_not[picked]}</p>}
                     <details className="mt-2">
-                      <summary className="label cursor-pointer !text-[0.58rem] text-muted">Why the other options are wrong</summary>
+                      <summary className="label cursor-pointer !text-[0.75rem] text-muted">Why the other options are wrong</summary>
                       <ul className="mt-2 space-y-1.5">
                         {q.options.filter((o) => o.id !== q.answer && o.id !== picked).map((o) => (
-                          <li key={o.id} className="text-[0.98rem] leading-snug text-ink-soft"><strong>{LETTERS[q.options.indexOf(o)]}.</strong> {q.why_not[o.id]}</li>
+                          <li key={o.id} className="text-[1rem] leading-snug text-ink-soft"><strong>{LETTERS[q.options.indexOf(o)]}.</strong> {q.why_not[o.id]}</li>
                         ))}
                       </ul>
                     </details>
@@ -128,11 +128,11 @@ export function Quiz({ questions, progressKey }: { questions: QuizItem[]; progre
               <p className="mt-1 text-ink-soft">{quizVerdict(s.percent)}</p>
               <div className="mt-4 flex flex-wrap justify-center gap-2 sm:justify-start">
                 {s.wrong.length > 0 && (
-                  <button type="button" onClick={() => retry(true)} className="label inline-flex min-h-11 items-center gap-2 bg-ink px-4 !text-[0.62rem] text-cream hover:bg-red">
+                  <button type="button" onClick={() => retry(true)} className="label inline-flex min-h-11 items-center gap-2 bg-ink px-4 !text-[0.75rem] text-cream hover:bg-red">
                     <RotateCcw className="size-4" aria-hidden /> Retry the {s.wrong.length} I missed
                   </button>
                 )}
-                <button type="button" onClick={() => retry(false)} className="label inline-flex min-h-11 items-center border border-ink px-4 !text-[0.62rem] hover:border-red hover:text-red">Start again</button>
+                <button type="button" onClick={() => retry(false)} className="label inline-flex min-h-11 items-center border border-ink px-4 !text-[0.75rem] hover:border-red hover:text-red">Start again</button>
               </div>
             </div>
           </motion.div>

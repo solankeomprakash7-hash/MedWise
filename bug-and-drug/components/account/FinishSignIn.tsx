@@ -33,10 +33,10 @@ export function FinishSignIn() {
 
   return (
     <div className="max-w-md">
-      <p role="status" className="text-[1.1rem]">{msg}</p>
+      <p role="status" className="text-[1.125rem]">{msg}</p>
       {needEmail && (
         <form className="mt-4" onSubmit={(e) => { e.preventDefault(); setNeedEmail(false); setMsg('Signing you in…'); finish(email.trim()); }}>
-          <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} aria-label="Your email" className="block min-h-12 w-full border border-rule-strong bg-cream-raised px-3" />
+          <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} aria-label="Your email" className="block min-h-12 w-full rounded-[8px] border border-rule-strong bg-cream-raised px-3" />
           <Button type="submit" className="mt-3">Finish signing in</Button>
         </form>
       )}

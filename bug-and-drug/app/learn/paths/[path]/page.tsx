@@ -27,14 +27,14 @@ export default async function PathPage({ params }: Props) {
   const st = pathStats(p.modules);
   return (
     <Container narrow className="py-10 sm:py-14">
-      <Link href="/learn/paths" className="label !text-[0.62rem] text-muted hover:text-red">← All paths</Link>
+      <Link href="/learn/paths" className="label !text-[0.75rem] text-muted hover:text-red">← All paths</Link>
       <Kicker className="mt-6">{p.audience}</Kicker>
       <h1 className="mt-3 text-4xl sm:text-5xl">{p.title}</h1>
-      <p className="mt-3 text-[1.1rem] text-ink-soft">{p.summary}</p>
-      <p className="label mt-4 !text-[0.6rem] text-muted">{st.modules} modules · about {st.hours} hours</p>
+      <p className="mt-3 text-[1.125rem] text-ink-soft">{p.summary}</p>
+      <p className="label mt-4 !text-[0.75rem] text-muted">{st.modules} modules · about {st.hours} hours</p>
 
       {p.mode === 'revision' ? (
-        <div className="mt-8 border-2 border-ink bg-cream-raised p-5">
+        <div className="mt-8 rounded-[12px] border-2 border-ink bg-cream-raised p-5">
           <p className="font-display text-2xl">Revise with questions, not reading</p>
           <p className="mt-2 text-ink-soft">Pick a module below in the Quiz Bank, go timed, and drill the flashcards every day.</p>
           <div className="mt-4 flex flex-wrap gap-3">
@@ -51,7 +51,7 @@ export default async function PathPage({ params }: Props) {
             <Link href={`/learn/${m.id}`} className="group flex items-start gap-4 py-5">
               <span className="font-mono text-sm text-red tabular-nums">{String(i + 1).padStart(2, '0')}</span>
               <span className="flex-1">
-                <span className="flex flex-wrap items-center gap-2"><LevelBadge level={m.level} /><span className="label !text-[0.56rem] text-muted">{m.lessons.length} lessons · {moduleMinutes(m)} min</span></span>
+                <span className="flex flex-wrap items-center gap-2"><LevelBadge level={m.level} /><span className="label !text-[0.75rem] text-muted">{m.lessons.length} lessons · {moduleMinutes(m)} min</span></span>
                 <span className="mt-2 block font-display text-2xl group-hover:text-red">{m.title}</span>
                 <span className="mt-1 block text-ink-soft">{m.summary}</span>
                 <span className="mt-3 block"><ModuleBar moduleId={m.id} slugs={m.lessons.map((l) => l.slug)} showLabel /></span>

@@ -38,10 +38,10 @@ export default async function ModulePage({ params }: Props) {
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <ModuleIcon name={m.icon} className="size-7 text-red" />
             <LevelBadge level={m.level} />
-            <span className="label !text-[0.65rem] text-muted">Module {m.number} · {m.lessons.length} lessons · {moduleMinutes(m)} min</span>
+            <span className="label !text-[0.75rem] text-muted">Module {m.number} · {m.lessons.length} lessons · {moduleMinutes(m)} min</span>
           </div>
           <h1 className="mt-4 text-4xl sm:text-5xl">{m.title}</h1>
-          <p className="mt-3 font-display text-xl italic text-red">{m.promise}</p>
+          <p className="mt-3 font-display text-xl font-medium text-red">{m.promise}</p>
           <p className="mt-4 max-w-2xl text-ink-soft">{m.intro}</p>
           <div className="mt-7 max-w-md">
             <ModuleStart
@@ -55,7 +55,7 @@ export default async function ModulePage({ params }: Props) {
       </section>
 
       <Container className="grid gap-12 py-12 lg:grid-cols-[1fr_1.6fr]">
-        <section aria-labelledby="objectives">
+        <section aria-labelledby="objectives" className="reveal">
           <Kicker>You will be able to</Kicker>
           <h2 id="objectives" className="sr-only">Learning objectives</h2>
           <ol className="mt-4 space-y-3">
@@ -68,7 +68,7 @@ export default async function ModulePage({ params }: Props) {
           </ol>
         </section>
 
-        <section aria-labelledby="lessons">
+        <section aria-labelledby="lessons" className="reveal">
           <Kicker>Lessons</Kicker>
           <h2 id="lessons" className="sr-only">Lessons</h2>
           <Ruler className="mt-4" />
@@ -82,11 +82,11 @@ export default async function ModulePage({ params }: Props) {
                   <span className="w-7 font-mono text-sm text-muted tabular-nums">{String(i + 1).padStart(2, '0')}</span>
                   <div className="min-w-0 flex-1">
                     <p className="font-display text-lg leading-snug">{l.title}</p>
-                    <p className="text-[0.98rem] text-ink-soft">{l.subtitle}</p>
+                    <p className="text-[1rem] text-ink-soft">{l.subtitle}</p>
                     <div className="mt-1.5 flex flex-wrap items-center gap-2">
                       {free ? <Badge tone="gold">Free</Badge> : viewer?.pro ? null : <Badge tone="muted"><Lock className="size-3" aria-hidden />Premium</Badge>}
-                      <span className="label !text-[0.6rem] text-muted">{l.minutes} min{quizN ? ` · ${quizN}-question quiz` : ''}</span>
-                      {l.status === 'planned' && <span className="label !text-[0.6rem] text-muted">· In writing</span>}
+                      <span className="label !text-[0.75rem] text-muted">{l.minutes} min{quizN ? ` · ${quizN}-question quiz` : ''}</span>
+                      {l.status === 'planned' && <span className="label !text-[0.75rem] text-muted">· In writing</span>}
                       <LessonTick moduleId={m.id} slug={l.slug} />
                     </div>
                   </div>

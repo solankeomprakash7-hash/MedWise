@@ -55,7 +55,7 @@ export function Flashcards({ cards, decks, sources }: { cards: Card[]; decks: De
               <h2 className="text-2xl">{d.name}</h2>
               <p className="mt-1 flex-1 text-ink-soft">{d.blurb}</p>
               <div className="mt-3 h-1.5 bg-rule" aria-hidden><div className="h-1.5 bg-green" style={{ width: `${(s.learned / Math.max(s.total, 1)) * 100}%` }} /></div>
-              <p className="label mt-2 !text-[0.58rem] text-muted">{s.total} cards · {s.due} due · {s.fresh} new · {s.learned} learned</p>
+              <p className="label mt-2 !text-[0.75rem] text-muted">{s.total} cards · {s.due} due · {s.fresh} new · {s.learned} learned</p>
               <Button className="mt-4 self-start" disabled={!s.due && !s.fresh} onClick={() => open(d.id)}>{s.due ? `Review ${s.due} due` : s.fresh ? 'Start' : 'All done for today'}</Button>
             </li>
           );
@@ -69,8 +69,8 @@ export function Flashcards({ cards, decks, sources }: { cards: Card[]; decks: De
   return (
     <div className="mt-8">
       <div className="flex items-center justify-between border-b-2 border-ink pb-3">
-        <p className="label !text-[0.62rem] text-muted">{deckName} · {doneCount} done · {queue.length} left</p>
-        <button type="button" onClick={() => setDeck(null)} className="label !text-[0.58rem] text-muted underline underline-offset-4 hover:text-red">All decks</button>
+        <p className="label !text-[0.75rem] text-muted">{deckName} · {doneCount} done · {queue.length} left</p>
+        <button type="button" onClick={() => setDeck(null)} className="label !text-[0.75rem] text-muted underline underline-offset-4 hover:text-red">All decks</button>
       </div>
       {!c ? (
         <div className="mt-8 border-2 border-ink bg-cream-raised p-6">
@@ -92,14 +92,14 @@ export function Flashcards({ cards, decks, sources }: { cards: Card[]; decks: De
               className="relative block min-h-64 w-full text-left [transform-style:preserve-3d]"
             >
               <div className={cx('absolute inset-0 flex flex-col border-2 border-ink bg-cream-raised p-6 [backface-visibility:hidden]', reduce && flipped && 'hidden')}>
-                <p className="label !text-[0.6rem] text-red">{c.hint ?? deckName}</p>
+                <p className="label !text-[0.75rem] text-red">{c.hint ?? deckName}</p>
                 <p className="mt-4 flex-1 font-display text-[1.65rem] leading-tight">{c.front}</p>
-                <p className="label !text-[0.58rem] text-muted">Tap to reveal</p>
+                <p className="label !text-[0.75rem] text-muted">Tap to reveal</p>
               </div>
               <div className={cx('absolute inset-0 flex flex-col border-2 border-red bg-cream p-6 [backface-visibility:hidden]', !reduce && '[transform:rotateY(180deg)]', reduce && !flipped && 'hidden')}>
-                <p className="label !text-[0.6rem] text-red">Answer</p>
+                <p className="label !text-[0.75rem] text-red">Answer</p>
                 <p className="mt-4 flex-1 text-[1.25rem] leading-snug">{c.back}</p>
-                <p className="label !text-[0.56rem] text-muted">Source: {sources[c.source] ?? c.source}</p>
+                <p className="label !text-[0.75rem] text-muted">Source: {sources[c.source] ?? c.source}</p>
               </div>
             </motion.button>
           </div>

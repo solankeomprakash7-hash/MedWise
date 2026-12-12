@@ -45,7 +45,7 @@ export function InstallButton({ variant = 'header', className }: { variant?: 'he
 
   if (!ready) return null;
   if (mode === 'installed') {
-    return variant === 'block' ? <p className={cx('font-mono text-[0.8rem] text-muted', className)}>You are using the installed app.</p> : null;
+    return variant === 'block' ? <p className={cx('font-mono text-[0.8125rem] text-muted', className)}>You are using the installed app.</p> : null;
   }
 
   const onClick = async () => {
@@ -59,12 +59,12 @@ export function InstallButton({ variant = 'header', className }: { variant?: 'he
   return (
     <>
       {variant === 'header' ? (
-        <button type="button" onClick={onClick} className={cx('inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-[6px] sm:px-2.5 text-[0.85rem] font-medium text-bench-muted transition-colors hover:text-bench-ink', className)}>
+        <button type="button" onClick={onClick} className={cx('inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-[8px] sm:px-2.5 text-[0.875rem] font-medium text-bench-muted transition-colors hover:text-bench-ink', className)}>
           <Download className="size-[18px]" strokeWidth={1.8} aria-hidden />
           <span className="max-sm:sr-only">Install app</span>
         </button>
       ) : (
-        <button type="button" onClick={onClick} className={cx('inline-flex min-h-12 items-center justify-center gap-2 rounded-[6px] bg-marker px-5 font-semibold text-white transition-colors hover:bg-marker/90', className)}>
+        <button type="button" onClick={onClick} className={cx('inline-flex min-h-12 items-center justify-center gap-2 rounded-[8px] bg-marker px-5 font-semibold text-white transition-colors hover:bg-marker/90', className)}>
           <Download className="size-5" aria-hidden /> Install Bug &amp; Drug
         </button>
       )}
@@ -100,7 +100,7 @@ function InstallHelp({ ios, onClose }: { ios: boolean; onClose: () => void }) {
             <Step n={3}>Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>, then <strong>Install</strong>.</Step>
           </ol>
         )}
-        <button type="button" onClick={onClose} className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-[6px] bg-ink font-semibold text-cream">Got it</button>
+        <button type="button" onClick={onClose} className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-[8px] bg-ink font-semibold text-cream">Got it</button>
       </div>
     </div>
   );
@@ -109,7 +109,7 @@ function InstallHelp({ ios, onClose }: { ios: boolean; onClose: () => void }) {
 function Step({ n, children }: { n: number; children: React.ReactNode }) {
   return (
     <li className="flex gap-3">
-      <span className="grid size-7 shrink-0 place-items-center rounded-full bg-agar font-mono text-[0.8rem] font-semibold text-ink">{n}</span>
+      <span className="grid size-7 shrink-0 place-items-center rounded-full bg-agar font-mono text-[0.8125rem] font-semibold text-ink">{n}</span>
       <span className="pt-0.5 leading-snug">{children}</span>
     </li>
   );

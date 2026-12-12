@@ -17,9 +17,9 @@ export function PathGrid() {
         return (
           <li key={p.id} className="bg-cream">
             <Link href={`/learn/paths/${p.id}`} className="group flex h-full flex-col p-6 hover:bg-cream-raised">
-              <p className="label !text-[0.58rem] text-red">{p.mode === 'revision' ? 'Quizzes and flashcards' : `${st.modules} modules · about ${st.hours} h`}</p>
+              <p className="label !text-[0.75rem] text-red">{p.mode === 'revision' ? 'Quizzes and flashcards' : `${st.modules} modules · about ${st.hours} h`}</p>
               <h2 className="mt-2 text-2xl group-hover:text-red">{p.title}</h2>
-              <p className="mt-1 text-[0.98rem] text-muted">{p.audience}</p>
+              <p className="mt-1 text-[1rem] text-muted">{p.audience}</p>
               <p className="mt-3 flex-1 text-ink-soft">{p.summary}</p>
               <ArrowRight className="mt-4 size-5 text-red transition-transform group-hover:translate-x-1" aria-hidden />
             </Link>

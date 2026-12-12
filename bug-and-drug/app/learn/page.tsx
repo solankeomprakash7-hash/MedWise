@@ -19,7 +19,6 @@ export default function LearnPage() {
   }));
   return (
     <Container className="py-10 sm:py-14">
-      <Kicker>Learn</Kicker>
       <h1 className="mt-3 text-4xl sm:text-5xl">Antibiotics, one module at a time</h1>
       <p className="mt-3 max-w-2xl text-ink-soft">Short lessons with a clinical hook, an interactive piece and a quiz. Start anywhere: every module opens with free lessons.</p>
 
@@ -33,8 +32,8 @@ export default function LearnPage() {
       <ContinueCard titles={Object.fromEntries(modules.map((m) => [m.id, m.title]))} />
 
       <div className="mt-10 border border-gold bg-gold-wash/50 px-5 py-4">
-        <p className="text-[1.05rem]">
-          Start with <strong>{settings.freeLessonsPerModule} free lessons in every module</strong> · Unlock everything with the{' '}
+        <p className="text-[1.0625rem]">
+          Start with <strong>{settings.freeLessonsPerModule} free lessons in every module</strong> · Get every lesson with the{' '}
           <Link href="/pricing" className="font-semibold text-gold-ink underline underline-offset-4">{settings.offer.name} offer</Link>
         </p>
       </div>

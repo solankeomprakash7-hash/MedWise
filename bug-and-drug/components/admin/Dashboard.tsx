@@ -11,7 +11,7 @@ function Panel({ title, note, children }: { title: string; note?: string; childr
     <section className="mt-12">
       <div className="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-ink pb-2">
         <h2 className="text-2xl">{title}</h2>
-        {note && <p className="label !text-[0.58rem] text-muted">{note}</p>}
+        {note && <p className="label !text-[0.6875rem] text-muted">{note}</p>}
       </div>
       <div className="mt-4">{children}</div>
     </section>
@@ -19,7 +19,7 @@ function Panel({ title, note, children }: { title: string; note?: string; childr
 }
 
 const Th = ({ children, right }: { children: React.ReactNode; right?: boolean }) => (
-  <th scope="col" className={`label py-2 pr-3 !text-[0.56rem] font-normal text-muted ${right ? 'text-right' : 'text-left'}`}>{children}</th>
+  <th scope="col" className={`label py-2 pr-3 !text-[0.6875rem] font-normal text-muted ${right ? 'text-right' : 'text-left'}`}>{children}</th>
 );
 const Td = ({ children, right }: { children: React.ReactNode; right?: boolean }) => (
   <td className={`py-2 pr-3 align-top ${right ? 'text-right font-mono text-sm tabular-nums' : ''}`}>{children}</td>
@@ -35,7 +35,7 @@ export function Dashboard({ r, modules }: { r: AdminReport; modules: Module[] })
         <StatTile value={`${r.paidUsers} / ${r.totalUsers}`} label="Paid / all accounts" />
         <StatTile value={inr(r.revenue30)} label="Revenue, 30 days" />
       </div>
-      <p className="label mt-3 !text-[0.58rem] text-muted">
+      <p className="label mt-3 !text-[0.6875rem] text-muted">
         All-time: {inr(r.revenue)} from {r.payments} payments · {r.foundingSold} Founding places sold · {r.freeUsers} free accounts
       </p>
 
@@ -47,7 +47,7 @@ export function Dashboard({ r, modules }: { r: AdminReport; modules: Module[] })
             </div>
           ))}
         </div>
-        <div className="label mt-2 flex justify-between !text-[0.55rem] text-muted"><span>{short(r.range[0])}</span><span>{short(r.range[r.range.length - 1])}</span></div>
+        <div className="label mt-2 flex justify-between !text-[0.6875rem] text-muted"><span>{short(r.range[0])}</span><span>{short(r.range[r.range.length - 1])}</span></div>
       </Panel>
 
       <Panel title="Where people come from" note="Last 30 days · first-touch source">
@@ -92,7 +92,7 @@ export function Dashboard({ r, modules }: { r: AdminReport; modules: Module[] })
                 <h3 className="text-lg">{m.number}. {m.title}</h3>
                 <ol className="mt-2 space-y-1">
                   {m.lessons.map((l, i) => (
-                    <li key={l.slug} className="grid grid-cols-[1fr_7rem_2.5rem] items-center gap-2 text-[0.95rem]">
+                    <li key={l.slug} className="grid grid-cols-[1fr_7rem_2.5rem] items-center gap-2 text-[1rem]">
                       <span className="truncate" title={l.title}>{i + 1}. {l.title}</span>
                       <span className="h-2 bg-paper"><span className="block h-full bg-ink" style={{ width: `${(counts[i] / max) * 100}%` }} /></span>
                       <span className="text-right font-mono text-sm tabular-nums">{counts[i]}</span>
@@ -129,7 +129,7 @@ export function Dashboard({ r, modules }: { r: AdminReport; modules: Module[] })
               <li key={q.key} className="grid grid-cols-[1fr_auto] gap-4 py-3">
                 <div>
                   <p className="leading-snug">{q.stem}</p>
-                  <p className="label mt-1 !text-[0.55rem] text-muted">{q.where} · {q.key}</p>
+                  <p className="label mt-1 !text-[0.6875rem] text-muted">{q.where} · {q.key}</p>
                 </div>
                 <p className="text-right font-mono text-sm tabular-nums"><span className="text-red">{Math.round(q.rate * 100)}%</span><br /><span className="text-muted">{q.missed}/{q.seen}</span></p>
               </li>

@@ -22,7 +22,7 @@ export function BedsideChecklist({ current }: { current?: string }) {
   const reduce = useReducedMotion();
   return (
     <div className="not-prose my-8 border-2 border-ink bg-cream-raised">
-      <p className="label border-b border-ink px-4 py-2 !text-[0.62rem] text-red">The MedWise bedside checklist</p>
+      <p className="label border-b border-ink px-4 py-2 !text-[0.75rem] text-red">The MedWise bedside checklist</p>
       <ol className="list-none p-0">
         {BEDSIDE_STEPS.map((s, i) => (
           <li key={s.q} className="border-b border-rule last:border-b-0">
@@ -34,7 +34,7 @@ export function BedsideChecklist({ current }: { current?: string }) {
             >
               <span className={cx('font-mono text-sm tabular-nums', i === cur ? 'text-cream' : 'text-red')}>{i + 1}</span>
               <span className={cx('font-display text-lg leading-tight', i < cur && 'text-muted line-through decoration-rule-strong')}>{s.q}</span>
-              {i === cur && <span className="label ml-auto !text-[0.55rem] text-cream/80">This lesson</span>}
+              {i === cur && <span className="label ml-auto !text-[0.75rem] text-cream/80">This lesson</span>}
             </button>
             <AnimatePresence initial={false}>
               {open === i && (

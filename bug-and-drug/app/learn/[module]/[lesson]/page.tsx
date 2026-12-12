@@ -48,7 +48,7 @@ export default async function LessonPage({ params }: Props) {
       <>
         <Link href={`/learn/${m.id}`} className="label text-muted hover:text-ink">← {m.title}</Link>
         <div className="mt-6 flex flex-wrap items-center gap-2">
-          <span className="label !text-[0.65rem] text-muted">Lesson {idx + 1} of {m.lessons.length} · {minutes} min read</span>
+          <span className="label !text-[0.75rem] text-muted">Lesson {idx + 1} of {m.lessons.length} · {minutes} min read</span>
         </div>
       </>
     );
@@ -63,7 +63,7 @@ export default async function LessonPage({ params }: Props) {
         {!open ? (
           <Paywall title="Premium lesson" body={`The first ${settings.freeLessonsPerModule} lessons of every module are free. This one, and every other lesson, case and quiz, unlocks with the Founding Member plan.`} signedIn={!!viewer} />
         ) : (
-          <div className="mt-10 border border-rule bg-cream-raised p-6"><p className="text-ink-soft">This lesson is being written.</p></div>
+          <div className="mt-10 rounded-[12px] border border-rule bg-cream-raised p-6"><p className="text-ink-soft">This lesson is being written.</p></div>
         )}
         {nav}
       </Container>
@@ -80,10 +80,10 @@ export default async function LessonPage({ params }: Props) {
       <h1 className="mt-4 text-4xl sm:text-5xl">{lesson.meta.title}</h1>
       <div className="mt-6 border-y border-ink py-5">
         <Kicker>The case</Kicker>
-        <p className="mt-2 font-display text-[1.35rem] italic leading-snug">{lesson.meta.hook}</p>
+        <p className="mt-2 font-display text-[1.375rem] font-medium leading-snug">{lesson.meta.hook}</p>
       </div>
       <article className="prose-mw mt-8">{lesson.content}</article>
-      {!free && settings.previewAllLessons && !viewer?.pro && <p className="label mt-6 border border-dashed border-gold px-3 py-2 !text-[0.6rem] text-gold-ink">Premium lesson · open to you for checking before launch</p>}
+      {!free && settings.previewAllLessons && !viewer?.pro && <p className="label mt-6 border border-dashed border-gold px-3 py-2 !text-[0.75rem] text-gold-ink">Premium lesson · open to you for checking before launch</p>}
       {quiz && <Quiz questions={quiz.questions} progressKey={`${m.id}/${ref.slug}`} />}
       <TakeawaysCard items={lesson.meta.takeaways} title={lesson.meta.title} kicker={`${m.title} · Lesson ${idx + 1}`} slug={ref.slug} />
       <LessonComplete moduleId={m.id} slug={ref.slug} title={lesson.meta.title} nextHref={next ? `/learn/${m.id}/${next.slug}` : undefined} nextTitle={next?.title} />

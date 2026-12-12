@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { ComponentProps, ReactNode } from 'react';
+import CountUp from './reactbits/CountUp';
 
 const cx = (...c: (string | false | undefined | null)[]) => c.filter(Boolean).join(' ');
 export { cx };
@@ -20,8 +21,8 @@ export function Ruler({ className, tone = 'ink' }: { className?: string; tone?: 
 type BtnProps = { variant?: 'primary' | 'secondary' | 'gold' | 'ghost' | 'bench'; size?: 'md' | 'lg'; className?: string; children: ReactNode };
 const btnClass = ({ variant = 'primary', size = 'md', className }: Omit<BtnProps, 'children'>) =>
   cx(
-    'inline-flex items-center justify-center gap-2 rounded-[6px] font-sans font-semibold tracking-[0.005em] [font-stretch:92%] transition-[background-color,color,box-shadow,transform] duration-200 select-none active:translate-y-px',
-    size === 'md' ? 'min-h-11 px-5 text-[0.95rem]' : 'min-h-13 px-7 text-[1.05rem]',
+    'inline-flex items-center justify-center gap-2 rounded-[8px] font-sans font-semibold tracking-[0.005em] [font-stretch:92%] transition-[background-color,color,box-shadow,transform] duration-200 select-none active:scale-[0.97]',
+    size === 'md' ? 'min-h-11 px-5 text-[1rem]' : 'min-h-13 px-7 text-[1.0625rem]',
     variant === 'primary' && 'bg-marker text-white shadow-[0_1px_0_rgb(255_255_255/0.18)_inset,0_6px_16px_-8px_rgb(35_71_197/0.8)] hover:bg-marker-deep',
     variant === 'secondary' && 'border border-ink text-ink hover:bg-ink hover:text-cream',
     variant === 'gold' && 'bg-gold-wash text-gold-ink border border-gold hover:bg-gold hover:text-cream-raised',
@@ -41,7 +42,7 @@ export function Badge({ tone = 'ink', children, className }: { tone?: 'ink' | 'r
   return (
     <span
       className={cx(
-        'label inline-flex h-6 items-center gap-1 rounded-[2px] border px-2 !text-[0.65rem] whitespace-nowrap',
+        'label inline-flex h-6 items-center gap-1 rounded-[4px] border px-2 !text-[0.75rem] whitespace-nowrap',
         tone === 'ink' && 'border-ink text-ink',
         tone === 'red' && 'border-red bg-red text-cream-raised',
         tone === 'gold' && 'border-gold bg-gold-wash text-gold-ink',
@@ -76,7 +77,14 @@ export function SectionHeading({ kicker, title, intro, className }: { kicker: st
 export function StatTile({ value, label }: { value: ReactNode; label: string }) {
   return (
     <div className="border-t border-ink pt-3">
-      <div className="font-display text-4xl font-semibold tabular-nums sm:text-5xl">{value}</div>
+      <div className="font-display text-4xl font-semibold tabular-nums sm:text-5xl">
+        {typeof value === 'number' ? (
+          <>
+            <span className="sr-only">{value}</span>
+            <span aria-hidden><CountUp to={value} decimals={Number.isInteger(value) ? 0 : 1} duration={1.4} trigger="view" /></span>
+          </>
+        ) : value}
+      </div>
       <div className="label mt-1 text-muted">{label}</div>
     </div>
   );

@@ -34,7 +34,7 @@ export default function DesignPage() {
           {COLOURS.map(([name, hex]) => (
             <li key={name}>
               <div className="h-16 border border-rule" style={{ background: hex }} />
-              <p className="label mt-2 !text-[0.62rem]">{name}</p>
+              <p className="label mt-2 !text-[0.75rem]">{name}</p>
               <p className="font-mono text-xs text-muted">{hex}</p>
             </li>
           ))}

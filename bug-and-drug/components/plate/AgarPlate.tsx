@@ -92,7 +92,7 @@ function ZoneGauge({ rating }: { rating: Rating }) {
         ))}
         <span className="absolute bottom-0 left-0 h-[3px] bg-lawn transition-[width] duration-700" style={{ width: `${pct}%` }} />
       </span>
-      <span className="mt-1 block font-mono text-[0.7rem] text-bench-muted">zone {ZONE[rating] === 0 ? 'none' : `${Math.round(pct)}% of the widest`}</span>
+      <span className="mt-1 block font-mono text-[0.75rem] text-bench-muted">zone {ZONE[rating] === 0 ? 'none' : `${Math.round(pct)}% of the widest`}</span>
     </span>
   );
 }
@@ -175,12 +175,12 @@ export function AgarPlate({ data, defaultOrg, demo }: { data: PlateData; default
     <div className="grid gap-4 text-bench-ink sm:gap-6">
       {/* The marker label on the lid: which lawn is growing */}
       <div className="flex items-center justify-between gap-3">
-        <label className="flex min-h-11 items-center gap-3 rounded-[3px] bg-lawn px-3 py-1.5 text-ink shadow-[0_1px_0_rgb(0_0_0/0.25)]">
-          <span className="label !text-[0.6rem] text-muted">Lawn</span>
+        <label className="flex min-h-11 items-center gap-3 rounded-[8px] bg-lawn px-3 py-1.5 text-ink shadow-[0_1px_0_rgb(0_0_0/0.25)]">
+          <span className="label !text-[0.6875rem] text-muted">Lawn</span>
           <select
             value={org}
             onChange={(e) => setOrg(e.target.value)}
-            className="hand cursor-pointer appearance-none bg-transparent pr-5 text-[1.15rem] leading-none text-marker outline-none focus-visible:underline"
+            className="hand cursor-pointer appearance-none bg-transparent pr-5 text-[1.125rem] leading-none text-marker outline-none focus-visible:underline"
             style={{ backgroundImage: 'linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%)', backgroundPosition: 'right 6px center, right 1px center', backgroundSize: '5px 5px', backgroundRepeat: 'no-repeat', color: 'var(--color-marker)' }}
           >
             {data.orgs.map((o) => <option key={o.id} value={o.id}>{o.short}</option>)}
@@ -189,7 +189,7 @@ export function AgarPlate({ data, defaultOrg, demo }: { data: PlateData; default
         <button
           type="button"
           onClick={() => setPlaced([null, null, null])}
-          className="min-h-11 shrink-0 px-2 text-[0.85rem] text-bench-muted underline decoration-bench-rule underline-offset-4 hover:text-bench-ink"
+          className="min-h-11 shrink-0 px-2 text-[0.875rem] text-bench-muted underline decoration-bench-rule underline-offset-4 hover:text-bench-ink"
         >
           Clear plate
         </button>
@@ -289,7 +289,7 @@ export function AgarPlate({ data, defaultOrg, demo }: { data: PlateData; default
             })}
           </svg>
         </div>
-        <p className="mt-3 text-center text-[0.78rem] text-bench-muted">
+        <p className="mt-3 text-center text-[0.8125rem] text-bench-muted">
           Zone size shows the matrix rating, not CLSI millimetres
         </p>
       </div>
@@ -308,12 +308,12 @@ export function AgarPlate({ data, defaultOrg, demo }: { data: PlateData; default
                   onClick={() => toggle(d.id)}
                   title={d.name}
                   className={[
-                    'group flex min-h-14 w-full flex-col items-center justify-center gap-1 rounded-[6px] border px-1 py-2 transition-colors duration-200',
+                    'group flex min-h-14 w-full flex-col items-center justify-center gap-1 rounded-[8px] border px-1 py-2 transition-colors duration-200',
                     on ? 'border-lawn bg-lawn text-ink' : 'border-bench-rule bg-bench-raised text-bench-ink hover:border-bench-muted',
                   ].join(' ')}
                 >
-                  <span className={['grid size-7 place-items-center rounded-full font-mono text-[0.55rem] font-semibold [font-stretch:80%]', on ? 'bg-ink text-lawn' : 'bg-[#fbfaf5] text-ink'].join(' ')}>{d.code}</span>
-                  <span className="line-clamp-1 max-w-full text-[0.72rem] leading-tight">{d.short}</span>
+                  <span className={['grid size-7 place-items-center rounded-full font-mono text-[0.6875rem] font-semibold [font-stretch:80%]', on ? 'bg-ink text-lawn' : 'bg-[#fbfaf5] text-ink'].join(' ')}>{d.code}</span>
+                  <span className="line-clamp-1 max-w-full text-[0.75rem] leading-tight">{d.short}</span>
                 </button>
               </li>
             );
@@ -332,8 +332,8 @@ export function AgarPlate({ data, defaultOrg, demo }: { data: PlateData; default
             const m = RATING_META[c.rating];
             return (
               <div key={`${d}-${i}`} className="grid grid-cols-[auto_1fr] items-baseline gap-x-3 border-t border-bench-rule pt-3">
-                <span className="font-mono text-[0.7rem] font-semibold text-lawn">{drugName(d).code}</span>
-                <p className="text-[0.95rem] leading-snug">
+                <span className="font-mono text-[0.75rem] font-semibold text-lawn">{drugName(d).code}</span>
+                <p className="text-[1rem] leading-snug">
                   <span className="font-semibold">{drugName(d).name}</span>
                   <span className="text-bench-muted"> · </span>
                   <span className={COVERS.has(c.rating) ? 'text-lawn' : 'text-bench-muted'}>{m.symbol} {m.label}</span>
@@ -345,7 +345,7 @@ export function AgarPlate({ data, defaultOrg, demo }: { data: PlateData; default
           })
         )}
         {redundant && (
-          <p className="rounded-[6px] border border-red/70 bg-red/15 px-3 py-2.5 text-[0.95rem] text-bench-ink">
+          <p className="rounded-[8px] border border-red/70 bg-red/15 px-3 py-2.5 text-[1rem] text-bench-ink">
             <span className="font-semibold">{covering.map((x) => drugName(x.d!).name).join(' and ')}</span> both cover {organism.short}. What does the second drug add?{' '}
             <Link href={`/reference?compare=${covering.map((x) => x.d).join(',')}`} className="underline decoration-red underline-offset-4">Compare them across every organism</Link>
           </p>

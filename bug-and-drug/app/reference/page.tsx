@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { SpectrumMatrix } from '@/components/SpectrumMatrix';
 import { ReferenceTabs } from '@/components/reference';
-import { Container, Kicker } from '@/components/ui';
+import { Container } from '@/components/ui';
 import { loadPearls, loadSettings } from '@/lib/content';
 import { getCompactMatrix } from '@/lib/matrixData';
 
@@ -17,14 +17,13 @@ export default function ReferencePage() {
   const cells = m.ratings.length;
   return (
     <Container className="py-8 sm:py-12">
-      <Kicker>Reference</Kicker>
       <h1 className="mt-3 text-4xl sm:text-5xl">The Spectrum Matrix</h1>
       <p className="mt-3 max-w-2xl text-ink-soft">
         {m.drugs.length} antibiotics across the top, {m.orgs.length} organisms down the side. Tap any cell for the rating, the
         reason, the India note and its source. Tap a drug or an organism name to see everything it covers, or switch on Compare to see where two drugs overlap.
       </p>
       <div className="mt-5"><ReferenceTabs active="/reference" /></div>
-      <p className="label mt-4 !text-[0.62rem] text-muted">
+      <p className="label mt-4 !text-[0.75rem] text-muted">
         {cells.toLocaleString('en-IN')} cells · {reviewed.toLocaleString('en-IN')} reviewed by specialists
       </p>
       {showDraftRatings && reviewed < cells && (

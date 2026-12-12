@@ -64,7 +64,7 @@ export function MechanismDiagram({ mechanism }: { mechanism: Mech }) {
   const starts = [{ x: -10, y: 30 }, { x: 330, y: 20 }, { x: 330, y: 190 }, { x: -10, y: 180 }];
 
   return (
-    <figure className="border border-rule bg-cream-raised p-4">
+    <figure className="rounded-[12px] border border-rule bg-cream-raised p-4">
       <svg viewBox="0 0 320 200" role="img" aria-label={`Diagram of a bacterium with the ${MECHANISM_TEXT[mechanism].title.toLowerCase()} highlighted`} className="h-auto w-full">
         {/* wall (outer) and membrane (inner) */}
         <motion.rect
@@ -129,8 +129,8 @@ export function MechanismDiagram({ mechanism }: { mechanism: Mech }) {
         ))}
       </svg>
       <figcaption className="mt-3">
-        <span className="label !text-[0.62rem] text-red">Target: {MECHANISM_TEXT[mechanism].title}</span>
-        <p className="mt-1 text-[1.02rem] leading-snug text-ink-soft">{MECHANISM_TEXT[mechanism].body}</p>
+        <span className="label !text-[0.75rem] text-red">Target: {MECHANISM_TEXT[mechanism].title}</span>
+        <p className="mt-1 text-[1.0625rem] leading-snug text-ink-soft">{MECHANISM_TEXT[mechanism].body}</p>
       </figcaption>
     </figure>
   );

@@ -108,10 +108,10 @@
   /* A label in DM Mono capitals: kickers, badges, matrix headers */
   .label {
     font-family: var(--font-mono);
-    font-size: 0.66rem;
+    font-size: 0.75rem;
     font-weight: 500;
     font-stretch: 87.5%;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
   }
   /* Marker handwriting, as on the base of a plate */
@@ -129,7 +129,7 @@
   .prose-mw li { margin: 0.25rem 0; }
   .prose-mw .table-wrap { overflow-x: auto; margin: 1.5rem 0; border-top: 2px solid var(--color-ink); border-bottom: 1px solid var(--color-ink); }
   .prose-mw .table-wrap table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.35; }
-  .prose-mw .table-wrap th { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; text-align: left; font-weight: 500; padding: 0.6rem 0.75rem 0.5rem 0; border-bottom: 1px solid var(--color-ink); white-space: nowrap; }
+  .prose-mw .table-wrap th { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; text-align: left; font-weight: 500; padding: 0.6rem 0.75rem 0.5rem 0; border-bottom: 1px solid var(--color-ink); white-space: nowrap; }
   .prose-mw .table-wrap td { padding: 0.55rem 0.75rem 0.55rem 0; border-bottom: 1px solid var(--color-rule); vertical-align: top; min-width: 7rem; }
   .prose-mw .table-wrap tr:last-child td { border-bottom: 0; }
   .prose-mw strong { font-weight: 650; }
@@ -173,7 +173,39 @@
 /* Landing checklist: a step's dot is marked once the reading rule passes it. */
 [data-step].is-read .step-dot { background-color: var(--color-marker); border-color: var(--color-marker); }
 
-/* First-visit welcome note slides up once. */
-@keyframes welcome-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-.welcome-in { animation: welcome-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
-@media (prefers-reduced-motion: reduce) { .welcome-in { animation: none; } }
+
+/* ---------- Motion (one curve, transform and opacity only; all off for "reduce motion") ---------- */
+@keyframes page-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes reveal-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes bar-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes fade-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Each page's content rises in once when you arrive. */
+  .page-enter { animation: page-enter 0.5s var(--ease-calm) both; }
+  /* Sections and cards rise in as they scroll into view. Browsers without scroll-linked animation
+     simply show them, so nothing is ever hidden. */
+  @supports (animation-timeline: view()) {
+    .reveal { animation: reveal-up linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+  }
+  .bar-fill { transform-origin: left; animation: bar-fill 0.9s 0.15s var(--ease-calm) both; }
+  .fade-rise { animation: fade-rise 0.32s var(--ease-calm) both; }
+  /* Cards lift a little on hover; their arrow slides. */
+  .lift { transition: transform 0.2s var(--ease-calm), box-shadow 0.2s var(--ease-calm), border-color 0.2s var(--ease-calm), background-color 0.2s var(--ease-calm); }
+  .lift:hover { transform: translateY(-3px); box-shadow: 0 14px 28px -18px rgb(0 0 0 / 0.35); }
+  .lift:active { transform: translateY(-1px) scale(0.99); }
+}
+
+/* Cocci, the tour guide: a gentle bob and an occasional blink. Still under reduce motion. */
+.tour-hole { box-shadow: 0 0 0 9999px rgb(10 11 12 / 0.62); transition: top .35s var(--ease-calm), left .35s var(--ease-calm), width .35s var(--ease-calm), height .35s var(--ease-calm); }
+@keyframes cocci-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes cocci-shadow { 0%, 100% { transform: scaleX(1); opacity: 1; } 50% { transform: scaleX(0.86); opacity: .7; } }
+@keyframes cocci-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@keyframes tour-card-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: no-preference) {
+  .cocci:not(.cocci-still) .cocci-body > :not(.cocci-shadow) { animation: cocci-bob 2.8s ease-in-out infinite; }
+  .cocci:not(.cocci-still) .cocci-shadow { transform-origin: 48px 90px; animation: cocci-shadow 2.8s ease-in-out infinite; }
+  .cocci:not(.cocci-still) .cocci-eyes { transform-box: fill-box; transform-origin: center; animation: cocci-blink 4.6s ease-in-out infinite; }
+  .tour-card { animation: tour-card-in .35s var(--ease-calm) both; }
+}
+@media (prefers-reduced-motion: reduce) { .tour-hole { transition: none; } }

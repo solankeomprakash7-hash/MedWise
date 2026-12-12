@@ -36,7 +36,7 @@ export function QuestionCard({ q, picked, onPick, disabled, sourceName, timedOut
   const letter = (id: string) => LETTERS[q.options.findIndex((o) => o.id === id)];
   return (
     <div>
-      <p className="text-[1.2rem] leading-snug sm:text-[1.3rem]">{q.stem}</p>
+      <p className="text-[1.25rem] leading-snug sm:text-[1.375rem]">{q.stem}</p>
       <ul className="mt-4 space-y-2" role="list">
         {q.options.map((o, oi) => {
           const state = !answered ? 'idle' : o.id === q.answer ? 'right' : o.id === picked ? 'wrong' : 'other';
@@ -48,14 +48,14 @@ export function QuestionCard({ q, picked, onPick, disabled, sourceName, timedOut
                 onClick={() => onPick(o.id)}
                 aria-pressed={o.id === picked}
                 className={cx(
-                  'flex min-h-12 w-full items-start gap-3 border px-3 py-2.5 text-left text-[1.04rem] leading-snug transition-colors',
+                  'flex min-h-12 w-full items-start gap-3 rounded-[8px] border px-3 py-2.5 text-left text-[1.0625rem] leading-snug transition-colors',
                   state === 'idle' && 'border-rule-strong bg-cream-raised hover:border-ink',
                   state === 'right' && 'border-green bg-green/10',
                   state === 'wrong' && 'border-red bg-red-wash',
                   state === 'other' && 'border-rule bg-cream-raised opacity-60',
                 )}
               >
-                <span className={cx('label mt-0.5 flex size-6 shrink-0 items-center justify-center border !text-[0.6rem]', state === 'right' ? 'border-green bg-green text-cream' : state === 'wrong' ? 'border-red bg-red text-cream' : 'border-rule-strong')}>
+                <span className={cx('label mt-0.5 flex size-6 shrink-0 items-center justify-center border !text-[0.75rem]', state === 'right' ? 'border-green bg-green text-cream' : state === 'wrong' ? 'border-red bg-red text-cream' : 'border-rule-strong')}>
                   {state === 'right' ? <Check className="size-3.5" aria-hidden /> : state === 'wrong' ? <X className="size-3.5" aria-hidden /> : LETTERS[oi]}
                 </span>
                 <span className="flex-1">{o.text}</span>
@@ -73,20 +73,20 @@ export function QuestionCard({ q, picked, onPick, disabled, sourceName, timedOut
             className={cx('mt-4 border-l-[3px] px-4 py-3', right ? 'border-green bg-green/5' : 'border-red bg-red-wash/50')}
             role="status"
           >
-            <p className={cx('label !text-[0.62rem]', right ? 'text-green' : 'text-red')}>
+            <p className={cx('label !text-[0.75rem]', right ? 'text-green' : 'text-red')}>
               {right ? 'Correct' : timedOut && !picked ? `Time up: the answer is ${letter(q.answer)}` : `Not quite: the answer is ${letter(q.answer)}`}
             </p>
-            <p className="mt-1 text-[1.02rem] leading-snug">{q.explanation}</p>
+            <p className="mt-1 text-[1.0625rem] leading-snug">{q.explanation}</p>
             {picked && !right && q.why_not[picked] && <p className="mt-2 text-[1rem] leading-snug text-ink-soft"><strong>Why not {letter(picked)}:</strong> {q.why_not[picked]}</p>}
             <details className="mt-2">
-              <summary className="label cursor-pointer !text-[0.58rem] text-muted">Why the other options are wrong</summary>
+              <summary className="label cursor-pointer !text-[0.75rem] text-muted">Why the other options are wrong</summary>
               <ul className="mt-2 space-y-1.5">
                 {q.options.filter((o) => o.id !== q.answer && o.id !== picked).map((o) => (
-                  <li key={o.id} className="text-[0.98rem] leading-snug text-ink-soft"><strong>{letter(o.id)}.</strong> {q.why_not[o.id]}</li>
+                  <li key={o.id} className="text-[1rem] leading-snug text-ink-soft"><strong>{letter(o.id)}.</strong> {q.why_not[o.id]}</li>
                 ))}
               </ul>
             </details>
-            {sourceName && <p className="label mt-3 !text-[0.56rem] text-muted">Source: {sourceName}</p>}
+            {sourceName && <p className="label mt-3 !text-[0.75rem] text-muted">Source: {sourceName}</p>}
           </motion.div>
         )}
       </AnimatePresence>

@@ -20,19 +20,19 @@ export function MiniMatrix({ data, showDrafts, sources }: { data: MatrixData; sh
   return (
     <div>
       {data.drugs.length > 4 && (
-        <p className="label mb-2 !text-[0.6rem] text-muted md:hidden">Swipe sideways for all {data.drugs.length} drugs →</p>
+        <p className="label mb-2 !text-[0.6875rem] text-muted md:hidden">Swipe sideways for all {data.drugs.length} drugs →</p>
       )}
-      <div className="relative overflow-x-auto overscroll-x-contain border border-rule bg-cream-raised">
+      <div className="relative overflow-x-auto overscroll-x-contain rounded-[8px] border border-rule bg-cream-raised">
         <table className="border-separate border-spacing-0">
           <thead>
             <tr>
               <th scope="col" className="sticky left-0 z-20 min-w-32 border-b border-r border-rule bg-cream-raised p-2 text-left align-bottom">
-                <span className="label !text-[0.6rem] text-muted">Organism ↓ · Drug →</span>
+                <span className="label !text-[0.6875rem] text-muted">Organism ↓ · Drug →</span>
               </th>
               {data.drugs.map((d) => (
                 <th key={d.id} scope="col" className="h-48 w-11 min-w-11 max-w-11 border-b border-rule p-0 align-bottom">
                   <div className="mx-auto flex h-full w-11 items-end justify-center overflow-hidden pb-2">
-                    <span className="label rotate-180 !text-[0.66rem] !tracking-[0.06em] text-ink [writing-mode:vertical-rl]">{d.name}</span>
+                    <span className="label rotate-180 !text-[0.75rem] !tracking-[0.06em] text-ink [writing-mode:vertical-rl]">{d.name}</span>
                   </div>
                 </th>
               ))}
@@ -46,12 +46,12 @@ export function MiniMatrix({ data, showDrafts, sources }: { data: MatrixData; sh
                 header && (
                   <tr key={`g-${o.groupId}`}>
                     <th colSpan={data.drugs.length + 1} scope="colgroup" className="sticky left-0 border-b border-rule bg-paper px-2 py-1 text-left">
-                      <span className="label !text-[0.6rem] text-red">{header}</span>
+                      <span className="label !text-[0.6875rem] text-red">{header}</span>
                     </th>
                   </tr>
                 ),
                 <tr key={o.id}>
-                  <th scope="row" className="sticky left-0 z-10 border-b border-r border-rule bg-cream-raised px-2 py-1 text-left font-serif text-[0.95rem] font-normal italic whitespace-nowrap">
+                  <th scope="row" className="sticky left-0 z-10 border-b border-r border-rule bg-cream-raised px-2 py-1 text-left font-serif text-[1rem] font-normal italic whitespace-nowrap">
                     {o.short}
                   </th>
                   {data.drugs.map((d, ci) => {
@@ -94,13 +94,13 @@ export function MiniMatrix({ data, showDrafts, sources }: { data: MatrixData; sh
             </p>
             <p className="mt-1 font-display text-xl">
               {RATING_META[selView.shown].label}
-              {selView.draft && <span className="label ml-2 !text-[0.6rem] text-gold-ink">Draft · awaiting review</span>}
+              {selView.draft && <span className="label ml-2 !text-[0.6875rem] text-gold-ink">Draft · awaiting review</span>}
             </p>
             {selView.shown !== 'unreviewed' && <p className="mt-1 text-ink-soft">{selCell.reason}</p>}
             {selView.shown !== 'unreviewed' && selCell.india_note && (
-              <p className="mt-2 text-ink-soft"><span className="label mr-2 !text-[0.62rem] text-red">India</span>{selCell.india_note}</p>
+              <p className="mt-2 text-ink-soft"><span className="label mr-2 !text-[0.75rem] text-red">India</span>{selCell.india_note}</p>
             )}
-            <p className="label mt-2 !text-[0.6rem] text-muted">Source: {sources[selCell.source] ?? selCell.source}</p>
+            <p className="label mt-2 !text-[0.6875rem] text-muted">Source: {sources[selCell.source] ?? selCell.source}</p>
           </div>
         ) : (
           <p className="text-muted">Tap any cell to see the rating, the reason and its source.</p>

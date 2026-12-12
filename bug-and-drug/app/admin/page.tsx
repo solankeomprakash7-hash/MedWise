@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Dashboard } from '@/components/admin/Dashboard';
-import { Container, Kicker } from '@/components/ui';
+import { Container } from '@/components/ui';
 import { sampleReport } from '@/lib/adminSample';
 import { loadModules } from '@/lib/content';
 import { loadAdminReport } from '@/lib/server/adminData';
@@ -22,7 +22,6 @@ export default async function AdminPage() {
 
   return (
     <Container className="py-10 sm:py-14">
-      <Kicker>Admin</Kicker>
       <h1 className="mt-3 text-4xl sm:text-5xl">How Bug &amp; Drug is doing</h1>
       {demo && <p className="mt-4 border-l-[3px] border-gold bg-gold-wash/40 px-4 py-2">Sample numbers: no database is connected on this copy.</p>}
       {error ? (

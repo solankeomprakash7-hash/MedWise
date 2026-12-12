@@ -19,7 +19,7 @@ export function ReferenceTabs({ active }: { active: string }) {
             <Link
               href={t.href}
               aria-current={active === t.href ? 'page' : undefined}
-              className={cx('label -mb-px inline-flex min-h-11 items-center border-b-2 !text-[0.66rem]', active === t.href ? 'border-red text-ink' : 'border-transparent text-muted hover:text-ink')}
+              className={cx('label -mb-px inline-flex min-h-11 items-center border-b-2 !text-[0.75rem]', active === t.href ? 'border-red text-ink' : 'border-transparent text-muted hover:text-ink')}
             >
               {t.label}
             </Link>
@@ -38,7 +38,7 @@ const AWARE_TONE: Record<string, string> = {
 };
 export function AwareBadge({ group, note }: { group: string; note?: string }) {
   return (
-    <span title={note} className={cx('label inline-flex h-6 items-center gap-1 rounded-[2px] border px-2 !text-[0.62rem] whitespace-nowrap', AWARE_TONE[group])}>
+    <span title={note} className={cx('label inline-flex h-6 items-center gap-1 rounded-[4px] border px-2 !text-[0.75rem] whitespace-nowrap', AWARE_TONE[group])}>
       AWaRe {group}{note && <span aria-label="to be confirmed">*</span>}
     </span>
   );
@@ -46,16 +46,16 @@ export function AwareBadge({ group, note }: { group: string; note?: string }) {
 
 export function DraftBadge({ reviewed }: { reviewed: boolean }) {
   return reviewed ? (
-    <span className="label inline-flex h-6 items-center rounded-[2px] border border-green px-2 !text-[0.6rem] text-green">Reviewed by specialists</span>
+    <span className="label inline-flex h-6 items-center rounded-[4px] border border-green px-2 !text-[0.75rem] text-green">Reviewed by specialists</span>
   ) : (
-    <span className="label inline-flex h-6 items-center rounded-[2px] border border-dashed border-rule-strong px-2 !text-[0.6rem] text-muted">Draft · awaiting specialist review</span>
+    <span className="label inline-flex h-6 items-center rounded-[4px] border border-dashed border-rule-strong px-2 !text-[0.75rem] text-muted">Draft · awaiting specialist review</span>
   );
 }
 
 export function Section({ title, children, className, id }: { title: string; children: ReactNode; className?: string; id?: string }) {
   return (
-    <section id={id} className={cx('mt-10 scroll-mt-24', className)}>
-      <h2 className="label !text-[0.7rem] text-red">{title}</h2>
+    <section id={id} className={cx('reveal mt-10 scroll-mt-24', className)}>
+      <h2 className="label !text-[0.75rem] text-red">{title}</h2>
       <div className="mt-3">{children}</div>
     </section>
   );
@@ -66,7 +66,7 @@ export function Bullets({ items, empty = 'None of note.' }: { items: string[]; e
   return (
     <ul className="space-y-2">
       {items.map((t) => (
-        <li key={t} className="flex gap-3 text-[1.06rem] leading-snug">
+        <li key={t} className="flex gap-3 text-[1.0625rem] leading-snug">
           <span aria-hidden className="mt-[0.55em] size-1.5 shrink-0 bg-red" />
           <span>{t}</span>
         </li>
@@ -77,8 +77,8 @@ export function Bullets({ items, empty = 'None of note.' }: { items: string[]; e
 
 export function RatingChip({ href, rating, label, title }: { href: string; rating: DisplayRating; label: string; title?: string }) {
   return (
-    <Link href={href} title={title ?? RATING_META[rating].label} className="inline-flex min-h-9 items-center gap-1.5 border border-rule bg-cream-raised pr-2.5 text-[0.95rem] italic hover:border-ink">
-      <RatingSwatch rating={rating} className="!size-9 rounded-none" />
+    <Link href={href} title={title ?? RATING_META[rating].label} className="inline-flex min-h-9 items-center gap-1.5 overflow-hidden rounded-[8px] border border-rule bg-cream-raised pr-2.5 text-[1rem] italic hover:border-ink">
+      <RatingSwatch rating={rating} className="!size-9 !rounded-none" />
       <span className="truncate">{label}</span>
     </Link>
   );
@@ -86,7 +86,7 @@ export function RatingChip({ href, rating, label, title }: { href: string; ratin
 
 export function SourceList({ sources }: { sources: { id: string; full: string; url?: string }[] }) {
   return (
-    <ol className="space-y-1.5 text-[0.95rem] leading-snug text-muted">
+    <ol className="space-y-1.5 text-[1rem] leading-snug text-muted">
       {sources.map((s) => (
         <li key={s.id}>{s.url ? <a href={s.url} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-ink">{s.full}</a> : s.full}</li>
       ))}

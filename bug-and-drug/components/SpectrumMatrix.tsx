@@ -23,7 +23,7 @@ const Row = memo(function Row({ m, oi, drugs, showDrafts }: { m: CompactMatrix; 
   return (
     <tr data-o={oi}>
       <th scope="row" className="mx-org sticky left-0 z-10 border-b border-r border-rule bg-cream-raised p-0 text-left font-normal">
-        <button type="button" data-k={`o:${oi}`} className="block w-full truncate px-2 text-left font-serif text-[0.92rem] italic leading-[var(--cell)] max-md:text-[0.82rem] hover:text-red" title={o.name}>
+        <button type="button" data-k={`o:${oi}`} className="block w-full truncate px-2 text-left font-serif text-[0.9375rem] italic leading-[var(--cell)] max-md:text-[0.8125rem] hover:text-red" title={o.name}>
           {o.short}
         </button>
       </th>
@@ -145,7 +145,7 @@ export function SpectrumMatrix({ m, showDrafts, pearls = [] }: { m: CompactMatri
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search a drug or organism"
-            className="min-h-11 w-full border border-rule-strong bg-cream-raised pl-9 pr-9 font-mono text-[0.8rem] placeholder:text-muted focus:border-ink"
+            className="min-h-11 w-full rounded-[8px] border border-rule-strong bg-cream-raised pl-9 pr-9 font-mono text-[0.8125rem] placeholder:text-muted focus:border-ink"
           />
           {query && (
             <button type="button" onClick={() => setQuery('')} aria-label="Clear search" className="absolute right-1 top-1/2 flex size-9 -translate-y-1/2 items-center justify-center text-muted">
@@ -155,7 +155,7 @@ export function SpectrumMatrix({ m, showDrafts, pearls = [] }: { m: CompactMatri
         </label>
         <div className="flex flex-wrap items-center gap-2">
           <label className="sr-only" htmlFor="mx-class">Drug class</label>
-          <select id="mx-class" value={cls} onChange={(e) => setCls(e.target.value)} className="label min-h-11 border border-rule-strong bg-cream-raised px-3 !text-[0.65rem]">
+          <select id="mx-class" value={cls} onChange={(e) => setCls(e.target.value)} className="label min-h-11 rounded-[8px] border border-rule-strong bg-cream-raised px-3 !text-[0.75rem]">
             <option value="">All classes</option>
             {m.classes.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
           </select>
@@ -163,7 +163,7 @@ export function SpectrumMatrix({ m, showDrafts, pearls = [] }: { m: CompactMatri
             type="button"
             aria-pressed={accessOnly}
             onClick={() => setAccessOnly((v) => !v)}
-            className={cx('label min-h-11 border px-3 !text-[0.65rem] transition-colors', accessOnly ? 'border-green bg-green text-cream' : 'border-rule-strong text-ink-soft hover:border-ink')}
+            className={cx('label min-h-11 border px-3 !text-[0.75rem] transition-colors', accessOnly ? 'border-green bg-green text-cream' : 'border-rule-strong text-ink-soft hover:border-ink')}
           >
             AWaRe: Access only
           </button>
@@ -171,13 +171,13 @@ export function SpectrumMatrix({ m, showDrafts, pearls = [] }: { m: CompactMatri
             type="button"
             aria-pressed={compare}
             onClick={() => { setCompare((v) => !v); setSel(null); setNotice(''); }}
-            className={cx('label inline-flex min-h-11 items-center gap-2 border px-3 !text-[0.65rem] transition-colors', compare ? 'border-red bg-red text-cream-raised' : 'border-ink text-ink hover:border-red hover:text-red')}
+            className={cx('label inline-flex min-h-11 items-center gap-2 border px-3 !text-[0.75rem] transition-colors', compare ? 'border-red bg-red text-cream-raised' : 'border-ink text-ink hover:border-red hover:text-red')}
           >
             <GitCompareArrows className="size-4" aria-hidden /> Compare
           </button>
           <div className="flex items-center border border-rule-strong" role="group" aria-label="Zoom">
             <button type="button" aria-label="Zoom out" disabled={zoom === 0} onClick={() => setZoom((z) => z - 1)} className="flex size-11 items-center justify-center disabled:opacity-30"><Minus className="size-4" /></button>
-            <span className="label w-8 text-center !text-[0.6rem] text-muted">{['S', 'M', 'L'][zoom]}</span>
+            <span className="label w-8 text-center !text-[0.6875rem] text-muted">{['S', 'M', 'L'][zoom]}</span>
             <button type="button" aria-label="Zoom in" disabled={zoom === 2} onClick={() => setZoom((z) => z + 1)} className="flex size-11 items-center justify-center disabled:opacity-30"><Plus className="size-4" /></button>
           </div>
         </div>
@@ -187,7 +187,7 @@ export function SpectrumMatrix({ m, showDrafts, pearls = [] }: { m: CompactMatri
       <div className="-mx-5 mt-3 overflow-x-auto px-5 sm:mx-0 sm:px-0">
         <div className="flex gap-2 pb-1">
           {groupsShown.map((g) => (
-            <button key={g.id} type="button" onClick={() => jumpTo(g.id)} className="label min-h-9 shrink-0 rounded-full border border-rule-strong px-3 !text-[0.6rem] text-ink-soft hover:border-red hover:text-red">
+            <button key={g.id} type="button" onClick={() => jumpTo(g.id)} className="label min-h-9 shrink-0 rounded-full border border-rule-strong px-3 !text-[0.6875rem] text-ink-soft hover:border-red hover:text-red">
               {g.name}
             </button>
           ))}
@@ -195,13 +195,13 @@ export function SpectrumMatrix({ m, showDrafts, pearls = [] }: { m: CompactMatri
       </div>
 
       <div className="mt-4"><Legend compact /></div>
-      <p className="label mt-3 hidden items-center gap-2 !text-[0.6rem] text-muted max-md:portrait:flex">
+      <p className="label mt-3 hidden items-center gap-2 !text-[0.6875rem] text-muted max-md:portrait:flex">
         <RotateCw className="size-3.5" aria-hidden /> Turn your phone sideways to see more drugs at once
       </p>
 
       {vis.noMatch && <p className="mt-4 text-ink-soft">Nothing matches “{query}”.</p>}
       {compare && (
-        <p className="mt-3 border-l-2 border-red bg-red-wash/60 px-3 py-2 text-[0.98rem]">
+        <p className="mt-3 border-l-2 border-red bg-red-wash/60 px-3 py-2 text-[1rem]">
           <strong>Compare mode.</strong> Tap 2 or 3 drug names at the top of the grid. Rows that both drugs cover will pulse red.
         </p>
       )}
@@ -211,7 +211,7 @@ export function SpectrumMatrix({ m, showDrafts, pearls = [] }: { m: CompactMatri
         ref={scrollRef}
         onClick={onClick}
         data-zoom={zoom}
-        data-lenis-prevent className="mx relative mt-3 overflow-auto overscroll-contain border border-ink bg-cream-raised"
+        data-lenis-prevent className="mx relative mt-3 overflow-auto overscroll-contain rounded-[8px] border border-ink bg-cream-raised"
         style={{ '--cell': ZOOM[zoom], height: 'clamp(420px, calc(100dvh - 9rem), 920px)' } as CSSProperties}
       >
         <style>{css + cmpCss}</style>
@@ -219,12 +219,12 @@ export function SpectrumMatrix({ m, showDrafts, pearls = [] }: { m: CompactMatri
           <thead ref={theadRef}>
             <tr>
               <th rowSpan={2} scope="col" className="mx-org sticky left-0 top-0 z-30 border-b border-r border-ink bg-cream-raised p-2 text-left align-bottom">
-                <span className="label block !text-[0.55rem] leading-tight text-muted">Organism ↓<br />Drug →</span>
-                <span className="label mt-1 block !text-[0.55rem] text-ink">{vis.drugs.length} × {vis.orgs.length}</span>
+                <span className="label block !text-[0.6875rem] leading-tight text-muted">Organism ↓<br />Drug →</span>
+                <span className="label mt-1 block !text-[0.6875rem] text-ink">{vis.drugs.length} × {vis.orgs.length}</span>
               </th>
               {classSpans.map((s, i) => (
                 <th key={`${s.id}-${i}`} colSpan={s.n} scope="colgroup" className="sticky top-0 z-20 h-7 max-w-0 border-b border-l border-rule bg-paper px-1 text-left">
-                  <span className="label block truncate !text-[0.55rem] !tracking-[0.06em] text-red" title={s.name}>{s.name}</span>
+                  <span className="label block truncate !text-[0.6875rem] !tracking-[0.06em] text-red" title={s.name}>{s.name}</span>
                 </th>
               ))}
             </tr>
@@ -232,7 +232,7 @@ export function SpectrumMatrix({ m, showDrafts, pearls = [] }: { m: CompactMatri
               {vis.drugs.map((di) => (
                 <th key={di} data-dh={di} scope="col" className="sticky top-7 z-20 h-28 border-b md:h-36 border-ink bg-cream-raised p-0 align-bottom">
                   <button type="button" data-k={`d:${di}`} className="mx-auto flex h-full w-[var(--cell)] items-end justify-center pb-1.5 hover:text-red" title={m.drugs[di].name}>
-                    <span className="label max-h-[6.25rem] rotate-180 truncate !text-[0.6rem] md:max-h-[8.25rem] !tracking-[0.03em] [writing-mode:vertical-rl]">{m.drugs[di].name}</span>
+                    <span className="label max-h-[6.25rem] rotate-180 truncate !text-[0.6875rem] md:max-h-[8.25rem] !tracking-[0.03em] [writing-mode:vertical-rl]">{m.drugs[di].name}</span>
                   </button>
                 </th>
               ))}
@@ -247,7 +247,7 @@ export function SpectrumMatrix({ m, showDrafts, pearls = [] }: { m: CompactMatri
                 header && (
                   <tr key={`g-${g}`} data-group={g}>
                     <th scope="colgroup" className="mx-org sticky left-0 z-10 border-b border-rule bg-paper px-2 py-1 text-left">
-                      <span className="label block truncate !text-[0.55rem] text-red">{m.groups.find((x) => x.id === g)?.name}</span>
+                      <span className="label block truncate !text-[0.6875rem] text-red">{m.groups.find((x) => x.id === g)?.name}</span>
                     </th>
                     <td colSpan={vis.drugs.length} className="border-b border-rule bg-paper" />
                   </tr>
@@ -290,7 +290,7 @@ function CompareTray({ m, picked, cmp, notice, pearls, onlyPicked, setOnlyPicked
   const matched = findPearls(pearls, picked.map((di) => m.drugs[di].id));
   const orgChips = (list: number[]) => (
     <ul className="mt-1.5 flex flex-wrap gap-1">
-      {list.map((oi) => <li key={oi} className="border border-rule bg-cream px-1.5 text-[0.9rem] italic">{m.orgs[oi].short}</li>)}
+      {list.map((oi) => <li key={oi} className="border border-rule bg-cream px-1.5 text-[0.9375rem] italic">{m.orgs[oi].short}</li>)}
     </ul>
   );
   const question = picked.length >= 2 ? `What does ${names[1]} add?` : '';
@@ -305,20 +305,20 @@ function CompareTray({ m, picked, cmp, notice, pearls, onlyPicked, setOnlyPicked
     >
       <div className="mx-auto max-w-6xl px-4 py-3 sm:px-8">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="label mr-1 hidden !text-[0.6rem] text-red sm:inline">Redundancy Detector</span>
+          <span className="label mr-1 hidden !text-[0.6875rem] text-red sm:inline">Redundancy Detector</span>
           {picked.map((di, k) => (
-            <button key={di} type="button" onClick={() => remove(di)} className="label inline-flex min-h-9 max-w-[46vw] items-center gap-1.5 border border-ink bg-gold-wash pl-2 pr-1 !text-[0.6rem] sm:max-w-none" aria-label={`Remove ${m.drugs[di].name}`}>
+            <button key={di} type="button" onClick={() => remove(di)} className="label inline-flex min-h-9 max-w-[46vw] items-center gap-1.5 border border-ink bg-gold-wash pl-2 pr-1 !text-[0.6875rem] sm:max-w-none" aria-label={`Remove ${m.drugs[di].name}`}>
               <span className="text-muted">{k + 1}</span><span className="truncate">{m.drugs[di].name}</span><X className="size-3.5 shrink-0" aria-hidden />
             </button>
           ))}
-          {picked.length < 3 && <span className="label !text-[0.58rem] text-muted">{picked.length === 0 ? 'Tap drug names in the grid' : 'Add another drug'}</span>}
+          {picked.length < 3 && <span className="label !text-[0.6875rem] text-muted">{picked.length === 0 ? 'Tap drug names in the grid' : 'Add another drug'}</span>}
           <span className="ml-auto flex items-center gap-1">
             {picked.length > 0 && (
-              <button type="button" onClick={() => setOnlyPicked(!onlyPicked)} aria-pressed={onlyPicked} className={cx('label min-h-9 border px-2 !text-[0.58rem]', onlyPicked ? 'border-ink bg-ink text-cream' : 'border-rule-strong text-ink-soft')}>
+              <button type="button" onClick={() => setOnlyPicked(!onlyPicked)} aria-pressed={onlyPicked} className={cx('label min-h-9 border px-2 !text-[0.6875rem]', onlyPicked ? 'border-ink bg-ink text-cream' : 'border-rule-strong text-ink-soft')}>
                 Only these
               </button>
             )}
-            {picked.length > 0 && <button type="button" onClick={clear} className="label min-h-9 px-2 !text-[0.58rem] text-muted hover:text-ink">Clear</button>}
+            {picked.length > 0 && <button type="button" onClick={clear} className="label min-h-9 px-2 !text-[0.6875rem] text-muted hover:text-ink">Clear</button>}
             {cmp && (
               <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={open ? 'Hide details' : 'Show details'} className="flex size-9 items-center justify-center text-ink">
                 <ChevronDown className={cx('size-5 transition-transform', !open && 'rotate-180')} />
@@ -327,7 +327,7 @@ function CompareTray({ m, picked, cmp, notice, pearls, onlyPicked, setOnlyPicked
             <button type="button" onClick={close} aria-label="Leave compare mode" className="flex size-9 items-center justify-center text-muted hover:text-ink"><X className="size-5" /></button>
           </span>
         </div>
-        {notice && <p className="mt-1 text-[0.92rem] text-red">{notice}</p>}
+        {notice && <p className="mt-1 text-[0.9375rem] text-red">{notice}</p>}
 
         {cmp && (
           <>
@@ -348,10 +348,10 @@ function CompareTray({ m, picked, cmp, notice, pearls, onlyPicked, setOnlyPicked
                       {cmp.adds.map((a) => (
                         <div key={a.di}>
                           {a.orgs.length === 0 ? (
-                            <p className="text-[1.02rem] leading-snug"><strong className="text-red">{m.drugs[a.di].name} adds nothing</strong> that {picked.slice(0, picked.indexOf(a.di)).map((di) => m.drugs[di].name).join(' and ')} {picked.indexOf(a.di) > 1 ? 'do' : 'does'} not already cover.</p>
+                            <p className="text-[1.0625rem] leading-snug"><strong className="text-red">{m.drugs[a.di].name} adds nothing</strong> that {picked.slice(0, picked.indexOf(a.di)).map((di) => m.drugs[di].name).join(' and ')} {picked.indexOf(a.di) > 1 ? 'do' : 'does'} not already cover.</p>
                           ) : (
                             <>
-                              <p className="text-[1.02rem] leading-snug"><strong>{m.drugs[a.di].name} adds</strong> {a.orgs.length} organism{a.orgs.length === 1 ? '' : 's'}:</p>
+                              <p className="text-[1.0625rem] leading-snug"><strong>{m.drugs[a.di].name} adds</strong> {a.orgs.length} organism{a.orgs.length === 1 ? '' : 's'}:</p>
                               {orgChips(a.orgs)}
                             </>
                           )}
@@ -359,7 +359,7 @@ function CompareTray({ m, picked, cmp, notice, pearls, onlyPicked, setOnlyPicked
                       ))}
                       {cmp.overlap.length > 0 && (
                         <div>
-                          <p className="label !text-[0.58rem] text-red">Covered twice</p>
+                          <p className="label !text-[0.6875rem] text-red">Covered twice</p>
                           {orgChips(cmp.overlap)}
                         </div>
                       )}
@@ -367,15 +367,15 @@ function CompareTray({ m, picked, cmp, notice, pearls, onlyPicked, setOnlyPicked
                     <div className="space-y-3">
                       {matched.map((pl) => (
                         <div key={pl.id} className="border border-rule bg-cream p-3">
-                          <p className={cx('label !text-[0.58rem]', VERDICT_TONE[pl.verdict][1])}>{VERDICT_TONE[pl.verdict][0]} · {pl.title}</p>
-                          <p className="mt-1 text-[0.98rem] leading-snug">{pl.note}</p>
+                          <p className={cx('label !text-[0.6875rem]', VERDICT_TONE[pl.verdict][1])}>{VERDICT_TONE[pl.verdict][0]} · {pl.title}</p>
+                          <p className="mt-1 text-[1rem] leading-snug">{pl.note}</p>
                         </div>
                       ))}
-                      <p className="text-[0.88rem] leading-snug text-muted">
+                      <p className="text-[0.875rem] leading-snug text-muted">
                         Coverage counts only Preferred and Active ratings. Overlap is not always wrong: synergy (for example, ampicillin with gentamicin for enterococcal endocarditis) is deliberate.
                       </p>
                       <p className="flex flex-wrap gap-x-4">
-                        {picked.map((di) => <Link key={di} href={`/reference/drugs/${m.drugs[di].id}`} className="label inline-flex min-h-9 items-center !text-[0.58rem] text-red hover:underline">{m.drugs[di].name} page →</Link>)}
+                        {picked.map((di) => <Link key={di} href={`/reference/drugs/${m.drugs[di].id}`} className="label inline-flex min-h-9 items-center !text-[0.6875rem] text-red hover:underline">{m.drugs[di].name} page →</Link>)}
                       </p>
                     </div>
                   </div>
@@ -391,7 +391,7 @@ function CompareTray({ m, picked, cmp, notice, pearls, onlyPicked, setOnlyPicked
 
 /* ---------- Detail panel: bottom sheet on phones, side panel on large screens ---------- */
 const AWARE_TONE: Record<string, string> = { Access: 'border-green text-green', Watch: 'border-gold text-gold-ink', Reserve: 'border-red text-red', 'Not classified': 'border-rule-strong text-muted' };
-const Aware = ({ g }: { g: string }) => <span className={cx('label inline-flex h-6 items-center border px-2 !text-[0.6rem]', AWARE_TONE[g])}>AWaRe {g}</span>;
+const Aware = ({ g }: { g: string }) => <span className={cx('label inline-flex h-6 items-center border px-2 !text-[0.6875rem]', AWARE_TONE[g])}>AWaRe {g}</span>;
 
 function DetailPanel({ m, sel, setSel, showDrafts }: { m: CompactMatrix; sel: Sel; setSel: (s: Sel) => void; showDrafts: boolean }) {
   const reduce = useReducedMotion();
@@ -423,7 +423,7 @@ function DetailPanel({ m, sel, setSel, showDrafts }: { m: CompactMatrix; sel: Se
 
 function panelBody(m: CompactMatrix, sel: NonNullable<Sel>, setSel: (s: Sel) => void, showDrafts: boolean, breadth: number[]) {
   const link = (label: string, s: Sel) => (
-    <button type="button" onClick={() => setSel(s)} className="label min-h-9 border border-rule-strong px-3 !text-[0.6rem] text-ink hover:border-ink">{label}</button>
+    <button type="button" onClick={() => setSel(s)} className="label min-h-9 border border-rule-strong px-3 !text-[0.6875rem] text-ink hover:border-ink">{label}</button>
   );
 
   if (sel.kind === 'cell') {
@@ -434,28 +434,28 @@ function panelBody(m: CompactMatrix, sel: NonNullable<Sel>, setSel: (s: Sel) => 
     const src = m.sources[m.source[i]];
     return (
       <div>
-        <p className="label !text-[0.6rem] text-muted">{d.name} × <span className="normal-case italic">{o.short}</span></p>
+        <p className="label !text-[0.6875rem] text-muted">{d.name} × <span className="normal-case italic">{o.short}</span></p>
         <div className="mt-2 flex items-center gap-3">
           <RatingSwatch rating={shown} className="!size-8 text-base" />
           <div>
             <p className="font-display text-2xl leading-tight">{RATING_META[shown].label}</p>
-            <p className="label !text-[0.58rem] text-muted">{reviewed ? 'Reviewed by specialists' : showDrafts ? 'Draft · awaiting specialist review' : 'Awaiting specialist review'}</p>
+            <p className="label !text-[0.6875rem] text-muted">{reviewed ? 'Reviewed by specialists' : showDrafts ? 'Draft · awaiting specialist review' : 'Awaiting specialist review'}</p>
           </div>
         </div>
-        {shown !== 'unreviewed' && <p className="mt-3 text-[1.05rem] leading-snug text-ink">{m.reasons[m.reason[i]]}</p>}
+        {shown !== 'unreviewed' && <p className="mt-3 text-[1.0625rem] leading-snug text-ink">{m.reasons[m.reason[i]]}</p>}
         {shown !== 'unreviewed' && m.india[i] && (
-          <p className="mt-3 border-l-2 border-gold pl-3 text-[1rem] leading-snug"><span className="label mr-1 !text-[0.58rem] text-gold-ink">India</span>{m.india[i]}</p>
+          <p className="mt-3 border-l-2 border-gold pl-3 text-[1rem] leading-snug"><span className="label mr-1 !text-[0.6875rem] text-gold-ink">India</span>{m.india[i]}</p>
         )}
         {!m.india[i] && o.india && (
-          <p className="mt-3 border-l-2 border-gold pl-3 text-[0.98rem] leading-snug text-ink-soft"><span className="label mr-1 !text-[0.58rem] text-gold-ink">India context</span>{o.india}</p>
+          <p className="mt-3 border-l-2 border-gold pl-3 text-[1rem] leading-snug text-ink-soft"><span className="label mr-1 !text-[0.6875rem] text-gold-ink">India context</span>{o.india}</p>
         )}
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <Aware g={d.aware} />
-          <span className="label !text-[0.58rem] text-muted">{m.classes.find((c) => c.id === d.cls)?.name}</span>
+          <span className="label !text-[0.6875rem] text-muted">{m.classes.find((c) => c.id === d.cls)?.name}</span>
         </div>
         {src && (
-          <p className="mt-3 text-[0.9rem] leading-snug text-muted">
-            <span className="label mr-1 !text-[0.58rem] text-ink">Source</span>
+          <p className="mt-3 text-[0.9375rem] leading-snug text-muted">
+            <span className="label mr-1 !text-[0.6875rem] text-ink">Source</span>
             {src.url ? <a href={src.url} target="_blank" rel="noreferrer" className="underline underline-offset-2">{src.full}</a> : src.full}
           </p>
         )}
@@ -474,8 +474,8 @@ function panelBody(m: CompactMatrix, sel: NonNullable<Sel>, setSel: (s: Sel) => 
       <ul className="mt-2 flex flex-wrap gap-1.5">
         {list.map(({ oi, shown }) => (
           <li key={oi}>
-            <button type="button" onClick={() => setSel({ kind: 'cell', di: sel.di, oi })} className="inline-flex min-h-8 items-center gap-1.5 border border-rule px-2 text-[0.92rem] italic hover:border-ink">
-              <RatingSwatch rating={shown} className="!size-4 !text-[0.55rem]" />{m.orgs[oi].short}
+            <button type="button" onClick={() => setSel({ kind: 'cell', di: sel.di, oi })} className="inline-flex min-h-8 items-center gap-1.5 border border-rule px-2 text-[0.9375rem] italic hover:border-ink">
+              <RatingSwatch rating={shown} className="!size-4 !text-[0.6875rem]" />{m.orgs[oi].short}
             </button>
           </li>
         ))}
@@ -483,14 +483,14 @@ function panelBody(m: CompactMatrix, sel: NonNullable<Sel>, setSel: (s: Sel) => 
     );
     return (
       <div>
-        <p className="label !text-[0.6rem] text-muted">{m.classes.find((c) => c.id === d.cls)?.name}</p>
+        <p className="label !text-[0.6875rem] text-muted">{m.classes.find((c) => c.id === d.cls)?.name}</p>
         <p className="mt-1 font-display text-2xl leading-tight">{d.name}</p>
-        <div className="mt-2 flex flex-wrap items-center gap-2"><Aware g={d.aware} /><span className="label !text-[0.58rem] text-muted">Reliably covers {breadth[sel.di]} of {m.orgs.length}</span></div>
+        <div className="mt-2 flex flex-wrap items-center gap-2"><Aware g={d.aware} /><span className="label !text-[0.6875rem] text-muted">Reliably covers {breadth[sel.di]} of {m.orgs.length}</span></div>
         {cov.preferred.length + cov.active.length === 0 && cov.conditional.length === 0 && <p className="mt-3 text-ink-soft">{showDrafts ? 'No reliable cover among these organisms.' : 'Ratings for this drug are awaiting review.'}</p>}
-        {cov.preferred.length > 0 && <><p className="label mt-4 !text-[0.6rem] text-ink">First-line choice for</p>{chips(cov.preferred)}</>}
-        {cov.active.length > 0 && <><p className="label mt-4 !text-[0.6rem] text-ink">Also reliably covers</p>{chips(cov.active)}</>}
-        {cov.conditional.length > 0 && <><p className="label mt-4 !text-[0.6rem] text-ink">Only in urine, in combination, or depending on susceptibility</p>{chips(cov.conditional)}</>}
-        <Link href={`/reference/drugs/${d.id}`} className="label mt-5 inline-flex min-h-11 items-center bg-ink px-4 !text-[0.62rem] text-cream hover:bg-red">Open the {d.name} page →</Link>
+        {cov.preferred.length > 0 && <><p className="label mt-4 !text-[0.6875rem] text-ink">First-line choice for</p>{chips(cov.preferred)}</>}
+        {cov.active.length > 0 && <><p className="label mt-4 !text-[0.6875rem] text-ink">Also reliably covers</p>{chips(cov.active)}</>}
+        {cov.conditional.length > 0 && <><p className="label mt-4 !text-[0.6875rem] text-ink">Only in urine, in combination, or depending on susceptibility</p>{chips(cov.conditional)}</>}
+        <Link href={`/reference/drugs/${d.id}`} className="label mt-5 inline-flex min-h-11 items-center bg-ink px-4 !text-[0.75rem] text-cream hover:bg-red">Open the {d.name} page →</Link>
       </div>
     );
   }
@@ -499,23 +499,23 @@ function panelBody(m: CompactMatrix, sel: NonNullable<Sel>, setSel: (s: Sel) => 
   const list = drugsForOrganism(m, sel.oi, showDrafts);
   return (
     <div>
-      <p className="label !text-[0.6rem] text-muted">{m.groups.find((g) => g.id === o.group)?.name}</p>
+      <p className="label !text-[0.6875rem] text-muted">{m.groups.find((g) => g.id === o.group)?.name}</p>
       <p className="mt-1 font-display text-2xl italic leading-tight">{o.name}</p>
-      {o.india && <p className="mt-2 border-l-2 border-gold pl-3 text-[0.98rem] leading-snug text-ink-soft"><span className="label mr-1 !text-[0.58rem] text-gold-ink">India</span>{o.india}</p>}
-      <p className="label mt-4 !text-[0.6rem] text-ink">Drugs that cover it · Access first, then narrowest</p>
+      {o.india && <p className="mt-2 border-l-2 border-gold pl-3 text-[1rem] leading-snug text-ink-soft"><span className="label mr-1 !text-[0.6875rem] text-gold-ink">India</span>{o.india}</p>}
+      <p className="label mt-4 !text-[0.6875rem] text-ink">Drugs that cover it · Access first, then narrowest</p>
       {list.length === 0 && <p className="mt-2 text-ink-soft">{showDrafts ? 'No drug in the matrix reliably covers it.' : 'Ratings are awaiting review.'}</p>}
       <ul className="mt-2 divide-y divide-rule border-y border-rule">
         {list.map((x) => (
           <li key={x.di}>
             <button type="button" onClick={() => setSel({ kind: 'cell', di: x.di, oi: sel.oi })} className="flex min-h-11 w-full items-center gap-3 text-left hover:bg-paper/60">
-              <RatingSwatch rating={x.shown} className="!size-5 !text-[0.6rem]" />
+              <RatingSwatch rating={x.shown} className="!size-5 !text-[0.6875rem]" />
               <span className="flex-1 text-[1rem]">{x.drug.name}</span>
-              <span className="label !text-[0.55rem] text-muted">{RATING_META[x.shown].label} · covers {x.breadth}</span>
+              <span className="label !text-[0.6875rem] text-muted">{RATING_META[x.shown].label} · covers {x.breadth}</span>
             </button>
           </li>
         ))}
       </ul>
-      <Link href={`/reference/organisms/${o.id}`} className="label mt-5 inline-flex min-h-11 items-center bg-ink px-4 !text-[0.62rem] text-cream hover:bg-red">Open the {o.short} page →</Link>
+      <Link href={`/reference/organisms/${o.id}`} className="label mt-5 inline-flex min-h-11 items-center bg-ink px-4 !text-[0.75rem] text-cream hover:bg-red">Open the {o.short} page →</Link>
     </div>
   );
 }

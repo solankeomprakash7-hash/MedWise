@@ -46,8 +46,8 @@ export function BuildRegimen({ matrix, syndromes, sources }: { matrix: CompactMa
   return (
     <div className="mt-8">
       <label className="block max-w-xl">
-        <span className="label !text-[0.6rem] text-muted">Syndrome</span>
-        <select value={sid} onChange={(e) => pickSyndrome(e.target.value)} className="mt-1 block min-h-12 w-full border border-ink bg-cream-raised px-3 text-[1.05rem]">
+        <span className="label !text-[0.75rem] text-muted">Syndrome</span>
+        <select value={sid} onChange={(e) => pickSyndrome(e.target.value)} className="mt-1 block min-h-12 w-full border border-ink bg-cream-raised px-3 text-[1.0625rem]">
           {syndromes.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
         </select>
       </label>
@@ -63,7 +63,7 @@ export function BuildRegimen({ matrix, syndromes, sources }: { matrix: CompactMa
             className={cx('min-h-24 border-2 border-dashed p-4 transition-colors', over ? 'border-red bg-red-wash/40' : 'border-ink bg-cream-raised')}
             aria-label="Your regimen"
           >
-            <p className="label !text-[0.6rem] text-red">Your regimen · up to {MAX} drugs</p>
+            <p className="label !text-[0.75rem] text-red">Your regimen · up to {MAX} drugs</p>
             {!picked.length && <p className="mt-2 text-ink-soft">Drag drugs here, or tap <Plus className="inline size-4" aria-label="add" /> in the list.</p>}
             <ul className="mt-2 flex flex-wrap gap-2">
               <AnimatePresence>
@@ -84,7 +84,7 @@ export function BuildRegimen({ matrix, syndromes, sources }: { matrix: CompactMa
 
           {verdict && (
             <motion.p key={verdict.text} initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} role="status"
-              className={cx('mt-4 border-l-[3px] px-4 py-2.5 text-[1.05rem]', verdict.tone === 'red' ? 'border-red bg-red-wash/50' : verdict.tone === 'gold' ? 'border-gold bg-gold-wash/50' : 'border-green bg-green/5')}>
+              className={cx('mt-4 border-l-[3px] px-4 py-2.5 text-[1.0625rem]', verdict.tone === 'red' ? 'border-red bg-red-wash/50' : verdict.tone === 'gold' ? 'border-gold bg-gold-wash/50' : 'border-green bg-green/5')}>
               {verdict.text}
             </motion.p>
           )}
@@ -97,9 +97,9 @@ export function BuildRegimen({ matrix, syndromes, sources }: { matrix: CompactMa
             <table className="w-full border-collapse text-left">
               <thead>
                 <tr className="border-b-2 border-ink">
-                  <th className="label py-2 pr-3 !text-[0.58rem] font-medium">Organism</th>
-                  {picked.map((di) => <th key={di} className="label px-1 py-2 text-center !text-[0.56rem] font-medium" title={matrix.drugs[di].name}><span className="block max-w-16 truncate">{matrix.drugs[di].name}</span></th>)}
-                  <th className="label py-2 pl-2 text-right !text-[0.58rem] font-medium">Status</th>
+                  <th className="label py-2 pr-3 !text-[0.75rem] font-medium">Organism</th>
+                  {picked.map((di) => <th key={di} className="label px-1 py-2 text-center !text-[0.75rem] font-medium" title={matrix.drugs[di].name}><span className="block max-w-16 truncate">{matrix.drugs[di].name}</span></th>)}
+                  <th className="label py-2 pl-2 text-right !text-[0.75rem] font-medium">Status</th>
                 </tr>
               </thead>
               <tbody>
@@ -111,7 +111,7 @@ export function BuildRegimen({ matrix, syndromes, sources }: { matrix: CompactMa
                     <tr key={r.oi} className="border-b border-rule">
                       <td className="py-2 pr-3">
                         <Link href={`/reference/organisms/${o.id}`} className="text-[1rem] hover:text-red">{o.short}</Link>
-                        <span className={cx('label ml-2 !text-[0.52rem]', r.need === 'must' ? 'text-red' : 'text-muted')}>{r.need === 'must' ? 'Must' : 'Consider'}</span>
+                        <span className={cx('label ml-2 !text-[0.75rem]', r.need === 'must' ? 'text-red' : 'text-muted')}>{r.need === 'must' ? 'Must' : 'Consider'}</span>
                       </td>
                       {picked.map((di) => {
                         const rating = shownAt(matrix, cellIndex(matrix, di, r.oi), true);
@@ -123,10 +123,10 @@ export function BuildRegimen({ matrix, syndromes, sources }: { matrix: CompactMa
                         );
                       })}
                       <td className="py-2 pl-2 text-right">
-                        {!picked.length ? <span className="label !text-[0.52rem] text-muted">–</span>
-                          : gap ? <span className={cx('label !text-[0.54rem]', r.need === 'must' ? 'text-red' : 'text-gold-ink')}>{r.partial.length ? 'Partial' : 'Gap'}</span>
-                          : overlap ? <span className="label whitespace-nowrap !text-[0.54rem] text-red">Overlap ×{r.by.length}</span>
-                          : <span className="label !text-[0.54rem] text-green">Covered</span>}
+                        {!picked.length ? <span className="label !text-[0.75rem] text-muted">–</span>
+                          : gap ? <span className={cx('label !text-[0.75rem]', r.need === 'must' ? 'text-red' : 'text-gold-ink')}>{r.partial.length ? 'Partial' : 'Gap'}</span>
+                          : overlap ? <span className="label whitespace-nowrap !text-[0.75rem] text-red">Overlap ×{r.by.length}</span>
+                          : <span className="label !text-[0.75rem] text-green">Covered</span>}
                       </td>
                     </tr>
                   );
@@ -150,10 +150,10 @@ export function BuildRegimen({ matrix, syndromes, sources }: { matrix: CompactMa
           <div className="mt-6">
             {!showExample ? <Button variant="secondary" onClick={() => setShowExample(true)}>Show an example regimen</Button> : (
               <motion.div initial={reduce ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="border-l-[3px] border-gold bg-gold-wash/40 px-4 py-3">
-                <p className="label !text-[0.6rem] text-gold-ink">One reasonable starting point</p>
+                <p className="label !text-[0.75rem] text-gold-ink">One reasonable starting point</p>
                 <p className="mt-1 font-display text-xl">{sy.example.map((id) => matrix.drugs[drugIdx.get(id)!].name).join(' + ')}</p>
                 <p className="mt-1 text-[1rem] leading-snug">{sy.note}</p>
-                <p className="label mt-2 !text-[0.54rem] text-muted">Source: {sources[sy.source] ?? sy.source} · Your local antibiogram comes first</p>
+                <p className="label mt-2 !text-[0.75rem] text-muted">Source: {sources[sy.source] ?? sy.source} · Your local antibiogram comes first</p>
                 <Button className="mt-3" onClick={() => setPicked(sy.example.map((id) => drugIdx.get(id)!))}>Load it</Button>
               </motion.div>
             )}
@@ -162,7 +162,7 @@ export function BuildRegimen({ matrix, syndromes, sources }: { matrix: CompactMa
 
         {/* The drug shelf */}
         <aside className="order-2 lg:sticky lg:top-20 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
-          <p className="label !text-[0.6rem] text-muted">Drugs</p>
+          <p className="label !text-[0.75rem] text-muted">Drugs</p>
           <div className="mt-2 flex items-center gap-2 border border-rule-strong bg-cream-raised px-3">
             <Search className="size-4 text-muted" aria-hidden />
             <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search drugs" aria-label="Search drugs" className="min-h-11 flex-1 bg-transparent outline-none" />
@@ -179,7 +179,7 @@ export function BuildRegimen({ matrix, syndromes, sources }: { matrix: CompactMa
                   className={cx('flex items-center justify-between gap-2 border-b border-rule py-1 pl-2 last:border-b-0', on ? 'opacity-45' : 'cursor-grab')}>
                   <span className="text-[1rem]">{d.name}</span>
                   <span className="flex items-center gap-1">
-                    <span className={cx('label !text-[0.5rem]', d.aware === 'Access' ? 'text-green' : d.aware === 'Reserve' ? 'text-red' : 'text-gold-ink')}>{d.aware}</span>
+                    <span className={cx('label !text-[0.75rem]', d.aware === 'Access' ? 'text-green' : d.aware === 'Reserve' ? 'text-red' : 'text-gold-ink')}>{d.aware}</span>
                     <button type="button" disabled={on || picked.length >= MAX} onClick={() => add(di)} aria-label={`Add ${d.name}`} className="flex size-11 items-center justify-center hover:text-red disabled:opacity-30"><Plus className="size-4" aria-hidden /></button>
                   </span>
                 </li>

@@ -87,7 +87,7 @@ export default function Landing() {
     { feature: 'Progress on every device', free: true, paid: true },
   ];
   const cell = (v: string | boolean) =>
-    v === true ? <Check aria-label="Included" className="mx-auto size-5 text-green" /> : v === false ? <Minus aria-label="Not included" className="mx-auto size-5 text-rule-strong" /> : <span className="text-[0.95rem]">{v}</span>;
+    v === true ? <Check aria-label="Included" className="mx-auto size-5 text-green" /> : v === false ? <Minus aria-label="Not included" className="mx-auto size-5 text-rule-strong" /> : <span className="text-[1rem]">{v}</span>;
 
   return (
     <>
@@ -108,24 +108,24 @@ export default function Landing() {
               textAlign="left"
               className="!text-[2.55rem] font-bold leading-[0.98] tracking-[-0.03em] text-bench-ink [font-stretch:82%] sm:!text-[4.2rem] lg:!text-[5.1rem]"
             />
-            <p className="mt-4 max-w-xl text-[1.02rem] leading-relaxed text-bench-muted sm:mt-5 sm:text-xl">
+            <p className="mt-4 max-w-xl text-[1.0625rem] leading-relaxed text-bench-muted sm:mt-5 sm:text-xl">
               {drugs.length} antibiotics against {orgs.length} organisms, {coverage.length.toLocaleString('en-IN')} ratings checked by specialists, with India’s resistance built in.<span className="hidden sm:inline"> Then lessons and cases that turn it into prescribing.</span>
             </p>
-            <div className="mt-5 flex flex-wrap gap-2.5 sm:mt-7 sm:gap-3">
-              <ButtonLink href="/reference" size="lg" data-primary className="max-sm:!px-4 max-sm:!text-[0.95rem]">Open the matrix</ButtonLink>
-              <ButtonLink href="/learn" size="lg" variant="bench" className="max-sm:!px-4 max-sm:!text-[0.95rem]">Free lessons</ButtonLink>
+            <div data-tour="matrix" className="mt-5 flex flex-wrap gap-2.5 sm:mt-7 sm:gap-3">
+              <ButtonLink href="/reference" size="lg" data-primary className="max-sm:!px-4 max-sm:!text-[1rem]">Open the matrix</ButtonLink>
+              <ButtonLink href="/learn" size="lg" variant="bench" className="max-sm:!px-4 max-sm:!text-[1rem]">Free lessons</ButtonLink>
             </div>
-            <p className="mt-4 hidden text-[0.9rem] text-bench-muted sm:block">No sign-in needed.</p>
+            <p className="mt-4 hidden text-[0.9375rem] text-bench-muted sm:block">No sign-in needed.</p>
           </div>
-          <AgarPlate data={plate} defaultOrg="esbl-e-coli" demo={['ceftriaxone', 'meropenem']} />
+          <div data-tour="plate" className="min-w-0"><AgarPlate data={plate} defaultOrg="esbl-e-coli" demo={['ceftriaxone', 'meropenem']} /></div>
         </Container>
       </section>
 
       {/* New here: three ways in, the guide, the author */}
-      <section aria-labelledby="start-here" className="border-b border-rule bg-paper/60 py-12 sm:py-16">
+      <section aria-labelledby="start-here" className="reveal border-b border-rule bg-paper/60 py-12 sm:py-16">
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
-            <h2 id="start-here" className="text-[1.9rem] leading-[1.05] sm:text-[2.6rem]">New here? Start with one of these.</h2>
+            <h2 id="start-here" className="text-[1.9rem] leading-[1.05] sm:text-[2.6rem]">New here? Start with one of these</h2>
             <Link href="/guide" className="inline-flex min-h-11 items-center font-semibold text-marker underline underline-offset-4">How to use Bug &amp; Drug →</Link>
           </div>
           <ol className="mt-7 grid gap-3 sm:grid-cols-3 sm:gap-4">
@@ -135,10 +135,10 @@ export default function Landing() {
               ['3', 'Answer today’s question', 'One question a day. Keep the streak going.', '/practice/daily-challenge', 'Play the challenge'],
             ].map(([n, t, d, href, cta]) => (
               <li key={n}>
-                <Link href={href} className="group flex h-full gap-4 rounded-[6px] border border-rule-strong bg-cream-raised p-5 transition-colors hover:border-ink">
-                  <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-agar font-mono text-[0.9rem] font-semibold">{n}</span>
+                <Link href={href} className="lift group flex h-full gap-4 rounded-[12px] border border-rule-strong bg-cream-raised p-5 transition-colors hover:border-ink">
+                  <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-agar font-mono text-[0.9375rem] font-semibold">{n}</span>
                   <span className="flex flex-col">
-                    <span className="text-[1.15rem] font-semibold leading-snug">{t}</span>
+                    <span className="text-[1.125rem] font-semibold leading-snug">{t}</span>
                     <span className="mt-1 text-ink-soft">{d}</span>
                     <span className="mt-auto pt-3 font-semibold text-marker">{cta} <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">→</span></span>
                   </span>
@@ -161,21 +161,21 @@ export default function Landing() {
         <Container>
           <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
             <div>
-              <h2 className="text-[2.1rem] leading-[1.04] sm:text-5xl">A full bench, not a cheat sheet.</h2>
+              <h2 className="text-[2.1rem] leading-[1.04] sm:text-5xl">A full bench, not a cheat sheet</h2>
               <p className="mt-5 max-w-md text-lg text-ink-soft">
                 Each rating carries a one-line reason, an India note where it matters, the WHO AWaRe group and its source: ICMR, WHO, Harrison’s, Sanford, IDSA.
               </p>
             </div>
             {/* Laid out as a lab report: header, ruled result fields, a sign-off */}
-            <div className="rounded-[6px] border border-rule-strong bg-cream-raised px-5 pb-5 pt-4 shadow-[0_1px_0_rgb(0_0_0/0.04)] sm:px-7">
+            <div className="rounded-[12px] border border-rule-strong bg-cream-raised px-5 pb-5 pt-4 shadow-[0_1px_0_rgb(0_0_0/0.04)] sm:px-7">
               <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b-2 border-ink pb-3">
                 <p className="text-lg font-bold [font-stretch:88%]">Bench report</p>
-                <p className="font-mono text-[0.68rem] text-muted">Specimen: MedWise Bug &amp; Drug · counted from the content files</p>
+                <p className="font-mono text-[0.75rem] text-muted">Specimen: MedWise Bug &amp; Drug · counted from the content files</p>
               </div>
               <div className="grid grid-cols-[1fr_auto] border-b border-ink py-2 sm:grid-cols-[10rem_6rem_1fr]">
-                <span className="text-[0.8rem] font-semibold text-muted">Item</span>
-                <span className="text-right text-[0.8rem] font-semibold text-muted sm:text-left">Result</span>
-                <span className="hidden text-[0.8rem] font-semibold text-muted sm:block">Comment</span>
+                <span className="text-[0.8125rem] font-semibold text-muted">Item</span>
+                <span className="text-right text-[0.8125rem] font-semibold text-muted sm:text-left">Result</span>
+                <span className="hidden text-[0.8125rem] font-semibold text-muted sm:block">Comment</span>
               </div>
               {report.map((r) => (
                 <div key={r.test} className="grid grid-cols-[1fr_auto] gap-x-4 border-b border-dashed border-rule-strong py-3.5 sm:grid-cols-[10rem_6rem_1fr]">
@@ -184,12 +184,12 @@ export default function Landing() {
                     <span className="sr-only">{r.value.toLocaleString('en-IN')}</span>
                     <span aria-hidden><CountUp to={r.value} separator="," duration={1.6} trigger="view" /></span>
                   </span>
-                  <span className="col-span-2 mt-1 text-[0.95rem] text-ink-soft sm:col-span-1 sm:mt-0">{r.note}</span>
+                  <span className="col-span-2 mt-1 text-[1rem] text-ink-soft sm:col-span-1 sm:mt-0">{r.note}</span>
                 </div>
               ))}
               <div className="mt-4 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-                <p className="text-[0.9rem] text-ink-soft">Ratings reviewed by: consultant microbiologist · infectious disease specialist</p>
-                <p className="hand -rotate-2 text-[1.35rem] leading-none text-marker">{reviewed === coverage.length ? 'all checked' : `${reviewed.toLocaleString('en-IN')} checked`}</p>
+                <p className="text-[0.9375rem] text-ink-soft">Ratings reviewed by: consultant microbiologist · infectious disease specialist</p>
+                <p className="hand -rotate-2 text-[1.375rem] leading-none text-marker">{reviewed === coverage.length ? 'all checked' : `${reviewed.toLocaleString('en-IN')} checked`}</p>
               </div>
             </div>
           </div>
@@ -207,7 +207,7 @@ export default function Landing() {
       <section className="overflow-hidden bg-bench py-14 text-bench-ink sm:py-20">
         <Container>
           <div className="max-w-3xl">
-            <h2 className="text-[2.1rem] leading-[1.04] sm:text-5xl">Written for Indian wards.</h2>
+            <h2 className="text-[2.1rem] leading-[1.04] sm:text-5xl">Written for Indian wards</h2>
             <p className="mt-5 text-lg text-bench-muted">
               Most antibiotic references assume a hospital where ESBL is uncommon and scrub typhus is a footnote. Here, carbapenemases have their own lessons, tropical fevers have their own module, and every drug wears its AWaRe tag.
             </p>
@@ -219,10 +219,10 @@ export default function Landing() {
       </section>
 
       {/* Three ways in */}
-      <section className="py-16 sm:py-24">
+      <section className="reveal py-16 sm:py-24">
         <Container>
           <div>
-            <h2 className="max-w-2xl text-[2.1rem] leading-[1.04] sm:text-5xl">Look it up. Learn why. Treat a patient.</h2>
+            <h2 className="max-w-2xl text-[2.1rem] leading-[1.04] sm:text-5xl">Look it up, learn why, treat a patient</h2>
           </div>
           <div className="mt-8 grid gap-14">
             <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-14">
@@ -232,7 +232,7 @@ export default function Landing() {
                   The Spectrum Matrix: tap any cell for the reason, the India note and the source. Pick two or three drugs and the Redundancy Detector shows where they overlap.
                 </p>
                 <ButtonLink href="/reference" variant="ghost" className="mt-4 !px-0">Open the matrix</ButtonLink>
-                <p className="hand mt-3 -rotate-2 text-[1.2rem] leading-none text-marker">watch it walk drug by drug</p>
+                <p className="hand mt-3 -rotate-2 text-[1.25rem] leading-none text-marker">watch it walk drug by drug</p>
               </div>
               <MatrixPreview data={matrix} showDrafts={settings.showDraftRatings} />
             </div>
@@ -242,14 +242,14 @@ export default function Landing() {
                 <p className="mt-3 text-ink-soft">
                   {stats.modules} modules and {stats.lessons} short lessons, from the Gram stain to CRAB. Each has an author’s note from the ward and ends in a quiz. Two lessons in every module are free.
                 </p>
-                <span className="mt-5 flex flex-wrap items-baseline gap-x-4 gap-y-1"><span className="font-semibold underline decoration-rule-strong underline-offset-4 group-hover:decoration-marker">Browse modules</span><span className="hand -rotate-2 text-[1.15rem] leading-none text-marker">start with Module 0</span></span>
+                <span className="mt-5 flex flex-wrap items-baseline gap-x-4 gap-y-1"><span className="font-semibold underline decoration-rule-strong underline-offset-4 group-hover:decoration-marker">Browse modules</span><span className="hand -rotate-2 text-[1.125rem] leading-none text-marker">start with Module 0</span></span>
               </Link>
               <Link href="/practice" className="group bg-cream p-6 transition-colors duration-200 hover:bg-cream-raised sm:p-8">
                 <h3 className="text-3xl">Practice</h3>
                 <p className="mt-3 text-ink-soft">
                   Treat a patient from admission to the stop date, play the Daily Bug Challenge, stain a slide in the Gram Stain Lab and build regimens against real syndromes.
                 </p>
-                <span className="mt-5 flex flex-wrap items-baseline gap-x-4 gap-y-1"><span className="font-semibold underline decoration-rule-strong underline-offset-4 group-hover:decoration-marker">Start practising</span><span className="hand -rotate-2 text-[1.15rem] leading-none text-marker">one case is free</span></span>
+                <span className="mt-5 flex flex-wrap items-baseline gap-x-4 gap-y-1"><span className="font-semibold underline decoration-rule-strong underline-offset-4 group-hover:decoration-marker">Start practising</span><span className="hand -rotate-2 text-[1.125rem] leading-none text-marker">one case is free</span></span>
               </Link>
             </div>
           </div>
@@ -257,17 +257,17 @@ export default function Landing() {
       </section>
 
       {/* The offer */}
-      <section id="offer" className="scroll-mt-24 border-t border-rule bg-paper/60 py-16 sm:py-24">
+      <section id="offer" className="reveal scroll-mt-24 border-t border-rule bg-paper/60 py-16 sm:py-24">
         <Container>
           <div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
             <div>
-              <h2 className="text-[2.1rem] leading-[1.04] sm:text-5xl">Start free. Unlock the rest when you are ready.</h2>
-              <div className="mt-8 rounded-[6px] border border-gold bg-gold-wash/70 p-6">
+              <h2 className="text-[2.1rem] leading-[1.04] sm:text-5xl">Start free, pay when you want the rest</h2>
+              <div className="mt-8 rounded-[8px] border border-gold bg-gold-wash/70 p-6">
                 <p className="font-semibold">{offer.name}</p>
                 <p className="mt-2 flex flex-wrap items-baseline gap-x-3">
                   <span className="font-mono text-5xl font-medium tabular-nums tracking-tight">{inr(offer.introPrice)}</span>
                   <span className="text-ink-soft">{offer.introBilling}</span>
-                  <span className="hand -rotate-3 text-[1.2rem] leading-none text-marker">first {offer.introLimit.toLocaleString('en-IN')} only</span>
+                  <span className="hand -rotate-3 text-[1.25rem] leading-none text-marker">first {offer.introLimit.toLocaleString('en-IN')} only</span>
                 </p>
                 <p className="mt-2 text-ink-soft">
                   For the first {offer.introLimit.toLocaleString('en-IN')} members, then {inr(offer.regularPrice)} {offer.regularBilling}. Pay by UPI, card or netbanking.
@@ -277,15 +277,15 @@ export default function Landing() {
                   <ButtonLink href="/learn" variant="ghost">Try the free lessons first</ButtonLink>
                 </div>
               </div>
-              <p className="mt-6 text-[0.95rem] text-muted">Bug &amp; Drug is opening to its first learners. What they say will appear here, and only what they say.</p>
+              <p className="mt-6 text-[1rem] text-muted">Bug &amp; Drug is opening to its first learners. What they say will appear here, and only what they say.</p>
             </div>
-            <div className="overflow-hidden rounded-[6px] border border-ink bg-cream-raised">
+            <div className="overflow-hidden rounded-[12px] border border-ink bg-cream-raised">
               <table className="w-full border-collapse text-left">
                 <thead>
                   <tr className="bg-ink text-cream">
-                    <th scope="col" className="p-3 text-[0.85rem] font-semibold">What you get</th>
-                    <th scope="col" className="w-[28%] p-3 text-center text-[0.85rem] font-semibold">Free</th>
-                    <th scope="col" className="w-[30%] p-3 text-center text-[0.85rem] font-semibold text-agar">{offer.name}</th>
+                    <th scope="col" className="p-3 text-[0.875rem] font-semibold">What you get</th>
+                    <th scope="col" className="w-[28%] p-3 text-center text-[0.875rem] font-semibold">Free</th>
+                    <th scope="col" className="w-[30%] p-3 text-center text-[0.875rem] font-semibold text-agar">{offer.name}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -304,7 +304,7 @@ export default function Landing() {
       </section>
 
       {/* College edition */}
-      <section className="py-16 sm:py-24">
+      <section className="reveal py-16 sm:py-24">
         <Container narrow>
           <div>
             <h2 className="text-[2rem] leading-[1.05] sm:text-4xl">For medical colleges and departments</h2>

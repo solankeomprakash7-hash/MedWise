@@ -1,14 +1,13 @@
 /* Shared layout for the contact and policy pages. */
-import { Container, Kicker } from './ui';
+import { Container } from './ui';
 import { business } from '@/lib/business';
 
 export function LegalPage({ kicker = 'Policies', title, children }: { kicker?: string; title: string; children: React.ReactNode }) {
   const b = business();
   return (
     <Container narrow className="py-10 sm:py-14">
-      <Kicker>{kicker}</Kicker>
       <h1 className="mt-3 text-4xl sm:text-5xl">{title}</h1>
-      <p className="label mt-3 !text-[0.6rem] text-muted">Last updated {b.updated}</p>
+      <p className="label mt-3 !text-[0.75rem] text-muted">Last updated {b.updated}</p>
       <div className="prose-mw mt-8 [&_h2]:mt-10 [&_h2]:text-2xl [&_li]:mt-1.5 [&_p]:mt-3 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-6">{children}</div>
     </Container>
   );

@@ -15,7 +15,7 @@ export function RatingSwatch({ rating, className }: { rating: DisplayRating; cla
   return (
     <span
       aria-hidden
-      className={cx('inline-flex size-6 shrink-0 items-center justify-center rounded-[2px] font-mono text-[0.8rem] font-medium', CELL_CLASS[rating], className)}
+      className={cx('inline-flex size-6 shrink-0 items-center justify-center rounded-[2px] font-mono text-[0.8125rem] font-medium', CELL_CLASS[rating], className)}
     >
       {RATING_META[rating].symbol}
     </span>
@@ -29,8 +29,8 @@ export function Legend({ compact }: { compact?: boolean }) {
         <li key={r} className="flex items-center gap-2.5">
           <RatingSwatch rating={r} />
           <span className="leading-tight">
-            <span className="label block !text-[0.68rem] text-ink">{RATING_META[r].label}</span>
-            {!compact && <span className="text-[0.95rem] text-muted">{RATING_META[r].description}</span>}
+            <span className="label block !text-[0.75rem] text-ink">{RATING_META[r].label}</span>
+            {!compact && <span className="text-[1rem] text-muted">{RATING_META[r].description}</span>}
           </span>
         </li>
       ))}

@@ -27,7 +27,7 @@ export function Checklist({ steps }: { steps: { q: string; line: string }[] }) {
   return (
     <div ref={ref} className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
       <div className="lg:sticky lg:top-28 lg:self-start lg:pt-2">
-        <h2 className="text-[2.1rem] leading-[1.04] sm:text-5xl">Eight questions before every prescription.</h2>
+        <h2 className="text-[2.1rem] leading-[1.04] sm:text-5xl">Eight questions before every prescription</h2>
         <p className="mt-5 max-w-md text-lg text-ink-soft">
           Module 0 teaches one routine, and every lesson after it plugs into the same eight steps. What you learn becomes what you write on the chart.
         </p>
@@ -39,8 +39,8 @@ export function Checklist({ steps }: { steps: { q: string; line: string }[] }) {
           <li key={s.q} data-step className="relative border-b border-rule py-4 last:border-b-0">
             <span aria-hidden className="step-dot absolute -left-8 top-[1.35rem] size-[15px] rounded-full border border-ink bg-cream-raised transition-colors duration-300" />
             <p className="flex items-baseline gap-3">
-              <span className="font-mono text-[0.72rem] text-muted tabular-nums">{String(i + 1).padStart(2, '0')}</span>
-              <span className="text-[1.35rem] font-semibold leading-tight [font-stretch:90%] sm:text-2xl">{s.q}</span>
+              <span className="font-mono text-[0.75rem] text-muted tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+              <span className="text-[1.375rem] font-semibold leading-tight [font-stretch:90%] sm:text-2xl">{s.q}</span>
             </p>
             <p className="mt-1 pl-[2.1rem] text-ink-soft">{s.line}</p>
           </li>

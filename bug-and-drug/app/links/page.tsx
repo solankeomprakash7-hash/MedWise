@@ -25,9 +25,9 @@ export default async function LinksPage() {
   return (
     <div className="mx-auto flex max-w-md flex-col px-5 py-10">
       <h1 className="text-center font-display text-4xl font-bold">MedWise</h1>
-      <p className="label mt-1 text-center !text-[0.7rem] text-red">Bug &amp; Drug</p>
+      <p className="label mt-1 text-center !text-[0.75rem] text-red">Bug &amp; Drug</p>
       <Ruler className="mx-auto mt-4 w-40" />
-      <p className="mt-5 text-center text-[1.1rem] text-ink-soft">{s.brand.tagline}</p>
+      <p className="mt-5 text-center text-[1.125rem] text-ink-soft">{s.brand.tagline}</p>
       <ul className="mt-8 space-y-3">
         {links.map(({ href, icon: Icon, title, note, gold }) => (
           <li key={href}>
@@ -38,7 +38,7 @@ export default async function LinksPage() {
               <Icon className={`size-6 shrink-0 ${gold ? 'text-gold-ink' : 'text-red'}`} aria-hidden />
               <span className="flex-1">
                 <span className="block font-display text-xl font-bold leading-tight">{title}</span>
-                <span className="label mt-1 block !text-[0.58rem] text-muted">{note}</span>
+                <span className="label mt-1 block !text-[0.75rem] text-muted">{note}</span>
               </span>
               <ArrowRight className="size-5 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden />
             </Link>
@@ -46,7 +46,7 @@ export default async function LinksPage() {
         ))}
       </ul>
       {(b.instagram || b.whatsapp) && (
-        <p className="label mt-8 flex justify-center gap-6 !text-[0.62rem]">
+        <p className="label mt-8 flex justify-center gap-6 !text-[0.75rem]">
           {b.instagram && <a className="underline underline-offset-4" href={b.instagram} rel="noopener">Instagram</a>}
           {b.whatsapp && <a className="underline underline-offset-4" href={b.whatsapp} rel="noopener">WhatsApp community</a>}
         </p>
