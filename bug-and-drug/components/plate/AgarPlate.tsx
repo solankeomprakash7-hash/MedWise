@@ -18,7 +18,7 @@ export type PlateData = { drugs: PlateDrug[]; orgs: PlateOrg[]; cells: Record<st
 /** Zone radius, as a percentage of the dish width, for each rating. Not-active discs get no zone at all. */
 const ZONE: Record<Rating, number> = { preferred: 21, active: 17, variable: 11, urinary_only: 8, combination_only: 6.5, not_active: 0 };
 /** Edge softness: a variable result has a hazy edge, like a mixed population. */
-const EDGE: Record<Rating, number> = { preferred: 0.5, active: 0.5, variable: 3.2, urinary_only: 0.8, combination_only: 0.8, not_active: 0.5 };
+const EDGE: Record<Rating, number> = { preferred: 1.3, active: 1.3, variable: 3.6, urinary_only: 1.1, combination_only: 1.1, not_active: 0.5 };
 const COVERS = new Set<Rating>(['preferred', 'active']);
 /** Where the three discs sit, in % of the dish. Spaced so two big zones overlap and small ones do not. */
 const SLOTS = [
@@ -186,7 +186,20 @@ export function AgarPlate({ data, defaultOrg, demo }: { data: PlateData; default
       <div className="relative mx-auto w-full max-w-[30rem]">
         <div className="relative aspect-square w-full rounded-full bg-[#2a2c30] p-[2.4%] shadow-[0_30px_60px_-20px_rgb(0_0_0/0.7),inset_0_1px_0_rgb(255_255_255/0.12)]" style={{ containerType: 'inline-size' }}>
           {/* agar */}
-          <div className="relative size-full overflow-hidden rounded-full bg-agar" style={{ backgroundImage: 'radial-gradient(circle at 40% 35%, rgb(255 222 150 / 0.55), transparent 62%), radial-gradient(circle at 70% 80%, rgb(120 70 10 / 0.35), transparent 60%)' }}>
+          <div
+            className="relative size-full overflow-hidden rounded-full"
+            style={{
+              // Mueller-Hinton agar seen through the dish: translucent, darker than the lawn, the dish base showing through
+              backgroundColor: '#7a5a2c',
+              backgroundImage: [
+                'radial-gradient(circle at 50% 50%, transparent 70%, rgb(20 14 6 / 0.45) 100%)',
+                'radial-gradient(circle at 38% 32%, rgb(214 170 96 / 0.45), transparent 55%)',
+                'radial-gradient(rgb(30 20 8 / 0.10) 0.8px, transparent 1.2px)',
+              ].join(', '),
+              backgroundSize: 'auto, auto, 5px 5px',
+              boxShadow: 'inset 0 0 0 1px rgb(0 0 0 / 0.35), inset 0 6px 18px rgb(0 0 0 / 0.35)',
+            }}
+          >
             {/* lawn: drawn texture underneath, live cells on top once WebGL is running */}
             <div
               ref={lawnRef}

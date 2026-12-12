@@ -3,12 +3,10 @@ import { Check, Minus } from 'lucide-react';
 import { AgarPlate, type PlateData } from '@/components/plate/AgarPlate';
 import { MatrixPreview } from '@/components/MatrixPreview';
 import { ButtonLink, Container } from '@/components/ui';
-import { Reveal } from '@/components/motion/Reveal';
 import { Checklist } from '@/components/landing/Checklist';
 import { IndiaMarquee } from '@/components/landing/Marquee';
 import SplitText from '@/components/reactbits/SplitText';
 import CountUp from '@/components/reactbits/CountUp';
-import GlareHover from '@/components/reactbits/GlareHover';
 import { CollegeSignup } from '@/components/CollegeSignup';
 import { loadCases, loadCoverage, loadDrugs, loadModules, loadOrganisms, loadSettings, loadTools } from '@/lib/content';
 import { getMatrixData } from '@/lib/matrixData';
@@ -93,7 +91,7 @@ export default function Landing() {
     <>
       {/* The bench: the question, and a plate that answers it */}
       <section className="relative overflow-hidden bg-bench text-bench-ink">
-        <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.5]" style={{ backgroundImage: 'radial-gradient(circle at 78% 30%, rgb(226 162 58 / 0.12), transparent 45%), linear-gradient(rgb(255 255 255 / 0.025) 1px, transparent 1px)', backgroundSize: 'auto, 100% 32px' }} />
+        <div aria-hidden className="pointer-events-none absolute inset-0" style={{ backgroundImage: 'radial-gradient(circle at 76% 34%, rgb(226 162 58 / 0.08), transparent 42%)' }} />
         <Container className="relative grid items-start gap-6 pb-14 pt-6 sm:pt-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-14 lg:pb-24 lg:pt-20">
           <div className="lg:sticky lg:top-28">
             <SplitText
@@ -124,21 +122,26 @@ export default function Landing() {
       {/* The bench report: the size of the thing, counted from the files */}
       <section className="py-16 sm:py-24">
         <Container>
-          <Reveal className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
             <div>
               <h2 className="text-[2.1rem] leading-[1.04] sm:text-5xl">A full bench, not a cheat sheet.</h2>
               <p className="mt-5 max-w-md text-lg text-ink-soft">
                 Each rating carries a one-line reason, an India note where it matters, the WHO AWaRe group and its source: ICMR, WHO, Harrison’s, Sanford, IDSA.
               </p>
             </div>
-            <div className="border-y-2 border-ink">
-              <div className="grid grid-cols-[1fr_auto] border-b border-ink py-2 sm:grid-cols-[11rem_6rem_1fr]">
-                <span className="label !text-[0.6rem] text-muted">Item</span>
-                <span className="label text-right !text-[0.6rem] text-muted sm:text-left">Count</span>
-                <span className="label hidden !text-[0.6rem] text-muted sm:block">Detail</span>
+            {/* Laid out as a lab report: header, ruled result fields, a sign-off */}
+            <div className="rounded-[6px] border border-rule-strong bg-cream-raised px-5 pb-5 pt-4 shadow-[0_1px_0_rgb(0_0_0/0.04)] sm:px-7">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b-2 border-ink pb-3">
+                <p className="text-lg font-bold [font-stretch:88%]">Bench report</p>
+                <p className="font-mono text-[0.68rem] text-muted">Specimen: MedWise Bug &amp; Drug · counted from the content files</p>
+              </div>
+              <div className="grid grid-cols-[1fr_auto] border-b border-ink py-2 sm:grid-cols-[10rem_6rem_1fr]">
+                <span className="text-[0.8rem] font-semibold text-muted">Item</span>
+                <span className="text-right text-[0.8rem] font-semibold text-muted sm:text-left">Result</span>
+                <span className="hidden text-[0.8rem] font-semibold text-muted sm:block">Comment</span>
               </div>
               {report.map((r) => (
-                <div key={r.test} className="grid grid-cols-[1fr_auto] gap-x-4 border-b border-rule py-4 last:border-b-0 sm:grid-cols-[11rem_6rem_1fr]">
+                <div key={r.test} className="grid grid-cols-[1fr_auto] gap-x-4 border-b border-dashed border-rule-strong py-3.5 sm:grid-cols-[10rem_6rem_1fr]">
                   <span className="font-semibold">{r.test}</span>
                   <span className="text-right font-mono text-lg font-medium tabular-nums sm:text-left">
                     <span className="sr-only">{r.value.toLocaleString('en-IN')}</span>
@@ -147,8 +150,12 @@ export default function Landing() {
                   <span className="col-span-2 mt-1 text-[0.95rem] text-ink-soft sm:col-span-1 sm:mt-0">{r.note}</span>
                 </div>
               ))}
+              <div className="mt-4 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+                <p className="text-[0.9rem] text-ink-soft">Ratings reviewed by: consultant microbiologist · infectious disease specialist</p>
+                <p className="hand -rotate-2 text-[1.35rem] leading-none text-marker">{reviewed === coverage.length ? 'all checked ✓' : `${reviewed.toLocaleString('en-IN')} checked`}</p>
+              </div>
             </div>
-          </Reveal>
+          </div>
         </Container>
       </section>
 
@@ -162,12 +169,12 @@ export default function Landing() {
       {/* India first */}
       <section className="overflow-hidden bg-bench py-14 text-bench-ink sm:py-20">
         <Container>
-          <Reveal className="max-w-3xl">
+          <div className="max-w-3xl">
             <h2 className="text-[2.1rem] leading-[1.04] sm:text-5xl">Written for Indian wards.</h2>
             <p className="mt-5 text-lg text-bench-muted">
               Most antibiotic references assume a hospital where ESBL is uncommon and scrub typhus is a footnote. Here, carbapenemases have their own lessons, tropical fevers have their own module, and every drug wears its AWaRe tag.
             </p>
-          </Reveal>
+          </div>
         </Container>
         <div className="mt-10 grid gap-1 text-lawn">
           <IndiaMarquee rows={INDIA} />
@@ -177,11 +184,11 @@ export default function Landing() {
       {/* Three ways in */}
       <section className="py-16 sm:py-24">
         <Container>
-          <Reveal>
+          <div>
             <h2 className="max-w-2xl text-[2.1rem] leading-[1.04] sm:text-5xl">Look it up. Learn why. Treat a patient.</h2>
-          </Reveal>
-          <div className="mt-12 grid gap-14">
-            <Reveal className="grid items-center gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-14">
+          </div>
+          <div className="mt-8 grid gap-14">
+            <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-14">
               <div>
                 <h3 className="text-3xl">Reference</h3>
                 <p className="mt-3 max-w-md text-lg text-ink-soft">
@@ -189,10 +196,8 @@ export default function Landing() {
                 </p>
                 <ButtonLink href="/reference" variant="ghost" className="mt-4 !px-0">Open the matrix</ButtonLink>
               </div>
-              <GlareHover variant="sheen" mode="hover" glareColor="#ffffff" glareOpacity={0.35} borderRadius="6px" background="transparent" borderColor="transparent" width="100%" height="auto">
-                <MatrixPreview data={matrix} showDrafts={settings.showDraftRatings} />
-              </GlareHover>
-            </Reveal>
+              <MatrixPreview data={matrix} showDrafts={settings.showDraftRatings} />
+            </div>
             <div className="grid gap-px border-y border-ink bg-rule sm:grid-cols-2">
               <Link href="/learn" className="group bg-cream p-6 transition-colors duration-200 hover:bg-cream-raised sm:p-8">
                 <h3 className="text-3xl">Learn</h3>
@@ -216,7 +221,7 @@ export default function Landing() {
       {/* The offer */}
       <section id="offer" className="scroll-mt-24 border-t border-rule bg-paper/60 py-16 sm:py-24">
         <Container>
-          <Reveal className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
             <div>
               <h2 className="text-[2.1rem] leading-[1.04] sm:text-5xl">Start free. Unlock the rest when you are ready.</h2>
               <div className="mt-8 rounded-[6px] border border-gold bg-gold-wash/70 p-6">
@@ -224,6 +229,7 @@ export default function Landing() {
                 <p className="mt-2 flex flex-wrap items-baseline gap-x-3">
                   <span className="font-mono text-5xl font-medium tabular-nums tracking-tight">{inr(offer.introPrice)}</span>
                   <span className="text-ink-soft">{offer.introBilling}</span>
+                  <span className="hand -rotate-3 text-[1.2rem] leading-none text-marker">first {offer.introLimit.toLocaleString('en-IN')} only</span>
                 </p>
                 <p className="mt-2 text-ink-soft">
                   For the first {offer.introLimit.toLocaleString('en-IN')} members, then {inr(offer.regularPrice)} {offer.regularBilling}. Pay by UPI, card or netbanking.
@@ -255,19 +261,19 @@ export default function Landing() {
                 </tbody>
               </table>
             </div>
-          </Reveal>
+          </div>
         </Container>
       </section>
 
       {/* College edition */}
       <section className="py-16 sm:py-24">
         <Container narrow>
-          <Reveal>
+          <div>
             <h2 className="text-[2rem] leading-[1.05] sm:text-4xl">For medical colleges and departments</h2>
             <p className="mt-4 text-lg text-ink-soft">
               Lessons, cases and cohort progress for teaching antibiotic stewardship to students and residents. Leave your email to hear when the college edition opens.
             </p>
-          </Reveal>
+          </div>
           <CollegeSignup fallbackEmail={business().email} />
         </Container>
       </section>

@@ -28,7 +28,7 @@ export function MatrixPreview({ data, showDrafts }: { data: MatrixData; showDraf
 
   return (
     <Link href="/reference" aria-label="Open the Spectrum Matrix" className="group block">
-      <div className="border border-ink bg-cream-raised p-3 shadow-[6px_6px_0_0_var(--color-ink)] transition-transform duration-300 group-hover:-translate-y-0.5 sm:p-4">
+      <div className="rounded-[6px] border border-rule-strong bg-cream-raised p-3 shadow-[0_18px_40px_-24px_rgb(0_0_0/0.35)] transition-transform duration-300 group-hover:-translate-y-0.5 sm:p-4">
         <div className="flex items-center justify-between border-b border-rule pb-2">
           <span className="label !text-[0.62rem] text-red">Spectrum Matrix · preview</span>
           <span className="label !text-[0.62rem] text-muted">{data.drugs.length} × {data.orgs.length}</span>
