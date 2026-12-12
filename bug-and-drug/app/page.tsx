@@ -152,7 +152,7 @@ export default function Landing() {
               ))}
               <div className="mt-4 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
                 <p className="text-[0.9rem] text-ink-soft">Ratings reviewed by: consultant microbiologist · infectious disease specialist</p>
-                <p className="hand -rotate-2 text-[1.35rem] leading-none text-marker">{reviewed === coverage.length ? 'all checked ✓' : `${reviewed.toLocaleString('en-IN')} checked`}</p>
+                <p className="hand -rotate-2 text-[1.35rem] leading-none text-marker">{reviewed === coverage.length ? 'all checked' : `${reviewed.toLocaleString('en-IN')} checked`}</p>
               </div>
             </div>
           </div>
@@ -195,7 +195,7 @@ export default function Landing() {
                   The Spectrum Matrix: tap any cell for the reason, the India note and the source. Pick two or three drugs and the Redundancy Detector shows where they overlap.
                 </p>
                 <ButtonLink href="/reference" variant="ghost" className="mt-4 !px-0">Open the matrix</ButtonLink>
-                <p className="hand mt-3 -rotate-2 text-[1.2rem] leading-none text-marker">watch it walk drug by drug →</p>
+                <p className="hand mt-3 -rotate-2 text-[1.2rem] leading-none text-marker">watch it walk drug by drug</p>
               </div>
               <MatrixPreview data={matrix} showDrafts={settings.showDraftRatings} />
             </div>

@@ -1,0 +1,778 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T01:22:39.435305+00:00",
+  "title": "Design System: MedWise Bug & Drug",
+  "extensions": {
+    "colorMeta": {
+      "bench": {
+        "role": "neutral",
+        "displayName": "Bench Charcoal",
+        "canonical": "#121315",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242527",
+          "#414244",
+          "#606163",
+          "#818284",
+          "#a4a5a6",
+          "#c8c9ca",
+          "#eeeeef"
+        ]
+      },
+      "bench-raised": {
+        "role": "neutral",
+        "displayName": "Bench Raised",
+        "canonical": "#1c1e21",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#232528",
+          "#404245",
+          "#5f6164",
+          "#818285",
+          "#a4a5a7",
+          "#c8c9cb",
+          "#eeeeef"
+        ]
+      },
+      "bench-rule": {
+        "role": "neutral",
+        "displayName": "Bench Rule",
+        "canonical": "#2e3136",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#22252a",
+          "#3f4247",
+          "#5e6166",
+          "#808287",
+          "#a3a5a9",
+          "#c7c9cd",
+          "#eeeef0"
+        ]
+      },
+      "bench-ink": {
+        "role": "neutral",
+        "displayName": "Bench Ink",
+        "canonical": "#ece8de",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#262522",
+          "#43423e",
+          "#63615c",
+          "#85827c",
+          "#a8a59d",
+          "#ccc9c0",
+          "#f0eee9"
+        ]
+      },
+      "bench-muted": {
+        "role": "neutral",
+        "displayName": "Bench Muted",
+        "canonical": "#a9a59b",
+        "tonalRamp": [
+          "#0c0b09",
+          "#272520",
+          "#44423c",
+          "#64615a",
+          "#858279",
+          "#a9a59b",
+          "#cdc9c0",
+          "#f0eeea"
+        ]
+      },
+      "agar": {
+        "role": "secondary",
+        "displayName": "Mueller-Hinton Amber",
+        "canonical": "#e2a23a",
+        "tonalRamp": [
+          "#130900",
+          "#342100",
+          "#593b04",
+          "#815811",
+          "#ab771a",
+          "#d59833",
+          "#f9bd62",
+          "#ffebd1"
+        ]
+      },
+      "agar-deep": {
+        "role": "secondary",
+        "displayName": "Agar Deep",
+        "canonical": "#8a5a12",
+        "tonalRamp": [
+          "#130800",
+          "#361f00",
+          "#5b3a08",
+          "#85560d",
+          "#a6783f",
+          "#c69c6a",
+          "#e8c296",
+          "#fcecd9"
+        ]
+      },
+      "lawn": {
+        "role": "neutral",
+        "displayName": "Cream Lawn",
+        "canonical": "#efe6cf",
+        "tonalRamp": [
+          "#0c0b09",
+          "#28251e",
+          "#454238",
+          "#666155",
+          "#888273",
+          "#aba593",
+          "#d1c9b4",
+          "#f3eee3"
+        ]
+      },
+      "marker": {
+        "role": "primary",
+        "displayName": "Sharpie Marker Blue",
+        "canonical": "#2347c5",
+        "tonalRamp": [
+          "#020629",
+          "#050b73",
+          "#1430a2",
+          "#2d53cd",
+          "#517ae9",
+          "#7ba1fd",
+          "#b1c9fe",
+          "#e7effe"
+        ]
+      },
+      "marker-deep": {
+        "role": "primary",
+        "displayName": "Marker Ink",
+        "canonical": "#19358f",
+        "tonalRamp": [
+          "#020824",
+          "#061766",
+          "#1b3791",
+          "#3c5cae",
+          "#607fca",
+          "#86a3e7",
+          "#b2c9fb",
+          "#e7effe"
+        ]
+      },
+      "marker-wash": {
+        "role": "primary",
+        "displayName": "Marker Wash",
+        "canonical": "#e3e8f9",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#23252a",
+          "#404248",
+          "#5e616a",
+          "#7f828d",
+          "#a1a5b1",
+          "#c4c9d8",
+          "#eceef7"
+        ]
+      },
+      "marker-light": {
+        "role": "primary",
+        "displayName": "Marker Light",
+        "canonical": "#8fa8ff",
+        "tonalRamp": [
+          "#070a18",
+          "#182148",
+          "#313e6f",
+          "#4c5d9a",
+          "#697ec6",
+          "#88a0f4",
+          "#b6c7fd",
+          "#e8eeff"
+        ]
+      },
+      "red": {
+        "role": "tertiary",
+        "displayName": "Blood-Agar Crimson",
+        "canonical": "#b0202e",
+        "tonalRamp": [
+          "#1f0002",
+          "#4b040c",
+          "#7e081a",
+          "#b0202e",
+          "#d15354",
+          "#f17e7c",
+          "#feb3af",
+          "#ffe8e7"
+        ]
+      },
+      "red-deep": {
+        "role": "tertiary",
+        "displayName": "Crimson Deep",
+        "canonical": "#8a1622",
+        "tonalRamp": [
+          "#1e0102",
+          "#4b040c",
+          "#7d0a1b",
+          "#a1393b",
+          "#c16160",
+          "#e18986",
+          "#fcb4b0",
+          "#fee9e7"
+        ]
+      },
+      "red-wash": {
+        "role": "tertiary",
+        "displayName": "Crimson Wash",
+        "canonical": "#f6dfe0",
+        "tonalRamp": [
+          "#0d0a0b",
+          "#2a2323",
+          "#493f40",
+          "#6a5e5e",
+          "#8d7e7f",
+          "#b2a0a1",
+          "#d8c3c4",
+          "#f7ebec"
+        ]
+      },
+      "gold": {
+        "role": "secondary",
+        "displayName": "Founding Gold",
+        "canonical": "#c48716",
+        "tonalRamp": [
+          "#120900",
+          "#342103",
+          "#5a3b03",
+          "#805812",
+          "#ab771e",
+          "#d3983a",
+          "#f5bf70",
+          "#feebd2"
+        ]
+      },
+      "gold-wash": {
+        "role": "secondary",
+        "displayName": "Gold Wash",
+        "canonical": "#f7e8c6",
+        "tonalRamp": [
+          "#0c0b08",
+          "#29251b",
+          "#474134",
+          "#68604f",
+          "#8b816c",
+          "#afa48a",
+          "#d5c8aa",
+          "#f5eedd"
+        ]
+      },
+      "gold-ink": {
+        "role": "secondary",
+        "displayName": "Gold Ink",
+        "canonical": "#664306",
+        "tonalRamp": [
+          "#130900",
+          "#342103",
+          "#593b08",
+          "#7c5a2a",
+          "#9c7c52",
+          "#bca07b",
+          "#dec5a4",
+          "#f8eddf"
+        ]
+      },
+      "green": {
+        "role": "tertiary",
+        "displayName": "Lab Green",
+        "canonical": "#26684a",
+        "tonalRamp": [
+          "#010f07",
+          "#012d1b",
+          "#0f4e34",
+          "#306f52",
+          "#599074",
+          "#81b298",
+          "#aad5bd",
+          "#e2f4e9"
+        ]
+      },
+      "cream": {
+        "role": "neutral",
+        "displayName": "Report Paper",
+        "canonical": "#f3f1ec",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252524",
+          "#434240",
+          "#62615f",
+          "#83827f",
+          "#a6a5a1",
+          "#cbc9c5",
+          "#efeeec"
+        ]
+      },
+      "cream-raised": {
+        "role": "neutral",
+        "displayName": "Fresh Sheet",
+        "canonical": "#fbfaf7",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252524",
+          "#424241",
+          "#626160",
+          "#838280",
+          "#a6a5a3",
+          "#cac9c6",
+          "#efeeed"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Manila",
+        "canonical": "#e7e3d9",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#262522",
+          "#43423e",
+          "#63615c",
+          "#85827c",
+          "#a8a59d",
+          "#ccc9c0",
+          "#f0eee9"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Graphite Ink",
+        "canonical": "#16181b",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#232528",
+          "#404245",
+          "#5f6164",
+          "#818285",
+          "#a4a5a7",
+          "#c8c9cb",
+          "#eeeeef"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#3d424a",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#21252c",
+          "#3d424a",
+          "#5d6269",
+          "#7e838a",
+          "#a1a5ac",
+          "#c6c9cf",
+          "#edeef1"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Pencil",
+        "canonical": "#5a6068",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#21252b",
+          "#3d4249",
+          "#5c626a",
+          "#7d838a",
+          "#a0a5ac",
+          "#c5cad0",
+          "#eceff1"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#d5d1c7",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262521",
+          "#44423d",
+          "#63615b",
+          "#85827b",
+          "#a8a59c",
+          "#cdc9bf",
+          "#f0eeea"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Strong Rule",
+        "canonical": "#a7a296",
+        "tonalRamp": [
+          "#0c0b09",
+          "#27251f",
+          "#45423b",
+          "#656158",
+          "#868278",
+          "#aaa599",
+          "#cdc9be",
+          "#f0eee9"
+        ]
+      },
+      "r-preferred": {
+        "role": "data",
+        "displayName": "Rating: Preferred",
+        "canonical": "#0072b2",
+        "tonalRamp": [
+          "#000c19",
+          "#042740",
+          "#09466d",
+          "#0e669e",
+          "#3589c6",
+          "#66ace4",
+          "#98d0ff",
+          "#e1f1fe"
+        ]
+      },
+      "r-active": {
+        "role": "data",
+        "displayName": "Rating: Active",
+        "canonical": "#56b4e9",
+        "tonalRamp": [
+          "#010d15",
+          "#00293d",
+          "#044866",
+          "#20688e",
+          "#398bb8",
+          "#53b0e4",
+          "#8fd3fc",
+          "#dff2fe"
+        ]
+      },
+      "r-urinary": {
+        "role": "data",
+        "displayName": "Rating: Urinary only",
+        "canonical": "#cc79a7",
+        "tonalRamp": [
+          "#14060e",
+          "#3d132c",
+          "#622d4b",
+          "#88496d",
+          "#b16690",
+          "#d887b4",
+          "#faafd7",
+          "#fee7f2"
+        ]
+      },
+      "r-combination": {
+        "role": "data",
+        "displayName": "Rating: Combination only",
+        "canonical": "#009e73",
+        "tonalRamp": [
+          "#000f08",
+          "#022d1f",
+          "#004f38",
+          "#137254",
+          "#219871",
+          "#4fbc93",
+          "#83dfb9",
+          "#d3f9e7"
+        ]
+      },
+      "r-variable": {
+        "role": "data",
+        "displayName": "Rating: Variable",
+        "canonical": "#e69f00",
+        "tonalRamp": [
+          "#120900",
+          "#332101",
+          "#583c07",
+          "#815803",
+          "#ac7605",
+          "#d69825",
+          "#febb4c",
+          "#feecd2"
+        ]
+      },
+      "r-none": {
+        "role": "data",
+        "displayName": "Rating: Not active",
+        "canonical": "#e9e1d1",
+        "tonalRamp": [
+          "#0c0b09",
+          "#272520",
+          "#45423b",
+          "#656158",
+          "#878277",
+          "#aba498",
+          "#d0c8ba",
+          "#f2eee6"
+        ]
+      },
+      "r-unreviewed": {
+        "role": "data",
+        "displayName": "Rating: Not yet reviewed",
+        "canonical": "#c4beb3",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#272520",
+          "#45423c",
+          "#65615a",
+          "#868279",
+          "#aaa49a",
+          "#cec8be",
+          "#f1eee9"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The landing H1 only, revealed word by word under a mask on load."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings; inner-page h2 slightly smaller."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "h3 blocks and checklist questions."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "UI copy and short paragraphs."
+      },
+      "reading": {
+        "displayName": "Reading",
+        "purpose": "Lesson prose (Source Serif 4)."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Disc codes, report figures, step numbers, specimen lines; tabular."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Matrix headers, lesson table headers, badges and legend names. Data labelling only, never above a heading."
+      },
+      "hand": {
+        "displayName": "Hand",
+        "purpose": "Kalam marker annotations beside data or actions, rotated -2 to -3 degrees, marker blue."
+      }
+    },
+    "shadows": [
+      {
+        "name": "dish",
+        "value": "0 30px 60px -20px rgb(0 0 0 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.12)",
+        "purpose": "The Petri dish lifting off the bench."
+      },
+      {
+        "name": "agar-well",
+        "value": "inset 0 0 0 1px rgb(0 0 0 / 0.35), inset 0 6px 18px rgb(0 0 0 / 0.35)",
+        "purpose": "Agar sitting inside the dish."
+      },
+      {
+        "name": "paper-disc",
+        "value": "0 1px 2px rgb(0 0 0 / 0.35)",
+        "purpose": "An antibiotic disc on agar."
+      },
+      {
+        "name": "marker-label",
+        "value": "0 1px 0 rgb(0 0 0 / 0.25)",
+        "purpose": "The lawn label stuck on the lid."
+      },
+      {
+        "name": "button-primary",
+        "value": "0 1px 0 rgb(255 255 255 / 0.18) inset, 0 6px 16px -8px rgb(35 71 197 / 0.8)",
+        "purpose": "Marker underglow on the primary action."
+      },
+      {
+        "name": "report-sheet",
+        "value": "0 1px 0 rgb(0 0 0 / 0.04)",
+        "purpose": "A report sheet resting on paper, with its strong-rule border."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-calm",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Default ease for state transitions (CSS token --ease-calm)."
+      },
+      {
+        "name": "ease-diffuse",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Diffusive growth and reveals (CSS token --ease-diffuse)."
+      },
+      {
+        "name": "zone-grow",
+        "value": "1.5s expo.out, 0.28s delay (shrink 0.45s)",
+        "purpose": "Zone of inhibition growing to the rating on the agar plate."
+      },
+      {
+        "name": "disc-land",
+        "value": "0.42s power3.out, from y -26px scale 1.25 opacity 0",
+        "purpose": "A disc dropping onto the plate."
+      },
+      {
+        "name": "ring-in",
+        "value": "0.6s fade, 1.1s delay",
+        "purpose": "Zone-edge ring appearing once the zone has grown."
+      },
+      {
+        "name": "redundancy-pulse",
+        "value": "1.6s ease-in-out infinite opacity 1 to 0.3",
+        "purpose": "Overlapping covering zones pulse crimson."
+      },
+      {
+        "name": "headline-rise",
+        "value": "0.9s per word, 60ms stagger, masked rise on load",
+        "purpose": "Landing H1 reveal."
+      },
+      {
+        "name": "smooth-scroll",
+        "value": "Lenis 1.05s, 1-(1-t)^4",
+        "purpose": "Smooth scroll on pointer devices, synced to ScrollTrigger; native on touch, off for reduced motion."
+      },
+      {
+        "name": "ui-transition",
+        "value": "200ms colors",
+        "purpose": "Hover and press on buttons, links, rack discs."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one action colour: marker blue, used for every primary call to action on bench or paper.",
+      "html": "<button class=\"ds-btn-primary\">Open the matrix</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:0;border-radius:6px;background:var(--color-marker,#2347c5);color:#fff;font-family:'Archivo Variable','Archivo',system-ui,sans-serif;font-weight:600;font-stretch:92%;font-size:0.95rem;letter-spacing:0.005em;box-shadow:0 1px 0 rgb(255 255 255/0.18) inset,0 6px 16px -8px rgb(35 71 197/0.8);cursor:pointer;transition:background-color .2s,transform .2s}.ds-btn-primary:hover{background:var(--color-marker-deep,#19358f)}.ds-btn-primary:active{transform:translateY(1px)}.ds-btn-primary:focus-visible{outline:2px solid var(--color-marker,#2347c5);outline-offset:2px}"
+    },
+    {
+      "name": "Bench Button",
+      "kind": "button",
+      "refersTo": "button-bench",
+      "description": "Secondary action on the charcoal bench.",
+      "html": "<div class=\"ds-bench-wrap\"><button class=\"ds-btn-bench\">Free lessons</button></div>",
+      "css": ".ds-bench-wrap{background:var(--color-bench,#121315);padding:24px}.ds-btn-bench{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border:1px solid var(--color-bench-rule,#2e3136);border-radius:6px;background:transparent;color:var(--color-bench-ink,#ece8de);font-family:'Archivo Variable','Archivo',system-ui,sans-serif;font-weight:600;font-stretch:92%;font-size:1.05rem;cursor:pointer;transition:background-color .2s,border-color .2s}.ds-btn-bench:hover{border-color:var(--color-bench-ink,#ece8de);background:var(--color-bench-raised,#1c1e21)}.ds-btn-bench:focus-visible{outline:2px solid var(--color-marker,#2347c5);outline-offset:2px}"
+    },
+    {
+      "name": "Ghost Link Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Underlined text action on paper; underline turns marker blue on hover.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">Try the free lessons first</a>",
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;min-height:44px;color:var(--color-ink,#16181b);font-family:'Archivo Variable','Archivo',system-ui,sans-serif;font-weight:600;font-stretch:92%;text-decoration:underline;text-decoration-color:var(--color-rule-strong,#a7a296);text-underline-offset:4px;transition:text-decoration-color .2s}.ds-btn-ghost:hover{text-decoration-color:var(--color-marker,#2347c5)}.ds-btn-ghost:focus-visible{outline:2px solid var(--color-marker,#2347c5);outline-offset:2px;border-radius:2px}"
+    },
+    {
+      "name": "Site Header",
+      "kind": "nav",
+      "refersTo": "site-header",
+      "description": "Sticky bench header with the disc wordmark; active link underlined in amber.",
+      "html": "<header class=\"ds-header\"><a class=\"ds-wm\" href=\"#\"><span class=\"ds-wm-disc\"><span></span></span><b>MedWise</b><i>Bug &amp; Drug</i></a><nav><a href=\"#\" class=\"on\">Home</a><a href=\"#\">Learn</a><a href=\"#\">Practice</a><a href=\"#\">Reference</a></nav></header>",
+      "css": ".ds-header{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 24px;background:var(--color-bench,#121315);border-bottom:1px solid var(--color-bench-rule,#2e3136);color:var(--color-bench-ink,#ece8de);font-family:'Archivo Variable','Archivo',system-ui,sans-serif}.ds-wm{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}.ds-wm-disc{position:relative;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--color-agar,#e2a23a);box-shadow:inset 0 0 0 3px var(--color-agar,#e2a23a),inset 0 0 0 14px var(--color-bench,#121315)}.ds-wm-disc span{width:10px;height:10px;border-radius:50%;background:var(--color-lawn,#efe6cf);transition:transform .3s}.ds-wm:hover .ds-wm-disc span{transform:scale(1.25)}.ds-wm b{font-size:1.12rem;font-weight:700;font-stretch:85%;letter-spacing:-0.01em}.ds-wm i{font-style:normal;font-family:'Martian Mono Variable','Martian Mono',ui-monospace,monospace;font-size:0.62rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--color-agar,#e2a23a)}.ds-header nav{display:flex;gap:4px}.ds-header nav a{position:relative;padding:8px 12px;font-size:0.92rem;font-weight:500;color:var(--color-bench-muted,#a9a59b);text-decoration:none;transition:color .2s}.ds-header nav a:hover{color:var(--color-bench-ink,#ece8de)}.ds-header nav a.on{color:var(--color-bench-ink,#ece8de)}.ds-header nav a.on::after{content:'';position:absolute;left:12px;right:12px;bottom:-9px;height:2px;background:var(--color-agar,#e2a23a)}.ds-header a:focus-visible{outline:2px solid var(--color-marker,#2347c5);outline-offset:2px}"
+    },
+    {
+      "name": "Offer Bar",
+      "kind": "custom",
+      "refersTo": "offer-banner",
+      "description": "Full-width amber strip above the header carrying the launch offer.",
+      "html": "<aside class=\"ds-offer\"><span>Founding Member: ₹499 for the first 500</span><a href=\"#\">View offer</a></aside>",
+      "css": ".ds-offer{display:flex;justify-content:center;align-items:center;gap:12px;padding:8px 20px;background:var(--color-agar,#e2a23a);color:var(--color-ink,#16181b);font-family:'Archivo Variable','Archivo',system-ui,sans-serif;font-size:0.85rem;font-weight:500}.ds-offer a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px}.ds-offer a:focus-visible{outline:2px solid var(--color-ink,#16181b);outline-offset:2px}"
+    },
+    {
+      "name": "Disc Rack Button",
+      "kind": "chip",
+      "refersTo": "disc-rack-button",
+      "description": "An antibiotic disc in the plate rack; pressed state fills cream lawn.",
+      "html": "<div class=\"ds-rack\"><button class=\"ds-disc\" aria-pressed=\"false\"><span>CRO</span>Ceftriaxone</button><button class=\"ds-disc\" aria-pressed=\"true\"><span>MEM</span>Meropenem</button></div>",
+      "css": ".ds-rack{display:flex;gap:8px;padding:16px;background:var(--color-bench,#121315)}.ds-disc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:56px;min-width:84px;padding:8px 4px;border:1px solid var(--color-bench-rule,#2e3136);border-radius:6px;background:var(--color-bench-raised,#1c1e21);color:var(--color-bench-ink,#ece8de);font-family:'Archivo Variable','Archivo',system-ui,sans-serif;font-size:0.72rem;cursor:pointer;transition:background-color .2s,border-color .2s}.ds-disc:hover{border-color:var(--color-bench-muted,#a9a59b)}.ds-disc span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fbfaf5;color:var(--color-ink,#16181b);font-family:'Martian Mono Variable','Martian Mono',ui-monospace,monospace;font-size:0.55rem;font-weight:600;font-stretch:80%}.ds-disc[aria-pressed=true]{background:var(--color-lawn,#efe6cf);border-color:var(--color-lawn,#efe6cf);color:var(--color-ink,#16181b)}.ds-disc[aria-pressed=true] span{background:var(--color-ink,#16181b);color:var(--color-lawn,#efe6cf)}.ds-disc:focus-visible{outline:2px solid var(--color-marker,#2347c5);outline-offset:2px}"
+    },
+    {
+      "name": "Lab Report",
+      "kind": "card",
+      "refersTo": "report-card",
+      "description": "Data laid out as a lab report: ink header rule, dashed result rows, mono figures, handwritten sign-off.",
+      "html": "<div class=\"ds-report\"><div class=\"ds-report-h\"><b>Bench report</b><small>Specimen: counted from the content files</small></div><div class=\"ds-report-r\"><span>Antibiotics</span><em>96</em></div><div class=\"ds-report-r\"><span>Organisms</span><em>71</em></div><p class=\"ds-hand\">all checked</p></div>",
+      "css": ".ds-report{max-width:28rem;padding:16px 28px 20px;background:var(--color-cream-raised,#fbfaf7);border:1px solid var(--color-rule-strong,#a7a296);border-radius:6px;box-shadow:0 1px 0 rgb(0 0 0/0.04);color:var(--color-ink,#16181b);font-family:'Archivo Variable','Archivo',system-ui,sans-serif}.ds-report-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:12px;border-bottom:2px solid var(--color-ink,#16181b)}.ds-report-h b{font-size:1.125rem;font-stretch:88%}.ds-report-h small{font-family:'Martian Mono Variable','Martian Mono',ui-monospace,monospace;font-size:0.68rem;color:var(--color-muted,#5a6068)}.ds-report-r{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px dashed var(--color-rule-strong,#a7a296);font-weight:600}.ds-report-r em{font-style:normal;font-family:'Martian Mono Variable','Martian Mono',ui-monospace,monospace;font-size:1.125rem;font-weight:500;font-variant-numeric:tabular-nums}.ds-hand{margin:16px 0 0;text-align:right;font-family:'Kalam','Segoe Print',cursive;font-size:1.35rem;line-height:1;color:var(--color-marker,#2347c5);transform:rotate(-2deg)}"
+    },
+    {
+      "name": "Rating Swatch",
+      "kind": "chip",
+      "refersTo": "matrix-cell",
+      "description": "Spectrum Matrix rating: colour plus symbol, never colour alone.",
+      "html": "<div class=\"ds-sw\"><span class=\"p\">★</span><span class=\"a\">●</span><span class=\"v\">~</span><span class=\"n\">–</span><span class=\"u\">?</span></div>",
+      "css": ".ds-sw{display:flex;gap:6px}.ds-sw span{display:inline-flex;width:24px;height:24px;align-items:center;justify-content:center;border-radius:2px;font-family:'Martian Mono Variable','Martian Mono',ui-monospace,monospace;font-size:0.8rem;font-weight:500;color:var(--color-ink,#16181b)}.ds-sw span:hover{outline:1px solid var(--color-ink,#16181b)}.ds-sw .p{background:var(--color-r-preferred,#0072b2);color:#fff}.ds-sw .a{background:var(--color-r-active,#56b4e9)}.ds-sw .v{background:var(--color-r-variable,#e69f00)}.ds-sw .n{background:var(--color-r-none,#e9e1d1);color:var(--color-muted,#5a6068)}.ds-sw .u{background-color:var(--color-r-unreviewed,#c4beb3);background-image:repeating-linear-gradient(135deg,transparent 0 3px,rgb(255 255 255/0.35) 3px 5px);color:var(--color-ink-soft,#3d424a)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Plate on the Bench",
+    "overview": "**Creative North Star: \"The Plate on the Bench\"**\n\nEvery surface reads like something a microbiologist handles: a Kirby-Bauer plate read against a dark bench, and a lab report filed beside it. The landing page and all chrome (offer bar, header, phone tab bar, footer) sit on matte charcoal bench; working pages sit on lab-report paper in graphite ink. The same few materials cross both: Mueller-Hinton amber, a cream bacterial lawn, white paper discs printed with lab codes, Sharpie-blue marker in an Indian hand, mm-ruler hairlines and ruled result fields.\n\nDensity is that of a report, not a brochure: ruled rows, tabular figures, hairline dividers, one clear action per block. Persuasion comes from the real reviewed data operating in front of the reader, so the signature component is a working instrument (the agar plate) rather than an illustration. Motion is diffusive and slow, the way a zone of inhibition grows: long exponential ease-outs, nothing bounces.\n\nThe previous Bug & Drug look (cream/ink/red/gold with Playfair Display, EB Garamond and DM Mono) is retired; its leftovers on inner pages are drift, not reference.",
+    "keyCharacteristics": [
+      "Two grounds, one world: charcoal bench for the landing hero, India band and all chrome; report paper for reading and working pages.",
+      "Marker blue is the only action colour; amber belongs to the plate and the offer; crimson is for warnings and redundancy.",
+      "Archivo at condensed widths for display and UI, Martian Mono only for codes, figures and data headers, Source Serif 4 for long reading, Kalam only as handwritten marker annotation.",
+      "Ruled, tabular structure (lab-report rows, dashed result lines, hairline grids) instead of cards.",
+      "One authored motion moment per view, growing like diffusion; full static fallback for reduced motion."
+    ],
+    "rules": [
+      {
+        "name": "The One Marker Rule",
+        "body": "Marker blue means \"you can act here\". If it isn't a button, link, focus ring or handwritten note, it isn't blue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Amber Is the Plate Rule",
+        "body": "Amber belongs to the agar and the offer. It is never a text colour on paper and never a second action colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Symbol Travels Rule",
+        "body": "A matrix rating is never shown by colour alone; swatch, cell and plate reading all carry the symbol or label.",
+        "section": "colors"
+      },
+      {
+        "name": "The Width Not Weight Rule",
+        "body": "Display hierarchy is set by the width axis (82% hero, 88% headings, 90–92% UI) and size, with weight held at 600–700. Don't reach for 800–900.",
+        "section": "typography"
+      },
+      {
+        "name": "The Mono Means Data Rule",
+        "body": "Martian Mono is for codes, figures, measurements and matrix headers. It never labels a section.",
+        "section": "typography"
+      },
+      {
+        "name": "The Marker Annotates Rule",
+        "body": "Kalam is a margin note: one short phrase beside the thing it annotates, in marker blue, slightly rotated. Never a heading, never a paragraph, never a button label.",
+        "section": "typography"
+      },
+      {
+        "name": "The Objects Cast Shadows Rule",
+        "body": "Only things that would physically sit on a bench (dish, disc, label) and the primary button cast shadows. Panels, cards and sections never do.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** put the landing hero, India band and all chrome on bench (#121315) and working pages on report paper (#f3f1ec).",
+      "**Do** use marker blue for every action and focus ring, and nothing else that isn't an action or a handwritten note.",
+      "**Do** set display type in Archivo by width (82% hero, 88% headings) at 700, tracking no tighter than -0.03em.",
+      "**Do** lay data out as a lab report: ruled header, column rules, dashed result rows, mono tabular figures.",
+      "**Do** annotate with one short Kalam phrase in marker blue, rotated -2° to -3°, beside the thing it describes.",
+      "**Do** carry every matrix rating's symbol with its colour, and hatch unreviewed cells.",
+      "**Do** grow things diffusively (expo or quartic ease-out, 0.9–1.5s) and give every animated element a finished static state for reduced motion.",
+      "**Do** keep tap targets at 44px or more (56px for tabs and rack discs) and clear the phone tab bar at the page foot."
+    ],
+    "donts": [
+      "**Don't** put a label, kicker or eyebrow above a heading, in mono, red or otherwise. The heading speaks for itself.",
+      "**Don't** use amber as text on paper or as a second action colour.",
+      "**Don't** use matrix-scale colours for anything but rating data.",
+      "**Don't** give panels or cards shadows; only bench objects and the primary button cast one.",
+      "**Don't** use Martian Mono for prose or section labels, or Kalam for headings, paragraphs or buttons.",
+      "**Don't** bring back the retired look: Playfair Display, EB Garamond, DM Mono, or the red-segment ruler divider."
+    ]
+  }
+}

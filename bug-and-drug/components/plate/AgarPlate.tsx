@@ -46,7 +46,7 @@ function useLawn(el: React.RefObject<HTMLDivElement | null>, reduce: boolean) {
   useEffect(() => {
     const node = el.current;
     if (!node || reduce) return;
-    let effect: { destroy: () => void } | null = null;
+    let effect: { destroy: () => void; resize?: () => void } | null = null;
     let cancelled = false;
     let starting = false;
     const start = async () => {
@@ -71,7 +71,10 @@ function useLawn(el: React.RefObject<HTMLDivElement | null>, reduce: boolean) {
     const stop = () => { effect?.destroy(); effect = null; setLive(false); };
     const io = new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop()), { rootMargin: '120px' });
     io.observe(node);
-    return () => { cancelled = true; io.disconnect(); stop(); };
+    // The dish settles after fonts and layout load: keep the live lawn's canvas the size of the dish.
+    const ro = new ResizeObserver(() => effect?.resize?.());
+    ro.observe(node);
+    return () => { cancelled = true; io.disconnect(); ro.disconnect(); stop(); };
   }, [el, reduce]);
   return live;
 }
@@ -89,7 +92,7 @@ function ZoneGauge({ rating }: { rating: Rating }) {
         ))}
         <span className="absolute bottom-0 left-0 h-[3px] bg-lawn transition-[width] duration-700" style={{ width: `${pct}%` }} />
       </span>
-      <span className="mt-1 block font-mono text-[0.6rem] text-bench-muted">zone {ZONE[rating] === 0 ? 'none' : `${Math.round(pct)}% of the widest`}</span>
+      <span className="mt-1 block font-mono text-[0.7rem] text-bench-muted">zone {ZONE[rating] === 0 ? 'none' : `${Math.round(pct)}% of the widest`}</span>
     </span>
   );
 }

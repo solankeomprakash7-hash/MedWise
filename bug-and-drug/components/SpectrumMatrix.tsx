@@ -119,7 +119,7 @@ export function SpectrumMatrix({ m, showDrafts, pearls = [] }: { m: CompactMatri
   }, [m]);
 
   // Selection highlight as a tiny stylesheet: no grid re-render on tap.
-  const hl = 'background-color: rgb(168 34 27 / 0.12)';
+  const hl = 'background-color: rgb(176 32 46 / 0.12)';
   const css = !sel ? '' : sel.kind === 'cell'
     ? `.mx td[data-d="${sel.di}"],.mx tr[data-o="${sel.oi}"]>td{${hl}} .mx [data-k="c:${sel.di}:${sel.oi}"]{outline:2px solid var(--color-ink);outline-offset:1px} .mx th[data-dh="${sel.di}"] button,.mx tr[data-o="${sel.oi}"] th button{color:var(--color-red)}`
     : sel.kind === 'drug'

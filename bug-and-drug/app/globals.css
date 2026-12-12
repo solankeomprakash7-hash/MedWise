@@ -145,7 +145,7 @@
     user-select: none;
   }
   .mx[data-zoom="0"] .mx-cell { font-size: 0; }
-  @keyframes mx-pulse { 0%, 100% { box-shadow: 0 0 0 2px var(--color-red); } 50% { box-shadow: 0 0 0 4px rgb(168 34 27 / 0.35); filter: saturate(1.25); } }
+  @keyframes mx-pulse { 0%, 100% { box-shadow: 0 0 0 2px var(--color-red); } 50% { box-shadow: 0 0 0 4px rgb(176 32 46 / 0.35); filter: saturate(1.25); } }
   .mx-cell:hover { outline: 1px solid var(--color-ink); outline-offset: 0; }
 
   /* Unreviewed matrix cells: grey with fine diagonal hatching */
