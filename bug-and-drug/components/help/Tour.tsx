@@ -1,11 +1,13 @@
 'use client';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
+import Link from 'next/link';
 import { X } from 'lucide-react';
 import { Cocci } from './Cocci';
 
 const KEY = 'bd-tour-seen';
+const NOW = 'bd-tour-now'; // set by "Take the tour" just before going home
 export const TOUR_EVENT = 'bd:tour';
 
 type Step = { target?: string; title: string; body: string };
@@ -33,7 +35,6 @@ function visibleTarget(name: string): HTMLElement | null {
 /** First visit: Cocci walks a new visitor through the site in a few short steps. Skippable; replayable from the guide. */
 export function Tour() {
   const path = usePathname();
-  const router = useRouter();
   const [steps, setSteps] = useState<Step[] | null>(null);
   const [i, setI] = useState(0);
   const [rect, setRect] = useState<DOMRect | null>(null);
@@ -49,7 +50,8 @@ export function Tour() {
   // First visit (or ?tour=1 / a replay event): start once the page has settled.
   useEffect(() => {
     if (path === '/guide' || path === '/about' || path.startsWith('/admin') || path.startsWith('/account')) return;
-    const forced = new URLSearchParams(window.location.search).get('tour') === '1';
+    let forced = new URLSearchParams(window.location.search).get('tour') === '1';
+    try { if (sessionStorage.getItem(NOW) === '1') { forced = true; sessionStorage.removeItem(NOW); } } catch { /* ignore */ }
     let seen = true;
     try { seen = localStorage.getItem(KEY) === '1'; } catch { /* private mode: don't nag */ }
     if (!forced && seen) return;
@@ -67,8 +69,10 @@ export function Tour() {
     setSteps(null);
     setRect(null);
     try { localStorage.setItem(KEY, '1'); } catch { /* ignore */ }
-    if (new URLSearchParams(window.location.search).get('tour') === '1') router.replace(path, { scroll: false });
-  }, [path, router]);
+    // Drop ?tour=1 from the address bar without a navigation (also safe in the static preview).
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('tour')) { url.searchParams.delete('tour'); history.replaceState(history.state, '', url); }
+  }, []);
 
   const step = steps?.[i];
 
@@ -171,20 +175,19 @@ export function Tour() {
   );
 }
 
-/** A button that replays the tour from the home page. */
+/** A link that replays the tour on the home page (a plain link, so it also works in the static preview). */
 export function ReplayTour({ className }: { className?: string }) {
-  const router = useRouter();
   const path = usePathname();
   return (
-    <button
-      type="button"
+    <Link
+      href="/"
       className={className}
-      onClick={() => {
-        if (path === '/') window.dispatchEvent(new Event(TOUR_EVENT));
-        else router.push('/?tour=1');
-      }}
+      // The flag is set on pointer/key down, before any click handler can navigate away.
+      onPointerDown={() => { if (path !== '/') try { sessionStorage.setItem(NOW, '1'); } catch { /* ignore */ } }}
+      onKeyDown={(e) => { if (e.key === 'Enter' && path !== '/') try { sessionStorage.setItem(NOW, '1'); } catch { /* ignore */ } }}
+      onClick={(e) => { if (path === '/') { e.preventDefault(); window.dispatchEvent(new Event(TOUR_EVENT)); } }}
     >
       <Cocci size={36} still className="-my-1" /> Take the tour with Cocci
-    </button>
+    </Link>
   );
 }
