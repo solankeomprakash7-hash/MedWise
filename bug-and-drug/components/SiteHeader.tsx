@@ -15,19 +15,24 @@ const isActive = (path: string, href: string) => (href === '/' ? path === '/' : 
 
 export function Wordmark() {
   return (
-    <Link href="/" className="group flex items-baseline gap-2" aria-label="MedWise Bug & Drug, home">
-      <span className="font-display text-[1.35rem] font-semibold tracking-tight">MedWise</span>
-      <span className="label !text-[0.62rem] text-red">Bug&nbsp;&amp;&nbsp;Drug</span>
+    <Link href="/" className="group flex min-h-11 items-center gap-2.5" aria-label="MedWise Bug & Drug, home">
+      {/* the mark: an antibiotic disc with its clear zone */}
+      <span aria-hidden className="relative grid size-7 place-items-center rounded-full bg-agar">
+        <span className="absolute inset-[3px] rounded-full bg-bench" />
+        <span className="relative size-2.5 rounded-full bg-lawn transition-transform duration-300 group-hover:scale-125" />
+      </span>
+      <span className="text-[1.12rem] font-bold tracking-[-0.01em] [font-stretch:85%]">MedWise</span>
+      <span className="font-mono text-[0.62rem] uppercase tracking-[0.06em] text-agar [font-stretch:85%]">Bug&nbsp;&amp;&nbsp;Drug</span>
     </Link>
   );
 }
 
 export function OfferBanner({ text, short }: { text: string; short: string }) {
   return (
-    <aside aria-label="Launch offer" className="bg-ink text-cream">
+    <aside aria-label="Launch offer" className="bg-agar text-ink">
       <div className="mx-auto flex max-w-6xl items-center justify-center gap-3 px-5 py-2 text-center">
-        <span className="font-mono text-[0.7rem] tracking-[0.06em] sm:text-[0.75rem]"><span className="sm:hidden">{short}</span><span className="hidden sm:inline">{text}</span></span>
-        <Link href="/pricing" className="label shrink-0 !text-[0.65rem] text-gold underline underline-offset-4">View offer</Link>
+        <span className="text-[0.8rem] font-medium sm:text-[0.85rem]"><span className="sm:hidden">{short}</span><span className="hidden sm:inline">{text}</span></span>
+        <Link href="/pricing" className="shrink-0 text-[0.8rem] font-semibold underline underline-offset-4 sm:text-[0.85rem]">View offer</Link>
       </div>
     </aside>
   );
@@ -36,7 +41,7 @@ export function OfferBanner({ text, short }: { text: string; short: string }) {
 export function SiteHeader() {
   const path = usePathname();
   return (
-    <header className="sticky top-0 z-40 border-b border-rule bg-cream/92 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 border-b border-bench-rule bg-bench text-bench-ink">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-5 sm:px-8">
         <Wordmark />
         <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
@@ -46,15 +51,15 @@ export function SiteHeader() {
               href={n.href}
               aria-current={isActive(path, n.href) ? 'page' : undefined}
               className={cx(
-                'label relative px-3 py-2 transition-colors',
-                isActive(path, n.href) ? 'text-ink after:absolute after:inset-x-3 after:-bottom-[9px] after:h-[2px] after:bg-red' : 'text-muted hover:text-ink',
+                'relative px-3 py-2 text-[0.92rem] font-medium transition-colors duration-200',
+                isActive(path, n.href) ? 'text-bench-ink after:absolute after:inset-x-3 after:-bottom-[9px] after:h-[2px] after:bg-agar' : 'text-bench-muted hover:text-bench-ink',
               )}
             >
               {n.label}
             </Link>
           ))}
         </nav>
-        <Link href="/account" aria-label="Your account" className={cx('inline-flex size-11 items-center justify-center rounded-[3px] hover:text-red', isActive(path, '/account') ? 'text-red' : 'text-muted')}>
+        <Link href="/account" aria-label="Your account" className={cx('inline-flex size-11 items-center justify-center rounded-[6px] transition-colors hover:text-bench-ink', isActive(path, '/account') ? 'text-agar' : 'text-bench-muted')}>
           <UserRound className="size-5" strokeWidth={1.6} />
         </Link>
       </div>
@@ -68,7 +73,7 @@ export function MobileTabBar() {
   return (
     <nav
       aria-label="Main"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-rule bg-cream-raised/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-sm md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-bench-rule bg-bench pb-[env(safe-area-inset-bottom)] text-bench-ink md:hidden"
     >
       <ul className="grid grid-cols-4">
         {NAV.map((n) => {
@@ -79,10 +84,10 @@ export function MobileTabBar() {
               <Link
                 href={n.href}
                 aria-current={active ? 'page' : undefined}
-                className={cx('flex min-h-14 flex-col items-center justify-center gap-1', active ? 'text-red' : 'text-muted')}
+                className={cx('flex min-h-14 flex-col items-center justify-center gap-1 transition-colors', active ? 'text-agar' : 'text-bench-muted')}
               >
                 <Icon className="size-5" strokeWidth={active ? 2 : 1.6} />
-                <span className="label !text-[0.6rem] !tracking-[0.08em]">{n.label}</span>
+                <span className="text-[0.7rem] font-medium">{n.label}</span>
               </Link>
             </li>
           );

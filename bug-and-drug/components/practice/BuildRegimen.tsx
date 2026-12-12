@@ -171,7 +171,7 @@ export function BuildRegimen({ matrix, syndromes, sources }: { matrix: CompactMa
             <option value="">All classes</option>
             {matrix.classes.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
           </select>
-          <ul className="mt-3 max-h-[16rem] overflow-y-auto border-y border-rule lg:max-h-[28rem]">
+          <ul data-lenis-prevent className="mt-3 max-h-[16rem] overflow-y-auto border-y border-rule lg:max-h-[28rem]">
             {list.map(({ d, di }) => {
               const on = picked.includes(di);
               return (

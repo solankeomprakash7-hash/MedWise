@@ -60,7 +60,7 @@ function Stage({ act, counter, run }: { act: MechanismAct; counter: Counter | nu
       {/* the target */}
       <motion.rect x={t.x - 9} y={t.y - 9} width="18" height="18" rx={targetChanged ? 2 : 9}
         animate={{ fill: targetChanged ? RED : INK, rotate: targetChanged ? 45 : 0 }} transition={{ duration: reduce ? 0 : 0.6 }} style={{ transformOrigin: `${t.x}px ${t.y}px` }} />
-      <text x={t.x} y={t.y + 26} textAnchor="middle" fontFamily="DM Mono, monospace" fontSize="8" fill={INK}>{t.label.toUpperCase()}</text>
+      <text x={t.x} y={t.y + 26} textAnchor="middle" fontFamily="Martian Mono Variable, Martian Mono, monospace" fontSize="8" fill={INK}>{t.label.toUpperCase()}</text>
       {/* the drug */}
       {PARTICLES.map((i) => (
         <motion.circle key={`${run}-${i}`} r="4" fill={GOLD} stroke="#66480f" strokeWidth="0.8"

@@ -1,36 +1,79 @@
 import Link from 'next/link';
-import { BookOpen, Check, FlaskConical, Grid3x3, Layers, MapPin, Minus, Stethoscope } from 'lucide-react';
+import { Check, Minus } from 'lucide-react';
+import { AgarPlate, type PlateData } from '@/components/plate/AgarPlate';
 import { MatrixPreview } from '@/components/MatrixPreview';
-import { Badge, ButtonLink, Container, Kicker, Ruler, SectionHeading } from '@/components/ui';
-import { loadModules, loadSettings, loadTools } from '@/lib/content';
-import { getMatrixData } from '@/lib/matrixData';
-import { catalogueStats } from '@/lib/stats';
+import { ButtonLink, Container } from '@/components/ui';
+import { Reveal } from '@/components/motion/Reveal';
+import { Checklist } from '@/components/landing/Checklist';
+import { IndiaMarquee } from '@/components/landing/Marquee';
+import SplitText from '@/components/reactbits/SplitText';
+import CountUp from '@/components/reactbits/CountUp';
+import GlareHover from '@/components/reactbits/GlareHover';
 import { CollegeSignup } from '@/components/CollegeSignup';
+import { loadCases, loadCoverage, loadDrugs, loadModules, loadOrganisms, loadSettings, loadTools } from '@/lib/content';
+import { getMatrixData } from '@/lib/matrixData';
+import { displayRating } from '@/lib/ratings';
+import { catalogueStats } from '@/lib/stats';
 import { business } from '@/lib/business';
+
+/* The plate: ten organisms that grow on an ordinary plate, twelve discs a ward actually reaches for. */
+const PLATE_ORGS = ['esbl-e-coli', 'escherichia-coli', 'esbl-k-pneumoniae', 'pseudomonas-aeruginosa', 'acinetobacter-baumannii', 'mssa', 'mrsa', 'enterococcus-faecalis', 'streptococcus-pneumoniae', 'salmonella-typhi'];
+const PLATE_DISCS: [string, string, string][] = [
+  ['ampicillin', 'AMP', 'Ampicillin'], ['amoxicillin-clavulanate', 'AMC', 'Amox-clav'], ['ceftriaxone', 'CRO', 'Ceftriaxone'], ['piperacillin-tazobactam', 'TZP', 'Pip-taz'],
+  ['meropenem', 'MEM', 'Meropenem'], ['amikacin', 'AK', 'Amikacin'], ['ciprofloxacin', 'CIP', 'Ciprofloxacin'], ['nitrofurantoin', 'NIT', 'Nitrofurantoin'],
+  ['vancomycin', 'VA', 'Vancomycin'], ['linezolid', 'LZD', 'Linezolid'], ['doxycycline', 'DO', 'Doxycycline'], ['colistin', 'CL', 'Colistin'],
+];
+
+const CHECKLIST = [
+  { q: 'Is it really an infection?', line: 'Fever, a raised count and a positive culture are not a diagnosis on their own.' },
+  { q: 'Where is it?', line: 'The site decides the likely bugs, the drug that reaches them and the duration.' },
+  { q: 'Which bugs are likely?', line: 'Name them before you name a drug.' },
+  { q: 'How sick is the patient?', line: 'Sepsis and shock change how broad you start and how fast.' },
+  { q: 'What does local resistance say?', line: 'Your ward’s antibiogram, ESBL and carbapenemase rates, and this patient’s past cultures.' },
+  { q: 'Which is the narrowest drug that works?', line: 'Access before Watch, Watch before Reserve.' },
+  { q: 'What dose, by which route?', line: 'Loading doses, kidney function and whether the gut works.' },
+  { q: 'When will you review and stop?', line: 'Write the 48–72 hour review and the stop date on day one.' },
+];
+
+const INDIA = [
+  ['Scrub typhus', 'Enteric fever', 'Leptospirosis', 'Melioidosis', 'XDR typhoid', 'Rickettsial fevers'],
+  ['ESBL', 'NDM', 'OXA-48', 'CRAB', 'DTR Pseudomonas', 'MRSA', 'AWaRe'],
+];
 
 export default function Landing() {
   const settings = loadSettings();
   const modules = loadModules();
-  const tools = loadTools();
-  const stats = catalogueStats(modules, tools.length);
+  const stats = catalogueStats(modules, loadTools().length);
+  const drugs = loadDrugs();
+  const orgs = loadOrganisms();
+  const coverage = loadCoverage();
+  const reviewed = coverage.filter((c) => c.reviewed).length;
+  const cases = loadCases().length;
+  const { offer } = settings;
+  const inr = (n: number) => `₹${n.toLocaleString('en-IN')}`;
+
+  // Only what the matrix itself would show: unreviewed cells never reach the plate.
+  const plate: PlateData = {
+    drugs: PLATE_DISCS.map(([id, code, short]) => ({ id, code, short, name: drugs.find((d) => d.id === id)!.name })),
+    orgs: PLATE_ORGS.map((id) => { const o = orgs.find((x) => x.id === id)!; return { id, short: o.short, name: o.name }; }),
+    cells: Object.fromEntries(
+      coverage
+        .filter((c) => PLATE_ORGS.includes(c.organism) && PLATE_DISCS.some(([d]) => d === c.drug) && displayRating(c, settings.showDraftRatings) !== 'unreviewed')
+        .map((c) => [`${c.drug}|${c.organism}`, { rating: c.rating, reason: c.reason }]),
+    ),
+  };
+
   const matrix = getMatrixData(
     ['amoxicillin', 'cloxacillin', 'ceftriaxone', 'piperacillin-tazobactam', 'meropenem', 'vancomycin', 'doxycycline', 'nitrofurantoin'],
     ['streptococcus-pyogenes', 'streptococcus-pneumoniae', 'mssa', 'mrsa', 'enterococcus-faecalis', 'escherichia-coli', 'esbl-e-coli', 'pseudomonas-aeruginosa', 'orientia-tsutsugamushi', 'bacteroides-fragilis'],
   );
-  const { offer } = settings;
-  const inr = (n: number) => `₹${n.toLocaleString('en-IN')}`;
 
-  const sections = [
-    { icon: BookOpen, name: 'Learn', href: '/learn', line: `${stats.modules} modules, ${stats.lessons} short lessons, each ending in a quiz. Paths for students, interns, residents and consultants.` },
-    { icon: FlaskConical, name: 'Practice', href: '/practice', line: 'Treat a patient from day 0 to day 7, take the Daily Bug Challenge, and drill with spaced-repetition flashcards.' },
-    { icon: Grid3x3, name: 'Reference', href: '/reference', line: 'The Spectrum Matrix: every drug against every organism, with a reason and a source for each cell.' },
-  ];
-
-  const different = [
-    { icon: MapPin, title: 'India first', body: 'Built around Indian resistance (ESBL and carbapenemases in our hospitals), tropical fevers like scrub typhus and enteric fever, the national treatment guidelines, and the WHO AWaRe group of every drug.' },
-    { icon: Layers, title: 'The Redundancy Detector', body: 'Pick two or more drugs and their overlapping cover lights up, followed by one question: what does the second drug add?' },
-    { icon: BookOpen, title: 'One routine for every decision', body: 'Every lesson plugs into the same eight-step bedside checklist, so what you learn turns into what you prescribe.' },
-    { icon: Stethoscope, title: 'Written by a practising physician', body: 'Each lesson carries an author’s note from the ward: the pearl you would otherwise learn from a senior at 3 a.m.' },
+  const report = [
+    { test: 'Antibiotics', value: drugs.length, note: 'Every systemic class, from penicillin to cefiderocol, with Indian-market drugs included' },
+    { test: 'Organisms', value: orgs.length, note: 'Gram-positive to mycobacteria, with resistant forms as their own rows' },
+    { test: 'Coverage ratings', value: coverage.length, note: `${reviewed === coverage.length ? 'All' : reviewed.toLocaleString('en-IN')} reviewed by a consultant microbiologist and an infectious disease specialist` },
+    { test: 'Lessons', value: stats.lessons, note: `${stats.modules} modules, about ${stats.hours} hours, each lesson ending in a quiz` },
+    { test: 'Case simulations', value: cases, note: 'Treat a patient from day 0 to the stop date' },
   ];
 
   const plans: { feature: string; free: string | boolean; paid: string | boolean }[] = [
@@ -41,137 +84,190 @@ export default function Landing() {
     { feature: 'Quiz Bank and flashcards', free: 'Free-lesson questions, Spectrum deck', paid: 'Everything' },
     { feature: 'Gram Stain Lab and Mechanism Theatre', free: true, paid: true },
     { feature: 'Build-a-Regimen', free: '3 syndromes', paid: 'Every syndrome' },
-    { feature: 'Learning paths and progress on every device', free: true, paid: true },
+    { feature: 'Progress on every device', free: true, paid: true },
   ];
   const cell = (v: string | boolean) =>
     v === true ? <Check aria-label="Included" className="mx-auto size-5 text-green" /> : v === false ? <Minus aria-label="Not included" className="mx-auto size-5 text-rule-strong" /> : <span className="text-[0.95rem]">{v}</span>;
 
   return (
     <>
-      {/* Hero */}
-      <section className="border-b border-rule">
-        <Container className="grid items-center gap-10 py-10 sm:py-16 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
-          <div>
-            <Kicker>For students, interns, residents and doctors in India</Kicker>
-            <h1 className="mt-4 text-[2.6rem] leading-[1.04] sm:text-6xl">
-              Know which drug covers which bug, <em className="text-red">and why.</em>
-            </h1>
-            <p className="mt-5 max-w-xl text-xl text-ink-soft">{settings.brand.tagline}</p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <ButtonLink href="/reference" size="lg">Try the matrix free</ButtonLink>
-              <ButtonLink href="/learn" size="lg" variant="secondary">Start free lessons</ButtonLink>
+      {/* The bench: the question, and a plate that answers it */}
+      <section className="relative overflow-hidden bg-bench text-bench-ink">
+        <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.5]" style={{ backgroundImage: 'radial-gradient(circle at 78% 30%, rgb(226 162 58 / 0.12), transparent 45%), linear-gradient(rgb(255 255 255 / 0.025) 1px, transparent 1px)', backgroundSize: 'auto, 100% 32px' }} />
+        <Container className="relative grid items-start gap-6 pb-14 pt-6 sm:pt-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-14 lg:pb-24 lg:pt-20">
+          <div className="lg:sticky lg:top-28">
+            <SplitText
+              tag="h1"
+              text="Which antibiotic clears this bug?"
+              splitType="words"
+              effect="rise"
+              trigger="load"
+              mask
+              duration={0.9}
+              delay={60}
+              textAlign="left"
+              className="!text-[2.55rem] font-bold leading-[0.98] tracking-[-0.03em] text-bench-ink [font-stretch:82%] sm:!text-[4.2rem] lg:!text-[5.1rem]"
+            />
+            <p className="mt-4 max-w-xl text-[1.02rem] leading-relaxed text-bench-muted sm:mt-5 sm:text-xl">
+              {drugs.length} antibiotics against {orgs.length} organisms, {coverage.length.toLocaleString('en-IN')} ratings checked by specialists, with India’s resistance built in.<span className="hidden sm:inline"> Then lessons and cases that turn it into prescribing.</span>
+            </p>
+            <div className="mt-5 flex flex-wrap gap-2.5 sm:mt-7 sm:gap-3">
+              <ButtonLink href="/reference" size="lg" data-primary className="max-sm:!px-4 max-sm:!text-[0.95rem]">Open the matrix</ButtonLink>
+              <ButtonLink href="/learn" size="lg" variant="bench" className="max-sm:!px-4 max-sm:!text-[0.95rem]">Free lessons</ButtonLink>
             </div>
-            <p className="label mt-4 !text-[0.65rem] text-muted">No sign-in needed</p>
+            <p className="mt-4 hidden text-[0.9rem] text-bench-muted sm:block">No sign-in needed.</p>
           </div>
-          <MatrixPreview data={matrix} showDrafts={settings.showDraftRatings} />
+          <AgarPlate data={plate} defaultOrg="esbl-e-coli" demo={['ceftriaxone', 'meropenem']} />
         </Container>
       </section>
 
-      {/* The three sections */}
-      <section className="py-16 sm:py-20">
+      {/* The bench report: the size of the thing, counted from the files */}
+      <section className="py-16 sm:py-24">
         <Container>
-          <SectionHeading kicker="One platform, three ways in" title="Learn it, practise it, look it up." />
-          <div className="mt-10 grid gap-px border border-rule bg-rule md:grid-cols-3">
-            {sections.map(({ icon: Icon, name, href, line }) => (
-              <Link key={name} href={href} className="group bg-cream p-6 transition-colors hover:bg-cream-raised">
-                <Icon className="size-6 text-red" strokeWidth={1.5} />
-                <h3 className="mt-4 text-2xl">{name}</h3>
-                <p className="mt-2 text-ink-soft">{line}</p>
-                <span className="label mt-4 inline-block text-ink underline decoration-rule-strong underline-offset-4 group-hover:decoration-red">Open {name}</span>
-              </Link>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* What makes it different */}
-      <section className="border-y border-rule bg-paper/50 py-16 sm:py-20">
-        <Container>
-          <SectionHeading kicker="Why MedWise" title="Made for the wards you actually work on." />
-          <div className="mt-10 grid gap-x-10 gap-y-10 sm:grid-cols-2">
-            {different.map(({ icon: Icon, title, body }) => (
-              <div key={title} className="border-t border-ink pt-5">
-                <Icon className="size-5 text-red" strokeWidth={1.6} />
-                <h3 className="mt-3 text-2xl">{title}</h3>
-                <p className="mt-2 text-ink-soft">{body}</p>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* Free vs paid */}
-      <section className="py-16 sm:py-20">
-        <Container narrow>
-          <SectionHeading kicker="Free and Founding Member" title="Start free. Unlock everything when you are ready." />
-          <div className="mt-8 overflow-hidden border border-ink">
-            <table className="w-full border-collapse text-left">
-              <thead>
-                <tr className="bg-ink text-cream">
-                  <th scope="col" className="label p-3 !text-[0.65rem]">Feature</th>
-                  <th scope="col" className="label w-[28%] p-3 text-center !text-[0.65rem]">Free</th>
-                  <th scope="col" className="label w-[30%] p-3 text-center !text-[0.65rem] text-gold">{offer.name}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {plans.map((p) => (
-                  <tr key={p.feature} className="border-t border-rule">
-                    <th scope="row" className="p-3 font-normal">{p.feature}</th>
-                    <td className="p-3 text-center">{cell(p.free)}</td>
-                    <td className="bg-gold-wash/40 p-3 text-center">{cell(p.paid)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </Container>
-      </section>
-
-      {/* Launch offer */}
-      <section id="offer" className="scroll-mt-24 pb-16 sm:pb-20">
-        <Container narrow>
-          <div className="border-2 border-gold bg-gold-wash/60 p-6 sm:p-10">
-            <Badge tone="gold">Launch offer</Badge>
-            <h2 className="mt-4 text-3xl sm:text-4xl">Become a {offer.name}</h2>
-            <div className="mt-6 flex flex-wrap items-end gap-x-6 gap-y-2">
-              <p className="font-display text-6xl font-semibold tabular-nums">{inr(offer.introPrice)}</p>
-              <p className="pb-2 text-ink-soft">
-                {offer.introBilling}, for the first {offer.introLimit.toLocaleString('en-IN')} members.
-                <br />Then {inr(offer.regularPrice)} {offer.regularBilling}.
+          <Reveal className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+            <div>
+              <h2 className="text-[2.1rem] leading-[1.04] sm:text-5xl">A full bench, not a cheat sheet.</h2>
+              <p className="mt-5 max-w-md text-lg text-ink-soft">
+                Each rating carries a one-line reason, an India note where it matters, the WHO AWaRe group and its source: ICMR, WHO, Harrison’s, Sanford, IDSA.
               </p>
             </div>
-            <Ruler className="mt-6" />
-            <ul className="mt-6 grid gap-2 sm:grid-cols-2">
-              {['Every lesson in every module', 'All case simulations', 'Quiz Bank and flashcards', 'All interactive labs'].map((f) => (
-                <li key={f} className="flex items-center gap-2"><Check className="size-4 text-green" />{f}</li>
+            <div className="border-y-2 border-ink">
+              <div className="grid grid-cols-[1fr_auto] border-b border-ink py-2 sm:grid-cols-[11rem_6rem_1fr]">
+                <span className="label !text-[0.6rem] text-muted">Item</span>
+                <span className="label text-right !text-[0.6rem] text-muted sm:text-left">Count</span>
+                <span className="label hidden !text-[0.6rem] text-muted sm:block">Detail</span>
+              </div>
+              {report.map((r) => (
+                <div key={r.test} className="grid grid-cols-[1fr_auto] gap-x-4 border-b border-rule py-4 last:border-b-0 sm:grid-cols-[11rem_6rem_1fr]">
+                  <span className="font-semibold">{r.test}</span>
+                  <span className="text-right font-mono text-lg font-medium tabular-nums sm:text-left">
+                    <span className="sr-only">{r.value.toLocaleString('en-IN')}</span>
+                    <span aria-hidden><CountUp to={r.value} separator="," duration={1.6} trigger="view" /></span>
+                  </span>
+                  <span className="col-span-2 mt-1 text-[0.95rem] text-ink-soft sm:col-span-1 sm:mt-0">{r.note}</span>
+                </div>
               ))}
-            </ul>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <ButtonLink href="/pricing" variant="gold" size="lg">See the offer</ButtonLink>
-              <ButtonLink href="/learn" variant="ghost">Try the free lessons first</ButtonLink>
+            </div>
+          </Reveal>
+        </Container>
+      </section>
+
+      {/* The routine */}
+      <section className="border-y border-rule bg-paper/60 py-16 sm:py-24">
+        <Container>
+          <Checklist steps={CHECKLIST} />
+        </Container>
+      </section>
+
+      {/* India first */}
+      <section className="overflow-hidden bg-bench py-14 text-bench-ink sm:py-20">
+        <Container>
+          <Reveal className="max-w-3xl">
+            <h2 className="text-[2.1rem] leading-[1.04] sm:text-5xl">Written for Indian wards.</h2>
+            <p className="mt-5 text-lg text-bench-muted">
+              Most antibiotic references assume a hospital where ESBL is uncommon and scrub typhus is a footnote. Here, carbapenemases have their own lessons, tropical fevers have their own module, and every drug wears its AWaRe tag.
+            </p>
+          </Reveal>
+        </Container>
+        <div className="mt-10 grid gap-1 text-lawn">
+          <IndiaMarquee rows={INDIA} />
+        </div>
+      </section>
+
+      {/* Three ways in */}
+      <section className="py-16 sm:py-24">
+        <Container>
+          <Reveal>
+            <h2 className="max-w-2xl text-[2.1rem] leading-[1.04] sm:text-5xl">Look it up. Learn why. Treat a patient.</h2>
+          </Reveal>
+          <div className="mt-12 grid gap-14">
+            <Reveal className="grid items-center gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-14">
+              <div>
+                <h3 className="text-3xl">Reference</h3>
+                <p className="mt-3 max-w-md text-lg text-ink-soft">
+                  The Spectrum Matrix: tap any cell for the reason, the India note and the source. Pick two or three drugs and the Redundancy Detector shows where they overlap.
+                </p>
+                <ButtonLink href="/reference" variant="ghost" className="mt-4 !px-0">Open the matrix</ButtonLink>
+              </div>
+              <GlareHover variant="sheen" mode="hover" glareColor="#ffffff" glareOpacity={0.35} borderRadius="6px" background="transparent" borderColor="transparent" width="100%" height="auto">
+                <MatrixPreview data={matrix} showDrafts={settings.showDraftRatings} />
+              </GlareHover>
+            </Reveal>
+            <div className="grid gap-px border-y border-ink bg-rule sm:grid-cols-2">
+              <Link href="/learn" className="group bg-cream p-6 transition-colors duration-200 hover:bg-cream-raised sm:p-8">
+                <h3 className="text-3xl">Learn</h3>
+                <p className="mt-3 text-ink-soft">
+                  {stats.modules} modules and {stats.lessons} short lessons, from the Gram stain to CRAB. Each has an author’s note from the ward and ends in a quiz. Two lessons in every module are free.
+                </p>
+                <span className="mt-5 inline-block font-semibold underline decoration-rule-strong underline-offset-4 group-hover:decoration-marker">Browse modules</span>
+              </Link>
+              <Link href="/practice" className="group bg-cream p-6 transition-colors duration-200 hover:bg-cream-raised sm:p-8">
+                <h3 className="text-3xl">Practice</h3>
+                <p className="mt-3 text-ink-soft">
+                  Treat a patient from admission to the stop date, play the Daily Bug Challenge, stain a slide in the Gram Stain Lab and build regimens against real syndromes.
+                </p>
+                <span className="mt-5 inline-block font-semibold underline decoration-rule-strong underline-offset-4 group-hover:decoration-marker">Start practising</span>
+              </Link>
             </div>
           </div>
         </Container>
       </section>
 
-      {/* Testimonials: deliberately empty until real ones exist */}
-      <section className="border-y border-rule bg-paper/50 py-14">
-        <Container narrow className="text-center">
-          <Kicker>From learners</Kicker>
-          <p className="mx-auto mt-4 max-w-xl font-display text-2xl italic">
-            Bug &amp; Drug is opening to its first learners. Their words will appear here, and only theirs.
-          </p>
+      {/* The offer */}
+      <section id="offer" className="scroll-mt-24 border-t border-rule bg-paper/60 py-16 sm:py-24">
+        <Container>
+          <Reveal className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
+            <div>
+              <h2 className="text-[2.1rem] leading-[1.04] sm:text-5xl">Start free. Unlock the rest when you are ready.</h2>
+              <div className="mt-8 rounded-[6px] border border-gold bg-gold-wash/70 p-6">
+                <p className="font-semibold">{offer.name}</p>
+                <p className="mt-2 flex flex-wrap items-baseline gap-x-3">
+                  <span className="font-mono text-5xl font-medium tabular-nums tracking-tight">{inr(offer.introPrice)}</span>
+                  <span className="text-ink-soft">{offer.introBilling}</span>
+                </p>
+                <p className="mt-2 text-ink-soft">
+                  For the first {offer.introLimit.toLocaleString('en-IN')} members, then {inr(offer.regularPrice)} {offer.regularBilling}. Pay by UPI, card or netbanking.
+                </p>
+                <div className="mt-6 flex flex-wrap items-center gap-4">
+                  <ButtonLink href="/pricing" size="lg">See the offer</ButtonLink>
+                  <ButtonLink href="/learn" variant="ghost">Try the free lessons first</ButtonLink>
+                </div>
+              </div>
+              <p className="mt-6 text-[0.95rem] text-muted">Bug &amp; Drug is opening to its first learners. What they say will appear here, and only what they say.</p>
+            </div>
+            <div className="overflow-hidden rounded-[6px] border border-ink bg-cream-raised">
+              <table className="w-full border-collapse text-left">
+                <thead>
+                  <tr className="bg-ink text-cream">
+                    <th scope="col" className="p-3 text-[0.85rem] font-semibold">What you get</th>
+                    <th scope="col" className="w-[28%] p-3 text-center text-[0.85rem] font-semibold">Free</th>
+                    <th scope="col" className="w-[30%] p-3 text-center text-[0.85rem] font-semibold text-agar">{offer.name}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {plans.map((p) => (
+                    <tr key={p.feature} className="border-t border-rule">
+                      <th scope="row" className="p-3 font-normal">{p.feature}</th>
+                      <td className="p-3 text-center">{cell(p.free)}</td>
+                      <td className="bg-gold-wash/40 p-3 text-center">{cell(p.paid)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Reveal>
         </Container>
       </section>
 
       {/* College edition */}
-      <section className="py-16 sm:py-20">
+      <section className="py-16 sm:py-24">
         <Container narrow>
-          <SectionHeading
-            kicker="College edition"
-            title="For medical colleges and departments"
-            intro="Lessons, cases and cohort progress tracking for teaching antibiotic stewardship to your students and residents. Leave your email to hear when it opens."
-          />
+          <Reveal>
+            <h2 className="text-[2rem] leading-[1.05] sm:text-4xl">For medical colleges and departments</h2>
+            <p className="mt-4 text-lg text-ink-soft">
+              Lessons, cases and cohort progress for teaching antibiotic stewardship to students and residents. Leave your email to hear when the college edition opens.
+            </p>
+          </Reveal>
           <CollegeSignup fallbackEmail={business().email} />
         </Container>
       </section>

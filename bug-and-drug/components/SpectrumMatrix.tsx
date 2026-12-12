@@ -211,7 +211,7 @@ export function SpectrumMatrix({ m, showDrafts, pearls = [] }: { m: CompactMatri
         ref={scrollRef}
         onClick={onClick}
         data-zoom={zoom}
-        className="mx relative mt-3 overflow-auto overscroll-contain border border-ink bg-cream-raised"
+        data-lenis-prevent className="mx relative mt-3 overflow-auto overscroll-contain border border-ink bg-cream-raised"
         style={{ '--cell': ZOOM[zoom], height: 'clamp(420px, calc(100dvh - 9rem), 920px)' } as CSSProperties}
       >
         <style>{css + cmpCss}</style>
@@ -343,7 +343,7 @@ function CompareTray({ m, picked, cmp, notice, pearls, onlyPicked, setOnlyPicked
                   exit={reduce ? undefined : { height: 0, opacity: 0 }}
                   className="overflow-hidden"
                 >
-                  <div className="mt-3 grid max-h-[42dvh] gap-4 md:max-h-[34dvh] overflow-y-auto pb-1 md:grid-cols-2">
+                  <div data-lenis-prevent className="mt-3 grid max-h-[42dvh] gap-4 md:max-h-[34dvh] overflow-y-auto pb-1 md:grid-cols-2">
                     <div className="space-y-3">
                       {cmp.adds.map((a) => (
                         <div key={a.di}>
@@ -407,7 +407,7 @@ function DetailPanel({ m, sel, setSel, showDrafts }: { m: CompactMatrix; sel: Se
           animate={{ y: 0, opacity: 1 }}
           exit={reduce ? undefined : { y: 40, opacity: 0 }}
           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-x-0 bottom-0 z-50 max-h-[62dvh] overflow-y-auto border-t-2 border-ink bg-cream-raised px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-4 shadow-[0_-12px_40px_rgb(0_0_0/0.18)] lg:inset-x-auto lg:bottom-6 lg:right-6 lg:top-auto lg:max-h-[75dvh] lg:w-[26rem] lg:border-2"
+          data-lenis-prevent className="fixed inset-x-0 bottom-0 z-50 max-h-[62dvh] overflow-y-auto border-t-2 border-ink bg-cream-raised px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-4 shadow-[0_-12px_40px_rgb(0_0_0/0.18)] lg:inset-x-auto lg:bottom-6 lg:right-6 lg:top-auto lg:max-h-[75dvh] lg:w-[26rem] lg:border-2"
         >
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0 flex-1">{panelBody(m, sel, setSel, showDrafts, breadth)}</div>

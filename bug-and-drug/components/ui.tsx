@@ -17,20 +17,21 @@ export function Ruler({ className, tone = 'ink' }: { className?: string; tone?: 
   );
 }
 
-type BtnProps = { variant?: 'primary' | 'secondary' | 'gold' | 'ghost'; size?: 'md' | 'lg'; className?: string; children: ReactNode };
+type BtnProps = { variant?: 'primary' | 'secondary' | 'gold' | 'ghost' | 'bench'; size?: 'md' | 'lg'; className?: string; children: ReactNode };
 const btnClass = ({ variant = 'primary', size = 'md', className }: Omit<BtnProps, 'children'>) =>
   cx(
-    'inline-flex items-center justify-center gap-2 rounded-[3px] font-mono font-medium uppercase tracking-[0.1em] transition-colors duration-200 select-none',
-    size === 'md' ? 'min-h-11 px-5 text-[0.75rem]' : 'min-h-13 px-7 text-[0.8125rem]',
-    variant === 'primary' && 'bg-red text-cream-raised hover:bg-red-deep',
+    'inline-flex items-center justify-center gap-2 rounded-[6px] font-sans font-semibold tracking-[0.005em] [font-stretch:92%] transition-[background-color,color,box-shadow,transform] duration-200 select-none active:translate-y-px',
+    size === 'md' ? 'min-h-11 px-5 text-[0.95rem]' : 'min-h-13 px-7 text-[1.05rem]',
+    variant === 'primary' && 'bg-marker text-white shadow-[0_1px_0_rgb(255_255_255/0.18)_inset,0_6px_16px_-8px_rgb(35_71_197/0.8)] hover:bg-marker-deep',
     variant === 'secondary' && 'border border-ink text-ink hover:bg-ink hover:text-cream',
     variant === 'gold' && 'bg-gold-wash text-gold-ink border border-gold hover:bg-gold hover:text-cream-raised',
-    variant === 'ghost' && 'text-ink underline decoration-rule-strong underline-offset-4 hover:decoration-red',
+    variant === 'bench' && 'border border-bench-rule text-bench-ink hover:border-bench-ink hover:bg-bench-raised',
+    variant === 'ghost' && 'text-ink underline decoration-rule-strong underline-offset-4 hover:decoration-marker',
     className,
   );
 
-export function ButtonLink({ href, ...p }: BtnProps & { href: string }) {
-  return <Link href={href} className={btnClass(p)}>{p.children}</Link>;
+export function ButtonLink({ href, 'data-primary': primary, ...p }: BtnProps & { href: string; 'data-primary'?: boolean }) {
+  return <Link href={href} data-primary={primary || undefined} className={btnClass(p)}>{p.children}</Link>;
 }
 export function Button({ variant, size, className, children, ...rest }: BtnProps & Omit<ComponentProps<'button'>, 'className' | 'children'>) {
   return <button className={btnClass({ variant, size, className })} {...rest}>{children}</button>;

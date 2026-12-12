@@ -26,15 +26,15 @@ export function CollegeSignup({ fallbackEmail }: { fallbackEmail?: string }) {
       setState('error');
     }
   }
-  if (state === 'done') return <p className="mt-6 border-l-[3px] border-green bg-green/5 px-4 py-3 text-[1.08rem]" role="status">Thank you. We will write to you when the College edition opens.</p>;
+  if (state === 'done') return <p className="mt-6 rounded-[6px] border border-green/40 bg-green/5 px-4 py-3 text-[1.08rem]" role="status">Thank you. We will write to you when the College edition opens.</p>;
   return (
     <form onSubmit={submit} className="mt-6 grid max-w-xl gap-3 sm:grid-cols-[1fr_1fr_auto]">
       <label className="sr-only" htmlFor="college-email">Email address</label>
-      <input id="college-email" name="email" type="email" required autoComplete="email" placeholder="you@college.edu.in" className="min-h-12 border border-ink bg-cream-raised px-4 font-mono text-sm placeholder:text-muted" />
+      <input id="college-email" name="email" type="email" required autoComplete="email" placeholder="you@college.edu.in" className="min-h-12 rounded-[6px] border border-rule-strong bg-cream-raised px-4 text-[1.02rem] placeholder:text-muted" />
       <label className="sr-only" htmlFor="college-name">College or department</label>
-      <input id="college-name" name="college" type="text" autoComplete="organization" placeholder="College or department" className="min-h-12 border border-ink bg-cream-raised px-4 text-[1.02rem] placeholder:text-muted" />
+      <input id="college-name" name="college" type="text" autoComplete="organization" placeholder="College or department" className="min-h-12 rounded-[6px] border border-rule-strong bg-cream-raised px-4 text-[1.02rem] placeholder:text-muted" />
       <input name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
-      <button type="submit" disabled={state === 'sending'} className="min-h-12 rounded-[3px] bg-ink px-6 font-mono text-[0.75rem] uppercase tracking-[0.1em] text-cream disabled:opacity-60">
+      <button type="submit" disabled={state === 'sending'} className="min-h-12 whitespace-nowrap rounded-[6px] bg-marker px-6 font-semibold text-white transition-colors hover:bg-marker-deep disabled:opacity-60">
         {state === 'sending' ? 'Sending…' : 'Notify me'}
       </button>
       {state === 'error' && <p className="text-red sm:col-span-3" role="alert">{msg}</p>}

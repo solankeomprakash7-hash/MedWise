@@ -1,14 +1,14 @@
 import type { Metadata, Viewport } from 'next';
-import '@fontsource-variable/playfair-display';
-import '@fontsource-variable/playfair-display/wght-italic.css';
-import '@fontsource-variable/eb-garamond';
-import '@fontsource-variable/eb-garamond/wght-italic.css';
-import '@fontsource/dm-mono/400.css';
-import '@fontsource/dm-mono/500.css';
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/archivo/wdth-italic.css';
+import '@fontsource-variable/source-serif-4';
+import '@fontsource-variable/martian-mono/wdth.css';
+import '@fontsource/kalam/400.css';
 import './globals.css';
 import { MobileTabBar, OfferBanner, SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { CloudSync } from '@/components/CloudSync';
+import { SmoothScroll } from '@/components/motion/SmoothScroll';
 import { loadSettings } from '@/lib/content';
 import { withBase } from '@/lib/base';
 
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   icons: { icon: withBase('/brand/icon-32.png'), apple: withBase('/brand/apple-touch-icon.png') },
 };
 
-export const viewport: Viewport = { themeColor: '#f5f0e6', width: 'device-width', initialScale: 1, viewportFit: 'cover' };
+export const viewport: Viewport = { themeColor: '#121315', width: 'device-width', initialScale: 1, viewportFit: 'cover' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -41,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteFooter disclaimer={settings.footerDisclaimer} />
         <MobileTabBar />
         <CloudSync />
+        <SmoothScroll />
       </body>
     </html>
   );

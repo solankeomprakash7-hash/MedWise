@@ -21,9 +21,10 @@ export default function DesignPage() {
       <section>
         <SectionHeading kicker="Type" title="Three typefaces, three jobs" />
         <div className="mt-6 space-y-5">
-          <p className="font-display text-5xl">Playfair Display for headings</p>
-          <p className="text-xl">EB Garamond for long reading text: lessons, explanations and the author’s notes from the ward.</p>
-          <p className="label">DM Mono for labels, badges, numbers and matrix headers · 0123456789</p>
+          <p className="font-display text-5xl">Archivo for headings and interface</p>
+          <p className="font-serif text-xl">Source Serif 4 for long reading: lessons, explanations and the author’s notes from the ward.</p>
+          <p className="label">Martian Mono for codes, figures and matrix headers · 0123456789</p>
+          <p className="hand text-2xl text-marker">Kalam for marker labels: E. coli, urine, 62 M</p>
         </div>
       </section>
 

@@ -2,9 +2,9 @@
 /* Draws a 1080 × 1350 MedWise card (Instagram portrait) on a canvas, then shares or downloads it as PNG. */
 
 const C = { cream: '#f5f0e6', ink: '#1c1a17', soft: '#4b463e', muted: '#6a6357', red: '#a8221b', gold: '#b98a2e', rule: '#d8cdb8' };
-const DISPLAY = '"Playfair Display Variable", "Playfair Display", Georgia, serif';
-const SERIF = '"EB Garamond Variable", "EB Garamond", Georgia, serif';
-const MONO = '"DM Mono", ui-monospace, monospace';
+const DISPLAY = '"Archivo Variable", "Archivo", system-ui, sans-serif';
+const SERIF = '"Source Serif 4 Variable", "Source Serif 4", Georgia, serif';
+const MONO = '"Martian Mono Variable", "Martian Mono", ui-monospace, monospace';
 
 function wrap(ctx: CanvasRenderingContext2D, text: string, maxWidth: number) {
   const words = text.split(/\s+/);
