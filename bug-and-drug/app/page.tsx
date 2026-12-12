@@ -8,6 +8,8 @@ import { IndiaMarquee } from '@/components/landing/Marquee';
 import SplitText from '@/components/reactbits/SplitText';
 import CountUp from '@/components/reactbits/CountUp';
 import { CollegeSignup } from '@/components/CollegeSignup';
+import { InstallButton } from '@/components/help/InstallButton';
+import { withBase } from '@/lib/base';
 import { loadCases, loadCoverage, loadDrugs, loadModules, loadOrganisms, loadSettings, loadTools } from '@/lib/content';
 import { getMatrixData } from '@/lib/matrixData';
 import { displayRating } from '@/lib/ratings';
@@ -116,6 +118,41 @@ export default function Landing() {
             <p className="mt-4 hidden text-[0.9rem] text-bench-muted sm:block">No sign-in needed.</p>
           </div>
           <AgarPlate data={plate} defaultOrg="esbl-e-coli" demo={['ceftriaxone', 'meropenem']} />
+        </Container>
+      </section>
+
+      {/* New here: three ways in, the guide, the author */}
+      <section aria-labelledby="start-here" className="border-b border-rule bg-paper/60 py-12 sm:py-16">
+        <Container>
+          <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+            <h2 id="start-here" className="text-[1.9rem] leading-[1.05] sm:text-[2.6rem]">New here? Start with one of these.</h2>
+            <Link href="/guide" className="inline-flex min-h-11 items-center font-semibold text-marker underline underline-offset-4">How to use Bug &amp; Drug →</Link>
+          </div>
+          <ol className="mt-7 grid gap-3 sm:grid-cols-3 sm:gap-4">
+            {[
+              ['1', 'Look up a bug', 'Tap any square on the matrix for the rating, the reason and the source.', '/reference', 'Open the matrix'],
+              ['2', 'Take a free lesson', `Ten minutes, a ward scene and a quiz. ${settings.freeLessonsPerModule} lessons free in every module.`, '/learn/bedside-decision', 'Start Module 0'],
+              ['3', 'Answer today’s question', 'One question a day. Keep the streak going.', '/practice/daily-challenge', 'Play the challenge'],
+            ].map(([n, t, d, href, cta]) => (
+              <li key={n}>
+                <Link href={href} className="group flex h-full gap-4 rounded-[6px] border border-rule-strong bg-cream-raised p-5 transition-colors hover:border-ink">
+                  <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-agar font-mono text-[0.9rem] font-semibold">{n}</span>
+                  <span className="flex flex-col">
+                    <span className="text-[1.15rem] font-semibold leading-snug">{t}</span>
+                    <span className="mt-1 text-ink-soft">{d}</span>
+                    <span className="mt-auto pt-3 font-semibold text-marker">{cta} <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">→</span></span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <Link href="/about" className="flex items-center gap-3 text-ink-soft hover:text-ink">
+              <img src={withBase('/brand/founder.webp')} alt="" width={44} height={44} className="size-11 rounded-full object-cover ring-2 ring-agar/60" />
+              <span>Written by <span className="font-semibold text-ink underline underline-offset-4">Dr Omprakash Solanke</span>, a DNB General Medicine resident</span>
+            </Link>
+            <InstallButton variant="block" className="max-sm:w-full" />
+          </div>
         </Container>
       </section>
 

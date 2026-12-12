@@ -172,3 +172,8 @@
 
 /* Landing checklist: a step's dot is marked once the reading rule passes it. */
 [data-step].is-read .step-dot { background-color: var(--color-marker); border-color: var(--color-marker); }
+
+/* First-visit welcome note slides up once. */
+@keyframes welcome-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.welcome-in { animation: welcome-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@media (prefers-reduced-motion: reduce) { .welcome-in { animation: none; } }

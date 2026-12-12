@@ -9,6 +9,7 @@ import { MobileTabBar, OfferBanner, SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { CloudSync } from '@/components/CloudSync';
 import { SmoothScroll } from '@/components/motion/SmoothScroll';
+import { WelcomeNote } from '@/components/help/WelcomeNote';
 import { loadSettings } from '@/lib/content';
 import { withBase } from '@/lib/base';
 
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <OfferBanner text={settings.offer.bannerText} short={settings.offer.bannerTextShort} />
         <SiteHeader />
         <main id="main">{children}</main>
+        <WelcomeNote />
         <SiteFooter disclaimer={settings.footerDisclaimer} />
         <MobileTabBar />
         <CloudSync />

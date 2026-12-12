@@ -1,7 +1,8 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { BookOpen, FlaskConical, Grid3x3, Home, UserRound } from 'lucide-react';
+import { BookOpen, CircleHelp, FlaskConical, Grid3x3, Home, UserRound } from 'lucide-react';
+import { InstallButton } from './help/InstallButton';
 import { cx } from './ui';
 
 export const NAV = [
@@ -61,9 +62,15 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
+        <div className="flex items-center">
+        <InstallButton />
+        <Link href="/guide" aria-label="How to use Bug & Drug" title="How to use" className={cx('inline-flex size-11 items-center justify-center rounded-[6px] transition-colors hover:text-bench-ink', isActive(path, '/guide') ? 'text-agar' : 'text-bench-muted')}>
+          <CircleHelp className="size-5" strokeWidth={1.6} />
+        </Link>
         <Link href="/account" aria-label="Your account" className={cx('inline-flex size-11 items-center justify-center rounded-[6px] transition-colors hover:text-bench-ink', isActive(path, '/account') ? 'text-agar' : 'text-bench-muted')}>
           <UserRound className="size-5" strokeWidth={1.6} />
         </Link>
+        </div>
       </div>
     </header>
   );

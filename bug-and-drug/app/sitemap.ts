@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '', '/learn', '/learn/paths', '/practice', '/reference', '/reference/drugs', '/reference/organisms', '/pricing', '/links',
     '/practice/case-simulator', '/practice/quiz-bank', '/practice/flashcards', '/practice/daily-challenge',
     '/practice/gram-stain-lab', '/practice/mechanism-theatre', '/practice/build-a-regimen',
-    '/contact', '/terms', '/privacy', '/refunds', '/shipping',
+    '/guide', '/about', '/contact', '/terms', '/privacy', '/refunds', '/shipping',
     ...loadModules().flatMap((m) => [`/learn/${m.id}`, ...m.lessons.map((l) => `/learn/${m.id}/${l.slug}`)]),
     ...loadPaths().map((p) => `/learn/paths/${p.id}`),
     ...loadCases().map((c) => `/practice/case-simulator/${c.id}`),
