@@ -4,7 +4,7 @@
    Tap an antibiotic disc: it lands on the plate and a clear zone grows to the size of its Spectrum Matrix rating.
    Two discs that both cover the lawn get a red overlap ring: the Redundancy Detector.
    The zone sizes are a picture of the rating, not CLSI millimetres; the plate says so. */
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { gsap } from 'gsap';
 import { RATING_META } from '@/lib/ratings';
@@ -102,6 +102,7 @@ export function AgarPlate({ data, defaultOrg, demo }: { data: PlateData; default
   const [org, setOrg] = useState(defaultOrg);
   const [placed, setPlaced] = useState<(string | null)[]>([null, null, null]);
   const lawnRef = useRef<HTMLDivElement>(null);
+  const agarRef = useRef<HTMLDivElement>(null);
   const discRefs = useRef<(HTMLDivElement | null)[]>([]);
   const radii = useRef([0, 0, 0]);
   useLawn(lawnRef, reduce);
@@ -110,7 +111,7 @@ export function AgarPlate({ data, defaultOrg, demo }: { data: PlateData; default
 
   // Grow (or shrink) each slot's zone to its rating. The zone is a hole in the lawn's mask, driven by CSS variables.
   const setZones = useCallback((next: (string | null)[], instant = false) => {
-    const lawn = lawnRef.current;
+    const lawn = agarRef.current; // zone sizes live as CSS variables on the agar layer
     if (!lawn) return;
     next.forEach((drug, i) => {
       const c = cellOf(drug);
@@ -170,15 +171,6 @@ export function AgarPlate({ data, defaultOrg, demo }: { data: PlateData; default
   const redundant = covering.length >= 2;
   const drugName = (id: string) => data.drugs.find((d) => d.id === id)!;
 
-  const mask = useMemo(
-    () =>
-      SLOTS.map(
-        (s, i) =>
-          `radial-gradient(circle at ${s.x}% ${s.y}%, transparent calc(var(--r${i}) * 1cqw), #000 calc((var(--r${i}) + var(--e${i})) * 1cqw))`,
-      ).join(', '),
-    [],
-  );
-
   return (
     <div className="grid gap-4 text-bench-ink sm:gap-6">
       {/* The marker label on the lid: which lawn is growing */}
@@ -208,8 +200,11 @@ export function AgarPlate({ data, defaultOrg, demo }: { data: PlateData; default
         <div className="relative aspect-square w-full rounded-full bg-[#2a2c30] p-[2.4%] shadow-[0_30px_60px_-20px_rgb(0_0_0/0.7),inset_0_1px_0_rgb(255_255_255/0.12)]" style={{ containerType: 'inline-size' }}>
           {/* agar */}
           <div
+            ref={agarRef}
             className="relative size-full overflow-hidden rounded-full"
             style={{
+              ['--r0' as string]: '0', ['--r1' as string]: '0', ['--r2' as string]: '0',
+              ['--e0' as string]: '0.5', ['--e1' as string]: '0.5', ['--e2' as string]: '0.5',
               // Mueller-Hinton agar seen through the dish: translucent, darker than the lawn, the dish base showing through
               backgroundColor: '#7a5a2c',
               backgroundImage: [
@@ -227,16 +222,28 @@ export function AgarPlate({ data, defaultOrg, demo }: { data: PlateData; default
               aria-hidden
               className="absolute inset-0"
               style={{
-                ['--r0' as string]: '0', ['--r1' as string]: '0', ['--r2' as string]: '0',
-                ['--e0' as string]: '0.5', ['--e1' as string]: '0.5', ['--e2' as string]: '0.5',
-                maskImage: mask, WebkitMaskImage: mask,
-                maskComposite: 'intersect', WebkitMaskComposite: 'source-in',
                 backgroundColor: '#ece0bf',
                 backgroundImage: 'radial-gradient(rgb(150 118 60 / 0.35) 0.9px, transparent 1.3px), radial-gradient(rgb(255 255 255 / 0.5) 0.8px, transparent 1.2px)',
                 backgroundSize: '7px 7px, 11px 11px',
                 backgroundPosition: '0 0, 3px 5px',
               }}
             />
+            {/* cleared zones: agar showing through, laid over the lawn, with a soft graded edge where growth thins out */}
+            {SLOTS.map((sl, i) => (
+              <div
+                key={i}
+                aria-hidden
+                className="pointer-events-none absolute rounded-full"
+                style={{
+                  left: `${sl.x}%`, top: `${sl.y}%`,
+                  width: `calc((var(--r${i}) + min(var(--r${i}), 1) * var(--e${i})) * 2cqw)`,
+                  aspectRatio: '1', transform: 'translate(-50%, -50%)',
+                  background: `radial-gradient(closest-side, #7a5a2c calc(100% * var(--r${i}) / (var(--r${i}) + var(--e${i}) + 0.0001)), rgb(122 90 44 / 0) 100%)`,
+                }}
+              >
+                <div className="absolute inset-[6%] rounded-full" style={{ backgroundImage: 'radial-gradient(rgb(30 20 8 / 0.10) 0.8px, transparent 1.2px), radial-gradient(circle at 40% 35%, rgb(214 170 96 / 0.25), transparent 70%)', backgroundSize: '5px 5px, auto' }} />
+              </div>
+            ))}
             {/* zone rulers: a hairline ring at each zone's edge, red when two zones cover the same lawn */}
             <svg aria-hidden viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 size-full">
               {placed.map((d, i) => {

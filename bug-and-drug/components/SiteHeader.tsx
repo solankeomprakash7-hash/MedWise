@@ -38,10 +38,12 @@ export function OfferBanner({ text, short }: { text: string; short: string }) {
   );
 }
 
+/* Header and tab bar are 99.5% opaque on purpose: a fully opaque bar makes Chrome skip the pixels it
+   thinks are hidden behind it, and the live plate canvas then draws with a gap. */
 export function SiteHeader() {
   const path = usePathname();
   return (
-    <header className="sticky top-0 z-40 border-b border-bench-rule bg-bench text-bench-ink">
+    <header className="sticky top-0 z-40 border-b border-bench-rule bg-bench/[0.995] text-bench-ink">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-5 sm:px-8">
         <Wordmark />
         <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
@@ -73,7 +75,7 @@ export function MobileTabBar() {
   return (
     <nav
       aria-label="Main"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-bench-rule bg-bench pb-[env(safe-area-inset-bottom)] text-bench-ink md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-bench-rule bg-bench/[0.995] pb-[env(safe-area-inset-bottom)] text-bench-ink md:hidden"
     >
       <ul className="grid grid-cols-4">
         {NAV.map((n) => {
