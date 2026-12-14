@@ -1,7 +1,7 @@
 {
   "id": "syndrome-playbooks",
   "number": 5,
-  "title": "Syndrome Playbooks",
+  "title": "Infection Playbooks",
   "summary": "Empirical therapy, de-escalation and duration for the infections you see every day.",
   "promise": "Start the right empirical regimen, and know when and how to narrow it.",
   "intro": "Each playbook follows the bedside checklist for one syndrome: likely organisms, what must be covered, the Indian guideline regimen, and the day-3 review.",

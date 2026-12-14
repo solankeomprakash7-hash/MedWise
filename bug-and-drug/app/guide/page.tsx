@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Container } from '@/components/ui';
 import { Legend } from '@/components/Legend';
 import { InstallButton } from '@/components/help/InstallButton';
-import { ReplayTour } from '@/components/help/Tour';
+import { Cocci } from '@/components/help/Cocci';
 import { loadCases, loadDrugs, loadModules, loadOrganisms, loadSettings, loadTools } from '@/lib/content';
 
 export const metadata: Metadata = {
@@ -49,7 +49,7 @@ export default function GuidePage() {
         <article className="min-w-0 max-w-3xl">
           <h1 className="text-[2.4rem] leading-[1.02] sm:text-6xl">How to use Bug &amp; Drug</h1>
           <p className="mt-4 text-xl text-ink-soft">A two-minute tour. Everything below works without signing in.</p>
-          <ReplayTour className="lift mt-6 inline-flex min-h-12 items-center gap-3 rounded-[8px] border border-rule-strong bg-cream-raised pl-3 pr-5 font-semibold text-ink hover:border-ink active:scale-[0.97]" />
+          <Link href="/welcome" className="lift mt-6 inline-flex min-h-12 items-center gap-3 rounded-[8px] border border-rule-strong bg-cream-raised pl-3 pr-5 font-semibold text-ink hover:border-ink active:scale-[0.97]"><Cocci size={36} still className="-my-1" /> Start the welcome with Cocci again</Link>
 
           <Section id="start" title="Where to start">
             <p>The site has three parts. Use the tabs at the top (on a phone, at the bottom of the screen).</p>

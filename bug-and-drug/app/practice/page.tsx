@@ -18,6 +18,7 @@ export default function PracticePage() {
     'gram-stain-lab': 'Every Gram-stainable organism',
     'mechanism-theatre': `${loadMechanismActs().length} drug classes`,
     'build-a-regimen': `${loadSyndromes().length} syndromes`,
+    'agar-plate': '12 discs, 10 organisms',
   };
   return (
     <Container className="py-10 sm:py-14">

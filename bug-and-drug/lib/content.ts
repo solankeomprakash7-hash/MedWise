@@ -9,7 +9,7 @@ import {
 } from './schema';
 
 export const ROOT = process.cwd();
-const read = (rel: string) => JSON.parse(fs.readFileSync(path.join(/*turbopackIgnore: true*/ ROOT, rel), 'utf8'));
+export const read = (rel: string) => JSON.parse(fs.readFileSync(path.join(/*turbopackIgnore: true*/ ROOT, rel), 'utf8'));
 const readDir = (rel: string) =>
   fs.readdirSync(path.join(/*turbopackIgnore: true*/ ROOT, rel)).filter((f) => f.endsWith('.json')).sort().map((f) => ({ file: `${rel}/${f}`, data: read(`${rel}/${f}`) }));
 

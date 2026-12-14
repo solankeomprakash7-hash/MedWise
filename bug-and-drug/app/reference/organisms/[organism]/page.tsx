@@ -50,7 +50,7 @@ export default async function OrganismPage({ params }: Props) {
       <section className="border-b border-rule bg-paper/50">
         <Container className="py-8 sm:py-12">
           <nav aria-label="Breadcrumb" className="label !text-[0.75rem] text-muted">
-            <Link href="/reference" className="hover:text-ink">Reference</Link> /{' '}
+            <Link href="/reference" className="hover:text-ink">Look up</Link> /{' '}
             <Link href="/reference/organisms" className="hover:text-ink">Organisms</Link> / <span className="text-ink-soft">{p.groupName}</span>
           </nav>
           <Kicker className="mt-5">{p.groupName}</Kicker>

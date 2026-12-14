@@ -209,3 +209,17 @@
   .tour-card { animation: tour-card-in .35s var(--ease-calm) both; }
 }
 @media (prefers-reduced-motion: reduce) { .tour-hole { transition: none; } }
+
+/* "Animations: reduced" (account settings): the same as the phone's reduce-motion setting, for every CSS animation. */
+html[data-motion='reduced'] *, html[data-motion='reduced'] *::before, html[data-motion='reduced'] *::after {
+  animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important;
+}
+html[data-motion='reduced'] .reveal { animation: none !important; }
+
+/* Home shows the welcome landing to first-time visitors and a personal page to returning ones.
+   Both are rendered on the server; the boot script in <head> picks one before the first paint. */
+html[data-returning] .home-new { display: none; }
+html:not([data-returning]) .home-back { display: none; }
+
+/* Our own clear button replaces the browser's on search fields. */
+input[type='search']::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; display: none; }

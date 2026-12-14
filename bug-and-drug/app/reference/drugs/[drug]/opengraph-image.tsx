@@ -10,5 +10,5 @@ export const generateStaticParams = () => loadDrugs().map((d) => ({ drug: d.id }
 
 export default async function Image({ params }: { params: Promise<{ drug: string }> }) {
   const { drug } = await params;
-  return ogImage(drugCard(drug) ?? { kicker: 'Reference', title: 'Bug & Drug' });
+  return ogImage(drugCard(drug) ?? { kicker: 'Look up', title: 'Bug & Drug' });
 }

@@ -1,15 +1,16 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { BookOpen, CircleHelp, FlaskConical, Grid3x3, Home, UserRound } from 'lucide-react';
+import { BookOpen, CircleHelp, FlaskConical, Home, LibraryBig, UserRound } from 'lucide-react';
+import { SearchTrigger } from './search/SearchTrigger';
 import { InstallButton } from './help/InstallButton';
 import { cx } from './ui';
 
 export const NAV = [
   { href: '/', label: 'Home', icon: Home },
   { href: '/learn', label: 'Learn', icon: BookOpen },
+  { href: '/reference', label: 'Look up', icon: LibraryBig },
   { href: '/practice', label: 'Practice', icon: FlaskConical },
-  { href: '/reference', label: 'Reference', icon: Grid3x3 },
 ] as const;
 
 const isActive = (path: string, href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`));
@@ -45,8 +46,9 @@ export function SiteHeader() {
   const path = usePathname();
   return (
     <header className="sticky top-0 z-40 border-b border-bench-rule bg-bench/[0.995] text-bench-ink">
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-5 sm:px-8">
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
         <Wordmark />
+        <SearchTrigger className="hidden max-w-sm flex-1 md:flex lg:max-w-md" />
         <nav aria-label="Main" data-tour="tabs" className="hidden items-center gap-1 md:flex">
           {NAV.map((n) => (
             <Link
@@ -72,6 +74,8 @@ export function SiteHeader() {
         </Link>
         </div>
       </div>
+      {/* Phones: the search field gets its own row so it is always in reach */}
+      <div className="px-4 pb-3 md:hidden"><SearchTrigger /></div>
     </header>
   );
 }

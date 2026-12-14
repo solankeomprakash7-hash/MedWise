@@ -33,7 +33,7 @@ export default async function DrugPage({ params }: Props) {
       <section className="border-b border-rule bg-paper/50">
         <Container className="py-8 sm:py-12">
           <nav aria-label="Breadcrumb" className="label !text-[0.75rem] text-muted">
-            <Link href="/reference" className="hover:text-ink">Reference</Link> /{' '}
+            <Link href="/reference" className="hover:text-ink">Look up</Link> /{' '}
             <Link href="/reference/drugs" className="hover:text-ink">Drugs</Link> / <span className="text-ink-soft">{p.className}</span>
           </nav>
           <Kicker className="mt-5">{p.className}</Kicker>
