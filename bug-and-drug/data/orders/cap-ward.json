@@ -1,0 +1,35 @@
+{
+  "id": "cap-ward",
+  "scenario": "Mr Rao, 68, weight 60 kg, creatinine 1.4 mg/dL. Right lower lobe pneumonia, urea 48 mg/dL, respiratory rate 32, BP 118/70, alert. CURB-65 = 3 (age, urea, respiratory rate), so he is admitted to the HDU. No allergies, no MRSA or Pseudomonas risk. Write his first antibiotic order.",
+  "fields": [
+    { "key": "backbone", "label": "β-lactam", "options": [
+      { "text": "Ceftriaxone", "ok": true, "note": "Right: covers pneumococcus and H. influenzae, once daily." },
+      { "text": "Meropenem", "ok": false, "note": "Too broad: no ESBL or Pseudomonas risk here. Keep carbapenems for when you need them." },
+      { "text": "Piperacillin-tazobactam", "ok": false, "note": "Anti-pseudomonal cover he does not need, with more collateral damage." },
+      { "text": "Amoxicillin oral", "ok": false, "note": "Fine for mild pneumonia at home, not for CURB-65 of 3." }
+    ]},
+    { "key": "dose", "label": "Ceftriaxone dose", "options": [
+      { "text": "2 g IV every 24 h", "ok": true, "note": "Right: severe pneumonia, 2 g daily. No kidney adjustment needed for ceftriaxone." },
+      { "text": "1 g IV every 12 h, reduced for creatinine 1.4", "ok": false, "note": "Ceftriaxone is cleared by both liver and kidney: no kidney adjustment." },
+      { "text": "500 mg IV every 24 h", "ok": false, "note": "Too low for severe pneumonia." }
+    ]},
+    { "key": "atypical", "label": "Atypical cover", "options": [
+      { "text": "Azithromycin 500 mg IV/oral every 24 h", "ok": true, "note": "Right: in severe pneumonia always add a macrolide. It covers Legionella and Mycoplasma and is linked to lower mortality." },
+      { "text": "None: ceftriaxone is enough", "ok": false, "note": "Ceftriaxone misses Legionella, Mycoplasma and Chlamydophila, which matter most in severe pneumonia." },
+      { "text": "Metronidazole 500 mg IV every 8 h", "ok": false, "note": "Metronidazole adds anaerobic cover only, which plain CAP does not need." }
+    ]},
+    { "key": "before", "label": "Before the first dose", "options": [
+      { "text": "Blood cultures × 2 and sputum culture, then give the dose within the hour", "ok": true, "note": "Right: cultures first, but never delay the dose for them." },
+      { "text": "Wait for the chest X-ray report and cultures before starting", "ok": false, "note": "Do not wait: severe pneumonia needs the first dose quickly." },
+      { "text": "No cultures needed for pneumonia", "ok": false, "note": "In admitted patients, cultures guide de-escalation at 48–72 hours." }
+    ]},
+    { "key": "review", "label": "Review and stop", "options": [
+      { "text": "Review at 48–72 h; switch to oral when stable; stop at 5–7 days", "ok": true, "note": "Right: most CAP needs only 5 days once stable for 48 hours; severe cases 5–7." },
+      { "text": "14 days IV for severe pneumonia", "ok": false, "note": "Longer courses do not help uncomplicated CAP and add harm." },
+      { "text": "Continue until the X-ray clears", "ok": false, "note": "The X-ray can take 6 weeks or more to clear: it is not a guide to duration." }
+    ]}
+  ],
+  "model_order": "Inj. Ceftriaxone 2 g IV every 24 h\nTab./Inj. Azithromycin 500 mg every 24 h\nBlood cultures × 2 and sputum culture before the first dose; give the first dose within 1 hour\nReview at 48–72 h: cultures, oral switch. Stop date: day 5–7",
+  "sources": ["ncdc-icmr-2025", "ats-idsa-cap-2019", "sanford"],
+  "reviewed": false
+}

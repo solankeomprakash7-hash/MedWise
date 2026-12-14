@@ -28,6 +28,9 @@ export function validateContent(): { problems: string[]; summary: Record<string,
   const acts = attempt('data/mechanism-theatre.json', C.loadMechanismActs) ?? [];
   const syndromes = attempt('data/syndromes.json', C.loadSyndromes) ?? [];
   const cards = attempt('data/flashcards.json', C.loadFlashcards) ?? [];
+  const wardDoses = attempt('data/ward/doses.json', C.loadWardDoses) ?? [];
+  const wardPaths = attempt('data/ward/pathways.json', C.loadWardPathways) ?? [];
+  const orders = attempt('data/orders', C.loadOrders) ?? [];
   attempt('content/settings.json', C.loadSettings);
 
   const sourceIds = new Set(sources.map((s) => s.id));
@@ -72,7 +75,7 @@ export function validateContent(): { problems: string[]; summary: Record<string,
   for (const d of drugs) for (const o of orgs) if (!have.has(`${d.id}|${o.id}`)) { if (missing++ < 10) problems.push(`coverage: no cell for ${d.id} × ${o.id}`); }
   if (missing > 10) problems.push(`coverage: ${missing - 10} more missing cells (run npm run seed:matrix)`);
   // Interactive pieces inside lesson MDX: unknown ids would otherwise be dropped silently on the page.
-  const KNOWN_EMBEDS = new Set(['RevealCard', 'RevealGrid', 'WardNote', 'IndiaNote', 'SourceLine', 'Sorter', 'BedsideChecklist', 'GramSteps', 'MiniSpectrum', 'Mechanism']);
+  const KNOWN_EMBEDS = new Set(['RevealCard', 'RevealGrid', 'WardNote', 'IndiaNote', 'SourceLine', 'Sorter', 'BedsideChecklist', 'GramSteps', 'MiniSpectrum', 'Mechanism', 'Guided', 'Step', 'Depth', 'OneRule', 'Commit', 'WriteOrder']);
   const drugIdSet = new Set(drugs.map((d) => d.id));
   const orgIdSet = new Set(orgs.map((o) => o.id));
   const sourceIdSet = new Set(sources.map((s) => s.id));
@@ -104,6 +107,15 @@ export function validateContent(): { problems: string[]; summary: Record<string,
         const c = attr(tag, 'current');
         if (c && !(Number(c) >= 1 && Number(c) <= 8)) problems.push(`${where}: <BedsideChecklist> current must be 1–8`);
       }
+      if (name === 'WriteOrder') {
+        const oid = attr(tag, 'id');
+        if (!oid || !orders.some((o) => o.id === oid)) problems.push(`${where}: <WriteOrder> unknown order "${oid}" (data/orders)`);
+      }
+      if (name === 'Commit') {
+        const opts = (attr(tag, 'options') ?? '').split('|').map((x) => x.trim()).filter(Boolean);
+        const a = Number(attr(tag, 'answer'));
+        if (opts.length < 2 || !Number.isInteger(a) || a < 1 || a > opts.length) problems.push(`${where}: <Commit> needs 2+ options and an answer number within them`);
+      }
       if (name === 'SourceLine') {
         const ids = list(attr(tag, 'ids'));
         if (!ids.length) problems.push(`${where}: <SourceLine> needs ids`);
@@ -123,7 +135,7 @@ export function validateContent(): { problems: string[]; summary: Record<string,
         const mdx = fs.readFileSync(file, 'utf8');
         checkLessonEmbeds(where, mdx);
         if (l.status === 'written') {
-          if (!/<(Sorter|MiniSpectrum|Mechanism|GramSteps|RevealGrid|RevealCard|BedsideChecklist)\b/.test(mdx)) problems.push(`${where}: needs at least one interactive element`);
+          if (!/<(WriteOrder|Commit|Sorter|MiniSpectrum|Mechanism|GramSteps|RevealGrid|RevealCard|BedsideChecklist)\b/.test(mdx)) problems.push(`${where}: needs at least one interactive element`);
           if (!/<WardNote\b/.test(mdx)) problems.push(`${where}: needs an Author's note from the ward`);
           if (!l.quiz) problems.push(`${where}: written lessons need a quiz`);
         }
@@ -159,6 +171,28 @@ export function validateContent(): { problems: string[]; summary: Record<string,
     dupes(`syndrome ${sy.id} organism`, sy.organisms.map((o) => o.id));
   }
   for (const a of acts) { a.examples.forEach((d) => drug(`mechanism theatre ${a.id}`, d)); src(`mechanism theatre ${a.id}`, a.source); }
+  // Ward mode: every dose and level must resolve, so the bedside page never breaks.
+  const doseIds = new Set(wardDoses.map((d) => d.id));
+  dupes('ward dose', wardDoses.map((d) => d.id));
+  for (const d of wardDoses) { drug(`ward dose ${d.id}`, d.drug); src(`ward dose ${d.id}`, d.source); }
+  for (const pw of wardPaths) {
+    const where = `ward pathway ${pw.id}`;
+    pw.sources.forEach((s) => src(where, s));
+    const [mod, slug] = pw.lesson.split('/');
+    if (!modules.find((m) => m.id === mod)?.lessons.some((l) => l.slug === slug)) problems.push(`${where}: unknown lesson "${pw.lesson}"`);
+    for (const lv of pw.levels) if (!pw.plans[lv.id]) problems.push(`${where}: no plan for level "${lv.id}"`);
+    for (const [lv, plan] of Object.entries(pw.plans)) {
+      const items = [...plan.variants.flatMap((v) => v.regimen), ...plan.addons.flatMap((a) => a.regimen)];
+      items.forEach((it) => [it.dose, it.or].filter(Boolean).forEach((k) => { if (!doseIds.has(k!)) problems.push(`${where}/${lv}: unknown ward dose "${k}"`); }));
+      plan.variants.forEach((v, i) => { if (!v.regimen.length && !v.stop && !v.discuss) problems.push(`${where}/${lv}: option ${i + 1} has no drug, stop or discuss`); });
+      const last = plan.variants[plan.variants.length - 1];
+      if (Object.keys(last.when).length) problems.push(`${where}/${lv}: the last option must be the default (empty "when")`);
+    }
+  }
+  for (const o of orders) {
+    o.sources.forEach((s) => src(`order ${o.id}`, s));
+    o.fields.forEach((f) => { if (f.options.filter((x) => x.ok).length !== 1) problems.push(`order ${o.id}, ${f.key}: exactly one option must be ok`); });
+  }
   if (tools.length === 0) problems.push('content/tools.json: no tools listed');
 
   return {

@@ -9,9 +9,11 @@ import { BedsideChecklist } from '@/components/lesson/BedsideChecklist';
 import { GramSteps } from '@/components/lesson/GramSteps';
 import { MechanismDiagram } from '@/components/MechanismDiagram';
 import { MiniMatrix } from '@/components/MiniMatrix';
+import { Commit, Depth, Guided, OneRule, Step } from '@/components/lesson/Guided';
+import { WriteOrderClient } from '@/components/lesson/WriteOrder';
 import { getMatrixData, sourceShortNames } from './matrixData';
 import { MECHANISMS } from './schema';
-import { lessonFilePath, loadSettings, loadSources } from './content';
+import { lessonFilePath, loadOrders, loadSettings, loadSources } from './content';
 import { LessonFrontmatterSchema } from './schema';
 
 export async function compileLesson(moduleId: string, slug: string) {
@@ -39,13 +41,20 @@ export async function compileLesson(moduleId: string, slug: string) {
     if (!(MECHANISMS as readonly string[]).includes(target)) throw new Error(`Unknown mechanism "${target}" in ${moduleId}/${slug}`);
     return <div className="not-prose my-8"><MechanismDiagram mechanism={target as (typeof MECHANISMS)[number]} /></div>;
   };
+  // <WriteOrder id="cap-ward" />: build a prescription, from data/orders/<id>.json
+  const WriteOrder = ({ id }: { id: string }) => {
+    const spec = loadOrders().find((o) => o.id === id);
+    if (!spec) throw new Error(`Unknown order "${id}" in ${moduleId}/${slug}`);
+    return <WriteOrderClient spec={spec} />;
+  };
   const { content, frontmatter } = await compileMDX<Record<string, unknown>>({
     source: fs.readFileSync(file, 'utf8'),
     options: { parseFrontmatter: true, mdxOptions: { remarkPlugins: [remarkGfm] } },
     components: {
       // Tables scroll sideways on phones instead of widening the page.
       table: (props: React.ComponentProps<'table'>) => <div className="table-wrap"><table {...props} /></div>,
-      RevealCard, RevealGrid, WardNote, IndiaNote, SourceLine, Sorter, BedsideChecklist, GramSteps, MiniSpectrum, Mechanism },
+      RevealCard, RevealGrid, WardNote, IndiaNote, SourceLine, Sorter, BedsideChecklist, GramSteps, MiniSpectrum, Mechanism,
+      Guided, Step, Depth, OneRule, Commit, WriteOrder },
   });
   return { content, meta: LessonFrontmatterSchema.parse(frontmatter) };
 }

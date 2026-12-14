@@ -1,0 +1,653 @@
+[
+  {
+    "id": "pneumonia",
+    "title": "Community-acquired pneumonia",
+    "short": "Pneumonia",
+    "icon": "lungs",
+    "lesson": "syndrome-playbooks/l01-community-acquired-pneumonia",
+    "level_question": "How sick is the patient?",
+    "levels": [
+      {
+        "id": "home",
+        "label": "Well enough for home",
+        "hint": "CURB-65 of 0–1, saturation 92% or more, can take tablets"
+      },
+      {
+        "id": "ward",
+        "label": "Admit to the ward",
+        "hint": "CURB-65 of 2, needs oxygen, or cannot manage at home"
+      },
+      {
+        "id": "icu",
+        "label": "Severe: ICU or HDU",
+        "hint": "CURB-65 of 3 or more, septic shock, or needs ventilation"
+      }
+    ],
+    "flags": [
+      "mrsa",
+      "pseudomonas"
+    ],
+    "plans": {
+      "home": {
+        "variants": [
+          {
+            "when": {
+              "pregnant": true,
+              "allergy": "any"
+            },
+            "regimen": [
+              {
+                "dose": "azithromycin-3d"
+              }
+            ],
+            "why": "Doxycycline and fluoroquinolones are avoided in pregnancy. Pneumococcal resistance to macrolides is high in India, so review within 48 hours."
+          },
+          {
+            "when": {
+              "allergy": "any"
+            },
+            "regimen": [
+              {
+                "dose": "doxycycline-po"
+              }
+            ],
+            "why": "Doxycycline covers pneumococcus and the atypicals, and avoids penicillin altogether."
+          },
+          {
+            "when": {},
+            "regimen": [
+              {
+                "dose": "amoxicillin-1g-po"
+              }
+            ],
+            "why": "Pneumococcus is the main target, and high-dose amoxicillin is first line.",
+            "alt": "Or doxycycline 100 mg every 12 h if an atypical pneumonia is likely (young adult, dry cough, gradual onset), except in pregnancy."
+          }
+        ],
+        "duration": "5 days",
+        "cultures": [],
+        "review": "ask the patient to come back if they are not better in 48–72 hours, or sooner if breathless",
+        "notes": [
+          {
+            "when": {},
+            "text": "Cough for more than 2 weeks, weight loss or night sweats: send sputum for TB (CBNAAT) before calling it pneumonia."
+          }
+        ]
+      },
+      "ward": {
+        "variants": [
+          {
+            "when": {
+              "pregnant": true,
+              "allergy": "severe"
+            },
+            "regimen": [],
+            "discuss": "Pregnancy with a severe penicillin allergy: discuss with your senior. Fluoroquinolones and doxycycline are usually avoided in pregnancy."
+          },
+          {
+            "when": {
+              "pseudomonas": true,
+              "allergy": "severe"
+            },
+            "regimen": [],
+            "discuss": "Pseudomonas risk with a severe penicillin allergy: discuss with your senior or microbiologist before the first dose."
+          },
+          {
+            "when": {
+              "pseudomonas": true,
+              "allergy": "rash"
+            },
+            "regimen": [
+              {
+                "dose": "meropenem-1g"
+              },
+              {
+                "dose": "azithromycin-500"
+              }
+            ],
+            "why": "Piperacillin-tazobactam is a penicillin. After a mild penicillin rash a carbapenem is usually safe (cross-reactivity under 1%). Stop it if cultures do not grow Pseudomonas."
+          },
+          {
+            "when": {
+              "pseudomonas": true
+            },
+            "regimen": [
+              {
+                "dose": "piptaz"
+              },
+              {
+                "dose": "azithromycin-500"
+              }
+            ],
+            "why": "A previous Pseudomonas isolate is the strongest risk factor. Stop the anti-pseudomonal drug if cultures do not grow it."
+          },
+          {
+            "when": {
+              "allergy": "severe"
+            },
+            "regimen": [
+              {
+                "dose": "levofloxacin-750"
+              }
+            ],
+            "why": "A respiratory fluoroquinolone covers pneumococcus and the atypicals without a β-lactam."
+          },
+          {
+            "when": {},
+            "regimen": [
+              {
+                "dose": "ceftriaxone-1-2g"
+              },
+              {
+                "dose": "azithromycin-500",
+                "or": "doxycycline-po"
+              }
+            ],
+            "why": "A β-lactam for pneumococcus, plus a macrolide or doxycycline for the atypicals.",
+            "alt": "Or amoxicillin-clavulanate 1.2 g IV every 8 h in place of ceftriaxone."
+          }
+        ],
+        "addons": [
+          {
+            "when": {
+              "mrsa": true
+            },
+            "regimen": [
+              {
+                "dose": "vancomycin-load",
+                "or": "linezolid-600"
+              }
+            ],
+            "why": "Add MRSA cover only with these risks, and stop it when cultures do not grow MRSA."
+          }
+        ],
+        "notes": [
+          {
+            "when": {
+              "allergy": "rash"
+            },
+            "text": "Ceftriaxone is usually safe after a mild penicillin rash: cross-reactivity is low."
+          },
+          {
+            "when": {
+              "pregnant": true
+            },
+            "text": "In pregnancy, use azithromycin rather than doxycycline."
+          }
+        ],
+        "duration": "5 days if stable for 48 hours. Switch to oral once improving, able to swallow and haemodynamically stable",
+        "cultures": [
+          "Blood cultures (2 sets)",
+          "Sputum Gram stain and culture"
+        ],
+        "review": "check cultures, switch IV to oral, and set the stop date"
+      },
+      "icu": {
+        "variants": [
+          {
+            "when": {
+              "allergy": "severe"
+            },
+            "regimen": [],
+            "discuss": "Severe pneumonia with a severe penicillin allergy: discuss with your senior now. Do not delay: levofloxacin can be started while you do."
+          },
+          {
+            "when": {
+              "pseudomonas": true,
+              "allergy": "rash"
+            },
+            "regimen": [
+              {
+                "dose": "meropenem-1g"
+              },
+              {
+                "dose": "azithromycin-500"
+              }
+            ],
+            "why": "Piperacillin-tazobactam is a penicillin. After a mild penicillin rash a carbapenem is usually safe (cross-reactivity under 1%). Stop it if cultures do not grow Pseudomonas."
+          },
+          {
+            "when": {
+              "pseudomonas": true
+            },
+            "regimen": [
+              {
+                "dose": "piptaz"
+              },
+              {
+                "dose": "azithromycin-500"
+              }
+            ],
+            "why": "Anti-pseudomonal β-lactam plus a macrolide. Stop the anti-pseudomonal cover if cultures are negative."
+          },
+          {
+            "when": {},
+            "regimen": [
+              {
+                "dose": "ceftriaxone-2g"
+              },
+              {
+                "dose": "azithromycin-500"
+              }
+            ],
+            "why": "In severe pneumonia, always a β-lactam plus a macrolide: the macrolide lowers mortality."
+          }
+        ],
+        "addons": [
+          {
+            "when": {
+              "mrsa": true
+            },
+            "regimen": [
+              {
+                "dose": "vancomycin-load",
+                "or": "linezolid-600"
+              }
+            ],
+            "why": "Add MRSA cover only with these risks, and stop it when cultures do not grow MRSA."
+          }
+        ],
+        "notes": [
+          {
+            "when": {
+              "allergy": "rash"
+            },
+            "text": "Ceftriaxone is usually safe after a mild penicillin rash: cross-reactivity is low."
+          },
+          {
+            "when": {},
+            "text": "Not settling? In India think of melioidosis (diabetes, monsoon), scrub typhus (ARDS, eschar), leptospirosis and TB before escalating to meropenem."
+          }
+        ],
+        "duration": "5–7 days if stable for 48 hours",
+        "cultures": [
+          "Blood cultures (2 sets)",
+          "Sputum or tracheal aspirate culture",
+          "Urinary Legionella and pneumococcal antigens"
+        ],
+        "review": "check cultures, stop MRSA or Pseudomonas cover if not grown, and set the stop date",
+        "red_flags": [
+          "Septic shock: give the first dose within 1 hour. Draw cultures, but do not wait for them."
+        ]
+      }
+    },
+    "sources": [
+      "ncdc-icmr-2025",
+      "ats-idsa-cap-2019",
+      "sanford"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "urine",
+    "title": "Urinary infection",
+    "short": "Urine",
+    "icon": "droplet",
+    "lesson": "syndrome-playbooks/l03-the-uti-spectrum",
+    "level_question": "What is the picture?",
+    "levels": [
+      {
+        "id": "asb",
+        "label": "Positive urine test, no symptoms",
+        "hint": "No fever, no burning, no flank pain"
+      },
+      {
+        "id": "cystitis",
+        "label": "Bladder infection (cystitis)",
+        "hint": "Burning and frequency in a woman; no fever or flank pain"
+      },
+      {
+        "id": "pyelo",
+        "label": "Kidney infection (pyelonephritis)",
+        "hint": "Fever, flank pain or vomiting; blood pressure stable"
+      },
+      {
+        "id": "urosepsis",
+        "label": "Urosepsis",
+        "hint": "Low blood pressure, confusion or other organ failure"
+      }
+    ],
+    "flags": [
+      "esbl"
+    ],
+    "plans": {
+      "asb": {
+        "variants": [
+          {
+            "when": {
+              "pregnant": true,
+              "allergy": "severe"
+            },
+            "regimen": [
+              {
+                "dose": "fosfomycin-3g"
+              }
+            ],
+            "why": "A single dose that avoids β-lactams. Choose by the urine culture.",
+            "duration": "Single dose, then a repeat urine culture"
+          },
+          {
+            "when": {
+              "pregnant": true
+            },
+            "regimen": [
+              {
+                "dose": "cefalexin-500"
+              }
+            ],
+            "why": "Bacteriuria in pregnancy is treated, to prevent pyelonephritis. Choose by the culture result: cefalexin, or nitrofurantoin except near term.",
+            "duration": "5–7 days, then a repeat urine culture"
+          },
+          {
+            "when": {},
+            "regimen": [],
+            "stop": "Do not give antibiotics. Bacteria in the urine without symptoms is not an infection, and treating it causes harm. The exceptions are pregnancy and a urological procedure that breaks the mucosa."
+          }
+        ],
+        "duration": "None",
+        "cultures": [],
+        "review": "look for the real cause if the patient is unwell (confusion, fever) and the urine was only a coincidence"
+      },
+      "cystitis": {
+        "variants": [
+          {
+            "when": {
+              "pregnant": true,
+              "allergy": "severe"
+            },
+            "regimen": [
+              {
+                "dose": "fosfomycin-3g"
+              }
+            ],
+            "why": "A single dose that avoids β-lactams. Choose by the urine culture.",
+            "duration": "Single dose"
+          },
+          {
+            "when": {
+              "pregnant": true
+            },
+            "regimen": [
+              {
+                "dose": "cefalexin-500"
+              }
+            ],
+            "why": "Safe in pregnancy. Adjust to the culture; nitrofurantoin is an option except near term.",
+            "duration": "5–7 days"
+          },
+          {
+            "when": {
+              "crcl_below": 30
+            },
+            "regimen": [
+              {
+                "dose": "fosfomycin-3g"
+              }
+            ],
+            "why": "Nitrofurantoin does not work well when kidney function is this low; fosfomycin is a single dose.",
+            "duration": "Single dose"
+          },
+          {
+            "when": {},
+            "regimen": [
+              {
+                "dose": "nitrofurantoin-mr"
+              }
+            ],
+            "why": "Nitrofurantoin and fosfomycin still work against most Indian community E. coli, including many ESBL strains. Avoid fluoroquinolones.",
+            "alt": "Or fosfomycin 3 g orally as a single dose."
+          }
+        ],
+        "notes": [
+          {
+            "when": {},
+            "text": "This choice is for women who are not pregnant. In men, treat as a complicated infection for 7 days and think of prostatitis."
+          }
+        ],
+        "duration": "5 days",
+        "cultures": [
+          "Urine culture if pregnant, recurrent, or after recent antibiotics"
+        ],
+        "review": "if not better in 48 hours, check the culture and look for kidney infection"
+      },
+      "pyelo": {
+        "variants": [
+          {
+            "when": {
+              "pregnant": true,
+              "allergy": "severe"
+            },
+            "regimen": [],
+            "discuss": "Pregnancy with a severe penicillin allergy: discuss with your senior and obstetrician. Aminoglycosides and fluoroquinolones are usually avoided in pregnancy."
+          },
+          {
+            "when": {
+              "allergy": "severe"
+            },
+            "regimen": [
+              {
+                "dose": "amikacin-15"
+              }
+            ],
+            "why": "An aminoglycoside reaches the kidney well and avoids β-lactams. Check creatinine daily."
+          },
+          {
+            "when": {
+              "esbl": true
+            },
+            "regimen": [
+              {
+                "dose": "ertapenem-1g",
+                "or": "amikacin-15"
+              }
+            ],
+            "why": "With ESBL risk, ceftriaxone often fails. Ertapenem or amikacin cover most ESBL E. coli."
+          },
+          {
+            "when": {},
+            "regimen": [
+              {
+                "dose": "ceftriaxone-1-2g"
+              }
+            ],
+            "why": "Reaches blood and kidney tissue. Where your hospital's E. coli are often ceftriaxone-resistant, start amikacin or ertapenem instead."
+          }
+        ],
+        "notes": [
+          {
+            "when": {
+              "pregnant": true
+            },
+            "text": "Pyelonephritis in pregnancy: admit, and avoid aminoglycosides and fluoroquinolones where possible."
+          }
+        ],
+        "duration": "7 days with a fluoroquinolone, 7–14 days with other drugs, guided by the culture",
+        "cultures": [
+          "Urine culture",
+          "Blood cultures if febrile"
+        ],
+        "review": "switch to the narrowest oral drug the culture allows; still febrile at 72 hours means image the kidneys"
+      },
+      "urosepsis": {
+        "variants": [
+          {
+            "when": {
+              "pregnant": true,
+              "allergy": "severe"
+            },
+            "regimen": [],
+            "discuss": "Pregnancy with a severe penicillin allergy: discuss with your senior and obstetrician. Aminoglycosides and fluoroquinolones are usually avoided in pregnancy."
+          },
+          {
+            "when": {
+              "allergy": "severe"
+            },
+            "regimen": [
+              {
+                "dose": "amikacin-15"
+              }
+            ],
+            "why": "Avoids β-lactams. Discuss adding a carbapenem with your senior: cross-reactivity with penicillin is under 1%."
+          },
+          {
+            "when": {},
+            "regimen": [
+              {
+                "dose": "meropenem-1g"
+              }
+            ],
+            "why": "ESBL producers are common in Indian urosepsis. Start broad, then step down at 48–72 hours by the culture."
+          }
+        ],
+        "duration": "7–14 days in total, guided by the culture and source control",
+        "cultures": [
+          "Urine culture",
+          "Blood cultures (2 sets)"
+        ],
+        "review": "step down to the narrowest drug the culture allows, and plan the oral switch",
+        "red_flags": [
+          "Give the first dose within 1 hour.",
+          "Ultrasound the kidneys urgently: an obstructed, infected kidney needs drainage, not a broader antibiotic."
+        ]
+      }
+    },
+    "sources": [
+      "ncdc-icmr-2025",
+      "idsa-uti-asb-2019",
+      "sanford"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "abdomen",
+    "title": "Intra-abdominal infection",
+    "short": "Abdomen",
+    "icon": "abdomen",
+    "lesson": "syndrome-playbooks/l04-intra-abdominal-infection",
+    "level_question": "Which setting?",
+    "levels": [
+      {
+        "id": "mild",
+        "label": "Community, stable",
+        "hint": "Appendicitis, cholecystitis, perforation or abscess; no shock"
+      },
+      {
+        "id": "severe",
+        "label": "Severe or hospital-acquired",
+        "hint": "Septic shock, or after surgery or more than 48 hours in hospital"
+      }
+    ],
+    "flags": [
+      "esbl"
+    ],
+    "plans": {
+      "mild": {
+        "variants": [
+          {
+            "when": {
+              "allergy": "severe"
+            },
+            "regimen": [],
+            "discuss": "Severe penicillin allergy: discuss with your senior or microbiologist. Ciprofloxacin plus metronidazole is an option, but E. coli resistance to ciprofloxacin is high in India."
+          },
+          {
+            "when": {
+              "esbl": true
+            },
+            "regimen": [
+              {
+                "dose": "ertapenem-1g"
+              }
+            ],
+            "why": "Covers ESBL Enterobacterales and anaerobes in one daily dose."
+          },
+          {
+            "when": {},
+            "regimen": [
+              {
+                "dose": "ceftriaxone-1-2g"
+              },
+              {
+                "dose": "metronidazole-500"
+              }
+            ],
+            "why": "Ceftriaxone for E. coli and Klebsiella, metronidazole for Bacteroides and other anaerobes."
+          }
+        ],
+        "duration": "About 4 days after adequate source control",
+        "cultures": [
+          "Blood cultures if febrile",
+          "Pus or fluid culture at drainage"
+        ],
+        "review": "confirm source control is done, check cultures, switch to oral and stop at about day 4 after source control",
+        "red_flags": [
+          "Source control is the main treatment: call surgery or radiology to drain, repair or remove."
+        ]
+      },
+      "severe": {
+        "variants": [
+          {
+            "when": {
+              "allergy": "severe"
+            },
+            "regimen": [],
+            "discuss": "Severe infection with a severe penicillin allergy: discuss with your senior or microbiologist now, without delaying source control."
+          },
+          {
+            "when": {
+              "esbl": true
+            },
+            "regimen": [
+              {
+                "dose": "meropenem-1g"
+              }
+            ],
+            "why": "ESBL risk plus severe or hospital-acquired infection: a carbapenem until the culture is back."
+          },
+          {
+            "when": {
+              "allergy": "rash"
+            },
+            "regimen": [
+              {
+                "dose": "meropenem-1g"
+              }
+            ],
+            "why": "Piperacillin-tazobactam is a penicillin. After a mild penicillin rash a carbapenem is usually safe (cross-reactivity under 1%)."
+          },
+          {
+            "when": {},
+            "regimen": [
+              {
+                "dose": "piptaz"
+              }
+            ],
+            "why": "Covers Enterobacterales, Pseudomonas, streptococci, many enterococci and anaerobes. In septic shock where ESBL is common, a carbapenem is reasonable."
+          }
+        ],
+        "notes": [
+          {
+            "when": {},
+            "text": "Do not add metronidazole to piperacillin-tazobactam or a carbapenem: they already cover anaerobes."
+          }
+        ],
+        "duration": "About 4 days after adequate source control; longer if source control is incomplete",
+        "cultures": [
+          "Blood cultures (2 sets)",
+          "Pus or fluid culture at drainage"
+        ],
+        "review": "step down by culture once source control is done, and set the stop date",
+        "red_flags": [
+          "Give the first dose within 1 hour if in shock.",
+          "Source control is the main treatment: call surgery or radiology to drain, repair or remove."
+        ]
+      }
+    },
+    "sources": [
+      "ncdc-icmr-2025",
+      "stop-it-2015",
+      "sanford"
+    ],
+    "reviewed": false
+  }
+]

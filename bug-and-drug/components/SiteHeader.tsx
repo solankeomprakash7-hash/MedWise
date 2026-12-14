@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { BookOpen, CircleHelp, FlaskConical, Grid3x3, Home, UserRound } from 'lucide-react';
+import { BookOpen, CircleHelp, FlaskConical, Grid3x3, Home, Stethoscope, UserRound } from 'lucide-react';
 import { InstallButton } from './help/InstallButton';
 import { cx } from './ui';
 
@@ -10,6 +10,7 @@ export const NAV = [
   { href: '/learn', label: 'Learn', icon: BookOpen },
   { href: '/practice', label: 'Practice', icon: FlaskConical },
   { href: '/reference', label: 'Reference', icon: Grid3x3 },
+  { href: '/ward', label: 'Ward', icon: Stethoscope },
 ] as const;
 
 const isActive = (path: string, href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`));
@@ -85,7 +86,7 @@ export function MobileTabBar() {
       data-tour="tabs"
       className="fixed inset-x-0 bottom-0 z-40 border-t border-bench-rule bg-bench/[0.995] pb-[env(safe-area-inset-bottom)] text-bench-ink md:hidden"
     >
-      <ul className="grid grid-cols-4">
+      <ul className="grid grid-cols-5">
         {NAV.map((n) => {
           const active = isActive(path, n.href);
           const Icon = n.icon;

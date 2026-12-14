@@ -7,6 +7,8 @@ import {
   ModuleSchema, OrganismGroupSchema, OrganismSchema, PathSchema, PearlSchema, QuizSchema, SettingsSchema, MechanismActSchema, SourceSchema, SyndromeSchema, ToolSchema,
   type Module, type Settings,
 } from './schema';
+import { WardDoseSchema, WardPathwaySchema } from './ward';
+import { OrderSpecSchema } from './order';
 
 export const ROOT = process.cwd();
 const read = (rel: string) => JSON.parse(fs.readFileSync(path.join(/*turbopackIgnore: true*/ ROOT, rel), 'utf8'));
@@ -29,6 +31,9 @@ export const loadFlashcards = () => z.array(FlashcardSchema).parse(read('data/fl
 export const loadQuizzes = () => readDir('data/quizzes').map((f) => QuizSchema.parse(f.data));
 export const loadSyndromes = () => z.array(SyndromeSchema).parse(read('data/syndromes.json'));
 export const loadMechanismActs = () => z.array(MechanismActSchema).parse(read('data/mechanism-theatre.json'));
+export const loadWardDoses = () => z.array(WardDoseSchema).parse(read('data/ward/doses.json'));
+export const loadWardPathways = () => z.array(WardPathwaySchema).parse(read('data/ward/pathways.json'));
+export const loadOrders = () => readDir('data/orders').map((f) => OrderSpecSchema.parse(f.data));
 export const loadCases = () => readDir('data/cases').map((f) => CaseSchema.parse(f.data));
 
 /** Every module, including the hidden 'later' ones, in catalogue order. */
