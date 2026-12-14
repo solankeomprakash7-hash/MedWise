@@ -2,8 +2,6 @@ import type { Metadata } from 'next';
 import { CheckCircle2 } from 'lucide-react';
 import { SignIn } from '@/components/account/SignIn';
 import { SignOut } from '@/components/account/SignOut';
-import { Settings } from '@/components/account/Settings';
-import { loadPaths } from '@/lib/content';
 import { Badge, ButtonLink, Container } from '@/components/ui';
 import { adminConfigured } from '@/lib/server/firebaseAdmin';
 import { getViewer } from '@/lib/server/viewer';
@@ -47,7 +45,6 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
           <p className="mt-8 text-[1rem] text-muted">Your progress syncs to this account automatically. Plans do not renew on their own: you will never be charged without paying again yourself.</p>
         </>
       )}
-      <Settings paths={loadPaths().map((p) => ({ id: p.id, title: p.title }))} />
     </Container>
   );
 }

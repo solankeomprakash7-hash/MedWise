@@ -1,7 +1,7 @@
 {
   "id": "multidrug-resistant-organisms",
   "number": 10,
-  "title": "Resistant Organisms",
+  "title": "Multidrug-Resistant Organisms",
   "summary": "CRE, CRAB, DTR Pseudomonas, reserve drugs and combination therapy.",
   "promise": "Plan treatment for the organisms that resist almost everything.",
   "intro": "Carbapenem-resistant Gram-negatives are now an everyday ICU problem in India. This module matches each resistance mechanism to the reserve drugs that still work, and shows when combinations help.",

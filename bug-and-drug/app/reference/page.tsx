@@ -6,7 +6,7 @@ import { loadPearls, loadSettings } from '@/lib/content';
 import { getCompactMatrix } from '@/lib/matrixData';
 
 export const metadata: Metadata = {
-  title: 'Look up: the Spectrum Matrix',
+  title: 'Reference: the Spectrum Matrix',
   description: 'Which antibiotic covers which organism, with reasons, India notes and sources.',
 };
 

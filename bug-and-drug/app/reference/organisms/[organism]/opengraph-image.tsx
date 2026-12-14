@@ -10,5 +10,5 @@ export const generateStaticParams = () => loadOrganisms().map((o) => ({ organism
 
 export default async function Image({ params }: { params: Promise<{ organism: string }> }) {
   const { organism } = await params;
-  return ogImage(organismCard(organism) ?? { kicker: 'Look up', title: 'Bug & Drug' });
+  return ogImage(organismCard(organism) ?? { kicker: 'Reference', title: 'Bug & Drug' });
 }
