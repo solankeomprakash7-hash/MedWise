@@ -255,6 +255,7 @@ export default function Landing() {
         </Container>
       </section>
 
+      {settings.showPricing && (<>
       {/* The offer */}
       <section id="offer" className="reveal scroll-mt-24 border-t border-rule bg-paper/60 py-16 sm:py-24">
         <Container>
@@ -301,6 +302,7 @@ export default function Landing() {
           </div>
         </Container>
       </section>
+      </>)}
 
       {/* College edition */}
       <section className="reveal py-16 sm:py-24">

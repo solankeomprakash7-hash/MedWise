@@ -5,6 +5,7 @@ import { SignOut } from '@/components/account/SignOut';
 import { Badge, ButtonLink, Container } from '@/components/ui';
 import { adminConfigured } from '@/lib/server/firebaseAdmin';
 import { getViewer } from '@/lib/server/viewer';
+import { loadSettings } from '@/lib/content';
 
 export const metadata: Metadata = { title: 'Your account', robots: { index: false } };
 
@@ -38,7 +39,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
           </dl>
           <div className="mt-8 flex flex-wrap gap-3">
             {v.admin && <ButtonLink href="/admin" variant="secondary">Admin dashboard</ButtonLink>}
-            {!v.pro && <ButtonLink href="/pricing" variant="gold">Get the full plan</ButtonLink>}
+            {!v.pro && loadSettings().showPricing && <ButtonLink href="/pricing" variant="gold">Get the full plan</ButtonLink>}
             <ButtonLink href="/learn" variant="secondary">Continue learning</ButtonLink>
             <SignOut />
           </div>

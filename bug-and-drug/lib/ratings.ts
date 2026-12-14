@@ -5,13 +5,13 @@ import type { Rating } from './schema';
 export type DisplayRating = Rating | 'unreviewed';
 
 export const RATING_META: Record<DisplayRating, { label: string; symbol: string; description: string }> = {
-  preferred: { label: 'Preferred', symbol: '★', description: 'A first-line choice' },
-  active: { label: 'Active', symbol: '●', description: 'Reliably covers it' },
-  urinary_only: { label: 'Urinary only', symbol: 'U', description: 'Active only in urine' },
-  combination_only: { label: 'Combination only', symbol: '+', description: 'Use only in combination' },
-  variable: { label: 'Variable', symbol: '~', description: 'Depends on local susceptibility' },
-  not_active: { label: 'Not active', symbol: '–', description: 'Does not cover it' },
-  unreviewed: { label: 'Not yet reviewed', symbol: '?', description: 'Rating still being checked' },
+  preferred: { label: 'Preferred', symbol: '★', description: 'First-line choice: start here' },
+  active: { label: 'Active', symbol: '✓', description: 'Reliably covers it' },
+  urinary_only: { label: 'Urinary only', symbol: 'U', description: 'Covers it only in urine (bladder infection)' },
+  combination_only: { label: 'Combination only', symbol: '+', description: 'Covers it only when added to another drug' },
+  variable: { label: 'Variable', symbol: '?', description: 'Maybe: depends on your local resistance' },
+  not_active: { label: 'Not active', symbol: '✕', description: 'Does not cover it' },
+  unreviewed: { label: 'Not yet reviewed', symbol: '…', description: 'Rating still being checked' },
 };
 
 export const LEGEND_ORDER: DisplayRating[] = ['preferred', 'active', 'urinary_only', 'combination_only', 'variable', 'not_active', 'unreviewed'];

@@ -19,5 +19,7 @@
   "showDraftRatings": false,
   "_showDraftRatings_note": "false = launch setting. All 6,816 cells are specialist-approved, so this changes nothing today; any future unreviewed cell shows grey 'Not yet reviewed'.",
   "previewAllLessons": true,
+  "showPricing": false,
+  "_showPricing_note": "false = DEMO setting (14 Dec 2026): the offer bar, pricing links, the home-page offer and the Pricing page are hidden. Set true before launch.",
   "_previewAllLessons_note": "true = DEMO setting (14 Dec 2026): every lesson, case and practice tool is open to everyone and the Free/Premium badges are hidden. Set false before launch so only the first 2 lessons of each module are free."
 }

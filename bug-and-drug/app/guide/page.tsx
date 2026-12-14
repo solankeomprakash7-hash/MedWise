@@ -135,7 +135,7 @@ export default function GuidePage() {
             <ul className="grid gap-3">
               <li><strong>Without an account,</strong> your completed lessons, quiz scores, flashcards and streak are saved on this phone or computer.</li>
               <li><strong>Sign in</strong> (the person icon at the top right, with Google or an email link) to keep them on every device. Your MedWise ECG login works here too.</li>
-              <li><strong>The full plan</strong> unlocks every lesson, case and question. See <Link href="/pricing">Pricing</Link>.</li>
+              {settings.showPricing && <li><strong>The full plan</strong> unlocks every lesson, case and question. See <Link href="/pricing">Pricing</Link>.</li>}
             </ul>
           </Section>
 

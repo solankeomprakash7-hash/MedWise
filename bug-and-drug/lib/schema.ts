@@ -291,6 +291,8 @@ export const SettingsSchema = z.object({
   footerDisclaimer: z.string(),
   /** While building, unreviewed cells show their draft rating (marked as draft). Must be false at launch. */
   showDraftRatings: z.boolean(),
+  showPricing: z.boolean().default(true),
+  _showPricing_note: z.string().optional(),
   _showDraftRatings_note: z.string().optional(),
   /** While building, premium lessons open for checking. Must be false at launch. */
   previewAllLessons: z.boolean().default(false),

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { Check, Minus } from 'lucide-react';
 import { PayButton } from '@/components/account/PayButton';
 import { Badge, ButtonLink, Container, Kicker, Ruler } from '@/components/ui';
@@ -13,6 +14,7 @@ const fmt = (iso?: string) => (iso ? new Date(iso).toLocaleDateString('en-IN', {
 
 export default async function PricingPage() {
   const s = loadSettings();
+  if (!s.showPricing) notFound();
   const [v, price] = await Promise.all([getViewer(), currentPrice()]);
   const modules = loadModules();
   const lessons = modules.reduce((n, m) => n + m.lessons.length, 0);

@@ -19,9 +19,11 @@ export default async function LinksPage() {
   const links = [
     { href: '/reference', icon: Grid3x3, title: 'Try the Spectrum Matrix', note: `${loadDrugs().length} drugs × ${loadOrganisms().length} organisms · free, no sign-in` },
     { href: '/practice/daily-challenge', icon: Flame, title: 'Today’s Bug Challenge', note: 'One question a day · keep your streak' },
-    { href: '/learn', icon: BookOpen, title: 'Start the free lessons', note: `${s.freeLessonsPerModule} free in each of ${loadModules().length} modules` },
+    s.previewAllLessons
+      ? { href: '/learn', icon: BookOpen, title: 'Start the lessons', note: `${loadModules().length} modules, every lesson open` }
+      : { href: '/learn', icon: BookOpen, title: 'Start the free lessons', note: `${s.freeLessonsPerModule} free in each of ${loadModules().length} modules` },
     { href: '/pricing', icon: Sparkles, title: `${s.offer.name} offer`, note: `Everything for ₹${price.rupees} ${price.billing}`, gold: true },
-  ];
+  ].filter((l) => s.showPricing || l.href !== '/pricing');
   return (
     <div className="mx-auto flex max-w-md flex-col px-5 py-10">
       <h1 className="text-center font-display text-4xl font-bold">MedWise</h1>
