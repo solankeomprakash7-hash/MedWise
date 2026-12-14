@@ -104,7 +104,7 @@
     "id": "piptaz",
     "drug": "piperacillin-tazobactam",
     "name": "Piperacillin-tazobactam",
-    "dose": "4.5 g IV every 6 h (as a 4-hour extended infusion if critically ill)",
+    "dose": "4.5 g IV every 6 h (as a 3-hour extended infusion if critically ill, per the national guideline)",
     "renal": [
       {
         "min": 20,
