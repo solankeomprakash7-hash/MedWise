@@ -71,7 +71,7 @@ export default function Landing() {
   const report = [
     { test: 'Antibiotics', value: drugs.length, note: 'Every systemic class, from penicillin to cefiderocol, with Indian-market drugs included' },
     { test: 'Organisms', value: orgs.length, note: 'Gram-positive to mycobacteria, with resistant forms as their own rows' },
-    { test: 'Coverage ratings', value: coverage.length, note: `${reviewed === coverage.length ? 'All' : reviewed.toLocaleString('en-IN')} reviewed by a consultant microbiologist and an infectious disease specialist` },
+    { test: 'Coverage ratings', value: coverage.length, note: 'Each with a one-line reason, an India note and its source' },
     { test: 'Lessons', value: stats.lessons, note: `${stats.modules} modules, about ${stats.hours} hours, each lesson ending in a quiz` },
     { test: 'Case simulations', value: cases, note: 'Treat a patient from day 0 to the stop date' },
   ];
@@ -109,7 +109,7 @@ export default function Landing() {
               className="!text-[2.55rem] font-bold leading-[0.98] tracking-[-0.03em] text-bench-ink [font-stretch:82%] sm:!text-[4.2rem] lg:!text-[5.1rem]"
             />
             <p className="mt-4 max-w-xl text-[1.0625rem] leading-relaxed text-bench-muted sm:mt-5 sm:text-xl">
-              {drugs.length} antibiotics against {orgs.length} organisms, {coverage.length.toLocaleString('en-IN')} ratings checked by specialists, with India’s resistance built in.<span className="hidden sm:inline"> Then lessons and cases that turn it into prescribing.</span>
+              {drugs.length} antibiotics against {orgs.length} organisms, {coverage.length.toLocaleString('en-IN')} coverage ratings, with India’s resistance built in.<span className="hidden sm:inline"> Then lessons and cases that turn it into prescribing.</span>
             </p>
             <div data-tour="matrix" className="mt-5 flex flex-wrap gap-2.5 sm:mt-7 sm:gap-3">
               <ButtonLink href="/reference" size="lg" data-primary className="max-sm:!px-4 max-sm:!text-[1rem]">Open the matrix</ButtonLink>
@@ -188,8 +188,7 @@ export default function Landing() {
                 </div>
               ))}
               <div className="mt-4 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-                <p className="text-[0.9375rem] text-ink-soft">Ratings reviewed by: consultant microbiologist · infectious disease specialist</p>
-                <p className="hand -rotate-2 text-[1.375rem] leading-none text-marker">{reviewed === coverage.length ? 'all checked' : `${reviewed.toLocaleString('en-IN')} checked`}</p>
+                <p className="text-[0.9375rem] text-ink-soft">Sources: ICMR, WHO AWaRe, Harrison's, Sanford, IDSA</p>
               </div>
             </div>
           </div>

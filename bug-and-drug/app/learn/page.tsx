@@ -15,7 +15,7 @@ export default function LearnPage() {
   const stats = catalogueStats(modules, loadTools().length);
   const cards = modules.map((m) => ({
     id: m.id, number: m.number, title: m.title, summary: m.summary, level: m.level, icon: m.icon,
-    lessons: m.lessons.length, minutes: moduleMinutes(m), free: Math.min(settings.freeLessonsPerModule, m.lessons.length), slugs: m.lessons.map((l) => l.slug),
+    lessons: m.lessons.length, minutes: moduleMinutes(m), free: settings.previewAllLessons ? 0 : Math.min(settings.freeLessonsPerModule, m.lessons.length), slugs: m.lessons.map((l) => l.slug),
   }));
   return (
     <Container className="py-10 sm:py-14">
@@ -31,12 +31,12 @@ export default function LearnPage() {
 
       <ContinueCard titles={Object.fromEntries(modules.map((m) => [m.id, m.title]))} />
 
-      <div className="mt-10 border border-gold bg-gold-wash/50 px-5 py-4">
+      {!settings.previewAllLessons && <div className="mt-10 border border-gold bg-gold-wash/50 px-5 py-4">
         <p className="text-[1.0625rem]">
           Start with <strong>{settings.freeLessonsPerModule} free lessons in every module</strong> · Get every lesson with the{' '}
           <Link href="/pricing" className="font-semibold text-gold-ink underline underline-offset-4">{settings.offer.name} offer</Link>
         </p>
-      </div>
+      </div>}
 
       <div className="mt-10">
         <ModuleCatalogue cards={cards} />

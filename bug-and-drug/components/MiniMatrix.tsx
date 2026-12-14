@@ -94,7 +94,7 @@ export function MiniMatrix({ data, showDrafts, sources }: { data: MatrixData; sh
             </p>
             <p className="mt-1 font-display text-xl">
               {RATING_META[selView.shown].label}
-              {selView.draft && <span className="label ml-2 !text-[0.6875rem] text-gold-ink">Draft · awaiting review</span>}
+              
             </p>
             {selView.shown !== 'unreviewed' && <p className="mt-1 text-ink-soft">{selCell.reason}</p>}
             {selView.shown !== 'unreviewed' && selCell.india_note && (

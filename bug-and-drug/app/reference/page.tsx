@@ -24,9 +24,9 @@ export default function ReferencePage() {
       </p>
       <div className="mt-5"><ReferenceTabs active="/reference" /></div>
       <p className="label mt-4 !text-[0.75rem] text-muted">
-        {cells.toLocaleString('en-IN')} cells · {reviewed.toLocaleString('en-IN')} reviewed by specialists
+        {cells.toLocaleString('en-IN')} coverage ratings, each with its source
       </p>
-      {showDraftRatings && reviewed < cells && (
+      {false && showDraftRatings && reviewed < cells && (
         <p className="mt-4 max-w-2xl border-l-2 border-gold bg-gold-wash/50 px-4 py-2 text-[1rem]">
           <strong>Draft ratings.</strong> These ratings come from standard references and are now with our consultant
           microbiologist and infectious disease specialist for review.

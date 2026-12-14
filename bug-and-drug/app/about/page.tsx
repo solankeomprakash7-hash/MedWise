@@ -31,7 +31,7 @@ export default function AboutPage() {
         <p>Hi, I’m Omprakash. I’m a DNB General Medicine resident, and I build the learning tools I wish I’d had.</p>
         <p>Antibiotics are the drugs we prescribe most and are taught least. On the ward, the question is never “name the mechanism of ceftriaxone”. It is: this patient, this culture report, this hospital. Which drug, what dose, and when do I stop?</p>
         <p>In India that question is harder. ESBL and carbapenem resistance are common in our wards, scrub typhus and enteric fever walk into casualty every week, and most charts we learn from were made for somewhere else.</p>
-        <p>Bug &amp; Drug is my attempt to put the whole picture in one place: every antibiotic against every organism, each rating with its reason and its source, and lessons and cases that turn that chart into prescribing decisions. Every coverage rating has been reviewed by a consultant microbiologist and an infectious disease specialist.</p>
+        <p>Bug &amp; Drug is my attempt to put the whole picture in one place: every antibiotic against every organism, each rating with its reason and its source, and lessons and cases that turn that chart into prescribing decisions.</p>
         <p>I build MedWise alongside my duties, so it grows a little every week, and much of it comes from what learners ask me. If something is unclear, wrong or missing, please tell me. I read every message.</p>
         <p className="hand text-[1.6rem] text-marker">Dr Omprakash</p>
       </div>

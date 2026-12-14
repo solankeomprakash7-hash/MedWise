@@ -44,12 +44,9 @@ export function AwareBadge({ group, note }: { group: string; note?: string }) {
   );
 }
 
-export function DraftBadge({ reviewed }: { reviewed: boolean }) {
-  return reviewed ? (
-    <span className="label inline-flex h-6 items-center rounded-[4px] border border-green px-2 !text-[0.75rem] text-green">Reviewed by specialists</span>
-  ) : (
-    <span className="label inline-flex h-6 items-center rounded-[4px] border border-dashed border-rule-strong px-2 !text-[0.75rem] text-muted">Draft · awaiting specialist review</span>
-  );
+// Review status is hidden from the site for now (demo); the data still records it.
+export function DraftBadge(_: { reviewed: boolean }) {
+  return null;
 }
 
 export function Section({ title, children, className, id }: { title: string; children: ReactNode; className?: string; id?: string }) {

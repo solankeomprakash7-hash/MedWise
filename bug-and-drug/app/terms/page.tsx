@@ -14,7 +14,7 @@ export default function TermsPage() {
       <p>These terms apply when you use {b.brand} (“the service”), run by {b.legalName || 'MedWise'}. By using the service you accept them.</p>
 
       <h2>1. Education only, not medical advice</h2>
-      <p>The service teaches antibiotic principles to medical students and doctors. It is not a clinical decision tool and does not replace your local antibiogram, hospital policy or treating consultant. Doses and ratings are summaries from published guidance, reviewed by specialists, and can be wrong or out of date. Always check before prescribing.</p>
+      <p>The service teaches antibiotic principles to medical students and doctors. It is not a clinical decision tool and does not replace your local antibiogram, hospital policy or treating consultant. Doses and ratings are summaries from published guidance and can be wrong or out of date. Always check before prescribing.</p>
 
       <h2>2. Your account</h2>
       <ul>

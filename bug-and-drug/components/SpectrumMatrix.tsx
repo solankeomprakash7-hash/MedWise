@@ -439,7 +439,7 @@ function panelBody(m: CompactMatrix, sel: NonNullable<Sel>, setSel: (s: Sel) => 
           <RatingSwatch rating={shown} className="!size-8 text-base" />
           <div>
             <p className="font-display text-2xl leading-tight">{RATING_META[shown].label}</p>
-            <p className="label !text-[0.6875rem] text-muted">{reviewed ? 'Reviewed by specialists' : showDrafts ? 'Draft · awaiting specialist review' : 'Awaiting specialist review'}</p>
+            
           </div>
         </div>
         {shown !== 'unreviewed' && <p className="mt-3 text-[1.0625rem] leading-snug text-ink">{m.reasons[m.reason[i]]}</p>}

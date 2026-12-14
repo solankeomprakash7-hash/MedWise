@@ -18,6 +18,6 @@
   "footerDisclaimer": "For education only. Follow your local antibiogram, hospital policy and treating consultant.",
   "showDraftRatings": false,
   "_showDraftRatings_note": "false = launch setting. All 6,816 cells are specialist-approved, so this changes nothing today; any future unreviewed cell shows grey 'Not yet reviewed'.",
-  "previewAllLessons": false,
-  "_previewAllLessons_note": "false = launch setting: only the first 2 lessons of each module open without the paid plan. Signed-in owners (ADMIN_EMAILS) still see everything. true opens every lesson to everyone."
+  "previewAllLessons": true,
+  "_previewAllLessons_note": "true = DEMO setting (14 Dec 2026): every lesson, case and practice tool is open to everyone and the Free/Premium badges are hidden. Set false before launch so only the first 2 lessons of each module are free."
 }

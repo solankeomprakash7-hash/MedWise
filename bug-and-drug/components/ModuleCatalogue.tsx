@@ -54,7 +54,7 @@ export function ModuleCatalogue({ cards }: { cards: CatalogueCard[] }) {
                 <div className="mt-auto pt-5">
                   <div className="flex flex-wrap items-center gap-2">
                     <LevelBadge level={c.level} />
-                    <Badge tone="gold">{c.free} free</Badge>
+                    {c.free > 0 && <Badge tone="gold">{c.free} free</Badge>}
                     <span className="label !text-[0.75rem] text-muted">{c.lessons} lessons · {c.minutes} min</span>
                   </div>
                   <div className="mt-4"><ModuleBar moduleId={c.id} slugs={c.slugs} /></div>

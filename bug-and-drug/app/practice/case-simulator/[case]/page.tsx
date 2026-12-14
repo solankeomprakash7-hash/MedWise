@@ -29,7 +29,7 @@ export default async function CasePage({ params }: { params: Promise<{ case: str
   const pearls = loadPearls().map(({ drugs, title, note, verdict }) => ({ drugs, title, note, verdict }));
   return (
     <Container narrow className="py-10 sm:py-14">
-      <PracticeHead kicker={`Case Simulator · ${c.syndrome}`} title={c.title} intro={<span className="inline-flex gap-2">{c.free ? <Badge tone="green">Free case</Badge> : <Badge tone="gold">Premium case</Badge>}</span>} back={{ href: '/practice/case-simulator', label: 'All cases' }} />
+      <PracticeHead kicker={`Case Simulator · ${c.syndrome}`} title={c.title} intro={loadSettings().previewAllLessons ? undefined : <span className="inline-flex gap-2">{c.free ? <Badge tone="green">Free case</Badge> : <Badge tone="gold">Premium case</Badge>}</span>} back={{ href: '/practice/case-simulator', label: 'All cases' }} />
       {caseOpen(c, loadSettings(), viewer)
         ? <CaseRunner data={c} matrix={getLiteMatrix()} pearls={pearls} sources={sources} />
         : <><p className="mt-8 text-[1.125rem] leading-relaxed">{c.patient}</p><Paywall title="Premium case" body="One case is free. This patient, and every other case, unlocks with the Founding Member plan." signedIn={!!viewer} /></>}

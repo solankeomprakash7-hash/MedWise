@@ -149,7 +149,7 @@ export default function GuidePage() {
               {[
                 ['Do I need to sign in?', 'No. The matrix, the free lessons and most of Practice work straight away. Sign in only to keep progress across devices or to buy the full plan.'],
                 ['Is this advice for my patient?', 'No. It is for learning. For a patient in front of you, follow your local antibiogram, hospital policy and treating consultant.'],
-                ['Who checked the ratings?', `All ${(loadDrugs().length * loadOrganisms().length).toLocaleString('en-IN')} coverage ratings were reviewed by a consultant microbiologist and an infectious disease specialist. Each rating shows its source when you tap it.`],
+                ['Where do the ratings come from?', `All ${(loadDrugs().length * loadOrganisms().length).toLocaleString('en-IN')} coverage ratings come from standard references (ICMR, WHO AWaRe, Harrison's, Sanford, IDSA). Each rating shows its source when you tap it.`],
                 ['I think something is wrong.', 'Please tell us the page and what your source says. Every correction is checked and fixed.'],
               ].map(([q, a]) => (
                 <div key={q}><dt className="font-semibold">{q}</dt><dd className="mt-1 text-ink-soft">{a}</dd></div>

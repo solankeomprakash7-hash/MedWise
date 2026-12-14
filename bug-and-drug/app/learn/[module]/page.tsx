@@ -84,7 +84,7 @@ export default async function ModulePage({ params }: Props) {
                     <p className="font-display text-lg leading-snug">{l.title}</p>
                     <p className="text-[1rem] text-ink-soft">{l.subtitle}</p>
                     <div className="mt-1.5 flex flex-wrap items-center gap-2">
-                      {free ? <Badge tone="gold">Free</Badge> : viewer?.pro ? null : <Badge tone="muted"><Lock className="size-3" aria-hidden />Premium</Badge>}
+                      {settings.previewAllLessons ? null : free ? <Badge tone="gold">Free</Badge> : viewer?.pro ? null : <Badge tone="muted"><Lock className="size-3" aria-hidden />Premium</Badge>}
                       <span className="label !text-[0.75rem] text-muted">{l.minutes} min{quizN ? ` · ${quizN}-question quiz` : ''}</span>
                       {l.status === 'planned' && <span className="label !text-[0.75rem] text-muted">· In writing</span>}
                       <LessonTick moduleId={m.id} slug={l.slug} />

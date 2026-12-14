@@ -83,7 +83,7 @@ export default async function LessonPage({ params }: Props) {
         <p className="mt-2 font-display text-[1.375rem] font-medium leading-snug">{lesson.meta.hook}</p>
       </div>
       <article className="prose-mw mt-8">{lesson.content}</article>
-      {!free && settings.previewAllLessons && !viewer?.pro && <p className="label mt-6 border border-dashed border-gold px-3 py-2 !text-[0.75rem] text-gold-ink">Premium lesson · open to you for checking before launch</p>}
+      {false && <p className="label mt-6 border border-dashed border-gold px-3 py-2 !text-[0.75rem] text-gold-ink">Premium lesson · open to you for checking before launch</p>}
       {quiz && <Quiz questions={quiz.questions} progressKey={`${m.id}/${ref.slug}`} />}
       <TakeawaysCard items={lesson.meta.takeaways} title={lesson.meta.title} kicker={`${m.title} · Lesson ${idx + 1}`} slug={ref.slug} />
       <LessonComplete moduleId={m.id} slug={ref.slug} title={lesson.meta.title} nextHref={next ? `/learn/${m.id}/${next.slug}` : undefined} nextTitle={next?.title} />

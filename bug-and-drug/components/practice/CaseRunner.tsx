@@ -205,7 +205,7 @@ function Debrief({ data, chosen, meters, sources, onRestart }: { data: Case; cho
         <div className="flex-1">
           <p className="font-display text-2xl">{ideal} of {data.steps.length} decisions matched the ideal path</p>
           <p className="mt-1 text-ink-soft">{stewardVerdict(score, ideal, data.steps.length)}</p>
-          {data.reviewed === false && <p className="label mt-2 !text-[0.75rem] text-muted">Case awaiting specialist review</p>}
+          
         </div>
       </div>
 
