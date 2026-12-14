@@ -22,11 +22,13 @@ export const WardDoseSchema = z.object({
 export type WardDose = z.infer<typeof WardDoseSchema>;
 
 const When = z.object({
-  allergy: z.enum(['any', 'severe', 'rash']).optional(),
+  allergy: z.enum(['none', 'any', 'severe', 'rash']).optional(),
   pregnant: z.boolean().optional(),
   esbl: z.boolean().optional(),
   mrsa: z.boolean().optional(),
   pseudomonas: z.boolean().optional(),
+  cro: z.boolean().optional(),
+  rickettsial: z.boolean().optional(),
   /** Matches when creatinine clearance is known and below this value, or on dialysis. */
   crcl_below: z.number().optional(),
 });
@@ -60,26 +62,29 @@ export const WardPathwaySchema = z.object({
   id,
   title: z.string(),
   short: z.string(),
-  icon: z.enum(['lungs', 'droplet', 'abdomen']),
+  icon: z.enum(['lungs', 'wind', 'bed', 'droplet', 'abdomen', 'skin', 'brain', 'fever', 'shield']),
   lesson: z.string(),
   level_question: z.string(),
   levels: z.array(z.object({ id, label: z.string(), hint: z.string() })).min(1),
-  flags: z.array(z.enum(['esbl', 'mrsa', 'pseudomonas'])).default([]),
+  flags: z.array(z.enum(['esbl', 'mrsa', 'pseudomonas', 'cro', 'rickettsial'])).default([]),
   plans: z.record(z.string(), Plan),
   sources: z.array(id).min(1),
   reviewed: z.boolean(),
 });
 export type WardPathway = z.infer<typeof WardPathwaySchema>;
 
-export const FLAG_TEXT: Record<'esbl' | 'mrsa' | 'pseudomonas', { label: string; hint: string }> = {
+export type Flag = 'esbl' | 'mrsa' | 'pseudomonas' | 'cro' | 'rickettsial';
+export const FLAG_TEXT: Record<Flag, { label: string; hint: string }> = {
   esbl: { label: 'ESBL risk', hint: 'ESBL grown before, or a hospital stay or antibiotics in the last 3 months' },
-  mrsa: { label: 'MRSA risk', hint: 'Known MRSA, or necrotising pneumonia after influenza' },
-  pseudomonas: { label: 'Pseudomonas risk', hint: 'Pseudomonas grown before, bronchiectasis, or recent IV antibiotics in hospital' },
+  mrsa: { label: 'MRSA risk', hint: 'Known MRSA, necrotising pneumonia after influenza, a suspected line infection, or injecting drug use' },
+  pseudomonas: { label: 'Pseudomonas risk', hint: 'Pseudomonas grown before, structural lung disease such as bronchiectasis, or hospital care or antibiotics in the last 90 days' },
+  cro: { label: 'Carbapenem-resistant risk', hint: 'A carbapenem in the last 3 months, or a carbapenem-resistant organism grown in the last 3 months' },
+  rickettsial: { label: 'Scrub typhus area', hint: 'Lives in or came from an area endemic for scrub typhus or other rickettsial fever' },
 };
 
 export type Patient = {
   age?: number; weight?: number; creatinine?: number; female?: boolean; dialysis?: boolean;
-  allergy: 'none' | 'rash' | 'severe'; pregnant: boolean; esbl: boolean; mrsa: boolean; pseudomonas: boolean;
+  allergy: 'none' | 'rash' | 'severe'; pregnant: boolean; esbl: boolean; mrsa: boolean; pseudomonas: boolean; cro?: boolean; rickettsial?: boolean;
 };
 
 /** Cockcroft–Gault creatinine clearance in mL/min (creatinine in mg/dL). Undefined when an input is missing. */
@@ -91,6 +96,7 @@ export function crcl(p: Pick<Patient, 'age' | 'weight' | 'creatinine' | 'female'
 }
 
 export function matches(w: WhenRule, p: Patient, clearance: number | undefined): boolean {
+  if (w.allergy === 'none' && p.allergy !== 'none') return false;
   if (w.allergy === 'any' && p.allergy === 'none') return false;
   if (w.allergy === 'severe' && p.allergy !== 'severe') return false;
   if (w.allergy === 'rash' && p.allergy !== 'rash') return false;
@@ -98,6 +104,8 @@ export function matches(w: WhenRule, p: Patient, clearance: number | undefined):
   if (w.esbl !== undefined && w.esbl !== p.esbl) return false;
   if (w.mrsa !== undefined && w.mrsa !== p.mrsa) return false;
   if (w.pseudomonas !== undefined && w.pseudomonas !== p.pseudomonas) return false;
+  if (w.cro !== undefined && w.cro !== !!p.cro) return false;
+  if (w.rickettsial !== undefined && w.rickettsial !== !!p.rickettsial) return false;
   if (w.crcl_below !== undefined && !(p.dialysis || (clearance !== undefined && clearance < w.crcl_below))) return false;
   return true;
 }

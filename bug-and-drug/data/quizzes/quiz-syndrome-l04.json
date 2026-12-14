@@ -88,7 +88,7 @@
     },
     {
      "id": "c",
-     "text": "About 4 days"
+     "text": "5–7 days"
     },
     {
      "id": "d",
@@ -96,7 +96,7 @@
     }
    ],
    "answer": "c",
-   "explanation": "The STOP-IT trial.",
+   "explanation": "NCDC–ICMR 2025 advises 5–7 days once drainage is done and no collection remains; the STOP-IT trial showed about 4 days can be enough.",
    "why_not": {
     "a": "Longer than needed.",
     "b": "The drain is not an indication.",
@@ -105,7 +105,7 @@
    "level": "Core",
    "drugs": [],
    "organisms": [],
-   "source": "harrison-22",
+   "source": "ncdc-icmr-2025",
    "reviewed": false
   },
   {

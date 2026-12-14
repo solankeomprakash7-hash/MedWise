@@ -5,12 +5,17 @@
     "short": "Pneumonia",
     "icon": "lungs",
     "lesson": "syndrome-playbooks/l01-community-acquired-pneumonia",
-    "level_question": "How sick is the patient?",
+    "level_question": "Where will the patient be treated?",
     "levels": [
       {
         "id": "home",
-        "label": "Well enough for home",
-        "hint": "CURB-65 of 0–1, saturation 92% or more, can take tablets"
+        "label": "At home, no other illness",
+        "hint": "CURB-65 of 0–1, no diabetes, heart, lung, liver or kidney disease"
+      },
+      {
+        "id": "home-comorbid",
+        "label": "At home, with other illness",
+        "hint": "CURB-65 of 0–1, but diabetes, heart, lung, liver or kidney disease"
       },
       {
         "id": "ward",
@@ -19,7 +24,7 @@
       },
       {
         "id": "icu",
-        "label": "Severe: ICU or HDU",
+        "label": "ICU or HDU",
         "hint": "CURB-65 of 3 or more, septic shock, or needs ventilation"
       }
     ],
@@ -40,7 +45,7 @@
                 "dose": "azithromycin-3d"
               }
             ],
-            "why": "Doxycycline and fluoroquinolones are avoided in pregnancy. Pneumococcal resistance to macrolides is high in India, so review within 48 hours."
+            "why": "Doxycycline is avoided in pregnancy. Azithromycin is the guideline alternative."
           },
           {
             "when": {
@@ -48,10 +53,11 @@
             },
             "regimen": [
               {
-                "dose": "doxycycline-po"
+                "dose": "doxycycline-po",
+                "or": "azithromycin-3d"
               }
             ],
-            "why": "Doxycycline covers pneumococcus and the atypicals, and avoids penicillin altogether."
+            "why": "The guideline alternatives to amoxicillin: doxycycline, or azithromycin (or clarithromycin)."
           },
           {
             "when": {},
@@ -60,17 +66,96 @@
                 "dose": "amoxicillin-1g-po"
               }
             ],
-            "why": "Pneumococcus is the main target, and high-dose amoxicillin is first line.",
-            "alt": "Or doxycycline 100 mg every 12 h if an atypical pneumonia is likely (young adult, dry cough, gradual onset), except in pregnancy."
+            "why": "High-dose amoxicillin is first line for pneumococcus, the main cause.",
+            "alt": "Azithromycin 500 mg once daily, clarithromycin 500 mg every 12 h, or doxycycline 100 mg every 12 h (not in pregnancy)."
           }
         ],
-        "duration": "5 days",
+        "duration": "5–7 days; stop by day 5 if afebrile for 48 hours and stable",
         "cultures": [],
-        "review": "ask the patient to come back if they are not better in 48–72 hours, or sooner if breathless",
+        "review": "ask the patient to come back if not better in 48–72 hours, or sooner if breathless",
         "notes": [
           {
             "when": {},
-            "text": "Cough for more than 2 weeks, weight loss or night sweats: send sputum for TB (CBNAAT) before calling it pneumonia."
+            "text": "Cough for more than 2 weeks, or pneumonia not resolving in 2 weeks: test for TB."
+          }
+        ]
+      },
+      "home-comorbid": {
+        "variants": [
+          {
+            "when": {
+              "pregnant": true,
+              "allergy": "any"
+            },
+            "regimen": [],
+            "discuss": "Pregnancy with a penicillin allergy and other illness: discuss with your senior. Doxycycline is avoided in pregnancy."
+          },
+          {
+            "when": {
+              "allergy": "severe"
+            },
+            "regimen": [
+              {
+                "dose": "doxycycline-po",
+                "or": "azithromycin-3d"
+              }
+            ],
+            "why": "Severe penicillin allergy: avoid β-lactams. Discuss with your senior whether a stronger oral option is needed."
+          },
+          {
+            "when": {
+              "allergy": "rash"
+            },
+            "regimen": [
+              {
+                "dose": "cefuroxime-po",
+                "or": "cefpodoxime-po"
+              },
+              {
+                "dose": "azithromycin-500",
+                "or": "doxycycline-po"
+              }
+            ],
+            "why": "The guideline alternative: an oral cephalosporin plus atypical cover. Usually safe after a mild penicillin rash."
+          },
+          {
+            "when": {
+              "pregnant": true
+            },
+            "regimen": [
+              {
+                "dose": "amoxiclav-po-1g"
+              },
+              {
+                "dose": "azithromycin-500"
+              }
+            ],
+            "why": "Amoxicillin-clavulanate plus azithromycin; doxycycline is avoided in pregnancy."
+          },
+          {
+            "when": {},
+            "regimen": [
+              {
+                "dose": "amoxiclav-po-1g"
+              },
+              {
+                "dose": "doxycycline-po",
+                "or": "azithromycin-500"
+              }
+            ],
+            "why": "With other illness, H. influenzae and Moraxella matter more, so amoxicillin-clavulanate, plus atypical cover.",
+            "alt": "Cefuroxime 500 mg or cefpodoxime 200 mg every 12 h, plus azithromycin or doxycycline."
+          }
+        ],
+        "duration": "5–7 days; stop by day 5 if afebrile for 48 hours and stable",
+        "cultures": [
+          "Sputum culture if available"
+        ],
+        "review": "review at 48–72 hours; admit if worse",
+        "notes": [
+          {
+            "when": {},
+            "text": "Pneumonia not resolving in 2 weeks: test for TB."
           }
         ]
       },
@@ -105,7 +190,8 @@
                 "dose": "azithromycin-500"
               }
             ],
-            "why": "Piperacillin-tazobactam is a penicillin. After a mild penicillin rash a carbapenem is usually safe (cross-reactivity under 1%). Stop it if cultures do not grow Pseudomonas."
+            "why": "The guideline regimen for Pseudomonas risk is pip-taz or a carbapenem plus azithromycin; pip-taz is a penicillin, so meropenem (cross-reactivity under 1%).",
+            "duration": "7 days"
           },
           {
             "when": {
@@ -116,10 +202,12 @@
                 "dose": "piptaz"
               },
               {
-                "dose": "azithromycin-500"
+                "dose": "azithromycin-500",
+                "or": "doxycycline-100"
               }
             ],
-            "why": "A previous Pseudomonas isolate is the strongest risk factor. Stop the anti-pseudomonal drug if cultures do not grow it."
+            "why": "Guideline regimen for Pseudomonas risk (structural lung disease such as bronchiectasis, healthcare or antibiotic exposure in the last 90 days, or immunocompromise). Stop the anti-pseudomonal drug if cultures do not grow it.",
+            "duration": "7 days"
           },
           {
             "when": {
@@ -130,21 +218,21 @@
                 "dose": "levofloxacin-750"
               }
             ],
-            "why": "A respiratory fluoroquinolone covers pneumococcus and the atypicals without a β-lactam."
+            "why": "Not in the Indian guideline: a respiratory fluoroquinolone avoids β-lactams (ATS/IDSA). Rule out TB first."
           },
           {
             "when": {},
             "regimen": [
               {
-                "dose": "ceftriaxone-1-2g"
+                "dose": "ceftriaxone-2g"
               },
               {
                 "dose": "azithromycin-500",
-                "or": "doxycycline-po"
+                "or": "doxycycline-100"
               }
             ],
-            "why": "A β-lactam for pneumococcus, plus a macrolide or doxycycline for the atypicals.",
-            "alt": "Or amoxicillin-clavulanate 1.2 g IV every 8 h in place of ceftriaxone."
+            "why": "Guideline first line: a β-lactam for pneumococcus plus azithromycin or doxycycline for the atypicals.",
+            "alt": "Cefotaxime 1–2 g IV every 8 h, or amoxicillin-clavulanate 1.2 g IV every 8 h, in place of ceftriaxone."
           }
         ],
         "addons": [
@@ -154,11 +242,11 @@
             },
             "regimen": [
               {
-                "dose": "vancomycin-load",
-                "or": "linezolid-600"
+                "dose": "vancomycin-15",
+                "or": "teicoplanin"
               }
             ],
-            "why": "Add MRSA cover only with these risks, and stop it when cultures do not grow MRSA."
+            "why": "Necrotising pneumonia after influenza: add MRSA cover (linezolid 600 mg every 12 h is an option once TB is excluded). Stop it if cultures do not grow MRSA."
           }
         ],
         "notes": [
@@ -175,7 +263,7 @@
             "text": "In pregnancy, use azithromycin rather than doxycycline."
           }
         ],
-        "duration": "5 days if stable for 48 hours. Switch to oral once improving, able to swallow and haemodynamically stable",
+        "duration": "5–7 days; stop by day 5 if afebrile for 48 hours and stable. Longer for bacteraemia, S. aureus, Legionella, abscess or empyema",
         "cultures": [
           "Blood cultures (2 sets)",
           "Sputum Gram stain and culture"
@@ -204,7 +292,8 @@
                 "dose": "azithromycin-500"
               }
             ],
-            "why": "Piperacillin-tazobactam is a penicillin. After a mild penicillin rash a carbapenem is usually safe (cross-reactivity under 1%). Stop it if cultures do not grow Pseudomonas."
+            "why": "Guideline regimen for Pseudomonas risk: a carbapenem plus azithromycin (pip-taz is a penicillin).",
+            "duration": "7 days"
           },
           {
             "when": {
@@ -215,10 +304,12 @@
                 "dose": "piptaz"
               },
               {
-                "dose": "azithromycin-500"
+                "dose": "azithromycin-500",
+                "or": "doxycycline-100"
               }
             ],
-            "why": "Anti-pseudomonal β-lactam plus a macrolide. Stop the anti-pseudomonal cover if cultures are negative."
+            "why": "Guideline regimen for Pseudomonas risk. Imipenem or meropenem plus azithromycin is the alternative. Stop anti-pseudomonal cover if cultures are negative.",
+            "duration": "7 days"
           },
           {
             "when": {},
@@ -227,10 +318,12 @@
                 "dose": "ceftriaxone-2g"
               },
               {
-                "dose": "azithromycin-500"
+                "dose": "azithromycin-500",
+                "or": "doxycycline-100"
               }
             ],
-            "why": "In severe pneumonia, always a β-lactam plus a macrolide: the macrolide lowers mortality."
+            "why": "Guideline first line in the ICU: always a β-lactam plus atypical cover.",
+            "alt": "Cefotaxime 2 g IV every 8 h, or piperacillin-tazobactam 4.5 g IV every 6 h, plus azithromycin or doxycycline."
           }
         ],
         "addons": [
@@ -240,11 +333,11 @@
             },
             "regimen": [
               {
-                "dose": "vancomycin-load",
-                "or": "linezolid-600"
+                "dose": "vancomycin-15",
+                "or": "teicoplanin"
               }
             ],
-            "why": "Add MRSA cover only with these risks, and stop it when cultures do not grow MRSA."
+            "why": "Necrotising pneumonia after influenza: add MRSA cover (linezolid 600 mg every 12 h is an option once TB is excluded). Stop it if cultures do not grow MRSA."
           }
         ],
         "notes": [
@@ -256,10 +349,10 @@
           },
           {
             "when": {},
-            "text": "Not settling? In India think of melioidosis (diabetes, monsoon), scrub typhus (ARDS, eschar), leptospirosis and TB before escalating to meropenem."
+            "text": "Not settling? In India think of TB, melioidosis, scrub typhus and leptospirosis before escalating."
           }
         ],
-        "duration": "5–7 days if stable for 48 hours",
+        "duration": "5–7 days if stable for 48 hours; 7 days with Pseudomonas cover",
         "cultures": [
           "Blood cultures (2 sets)",
           "Sputum or tracheal aspirate culture",
@@ -279,6 +372,248 @@
     "reviewed": false
   },
   {
+    "id": "copd",
+    "title": "COPD or asthma flare",
+    "short": "COPD flare",
+    "icon": "wind",
+    "lesson": "syndrome-playbooks/l01-community-acquired-pneumonia",
+    "level_question": "Does the flare need an antibiotic?",
+    "levels": [
+      {
+        "id": "no-anthonisen",
+        "label": "Only one of: more breathless, more sputum, purulent sputum",
+        "hint": "Most flares are viral"
+      },
+      {
+        "id": "opd",
+        "label": "More breathless, more sputum AND purulent sputum",
+        "hint": "All three Anthonisen features; can take tablets"
+      },
+      {
+        "id": "admitted",
+        "label": "Admitted, needs IV treatment",
+        "hint": "All three features, too unwell for tablets"
+      }
+    ],
+    "flags": [],
+    "plans": {
+      "no-anthonisen": {
+        "variants": [
+          {
+            "when": {},
+            "regimen": [],
+            "stop": "No antibiotic. Most flares are viral: bronchodilators and steroids as needed. Consider an antibiotic only with increased breathlessness, sputum volume and sputum purulence."
+          }
+        ],
+        "duration": "None",
+        "cultures": [],
+        "review": "review in 48 hours, sooner if worse"
+      },
+      "opd": {
+        "variants": [
+          {
+            "when": {
+              "allergy": "severe"
+            },
+            "regimen": [],
+            "discuss": "Severe penicillin allergy: discuss with your senior; doxycycline is often used."
+          },
+          {
+            "when": {
+              "allergy": "rash"
+            },
+            "regimen": [
+              {
+                "dose": "cefuroxime-po",
+                "or": "cefpodoxime-po"
+              }
+            ],
+            "why": "Guideline alternatives to amoxicillin-clavulanate; usually safe after a mild penicillin rash."
+          },
+          {
+            "when": {},
+            "regimen": [
+              {
+                "dose": "amoxiclav-po-1g"
+              }
+            ],
+            "why": "Guideline first line for an infective flare.",
+            "alt": "Cefuroxime 500 mg or cefpodoxime 200 mg orally every 12 h."
+          }
+        ],
+        "duration": "3–5 days",
+        "cultures": [
+          "Sputum culture if recurrent flares"
+        ],
+        "review": "review at 48–72 hours"
+      },
+      "admitted": {
+        "variants": [
+          {
+            "when": {
+              "allergy": "severe"
+            },
+            "regimen": [],
+            "discuss": "Severe penicillin allergy: discuss with your senior."
+          },
+          {
+            "when": {},
+            "regimen": [
+              {
+                "dose": "ceftriaxone-2g"
+              }
+            ],
+            "why": "Guideline IV option for an infective flare."
+          }
+        ],
+        "notes": [
+          {
+            "when": {
+              "allergy": "rash"
+            },
+            "text": "Ceftriaxone is usually safe after a mild penicillin rash."
+          }
+        ],
+        "duration": "3–5 days",
+        "cultures": [
+          "Sputum culture",
+          "Blood cultures if febrile"
+        ],
+        "review": "switch to oral when improving, and set the stop date"
+      }
+    },
+    "sources": [
+      "ncdc-icmr-2025"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "vap",
+    "title": "Hospital or ventilator pneumonia",
+    "short": "HAP / VAP",
+    "icon": "bed",
+    "lesson": "syndrome-playbooks/l02-hap-and-vap",
+    "level_question": "Recent broad antibiotics?",
+    "levels": [
+      {
+        "id": "naive",
+        "label": "No recent pip-taz, cefoperazone-sulbactam or carbapenem",
+        "hint": "Use your hospital antibiogram if you have one"
+      },
+      {
+        "id": "exposed",
+        "label": "Recent pip-taz, cefoperazone-sulbactam or a carbapenem",
+        "hint": "Higher risk of carbapenem-resistant organisms"
+      }
+    ],
+    "flags": [
+      "mrsa"
+    ],
+    "plans": {
+      "naive": {
+        "variants": [
+          {
+            "when": {
+              "allergy": "severe"
+            },
+            "regimen": [],
+            "discuss": "Severe penicillin allergy: discuss with your microbiologist. Cefoperazone-sulbactam or meropenem may be possible."
+          },
+          {
+            "when": {
+              "allergy": "rash"
+            },
+            "regimen": [
+              {
+                "dose": "cefoperazone-sulbactam-3g"
+              }
+            ],
+            "why": "Guideline first-line option that is not a penicillin."
+          },
+          {
+            "when": {},
+            "regimen": [
+              {
+                "dose": "piptaz",
+                "or": "cefoperazone-sulbactam-3g"
+              }
+            ],
+            "why": "Guideline first line where there is no local antibiogram.",
+            "alt": "Meropenem 1 g IV every 8 h, or imipenem 500 mg IV every 6 h."
+          }
+        ],
+        "addons": [
+          {
+            "when": {
+              "mrsa": true
+            },
+            "regimen": [
+              {
+                "dose": "vancomycin-15",
+                "or": "teicoplanin"
+              }
+            ],
+            "why": "Add MRSA cover only with risk factors; stop it if cultures do not grow MRSA."
+          }
+        ],
+        "duration": "7 days",
+        "cultures": [
+          "Endotracheal aspirate or BAL culture",
+          "Blood cultures (2 sets)"
+        ],
+        "review": "narrow by the respiratory culture"
+      },
+      "exposed": {
+        "variants": [
+          {
+            "when": {
+              "allergy": "severe"
+            },
+            "regimen": [],
+            "discuss": "Severe penicillin allergy with resistant-organism risk: discuss with your microbiologist now."
+          },
+          {
+            "when": {},
+            "regimen": [
+              {
+                "dose": "meropenem-1g"
+              },
+              {
+                "dose": "polymyxin-b"
+              }
+            ],
+            "why": "Guideline regimen after recent BL-BLI or carbapenem exposure: a carbapenem plus a polymyxin.",
+            "alt": "Colistin in place of polymyxin B. Add-on options by your antibiogram: fosfomycin 4 g IV every 6 h, tigecycline, or minocycline. Ceftazidime-avibactam plus aztreonam is not for empirical use."
+          }
+        ],
+        "addons": [
+          {
+            "when": {
+              "mrsa": true
+            },
+            "regimen": [
+              {
+                "dose": "vancomycin-15",
+                "or": "teicoplanin"
+              }
+            ],
+            "why": "Add MRSA cover only with risk factors."
+          }
+        ],
+        "duration": "7 days",
+        "cultures": [
+          "Endotracheal aspirate or BAL culture",
+          "Blood cultures (2 sets)"
+        ],
+        "review": "stop the polymyxin if no carbapenem-resistant organism grows"
+      }
+    },
+    "sources": [
+      "ncdc-icmr-2025"
+    ],
+    "reviewed": false
+  },
+  {
     "id": "urine",
     "title": "Urinary infection",
     "short": "Urine",
@@ -294,21 +629,26 @@
       {
         "id": "cystitis",
         "label": "Bladder infection (cystitis)",
-        "hint": "Burning and frequency in a woman; no fever or flank pain"
+        "hint": "Burning, frequency, urgency; no fever with chills"
       },
       {
         "id": "pyelo",
         "label": "Kidney infection (pyelonephritis)",
-        "hint": "Fever, flank pain or vomiting; blood pressure stable"
+        "hint": "Fever, flank pain or vomiting"
+      },
+      {
+        "id": "cauti",
+        "label": "Catheter in place",
+        "hint": "Fever or symptoms with a urinary catheter"
       },
       {
         "id": "urosepsis",
-        "label": "Urosepsis",
+        "label": "Urosepsis or septic shock",
         "hint": "Low blood pressure, confusion or other organ failure"
       }
     ],
     "flags": [
-      "esbl"
+      "cro"
     ],
     "plans": {
       "asb": {
@@ -323,7 +663,7 @@
                 "dose": "fosfomycin-3g"
               }
             ],
-            "why": "A single dose that avoids β-lactams. Choose by the urine culture.",
+            "why": "Not in the Indian guideline: bacteriuria in pregnancy is treated to prevent pyelonephritis (IDSA). A single dose that avoids β-lactams; choose by the culture.",
             "duration": "Single dose, then a repeat urine culture"
           },
           {
@@ -335,18 +675,18 @@
                 "dose": "cefalexin-500"
               }
             ],
-            "why": "Bacteriuria in pregnancy is treated, to prevent pyelonephritis. Choose by the culture result: cefalexin, or nitrofurantoin except near term.",
+            "why": "Not in the Indian guideline: bacteriuria in pregnancy is treated (IDSA). Choose by the culture.",
             "duration": "5–7 days, then a repeat urine culture"
           },
           {
             "when": {},
             "regimen": [],
-            "stop": "Do not give antibiotics. Bacteria in the urine without symptoms is not an infection, and treating it causes harm. The exceptions are pregnancy and a urological procedure that breaks the mucosa."
+            "stop": "Do not give antibiotics. Bacteria in the urine without symptoms is not an infection. Exceptions: pregnancy, and before a urological procedure that breaks the mucosa."
           }
         ],
         "duration": "None",
         "cultures": [],
-        "review": "look for the real cause if the patient is unwell (confusion, fever) and the urine was only a coincidence"
+        "review": "look for the real cause if the patient is unwell"
       },
       "cystitis": {
         "variants": [
@@ -360,7 +700,7 @@
                 "dose": "fosfomycin-3g"
               }
             ],
-            "why": "A single dose that avoids β-lactams. Choose by the urine culture.",
+            "why": "Not in the Indian guideline for pregnancy: a single dose that avoids β-lactams; choose by the culture.",
             "duration": "Single dose"
           },
           {
@@ -372,7 +712,7 @@
                 "dose": "cefalexin-500"
               }
             ],
-            "why": "Safe in pregnancy. Adjust to the culture; nitrofurantoin is an option except near term.",
+            "why": "Not in the Indian guideline for pregnancy: safe in pregnancy; adjust to the culture.",
             "duration": "5–7 days"
           },
           {
@@ -384,7 +724,7 @@
                 "dose": "fosfomycin-3g"
               }
             ],
-            "why": "Nitrofurantoin does not work well when kidney function is this low; fosfomycin is a single dose.",
+            "why": "Nitrofurantoin does not reach the urine at this kidney function. Fosfomycin is a single dose (IDSA; not in the Indian guideline).",
             "duration": "Single dose"
           },
           {
@@ -394,19 +734,19 @@
                 "dose": "nitrofurantoin-mr"
               }
             ],
-            "why": "Nitrofurantoin and fosfomycin still work against most Indian community E. coli, including many ESBL strains. Avoid fluoroquinolones.",
-            "alt": "Or fosfomycin 3 g orally as a single dose."
+            "why": "Guideline first line.",
+            "alt": "Co-trimoxazole 960 mg orally every 12 h for 5 days."
           }
         ],
         "notes": [
           {
             "when": {},
-            "text": "This choice is for women who are not pregnant. In men, treat as a complicated infection for 7 days and think of prostatitis."
+            "text": "Send a urine culture before the first dose, then narrow by the result. In men, treat as complicated and think of prostatitis."
           }
         ],
         "duration": "5 days",
         "cultures": [
-          "Urine culture if pregnant, recurrent, or after recent antibiotics"
+          "Urine culture before antibiotics"
         ],
         "review": "if not better in 48 hours, check the culture and look for kidney infection"
       },
@@ -418,7 +758,7 @@
               "allergy": "severe"
             },
             "regimen": [],
-            "discuss": "Pregnancy with a severe penicillin allergy: discuss with your senior and obstetrician. Aminoglycosides and fluoroquinolones are usually avoided in pregnancy."
+            "discuss": "Pregnancy with a severe penicillin allergy: discuss with your senior and obstetrician. Aminoglycosides are usually avoided in pregnancy."
           },
           {
             "when": {
@@ -429,28 +769,29 @@
                 "dose": "amikacin-15"
               }
             ],
-            "why": "An aminoglycoside reaches the kidney well and avoids β-lactams. Check creatinine daily."
+            "why": "Guideline alternative that avoids β-lactams. Check creatinine daily."
           },
           {
             "when": {
-              "esbl": true
+              "allergy": "rash"
             },
             "regimen": [
               {
                 "dose": "ertapenem-1g",
-                "or": "amikacin-15"
+                "or": "cefoperazone-sulbactam-3g"
               }
             ],
-            "why": "With ESBL risk, ceftriaxone often fails. Ertapenem or amikacin cover most ESBL E. coli."
+            "why": "Guideline alternatives to pip-taz that are not penicillins."
           },
           {
             "when": {},
             "regimen": [
               {
-                "dose": "ceftriaxone-1-2g"
+                "dose": "piptaz"
               }
             ],
-            "why": "Reaches blood and kidney tissue. Where your hospital's E. coli are often ceftriaxone-resistant, start amikacin or ertapenem instead."
+            "why": "Guideline first line: Indian E. coli and Klebsiella are often ESBL producers.",
+            "alt": "Ertapenem 1 g once daily, cefoperazone-sulbactam 3 g every 12 h, or amikacin 15 mg/kg once daily."
           }
         ],
         "notes": [
@@ -458,26 +799,43 @@
             "when": {
               "pregnant": true
             },
-            "text": "Pyelonephritis in pregnancy: admit, and avoid aminoglycosides and fluoroquinolones where possible."
+            "text": "Pyelonephritis in pregnancy: admit; avoid aminoglycosides where possible."
           }
         ],
-        "duration": "7 days with a fluoroquinolone, 7–14 days with other drugs, guided by the culture",
+        "duration": "7–10 days, guided by the culture",
         "cultures": [
           "Urine culture",
-          "Blood cultures if febrile"
+          "Blood cultures"
         ],
         "review": "switch to the narrowest oral drug the culture allows; still febrile at 72 hours means image the kidneys"
       },
-      "urosepsis": {
+      "cauti": {
         "variants": [
           {
-            "when": {
-              "pregnant": true,
-              "allergy": "severe"
-            },
-            "regimen": [],
-            "discuss": "Pregnancy with a severe penicillin allergy: discuss with your senior and obstetrician. Aminoglycosides and fluoroquinolones are usually avoided in pregnancy."
-          },
+            "when": {},
+            "regimen": [
+              {
+                "dose": "fosfomycin-3g"
+              }
+            ],
+            "why": "Guideline first line if not severely ill. Remove or change the catheter.",
+            "alt": "Amikacin 15 mg/kg as a single dose."
+          }
+        ],
+        "notes": [
+          {
+            "when": {},
+            "text": "Severely ill with a catheter: choose \"Urosepsis\". Catheter colonisation without symptoms needs no treatment."
+          }
+        ],
+        "duration": "3–5 days if the catheter is removed or changed",
+        "cultures": [
+          "Urine culture from a new catheter or fresh sample"
+        ],
+        "review": "target by the culture, and remove the catheter if possible"
+      },
+      "urosepsis": {
+        "variants": [
           {
             "when": {
               "allergy": "severe"
@@ -490,16 +848,41 @@
             "why": "Avoids β-lactams. Discuss adding a carbapenem with your senior: cross-reactivity with penicillin is under 1%."
           },
           {
-            "when": {},
+            "when": {
+              "allergy": "rash"
+            },
             "regimen": [
               {
                 "dose": "meropenem-1g"
               }
             ],
-            "why": "ESBL producers are common in Indian urosepsis. Start broad, then step down at 48–72 hours by the culture."
+            "why": "Guideline option that is not a penicillin; carbapenem cross-reactivity after a mild penicillin rash is under 1%."
+          },
+          {
+            "when": {},
+            "regimen": [
+              {
+                "dose": "piptaz",
+                "or": "meropenem-1g"
+              }
+            ],
+            "why": "Guideline regimen for a severely ill patient with a urinary source: pip-taz or meropenem. Choose meropenem in septic shock or with recent pip-taz."
           }
         ],
-        "duration": "7–14 days in total, guided by the culture and source control",
+        "addons": [
+          {
+            "when": {
+              "cro": true
+            },
+            "regimen": [
+              {
+                "dose": "colistin"
+              }
+            ],
+            "why": "Carbapenem-resistant organism risk: the guideline adds colistin with a carbapenem (colistin, not polymyxin B, because the urine is the source). Fosfomycin 4 g IV every 6 h is the alternative."
+          }
+        ],
+        "duration": "7–10 days in total, guided by the culture and source control",
         "cultures": [
           "Urine culture",
           "Blood cultures (2 sets)"
@@ -520,35 +903,148 @@
   },
   {
     "id": "abdomen",
-    "title": "Intra-abdominal infection",
+    "title": "Abdominal infection",
     "short": "Abdomen",
     "icon": "abdomen",
     "lesson": "syndrome-playbooks/l04-intra-abdominal-infection",
-    "level_question": "Which setting?",
+    "level_question": "Which infection?",
     "levels": [
       {
-        "id": "mild",
-        "label": "Community, stable",
-        "hint": "Appendicitis, cholecystitis, perforation or abscess; no shock"
+        "id": "appendicitis",
+        "label": "Appendicitis, uncomplicated",
+        "hint": "No abscess or perforation"
       },
       {
-        "id": "severe",
-        "label": "Severe or hospital-acquired",
-        "hint": "Septic shock, or after surgery or more than 48 hours in hospital"
+        "id": "biliary",
+        "label": "Cholecystitis or cholangitis, no sepsis",
+        "hint": "Stable, no organ failure"
+      },
+      {
+        "id": "diverticulitis",
+        "label": "Diverticulitis, no sepsis",
+        "hint": "Stable, no organ failure"
+      },
+      {
+        "id": "peritonitis",
+        "label": "Complicated appendicitis or secondary peritonitis",
+        "hint": "Perforation or abscess; drainage needed"
+      },
+      {
+        "id": "biliary-sepsis",
+        "label": "Cholangitis or cholecystitis with sepsis",
+        "hint": "Organ dysfunction or shock"
+      },
+      {
+        "id": "shock",
+        "label": "Diverticulitis or peritonitis with sepsis",
+        "hint": "Organ dysfunction or shock"
+      },
+      {
+        "id": "sbp",
+        "label": "Spontaneous bacterial peritonitis",
+        "hint": "Cirrhosis with ascites; ascitic neutrophils 250/mm³ or more"
+      },
+      {
+        "id": "liver-abscess",
+        "label": "Liver abscess, no biliary disease",
+        "hint": "Usually amoebic; no biliary abnormality, not immunocompromised"
+      },
+      {
+        "id": "tertiary",
+        "label": "Hospital-acquired or tertiary peritonitis",
+        "hint": "After surgery or long hospital stay"
       }
     ],
     "flags": [
-      "esbl"
+      "esbl",
+      "cro"
     ],
     "plans": {
-      "mild": {
+      "appendicitis": {
         "variants": [
           {
             "when": {
               "allergy": "severe"
             },
             "regimen": [],
-            "discuss": "Severe penicillin allergy: discuss with your senior or microbiologist. Ciprofloxacin plus metronidazole is an option, but E. coli resistance to ciprofloxacin is high in India."
+            "discuss": "Severe penicillin allergy: discuss with your senior or microbiologist. Do not delay source control."
+          },
+          {
+            "when": {
+              "allergy": "rash"
+            },
+            "regimen": [
+              {
+                "dose": "ceftriaxone-2g"
+              },
+              {
+                "dose": "metronidazole-500"
+              }
+            ],
+            "why": "The guideline alternative, which avoids penicillins."
+          },
+          {
+            "when": {},
+            "regimen": [
+              {
+                "dose": "amoxiclav-iv"
+              }
+            ],
+            "why": "Guideline first line.",
+            "alt": "Ceftriaxone 2 g IV once daily plus metronidazole 500 mg IV every 8 h."
+          }
+        ],
+        "duration": "5 days if treated without surgery",
+        "cultures": [],
+        "review": "surgery is the preferred treatment: get a surgical opinion",
+        "red_flags": []
+      },
+      "biliary": {
+        "variants": [
+          {
+            "when": {
+              "allergy": "severe"
+            },
+            "regimen": [],
+            "discuss": "Severe penicillin allergy: discuss with your senior or microbiologist. Do not delay source control."
+          },
+          {
+            "when": {
+              "allergy": "rash"
+            },
+            "regimen": [
+              {
+                "dose": "cefixime-400",
+                "or": "ceftriaxone-2g"
+              }
+            ],
+            "why": "The guideline alternatives, which avoid penicillins."
+          },
+          {
+            "when": {},
+            "regimen": [
+              {
+                "dose": "amoxiclav-po-1g"
+              }
+            ],
+            "why": "Guideline first line when there is no sepsis.",
+            "alt": "Cefixime 400 mg orally every 12 h, or ceftriaxone 2 g IV once daily."
+          }
+        ],
+        "duration": "5–7 days",
+        "cultures": [
+          "Blood cultures if febrile"
+        ],
+        "review": "relieve any biliary obstruction (ERCP or surgery)"
+      },
+      "diverticulitis": {
+        "variants": [
+          {
+            "when": {
+              "allergy": "severe"
+            },
+            "regimen": [],
+            "discuss": "Severe penicillin allergy: discuss with your senior or microbiologist. Do not delay source control."
           },
           {
             "when": {
@@ -559,39 +1055,107 @@
                 "dose": "ertapenem-1g"
               }
             ],
-            "why": "Covers ESBL Enterobacterales and anaerobes in one daily dose."
+            "why": "Guideline alternative; covers ESBL producers and anaerobes, so no metronidazole."
           },
           {
             "when": {},
             "regimen": [
               {
-                "dose": "ceftriaxone-1-2g"
+                "dose": "ceftriaxone-2g"
               },
               {
                 "dose": "metronidazole-500"
               }
             ],
-            "why": "Ceftriaxone for E. coli and Klebsiella, metronidazole for Bacteroides and other anaerobes."
+            "why": "Guideline first line.",
+            "alt": "Cefixime 400 mg every 12 h plus metronidazole 400 mg every 8 h orally; or pip-taz, cefoperazone-sulbactam or ertapenem alone (no metronidazole)."
           }
         ],
-        "duration": "About 4 days after adequate source control",
+        "duration": "5–7 days; switch ceftriaxone to oral cefixime once afebrile",
         "cultures": [
-          "Blood cultures if febrile",
-          "Pus or fluid culture at drainage"
+          "Blood cultures if febrile"
         ],
-        "review": "confirm source control is done, check cultures, switch to oral and stop at about day 4 after source control",
-        "red_flags": [
-          "Source control is the main treatment: call surgery or radiology to drain, repair or remove."
-        ]
+        "review": "switch to oral when afebrile"
       },
-      "severe": {
+      "peritonitis": {
         "variants": [
           {
             "when": {
               "allergy": "severe"
             },
             "regimen": [],
-            "discuss": "Severe infection with a severe penicillin allergy: discuss with your senior or microbiologist now, without delaying source control."
+            "discuss": "Severe penicillin allergy: discuss with your senior or microbiologist. Do not delay source control."
+          },
+          {
+            "when": {
+              "allergy": "rash"
+            },
+            "regimen": [
+              {
+                "dose": "ertapenem-1g"
+              }
+            ],
+            "why": "Guideline first-line option that is not a penicillin."
+          },
+          {
+            "when": {
+              "esbl": true
+            },
+            "regimen": [
+              {
+                "dose": "ertapenem-1g"
+              }
+            ],
+            "why": "Guideline first-line option that covers ESBL producers."
+          },
+          {
+            "when": {},
+            "regimen": [
+              {
+                "dose": "piptaz",
+                "or": "cefoperazone-sulbactam-3g"
+              }
+            ],
+            "why": "Guideline first line; both cover anaerobes, so no metronidazole.",
+            "alt": "Ertapenem 1 g once daily; meropenem or imipenem if severe."
+          }
+        ],
+        "notes": [
+          {
+            "when": {},
+            "text": "Do not add metronidazole to pip-taz, cefoperazone-sulbactam or a carbapenem: they already cover anaerobes."
+          }
+        ],
+        "duration": "5–7 days after surgical drainage, if no persistent collection",
+        "cultures": [
+          "Pus or fluid culture at surgery",
+          "Blood cultures (2 sets)"
+        ],
+        "review": "confirm source control, narrow by culture, and set the stop date",
+        "red_flags": [
+          "Source control is the main treatment: call surgery or radiology to drain, repair or remove."
+        ]
+      },
+      "biliary-sepsis": {
+        "variants": [
+          {
+            "when": {
+              "allergy": "severe"
+            },
+            "regimen": [],
+            "discuss": "Severe penicillin allergy: discuss with your senior or microbiologist. Do not delay source control."
+          },
+          {
+            "when": {
+              "allergy": "rash"
+            },
+            "regimen": [
+              {
+                "dose": "cefoperazone-sulbactam-3g",
+                "or": "meropenem-1g"
+              }
+            ],
+            "why": "Guideline options that are not penicillins."
           },
           {
             "when": {
@@ -602,7 +1166,366 @@
                 "dose": "meropenem-1g"
               }
             ],
-            "why": "ESBL risk plus severe or hospital-acquired infection: a carbapenem until the culture is back."
+            "why": "Guideline alternative; covers ESBL producers."
+          },
+          {
+            "when": {},
+            "regimen": [
+              {
+                "dose": "piptaz",
+                "or": "cefoperazone-sulbactam-3g"
+              }
+            ],
+            "why": "Guideline first line for biliary sepsis.",
+            "alt": "Meropenem 1 g every 8 h or imipenem 500 mg every 6 h."
+          }
+        ],
+        "duration": "5–7 days after drainage, if no liver abscess",
+        "cultures": [
+          "Blood cultures (2 sets)",
+          "Bile culture at drainage"
+        ],
+        "review": "confirm biliary drainage, then narrow by culture",
+        "red_flags": [
+          "Drain the biliary tree urgently (ERCP or PTBD): antibiotics alone will fail.",
+          "Give the first dose within 1 hour."
+        ]
+      },
+      "shock": {
+        "variants": [
+          {
+            "when": {
+              "allergy": "severe"
+            },
+            "regimen": [],
+            "discuss": "Severe penicillin allergy: discuss with your senior now; carbapenem cross-reactivity is under 1%."
+          },
+          {
+            "when": {},
+            "regimen": [
+              {
+                "dose": "meropenem-1g"
+              }
+            ],
+            "why": "Guideline first line for diverticulitis with sepsis, and the alternative for secondary peritonitis.",
+            "alt": "Imipenem-cilastatin 500 mg IV every 6 h."
+          }
+        ],
+        "addons": [
+          {
+            "when": {
+              "cro": true
+            },
+            "regimen": [
+              {
+                "dose": "polymyxin-b"
+              }
+            ],
+            "why": "Carbapenem-resistant organism risk: the guideline adds a polymyxin to the carbapenem."
+          }
+        ],
+        "duration": "5–7 days after source control",
+        "cultures": [
+          "Blood cultures (2 sets)",
+          "Pus or fluid culture at surgery"
+        ],
+        "review": "step down by culture once source control is done",
+        "red_flags": [
+          "Give the first dose within 1 hour.",
+          "Source control is the main treatment: call surgery or radiology now."
+        ]
+      },
+      "sbp": {
+        "variants": [
+          {
+            "when": {
+              "allergy": "severe"
+            },
+            "regimen": [],
+            "discuss": "Severe penicillin allergy: discuss with your senior or microbiologist. Do not delay source control."
+          },
+          {
+            "when": {
+              "allergy": "rash"
+            },
+            "regimen": [
+              {
+                "dose": "cefoperazone-sulbactam-3g"
+              }
+            ],
+            "why": "Guideline alternative that is not a penicillin."
+          },
+          {
+            "when": {},
+            "regimen": [
+              {
+                "dose": "piptaz"
+              }
+            ],
+            "why": "Guideline first line.",
+            "alt": "Cefoperazone-sulbactam 3 g IV every 12 h."
+          }
+        ],
+        "duration": "7–10 days",
+        "cultures": [
+          "Ascitic fluid in blood culture bottles at the bedside",
+          "Blood cultures"
+        ],
+        "review": "optimise by the culture result"
+      },
+      "liver-abscess": {
+        "variants": [
+          {
+            "when": {
+              "pregnant": true
+            },
+            "regimen": [],
+            "discuss": "Liver abscess in pregnancy: discuss with your senior about metronidazole timing."
+          },
+          {
+            "when": {},
+            "regimen": [
+              {
+                "dose": "metronidazole-750"
+              }
+            ],
+            "why": "Guideline first line: most liver abscesses without biliary disease are amoebic. Then a luminal agent: diloxanide furoate 500 mg every 8 h for 10 days.",
+            "alt": "Tinidazole 2 g once daily for 5 days."
+          }
+        ],
+        "notes": [
+          {
+            "when": {},
+            "text": "With biliary disease or immunocompromise, the guideline uses ceftriaxone 2 g plus metronidazole 750 mg every 8 h for 3–4 weeks, and aspiration."
+          }
+        ],
+        "duration": "10 days, then diloxanide",
+        "cultures": [
+          "Amoebic serology",
+          "Aspirate culture if aspirated"
+        ],
+        "review": "aspirate if no response in 72 hours, more than 2 abscesses, or one larger than 5 cm"
+      },
+      "tertiary": {
+        "variants": [
+          {
+            "when": {
+              "allergy": "severe"
+            },
+            "regimen": [],
+            "discuss": "Severe penicillin allergy: discuss with your microbiologist now."
+          },
+          {
+            "when": {},
+            "regimen": [
+              {
+                "dose": "meropenem-1g"
+              }
+            ],
+            "why": "Guideline first line for hospital-acquired (tertiary) peritonitis.",
+            "alt": "Imipenem-cilastatin 500 mg IV every 6 h."
+          }
+        ],
+        "addons": [
+          {
+            "when": {
+              "cro": true
+            },
+            "regimen": [
+              {
+                "dose": "polymyxin-b",
+                "or": "colistin"
+              }
+            ],
+            "why": "Recent BL-BLI or carbapenem exposure: the guideline adds a polymyxin (or fosfomycin or tigecycline) to the carbapenem."
+          }
+        ],
+        "notes": [
+          {
+            "when": {},
+            "text": "Add Candida cover (fluconazole or an echinocandin) if there are risk factors."
+          }
+        ],
+        "duration": "5–7 days if source reduction is done",
+        "cultures": [
+          "Pus or fluid culture",
+          "Blood cultures (2 sets)"
+        ],
+        "review": "narrow by culture; follow your hospital antibiogram",
+        "red_flags": [
+          "Source control is the main treatment."
+        ]
+      }
+    },
+    "sources": [
+      "ncdc-icmr-2025",
+      "sanford"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "skin",
+    "title": "Skin and soft tissue",
+    "short": "Skin",
+    "icon": "skin",
+    "lesson": "syndrome-playbooks/l05-skin-and-soft-tissue",
+    "level_question": "Which infection?",
+    "levels": [
+      {
+        "id": "cellulitis-mild",
+        "label": "Cellulitis, mild (tablets)",
+        "hint": "No pus, no systemic illness"
+      },
+      {
+        "id": "cellulitis-iv",
+        "label": "Cellulitis, moderate to severe",
+        "hint": "Needs IV treatment"
+      },
+      {
+        "id": "cellulitis-deep",
+        "label": "Cellulitis with bullae, sloughing or sepsis",
+        "hint": "Or immunocompromised, or not responding to tablets"
+      },
+      {
+        "id": "nf",
+        "label": "Necrotising fasciitis",
+        "hint": "Pain out of proportion, rapid spread, crepitus"
+      },
+      {
+        "id": "dfi-mild",
+        "label": "Diabetic foot, mild",
+        "hint": "Redness 0.5–2 cm, local only"
+      },
+      {
+        "id": "dfi-moderate",
+        "label": "Diabetic foot, moderate",
+        "hint": "Redness over 2 cm or deeper (abscess, bone, joint)"
+      },
+      {
+        "id": "dfi-severe",
+        "label": "Diabetic foot, severe",
+        "hint": "With fever, sepsis or shock"
+      }
+    ],
+    "flags": [
+      "mrsa",
+      "pseudomonas"
+    ],
+    "plans": {
+      "cellulitis-mild": {
+        "variants": [
+          {
+            "when": {
+              "mrsa": true
+            },
+            "regimen": [
+              {
+                "dose": "cotrimoxazole-mrsa",
+                "or": "doxycycline-100"
+              }
+            ],
+            "why": "Guideline choice for mild cellulitis with MRSA risk."
+          },
+          {
+            "when": {
+              "allergy": "severe"
+            },
+            "regimen": [
+              {
+                "dose": "clindamycin-po"
+              }
+            ],
+            "why": "Guideline alternative for penicillin allergy."
+          },
+          {
+            "when": {
+              "allergy": "rash"
+            },
+            "regimen": [
+              {
+                "dose": "cefalexin-500"
+              }
+            ],
+            "why": "Guideline option; usually safe after a mild penicillin rash."
+          },
+          {
+            "when": {},
+            "regimen": [
+              {
+                "dose": "amoxicillin-500",
+                "or": "cloxacillin-po"
+              }
+            ],
+            "why": "Guideline first line: a β-lactam for streptococci and staphylococci.",
+            "alt": "Cefalexin 250–500 mg every 6 h, cefadroxil 500 mg every 12 h, or penicillin V."
+          }
+        ],
+        "duration": "5–7 days by response",
+        "cultures": [],
+        "review": "mark the edge with a pen; review at 48 hours"
+      },
+      "cellulitis-iv": {
+        "variants": [
+          {
+            "when": {
+              "mrsa": true
+            },
+            "regimen": [
+              {
+                "dose": "vancomycin-15",
+                "or": "linezolid-600"
+              }
+            ],
+            "why": "Guideline choice for moderate to severe cellulitis with MRSA risk."
+          },
+          {
+            "when": {
+              "allergy": "severe"
+            },
+            "regimen": [
+              {
+                "dose": "clindamycin-iv"
+              }
+            ],
+            "why": "Guideline alternative for penicillin allergy."
+          },
+          {
+            "when": {
+              "allergy": "rash"
+            },
+            "regimen": [
+              {
+                "dose": "cefazolin"
+              }
+            ],
+            "why": "Guideline first line; usually safe after a mild penicillin rash."
+          },
+          {
+            "when": {},
+            "regimen": [
+              {
+                "dose": "cefazolin",
+                "or": "amoxiclav-iv"
+              }
+            ],
+            "why": "Guideline first line.",
+            "alt": "Cefuroxime 1.5 g IV every 8 h for severe infection; clindamycin if allergic."
+          }
+        ],
+        "duration": "7–10 days by response",
+        "cultures": [
+          "Blood cultures if febrile"
+        ],
+        "review": "switch to oral when improving"
+      },
+      "cellulitis-deep": {
+        "variants": [
+          {
+            "when": {
+              "allergy": "severe"
+            },
+            "regimen": [],
+            "discuss": "Severe penicillin allergy: discuss with your senior. Surgical review is urgent."
           },
           {
             "when": {
@@ -613,7 +1536,7 @@
                 "dose": "meropenem-1g"
               }
             ],
-            "why": "Piperacillin-tazobactam is a penicillin. After a mild penicillin rash a carbapenem is usually safe (cross-reactivity under 1%)."
+            "why": "Pip-taz is a penicillin; a carbapenem is usually safe after a mild rash."
           },
           {
             "when": {},
@@ -622,31 +1545,1019 @@
                 "dose": "piptaz"
               }
             ],
-            "why": "Covers Enterobacterales, Pseudomonas, streptococci, many enterococci and anaerobes. In septic shock where ESBL is common, a carbapenem is reasonable."
+            "why": "Guideline first line for cellulitis with comorbidity, immunocompromise or deeper infection."
           }
         ],
-        "notes": [
+        "addons": [
+          {
+            "when": {
+              "mrsa": true
+            },
+            "regimen": [
+              {
+                "dose": "vancomycin-15"
+              }
+            ],
+            "why": "Guideline: add vancomycin with surgical debridement when MRSA is possible."
+          }
+        ],
+        "duration": "7–10 days by severity",
+        "cultures": [
+          "Blood cultures",
+          "Tissue or pus culture at debridement"
+        ],
+        "review": "surgical review for debridement; narrow by culture",
+        "red_flags": [
+          "Bullae, skin sloughing or sepsis: get a surgical opinion today."
+        ]
+      },
+      "nf": {
+        "variants": [
+          {
+            "when": {
+              "allergy": "severe"
+            },
+            "regimen": [
+              {
+                "dose": "meropenem-1g"
+              },
+              {
+                "dose": "clindamycin-iv"
+              }
+            ],
+            "why": "Guideline alternative regimen (no penicillin): meropenem plus clindamycin for toxin suppression. Carbapenem cross-reactivity is under 1%; discuss with your senior."
+          },
+          {
+            "when": {
+              "allergy": "rash"
+            },
+            "regimen": [
+              {
+                "dose": "meropenem-1g"
+              },
+              {
+                "dose": "clindamycin-iv"
+              }
+            ],
+            "why": "Guideline alternative regimen that is not a penicillin."
+          },
+          {
+            "when": {
+              "mrsa": true
+            },
+            "regimen": [
+              {
+                "dose": "piptaz"
+              },
+              {
+                "dose": "vancomycin-15"
+              }
+            ],
+            "why": "Guideline: use vancomycin instead of clindamycin if MRSA is suspected."
+          },
           {
             "when": {},
-            "text": "Do not add metronidazole to piperacillin-tazobactam or a carbapenem: they already cover anaerobes."
+            "regimen": [
+              {
+                "dose": "piptaz"
+              },
+              {
+                "dose": "clindamycin-iv"
+              }
+            ],
+            "why": "Guideline first line, with immediate surgical debridement. Clindamycin stops toxin production.",
+            "alt": "Meropenem 1 g every 8 h plus clindamycin. If group A streptococcus grows: crystalline penicillin 4 million units every 4 h plus clindamycin."
           }
         ],
-        "duration": "About 4 days after adequate source control; longer if source control is incomplete",
+        "duration": "Until 48–72 hours after clinical improvement and no further surgery needed",
         "cultures": [
-          "Blood cultures (2 sets)",
-          "Pus or fluid culture at drainage"
+          "Tissue culture at surgery",
+          "Blood cultures (2 sets)"
         ],
-        "review": "step down by culture once source control is done, and set the stop date",
+        "review": "de-escalate promptly by Gram stain and culture",
         "red_flags": [
-          "Give the first dose within 1 hour if in shock.",
-          "Source control is the main treatment: call surgery or radiology to drain, repair or remove."
+          "Surgery is the treatment: call the surgeon now, do not wait for imaging.",
+          "Transfer to the ICU."
+        ]
+      },
+      "dfi-mild": {
+        "variants": [
+          {
+            "when": {
+              "mrsa": true
+            },
+            "regimen": [
+              {
+                "dose": "cotrimoxazole-mrsa",
+                "or": "doxycycline-100"
+              }
+            ],
+            "why": "Guideline alternatives that cover MRSA."
+          },
+          {
+            "when": {
+              "allergy": "severe"
+            },
+            "regimen": [
+              {
+                "dose": "cotrimoxazole-mrsa",
+                "or": "doxycycline-100"
+              }
+            ],
+            "why": "Guideline alternatives that avoid β-lactams."
+          },
+          {
+            "when": {
+              "allergy": "rash"
+            },
+            "regimen": [
+              {
+                "dose": "cefalexin-500"
+              }
+            ],
+            "why": "Guideline option; usually safe after a mild penicillin rash."
+          },
+          {
+            "when": {},
+            "regimen": [
+              {
+                "dose": "cloxacillin-po",
+                "or": "cefalexin-500"
+              }
+            ],
+            "why": "Guideline first line: cover S. aureus and streptococci.",
+            "alt": "Cefadroxil 500 mg every 12 h."
+          }
+        ],
+        "duration": "1–2 weeks by response",
+        "cultures": [
+          "Tissue culture (curettage or biopsy), not a swab"
+        ],
+        "review": "offload the foot and check perfusion"
+      },
+      "dfi-moderate": {
+        "variants": [
+          {
+            "when": {
+              "allergy": "severe"
+            },
+            "regimen": [],
+            "discuss": "Severe penicillin allergy: discuss with your senior."
+          },
+          {
+            "when": {
+              "pseudomonas": true,
+              "allergy": "rash"
+            },
+            "regimen": [
+              {
+                "dose": "cefoperazone-sulbactam-3g"
+              }
+            ],
+            "why": "Guideline IV alternative that covers Pseudomonas and is not a penicillin."
+          },
+          {
+            "when": {
+              "pseudomonas": true
+            },
+            "regimen": [
+              {
+                "dose": "piptaz"
+              }
+            ],
+            "why": "Guideline: pip-taz if there is recent antibiotic use or Pseudomonas colonisation."
+          },
+          {
+            "when": {
+              "allergy": "rash"
+            },
+            "regimen": [
+              {
+                "dose": "cefuroxime-po"
+              }
+            ],
+            "why": "Guideline option; usually safe after a mild penicillin rash.",
+            "alt": "Cefuroxime 1.5 g IV every 12 h or cefoperazone-sulbactam 3 g IV every 12 h if IV is needed."
+          },
+          {
+            "when": {},
+            "regimen": [
+              {
+                "dose": "amoxiclav-po-625",
+                "or": "cefuroxime-po"
+              }
+            ],
+            "why": "Guideline first line.",
+            "alt": "IV options: cefuroxime 1.5 g every 12 h or cefoperazone-sulbactam 3 g every 12 h. Pip-taz if recent antibiotics or Pseudomonas."
+          }
+        ],
+        "addons": [
+          {
+            "when": {
+              "mrsa": true
+            },
+            "regimen": [
+              {
+                "dose": "vancomycin-15",
+                "or": "linezolid-600"
+              }
+            ],
+            "why": "Cover MRSA if there are risk factors."
+          }
+        ],
+        "duration": "1–2 weeks by response",
+        "cultures": [
+          "Tissue culture (curettage or biopsy), not a swab",
+          "X-ray for bone involvement"
+        ],
+        "review": "surgical review for drainage or debridement"
+      },
+      "dfi-severe": {
+        "variants": [
+          {
+            "when": {
+              "allergy": "severe"
+            },
+            "regimen": [],
+            "discuss": "Severe diabetic foot infection with a severe penicillin allergy: discuss with your senior now."
+          },
+          {
+            "when": {
+              "allergy": "rash"
+            },
+            "regimen": [
+              {
+                "dose": "cefoperazone-sulbactam-3g"
+              }
+            ],
+            "why": "Guideline first-line option that is not a penicillin."
+          },
+          {
+            "when": {},
+            "regimen": [
+              {
+                "dose": "cefoperazone-sulbactam-3g",
+                "or": "piptaz"
+              }
+            ],
+            "why": "Guideline first line. In septic shock, meropenem 1 g every 8 h is first line instead."
+          }
+        ],
+        "addons": [
+          {
+            "when": {
+              "mrsa": true
+            },
+            "regimen": [
+              {
+                "dose": "vancomycin-15"
+              }
+            ],
+            "why": "Guideline: vancomycin must be added if there are MRSA risk factors."
+          }
+        ],
+        "duration": "1–2 weeks; 3–4 weeks if extensive and slow to resolve",
+        "cultures": [
+          "Tissue culture",
+          "Blood cultures (2 sets)"
+        ],
+        "review": "surgery is the cornerstone: drainage, debridement or amputation",
+        "red_flags": [
+          "Septic shock: use meropenem 1 g IV every 8 h, and get a surgeon now."
         ]
       }
     },
     "sources": [
       "ncdc-icmr-2025",
-      "stop-it-2015",
-      "sanford"
+      "idsa-ssti-2014"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "meningitis",
+    "title": "Bacterial meningitis",
+    "short": "Meningitis",
+    "icon": "brain",
+    "lesson": "syndrome-playbooks/l06-meningitis",
+    "level_question": "Which patient?",
+    "levels": [
+      {
+        "id": "adult",
+        "label": "Adult under 50, not immunocompromised",
+        "hint": "Community-acquired"
+      },
+      {
+        "id": "older",
+        "label": "Over 50, or immunocompromised",
+        "hint": "Higher risk of Listeria and resistant organisms"
+      },
+      {
+        "id": "postop",
+        "label": "After neurosurgery, head trauma or a shunt",
+        "hint": "Healthcare-associated ventriculitis"
+      }
+    ],
+    "flags": [],
+    "plans": {
+      "adult": {
+        "variants": [
+          {
+            "when": {
+              "allergy": "severe"
+            },
+            "regimen": [],
+            "discuss": "Severe β-lactam allergy in meningitis: discuss with your senior or ID physician immediately; do not delay treatment."
+          },
+          {
+            "when": {
+              "pregnant": true,
+              "allergy": "any"
+            },
+            "regimen": [],
+            "discuss": "Pregnancy with a penicillin allergy: Listeria cover needs ampicillin; discuss an alternative such as co-trimoxazole with your senior now. Do not delay ceftriaxone."
+          },
+          {
+            "when": {
+              "pregnant": true
+            },
+            "regimen": [
+              {
+                "dose": "ceftriaxone-2g-q12h"
+              },
+              {
+                "dose": "ampicillin-2g-q4h"
+              }
+            ],
+            "why": "Guideline: add ampicillin for Listeria in pregnancy."
+          },
+          {
+            "when": {},
+            "regimen": [
+              {
+                "dose": "ceftriaxone-2g-q12h"
+              }
+            ],
+            "why": "Guideline first line.",
+            "alt": "Cefotaxime 2 g IV every 4–6 h. Add vancomycin if pneumococcal resistance to penicillin or ceftriaxone is a concern."
+          }
+        ],
+        "notes": [
+          {
+            "when": {},
+            "text": "If it is hard to tell meningitis from encephalitis, follow the encephalitis regimen: add acyclovir 10 mg/kg IV every 8 h, and doxycycline where scrub typhus is endemic."
+          },
+          {
+            "when": {},
+            "text": "Think of TB meningitis with a longer history, lymphocytic CSF, low sugar and high protein."
+          }
+        ],
+        "duration": "10–14 days; 21 days for Listeria, Gram-negative bacilli or staphylococci",
+        "cultures": [
+          "Blood cultures (2 sets)",
+          "CSF Gram stain, cell count, sugar, protein and culture"
+        ],
+        "review": "narrow by CSF and blood cultures",
+        "red_flags": [
+          "Start antibiotics now. Do not wait for the CT scan or the lumbar puncture."
+        ]
+      },
+      "older": {
+        "variants": [
+          {
+            "when": {
+              "allergy": "severe"
+            },
+            "regimen": [],
+            "discuss": "Severe β-lactam allergy in meningitis: discuss with your senior or ID physician immediately."
+          },
+          {
+            "when": {},
+            "regimen": [
+              {
+                "dose": "meropenem-2g"
+              },
+              {
+                "dose": "vancomycin-15"
+              }
+            ],
+            "why": "Guideline regimen for over 50 or immunocompromised."
+          }
+        ],
+        "addons": [
+          {
+            "when": {
+              "allergy": "none"
+            },
+            "regimen": [
+              {
+                "dose": "ampicillin-2g-q4h"
+              }
+            ],
+            "why": "Guideline: add ampicillin if Listeria is suspected (immunocompromised or pregnant)."
+          }
+        ],
+        "duration": "10–14 days; 21 days for Listeria",
+        "cultures": [
+          "Blood cultures (2 sets)",
+          "CSF Gram stain, cell count, sugar, protein and culture"
+        ],
+        "review": "narrow by CSF and blood cultures",
+        "red_flags": [
+          "Start antibiotics now. Do not wait for the CT scan or the lumbar puncture."
+        ],
+        "notes": [
+          {
+            "when": {
+              "allergy": "rash"
+            },
+            "text": "Listeria cover with a penicillin allergy: discuss co-trimoxazole with your senior."
+          }
+        ]
+      },
+      "postop": {
+        "variants": [
+          {
+            "when": {
+              "allergy": "severe"
+            },
+            "regimen": [],
+            "discuss": "Severe β-lactam allergy: discuss with your neurosurgeon and microbiologist now."
+          },
+          {
+            "when": {},
+            "regimen": [
+              {
+                "dose": "meropenem-2g"
+              },
+              {
+                "dose": "vancomycin-15"
+              }
+            ],
+            "why": "Guideline first line for healthcare-associated ventriculitis."
+          }
+        ],
+        "addons": [
+          {
+            "when": {
+              "cro": true
+            },
+            "regimen": [
+              {
+                "dose": "polymyxin-b"
+              }
+            ],
+            "why": "Guideline: add carbapenem-resistant cover if your unit has many (or fosfomycin 4 g IV every 6 h)."
+          }
+        ],
+        "duration": "14–21 days",
+        "cultures": [
+          "CSF from the shunt valve or reservoir, not the drainage bag",
+          "Blood cultures"
+        ],
+        "review": "device removal and possible intraventricular antibiotics: manage at a tertiary centre"
+      }
+    },
+    "sources": [
+      "ncdc-icmr-2025"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "sepsis",
+    "title": "Sepsis with no clear source",
+    "short": "Sepsis",
+    "icon": "fever",
+    "lesson": "syndrome-playbooks/l09-sepsis-with-no-obvious-source",
+    "level_question": "Which picture?",
+    "levels": [
+      {
+        "id": "ca",
+        "label": "From the community, no shock",
+        "hint": "Sepsis without a clear focus"
+      },
+      {
+        "id": "ca-shock",
+        "label": "From the community, septic shock",
+        "hint": "Needs vasopressors, or lactate 4 or more"
+      },
+      {
+        "id": "ha",
+        "label": "Hospital-acquired",
+        "hint": "Started after 48 hours in hospital"
+      }
+    ],
+    "flags": [
+      "rickettsial",
+      "mrsa",
+      "cro"
+    ],
+    "plans": {
+      "ca": {
+        "variants": [
+          {
+            "when": {
+              "allergy": "severe"
+            },
+            "regimen": [],
+            "discuss": "Severe penicillin allergy: discuss with your senior now; do not delay the first dose."
+          },
+          {
+            "when": {
+              "allergy": "rash"
+            },
+            "regimen": [
+              {
+                "dose": "cefoperazone-sulbactam-3g"
+              }
+            ],
+            "why": "Guideline alternative that is not a penicillin."
+          },
+          {
+            "when": {},
+            "regimen": [
+              {
+                "dose": "piptaz"
+              }
+            ],
+            "why": "Guideline first line.",
+            "alt": "Cefoperazone-sulbactam 3 g IV every 12 h."
+          }
+        ],
+        "addons": [
+          {
+            "when": {
+              "rickettsial": true
+            },
+            "regimen": [
+              {
+                "dose": "doxycycline-100"
+              }
+            ],
+            "why": "Guideline: add doxycycline in areas endemic for rickettsial infection (scrub typhus)."
+          }
+        ],
+        "duration": "Depends on the focus found, the organism and the response",
+        "cultures": [
+          "Blood cultures (2 sets) before antibiotics",
+          "Urine culture",
+          "Lactate"
+        ],
+        "review": "look for the source; de-escalate at 48 hours if cultures are negative and the patient is improving",
+        "red_flags": [
+          "Give the first dose within 1 hour."
+        ]
+      },
+      "ca-shock": {
+        "variants": [
+          {
+            "when": {
+              "allergy": "severe"
+            },
+            "regimen": [],
+            "discuss": "Septic shock with a severe penicillin allergy: discuss with your senior now; carbapenem cross-reactivity is under 1%."
+          },
+          {
+            "when": {},
+            "regimen": [
+              {
+                "dose": "meropenem-1g"
+              },
+              {
+                "dose": "teicoplanin"
+              }
+            ],
+            "why": "Guideline first line for community septic shock without a focus.",
+            "alt": "Imipenem-cilastatin 1 g then 500 mg every 6 h, plus vancomycin 25 mg/kg then 15 mg/kg every 8–12 h."
+          }
+        ],
+        "addons": [
+          {
+            "when": {
+              "rickettsial": true
+            },
+            "regimen": [
+              {
+                "dose": "doxycycline-100"
+              }
+            ],
+            "why": "Guideline: add doxycycline in areas endemic for rickettsial infection."
+          }
+        ],
+        "duration": "Depends on the focus, the organism and the response",
+        "cultures": [
+          "Blood cultures (2 sets) before antibiotics",
+          "Lactate, repeated if above 2"
+        ],
+        "review": "de-escalate at 48 hours if blood cultures are negative and the patient is improving; stop teicoplanin if no MRSA",
+        "red_flags": [
+          "Golden hour: lactate, 2 blood cultures, antibiotics, 30 ml/kg crystalloid for hypotension or lactate 4 or more, norepinephrine for MAP under 65."
+        ]
+      },
+      "ha": {
+        "variants": [
+          {
+            "when": {
+              "allergy": "severe"
+            },
+            "regimen": [],
+            "discuss": "Severe penicillin allergy: discuss with your microbiologist now."
+          },
+          {
+            "when": {},
+            "regimen": [
+              {
+                "dose": "meropenem-1g"
+              }
+            ],
+            "why": "Guideline first line for hospital-acquired sepsis; use your hospital antibiogram.",
+            "alt": "Imipenem-cilastatin 1 g then 500 mg every 6 h."
+          }
+        ],
+        "addons": [
+          {
+            "when": {
+              "mrsa": true
+            },
+            "regimen": [
+              {
+                "dose": "vancomycin-15",
+                "or": "teicoplanin"
+              }
+            ],
+            "why": "Guideline: add a glycopeptide with MRSA risk, for example a suspected line infection."
+          },
+          {
+            "when": {
+              "cro": true
+            },
+            "regimen": [
+              {
+                "dose": "polymyxin-b"
+              }
+            ],
+            "why": "Guideline: add a polymyxin with carbapenem use or a carbapenem-resistant isolate in the last 3 months (colistin if the urine is the source)."
+          }
+        ],
+        "notes": [
+          {
+            "when": {},
+            "text": "Ceftazidime-avibactam (± aztreonam) is a reserve drug for targeted therapy after susceptibility results, not for empirical use."
+          }
+        ],
+        "duration": "Depends on the focus, the organism and the response",
+        "cultures": [
+          "Blood cultures (2 sets), including from any line",
+          "Cultures from the likely sources"
+        ],
+        "review": "stop polymyxin and glycopeptide if no CRO or MRSA grows",
+        "red_flags": [
+          "Give the first dose within 1 hour."
+        ]
+      }
+    },
+    "sources": [
+      "ncdc-icmr-2025",
+      "ssc-2021"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "neutropenia",
+    "title": "Febrile neutropenia",
+    "short": "Neutropenia",
+    "icon": "shield",
+    "lesson": "syndrome-playbooks/l08-febrile-neutropenia",
+    "level_question": "Is the patient stable?",
+    "levels": [
+      {
+        "id": "stable",
+        "label": "Haemodynamically stable",
+        "hint": "Fever with neutrophils below 500"
+      },
+      {
+        "id": "unstable",
+        "label": "Haemodynamically unstable",
+        "hint": "Hypotension or septic shock"
+      }
+    ],
+    "flags": [
+      "mrsa",
+      "cro"
+    ],
+    "plans": {
+      "stable": {
+        "variants": [
+          {
+            "when": {
+              "allergy": "severe"
+            },
+            "regimen": [],
+            "discuss": "Severe penicillin allergy: discuss with your haematologist or microbiologist now."
+          },
+          {
+            "when": {
+              "allergy": "rash"
+            },
+            "regimen": [
+              {
+                "dose": "cefoperazone-sulbactam-3g"
+              }
+            ],
+            "why": "Guideline first-line option that is not a penicillin."
+          },
+          {
+            "when": {},
+            "regimen": [
+              {
+                "dose": "piptaz",
+                "or": "cefoperazone-sulbactam-3g"
+              }
+            ],
+            "why": "Guideline first line.",
+            "alt": "Meropenem 1 g every 8 h or imipenem 500 mg every 6 h."
+          }
+        ],
+        "addons": [
+          {
+            "when": {
+              "mrsa": true
+            },
+            "regimen": [
+              {
+                "dose": "vancomycin-15",
+                "or": "teicoplanin"
+              }
+            ],
+            "why": "Guideline: add a glycopeptide for MRSA colonisation, catheter infection, skin infection, pneumonia or Gram-positive cocci in blood. Stop after 48 hours if no Gram-positive infection."
+          },
+          {
+            "when": {
+              "cro": true
+            },
+            "regimen": [
+              {
+                "dose": "polymyxin-b"
+              }
+            ],
+            "why": "Guideline: add a polymyxin with carbapenem-resistant colonisation or previous infection."
+          }
+        ],
+        "notes": [
+          {
+            "when": {},
+            "text": "Persistent fever in a stable patient does not need a change of antibiotics. Repeat blood cultures and look for fungal or viral causes."
+          }
+        ],
+        "duration": "Until afebrile for 3 days with negative cultures, even before neutrophil recovery",
+        "cultures": [
+          "Blood cultures (2 sets), including from any line",
+          "Urine culture",
+          "Chest X-ray"
+        ],
+        "review": "stop the glycopeptide at 48 hours if no Gram-positive infection"
+      },
+      "unstable": {
+        "variants": [
+          {
+            "when": {
+              "allergy": "severe"
+            },
+            "regimen": [],
+            "discuss": "Septic shock with a severe penicillin allergy: discuss with your senior now; carbapenem cross-reactivity is under 1%."
+          },
+          {
+            "when": {},
+            "regimen": [
+              {
+                "dose": "meropenem-1g"
+              },
+              {
+                "dose": "vancomycin-15"
+              },
+              {
+                "dose": "polymyxin-b"
+              }
+            ],
+            "why": "Guideline first line for unstable febrile neutropenia.",
+            "alt": "Imipenem 500 mg IV every 6 h in place of meropenem."
+          }
+        ],
+        "notes": [
+          {
+            "when": {},
+            "text": "Consider caspofungin if fever persists after 72 hours with negative cultures (CT chest and galactomannan first)."
+          },
+          {
+            "when": {},
+            "text": "Ceftazidime-avibactam ± aztreonam is for targeted therapy only."
+          }
+        ],
+        "duration": "Until afebrile for 3 days with negative cultures",
+        "cultures": [
+          "Blood cultures (2 sets), including from any line",
+          "Urine culture",
+          "Chest X-ray"
+        ],
+        "review": "stop polymyxin and vancomycin at 48 hours if no CRO or Gram-positive infection",
+        "red_flags": [
+          "Give the first dose within 1 hour."
+        ]
+      }
+    },
+    "sources": [
+      "ncdc-icmr-2025",
+      "idsa-fn-2011"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "enteric",
+    "title": "Enteric (typhoid) fever",
+    "short": "Typhoid",
+    "icon": "fever",
+    "lesson": "tropical-and-indian-infections/l03-enteric-fever",
+    "level_question": "How unwell?",
+    "levels": [
+      {
+        "id": "uncomplicated",
+        "label": "Uncomplicated (OPD)",
+        "hint": "No severe dehydration, bleeding or encephalopathy"
+      },
+      {
+        "id": "complicated",
+        "label": "Complicated or admitted",
+        "hint": "Persistent high fever, bleeding, encephalopathy, weakness"
+      }
+    ],
+    "flags": [],
+    "plans": {
+      "uncomplicated": {
+        "variants": [
+          {
+            "when": {
+              "pregnant": true
+            },
+            "regimen": [
+              {
+                "dose": "azithromycin-enteric"
+              }
+            ],
+            "why": "Guideline first line; co-trimoxazole is avoided in pregnancy."
+          },
+          {
+            "when": {},
+            "regimen": [
+              {
+                "dose": "azithromycin-enteric",
+                "or": "cotrimoxazole-960"
+              }
+            ],
+            "why": "Guideline first line. Co-trimoxazole is for 2 weeks.",
+            "alt": "Cefixime 20 mg/kg/day for 10–14 days (slower fever response)."
+          }
+        ],
+        "notes": [
+          {
+            "when": {},
+            "text": "Fever can take 4–5 days to settle: persistent fever alone is not a reason to switch. Do not use the Widal test or empirical fluoroquinolones."
+          }
+        ],
+        "duration": "Azithromycin 7 days; co-trimoxazole 14 days",
+        "cultures": [
+          "Blood culture before antibiotics"
+        ],
+        "review": "review the blood culture susceptibility"
+      },
+      "complicated": {
+        "variants": [
+          {
+            "when": {
+              "allergy": "severe"
+            },
+            "regimen": [
+              {
+                "dose": "azithromycin-enteric"
+              }
+            ],
+            "why": "Avoids β-lactams; discuss with your senior."
+          },
+          {
+            "when": {},
+            "regimen": [
+              {
+                "dose": "ceftriaxone-2g"
+              }
+            ],
+            "why": "Guideline first line for complicated typhoid; add azithromycin for inpatients.",
+            "alt": "Ceftriaxone with or without azithromycin 20 mg/kg/day for 7 days."
+          }
+        ],
+        "notes": [
+          {
+            "when": {},
+            "text": "Avoid empirical carbapenems. Switch to oral cefixime or co-trimoxazole when improving, by the culture."
+          }
+        ],
+        "duration": "10–14 days in total",
+        "cultures": [
+          "Blood culture before antibiotics"
+        ],
+        "review": "switch to oral by culture when improving",
+        "red_flags": [
+          "Abdominal pain or bleeding: think of perforation and get a surgical review."
+        ]
+      }
+    },
+    "sources": [
+      "ncdc-icmr-2025"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "diarrhoea",
+    "title": "Acute diarrhoea",
+    "short": "Diarrhoea",
+    "icon": "abdomen",
+    "lesson": "bedside-decision/l01-is-it-really-an-infection",
+    "level_question": "Any danger signs?",
+    "levels": [
+      {
+        "id": "no-danger",
+        "label": "No danger signs",
+        "hint": "Drinking well, no blood, not elderly or immunocompromised"
+      },
+      {
+        "id": "danger",
+        "label": "Danger signs",
+        "hint": "Severe dehydration, blood in stool, elderly with poor intake, or immunocompromised"
+      },
+      {
+        "id": "cdi",
+        "label": "Diarrhoea after antibiotics",
+        "hint": "Possible C. difficile"
+      }
+    ],
+    "flags": [],
+    "plans": {
+      "no-danger": {
+        "variants": [
+          {
+            "when": {},
+            "regimen": [],
+            "stop": "No antibiotic. Most acute diarrhoea is viral or self-limiting. Oral rehydration with ORS."
+          }
+        ],
+        "duration": "None",
+        "cultures": [],
+        "review": "return if danger signs appear"
+      },
+      "danger": {
+        "variants": [
+          {
+            "when": {},
+            "regimen": [
+              {
+                "dose": "azithromycin-ge"
+              }
+            ],
+            "why": "Guideline first line. Rehydration is essential.",
+            "alt": "Cefixime 400 mg every 12 h for 5 days, or ceftriaxone 2 g IV once daily for 5 days if admitted."
+          }
+        ],
+        "notes": [
+          {
+            "when": {},
+            "text": "Blood in stool: check stool microscopy for Entamoeba histolytica and add metronidazole 400 mg every 8 h orally."
+          },
+          {
+            "when": {},
+            "text": "Avoid fluoroquinolones: resistance is high in India."
+          }
+        ],
+        "duration": "3 days",
+        "cultures": [
+          "Stool routine microscopy and culture"
+        ],
+        "review": "check hydration and the stool result"
+      },
+      "cdi": {
+        "variants": [
+          {
+            "when": {},
+            "regimen": [],
+            "stop": "Stop the antibiotic causing it if possible. Send stool for C. difficile GDH and toxin. Treat confirmed C. difficile with oral vancomycin 125 mg every 6 h for 10 days; add IV metronidazole 500 mg every 8 h if there is ileus, toxic megacolon or shock."
+          }
+        ],
+        "duration": "10 days if C. difficile is confirmed",
+        "cultures": [
+          "Stool C. difficile GDH and toxin"
+        ],
+        "review": "review the stool result"
+      }
+    },
+    "sources": [
+      "ncdc-icmr-2025",
+      "idsa-cdi-2021"
     ],
     "reviewed": false
   }

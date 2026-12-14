@@ -4,7 +4,7 @@ hook: "A 45-year-old on day 10 after chemotherapy has a temperature of 38.4 °C 
 minutes: 12
 takeaways:
   - "Fever with neutrophils below 0.5 × 10⁹/L is an emergency: cultures and an anti-pseudomonal β-lactam within an hour."
-  - "Monotherapy with piperacillin-tazobactam or cefepime is standard; meropenem if ESBL is likely or the patient is unstable."
+  - "Stable: piperacillin-tazobactam or cefoperazone-sulbactam alone (NCDC–ICMR 2025). Unstable: meropenem plus vancomycin plus polymyxin B, then narrow to the cultures."
   - "Vancomycin is not routine: add it for line infection, skin infection, pneumonia, MRSA colonisation or shock."
   - "Persistent fever beyond 4–7 days raises the question of invasive fungal infection."
 ---
@@ -18,10 +18,10 @@ Neutropenic patients cannot contain bacteria. Gram-negative bacteraemia, especia
 ## The regimen
 
 1. **Cultures**: two sets of blood cultures (one from any central line) and others by symptoms.
-2. **First dose within 60 minutes**: piperacillin-tazobactam or cefepime. Use meropenem if the patient is ESBL-colonised, has had recent ESBL infection or is in shock.
+2. **First dose within 60 minutes**: piperacillin-tazobactam or cefoperazone-sulbactam if stable. If unstable, the Indian guideline gives meropenem plus vancomycin plus polymyxin B. Use meropenem in a stable patient who is ESBL-colonised.
 3. **Add** vancomycin only for specific indications. Add amikacin for shock in high-resistance settings.
 4. **Risk stratify**: low-risk patients (by the MASCC score) may be treated orally as outpatients with close follow-up.
-5. **Review at 48–72 hours** and de-escalate to the culture result.
+5. **Review at 48–72 hours** and de-escalate to the culture result. Continue broad cover until afebrile for at least 3 days; if cultures stay negative and fever persists, repeat cultures and look for fungal or viral causes.
 
 <Sorter prompt="Add vancomycin?" bins="Yes | No" items="Fever alone, stable, no focus = 1 :: Not routinely needed. ; Tender, red tunnel tract around the Hickman line = 0 :: Line infection; Gram-positives likely. ; MRSA nasal colonisation and septic shock = 0 :: Cover until cultures return. ; Gram-positive cocci in a blood culture, pending identification = 0 :: Until identification and susceptibility are known. ; Persistent fever on day 3, cultures negative, stable = 1 :: Persistent fever alone is not an indication." />
 

@@ -18,7 +18,7 @@
             "ceftriaxone",
             "metronidazole"
           ],
-          "feedback": "Community-acquired peritonitis: Enterobacterales and anaerobes. And no antibiotic replaces removing the source.",
+          "feedback": "Community-acquired peritonitis: Enterobacterales and anaerobes. And no antibiotic replaces removing the source. Note: the Indian guideline (NCDC–ICMR 2025) lists piperacillin-tazobactam, cefoperazone-sulbactam or ertapenem first for secondary peritonitis; in a stable patient with early surgery, ceftriaxone plus metronidazole (IDSA/SIS) is the narrower choice where your antibiogram allows.",
           "scores": {
             "outcome": 92,
             "spectrum": 40,
@@ -35,7 +35,7 @@
             "piperacillin-tazobactam",
             "metronidazole"
           ],
-          "feedback": "Surgery is right, but pip-taz already covers anaerobes. Metronidazole adds nothing but side effects, and pip-taz is broader than this community infection needs.",
+          "feedback": "Surgery is right, but pip-taz already covers anaerobes. Metronidazole adds nothing but side effects (the national guideline also advises against this pairing). Pip-taz alone is the guideline's first line for secondary peritonitis, but for this stable patient a narrower regimen is enough.",
           "scores": {
             "outcome": 90,
             "spectrum": 70,
@@ -87,12 +87,12 @@
       "choices": [
         {
           "id": "a",
-          "label": "Continue, and plan to stop about 4 days after surgery",
+          "label": "Continue, and plan to stop 5 days after surgery",
           "drugs": [
             "ceftriaxone",
             "metronidazole"
           ],
-          "feedback": "The STOP-IT trial: with good source control, about 4 days was as good as a longer course. An oral switch to amoxicillin-clavulanate is also reasonable once he eats.",
+          "feedback": "With good source control, the Indian guideline (NCDC–ICMR 2025) advises 5–7 days, and the STOP-IT trial found about 4 days as good as a longer course. An oral switch to amoxicillin-clavulanate is also reasonable once he eats.",
           "scores": {
             "outcome": 92,
             "spectrum": 40,
@@ -153,16 +153,16 @@
       ]
     },
     {
-      "day": 4,
-      "title": "Day 4: the stop date",
-      "situation": "Four days after surgery. Afebrile for 72 hours, eating, walking, normal white cell count.",
+      "day": 5,
+      "title": "Day 5: the stop date",
+      "situation": "Five days after surgery. Afebrile for 72 hours, eating, walking, normal white cell count.",
       "question": "When do you stop?",
       "choices": [
         {
           "id": "a",
-          "label": "Stop now: about 4 days after source control",
+          "label": "Stop now: 5 days after source control",
           "drugs": [],
-          "feedback": "STOP-IT: fixed short courses of about 4 days after adequate source control matched longer courses.",
+          "feedback": "The Indian guideline gives 5–7 days once drainage is done and no collection remains; the STOP-IT trial showed even about 4 days matched longer courses.",
           "scores": {
             "outcome": 92,
             "spectrum": 10,
@@ -190,7 +190,7 @@
           "id": "c",
           "label": "Continue for 10 days",
           "drugs": [],
-          "feedback": "No better than 4 days after source control, with more harm.",
+          "feedback": "No better than 5–7 days after source control, with more harm.",
           "scores": {
             "outcome": 88,
             "spectrum": 40,
@@ -217,7 +217,7 @@
       ]
     }
   ],
-  "debrief": "Source control on day 0 was the decisive treatment. Ceftriaxone with metronidazole covered the gut flora without unnecessary breadth, and about four days after surgery was enough.",
+  "debrief": "Source control on day 0 was the decisive treatment. Ceftriaxone with metronidazole covered the gut flora without unnecessary breadth, and five days after surgery was enough (NCDC–ICMR 2025 advises 5–7 days after drainage).",
   "sources": [
     "stop-it-2015",
     "ncdc-icmr-2025",

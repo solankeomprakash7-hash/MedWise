@@ -25,7 +25,7 @@
     }
    ],
    "answer": "b",
-   "explanation": "Trials support 5 days once stable.",
+   "explanation": "Trials support 5 days once stable; the Indian guideline says 5–7 days, stopping by day 5 if clinically stable for 48 hours.",
    "why_not": {
     "a": "CRP is not a stop rule by itself.",
     "c": "Longer than needed.",
@@ -81,7 +81,7 @@
     },
     {
      "id": "b",
-     "text": "About 4 days"
+     "text": "5–7 days"
     },
     {
      "id": "c",
@@ -93,7 +93,7 @@
     }
    ],
    "answer": "b",
-   "explanation": "The STOP-IT trial.",
+   "explanation": "NCDC–ICMR 2025 advises 5–7 days once drainage is done and no collection remains; the STOP-IT trial showed about 4 days can be enough.",
    "why_not": {
     "a": "Longer than needed.",
     "c": "Longer than needed.",
@@ -102,7 +102,7 @@
    "level": "Core",
    "drugs": [],
    "organisms": [],
-   "source": "harrison-22",
+   "source": "ncdc-icmr-2025",
    "reviewed": false
   },
   {

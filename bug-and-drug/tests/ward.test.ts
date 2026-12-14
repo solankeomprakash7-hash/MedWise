@@ -27,6 +27,9 @@ describe('ward doses', () => {
 });
 
 describe('ward pathways', () => {
+  it('pyelonephritis follows the national guideline: pip-taz first', () => {
+    expect(recommend(pw('urine'), 'pyelo', base, doses).lines[0].main.drug).toBe('piperacillin-tazobactam');
+  });
   it('ward CAP defaults to ceftriaxone plus azithromycin', () => {
     const r = recommend(pw('pneumonia'), 'ward', base, doses);
     expect(r.lines.map((l) => l.main.drug)).toEqual(['ceftriaxone', 'azithromycin']);
@@ -57,12 +60,14 @@ describe('ward pathways', () => {
 
 describe('allergy safety', () => {
   it('never offers a penicillin to a patient with a penicillin allergy', () => {
-    const penicillins = new Set(['amoxicillin', 'amoxicillin-clavulanate', 'piperacillin-tazobactam']);
+    const bad: string[] = [];
+    const penicillins = new Set(['amoxicillin', 'amoxicillin-clavulanate', 'piperacillin-tazobactam', 'ampicillin', 'cloxacillin', 'benzylpenicillin', 'phenoxymethylpenicillin']);
     for (const p of loadWardPathways()) for (const lv of p.levels) for (const allergy of ['rash', 'severe'] as const)
-      for (const flags of [{}, { esbl: true }, { mrsa: true }, { pseudomonas: true }, { pregnant: true, female: true }]) {
+      for (const flags of [{}, { esbl: true }, { mrsa: true }, { pseudomonas: true }, { cro: true }, { rickettsial: true }, { pregnant: true, female: true }]) {
         const r = recommend(p, lv.id, { ...base, allergy, ...flags }, doses);
         const drugs = [...r.lines, ...r.addons.flatMap((a) => a.lines)].flatMap((l) => [l.main.drug, l.or?.drug]);
-        expect(drugs.filter((x) => x && penicillins.has(x)), `${p.id}/${lv.id} ${allergy} ${JSON.stringify(flags)}`).toEqual([]);
+        bad.push(...drugs.filter((x) => x && penicillins.has(x)).map((x) => `${p.id}/${lv.id} ${allergy} ${JSON.stringify(flags)}: ${x}`));
       }
+    expect(bad).toEqual([]);
   });
 });

@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
-import { AlertTriangle, ArrowLeft, BookOpen, Check, ClipboardCopy, Droplet, Info, RotateCcw, Stethoscope, Wind } from 'lucide-react';
+import { Activity, AlertTriangle, ArrowLeft, BedDouble, BookOpen, Brain, Check, ClipboardCopy, Droplet, Hand, Info, RotateCcw, ShieldAlert, Stethoscope, Thermometer, Wind } from 'lucide-react';
 import { FLAG_TEXT, crcl, orderText, recommend, type DoseLine, type Patient, type WardDose, type WardPathway } from '@/lib/ward';
 
 const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(' ');
@@ -15,7 +15,7 @@ function Abdomen(props: { className?: string }) {
     </svg>
   );
 }
-const ICONS = { lungs: Wind, droplet: Droplet, abdomen: Abdomen } as const;
+const ICONS = { lungs: Wind, wind: Activity, bed: BedDouble, droplet: Droplet, abdomen: Abdomen, skin: Hand, brain: Brain, fever: Thermometer, shield: ShieldAlert } as const;
 
 const EMPTY: Patient = { allergy: 'none', pregnant: false, esbl: false, mrsa: false, pseudomonas: false };
 
@@ -79,19 +79,19 @@ export function WardMode({ pathways, doses, sources }: { pathways: WardPathway[]
           {step === 0 && (
             <section>
               <h2 className="text-[1.5rem]">What are you treating?</h2>
-              <div className="mt-4 grid gap-3">
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 {pathways.map((x) => {
                   const Icon = ICONS[x.icon];
                   return (
                     <button key={x.id} type="button" onClick={() => setPw(x.id)}
-                      className="lift flex min-h-20 items-center gap-4 rounded-[12px] border border-rule-strong bg-cream-raised p-4 text-left hover:border-ink active:scale-[0.99]">
+                      className="lift flex min-h-[4.5rem] items-center gap-4 rounded-[12px] border border-rule-strong bg-cream-raised p-4 text-left hover:border-ink active:scale-[0.99]">
                       <span className="grid size-12 shrink-0 place-items-center rounded-full bg-agar/40 text-ink"><Icon className="size-6" /></span>
-                      <span><span className="block text-[1.25rem] font-semibold">{x.title}</span><span className="text-[0.9375rem] text-muted">{x.levels.length} pictures, from mild to severe</span></span>
+                      <span><span className="block text-[1.125rem] font-semibold leading-snug">{x.title}</span><span className="text-[0.9375rem] text-muted">{x.levels.length} {x.levels.length === 1 ? 'situation' : 'situations'}</span></span>
                     </button>
                   );
                 })}
               </div>
-              <p className="mt-5 text-[0.9375rem] text-muted">More syndromes are coming. For anything else, check the <Link href="/reference" className="font-semibold text-marker underline underline-offset-4">Spectrum Matrix</Link>.</p>
+              <p className="mt-5 text-[0.9375rem] text-muted">Regimens follow the NCDC–ICMR National Treatment Guidelines 2025 unless marked otherwise. For anything else, check the <Link href="/reference" className="font-semibold text-marker underline underline-offset-4">Spectrum Matrix</Link>.</p>
             </section>
           )}
 
@@ -156,7 +156,7 @@ export function WardMode({ pathways, doses, sources }: { pathways: WardPathway[]
                   <legend className="font-semibold">Resistance risks</legend>
                   <div className="mt-2 grid gap-2">
                     {pw.flags.map((f) => (
-                      <button key={f} type="button" aria-pressed={p[f]} onClick={() => setP((x) => ({ ...x, [f]: !x[f] }))}
+                      <button key={f} type="button" aria-pressed={!!p[f]} onClick={() => setP((x) => ({ ...x, [f]: !x[f] }))}
                         className={cx('flex min-h-14 items-start gap-3 rounded-[8px] border px-4 py-3 text-left', p[f] ? 'border-ink bg-cream-raised' : 'border-rule-strong bg-paper')}>
                         <span className={cx('mt-0.5 grid size-5 shrink-0 place-items-center rounded-[4px] border', p[f] ? 'border-ink bg-ink text-cream' : 'border-rule-strong')}>{p[f] && <Check className="size-3.5" />}</span>
                         <span><span className="block font-semibold">{FLAG_TEXT[f].label}</span><span className="text-[0.875rem] text-muted">{FLAG_TEXT[f].hint}</span></span>

@@ -116,9 +116,9 @@
       }
     ],
     "example": [
-      "ceftriaxone"
+      "piperacillin-tazobactam"
     ],
-    "note": "Drugs that work only in urine do not count: they do not reach kidney tissue or blood. With sepsis or ESBL risk, a carbapenem or an aminoglycoside covers ESBL producers.",
+    "note": "Drugs that work only in urine do not count: they do not reach kidney tissue or blood. The Indian guideline (NCDC–ICMR 2025) starts piperacillin-tazobactam for 7–10 days, with ertapenem, cefoperazone-sulbactam or amikacin as alternatives.",
     "source": "ncdc-icmr-2025",
     "reviewed": false
   },
@@ -233,12 +233,12 @@
   {
     "id": "hap-vap-india",
     "name": "HAP or VAP (Indian ICU)",
-    "setting": "Pneumonia after 5 days in an ICU with high ESBL and Acinetobacter rates.",
+    "setting": "Ventilator pneumonia after 5 days in an Indian ICU; the patient has had piperacillin-tazobactam this week.",
     "urinary": false,
     "organisms": [
       {
         "id": "pseudomonas-aeruginosa",
-        "need": "must"
+        "need": "consider"
       },
       {
         "id": "klebsiella-pneumoniae",
@@ -271,9 +271,9 @@
     ],
     "example": [
       "meropenem",
-      "amikacin"
+      "polymyxin-b"
     ],
-    "note": "In many Indian ICUs, no single drug reliably covers Pseudomonas and Acinetobacter: your unit's antibiogram decides. A carbapenem with an aminoglycoside until susceptibilities return is a common start. Add MRSA cover for MRSA colonisation or high local rates; add CRE or CRAB cover only with colonisation or a high local rate in a deteriorating patient.",
+    "note": "The Indian guideline (NCDC–ICMR 2025) starts VAP on piperacillin-tazobactam or cefoperazone-sulbactam, but after recent exposure to these or a carbapenem it uses meropenem plus polymyxin B (or colistin). Your unit's antibiogram decides. Add MRSA cover only for colonisation or high local rates, and narrow as soon as susceptibilities return. Pseudomonas is shown as 'consider' here: after recent pip-taz, meropenem and polymyxins are both only variably active against it, so the culture decides.",
     "source": "ncdc-icmr-2025",
     "reviewed": false
   },

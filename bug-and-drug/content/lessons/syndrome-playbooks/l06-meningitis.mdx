@@ -4,7 +4,7 @@ hook: "A 22-year-old student with headache, fever and a stiff neck arrives at 2 
 minutes: 12
 takeaways:
   - "Give the first dose of antibiotics (and dexamethasone) within an hour; do not wait for CT or LP if they will delay it."
-  - "Empirical therapy: ceftriaxone 2 g every 12 hours, plus vancomycin where penicillin-resistant pneumococci are a concern, plus ampicillin if over 50, pregnant or immunosuppressed (Listeria)."
+  - "Empirical therapy (NCDC–ICMR 2025): ceftriaxone 2 g every 12 hours, plus vancomycin if resistant pneumococci are a concern. Over 50 or immunocompromised: meropenem 2 g every 8 hours plus vancomycin. Add ampicillin 2 g every 4 hours if Listeria is suspected. Treat for 10–14 days (21 for Listeria)."
   - "Dexamethasone before or with the first dose reduces death and deafness in pneumococcal meningitis."
   - "Narrow once the organism is known, and think of TB and cryptococcal meningitis in subacute presentations."
 ---
@@ -21,7 +21,7 @@ Take blood cultures, then give antibiotics. Do a CT first only if there are foca
 
 <MiniSpectrum drugs="ceftriaxone, vancomycin, ampicillin, meropenem, co-trimoxazole" orgs="streptococcus-pneumoniae, streptococcus-pneumoniae-pen-r, neisseria-meningitidis, listeria-monocytogenes, haemophilus-influenzae, acinetobacter-baumannii" />
 
-<Sorter prompt="Empirical regimen?" bins="Ceftriaxone ± vancomycin | Add ampicillin | Meropenem + vancomycin" items="22-year-old student, no risk factors = 0 :: Plus dexamethasone. ; 68-year-old with diabetes = 1 :: Listeria risk with age. ; Pregnant woman at 30 weeks = 1 :: Listeria risk in pregnancy. ; Fever and drowsiness 5 days after a craniotomy = 2 :: Hospital Gram-negatives and staphylococci. ; Transplant recipient on tacrolimus = 1 :: Listeria risk with immunosuppression." />
+<Sorter prompt="Empirical regimen?" bins="Ceftriaxone ± vancomycin | Add ampicillin | Meropenem + vancomycin" items="22-year-old student, no risk factors = 0 :: Plus dexamethasone. ; 68-year-old with diabetes = 2 :: Over 50: the Indian guideline uses meropenem plus vancomycin. ; Pregnant woman at 30 weeks = 1 :: Listeria risk in pregnancy. ; Fever and drowsiness 5 days after a craniotomy = 2 :: Hospital Gram-negatives and staphylococci. ; Transplant recipient on tacrolimus = 2 :: Immunocompromised: meropenem plus vancomycin, adding ampicillin if Listeria is suspected." />
 
 ## Dexamethasone
 
