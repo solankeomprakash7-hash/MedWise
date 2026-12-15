@@ -149,7 +149,7 @@ export default function Landing() {
           <Link href="/ward" className="lift group mt-3 flex items-center gap-4 rounded-[12px] bg-ink p-5 text-cream sm:mt-4">
             <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-gold font-mono text-[0.9375rem] font-semibold text-ink">+</span>
             <span className="flex flex-1 flex-col sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-              <span><span className="block text-[1.125rem] font-semibold leading-snug">On duty right now?</span><span className="mt-1 block text-cream/75">Ward mode picks a first antibiotic for pneumonia, urine or abdominal infection, with the dose adjusted for the kidneys.</span></span>
+              <span><span className="block text-[1.125rem] font-semibold leading-snug">On duty right now?</span><span className="mt-1 block text-cream/75">Ward mode picks a first antibiotic for 20 common infections, from pneumonia to bites, following the national guideline, with the dose adjusted for the kidneys.</span></span>
               <span className="mt-3 shrink-0 font-semibold text-gold sm:mt-0">Open Ward <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">→</span></span>
             </span>
           </Link>

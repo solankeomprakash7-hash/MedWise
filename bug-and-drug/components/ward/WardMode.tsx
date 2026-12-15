@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Activity, AlertTriangle, ArrowLeft, BedDouble, BookOpen, Brain, Check, ClipboardCopy, Droplet, Hand, Info, RotateCcw, ShieldAlert, Stethoscope, Thermometer, Wind } from 'lucide-react';
+import { Activity, AlertTriangle, ArrowLeft, Baby, BedDouble, Bone, BookOpen, Brain, Check, ClipboardCopy, Droplet, Ear, Eye, Hand, Info, PawPrint, RotateCcw, ShieldAlert, Smile, Stethoscope, Syringe, Thermometer, Wind } from 'lucide-react';
 import { FLAG_TEXT, crcl, orderText, recommend, type DoseLine, type Patient, type WardDose, type WardPathway } from '@/lib/ward';
 
 const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(' ');
@@ -15,7 +15,7 @@ function Abdomen(props: { className?: string }) {
     </svg>
   );
 }
-const ICONS = { lungs: Wind, wind: Activity, bed: BedDouble, droplet: Droplet, abdomen: Abdomen, skin: Hand, brain: Brain, fever: Thermometer, shield: ShieldAlert } as const;
+const ICONS = { lungs: Wind, wind: Activity, bed: BedDouble, droplet: Droplet, abdomen: Abdomen, skin: Hand, brain: Brain, fever: Thermometer, shield: ShieldAlert, ear: Ear, eye: Eye, bone: Bone, mother: Baby, bite: PawPrint, tooth: Smile, line: Syringe } as const;
 
 const EMPTY: Patient = { allergy: 'none', pregnant: false, esbl: false, mrsa: false, pseudomonas: false };
 
@@ -247,7 +247,7 @@ function Toggle({ on, onClick, children, full }: { on: boolean; onClick: () => v
 function RegimenLine({ main, or, plus, why }: { main: DoseLine; or?: DoseLine; plus?: boolean; why?: string }) {
   const one = (d: DoseLine) => (
     <div>
-      <Link href={`/reference/drugs/${d.drug}`} className="text-[1.25rem] font-semibold hover:text-red">{d.name}</Link>
+      {d.drug ? <Link href={`/reference/drugs/${d.drug}`} className="text-[1.25rem] font-semibold hover:text-red">{d.name}</Link> : <span className="text-[1.25rem] font-semibold">{d.name}</span>}
       <p className="mt-0.5 font-mono text-[0.9375rem] leading-relaxed">{d.dose}</p>
       {d.adjusted && <p className="label mt-1 !text-[0.6875rem] text-marker">Adjusted for kidney function</p>}
       {d.note && <p className="mt-1 text-[0.9375rem] text-muted">{d.note}</p>}

@@ -61,17 +61,33 @@ Files changed:
 - **Peritonitis case:** ceftriaxone + metronidazole stays the "ideal" choice for a stable young patient with early surgery (IDSA/SIS). The feedback now names the guideline's first line. The author chose to keep this (15 Dec 2026).
 - **Melioidosis, scrub typhus and leptospirosis treatment:** the guideline has no dedicated tables, so Harrison's and ICMR 2019 are kept.
 
-## In the guideline but not yet in Bug & Drug
-These chapters have no lesson or Ward-mode pathway yet:
-- ENT: sinusitis, otitis, throat and neck abscesses
-- Eye infections
-- Bone and joint infections
-- Dental and oral infections
-- Animal bites, burns and wound infections
-- Gynaecological and obstetric infections, including septic abortion and puerperal sepsis
-- Brain abscess, encephalitis and shunt infections
-- Lung abscess and empyema
-- CLABSI, invasive candidiasis and fungal infections
-- Neonatal sepsis
+## Added on 15 Dec 2026: the remaining chapters
+Ward mode now has **20 sections and 92 bedside situations**, using 60 dose entries. All of them are `reviewed: false`.
 
-They are good candidates for the next batch of Ward-mode pathways.
+| New section | Situations |
+|---|---|
+| Ear, nose and throat | sore throat (no antibiotic), persisting throat infection, early sinusitis (no antibiotic), bacterial sinusitis, severe otitis media, otitis externa, malignant otitis externa, neck abscess (stable and unstable) |
+| Eye and orbit | preseptal cellulitis, orbital cellulitis, orbital cellulitis with intracranial spread, endophthalmitis after surgery |
+| Bone, joint and wounds | acute osteomyelitis, osteomyelitis with poor blood supply, septic arthritis, gonococcal arthritis, infected implant (wait for deep cultures if stable), contaminated wound, gas gangrene |
+| Pregnancy and pelvic | septic abortion (with and without sepsis), chorioamnionitis (with and without sepsis), puerperal sepsis, puerperal septic shock, PID (refers to the NACO STI/RTI guideline 2024, as the national guideline does) |
+| Brain | brain abscess (stable and unstable), encephalitis (aciclovir + ceftriaxone, + doxycycline in scrub-typhus areas), shunt or drain infection (stable and sick) |
+| Chest | primary and secondary lung abscess, empyema, bronchiectasis flare (home and admitted) |
+| Line and fungal | central line infection (stable, and unstable or exposed), invasive candidiasis |
+| Bites and burns | pet bites, large-animal bites, monkey bites (herpes B), human bites (early and infected), burns (no systemic antibiotic unless infection is proven) |
+| Dental | gingivitis (no antibiotic), periodontitis, spreading dental infection |
+
+Other changes:
+- **Antivirals and antifungals:** Ward mode can now show aciclovir, valaciclovir, caspofungin and fluconazole. They have no drug page, so their names are not links.
+- **New safety test:** no cephalosporin or carbapenem is offered after a severe penicillin allergy.
+  - It found one existing gap: necrotising fasciitis offered meropenem after a severe allergy.
+  - That option now says "discuss with your senior now", names the guideline alternative, and says surgery must not wait.
+
+Where the guideline gives no allergy option, a few allergy choices come from other sources and are marked "Not in the Indian guideline". These are:
+- otitis externa after a mild rash
+- large-animal bites
+- early and infected human bites
+
+### Not added
+- **Newborn sepsis:** Ward mode is for adults, and newborn doses depend on gestational and postnatal age. It needs a separate paediatric tool.
+- **Topical-only eye infections** (conjunctivitis, keratitis) and **STI syndromes** other than PID: the national guideline refers these to the national eye and NACO programme guidelines.
+- **Toxin diseases** (tetanus, diphtheria, botulism, toxic shock syndrome) and **transplant and asplenia** infections: these are specialist-led and are better added as lessons.

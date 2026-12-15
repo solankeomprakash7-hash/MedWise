@@ -61,12 +61,23 @@ describe('ward pathways', () => {
 describe('allergy safety', () => {
   it('never offers a penicillin to a patient with a penicillin allergy', () => {
     const bad: string[] = [];
-    const penicillins = new Set(['amoxicillin', 'amoxicillin-clavulanate', 'piperacillin-tazobactam', 'ampicillin', 'cloxacillin', 'benzylpenicillin', 'phenoxymethylpenicillin']);
+    const penicillins = new Set(['amoxicillin', 'amoxicillin-clavulanate', 'piperacillin-tazobactam', 'ampicillin', 'cloxacillin', 'benzylpenicillin', 'phenoxymethylpenicillin', 'ampicillin-sulbactam']);
     for (const p of loadWardPathways()) for (const lv of p.levels) for (const allergy of ['rash', 'severe'] as const)
       for (const flags of [{}, { esbl: true }, { mrsa: true }, { pseudomonas: true }, { cro: true }, { rickettsial: true }, { pregnant: true, female: true }]) {
         const r = recommend(p, lv.id, { ...base, allergy, ...flags }, doses);
         const drugs = [...r.lines, ...r.addons.flatMap((a) => a.lines)].flatMap((l) => [l.main.drug, l.or?.drug]);
         bad.push(...drugs.filter((x) => x && penicillins.has(x)).map((x) => `${p.id}/${lv.id} ${allergy} ${JSON.stringify(flags)}: ${x}`));
+      }
+    expect(bad).toEqual([]);
+  });
+  it('never offers a cephalosporin or carbapenem after a severe penicillin allergy', () => {
+    const bad: string[] = [];
+    const betaLactams = /^(cef|ceph|merop|imipenem|ertapenem|ceftriax|ceftaz)/;
+    for (const p of loadWardPathways()) for (const lv of p.levels)
+      for (const flags of [{}, { esbl: true }, { mrsa: true }, { pseudomonas: true }, { cro: true }, { rickettsial: true }, { pregnant: true, female: true }]) {
+        const r = recommend(p, lv.id, { ...base, allergy: 'severe', ...flags }, doses);
+        const drugs = [...r.lines, ...r.addons.flatMap((a) => a.lines)].flatMap((l) => [l.main.drug, l.or?.drug]);
+        bad.push(...drugs.filter((x) => x && betaLactams.test(x)).map((x) => `${p.id}/${lv.id} ${JSON.stringify(flags)}: ${x}`));
       }
     expect(bad).toEqual([]);
   });

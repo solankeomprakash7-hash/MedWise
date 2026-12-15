@@ -653,5 +653,296 @@
     "note": "The mg shown is the loading dose; it is the same at any kidney function. Maintenance timing by levels (AUC 400–600, or trough 15–20).",
     "renal": [],
     "source": "ncdc-icmr-2025"
+  },
+  {
+    "id": "ceftazidime-2g",
+    "drug": "ceftazidime",
+    "name": "Ceftazidime",
+    "dose": "2 g IV every 8 h",
+    "renal": [
+      {
+        "min": 30,
+        "max": 50,
+        "dose": "2 g IV every 12 h"
+      },
+      {
+        "min": 15,
+        "max": 30,
+        "dose": "2 g IV every 24 h"
+      },
+      {
+        "min": 0,
+        "max": 15,
+        "dose": "1 g IV every 24 h"
+      }
+    ],
+    "dialysis": "1 g IV after each dialysis",
+    "source": "sanford"
+  },
+  {
+    "id": "cefepime-2g-q8h",
+    "drug": "cefepime",
+    "name": "Cefepime",
+    "dose": "2 g IV every 8 h",
+    "renal": [
+      {
+        "min": 30,
+        "max": 60,
+        "dose": "2 g IV every 12 h"
+      },
+      {
+        "min": 11,
+        "max": 30,
+        "dose": "2 g IV every 24 h"
+      },
+      {
+        "min": 0,
+        "max": 11,
+        "dose": "1 g IV every 24 h"
+      }
+    ],
+    "dialysis": "1 g IV every 24 h, given after dialysis on dialysis days",
+    "note": "Watch for confusion or seizures in kidney impairment.",
+    "source": "sanford"
+  },
+  {
+    "id": "cloxacillin-iv-2g",
+    "drug": "cloxacillin",
+    "name": "Cloxacillin",
+    "dose": "2 g IV every 6 h",
+    "note": "No kidney adjustment.",
+    "source": "ncdc-icmr-2025",
+    "renal": []
+  },
+  {
+    "id": "cefuroxime-iv",
+    "drug": "cefuroxime",
+    "name": "Cefuroxime",
+    "dose": "1.5 g IV every 8 h",
+    "renal": [
+      {
+        "min": 10,
+        "max": 20,
+        "dose": "750 mg IV every 12 h"
+      },
+      {
+        "min": 0,
+        "max": 10,
+        "dose": "750 mg IV every 24 h"
+      }
+    ],
+    "source": "sanford"
+  },
+  {
+    "id": "benzylpenicillin-4mu",
+    "drug": "benzylpenicillin",
+    "name": "Benzylpenicillin (penicillin G)",
+    "dose": "4 million units IV every 4 h",
+    "renal": [
+      {
+        "min": 10,
+        "max": 50,
+        "dose": "3 million units IV every 4 h"
+      },
+      {
+        "min": 0,
+        "max": 10,
+        "dose": "2 million units IV every 4–6 h"
+      }
+    ],
+    "source": "sanford"
+  },
+  {
+    "id": "clindamycin-900",
+    "drug": "clindamycin",
+    "name": "Clindamycin",
+    "dose": "900 mg IV every 8 h",
+    "note": "No kidney adjustment. Suppresses toxin production.",
+    "source": "ncdc-icmr-2025",
+    "renal": []
+  },
+  {
+    "id": "gentamicin-5",
+    "drug": "gentamicin",
+    "name": "Gentamicin",
+    "dose": "5 mg/kg IV once daily",
+    "per_kg": 5,
+    "round": 10,
+    "renal": [
+      {
+        "min": 40,
+        "max": 60,
+        "dose": "5 mg/kg IV every 36 h"
+      },
+      {
+        "min": 20,
+        "max": 40,
+        "dose": "5 mg/kg IV every 48 h"
+      },
+      {
+        "min": 0,
+        "max": 20,
+        "dose": "Avoid if possible; if no alternative, one dose and then by levels"
+      }
+    ],
+    "note": "Check a trough level before the third dose; keep the course short.",
+    "source": "sanford"
+  },
+  {
+    "id": "ampicillin-2g-q6h",
+    "drug": "ampicillin",
+    "name": "Ampicillin",
+    "dose": "2 g IV every 6 h",
+    "renal": [
+      {
+        "min": 10,
+        "max": 50,
+        "dose": "2 g IV every 8–12 h"
+      },
+      {
+        "min": 0,
+        "max": 10,
+        "dose": "2 g IV every 12–24 h"
+      }
+    ],
+    "source": "sanford"
+  },
+  {
+    "id": "aztreonam-2g",
+    "drug": "aztreonam",
+    "name": "Aztreonam",
+    "dose": "2 g IV every 8 h",
+    "renal": [
+      {
+        "min": 10,
+        "max": 30,
+        "dose": "1 g IV every 8 h"
+      },
+      {
+        "min": 0,
+        "max": 10,
+        "dose": "500 mg IV every 8 h"
+      }
+    ],
+    "note": "Safe in severe penicillin allergy (except ceftazidime allergy: shared side chain).",
+    "source": "sanford"
+  },
+  {
+    "id": "ampicillin-sulbactam-1-5",
+    "drug": "ampicillin-sulbactam",
+    "name": "Ampicillin-sulbactam",
+    "dose": "1.5 g IV every 6 h",
+    "renal": [
+      {
+        "min": 15,
+        "max": 30,
+        "dose": "1.5 g IV every 12 h"
+      },
+      {
+        "min": 0,
+        "max": 15,
+        "dose": "1.5 g IV every 24 h"
+      }
+    ],
+    "source": "sanford"
+  },
+  {
+    "id": "piptaz-q8h",
+    "drug": "piperacillin-tazobactam",
+    "name": "Piperacillin-tazobactam",
+    "dose": "4.5 g IV every 8 h",
+    "renal": [
+      {
+        "min": 20,
+        "max": 40,
+        "dose": "3.375 g IV every 8 h"
+      },
+      {
+        "min": 0,
+        "max": 20,
+        "dose": "3.375 g IV every 12 h"
+      }
+    ],
+    "source": "sanford"
+  },
+  {
+    "id": "ceftriaxone-1g",
+    "drug": "ceftriaxone",
+    "name": "Ceftriaxone",
+    "dose": "1 g IV once daily",
+    "note": "No kidney adjustment.",
+    "source": "ncdc-icmr-2025",
+    "renal": []
+  },
+  {
+    "id": "acyclovir-10",
+    "name": "Aciclovir (antiviral)",
+    "dose": "10 mg/kg IV every 8 h",
+    "per_kg": 10,
+    "round": 50,
+    "renal": [
+      {
+        "min": 25,
+        "max": 50,
+        "dose": "10 mg/kg IV every 12 h"
+      },
+      {
+        "min": 10,
+        "max": 25,
+        "dose": "10 mg/kg IV every 24 h"
+      },
+      {
+        "min": 0,
+        "max": 10,
+        "dose": "5 mg/kg IV every 24 h"
+      }
+    ],
+    "note": "Use ideal body weight in obesity. Keep the patient well hydrated.",
+    "source": "ncdc-icmr-2025"
+  },
+  {
+    "id": "valaciclovir-1g",
+    "name": "Valaciclovir (antiviral)",
+    "dose": "1 g orally every 8 h",
+    "renal": [
+      {
+        "min": 30,
+        "max": 50,
+        "dose": "1 g orally every 12 h"
+      },
+      {
+        "min": 10,
+        "max": 30,
+        "dose": "1 g orally every 24 h"
+      },
+      {
+        "min": 0,
+        "max": 10,
+        "dose": "500 mg orally every 24 h"
+      }
+    ],
+    "source": "sanford"
+  },
+  {
+    "id": "caspofungin",
+    "name": "Caspofungin (antifungal)",
+    "dose": "70 mg IV on day 1, then 50 mg IV once daily",
+    "note": "No kidney adjustment. Reduce to 35 mg daily in moderate liver impairment.",
+    "source": "ncdc-icmr-2025",
+    "renal": []
+  },
+  {
+    "id": "fluconazole-800",
+    "name": "Fluconazole (antifungal)",
+    "dose": "800 mg (12 mg/kg) IV or orally on day 1, then 400 mg (6 mg/kg) once daily",
+    "renal": [
+      {
+        "min": 0,
+        "max": 50,
+        "dose": "800 mg first dose, then 200 mg once daily (half dose)"
+      }
+    ],
+    "dialysis": "800 mg first dose, then 400 mg after each dialysis",
+    "source": "ncdc-icmr-2025"
   }
 ]

@@ -174,7 +174,7 @@ export function validateContent(): { problems: string[]; summary: Record<string,
   // Ward mode: every dose and level must resolve, so the bedside page never breaks.
   const doseIds = new Set(wardDoses.map((d) => d.id));
   dupes('ward dose', wardDoses.map((d) => d.id));
-  for (const d of wardDoses) { drug(`ward dose ${d.id}`, d.drug); src(`ward dose ${d.id}`, d.source); }
+  for (const d of wardDoses) { if (d.drug) drug(`ward dose ${d.id}`, d.drug); src(`ward dose ${d.id}`, d.source); }
   for (const pw of wardPaths) {
     const where = `ward pathway ${pw.id}`;
     pw.sources.forEach((s) => src(where, s));

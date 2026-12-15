@@ -6,7 +6,8 @@ const id = z.string().regex(/^[a-z0-9-]+$/);
 
 export const WardDoseSchema = z.object({
   id,
-  drug: id,
+  /** The drug page this dose links to. Left out for antivirals and antifungals, which have no page. */
+  drug: id.optional(),
   name: z.string(),
   dose: z.string(),
   /** Weight-based doses: mg per kg, rounded to `round` mg, capped at `max` mg. */
@@ -62,7 +63,7 @@ export const WardPathwaySchema = z.object({
   id,
   title: z.string(),
   short: z.string(),
-  icon: z.enum(['lungs', 'wind', 'bed', 'droplet', 'abdomen', 'skin', 'brain', 'fever', 'shield']),
+  icon: z.enum(['lungs', 'wind', 'bed', 'droplet', 'abdomen', 'skin', 'brain', 'fever', 'shield', 'ear', 'eye', 'bone', 'mother', 'bite', 'tooth', 'line']),
   lesson: z.string(),
   level_question: z.string(),
   levels: z.array(z.object({ id, label: z.string(), hint: z.string() })).min(1),
@@ -110,7 +111,7 @@ export function matches(w: WhenRule, p: Patient, clearance: number | undefined):
   return true;
 }
 
-export type DoseLine = { name: string; dose: string; adjusted: boolean; note?: string; drug: string };
+export type DoseLine = { name: string; dose: string; adjusted: boolean; note?: string; drug?: string };
 
 /** The dose to write for this patient: kidney band or dialysis line, and mg worked out for weight-based doses. */
 export function doseFor(d: WardDose, p: Patient, clearance: number | undefined): DoseLine {
