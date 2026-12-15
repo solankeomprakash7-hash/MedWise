@@ -210,3 +210,6 @@
   .tour-card { animation: tour-card-in .35s var(--ease-calm) both; }
 }
 @media (prefers-reduced-motion: reduce) { .tour-hole { transition: none; } }
+
+/* The fever chart's progress bars: filled up to the stage on screen. */
+.fever-bar.is-on { background: var(--color-marker); }

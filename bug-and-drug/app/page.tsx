@@ -3,7 +3,7 @@ import { Check, Minus } from 'lucide-react';
 import { AgarPlate, type PlateData } from '@/components/plate/AgarPlate';
 import { MatrixPreview } from '@/components/MatrixPreview';
 import { ButtonLink, Container } from '@/components/ui';
-import { Checklist } from '@/components/landing/Checklist';
+import { FeverChart, type FeverStep } from '@/components/landing/FeverChart';
 import { IndiaMarquee } from '@/components/landing/Marquee';
 import SplitText from '@/components/reactbits/SplitText';
 import CountUp from '@/components/reactbits/CountUp';
@@ -33,6 +33,15 @@ const CHECKLIST = [
   { q: 'Which is the narrowest drug that works?', line: 'Access before Watch, Watch before Reserve.' },
   { q: 'What dose, by which route?', line: 'Loading doses, kidney function and whether the gut works.' },
   { q: 'When will you review and stop?', line: 'Write the 48–72 hour review and the stop date on day one.' },
+];
+
+/* One patient with urosepsis, day 0 to the stop date. Durations and choices follow the Infection Playbooks
+   and Stewardship lessons: Gram-negative bacteraemia and pyelonephritis, 7 days with an active fluoroquinolone. */
+const COURSE: FeverStep[] = [
+  { day: 'Day 0 · Admission', title: 'Fever, loin pain, BP 88/50: start within the hour', questions: [1, 2, 3, 4], body: 'Blood and urine cultures go first, then meropenem, because she is in septic shock with a recent ESBL urine.' },
+  { day: 'Day 2 · The report', title: 'E. coli, not ESBL, sensitive to ceftriaxone', questions: [5, 6], body: 'The culture answers the resistance question. Step down to the narrowest drug that works: ceftriaxone.' },
+  { day: 'Day 3 · The switch', title: 'Afebrile for 24 hours and eating', questions: [7], body: 'The gut works and the report says ciprofloxacin is active, so the drip comes down and tablets start.' },
+  { day: 'Day 7 · Stop', title: 'Seven days in all, then stop', questions: [8], body: 'The stop date was written on day 0, so nobody has to remember to remember.' },
 ];
 
 const INDIA = [
@@ -203,11 +212,7 @@ export default function Landing() {
       </section>
 
       {/* The routine */}
-      <section className="border-y border-rule bg-paper/60 py-16 sm:py-24">
-        <Container>
-          <Checklist steps={CHECKLIST} />
-        </Container>
-      </section>
+      <FeverChart steps={COURSE} questions={CHECKLIST} />
 
       {/* India first */}
       <section className="overflow-hidden bg-bench py-14 text-bench-ink sm:py-20">
