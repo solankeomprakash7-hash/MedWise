@@ -58,7 +58,7 @@ Files changed:
 - **Levofloxacin for pneumonia with a severe β-lactam allergy:** the guideline gives no allergy alternative (IDSA/ATS). It is marked "Not in the Indian guideline".
 - **Fosfomycin for cystitis when creatinine clearance is under 30, and in pregnancy:** Sanford/IDSA.
 - **Asymptomatic bacteriuria: no antibiotic, except in pregnancy and before urological procedures:** IDSA 2019.
-- **Peritonitis case:** ceftriaxone + metronidazole stays the "ideal" choice for a stable young patient with early surgery (IDSA/SIS). The feedback now names the guideline's first line. **Decide whether you want this case to follow the Indian first line instead.**
+- **Peritonitis case:** ceftriaxone + metronidazole stays the "ideal" choice for a stable young patient with early surgery (IDSA/SIS). The feedback now names the guideline's first line. The author chose to keep this (15 Dec 2026).
 - **Melioidosis, scrub typhus and leptospirosis treatment:** the guideline has no dedicated tables, so Harrison's and ICMR 2019 are kept.
 
 ## In the guideline but not yet in Bug & Drug

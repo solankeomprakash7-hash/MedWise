@@ -176,3 +176,4 @@ Read this first in any new session. It records what is done, what is next, and e
       - Nothing is stored or sent. Pathways are `reviewed: false` and must be specialist-checked before launch.
 
 77. **NCDC–ICMR 2025 guideline check (14 Dec 2026).** Ward mode rebuilt on the national guideline (11 pathways, 43 situations, 44 doses); lessons, two quizzes, the peritonitis case and two Build-a-Regimen examples aligned to it, keeping trial evidence alongside. Full list in GUIDELINE-CHECK.md. All new regimens are `reviewed: false`.
+78. **Peritonitis case kept as is (15 Dec 2026).** Ceftriaxone + metronidazole stays the ideal choice for the stable patient with early surgery; the feedback names the NCDC–ICMR first line.
