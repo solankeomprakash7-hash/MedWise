@@ -22,6 +22,6 @@
   "showPricing": false,
   "_showPricing_note": "false = DEMO setting (14 Dec 2026): the offer bar, pricing links, the home-page offer and the Pricing page are hidden. Set true before launch.",
   "_previewAllLessons_note": "true = DEMO setting (14 Dec 2026): every lesson, case and practice tool is open to everyone and the Free/Premium badges are hidden. Set false before launch so only the first 2 lessons of each module are free.",
-  "waitlistFormUrl": "",
+  "waitlistFormUrl": "https://docs.google.com/forms/d/e/1FAIpQLSeFPalsRkLqN7fa3UCBD_2dgWgHZytOWchLux4ZFgSN-Nsc0Q/viewform",
   "_waitlistFormUrl_note": "Paste your Google Form link here. The Waitlist page saves emails itself once the site is deployed with Firebase; until then (and on the claude.ai preview) visitors are sent to this form."
 }
