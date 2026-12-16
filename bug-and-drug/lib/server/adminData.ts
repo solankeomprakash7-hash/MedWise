@@ -13,7 +13,7 @@ export async function loadAdminReport(days = 30) {
   const first = dayRange(today, days)[0];
   const since = new Date(Date.parse(`${first}T00:00:00Z`) - 330 * 60_000).toISOString();
   const now = new Date().toISOString();
-  const [recent, total, paid, pays, daily, lessons, answers, founding, leads] = await Promise.all([
+  const [recent, total, paid, pays, daily, lessons, answers, founding, leads, waitlist, waitlistCount] = await Promise.all([
     db.collection('users').where('bugDrugJoined', '>=', since).select('bugDrugJoined', 'bugDrugUtm').get(),
     db.collection('users').where('bugDrugJoined', '>', '').count().get(),
     db.collection('users').where('bugDrug.until', '>', now).count().get(),
@@ -23,6 +23,8 @@ export async function loadAdminReport(days = 30) {
     db.doc(ANSWERS).get(),
     db.doc('bdStats/founding').get(),
     db.collection('bdLeads').orderBy('at', 'desc').limit(30).get(),
+    db.collection('bdWaitlist').orderBy('at', 'desc').limit(50).get(),
+    db.collection('bdWaitlist').count().get(),
   ]);
 
   const modules = loadModules();
@@ -45,5 +47,8 @@ export async function loadAdminReport(days = 30) {
     questions,
     foundingSold: (founding.get('sold') as number) ?? 0,
   });
-  return { ...report, leads: leads.docs.map((d) => ({ email: d.get('email') as string, college: (d.get('college') as string) || '', at: d.get('at') as string })) };
+  return { ...report, leads: leads.docs.map((d) => ({ email: d.get('email') as string, college: (d.get('college') as string) || '', at: d.get('at') as string })),
+    waitlistTotal: waitlistCount.data().count,
+    waitlist: waitlist.docs.map((d) => ({ email: d.get('email') as string, name: (d.get('name') as string) || '', role: (d.get('role') as string) || '', source: ((d.get('utm') as Record<string, string> | undefined)?.utm_source) || '', at: d.get('at') as string })),
+  };
 }

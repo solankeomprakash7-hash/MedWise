@@ -105,6 +105,21 @@ export function Dashboard({ r, modules }: { r: AdminReport; modules: Module[] })
         </div>
       </Panel>
 
+      <Panel title={`Waitlist · ${r.waitlistTotal ?? 0}`} note="Latest 50, with the Reel or link that brought each one">
+        {!r.waitlist?.length ? (
+          <p className="text-ink-soft">No one yet.</p>
+        ) : (
+          <ul className="divide-y divide-rule border-y border-rule">
+            {r.waitlist.map((w) => (
+              <li key={w.email} className="flex flex-wrap justify-between gap-x-4 py-2">
+                <span><a className="underline underline-offset-4" href={`mailto:${w.email}`}>{w.email}</a>{w.name && <span> · {w.name}</span>}{w.role && <span className="text-ink-soft"> · {w.role}</span>}</span>
+                <span className="font-mono text-sm text-muted">{w.source ? `${w.source} · ` : ''}{w.at ? short(w.at.slice(0, 10)) : ''}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Panel>
+
       <Panel title="College edition enquiries" note="Latest 30">
         {!r.leads?.length ? (
           <p className="text-ink-soft">None yet.</p>

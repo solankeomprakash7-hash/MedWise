@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, BookOpen, Flame, Grid3x3, Sparkles } from 'lucide-react';
+import { ArrowRight, BellRing, BookOpen, Flame, Grid3x3, Sparkles } from 'lucide-react';
 import { Ruler } from '@/components/ui';
 import { business } from '@/lib/business';
 import { loadDrugs, loadModules, loadOrganisms, loadSettings } from '@/lib/content';
@@ -17,12 +17,13 @@ export default async function LinksPage() {
   const price = await currentPrice();
   const b = business();
   const links = [
+    { href: '/waitlist', icon: BellRing, title: 'Join the waitlist', note: 'One email the day Bug & Drug opens', gold: true },
     { href: '/reference', icon: Grid3x3, title: 'Try the Spectrum Matrix', note: `${loadDrugs().length} drugs × ${loadOrganisms().length} organisms · free, no sign-in` },
     { href: '/practice/daily-challenge', icon: Flame, title: 'Today’s Bug Challenge', note: 'One question a day · keep your streak' },
     s.previewAllLessons
       ? { href: '/learn', icon: BookOpen, title: 'Start the lessons', note: `${loadModules().length} modules, every lesson open` }
       : { href: '/learn', icon: BookOpen, title: 'Start the free lessons', note: `${s.freeLessonsPerModule} free in each of ${loadModules().length} modules` },
-    { href: '/pricing', icon: Sparkles, title: `${s.offer.name} offer`, note: `Everything for ₹${price.rupees} ${price.billing}`, gold: true },
+    { href: '/pricing', icon: Sparkles, title: `${s.offer.name} offer`, note: `Everything for ₹${price.rupees} ${price.billing}` },
   ].filter((l) => s.showPricing || l.href !== '/pricing');
   return (
     <div className="mx-auto flex max-w-md flex-col px-5 py-10">

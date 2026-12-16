@@ -17,6 +17,7 @@ export default function PrivacyPage() {
         <li><strong>Payments:</strong> the plan you bought, the amount, the date and Razorpay’s order and payment numbers. Your card, UPI or bank details go directly to Razorpay; we never see or store them.</li>
         <li><strong>How you found us:</strong> the campaign tags or referring site of your first visit (for example “Instagram”), saved with your account and payments.</li>
         <li><strong>Anonymous usage counts:</strong> the number of visits from each source, lessons marked complete, and how often each quiz question is answered right or wrong. These counts carry no name, email or device identifier.</li>
+        <li><strong>Waitlist:</strong> your email, and the name and stage you choose to give, so we can tell you when Bug &amp; Drug opens.</li>
         <li><strong>College edition enquiries:</strong> the email and college name you give us in that form.</li>
       </ul>
 
@@ -25,7 +26,7 @@ export default function PrivacyPage() {
         <li>To run your account, save your progress and unlock what you paid for.</li>
         <li>To process payments, issue refunds and meet tax and accounting law.</li>
         <li>To improve the lessons (for example, rewriting questions most people get wrong) and to learn which posts bring learners.</li>
-        <li>To answer your messages and, for College edition enquiries, to contact you about it. We send no marketing email unless you ask for it.</li>
+        <li>To answer your messages and, for College edition enquiries, to contact you about it. Waitlist members get one email when Bug &amp; Drug opens. We send no other marketing email unless you ask for it.</li>
       </ul>
 
       <h2>Cookies and storage on your device</h2>

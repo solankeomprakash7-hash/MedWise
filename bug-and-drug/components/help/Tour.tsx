@@ -49,6 +49,8 @@ export function Tour() {
 
   // First visit (or ?tour=1 / a replay event): start once the page has settled.
   useEffect(() => {
+    // Not on pages people reach from an Instagram link to do one thing (the waitlist, the link list).
+    if (path === '/waitlist' || path === '/links' || /(waitlist|links)\.html$/.test(window.location.pathname)) return;
     if (path === '/guide' || path === '/about' || path.startsWith('/admin') || path.startsWith('/account')) return;
     let forced = new URLSearchParams(window.location.search).get('tour') === '1';
     try { if (sessionStorage.getItem(NOW) === '1') { forced = true; sessionStorage.removeItem(NOW); } } catch { /* ignore */ }

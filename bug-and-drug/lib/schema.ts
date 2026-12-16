@@ -295,6 +295,9 @@ export const SettingsSchema = z.object({
   _showPricing_note: z.string().optional(),
   _showDraftRatings_note: z.string().optional(),
   /** While building, premium lessons open for checking. Must be false at launch. */
+  /** A Google Form (or similar) people are sent to when the site cannot save sign-ups itself, e.g. on the static preview. */
+  waitlistFormUrl: z.union([z.string().url(), z.literal('')]).default(''),
+  _waitlistFormUrl_note: z.string().optional(),
   previewAllLessons: z.boolean().default(false),
   _previewAllLessons_note: z.string().optional(),
 });

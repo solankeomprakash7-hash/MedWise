@@ -97,4 +97,5 @@ export function buildReport(input: {
   };
 }
 export type Lead = { email: string; college: string; at: string };
-export type AdminReport = ReturnType<typeof buildReport> & { leads?: Lead[] };
+export type WaitlistEntry = { email: string; name: string; role: string; source: string; at: string };
+export type AdminReport = ReturnType<typeof buildReport> & { leads?: Lead[]; waitlist?: WaitlistEntry[]; waitlistTotal?: number };
