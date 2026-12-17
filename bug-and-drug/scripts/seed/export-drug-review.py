@@ -21,6 +21,7 @@ for d in drugs:
     for t in d['toxicities']: add(d, 'Side effect', t)
     for t in d.get('monitoring', []): add(d, 'Look out for', t)
     for t in d['interactions']: add(d, 'Major interaction', t)
+    for c in d.get('combos', []): add(d, {'synergy': 'Synergy', 'partner': 'Used together', 'avoid': 'Avoid combining'}[c['kind']], f"{c['with']}: {c['note']}")
     if d.get('pregnancy'): add(d, 'Pregnancy and breastfeeding', d['pregnancy'])
     if d.get('brands'): add(d, 'Brands in India', ', '.join(d['brands']))
     if d.get('brands_note'): add(d, 'Brands note', d['brands_note'])

@@ -40,7 +40,23 @@ export function getDrugPage(id: string) {
     doseSource: drug.dose_source ? sources.get(drug.dose_source) : undefined,
     sameClass: m.drugs.filter((d) => d.cls === drug.class && d.id !== id).map((d) => ({ id: d.id, name: d.name })),
     showDrafts: showDraftRatings,
+    intrinsic: intrinsicGaps(groups),
+    comboNames: Object.fromEntries(m.drugs.map((d) => [d.id, d.name])),
   };
+}
+
+/** Organisms this drug never covers by nature, read from the matrix: cells rated not active whose reason says intrinsic.
+ *  Grouped by the reason, so 'Gram-negatives keep this drug out' lists all of them once. */
+function intrinsicGaps(groups: { items: { id: string; short: string; shown: DisplayRating; reason: string }[] }[]) {
+  const byWhy = new Map<string, { id: string; short: string }[]>();
+  for (const g of groups) for (const x of g.items) {
+    if (x.shown !== 'not_active' || !/intrinsic/i.test(x.reason ?? '')) continue;
+    const why = x.reason.replace(/^intrinsic(ally)? resistan(ce|t)\s*[:.]?\s*/i, '').replace(/^\((.*)\)\.?$/, '$1').trim();
+    // A bare name such as 'Acinetobacter baumannii' reads better as a sentence
+    const key = /[.:]|\s(is|are|has|have|lack|keep|bind|excludes?)\s/i.test(why) ? why.charAt(0).toUpperCase() + why.slice(1) : `Built-in resistance in ${why.replace(/\.$/, '')}.`;
+    byWhy.set(key, [...(byWhy.get(key) ?? []), { id: x.id, short: x.short }]);
+  }
+  return [...byWhy].map(([why, orgs]) => ({ why, orgs })).sort((a, b) => b.orgs.length - a.orgs.length);
 }
 
 export function getOrganismPage(id: string) {

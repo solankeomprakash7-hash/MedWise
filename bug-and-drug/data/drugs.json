@@ -57,6 +57,20 @@
     "india_notes": [],
     "brands": [],
     "brands_note": "Mostly supplied under generic names (\"crystalline penicillin\" or \"benzyl penicillin\").",
+    "combos": [
+      {
+        "kind": "synergy",
+        "with": "Gentamicin",
+        "drug": "gentamicin",
+        "note": "Viridans streptococcal and enterococcal endocarditis: the penicillin opens the cell wall so gentamicin can enter and kill. Gentamicin alone does not work."
+      },
+      {
+        "kind": "avoid",
+        "with": "Tetracyclines (doxycycline)",
+        "drug": "doxycycline",
+        "note": "Antagonism: a bacteriostatic drug slows growth, so a cell-wall drug kills less. Classic in pneumococcal meningitis; do not combine when fast killing matters."
+      }
+    ],
     "sources": [
       "harrison-22",
       "sanford",
@@ -251,6 +265,32 @@
     "brands": [
       "Roscillin"
     ],
+    "combos": [
+      {
+        "kind": "synergy",
+        "with": "Ceftriaxone",
+        "drug": "ceftriaxone",
+        "note": "E. faecalis endocarditis: the two β-lactams bind different PBPs. As effective as ampicillin plus gentamicin, with much less kidney injury."
+      },
+      {
+        "kind": "synergy",
+        "with": "Gentamicin",
+        "drug": "gentamicin",
+        "note": "Enterococcal endocarditis and severe Listeria infection: ampicillin lets gentamicin into the cell. Check for high-level gentamicin resistance first."
+      },
+      {
+        "kind": "partner",
+        "with": "Ceftriaxone or cefotaxime",
+        "drug": "ceftriaxone",
+        "note": "Meningitis in adults over 50, pregnancy or immunosuppression: ampicillin is added to cover Listeria, which cephalosporins miss."
+      },
+      {
+        "kind": "avoid",
+        "with": "Tetracyclines (doxycycline)",
+        "drug": "doxycycline",
+        "note": "Antagonism: a bacteriostatic drug slows growth, so a cell-wall drug kills less. Classic in pneumococcal meningitis; do not combine when fast killing matters."
+      }
+    ],
     "sources": [
       "harrison-22",
       "sanford",
@@ -326,6 +366,20 @@
       "Mox",
       "Novamox"
     ],
+    "combos": [
+      {
+        "kind": "partner",
+        "with": "Clarithromycin and a proton-pump inhibitor",
+        "drug": "clarithromycin",
+        "note": "H. pylori eradication: amoxicillin plus clarithromycin (or metronidazole) plus a PPI, as triple or bismuth-based quadruple therapy."
+      },
+      {
+        "kind": "partner",
+        "with": "Azithromycin or doxycycline",
+        "drug": "azithromycin",
+        "note": "Community-acquired pneumonia needing atypical cover: amoxicillin does not reach Mycoplasma, Chlamydia or Legionella."
+      }
+    ],
     "sources": [
       "harrison-22",
       "sanford",
@@ -388,6 +442,20 @@
     "india_notes": [],
     "brands": [
       "Klox"
+    ],
+    "combos": [
+      {
+        "kind": "partner",
+        "with": "Rifampicin and gentamicin",
+        "drug": "rifampicin",
+        "note": "Prosthetic valve endocarditis due to MSSA: rifampicin reaches bacteria in biofilm on the valve; start it once the blood is clear, never alone."
+      },
+      {
+        "kind": "avoid",
+        "with": "Gentamicin for native-valve S. aureus endocarditis",
+        "drug": "gentamicin",
+        "note": "No longer advised: adds kidney injury without improving survival."
+      }
     ],
     "sources": [
       "harrison-22",
@@ -463,6 +531,14 @@
       "Clavam",
       "Moxclav"
     ],
+    "combos": [
+      {
+        "kind": "partner",
+        "with": "Azithromycin or doxycycline",
+        "drug": "azithromycin",
+        "note": "Community-acquired pneumonia needing atypical cover."
+      }
+    ],
     "sources": [
       "harrison-22",
       "sanford",
@@ -521,6 +597,14 @@
     "india_notes": [],
     "brands": [
       "Sulbacin"
+    ],
+    "combos": [
+      {
+        "kind": "partner",
+        "with": "Colistin or polymyxin B, or a second active drug",
+        "drug": "polymyxin-b",
+        "note": "Carbapenem-resistant Acinetobacter: high-dose sulbactam is the backbone; a second active drug is usually added in severe infection."
+      }
     ],
     "sources": [
       "harrison-22",
@@ -593,6 +677,20 @@
     "brands": [
       "Tazact",
       "Zosyn"
+    ],
+    "combos": [
+      {
+        "kind": "synergy",
+        "with": "Amikacin or gentamicin",
+        "drug": "amikacin",
+        "note": "Septic shock with possible resistant Pseudomonas or other Gram-negatives: a single dose or short course of an aminoglycoside widens empirical cover until cultures return. Stop it once susceptibility is known."
+      },
+      {
+        "kind": "avoid",
+        "with": "Vancomycin",
+        "drug": "vancomycin",
+        "note": "More acute kidney injury than vancomycin with cefepime or meropenem. If both are needed, review vancomycin daily and stop it once MRSA is ruled out."
+      }
     ],
     "sources": [
       "harrison-22",
@@ -708,6 +806,14 @@
     "india_notes": [],
     "brands": [
       "Reflin"
+    ],
+    "combos": [
+      {
+        "kind": "synergy",
+        "with": "Daptomycin",
+        "drug": "daptomycin",
+        "note": "Persistent MSSA or MRSA bacteraemia (specialist): a β-lactam makes the bacterial surface more vulnerable to daptomycin and clears blood cultures faster."
+      }
     ],
     "sources": [
       "harrison-22",
@@ -881,6 +987,14 @@
       "Ceftum",
       "Supacef"
     ],
+    "combos": [
+      {
+        "kind": "partner",
+        "with": "Metronidazole",
+        "drug": "metronidazole",
+        "note": "Surgical prophylaxis and mild intra-abdominal infection: cefuroxime does not reliably cover anaerobes."
+      }
+    ],
     "sources": [
       "harrison-22",
       "sanford",
@@ -938,6 +1052,13 @@
     "india_notes": [],
     "brands": [],
     "brands_note": "Limited availability in India; check locally.",
+    "combos": [
+      {
+        "kind": "avoid",
+        "with": "Other β-lactams against Enterobacter, Citrobacter or Serratia",
+        "note": "Cefoxitin is a strong AmpC inducer; in the lab it can antagonise other β-lactams against AmpC-producing organisms. Do not pair them."
+      }
+    ],
     "sources": [
       "harrison-22",
       "sanford",
@@ -1224,6 +1345,44 @@
       "Monocef",
       "Oframax"
     ],
+    "combos": [
+      {
+        "kind": "synergy",
+        "with": "Ampicillin",
+        "drug": "ampicillin",
+        "note": "E. faecalis endocarditis: ceftriaxone does not treat Enterococcus alone, but with ampicillin it saturates the PBPs. Less kidney injury than ampicillin plus gentamicin."
+      },
+      {
+        "kind": "partner",
+        "with": "Azithromycin or doxycycline",
+        "drug": "azithromycin",
+        "note": "Admitted community-acquired pneumonia: covers the atypical organisms that ceftriaxone misses."
+      },
+      {
+        "kind": "partner",
+        "with": "Vancomycin",
+        "drug": "vancomycin",
+        "note": "Bacterial meningitis where penicillin-resistant pneumococcus is possible, until susceptibilities return."
+      },
+      {
+        "kind": "partner",
+        "with": "Ampicillin",
+        "drug": "ampicillin",
+        "note": "Meningitis over 50, in pregnancy or immunosuppression: ampicillin covers Listeria."
+      },
+      {
+        "kind": "partner",
+        "with": "Metronidazole",
+        "drug": "metronidazole",
+        "note": "Intra-abdominal infection and brain abscess: ceftriaxone does not cover anaerobes."
+      },
+      {
+        "kind": "partner",
+        "with": "Doxycycline",
+        "drug": "doxycycline",
+        "note": "Pelvic inflammatory disease (with metronidazole) and undifferentiated fever where scrub typhus or leptospirosis is possible."
+      }
+    ],
     "sources": [
       "harrison-22",
       "sanford",
@@ -1280,6 +1439,20 @@
     "brands": [
       "Omnatax",
       "Taxim"
+    ],
+    "combos": [
+      {
+        "kind": "partner",
+        "with": "Ampicillin",
+        "drug": "ampicillin",
+        "note": "Neonatal sepsis and meningitis: ampicillin covers Listeria and Enterococcus."
+      },
+      {
+        "kind": "partner",
+        "with": "Vancomycin",
+        "drug": "vancomycin",
+        "note": "Bacterial meningitis where penicillin-resistant pneumococcus is possible."
+      }
     ],
     "sources": [
       "harrison-22",
@@ -1343,6 +1516,14 @@
     "brands": [
       "Taxim-O",
       "Zifi"
+    ],
+    "combos": [
+      {
+        "kind": "partner",
+        "with": "Azithromycin",
+        "drug": "azithromycin",
+        "note": "Uncomplicated enteric fever where oral treatment is possible and local resistance allows."
+      }
     ],
     "sources": [
       "harrison-22",
@@ -1455,6 +1636,20 @@
     "india_notes": [],
     "brands": [
       "Fortum"
+    ],
+    "combos": [
+      {
+        "kind": "synergy",
+        "with": "Amikacin",
+        "drug": "amikacin",
+        "note": "Septic shock with possible resistant Pseudomonas or other Gram-negatives: a single dose or short course of an aminoglycoside widens empirical cover until cultures return. Stop it once susceptibility is known."
+      },
+      {
+        "kind": "partner",
+        "with": "Vancomycin",
+        "drug": "vancomycin",
+        "note": "Febrile neutropenia with suspected line, skin or MRSA infection: ceftazidime has weak Gram-positive activity."
+      }
     ],
     "sources": [
       "harrison-22",
@@ -1569,6 +1764,20 @@
     "india_notes": [],
     "brands": [],
     "brands_note": "Sold in India under several brand names; check locally.",
+    "combos": [
+      {
+        "kind": "synergy",
+        "with": "Amikacin",
+        "drug": "amikacin",
+        "note": "Septic shock with possible resistant Pseudomonas or other Gram-negatives: a single dose or short course of an aminoglycoside widens empirical cover until cultures return. Stop it once susceptibility is known."
+      },
+      {
+        "kind": "partner",
+        "with": "Metronidazole",
+        "drug": "metronidazole",
+        "note": "Hospital-onset intra-abdominal infection: cefepime does not cover anaerobes."
+      }
+    ],
     "sources": [
       "harrison-22",
       "sanford",
@@ -1620,6 +1829,14 @@
     "india_notes": [],
     "brands": [],
     "brands_note": "Limited availability in India; check locally.",
+    "combos": [
+      {
+        "kind": "synergy",
+        "with": "Daptomycin",
+        "drug": "daptomycin",
+        "note": "Persistent MRSA bacteraemia (specialist salvage): the combination clears bacteraemia faster than daptomycin alone."
+      }
+    ],
     "sources": [
       "harrison-22",
       "sanford",
@@ -1772,6 +1989,13 @@
     "india_notes": [],
     "brands": [],
     "brands_note": "Sold in India under several brand names; check locally.",
+    "combos": [
+      {
+        "kind": "avoid",
+        "with": "Other β-lactams against Pseudomonas or AmpC producers",
+        "note": "Imipenem strongly induces AmpC; in the lab it can antagonise piperacillin or ceftazidime. Do not pair carbapenems with other β-lactams for the same organism."
+      }
+    ],
     "sources": [
       "harrison-22",
       "sanford",
@@ -1837,6 +2061,20 @@
     ],
     "brands": [
       "Meronem"
+    ],
+    "combos": [
+      {
+        "kind": "partner",
+        "with": "Colistin or polymyxin B",
+        "drug": "polymyxin-b",
+        "note": "Carbapenem-resistant Gram-negatives where no newer agent is available: synergy in the lab, but trials show little clinical benefit. Prefer a newer β-lactam/β-lactamase inhibitor when susceptible."
+      },
+      {
+        "kind": "partner",
+        "with": "Vancomycin or linezolid",
+        "drug": "vancomycin",
+        "note": "Hospital sepsis where MRSA is possible: meropenem does not cover MRSA."
+      }
     ],
     "sources": [
       "harrison-22",
@@ -2041,6 +2279,20 @@
     "india_notes": [],
     "brands": [],
     "brands_note": "Sold in India under a few brand names; check locally.",
+    "combos": [
+      {
+        "kind": "synergy",
+        "with": "Ceftazidime-avibactam",
+        "drug": "ceftazidime-avibactam",
+        "note": "Metallo-β-lactamase (NDM) Enterobacterales: NDM cannot break aztreonam, and avibactam shields aztreonam from the ESBL and AmpC enzymes these bugs also carry. Give them together."
+      },
+      {
+        "kind": "partner",
+        "with": "Vancomycin or linezolid",
+        "drug": "vancomycin",
+        "note": "Aztreonam has no Gram-positive activity; add Gram-positive cover when needed."
+      }
+    ],
     "sources": [
       "harrison-22",
       "sanford",
@@ -2094,6 +2346,20 @@
     "brands": [
       "Zavicefta"
     ],
+    "combos": [
+      {
+        "kind": "synergy",
+        "with": "Aztreonam",
+        "drug": "aztreonam",
+        "note": "NDM and other metallo-β-lactamase producers: ceftazidime-avibactam alone fails, but adding aztreonam restores activity. The standard combination in India for NDM CRE."
+      },
+      {
+        "kind": "partner",
+        "with": "Metronidazole",
+        "drug": "metronidazole",
+        "note": "Complicated intra-abdominal infection: no anaerobic activity."
+      }
+    ],
     "sources": [
       "harrison-22",
       "sanford",
@@ -2144,6 +2410,14 @@
     "india_notes": [],
     "brands": [],
     "brands_note": "Limited availability in India; check locally.",
+    "combos": [
+      {
+        "kind": "partner",
+        "with": "Metronidazole",
+        "drug": "metronidazole",
+        "note": "Complicated intra-abdominal infection: limited anaerobic activity."
+      }
+    ],
     "sources": [
       "harrison-22",
       "sanford",
@@ -2287,6 +2561,14 @@
     ],
     "brands": [],
     "brands_note": "Not marketed in India at the time of writing; the ceftazidime-avibactam + aztreonam combination is used instead.",
+    "combos": [
+      {
+        "kind": "partner",
+        "with": "Metronidazole",
+        "drug": "metronidazole",
+        "note": "Complicated intra-abdominal infection: no anaerobic activity."
+      }
+    ],
     "sources": [
       "harrison-22",
       "sanford",
@@ -2334,6 +2616,14 @@
     ],
     "brands": [],
     "brands_note": "Not marketed in India at the time of writing.",
+    "combos": [
+      {
+        "kind": "partner",
+        "with": "Imipenem-cilastatin",
+        "drug": "imipenem-cilastatin",
+        "note": "Always given with imipenem-cilastatin, as licensed, for Acinetobacter pneumonia."
+      }
+    ],
     "sources": [
       "harrison-22",
       "sanford",
@@ -2454,6 +2744,25 @@
     "brands": [
       "Genticyn"
     ],
+    "combos": [
+      {
+        "kind": "synergy",
+        "with": "Ampicillin or benzylpenicillin",
+        "drug": "ampicillin",
+        "note": "Enterococcal and streptococcal endocarditis: the β-lactam damages the wall so gentamicin can enter. Gentamicin alone does not treat these bacteria."
+      },
+      {
+        "kind": "synergy",
+        "with": "Doxycycline",
+        "drug": "doxycycline",
+        "note": "Brucellosis: doxycycline for 6 weeks with gentamicin for the first 7 days lowers relapse."
+      },
+      {
+        "kind": "avoid",
+        "with": "Vancomycin, colistin, amphotericin B, loop diuretics, NSAIDs or IV contrast",
+        "note": "Added kidney and ear damage. If the pair is unavoidable, shorten the course and check creatinine and levels."
+      }
+    ],
     "sources": [
       "harrison-22",
       "sanford",
@@ -2518,6 +2827,19 @@
     "brands": [
       "Mikacin"
     ],
+    "combos": [
+      {
+        "kind": "synergy",
+        "with": "An antipseudomonal β-lactam",
+        "drug": "piperacillin-tazobactam",
+        "note": "Septic shock with possible resistant Pseudomonas or other Gram-negatives: a single dose or short course of an aminoglycoside widens empirical cover until cultures return. Stop it once susceptibility is known."
+      },
+      {
+        "kind": "avoid",
+        "with": "Vancomycin, colistin or other nephrotoxins",
+        "note": "Added kidney injury; avoid or shorten."
+      }
+    ],
     "sources": [
       "harrison-22",
       "sanford",
@@ -2577,6 +2899,19 @@
     "india_notes": [],
     "brands": [],
     "brands_note": "IV tobramycin is not widely available in India; eye drops are common.",
+    "combos": [
+      {
+        "kind": "synergy",
+        "with": "An antipseudomonal β-lactam",
+        "drug": "ceftazidime",
+        "note": "Pseudomonas infection in cystic fibrosis and severe sepsis: combination used for short courses."
+      },
+      {
+        "kind": "avoid",
+        "with": "Vancomycin, colistin or other nephrotoxins",
+        "note": "Added kidney injury."
+      }
+    ],
     "sources": [
       "harrison-22",
       "sanford",
@@ -2636,6 +2971,20 @@
     "india_notes": [],
     "brands": [
       "Ambistryn-S"
+    ],
+    "combos": [
+      {
+        "kind": "synergy",
+        "with": "Doxycycline",
+        "drug": "doxycycline",
+        "note": "Brucellosis: doxycycline for 6 weeks with streptomycin for the first 2–3 weeks."
+      },
+      {
+        "kind": "synergy",
+        "with": "Benzylpenicillin or ampicillin",
+        "drug": "ampicillin",
+        "note": "Enterococcal endocarditis when the strain has high-level gentamicin resistance but not streptomycin resistance."
+      }
     ],
     "sources": [
       "harrison-22",
@@ -2744,6 +3093,13 @@
     ],
     "brands": [],
     "brands_note": "Not marketed in India.",
+    "combos": [
+      {
+        "kind": "avoid",
+        "with": "Other nephrotoxic drugs",
+        "note": "Added kidney injury."
+      }
+    ],
     "sources": [
       "harrison-22",
       "sanford",
@@ -2832,6 +3188,20 @@
       "Cifran",
       "Ciplox"
     ],
+    "combos": [
+      {
+        "kind": "partner",
+        "with": "Metronidazole",
+        "drug": "metronidazole",
+        "note": "Mild intra-abdominal infection in β-lactam allergy: covers the anaerobes ciprofloxacin misses."
+      },
+      {
+        "kind": "partner",
+        "with": "Clindamycin",
+        "drug": "clindamycin",
+        "note": "Diabetic foot or bone infection in β-lactam allergy: adds streptococcal and anaerobic cover."
+      }
+    ],
     "sources": [
       "harrison-22",
       "sanford",
@@ -2908,6 +3278,13 @@
       "Levoflox",
       "Tavanic"
     ],
+    "combos": [
+      {
+        "kind": "partner",
+        "with": "Other second-line TB drugs",
+        "note": "Drug-resistant TB: always part of a multidrug regimen, never alone."
+      }
+    ],
     "sources": [
       "harrison-22",
       "sanford",
@@ -2978,6 +3355,13 @@
     ],
     "brands": [],
     "brands_note": "Sold in India under several brand names (and as eye drops); check locally.",
+    "combos": [
+      {
+        "kind": "partner",
+        "with": "Other second-line TB drugs",
+        "note": "Drug-resistant TB: always part of a multidrug regimen, never alone."
+      }
+    ],
     "sources": [
       "harrison-22",
       "sanford",
@@ -3413,6 +3797,14 @@
       "Althrocin",
       "Erythrocin"
     ],
+    "combos": [
+      {
+        "kind": "avoid",
+        "with": "Clindamycin or chloramphenicol",
+        "drug": "clindamycin",
+        "note": "All three bind the same part of the ribosome (50S) and compete; together they can antagonise each other."
+      }
+    ],
     "sources": [
       "harrison-22",
       "sanford",
@@ -3497,6 +3889,20 @@
       "Azee",
       "Azithral"
     ],
+    "combos": [
+      {
+        "kind": "partner",
+        "with": "Ceftriaxone or a β-lactam",
+        "drug": "ceftriaxone",
+        "note": "Admitted community-acquired pneumonia: azithromycin covers the atypical organisms and may dampen inflammation."
+      },
+      {
+        "kind": "avoid",
+        "with": "Clindamycin or chloramphenicol",
+        "drug": "clindamycin",
+        "note": "Same ribosomal site (50S): they compete."
+      }
+    ],
     "sources": [
       "harrison-22",
       "sanford",
@@ -3559,6 +3965,26 @@
     "india_notes": [],
     "brands": [
       "Claribid"
+    ],
+    "combos": [
+      {
+        "kind": "partner",
+        "with": "Amoxicillin and a proton-pump inhibitor",
+        "drug": "amoxicillin",
+        "note": "H. pylori triple therapy, only where clarithromycin resistance is low."
+      },
+      {
+        "kind": "partner",
+        "with": "Ethambutol and rifampicin or rifabutin",
+        "drug": "rifampicin",
+        "note": "Mycobacterium avium complex: macrolide-based combination for months."
+      },
+      {
+        "kind": "avoid",
+        "with": "Clindamycin or chloramphenicol",
+        "drug": "clindamycin",
+        "note": "Same ribosomal site (50S): they compete."
+      }
     ],
     "sources": [
       "harrison-22",
@@ -3678,6 +4104,25 @@
     "brands": [
       "Dalacin C"
     ],
+    "combos": [
+      {
+        "kind": "synergy",
+        "with": "Benzylpenicillin or another β-lactam",
+        "drug": "benzylpenicillin",
+        "note": "Necrotising fasciitis and toxic shock (group A Strep, S. aureus): clindamycin switches off toxin production and still works when bacteria are not dividing (the Eagle effect), while the β-lactam kills."
+      },
+      {
+        "kind": "partner",
+        "with": "Primaquine",
+        "note": "Pneumocystis pneumonia in people who cannot take co-trimoxazole."
+      },
+      {
+        "kind": "avoid",
+        "with": "Erythromycin or other macrolides",
+        "drug": "erythromycin",
+        "note": "Same ribosomal site (50S): they compete."
+      }
+    ],
     "sources": [
       "harrison-22",
       "sanford",
@@ -3772,6 +4217,26 @@
     ],
     "brands": [
       "Doxy-1"
+    ],
+    "combos": [
+      {
+        "kind": "synergy",
+        "with": "Rifampicin, streptomycin or gentamicin",
+        "drug": "rifampicin",
+        "note": "Brucellosis: doxycycline is always combined; single-drug therapy relapses."
+      },
+      {
+        "kind": "partner",
+        "with": "Ceftriaxone or a β-lactam",
+        "drug": "ceftriaxone",
+        "note": "Community-acquired pneumonia (atypical cover) and acute febrile illness where scrub typhus or leptospirosis is possible."
+      },
+      {
+        "kind": "avoid",
+        "with": "Penicillins or cephalosporins in meningitis",
+        "drug": "benzylpenicillin",
+        "note": "Antagonism: slowing bacterial growth reduces the killing by a cell-wall drug."
+      }
     ],
     "sources": [
       "harrison-22",
@@ -3941,6 +4406,14 @@
     "india_notes": [],
     "brands": [
       "Tygacil"
+    ],
+    "combos": [
+      {
+        "kind": "partner",
+        "with": "Colistin or a carbapenem",
+        "drug": "colistin",
+        "note": "Carbapenem-resistant infections outside the bloodstream when no better option exists. Blood levels are low, so never use it alone for bacteraemia."
+      }
     ],
     "sources": [
       "harrison-22",
@@ -4114,6 +4587,38 @@
     "india_notes": [],
     "brands": [],
     "brands_note": "Sold in India mostly as generics and under several brand names; check locally.",
+    "combos": [
+      {
+        "kind": "synergy",
+        "with": "Gentamicin",
+        "drug": "gentamicin",
+        "note": "Enterococcal endocarditis in serious penicillin allergy."
+      },
+      {
+        "kind": "partner",
+        "with": "Rifampicin and gentamicin",
+        "drug": "rifampicin",
+        "note": "Prosthetic valve or device infection due to MRSA or CoNS: rifampicin reaches bacteria in biofilm. Start rifampicin once blood cultures are clear."
+      },
+      {
+        "kind": "partner",
+        "with": "Ceftriaxone",
+        "drug": "ceftriaxone",
+        "note": "Bacterial meningitis until penicillin-resistant pneumococcus is ruled out."
+      },
+      {
+        "kind": "avoid",
+        "with": "Piperacillin-tazobactam",
+        "drug": "piperacillin-tazobactam",
+        "note": "More acute kidney injury than with cefepime or meropenem."
+      },
+      {
+        "kind": "avoid",
+        "with": "Gentamicin for S. aureus",
+        "drug": "gentamicin",
+        "note": "No benefit for S. aureus bacteraemia, and added kidney injury."
+      }
+    ],
     "sources": [
       "harrison-22",
       "sanford",
@@ -4173,6 +4678,14 @@
     ],
     "brands": [
       "Targocid"
+    ],
+    "combos": [
+      {
+        "kind": "partner",
+        "with": "Rifampicin",
+        "drug": "rifampicin",
+        "note": "Bone, joint and device infections with Gram-positive cocci: rifampicin added for biofilm."
+      }
     ],
     "sources": [
       "harrison-22",
@@ -4394,6 +4907,25 @@
       "Linospan",
       "Lizolid"
     ],
+    "combos": [
+      {
+        "kind": "synergy",
+        "with": "β-lactam",
+        "drug": "benzylpenicillin",
+        "note": "Toxin-mediated Gram-positive infection (necrotising fasciitis, toxic shock): like clindamycin, linezolid switches off toxin production."
+      },
+      {
+        "kind": "partner",
+        "with": "Bedaquiline and pretomanid (BPaL/BPaLM)",
+        "note": "Drug-resistant TB: always part of a multidrug regimen."
+      },
+      {
+        "kind": "avoid",
+        "with": "Rifampicin",
+        "drug": "rifampicin",
+        "note": "Rifampicin lowers linezolid levels by about a third."
+      }
+    ],
     "sources": [
       "harrison-22",
       "sanford",
@@ -4509,6 +5041,20 @@
     "brands": [
       "Xylistin"
     ],
+    "combos": [
+      {
+        "kind": "partner",
+        "with": "Meropenem, tigecycline or a second active drug",
+        "drug": "meropenem",
+        "note": "Carbapenem-resistant infections: usually combined in severe infection, though the benefit is not proven. Prefer a newer agent when susceptible."
+      },
+      {
+        "kind": "avoid",
+        "with": "Aminoglycosides, vancomycin or other nephrotoxins",
+        "drug": "amikacin",
+        "note": "Colistin is already highly nephrotoxic."
+      }
+    ],
     "sources": [
       "harrison-22",
       "sanford",
@@ -4567,6 +5113,20 @@
     "india_notes": [],
     "brands": [],
     "brands_note": "Sold in India mostly as generics and under a few brand names; check locally.",
+    "combos": [
+      {
+        "kind": "partner",
+        "with": "Meropenem or a second active drug",
+        "drug": "meropenem",
+        "note": "Carbapenem-resistant infections: usually combined, though the benefit is not proven."
+      },
+      {
+        "kind": "avoid",
+        "with": "Aminoglycosides, vancomycin or other nephrotoxins",
+        "drug": "amikacin",
+        "note": "Added kidney injury."
+      }
+    ],
     "sources": [
       "harrison-22",
       "sanford",
@@ -4653,6 +5213,26 @@
       "Flagyl",
       "Metrogyl"
     ],
+    "combos": [
+      {
+        "kind": "partner",
+        "with": "Ceftriaxone, cefuroxime or ciprofloxacin",
+        "drug": "ceftriaxone",
+        "note": "Intra-abdominal infection, brain abscess, aspiration with abscess: covers the anaerobes these drugs miss."
+      },
+      {
+        "kind": "partner",
+        "with": "Amoxicillin and a proton-pump inhibitor",
+        "drug": "amoxicillin",
+        "note": "H. pylori eradication where clarithromycin resistance is high."
+      },
+      {
+        "kind": "avoid",
+        "with": "Piperacillin-tazobactam, carbapenems or amoxicillin-clavulanate",
+        "drug": "piperacillin-tazobactam",
+        "note": "Redundant: these already cover anaerobes. Adding metronidazole adds side effects, not cover (except for C. difficile or amoebiasis)."
+      }
+    ],
     "sources": [
       "harrison-22",
       "sanford",
@@ -4719,6 +5299,14 @@
       "Dazolic"
     ],
     "brands_note": "Widely sold in India, often in fixed-dose combinations with quinolones that NCDC-ICMR advises against.",
+    "combos": [
+      {
+        "kind": "avoid",
+        "with": "Fixed-dose combinations with quinolones",
+        "drug": "ofloxacin",
+        "note": "NCDC-ICMR advises against these combinations: doses do not match and they drive resistance."
+      }
+    ],
     "sources": [
       "harrison-22",
       "sanford",
@@ -4974,6 +5562,13 @@
     ],
     "brands": [],
     "brands_note": "Not marketed in India.",
+    "combos": [
+      {
+        "kind": "synergy",
+        "with": "Its own two parts",
+        "note": "Each streptogramin alone is bacteriostatic; together they bind two sites on the ribosome and kill many Gram-positives."
+      }
+    ],
     "sources": [
       "harrison-22",
       "sanford",
@@ -5040,6 +5635,14 @@
     "brands": [
       "Martifur",
       "Niftran"
+    ],
+    "combos": [
+      {
+        "kind": "avoid",
+        "with": "Nalidixic acid or other quinolones",
+        "drug": "nalidixic-acid",
+        "note": "Antagonism has been shown in the lab; no reason to combine them for cystitis."
+      }
     ],
     "sources": [
       "harrison-22",
@@ -5144,6 +5747,14 @@
     "india_notes": [],
     "brands": [],
     "brands_note": "Limited availability in India; check locally.",
+    "combos": [
+      {
+        "kind": "synergy",
+        "with": "A β-lactam, daptomycin or meropenem",
+        "drug": "meropenem",
+        "note": "Always given with another active drug: resistance appears quickly when used alone. Synergy with β-lactams has been shown against staphylococci and some resistant Gram-negatives."
+      }
+    ],
     "sources": [
       "harrison-22",
       "sanford",
@@ -5232,6 +5843,18 @@
       "Bactrim",
       "Septran"
     ],
+    "combos": [
+      {
+        "kind": "synergy",
+        "with": "Its own two parts",
+        "note": "Sulfamethoxazole and trimethoprim block two steps in the same folate pathway, so the pair kills better than either alone."
+      },
+      {
+        "kind": "partner",
+        "with": "Imipenem or ceftriaxone, plus amikacin (specialist)",
+        "note": "Severe or brain nocardiosis: co-trimoxazole is the backbone, combined in serious disease."
+      }
+    ],
     "sources": [
       "harrison-22",
       "sanford",
@@ -5285,6 +5908,14 @@
     "india_notes": [],
     "brands": [],
     "brands_note": "Plain trimethoprim is not widely sold in India; co-trimoxazole is used instead.",
+    "combos": [
+      {
+        "kind": "synergy",
+        "with": "Sulfamethoxazole",
+        "drug": "co-trimoxazole",
+        "note": "Blocks a second step in the folate pathway: the basis of co-trimoxazole."
+      }
+    ],
     "sources": [
       "harrison-22",
       "sanford",
@@ -5346,6 +5977,20 @@
     ],
     "brands": [
       "Paraxin"
+    ],
+    "combos": [
+      {
+        "kind": "avoid",
+        "with": "Penicillins and cephalosporins",
+        "drug": "benzylpenicillin",
+        "note": "A bacteriostatic drug can blunt the killing by cell-wall drugs."
+      },
+      {
+        "kind": "avoid",
+        "with": "Macrolides or clindamycin",
+        "drug": "clindamycin",
+        "note": "Same ribosomal site (50S): they compete."
+      }
     ],
     "sources": [
       "harrison-22",
@@ -5420,6 +6065,36 @@
     "brands": [
       "R-Cin",
       "Rimactane"
+    ],
+    "combos": [
+      {
+        "kind": "partner",
+        "with": "Never alone",
+        "note": "Resistance develops within days if rifampicin is used alone. Always combine it with another active drug."
+      },
+      {
+        "kind": "synergy",
+        "with": "Vancomycin, cloxacillin or daptomycin",
+        "drug": "vancomycin",
+        "note": "Staphylococcal infection on prosthetic valves, joints or devices: rifampicin reaches bacteria in biofilm. Start once blood cultures are clear."
+      },
+      {
+        "kind": "synergy",
+        "with": "Doxycycline",
+        "drug": "doxycycline",
+        "note": "Brucellosis: doxycycline plus rifampicin for 6 weeks."
+      },
+      {
+        "kind": "partner",
+        "with": "Isoniazid, pyrazinamide and ethambutol",
+        "note": "Tuberculosis: the backbone of first-line treatment."
+      },
+      {
+        "kind": "avoid",
+        "with": "Linezolid",
+        "drug": "linezolid",
+        "note": "Lowers linezolid levels."
+      }
     ],
     "sources": [
       "harrison-22",
@@ -5587,6 +6262,14 @@
       "Fucidin"
     ],
     "brands_note": "In India mostly as topical cream; oral and IV forms are limited.",
+    "combos": [
+      {
+        "kind": "partner",
+        "with": "Rifampicin or another antistaphylococcal drug",
+        "drug": "rifampicin",
+        "note": "Resistance appears quickly when fusidic acid is used alone for systemic infection."
+      }
+    ],
     "sources": [
       "harrison-22",
       "sanford",
@@ -5646,6 +6329,20 @@
     "india_notes": [],
     "brands": [],
     "brands_note": "Limited availability in India; check locally.",
+    "combos": [
+      {
+        "kind": "synergy",
+        "with": "Ceftaroline, cefazolin or cloxacillin",
+        "drug": "ceftaroline",
+        "note": "Persistent or high-grade MRSA bacteraemia (specialist): the β-lactam makes daptomycin work better and prevents resistance."
+      },
+      {
+        "kind": "synergy",
+        "with": "Fosfomycin",
+        "drug": "fosfomycin-iv",
+        "note": "MRSA bacteraemia and endocarditis: faster clearing in trials (specialist use)."
+      }
+    ],
     "sources": [
       "harrison-22",
       "sanford",

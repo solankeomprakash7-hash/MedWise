@@ -8,12 +8,15 @@ for n in range(1, 5):
     for k in ns['D']:
         assert k not in D, f'duplicate {k}'
     D.update(ns['D'])
+cns = {}
+exec((root / 'scripts/seed/drug-combos.py').read_text(), cns)
+COMBOS = cns['C']
 path = root / 'data/drugs.json'
 drugs = json.loads(path.read_text())
 ids = [d['id'] for d in drugs]
 missing = [i for i in ids if i not in D]; extra = [k for k in D if k not in ids]
 assert not missing and not extra, (missing, extra)
-ORDER = ['id','name','aka','class','aware','aware_note','routes','mechanism','summary','doses','dose_source','renal_adjustment','hepatic_adjustment','pregnancy','administration','toxicities','monitoring','interactions','quirks','india_notes','brands','brands_note','sources','reviewed']
+ORDER = ['id','name','aka','class','aware','aware_note','routes','mechanism','summary','doses','dose_source','renal_adjustment','hepatic_adjustment','pregnancy','administration','toxicities','monitoring','interactions','quirks','india_notes','brands','brands_note','combos','sources','reviewed']
 out = []
 for d in drugs:
     x = D[d['id']]
@@ -27,6 +30,8 @@ for d in drugs:
     d['interactions'] = x.get('i', [])
     d['brands'] = sorted(x.get('b', []), key=str.lower)
     if x.get('bn'): d['brands_note'] = x['bn']
+    d['combos'] = [{'kind': k, 'with': w, **({'drug': i} if i else {}), 'note': n} for k, w, i, n in COMBOS.get(d['id'], [])]
+    if not d['combos']: d.pop('combos')
     if 'product-label' not in d['sources']: d['sources'].append('product-label')
     out.append({k: d[k] for k in ORDER if k in d} | {k: v for k, v in d.items() if k not in ORDER})
 path.write_text(json.dumps(out, indent=2, ensure_ascii=False) + '\n')

@@ -64,6 +64,13 @@ export const DrugSchema = z.object({
   brands: z.array(z.string()).default([]),
   /** e.g. "Not marketed in India at the time of writing" */
   brands_note: z.string().optional(),
+  /** Pairings: synergy (kills better together), partner (covers each other's gaps), avoid (antagonism or added harm) */
+  combos: z.array(z.object({
+    kind: z.enum(['synergy', 'partner', 'avoid']),
+    with: z.string(),
+    drug: id.optional(),
+    note: z.string(),
+  })).default([]),
   sources: z.array(id).min(1),
   reviewed: z.boolean(),
 });

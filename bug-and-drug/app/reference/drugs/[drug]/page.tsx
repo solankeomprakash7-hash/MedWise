@@ -20,6 +20,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return p ? { title: `${p.drug.name}: dose, side effects, interactions and spectrum`, description: p.drug.summary } : {};
 }
 
+const COMBO = {
+  synergy: { label: 'Synergy', box: 'border-green bg-green-wash', pill: 'bg-green' },
+  partner: { label: 'Used together', box: 'border-marker bg-marker-wash', pill: 'bg-marker-deep' },
+  avoid: { label: 'Avoid', box: 'border-red bg-red-wash', pill: 'bg-red' },
+} as const;
+
 const VERDICT: Record<string, string> = { redundant: 'Redundant', complementary: 'Complementary', synergy: 'Synergy', depends: 'It depends' };
 
 export default async function DrugPage({ params }: Props) {
@@ -55,7 +61,7 @@ export default async function DrugPage({ params }: Props) {
             </Link>
           </div>
           <nav aria-label="On this page" className="mt-6 flex flex-wrap gap-1.5">
-            {[['dose', 'Doses'], ...(drug.administration.length ? [['give', 'How to give']] : []), ['side-effects', 'Side effects'], ...(drug.monitoring.length ? [['watch', 'Look out for']] : []), ['interactions', 'Interactions'], ...(drug.pregnancy ? [['pregnancy', 'Pregnancy']] : []), ...(drug.brands.length || drug.brands_note ? [['brands', 'Brands']] : []), ['spectrum', 'Coverage']].map(([id, label]) => (
+            {[['dose', 'Doses'], ...(drug.administration.length ? [['give', 'How to give']] : []), ['side-effects', 'Side effects'], ...(drug.monitoring.length ? [['watch', 'Look out for']] : []), ['interactions', 'Interactions'], ...(drug.combos.length ? [['combos', 'Synergy']] : []), ...(drug.pregnancy ? [['pregnancy', 'Pregnancy']] : []), ...(drug.brands.length || drug.brands_note ? [['brands', 'Brands']] : []), ['intrinsic', 'Intrinsic resistance'], ['spectrum', 'Coverage']].map(([id, label]) => (
               <a key={id} href={`#${id}`} className="label inline-flex min-h-9 items-center rounded-full border border-rule-strong px-3 !text-[0.75rem] text-ink-soft hover:border-red hover:text-red">{label}</a>
             ))}
           </nav>
@@ -67,28 +73,29 @@ export default async function DrugPage({ params }: Props) {
           <div className="min-w-0">
             <Section title="Doses by condition" id="dose">
               {drug.doses.length ? (
-                <table className="w-full border-collapse text-left">
-                  <tbody>
-                    {drug.doses.map((d) => (
-                      <tr key={d.setting} className="border-b border-rule align-top">
-                        <th scope="row" className="w-[38%] py-3 pr-4 text-[1rem] font-normal leading-snug text-ink-soft">{d.setting}</th>
-                        <td className="py-3 text-[1.0625rem] leading-snug">{d.dose}</td>
-                      </tr>
-                    ))}
-                    {drug.renal_adjustment && (
-                      <tr className="border-b border-rule align-top">
-                        <th scope="row" className="py-3 pr-4 text-[1rem] font-normal leading-snug text-ink-soft">Kidney impairment</th>
-                        <td className="py-3 text-[1.0625rem] leading-snug">{drug.renal_adjustment}</td>
-                      </tr>
-                    )}
-                    {drug.hepatic_adjustment && (
-                      <tr className="border-b border-rule align-top">
-                        <th scope="row" className="py-3 pr-4 text-[1rem] font-normal leading-snug text-ink-soft">Liver impairment</th>
-                        <td className="py-3 text-[1.0625rem] leading-snug">{drug.hepatic_adjustment}</td>
-                      </tr>
-                    )}
-                  </tbody>
-                </table>
+                <>
+                  <ul className="grid gap-2.5 sm:grid-cols-2">
+                    {drug.doses.map((d, i) => {
+                      const lead = i === 0 && /^(usual|adult|oral, usual|standard)/i.test(d.setting);
+                      return (
+                        <li key={d.setting} className={`rounded-[10px] border-l-4 px-4 py-3.5 ${lead ? 'border-agar bg-ink text-cream sm:col-span-2' : 'border-marker bg-marker-wash'}`}>
+                          <p className={`label !text-[0.75rem] ${lead ? 'text-agar' : 'text-marker-deep'}`}>{d.setting}</p>
+                          <p className={`mt-1 font-semibold leading-snug ${lead ? 'text-[1.25rem]' : 'text-[1.0625rem] text-ink'}`}>{d.dose}</p>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                  {(drug.renal_adjustment || drug.hepatic_adjustment) && (
+                    <ul className="mt-2.5 grid gap-2.5 sm:grid-cols-2">
+                      {([['Kidney impairment', drug.renal_adjustment], ['Liver impairment', drug.hepatic_adjustment]] as const).filter(([, v]) => v).map(([k, v]) => (
+                        <li key={k} className="rounded-[10px] border-l-4 border-gold bg-gold-wash px-4 py-3.5">
+                          <p className="label !text-[0.75rem] text-gold-ink">{k}</p>
+                          <p className="mt-1 text-[1rem] leading-snug text-ink">{v}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </>
               ) : <p className="text-muted">Dose to be added.</p>}
               <p className="mt-3 text-[0.9375rem] leading-snug text-muted">
                 Usual adult doses with normal kidney function, for learning. Check your formulary, the patient’s weight and kidney function, and drug levels where relevant.
@@ -100,6 +107,25 @@ export default async function DrugPage({ params }: Props) {
             <Section title="Side effects" id="side-effects"><Bullets items={drug.toxicities} /></Section>
             {drug.monitoring.length > 0 && <Section title="Look out for" id="watch"><Bullets items={drug.monitoring} /></Section>}
             <Section title="Major interactions" id="interactions"><Bullets items={drug.interactions} empty="No major interactions of note." /></Section>
+            {drug.combos.length > 0 && (
+              <Section title="Combinations: synergy and what to avoid" id="combos">
+                <ul className="grid gap-2.5 sm:grid-cols-2">
+                  {drug.combos.map((c) => {
+                    const k = COMBO[c.kind];
+                    return (
+                      <li key={c.with + c.kind} className={`flex flex-col rounded-[10px] border-l-4 px-4 py-3.5 ${k.box}`}>
+                        <span className={`label inline-flex w-fit items-center rounded-full px-2 py-0.5 !text-[0.6875rem] text-cream ${k.pill}`}>{k.label}</span>
+                        <p className="mt-2 font-display text-[1.125rem] font-semibold leading-tight">
+                          {c.kind === 'avoid' ? '✕ ' : '+ '}
+                          {c.drug && c.drug !== drug.id ? <Link href={`/reference/drugs/${c.drug}`} className="underline decoration-1 underline-offset-2 hover:text-red">{c.with}</Link> : c.with}
+                        </p>
+                        <p className="mt-1.5 text-[1rem] leading-snug text-ink-soft">{c.note}</p>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </Section>
+            )}
             {drug.pregnancy && (
               <Section title="Pregnancy and breastfeeding" id="pregnancy">
                 <p className="max-w-2xl text-[1.0625rem] leading-snug">{drug.pregnancy}</p>
@@ -124,6 +150,28 @@ export default async function DrugPage({ params }: Props) {
                 <div className="mt-2 space-y-2 text-[1.0625rem] leading-snug">{drug.india_notes.map((n) => <p key={n}>{n}</p>)}</div>
               </aside>
             )}
+
+            <Section title="Intrinsic resistance: never covers" id="intrinsic">
+              {p.intrinsic.length > 0 ? (
+                <>
+                  <p className="mb-3 max-w-2xl text-[1rem] leading-snug text-ink-soft">These organisms are resistant to {drug.name} by nature, not because of resistance they picked up. No susceptibility report will change that.</p>
+                  <ul className="space-y-2.5">
+                    {p.intrinsic.map((g) => (
+                      <li key={g.why} className="rounded-[10px] border-l-4 border-red bg-red-wash px-4 py-3.5">
+                        <ul className="flex flex-wrap gap-1.5">
+                          {g.orgs.map((o) => (
+                            <li key={o.id}><Link href={`/reference/organisms/${o.id}`} className="inline-flex min-h-8 items-center rounded-full bg-cream-raised px-2.5 text-[0.9375rem] font-semibold text-red-deep hover:underline">{o.short}</Link></li>
+                          ))}
+                        </ul>
+                        <p className="mt-2 text-[1rem] leading-snug text-ink">{g.why}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : (
+                <p className="max-w-2xl rounded-[10px] border-l-4 border-rule-strong bg-paper/60 px-4 py-3.5 text-[1rem] leading-snug text-ink-soft">No organism in the matrix is intrinsically resistant to {drug.name}. Where it fails, the cause is acquired resistance, which varies by hospital: see Coverage below and your local antibiogram.</p>
+              )}
+            </Section>
 
             <Section title="Coverage" id="spectrum">
               <p className="text-[1.0625rem] text-ink-soft">
