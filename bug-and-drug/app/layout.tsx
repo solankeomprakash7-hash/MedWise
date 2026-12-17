@@ -31,7 +31,11 @@ export const viewport: Viewport = { themeColor: '#121315', width: 'device-width'
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN">
+    <html lang="en-IN" suppressHydrationWarning>
+      <head>
+        {/* Lets the drug-page hero start hidden so GSAP can animate it in without a flash. Removed after 4 s as a safety net. */}
+        <script dangerouslySetInnerHTML={{ __html: "if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var d=document.documentElement;d.classList.add('gs');setTimeout(function(){d.classList.remove('gs')},4000)}" }} />
+      </head>
       <body className="min-h-dvh">
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:bg-ink focus:px-3 focus:py-2 focus:text-cream">
           Skip to content

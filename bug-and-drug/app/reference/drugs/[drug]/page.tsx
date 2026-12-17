@@ -5,10 +5,11 @@ import { ArrowRight, GitCompareArrows } from 'lucide-react';
 import { MechanismDiagram } from '@/components/MechanismDiagram';
 import { Legend, RatingSwatch } from '@/components/Legend';
 import { AwareBadge, Bullets, DraftBadge, RatingChip, Section, SourceList } from '@/components/reference';
-import { Container, Kicker, Ruler } from '@/components/ui';
+import { Container, Ruler } from '@/components/ui';
 import { loadDrugs } from '@/lib/content';
 import { LEGEND_ORDER, RATING_META } from '@/lib/ratings';
 import { getDrugPage } from '@/lib/reference';
+import { DoseText, DrugMotion } from '@/components/DrugMotion';
 
 type Props = { params: Promise<{ drug: string }> };
 
@@ -35,24 +36,24 @@ export default async function DrugPage({ params }: Props) {
   const pct = Math.round((p.breadthRank / (loadDrugs().length - 1)) * 100);
 
   return (
-    <>
+    <DrugMotion>
       <section className="border-b border-rule bg-paper/50">
         <Container className="py-8 sm:py-12">
           <nav aria-label="Breadcrumb" className="label !text-[0.75rem] text-muted">
             <Link href="/reference" className="hover:text-ink">Reference</Link> /{' '}
             <Link href="/reference/drugs" className="hover:text-ink">Drugs</Link> / <span className="text-ink-soft">{p.className}</span>
           </nav>
-          <Kicker className="mt-5">{p.className}</Kicker>
-          <h1 className="mt-2 text-4xl sm:text-6xl">{drug.name}</h1>
+          <p data-gs="kicker" className="label mt-5 text-red">{p.className}</p>
+          <h1 data-gs="title" className="mt-2 text-4xl sm:text-6xl">{drug.name}</h1>
           {drug.aka && <p className="mt-2 font-display text-lg italic text-ink-soft">Also: {drug.aka}</p>}
-          <div className="mt-4 flex flex-wrap items-center gap-2">
+          <div data-gs="badges" className="mt-4 flex flex-wrap items-center gap-2">
             <AwareBadge group={drug.aware} note={drug.aware_note} />
             {drug.routes.map((r) => <span key={r} className="label inline-flex h-6 items-center border border-ink px-2 !text-[0.75rem]">{r}</span>)}
             <DraftBadge reviewed={drug.reviewed} />
           </div>
-          <p className="mt-5 max-w-2xl text-xl leading-snug">{drug.summary}</p>
+          <p data-gs="lead" className="mt-5 max-w-2xl text-xl leading-snug">{drug.summary}</p>
           {drug.aware_note && <p className="label mt-3 !text-[0.75rem] text-muted">* {drug.aware_note}</p>}
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div data-gs="actions" className="mt-6 flex flex-wrap gap-3">
             <Link href={`/reference?drug=${drug.id}`} className="label inline-flex min-h-11 items-center gap-2 bg-ink px-4 !text-[0.75rem] text-cream hover:bg-red">
               Show in the matrix <ArrowRight className="size-4" aria-hidden />
             </Link>
@@ -60,7 +61,7 @@ export default async function DrugPage({ params }: Props) {
               <GitCompareArrows className="size-4" aria-hidden /> Compare with another drug
             </Link>
           </div>
-          <nav aria-label="On this page" className="mt-6 flex flex-wrap gap-1.5">
+          <nav data-gs="jump" aria-label="On this page" className="mt-6 flex flex-wrap gap-1.5">
             {[['dose', 'Doses'], ...(drug.administration.length ? [['give', 'How to give']] : []), ['side-effects', 'Side effects'], ...(drug.monitoring.length ? [['watch', 'Look out for']] : []), ['interactions', 'Interactions'], ...(drug.combos.length ? [['combos', 'Synergy']] : []), ...(drug.pregnancy ? [['pregnancy', 'Pregnancy']] : []), ...(drug.brands.length || drug.brands_note ? [['brands', 'Brands']] : []), ['intrinsic', 'Intrinsic resistance'], ['spectrum', 'Coverage']].map(([id, label]) => (
               <a key={id} href={`#${id}`} className="label inline-flex min-h-9 items-center rounded-full border border-rule-strong px-3 !text-[0.75rem] text-ink-soft hover:border-red hover:text-red">{label}</a>
             ))}
@@ -74,21 +75,21 @@ export default async function DrugPage({ params }: Props) {
             <Section title="Doses by condition" id="dose">
               {drug.doses.length ? (
                 <>
-                  <ul className="grid gap-2.5 sm:grid-cols-2">
+                  <ul data-gs="doses" className="grid gap-2.5 sm:grid-cols-2">
                     {drug.doses.map((d, i) => {
                       const lead = i === 0 && /^(usual|adult|oral, usual|standard)/i.test(d.setting);
                       return (
-                        <li key={d.setting} className={`rounded-[10px] border-l-4 px-4 py-3.5 ${lead ? 'border-agar bg-ink text-cream sm:col-span-2' : 'border-marker bg-marker-wash'}`}>
+                        <li key={d.setting} data-gs-item className={`card-hover rounded-[10px] border-l-4 px-4 py-3.5 ${lead ? 'border-agar bg-ink text-cream sm:col-span-2' : 'border-marker bg-marker-wash'}`}>
                           <p className={`label !text-[0.75rem] ${lead ? 'text-agar' : 'text-marker-deep'}`}>{d.setting}</p>
-                          <p className={`mt-1 font-semibold leading-snug ${lead ? 'text-[1.25rem]' : 'text-[1.0625rem] text-ink'}`}>{d.dose}</p>
+                          <p className={`mt-1 font-semibold leading-snug ${lead ? 'text-[1.25rem]' : 'text-[1.0625rem] text-ink'}`}><DoseText text={d.dose} /></p>
                         </li>
                       );
                     })}
                   </ul>
                   {(drug.renal_adjustment || drug.hepatic_adjustment) && (
-                    <ul className="mt-2.5 grid gap-2.5 sm:grid-cols-2">
+                    <ul data-gs="doses" className="mt-2.5 grid gap-2.5 sm:grid-cols-2">
                       {([['Kidney impairment', drug.renal_adjustment], ['Liver impairment', drug.hepatic_adjustment]] as const).filter(([, v]) => v).map(([k, v]) => (
-                        <li key={k} className="rounded-[10px] border-l-4 border-gold bg-gold-wash px-4 py-3.5">
+                        <li key={k} data-gs-item className="card-hover rounded-[10px] border-l-4 border-gold bg-gold-wash px-4 py-3.5">
                           <p className="label !text-[0.75rem] text-gold-ink">{k}</p>
                           <p className="mt-1 text-[1rem] leading-snug text-ink">{v}</p>
                         </li>
@@ -109,14 +110,14 @@ export default async function DrugPage({ params }: Props) {
             <Section title="Major interactions" id="interactions"><Bullets items={drug.interactions} empty="No major interactions of note." /></Section>
             {drug.combos.length > 0 && (
               <Section title="Combinations: synergy and what to avoid" id="combos">
-                <ul className="grid gap-2.5 sm:grid-cols-2">
+                <ul data-gs="combos" className="grid gap-2.5 sm:grid-cols-2">
                   {drug.combos.map((c) => {
                     const k = COMBO[c.kind];
                     return (
-                      <li key={c.with + c.kind} className={`flex flex-col rounded-[10px] border-l-4 px-4 py-3.5 ${k.box}`}>
-                        <span className={`label inline-flex w-fit items-center rounded-full px-2 py-0.5 !text-[0.6875rem] text-cream ${k.pill}`}>{k.label}</span>
+                      <li key={c.with + c.kind} data-gs-item className={`card-hover flex flex-col rounded-[10px] border-l-4 px-4 py-3.5 ${k.box}`}>
+                        <span data-gs="tag" className={`label inline-flex w-fit items-center rounded-full px-2 py-0.5 !text-[0.6875rem] text-cream ${k.pill}`}>{k.label}</span>
                         <p className="mt-2 font-display text-[1.125rem] font-semibold leading-tight">
-                          {c.kind === 'avoid' ? '✕ ' : '+ '}
+                          <span data-gs="sym" aria-hidden className="inline-block">{c.kind === 'avoid' ? '✕' : '+'}</span>{' '}
                           {c.drug && c.drug !== drug.id ? <Link href={`/reference/drugs/${c.drug}`} className="underline decoration-1 underline-offset-2 hover:text-red">{c.with}</Link> : c.with}
                         </p>
                         <p className="mt-1.5 text-[1rem] leading-snug text-ink-soft">{c.note}</p>
@@ -145,7 +146,7 @@ export default async function DrugPage({ params }: Props) {
             <Section title="Quirks and traps"><Bullets items={drug.quirks} /></Section>
 
             {drug.india_notes.length > 0 && (
-              <aside aria-label="India notes" className="mt-10 border border-gold bg-gold-wash/50 px-5 py-4">
+              <aside data-gs="rise" aria-label="India notes" className="mt-10 border border-gold bg-gold-wash/50 px-5 py-4">
                 <p className="label !text-[0.75rem] text-gold-ink">India note</p>
                 <div className="mt-2 space-y-2 text-[1.0625rem] leading-snug">{drug.india_notes.map((n) => <p key={n}>{n}</p>)}</div>
               </aside>
@@ -155,15 +156,15 @@ export default async function DrugPage({ params }: Props) {
               {p.intrinsic.length > 0 ? (
                 <>
                   <p className="mb-3 max-w-2xl text-[1rem] leading-snug text-ink-soft">These organisms are resistant to {drug.name} by nature, not because of resistance they picked up. No susceptibility report will change that.</p>
-                  <ul className="space-y-2.5">
+                  <ul data-gs="intrinsic" className="space-y-2.5">
                     {p.intrinsic.map((g) => (
-                      <li key={g.why} className="rounded-[10px] border-l-4 border-red bg-red-wash px-4 py-3.5">
+                      <li key={g.why} data-gs-item className="rounded-[10px] border-l-4 border-red bg-red-wash px-4 py-3.5">
                         <ul className="flex flex-wrap gap-1.5">
                           {g.orgs.map((o) => (
-                            <li key={o.id}><Link href={`/reference/organisms/${o.id}`} className="inline-flex min-h-8 items-center rounded-full bg-cream-raised px-2.5 text-[0.9375rem] font-semibold text-red-deep hover:underline">{o.short}</Link></li>
+                            <li key={o.id} data-gs="stamp"><Link href={`/reference/organisms/${o.id}`} className="inline-flex min-h-8 items-center rounded-full bg-cream-raised px-2.5 text-[0.9375rem] font-semibold text-red-deep hover:underline">{o.short}</Link></li>
                           ))}
                         </ul>
-                        <p className="mt-2 text-[1rem] leading-snug text-ink">{g.why}</p>
+                        <p data-gs="why" className="mt-2 text-[1rem] leading-snug text-ink">{g.why}</p>
                       </li>
                     ))}
                   </ul>
@@ -175,9 +176,12 @@ export default async function DrugPage({ params }: Props) {
 
             <Section title="Coverage" id="spectrum">
               <p className="text-[1.0625rem] text-ink-soft">
-                Reliably covers <strong className="text-ink">{p.breadth}</strong> of {p.totalOrgs} organisms in the matrix
+                Reliably covers <strong data-gs="count" data-value={p.breadth} className="text-ink tabular-nums">{p.breadth}</strong> of {p.totalOrgs} organisms in the matrix
                 {p.breadth > 0 && (pct >= 100 ? <>: the broadest of all the drugs listed</> : pct < 5 ? <>: among the narrowest of the drugs listed</> : <>: broader than {pct}% of the other drugs listed</>)}.
               </p>
+              <div aria-hidden className="mt-3 h-2.5 max-w-md overflow-hidden rounded-full bg-paper">
+                <div data-gs="bar" className="h-full origin-left rounded-full bg-r-preferred" style={{ width: `${Math.max(2, (p.breadth / p.totalOrgs) * 100)}%` }} />
+              </div>
               <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5">
                 {LEGEND_ORDER.filter((r) => p.counts[r]).map((r) => (
                   <li key={r} className="flex items-center gap-1.5">
@@ -190,7 +194,7 @@ export default async function DrugPage({ params }: Props) {
                 {p.groups.map((g) => (
                   <div key={g.id} className="grid gap-2 py-3 sm:grid-cols-[10rem_1fr]">
                     <h3 className="label pt-2 !text-[0.75rem] text-muted">{g.name}</h3>
-                    <div className="flex flex-wrap gap-1.5">
+                    <div data-gs="chips" className="flex flex-wrap gap-1.5">
                       {g.items.map((x) => (
                         <RatingChip key={x.id} href={`/reference/organisms/${x.id}`} rating={x.shown} label={x.short} title={`${RATING_META[x.shown].label}: ${x.reason}`} />
                       ))}
@@ -206,9 +210,9 @@ export default async function DrugPage({ params }: Props) {
 
             {p.pearls.length > 0 && (
               <Section title="Redundancy Detector: common pairings">
-                <ul className="grid gap-3 sm:grid-cols-2">
+                <ul data-gs="combos" className="grid gap-3 sm:grid-cols-2">
                   {p.pearls.map((pl) => (
-                    <li key={pl.id} className="lift flex flex-col rounded-[12px] border border-rule bg-cream-raised p-4">
+                    <li key={pl.id} data-gs-item className="lift flex flex-col rounded-[12px] border border-rule bg-cream-raised p-4">
                       <span className={`label !text-[0.75rem] ${pl.verdict === 'redundant' ? 'text-red' : pl.verdict === 'depends' ? 'text-gold-ink' : 'text-green'}`}>{VERDICT[pl.verdict]}</span>
                       <p className="mt-1 font-display text-lg leading-tight">{pl.names.join(' + ')}</p>
                       <p className="mt-2 flex-1 text-[1rem] leading-snug text-ink-soft">{pl.note}</p>
@@ -222,7 +226,7 @@ export default async function DrugPage({ params }: Props) {
             )}
           </div>
 
-          <aside className="lg:pt-10">
+          <aside data-gs="aside" className="lg:pt-10">
             <div className="lg:sticky lg:top-24">
               <h2 className="label !text-[0.75rem] text-red">How it works</h2>
               <div className="mt-3"><MechanismDiagram mechanism={drug.mechanism} /></div>
@@ -243,6 +247,6 @@ export default async function DrugPage({ params }: Props) {
         <Ruler className="mt-14" />
         <Section title="Sources"><SourceList sources={p.sources} /></Section>
       </Container>
-    </>
+    </DrugMotion>
   );
 }

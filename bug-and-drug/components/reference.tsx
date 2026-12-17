@@ -51,7 +51,7 @@ export function DraftBadge(_: { reviewed: boolean }) {
 
 export function Section({ title, children, className, id }: { title: string; children: ReactNode; className?: string; id?: string }) {
   return (
-    <section id={id} className={cx('reveal mt-10 scroll-mt-24', className)}>
+    <section id={id} data-gs-section className={cx('reveal mt-10 scroll-mt-24', className)}>
       <h2 className="label !text-[0.75rem] text-red">{title}</h2>
       <div className="mt-3">{children}</div>
     </section>
