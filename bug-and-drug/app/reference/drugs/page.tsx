@@ -1,13 +1,15 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { AwareBadge, ReferenceTabs } from '@/components/reference';
 import { Container } from '@/components/ui';
 import { getReferenceIndex } from '@/lib/reference';
+import { loadDrugs } from '@/lib/content';
+import { DrugAnimatedList } from '@/components/DrugAnimatedList';
 
 export const metadata: Metadata = { title: 'Drugs', description: 'Every antibiotic in the Spectrum Matrix, by class: spectrum, mechanism, dose and traps.' };
 
 export default function DrugsIndex() {
   const { classes } = getReferenceIndex();
+  const full = new Map(loadDrugs().map((d) => [d.id, d]));
   const total = classes.reduce((n, c) => n + c.drugs.length, 0);
   return (
     <Container className="py-8 sm:py-12">
@@ -17,20 +19,11 @@ export default function DrugsIndex() {
       <nav aria-label="Jump to class" className="mt-5 flex flex-wrap gap-2">
         {classes.map((c) => <a key={c.id} href={`#${c.id}`} className="label min-h-9 rounded-full border border-rule-strong px-3 py-2 !text-[0.75rem] text-ink-soft hover:border-red hover:text-red">{c.name}</a>)}
       </nav>
-      <div className="mt-8 space-y-10">
+      <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-10 lg:grid-cols-2">
         {classes.map((c) => (
-          <section key={c.id} id={c.id} className="scroll-mt-24">
+          <section key={c.id} id={c.id} className="min-w-0 scroll-mt-24">
             <h2 className="border-b border-ink pb-2 text-2xl">{c.name} <span className="label align-middle !text-[0.75rem] text-muted">{c.drugs.length}</span></h2>
-            <ul className="grid sm:grid-cols-2 lg:grid-cols-3">
-              {c.drugs.map((d) => (
-                <li key={d.id} className="border-b border-rule">
-                  <Link href={`/reference/drugs/${d.id}`} className="flex min-h-12 items-center justify-between gap-3 py-2 pr-3 hover:text-red">
-                    <span className="text-[1.0625rem]">{d.name}</span>
-                    <AwareBadge group={d.aware} />
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <div className="mt-3"><DrugAnimatedList items={c.drugs.map((d) => ({ id: d.id, name: d.name, aware: d.aware, routes: full.get(d.id)?.routes ?? [], sub: full.get(d.id)?.summary }))} label={`${c.name}: drugs`} /></div>
           </section>
         ))}
       </div>

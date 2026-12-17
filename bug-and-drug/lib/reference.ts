@@ -38,7 +38,7 @@ export function getDrugPage(id: string) {
     pearls: loadPearls().filter((p) => p.drugs.includes(id)).map((p) => ({ ...p, names: p.drugs.map((d) => m.drugs.find((x) => x.id === d)?.name ?? d) })),
     sources: drug.sources.map((s) => sources.get(s)).filter((s) => !!s),
     doseSource: drug.dose_source ? sources.get(drug.dose_source) : undefined,
-    sameClass: m.drugs.filter((d) => d.cls === drug.class && d.id !== id).map((d) => ({ id: d.id, name: d.name })),
+    sameClass: loadDrugs().filter((d) => d.class === drug.class && d.id !== id).map((d) => ({ id: d.id, name: d.name, aware: d.aware, routes: d.routes, sub: d.routes.join(' · ') })),
     showDrafts: showDraftRatings,
     intrinsic: intrinsicGaps(groups),
     comboNames: Object.fromEntries(m.drugs.map((d) => [d.id, d.name])),

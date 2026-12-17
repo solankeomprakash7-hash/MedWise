@@ -17,7 +17,8 @@ import { useGSAP } from '@gsap/react';
 gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
 
 const OUT = 'power3.out';
-const once = (trigger: Element, start = 'top 85%') => ({ trigger, start, once: true });
+// Play once and stay. (Not `once: true`: that kills the trigger, which crashed ScrollTrigger when a new drug page opened still scrolled down.)
+const once = (trigger: Element, start = 'top 85%') => ({ trigger, start, toggleActions: 'play none none none' });
 
 export function DrugMotion({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);

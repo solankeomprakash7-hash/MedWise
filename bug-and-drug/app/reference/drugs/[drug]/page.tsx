@@ -12,6 +12,7 @@ import { LEGEND_ORDER, RATING_META } from '@/lib/ratings';
 import { getDrugPage } from '@/lib/reference';
 import { DoseText, DrugMotion } from '@/components/DrugMotion';
 import { DrugSectionNav } from '@/components/DrugSectionNav';
+import { DrugAnimatedList } from '@/components/DrugAnimatedList';
 
 type Props = { params: Promise<{ drug: string }> };
 
@@ -86,7 +87,7 @@ export default async function DrugPage({ params }: Props) {
       <DrugSectionNav name={drug.name} items={navItems} />
 
       <Container className="pb-16">
-        <div className="grid gap-x-12 lg:grid-cols-[1fr_22rem]">
+        <div className="grid grid-cols-1 gap-x-12 lg:grid-cols-[minmax(0,1fr)_22rem]">
           <div className="min-w-0">
             <DSec n={num('dose')} title="Doses by condition" sub="Usual adult doses; adjust for kidney and liver below." id="dose">
               {drug.doses.length ? (
@@ -247,18 +248,14 @@ export default async function DrugPage({ params }: Props) {
             )}
           </div>
 
-          <aside data-gs="aside" className="lg:pt-16">
+          <aside data-gs="aside" className="min-w-0 lg:pt-16">
             <div className="lg:sticky lg:top-[9rem]">
               <h2 className="label !text-[0.75rem] text-red">How it works</h2>
               <div className="mt-3"><MechanismDiagram mechanism={drug.mechanism} /></div>
               {p.sameClass.length > 0 && (
                 <div className="mt-8">
                   <h2 className="label !text-[0.75rem] text-red">Also in {p.className}</h2>
-                  <ul className="mt-3 flex flex-wrap gap-1.5">
-                    {p.sameClass.map((d) => (
-                      <li key={d.id}><Link href={`/reference/drugs/${d.id}`} className="inline-flex min-h-9 items-center border border-rule px-2.5 text-[1rem] hover:border-ink">{d.name}</Link></li>
-                    ))}
-                  </ul>
+                  <div className="mt-3"><DrugAnimatedList items={p.sameClass} maxHeight={420} label={`Other drugs in ${p.className}`} /></div>
                 </div>
               )}
             </div>

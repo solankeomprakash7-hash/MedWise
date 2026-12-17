@@ -30,7 +30,7 @@ export function ReferenceTabs({ active }: { active: string }) {
   );
 }
 
-const AWARE_TONE: Record<string, string> = {
+export const AWARE_TONE: Record<string, string> = {
   Access: 'border-green text-green',
   Watch: 'border-gold bg-gold-wash text-gold-ink',
   Reserve: 'border-red bg-red text-cream-raised',
