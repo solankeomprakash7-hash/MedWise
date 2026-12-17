@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Download, Share, SquarePlus, X } from 'lucide-react';
 import { withBase } from '@/lib/base';
@@ -31,10 +31,11 @@ function detect(): Mode {
 }
 
 /** "Install app": the browser's own install prompt where it exists, step-by-step help where it doesn't (iPhone). */
-export function InstallButton({ variant = 'header', className }: { variant?: 'header' | 'block'; className?: string }) {
+export function InstallButton({ variant = 'header', className }: { variant?: 'header' | 'block' | 'silent'; className?: string }) {
   const [mode, setMode] = useState<Mode>('manual');
   const [ready, setReady] = useState(false);
   const [help, setHelp] = useState(false);
+  const onClickRef = useRef<(() => Promise<void>) | null>(null);
 
   useEffect(() => {
     const update = () => setMode(detect());
@@ -43,7 +44,22 @@ export function InstallButton({ variant = 'header', className }: { variant?: 'he
     return () => { listeners.delete(update); };
   }, []);
 
+  // The dock's Install button sends this event; the silent copy answers it.
+  useEffect(() => {
+    if (variant !== 'silent') return;
+    const run = () => { void onClickRef.current?.(); };
+    window.addEventListener('bd:install', run);
+    return () => window.removeEventListener('bd:install', run);
+  }, [variant]);
+
   if (!ready) return null;
+  if (variant === 'silent') {
+    onClickRef.current = async () => {
+      if (mode === 'prompt' && deferred) { await deferred.prompt(); await deferred.userChoice.catch(() => null); deferred = null; setMode(detect()); }
+      else if (mode !== 'installed') setHelp(true);
+    };
+    return help ? createPortal(<InstallHelp ios={mode === 'ios'} onClose={() => setHelp(false)} />, document.body) : null;
+  }
   if (mode === 'installed') {
     return variant === 'block' ? <p className={cx('font-mono text-[0.8125rem] text-muted', className)}>You are using the installed app.</p> : null;
   }

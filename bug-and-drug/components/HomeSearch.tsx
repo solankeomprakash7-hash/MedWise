@@ -1,7 +1,7 @@
 'use client';
 /* The homepage search: any antibiotic (generic, other name or Indian brand) or organism, straight to its page. */
 import Link from 'next/link';
-import { useId, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Pill, Search, Microscope, X } from 'lucide-react';
 
 export type SearchItem = {
@@ -54,13 +54,27 @@ export function HomeSearch({ items }: { items: SearchItem[] }) {
   const hits = useMemo(() => rank(items, q), [items, q]);
   const show = open && q.trim().length > 0;
 
+  // The dock's Search button opens /#find: put the cursor straight in the box.
+  useEffect(() => {
+    const focus = () => {
+      if (location.hash !== '#find') return;
+      const el = document.getElementById(`${listId}-input`);
+      el?.scrollIntoView({ block: 'center' });
+      el?.focus({ preventScroll: true });
+    };
+    focus();
+    window.addEventListener('hashchange', focus);
+    window.addEventListener('bd:find', focus);
+    return () => { window.removeEventListener('hashchange', focus); window.removeEventListener('bd:find', focus); };
+  }, [listId]);
+
   const go = (i: number) => {
     // Click the real link so normal navigation (and any page wrapper) handles it.
     listRef.current?.querySelectorAll<HTMLAnchorElement>('a[data-hit]')[i]?.click();
   };
 
   return (
-    <div className="relative max-w-xl" onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setOpen(false); }}>
+    <div id="find" className="relative max-w-xl scroll-mt-28" onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setOpen(false); }}>
       <label htmlFor={`${listId}-input`} className="sr-only">Search any antibiotic, brand or organism</label>
       <div className="relative">
         <Search aria-hidden className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-bench-muted" />

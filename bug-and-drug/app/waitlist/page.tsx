@@ -1,3 +1,4 @@
+import { Gradient } from '@/components/Gradient';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
@@ -28,7 +29,7 @@ export default function WaitlistPage() {
   return (
     <Container narrow className="py-10 sm:py-14">
       <p className="font-mono text-[0.8125rem] uppercase tracking-[0.05em] text-red">Opening soon</p>
-      <h1 className="mt-2 text-[2.6rem] leading-[1.02] sm:text-6xl">Skip the hard way.</h1>
+      <h1 className="mt-2 text-[2.6rem] leading-[1.02] sm:text-6xl">Skip the <Gradient>hard way.</Gradient></h1>
       <p className="mt-5 max-w-2xl text-[1.1875rem] leading-relaxed text-ink-soft">
         Most of us learnt antibiotics through wrong prescriptions, angry consultants and night duties. {s.brand.product} puts it all in one place, so you can learn it properly, before the patient in bed 12.
       </p>

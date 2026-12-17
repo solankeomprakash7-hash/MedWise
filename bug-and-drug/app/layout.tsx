@@ -5,7 +5,8 @@ import '@fontsource-variable/source-serif-4';
 import '@fontsource-variable/martian-mono/wdth.css';
 import '@fontsource/kalam/400.css';
 import './globals.css';
-import { MobileTabBar, OfferBanner, SiteHeader } from '@/components/SiteHeader';
+import { OfferBanner, SiteHeader } from '@/components/SiteHeader';
+import { SiteDock } from '@/components/SiteDock';
 import { SiteFooter } from '@/components/SiteFooter';
 import { CloudSync } from '@/components/CloudSync';
 import { SmoothScroll } from '@/components/motion/SmoothScroll';
@@ -41,11 +42,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         {settings.showPricing && <OfferBanner text={settings.offer.bannerText} short={settings.offer.bannerTextShort} />}
-        <SiteHeader />
+        <SiteHeader showPricing={settings.showPricing} />
         <main id="main">{children}</main>
         <Tour />
         <SiteFooter disclaimer={settings.footerDisclaimer} />
-        <MobileTabBar />
+        <SiteDock />
         <CloudSync />
         <SmoothScroll />
       </body>

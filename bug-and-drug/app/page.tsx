@@ -5,7 +5,9 @@ import { MatrixPreview } from '@/components/MatrixPreview';
 import { ButtonLink, Container } from '@/components/ui';
 import { Checklist } from '@/components/landing/Checklist';
 import { IndiaMarquee } from '@/components/landing/Marquee';
-import SplitText from '@/components/reactbits/SplitText';
+import { Gradient } from '@/components/Gradient';
+import { HeroTitle } from '@/components/HeroTitle';
+import { StarButton } from '@/components/StarButton';
 import CountUp from '@/components/reactbits/CountUp';
 import { ToolBento } from '@/components/ToolBento';
 import { CollegeSignup } from '@/components/CollegeSignup';
@@ -104,25 +106,14 @@ export default function Landing() {
         <div aria-hidden className="pointer-events-none absolute inset-0" style={{ backgroundImage: 'radial-gradient(circle at 76% 34%, rgb(226 162 58 / 0.08), transparent 42%)' }} />
         <Container className="relative grid items-start gap-6 pb-14 pt-6 sm:pt-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-14 lg:pb-24 lg:pt-20">
           <div className="lg:sticky lg:top-28">
-            <SplitText
-              tag="h1"
-              text="Which antibiotic clears this bug?"
-              splitType="words"
-              effect="rise"
-              trigger="load"
-              mask
-              duration={0.9}
-              delay={60}
-              textAlign="left"
-              className="!text-[2.55rem] font-bold leading-[0.98] tracking-[-0.03em] text-bench-ink [font-stretch:82%] sm:!text-[4.2rem] lg:!text-[5.1rem]"
-            />
+            <HeroTitle text="Which antibiotic clears this bug?" lines={['Which antibiotic', 'clears this bug?']} />
             <p className="mt-4 max-w-xl text-[1.0625rem] leading-relaxed text-bench-muted sm:mt-5 sm:text-xl">
               {drugs.length} antibiotics against {orgs.length} organisms, {coverage.length.toLocaleString('en-IN')} coverage ratings, with India’s resistance built in.<span className="hidden sm:inline"> Then lessons and cases that turn it into prescribing.</span>
             </p>
             <div className="mt-5 sm:mt-7"><HomeSearch items={searchItems} /></div>
             <div data-tour="matrix" className="mt-4 flex flex-wrap gap-2.5 sm:mt-5 sm:gap-3">
-              <ButtonLink href="/reference" size="lg" data-primary className="max-sm:!px-4 max-sm:!text-[1rem]">Open the matrix</ButtonLink>
-              <ButtonLink href="/learn" size="lg" variant="bench" className="max-sm:!px-4 max-sm:!text-[1rem]">Free lessons</ButtonLink>
+              <StarButton href="/reference" tone="agar">Open the matrix</StarButton>
+              <StarButton href="/learn" tone="bench">Start free lessons</StarButton>
             </div>
             <p className="mt-4 hidden text-[0.9375rem] text-bench-muted sm:block">No sign-in needed.</p>
           </div>
@@ -177,7 +168,7 @@ export default function Landing() {
         <Container>
           <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
             <div>
-              <h2 className="text-[2.1rem] leading-[1.04] sm:text-5xl">A full bench, not a cheat sheet</h2>
+              <h2 className="text-[2.1rem] leading-[1.04] sm:text-5xl">A full bench, <Gradient>not a cheat sheet</Gradient></h2>
               <p className="mt-5 max-w-md text-lg text-ink-soft">
                 Each rating carries a one-line reason, an India note where it matters, the WHO AWaRe group and its source: ICMR, WHO, Harrison’s, Sanford, IDSA.
               </p>
@@ -222,7 +213,7 @@ export default function Landing() {
       <section className="overflow-hidden bg-bench py-14 text-bench-ink sm:py-20">
         <Container>
           <div className="max-w-3xl">
-            <h2 className="text-[2.1rem] leading-[1.04] sm:text-5xl">Written for Indian wards</h2>
+            <h2 className="text-[2.1rem] leading-[1.04] sm:text-5xl">Written for <Gradient on="bench">Indian wards</Gradient></h2>
             <p className="mt-5 text-lg text-bench-muted">
               Most antibiotic references assume a hospital where ESBL is uncommon and scrub typhus is a footnote. Here, carbapenemases have their own lessons, tropical fevers have their own module, and every drug wears its AWaRe tag.
             </p>

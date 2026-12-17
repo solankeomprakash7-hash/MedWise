@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ModuleCatalogue } from '@/components/ModuleCatalogue';
-import { PathGrid } from '@/components/learn/Paths';
+import { PathCarousel } from '@/components/learn/Paths';
 import { ContinueCard } from '@/components/learn/ProgressBits';
 import { Container, Kicker, StatTile } from '@/components/ui';
 import { loadModules, loadSettings, loadTools } from '@/lib/content';
@@ -46,7 +46,7 @@ export default function LearnPage() {
         <Kicker>Learning paths</Kicker>
         <h2 className="mt-3 text-3xl sm:text-4xl">Not sure where to start?</h2>
         <p className="mt-2 max-w-2xl text-ink-soft">Pick the path for your stage: the right modules, in the right order.</p>
-        <PathGrid />
+        <PathCarousel />
       </section>
     </Container>
   );

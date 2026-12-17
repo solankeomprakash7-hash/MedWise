@@ -11,6 +11,9 @@
    marker handwriting.
    ============================================================ */
 
+/* Heights of the sticky header (CardNav) and the floating dock. */
+:root { --header-h: 72px; --dock-h: 84px; }
+
 @theme {
   --font-display: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
   --font-sans: 'Archivo Variable', 'Archivo', system-ui, sans-serif;

@@ -1,8 +1,8 @@
 'use client';
+import { StarButton } from '../StarButton';
 /* Razorpay checkout (UPI, cards, netbanking). The server creates the order and checks the signature; the plan unlocks at once. */
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Button } from '../ui';
 import { readUtm } from '@/lib/utm';
 import { withBase } from '@/lib/base';
 
@@ -24,7 +24,7 @@ export function PayButton({ label, signedIn }: { label: string; signedIn: boolea
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState('');
 
-  if (!signedIn) return <Button size="lg" variant="gold" onClick={() => router.push('/account?next=/pricing')}>Sign in to continue</Button>;
+  if (!signedIn) return <StarButton tone="agar" className="w-full" onClick={() => router.push('/account?next=/pricing')}>Sign in to continue</StarButton>;
 
   const pay = async () => {
     setBusy(true); setMsg('');
@@ -51,7 +51,7 @@ export function PayButton({ label, signedIn }: { label: string; signedIn: boolea
 
   return (
     <div>
-      <Button size="lg" variant="gold" onClick={pay} disabled={busy}>{busy ? 'Opening…' : label}</Button>
+      <StarButton tone="agar" className="w-full" onClick={pay} disabled={busy}>{busy ? 'Opening…' : label}</StarButton>
       {msg && <p role="status" className="mt-3 text-ink-soft">{msg}</p>}
     </div>
   );

@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from 'react';
 type Item = { id: string; label: string };
 type LenisLike = { scrollTo: (target: Element, opts?: { offset?: number }) => void };
 
-const OFFSET = 128; // fallback: header (57 px) + this bar (about 55 px) + breathing room
+const OFFSET = 143; // fallback: header (72 px) + this bar (about 55 px) + breathing room
 
 export function DrugSectionNav({ name, items }: { name: string; items: Item[] }) {
   const [active, setActive] = useState(items[0]?.id);
@@ -34,7 +34,7 @@ export function DrugSectionNav({ name, items }: { name: string; items: Item[] })
       }
       if (title) setShowName(title.getBoundingClientRect().bottom < 60);
       // Headings should land just under the bar, whatever its height (it grows on phones when the name shows).
-      if (navRef.current) document.documentElement.style.setProperty('--drug-bar', `${Math.round(navRef.current.getBoundingClientRect().height + 57 + 12)}px`);
+      if (navRef.current) document.documentElement.style.setProperty('--drug-bar', `${Math.round(navRef.current.getBoundingClientRect().height + (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 72) + 12)}px`);
       const max = document.documentElement.scrollHeight - window.innerHeight;
       if (progress.current) progress.current.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
     };
@@ -80,7 +80,7 @@ export function DrugSectionNav({ name, items }: { name: string; items: Item[] })
   );
 
   return (
-    <nav ref={navRef} aria-label="Sections of this drug page" className="sticky top-[57px] z-30 border-b border-rule bg-cream shadow-[0_8px_16px_-14px_rgb(0_0_0/0.4)]">
+    <nav ref={navRef} aria-label="Sections of this drug page" className="sticky top-[var(--header-h)] z-30 border-b border-rule bg-cream shadow-[0_8px_16px_-14px_rgb(0_0_0/0.4)]">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         {/* Phones: the name sits on its own line above the chips */}
         {nameLink(`block text-[1rem] sm:hidden ${showName ? 'max-h-7 pt-2 opacity-100' : 'max-h-0 opacity-0'}`)}

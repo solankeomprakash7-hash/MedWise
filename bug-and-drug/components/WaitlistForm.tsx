@@ -2,6 +2,7 @@
 /* Waitlist form. Saves through /api/waitlist; where the site cannot save (the static preview, or before
    Firebase is set up) it sends people to the backup form named in content/settings.json. */
 import { useEffect, useState } from 'react';
+import StarBorder from './reactbits/StarBorder';
 import { ArrowRight, Check } from 'lucide-react';
 import { readUtm } from '@/lib/utm';
 import { withBase } from '@/lib/base';
@@ -57,9 +58,9 @@ export function WaitlistForm({ formUrl }: { formUrl: string }) {
   if (mode === 'away')
     return formUrl ? (
       <div>
-        <a href={formUrl} target="_blank" rel="noopener" className="inline-flex min-h-14 items-center gap-3 rounded-[8px] bg-marker px-7 text-[1.1875rem] font-semibold text-white transition-colors hover:bg-marker-deep">
+        <StarBorder as="a" href={formUrl} target="_blank" rel="noopener" backgroundColor="#b0202e" textColor="#fbfaf7" borderColor="rgba(22,24,27,0.2)" color="#ffd9a0" radius={10} thickness={1.5} stars={2} sparkle glow={0.8} className="!inline-flex min-h-14 items-center gap-3 !px-7 text-[1.1875rem] font-semibold">
           Join the waitlist <ArrowRight className="size-5" aria-hidden />
-        </a>
+        </StarBorder>
         <p className="mt-3 text-[0.9375rem] text-muted">Opens a short Google Form: your email and your stage. Takes 20 seconds.</p>
       </div>
     ) : (
@@ -80,9 +81,9 @@ export function WaitlistForm({ formUrl }: { formUrl: string }) {
         </select>
       </div>
       <input name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
-      <button type="submit" disabled={state === 'sending' || mode === 'checking'} className="inline-flex min-h-14 items-center justify-center gap-3 rounded-[8px] bg-marker px-7 text-[1.1875rem] font-semibold text-white transition-colors hover:bg-marker-deep disabled:opacity-60">
+      <StarBorder as="button" type="submit" disabled={state === 'sending' || mode === 'checking'} backgroundColor="#b0202e" textColor="#fbfaf7" borderColor="rgba(22,24,27,0.2)" color="#ffd9a0" radius={10} thickness={1.5} stars={2} sparkle glow={0.8} className="!inline-flex min-h-14 w-full items-center justify-center gap-3 !px-7 text-[1.1875rem] font-semibold disabled:opacity-60">
         {state === 'sending' ? 'Joining…' : <>Join the waitlist <ArrowRight className="size-5" aria-hidden /></>}
-      </button>
+      </StarBorder>
       {state === 'error' && <p className="text-red" role="alert">{msg}</p>}
       <p className="text-[0.9375rem] text-muted">One email when it opens. No spam, and we never share your address.</p>
     </form>

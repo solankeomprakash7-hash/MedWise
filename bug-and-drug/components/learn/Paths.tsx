@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { loadModules, loadPaths } from '@/lib/content';
 import { moduleMinutes } from '@/lib/stats';
+import { OptionCarousel } from '@/components/OptionCarousel';
 
 export function pathStats(moduleIds: string[]) {
   const mods = loadModules().filter((m) => moduleIds.includes(m.id));
@@ -27,5 +28,18 @@ export function PathGrid() {
         );
       })}
     </ul>
+  );
+}
+
+/** The same paths as a swipeable carousel: one choice in front at a time. */
+export function PathCarousel() {
+  return (
+    <OptionCarousel
+      label="Learning paths"
+      options={loadPaths().map((p) => {
+        const st = pathStats(p.modules);
+        return { id: p.id, href: `/learn/paths/${p.id}`, kicker: p.mode === 'revision' ? 'Quizzes and flashcards' : `${st.modules} modules · about ${st.hours} h`, title: p.title, sub: p.audience, summary: p.summary, cta: 'Start this path' };
+      })}
+    />
   );
 }

@@ -5,7 +5,7 @@ const LEGAL = [['/terms', 'Terms'], ['/privacy', 'Privacy'], ['/refunds', 'Refun
 
 export function SiteFooter({ disclaimer }: { disclaimer: string }) {
   return (
-    <footer className="mt-24 bg-bench pb-24 text-bench-ink md:pb-10">
+    <footer className="mt-24 bg-bench pb-28 text-bench-ink">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 pt-12 sm:px-8 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
         <div>
           <p className="max-w-xl text-xl font-semibold leading-snug [font-stretch:90%]">{disclaimer}</p>
