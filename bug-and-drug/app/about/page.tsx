@@ -2,31 +2,30 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Container } from '@/components/ui';
 import { business } from '@/lib/business';
-import { withBase } from '@/lib/base';
+import { FounderLanyard } from '@/components/FounderLanyard';
 
 export const metadata: Metadata = {
-  title: 'About the author',
+  title: 'About the founder',
   description: 'Dr Omprakash Solanke, a DNB General Medicine resident, on why he built MedWise Bug & Drug.',
 };
 
 export default function AboutPage() {
   const b = business();
   return (
-    <Container narrow className="py-10 sm:py-14">
-      <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-8">
-        <img
-          src={withBase('/brand/founder.webp')}
-          alt="Dr Omprakash Solanke, smiling, in a white coat with a stethoscope"
-          width={480}
-          height={480}
-          className="size-32 shrink-0 rounded-full object-cover ring-4 ring-agar/60 sm:size-40"
-        />
-        <div>
-          <h1 className="text-[2.4rem] leading-[1.02] sm:text-6xl">Dr Omprakash Solanke</h1>
-          <p className="mt-2 font-mono text-[0.8125rem] uppercase tracking-[0.05em] text-muted">DNB General Medicine resident · founder of MedWise</p>
+    <Container className="py-10 sm:py-14">
+      <div className="grid items-center gap-2 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-10">
+        <div className="-mx-5 -mt-6 sm:mx-0 md:order-2 md:-mt-10">
+          <FounderLanyard />
+        </div>
+        <div className="md:order-1">
+          <p className="label text-red">The founder</p>
+          <h1 className="mt-3 text-[2.4rem] leading-[1.02] sm:text-6xl">Dr Omprakash Solanke</h1>
+          <p className="mt-3 font-mono text-[0.8125rem] uppercase tracking-[0.05em] text-muted">DNB General Medicine resident · founder of MedWise</p>
+          <p className="mt-5 text-[0.9375rem] text-ink-soft">Drag the card to swing it. Tap it to read the back.</p>
         </div>
       </div>
 
+      <div className="mx-auto max-w-3xl">
       <div className="mt-10 grid gap-5 text-[1.125rem] leading-relaxed">
         <p>Hi, I’m Omprakash. I’m a DNB General Medicine resident, and I build the learning tools I wish I’d had.</p>
         <p>Antibiotics are the drugs we prescribe most and are taught least. On the ward, the question is never “name the mechanism of ceftriaxone”. It is: this patient, this culture report, this hospital. Which drug, what dose, and when do I stop?</p>
@@ -47,6 +46,7 @@ export default function AboutPage() {
       </div>
 
       <p className="mt-10 text-ink-soft">New here? <Link href="/guide" className="font-semibold text-marker underline underline-offset-4">Read the two-minute guide</Link>.</p>
+      </div>
     </Container>
   );
 }

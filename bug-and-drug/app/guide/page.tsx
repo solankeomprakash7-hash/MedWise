@@ -155,7 +155,7 @@ export default function GuidePage() {
                 <div key={q}><dt className="font-semibold">{q}</dt><dd className="mt-1 text-ink-soft">{a}</dd></div>
               ))}
             </dl>
-            <p className="mt-6"><Link href="/contact">Contact us</Link> · <Link href="/about">About the author</Link></p>
+            <p className="mt-6"><Link href="/contact">Contact us</Link> · <Link href="/about">About the founder</Link></p>
           </Section>
         </article>
       </div>
