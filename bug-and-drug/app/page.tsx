@@ -7,6 +7,7 @@ import { Checklist } from '@/components/landing/Checklist';
 import { IndiaMarquee } from '@/components/landing/Marquee';
 import SplitText from '@/components/reactbits/SplitText';
 import CountUp from '@/components/reactbits/CountUp';
+import { ToolBento } from '@/components/ToolBento';
 import { CollegeSignup } from '@/components/CollegeSignup';
 import { HomeSearch, type SearchItem } from '@/components/HomeSearch';
 import { InstallButton } from '@/components/help/InstallButton';
@@ -250,22 +251,20 @@ export default function Landing() {
               </div>
               <MatrixPreview data={matrix} showDrafts={settings.showDraftRatings} />
             </div>
-            <div className="grid gap-px border-y border-ink bg-rule sm:grid-cols-2">
-              <Link href="/learn" className="group bg-cream p-6 transition-colors duration-200 hover:bg-cream-raised sm:p-8">
-                <h3 className="text-3xl">Learn</h3>
-                <p className="mt-3 text-ink-soft">
-                  {stats.modules} modules and {stats.lessons} short lessons, from the Gram stain to CRAB. Each has an author’s note from the ward and ends in a quiz. Two lessons in every module are free.
-                </p>
-                <span className="mt-5 flex flex-wrap items-baseline gap-x-4 gap-y-1"><span className="font-semibold underline decoration-rule-strong underline-offset-4 group-hover:decoration-marker">Browse modules</span><span className="hand -rotate-2 text-[1.125rem] leading-none text-marker">start with Module 0</span></span>
-              </Link>
-              <Link href="/practice" className="group bg-cream p-6 transition-colors duration-200 hover:bg-cream-raised sm:p-8">
-                <h3 className="text-3xl">Practice</h3>
-                <p className="mt-3 text-ink-soft">
-                  Treat a patient from admission to the stop date, play the Daily Bug Challenge, stain a slide in the Gram Stain Lab and build regimens against real syndromes.
-                </p>
-                <span className="mt-5 flex flex-wrap items-baseline gap-x-4 gap-y-1"><span className="font-semibold underline decoration-rule-strong underline-offset-4 group-hover:decoration-marker">Start practising</span><span className="hand -rotate-2 text-[1.125rem] leading-none text-marker">one case is free</span></span>
-              </Link>
-            </div>
+            <ToolBento
+              skin="paper"
+              rowHeight={210}
+              tiles={[
+                { href: '/learn', icon: 'learn', title: 'Learn', meta: `${stats.modules} modules`, cols: 2,
+                  summary: `${stats.lessons} short lessons, from the Gram stain to CRAB. Each has an author’s note from the ward and ends in a quiz. Two lessons in every module are free.` },
+                { href: '/practice', icon: 'practice', title: 'Practice', meta: `${loadCases().length} patients`,
+                  summary: 'Treat a patient to the stop date, play the Daily Bug Challenge, stain a slide and build regimens.' },
+                { href: '/ward', icon: 'ward', title: 'Ward mode', meta: 'At the bedside',
+                  summary: 'Pick the situation, enter the patient, get the empiric plan and the dose.' },
+                { href: '/reference/drugs', icon: 'drug', title: 'Drug guide', meta: `${drugs.length} antibiotics`, cols: 2,
+                  summary: 'Every antibiotic on one page: doses by condition, kidney and liver changes, side effects, interactions, synergy and Indian brands.' },
+              ]}
+            />
           </div>
         </Container>
       </section>

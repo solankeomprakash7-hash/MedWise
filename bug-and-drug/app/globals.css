@@ -226,3 +226,6 @@ html.gs .gs-page :is([data-gs="kicker"], [data-gs="title"], [data-gs="lead"], [d
 .gs-page [data-gs-section], .gs-page #india { scroll-margin-top: var(--drug-bar, 8rem); }
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* A page that ends on the dark bench runs straight into the footer, without a cream strip. */
+main:has(.bench-page) + footer { margin-top: 0; }

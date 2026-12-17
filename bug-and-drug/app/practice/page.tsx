@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ToolBento, type BentoTile } from '@/components/ToolBento';
 import { Container } from '@/components/ui';
 import { buildFlashcards } from '@/lib/flashcards';
 import { loadCases, loadMechanismActs, loadSyndromes, loadTools } from '@/lib/content';
@@ -19,21 +18,26 @@ export default function PracticePage() {
     'mechanism-theatre': `${loadMechanismActs().length} drug classes`,
     'build-a-regimen': `${loadSyndromes().length} syndromes`,
   };
+  const byId = new Map(tools.map((t) => [t.id, t]));
+  const t = (id: string) => byId.get(id)!;
+  const tiles: BentoTile[] = [
+    { href: '/practice/case-simulator', title: t('case-simulator').name, summary: t('case-simulator').summary, icon: 'case', meta: 'Start here', big: { figure: String(loadCases().length), caption: 'patients to treat, admission to stop date' }, cols: 2, rows: 2 },
+    { href: '/practice/daily-challenge', title: t('daily-challenge').name, summary: t('daily-challenge').summary, icon: 'daily', meta: counts['daily-challenge'] },
+    { href: '/practice/quiz-bank', title: t('quiz-bank').name, summary: t('quiz-bank').summary, icon: 'quiz', meta: counts['quiz-bank'] },
+    { href: '/practice/flashcards', title: t('flashcards').name, summary: t('flashcards').summary, icon: 'cards', meta: counts.flashcards },
+    { href: '/practice/gram-stain-lab', title: t('gram-stain-lab').name, summary: t('gram-stain-lab').summary, icon: 'gram', meta: 'Virtual slide' },
+    { href: '/practice/mechanism-theatre', title: t('mechanism-theatre').name, summary: t('mechanism-theatre').summary, icon: 'theatre', meta: counts['mechanism-theatre'] },
+    { href: '/practice/build-a-regimen', title: t('build-a-regimen').name, summary: t('build-a-regimen').summary, icon: 'regimen', meta: counts['build-a-regimen'], cols: 3 },
+  ].filter((x) => byId.has(x.href.split('/').pop()!)) as BentoTile[];
   return (
-    <Container className="py-10 sm:py-14">
-      <h1 className="mt-3 text-4xl sm:text-5xl">Learn by doing</h1>
-      <p className="mt-3 max-w-2xl text-ink-soft">Treat patients, test yourself and drill what you have learned. Your scores, streak and flashcard boxes are saved on this device.</p>
-      <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {tools.map((t) => (
-          <li key={t.id} className="reveal">
-            <Link href={`/practice/${t.id}`} className="lift group flex h-full flex-col rounded-[12px] border border-rule bg-cream-raised p-6 hover:border-ink">
-              <h2 className="text-2xl group-hover:text-red">{t.name}</h2>
-              <p className="mt-2 flex-1 text-ink-soft">{t.summary}</p>
-              <p className="label mt-4 flex items-center justify-between !text-[0.75rem] text-muted">{counts[t.id]}<ArrowRight className="size-4 text-red transition-transform group-hover:translate-x-1" aria-hidden /></p>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </Container>
+    <div className="bench-page border-b border-bench-rule bg-bench pb-16 text-bench-ink">
+      <Container className="py-10 sm:py-14">
+        <h1 className="mt-3 text-4xl sm:text-5xl">Learn by doing</h1>
+        <p className="mt-3 max-w-2xl text-bench-muted">Treat patients, test yourself and drill what you have learned. Your scores, streak and flashcard boxes are saved on this device.</p>
+        <div className="mt-10">
+          <ToolBento tiles={tiles} skin="bench" rowHeight={200} />
+        </div>
+      </Container>
+    </div>
   );
 }
