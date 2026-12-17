@@ -10,6 +10,7 @@ import { loadDrugs } from '@/lib/content';
 import { LEGEND_ORDER, RATING_META } from '@/lib/ratings';
 import { getDrugPage } from '@/lib/reference';
 import { DoseText, DrugMotion } from '@/components/DrugMotion';
+import { DrugSectionNav } from '@/components/DrugSectionNav';
 
 type Props = { params: Promise<{ drug: string }> };
 
@@ -33,6 +34,22 @@ export default async function DrugPage({ params }: Props) {
   const p = getDrugPage((await params).drug);
   if (!p) notFound();
   const { drug } = p;
+  const navItems = ([
+    ['dose', 'Doses', true],
+    ['give', 'How to give', drug.administration.length > 0],
+    ['side-effects', 'Side effects', true],
+    ['watch', 'Look out for', drug.monitoring.length > 0],
+    ['interactions', 'Interactions', true],
+    ['combos', 'Synergy', drug.combos.length > 0],
+    ['pregnancy', 'Pregnancy', !!drug.pregnancy],
+    ['brands', 'Brands', drug.brands.length > 0 || !!drug.brands_note],
+    ['quirks', 'Traps', true],
+    ['india', 'India', drug.india_notes.length > 0],
+    ['intrinsic', 'Intrinsic resistance', true],
+    ['spectrum', 'Coverage', true],
+    ['pairings', 'Pairings', p.pearls.length > 0],
+    ['sources', 'Sources', true],
+  ] as const).filter(([, , show]) => show).map(([id, label]) => ({ id, label }));
   const pct = Math.round((p.breadthRank / (loadDrugs().length - 1)) * 100);
 
   return (
@@ -61,13 +78,10 @@ export default async function DrugPage({ params }: Props) {
               <GitCompareArrows className="size-4" aria-hidden /> Compare with another drug
             </Link>
           </div>
-          <nav data-gs="jump" aria-label="On this page" className="mt-6 flex flex-wrap gap-1.5">
-            {[['dose', 'Doses'], ...(drug.administration.length ? [['give', 'How to give']] : []), ['side-effects', 'Side effects'], ...(drug.monitoring.length ? [['watch', 'Look out for']] : []), ['interactions', 'Interactions'], ...(drug.combos.length ? [['combos', 'Synergy']] : []), ...(drug.pregnancy ? [['pregnancy', 'Pregnancy']] : []), ...(drug.brands.length || drug.brands_note ? [['brands', 'Brands']] : []), ['intrinsic', 'Intrinsic resistance'], ['spectrum', 'Coverage']].map(([id, label]) => (
-              <a key={id} href={`#${id}`} className="label inline-flex min-h-9 items-center rounded-full border border-rule-strong px-3 !text-[0.75rem] text-ink-soft hover:border-red hover:text-red">{label}</a>
-            ))}
-          </nav>
         </Container>
       </section>
+
+      <DrugSectionNav name={drug.name} items={navItems} />
 
       <Container className="pb-16">
         <div className="grid gap-x-12 lg:grid-cols-[1fr_22rem]">
@@ -143,10 +157,10 @@ export default async function DrugPage({ params }: Props) {
                 <p className="mt-3 text-[0.9375rem] leading-snug text-muted">Examples of brands sold in India, in alphabetical order. Listed for recognition only, not as a recommendation. Brands and strengths change; check the pack.</p>
               </Section>
             )}
-            <Section title="Quirks and traps"><Bullets items={drug.quirks} /></Section>
+            <Section title="Quirks and traps" id="quirks"><Bullets items={drug.quirks} /></Section>
 
             {drug.india_notes.length > 0 && (
-              <aside data-gs="rise" aria-label="India notes" className="mt-10 border border-gold bg-gold-wash/50 px-5 py-4">
+              <aside data-gs="rise" id="india" aria-label="India notes" className="mt-10 scroll-mt-32 border border-gold bg-gold-wash/50 px-5 py-4">
                 <p className="label !text-[0.75rem] text-gold-ink">India note</p>
                 <div className="mt-2 space-y-2 text-[1.0625rem] leading-snug">{drug.india_notes.map((n) => <p key={n}>{n}</p>)}</div>
               </aside>
@@ -209,7 +223,7 @@ export default async function DrugPage({ params }: Props) {
             </Section>
 
             {p.pearls.length > 0 && (
-              <Section title="Redundancy Detector: common pairings">
+              <Section title="Redundancy Detector: common pairings" id="pairings">
                 <ul data-gs="combos" className="grid gap-3 sm:grid-cols-2">
                   {p.pearls.map((pl) => (
                     <li key={pl.id} data-gs-item className="lift flex flex-col rounded-[12px] border border-rule bg-cream-raised p-4">
@@ -245,7 +259,7 @@ export default async function DrugPage({ params }: Props) {
         </div>
 
         <Ruler className="mt-14" />
-        <Section title="Sources"><SourceList sources={p.sources} /></Section>
+        <Section title="Sources" id="sources"><SourceList sources={p.sources} /></Section>
       </Container>
     </DrugMotion>
   );

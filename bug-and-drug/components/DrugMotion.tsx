@@ -1,7 +1,7 @@
 'use client';
 /* Motion for a drug page, built with GSAP + ScrollTrigger.
    Each part animates once, as it scrolls into view, and then stays still, so nothing moves while you read a dose.
-   - Hero: the drug name rises letter by letter out of a mask; badges, summary, buttons and jump links follow in a short stagger.
+   - Hero: the drug name rises letter by letter out of a mask; badges, summary and buttons follow in a short stagger.
    - Section labels wipe in from the left.
    - Dose blocks slide and wipe in one after another, then a marker-pen highlight sweeps across each dose.
    - Combination cards settle from a slight tilt; their Synergy / Used together / Avoid tag pops.
@@ -41,7 +41,6 @@ export function DrugMotion({ children }: { children: ReactNode }) {
         .fromTo(q('[data-gs="badges"] > *'), { autoAlpha: 0, y: 8, scale: 0.92 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.4, stagger: 0.05, ease: 'back.out(2)' }, 0.35)
         .fromTo(q('[data-gs="lead"]'), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.6 }, 0.45)
         .fromTo(q('[data-gs="actions"] > *'), { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.07 }, 0.6)
-        .fromTo(q('[data-gs="jump"] > *'), { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.35, stagger: 0.03 }, 0.7)
         .fromTo(q('[data-gs="aside"]'), { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.7 }, 0.5);
 
       /* Section labels */
