@@ -36,7 +36,8 @@ function rank(items: SearchItem[], raw: string): Hit[] {
     }
     for (const b of item.brands ?? []) {
       const n = norm(b);
-      if (n.startsWith(q)) consider(1, b);
+      if (n === q) consider(0, b);
+      else if (n.startsWith(q)) consider(1, b);
       else if (q.length > 2 && n.includes(q)) consider(5, b);
     }
     if (best) hits.push(best);
