@@ -8,9 +8,10 @@ import { IndiaMarquee } from '@/components/landing/Marquee';
 import SplitText from '@/components/reactbits/SplitText';
 import CountUp from '@/components/reactbits/CountUp';
 import { CollegeSignup } from '@/components/CollegeSignup';
+import { HomeSearch, type SearchItem } from '@/components/HomeSearch';
 import { InstallButton } from '@/components/help/InstallButton';
 import { withBase } from '@/lib/base';
-import { loadCases, loadCoverage, loadDrugs, loadModules, loadOrganisms, loadSettings, loadTools } from '@/lib/content';
+import { loadCases, loadCoverage, loadDrugClasses, loadDrugs, loadModules, loadOrganismGroups, loadOrganisms, loadSettings, loadTools } from '@/lib/content';
 import { getMatrixData } from '@/lib/matrixData';
 import { displayRating } from '@/lib/ratings';
 import { catalogueStats } from '@/lib/stats';
@@ -51,6 +52,12 @@ export default function Landing() {
   const cases = loadCases().length;
   const { offer } = settings;
   const inr = (n: number) => `₹${n.toLocaleString('en-IN')}`;
+  const classNames = new Map(loadDrugClasses().map((c) => [c.id, c.name]));
+  const groupNames = new Map(loadOrganismGroups().map((g) => [g.id, g.name]));
+  const searchItems: SearchItem[] = [
+    ...drugs.map((d) => ({ kind: 'drug' as const, id: d.id, name: d.name, sub: classNames.get(d.class) ?? d.class, aka: d.aka, brands: d.brands })),
+    ...orgs.map((o) => ({ kind: 'org' as const, id: o.id, name: o.name, sub: groupNames.get(o.group) ?? o.group, aka: o.short !== o.name ? o.short : undefined })),
+  ];
 
   // Only what the matrix itself would show: unreviewed cells never reach the plate.
   const plate: PlateData = {
@@ -111,7 +118,8 @@ export default function Landing() {
             <p className="mt-4 max-w-xl text-[1.0625rem] leading-relaxed text-bench-muted sm:mt-5 sm:text-xl">
               {drugs.length} antibiotics against {orgs.length} organisms, {coverage.length.toLocaleString('en-IN')} coverage ratings, with India’s resistance built in.<span className="hidden sm:inline"> Then lessons and cases that turn it into prescribing.</span>
             </p>
-            <div data-tour="matrix" className="mt-5 flex flex-wrap gap-2.5 sm:mt-7 sm:gap-3">
+            <div className="mt-5 sm:mt-7"><HomeSearch items={searchItems} /></div>
+            <div data-tour="matrix" className="mt-4 flex flex-wrap gap-2.5 sm:mt-5 sm:gap-3">
               <ButtonLink href="/reference" size="lg" data-primary className="max-sm:!px-4 max-sm:!text-[1rem]">Open the matrix</ButtonLink>
               <ButtonLink href="/learn" size="lg" variant="bench" className="max-sm:!px-4 max-sm:!text-[1rem]">Free lessons</ButtonLink>
             </div>

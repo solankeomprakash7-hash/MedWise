@@ -47,10 +47,23 @@ export const DrugSchema = z.object({
   doses: z.array(z.object({ setting: z.string(), dose: z.string() })).default([]),
   dose_source: id.optional(),
   renal_adjustment: z.string().optional(),
+  hepatic_adjustment: z.string().optional(),
+  /** Pregnancy and breastfeeding, in words (no letter categories) */
+  pregnancy: z.string().optional(),
+  /** How to give it: infusion time, food, oral bioavailability, IV-to-oral switch */
+  administration: z.array(z.string()).default([]),
+  /** Side effects, commonest and most serious first */
   toxicities: z.array(z.string()).default([]),
+  /** What to check or watch for while the patient is on it */
+  monitoring: z.array(z.string()).default([]),
+  /** Major interactions only */
   interactions: z.array(z.string()).default([]),
   quirks: z.array(z.string()).default([]),
   india_notes: z.array(z.string()).default([]),
+  /** Examples of brands sold in India, alphabetical. Examples only, never a recommendation. */
+  brands: z.array(z.string()).default([]),
+  /** e.g. "Not marketed in India at the time of writing" */
+  brands_note: z.string().optional(),
   sources: z.array(id).min(1),
   reviewed: z.boolean(),
 });

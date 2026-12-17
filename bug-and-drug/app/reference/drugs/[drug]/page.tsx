@@ -17,7 +17,7 @@ export const dynamicParams = false;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getDrugPage((await params).drug);
-  return p ? { title: `${p.drug.name}: spectrum, dose and traps`, description: p.drug.summary } : {};
+  return p ? { title: `${p.drug.name}: dose, side effects, interactions and spectrum`, description: p.drug.summary } : {};
 }
 
 const VERDICT: Record<string, string> = { redundant: 'Redundant', complementary: 'Complementary', synergy: 'Synergy', depends: 'It depends' };
@@ -54,13 +54,78 @@ export default async function DrugPage({ params }: Props) {
               <GitCompareArrows className="size-4" aria-hidden /> Compare with another drug
             </Link>
           </div>
+          <nav aria-label="On this page" className="mt-6 flex flex-wrap gap-1.5">
+            {[['dose', 'Doses'], ...(drug.administration.length ? [['give', 'How to give']] : []), ['side-effects', 'Side effects'], ...(drug.monitoring.length ? [['watch', 'Look out for']] : []), ['interactions', 'Interactions'], ...(drug.pregnancy ? [['pregnancy', 'Pregnancy']] : []), ...(drug.brands.length || drug.brands_note ? [['brands', 'Brands']] : []), ['spectrum', 'Coverage']].map(([id, label]) => (
+              <a key={id} href={`#${id}`} className="label inline-flex min-h-9 items-center rounded-full border border-rule-strong px-3 !text-[0.75rem] text-ink-soft hover:border-red hover:text-red">{label}</a>
+            ))}
+          </nav>
         </Container>
       </section>
 
       <Container className="pb-16">
         <div className="grid gap-x-12 lg:grid-cols-[1fr_22rem]">
           <div className="min-w-0">
-            <Section title="Spectrum" id="spectrum">
+            <Section title="Doses by condition" id="dose">
+              {drug.doses.length ? (
+                <table className="w-full border-collapse text-left">
+                  <tbody>
+                    {drug.doses.map((d) => (
+                      <tr key={d.setting} className="border-b border-rule align-top">
+                        <th scope="row" className="w-[38%] py-3 pr-4 text-[1rem] font-normal leading-snug text-ink-soft">{d.setting}</th>
+                        <td className="py-3 text-[1.0625rem] leading-snug">{d.dose}</td>
+                      </tr>
+                    ))}
+                    {drug.renal_adjustment && (
+                      <tr className="border-b border-rule align-top">
+                        <th scope="row" className="py-3 pr-4 text-[1rem] font-normal leading-snug text-ink-soft">Kidney impairment</th>
+                        <td className="py-3 text-[1.0625rem] leading-snug">{drug.renal_adjustment}</td>
+                      </tr>
+                    )}
+                    {drug.hepatic_adjustment && (
+                      <tr className="border-b border-rule align-top">
+                        <th scope="row" className="py-3 pr-4 text-[1rem] font-normal leading-snug text-ink-soft">Liver impairment</th>
+                        <td className="py-3 text-[1.0625rem] leading-snug">{drug.hepatic_adjustment}</td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
+              ) : <p className="text-muted">Dose to be added.</p>}
+              <p className="mt-3 text-[0.9375rem] leading-snug text-muted">
+                Usual adult doses with normal kidney function, for learning. Check your formulary, the patient’s weight and kidney function, and drug levels where relevant.
+                {p.doseSource && <> Source: {p.doseSource.short}.</>}
+              </p>
+            </Section>
+
+            {drug.administration.length > 0 && <Section title="How to give it" id="give"><Bullets items={drug.administration} /></Section>}
+            <Section title="Side effects" id="side-effects"><Bullets items={drug.toxicities} /></Section>
+            {drug.monitoring.length > 0 && <Section title="Look out for" id="watch"><Bullets items={drug.monitoring} /></Section>}
+            <Section title="Major interactions" id="interactions"><Bullets items={drug.interactions} empty="No major interactions of note." /></Section>
+            {drug.pregnancy && (
+              <Section title="Pregnancy and breastfeeding" id="pregnancy">
+                <p className="max-w-2xl text-[1.0625rem] leading-snug">{drug.pregnancy}</p>
+              </Section>
+            )}
+            {(drug.brands.length > 0 || drug.brands_note) && (
+              <Section title="Brands in India" id="brands">
+                {drug.brands.length > 0 && (
+                  <ul className="flex flex-wrap gap-1.5">
+                    {drug.brands.map((b) => <li key={b} className="inline-flex min-h-9 items-center rounded-full border border-rule-strong bg-cream-raised px-3 text-[1rem]">{b}</li>)}
+                  </ul>
+                )}
+                {drug.brands_note && <p className="mt-3 text-[1rem] leading-snug text-ink-soft">{drug.brands_note}</p>}
+                <p className="mt-3 text-[0.9375rem] leading-snug text-muted">Examples of brands sold in India, in alphabetical order. Listed for recognition only, not as a recommendation. Brands and strengths change; check the pack.</p>
+              </Section>
+            )}
+            <Section title="Quirks and traps"><Bullets items={drug.quirks} /></Section>
+
+            {drug.india_notes.length > 0 && (
+              <aside aria-label="India notes" className="mt-10 border border-gold bg-gold-wash/50 px-5 py-4">
+                <p className="label !text-[0.75rem] text-gold-ink">India note</p>
+                <div className="mt-2 space-y-2 text-[1.0625rem] leading-snug">{drug.india_notes.map((n) => <p key={n}>{n}</p>)}</div>
+              </aside>
+            )}
+
+            <Section title="Coverage" id="spectrum">
               <p className="text-[1.0625rem] text-ink-soft">
                 Reliably covers <strong className="text-ink">{p.breadth}</strong> of {p.totalOrgs} organisms in the matrix
                 {p.breadth > 0 && (pct >= 100 ? <>: the broadest of all the drugs listed</> : pct < 5 ? <>: among the narrowest of the drugs listed</> : <>: broader than {pct}% of the other drugs listed</>)}.
@@ -90,42 +155,6 @@ export default async function DrugPage({ params }: Props) {
                 <div className="mt-3"><Legend /></div>
               </details>
             </Section>
-
-            <Section title="Usual adult dose" id="dose">
-              {drug.doses.length ? (
-                <table className="w-full border-collapse text-left">
-                  <tbody>
-                    {drug.doses.map((d) => (
-                      <tr key={d.setting} className="border-b border-rule align-top">
-                        <th scope="row" className="label w-[38%] py-3 pr-4 !text-[0.75rem] font-normal text-muted">{d.setting}</th>
-                        <td className="py-3 text-[1.0625rem] leading-snug">{d.dose}</td>
-                      </tr>
-                    ))}
-                    {drug.renal_adjustment && (
-                      <tr className="border-b border-rule align-top">
-                        <th scope="row" className="label py-3 pr-4 !text-[0.75rem] font-normal text-muted">Kidney impairment</th>
-                        <td className="py-3 text-[1.0625rem] leading-snug">{drug.renal_adjustment}</td>
-                      </tr>
-                    )}
-                  </tbody>
-                </table>
-              ) : <p className="text-muted">Dose to be added.</p>}
-              <p className="mt-3 text-[0.9375rem] leading-snug text-muted">
-                Usual adult doses with normal kidney function, for learning. Check your formulary, the patient’s weight and kidney function, and drug levels where relevant.
-                {p.doseSource && <> Source: {p.doseSource.short}.</>}
-              </p>
-            </Section>
-
-            <Section title="Key toxicities"><Bullets items={drug.toxicities} /></Section>
-            {drug.interactions.length > 0 && <Section title="Interactions"><Bullets items={drug.interactions} /></Section>}
-            <Section title="Quirks and traps"><Bullets items={drug.quirks} /></Section>
-
-            {drug.india_notes.length > 0 && (
-              <aside aria-label="India notes" className="mt-10 border border-gold bg-gold-wash/50 px-5 py-4">
-                <p className="label !text-[0.75rem] text-gold-ink">India note</p>
-                <div className="mt-2 space-y-2 text-[1.0625rem] leading-snug">{drug.india_notes.map((n) => <p key={n}>{n}</p>)}</div>
-              </aside>
-            )}
 
             {p.pearls.length > 0 && (
               <Section title="Redundancy Detector: common pairings">
