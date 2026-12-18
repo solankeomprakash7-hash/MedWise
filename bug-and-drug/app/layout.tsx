@@ -26,6 +26,8 @@ export const metadata: Metadata = {
   title: { default: `${settings.brand.product}: learn antibiotics properly`, template: `%s · MedWise Bug & Drug` },
   description: settings.brand.tagline,
   icons: { icon: withBase('/brand/icon-32.png'), apple: withBase('/brand/apple-touch-icon.png') },
+  // One installable MedWise app for the whole site (home, ECG, Bug & Drug): the main site's manifest.
+  manifest: '/medwise.webmanifest',
 };
 
 export const viewport: Viewport = { themeColor: '#121315', width: 'device-width', initialScale: 1, viewportFit: 'cover' };

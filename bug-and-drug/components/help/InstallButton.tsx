@@ -81,7 +81,7 @@ export function InstallButton({ variant = 'header', className }: { variant?: 'he
         </button>
       ) : (
         <button type="button" onClick={onClick} className={cx('inline-flex min-h-12 items-center justify-center gap-2 rounded-[8px] bg-marker px-5 font-semibold text-white transition-colors hover:bg-marker/90', className)}>
-          <Download className="size-5" aria-hidden /> Install Bug &amp; Drug
+          <Download className="size-5" aria-hidden /> Install the MedWise app
         </button>
       )}
       {help && createPortal(<InstallHelp ios={mode === 'ios'} onClose={() => setHelp(false)} />, document.body)}
@@ -99,7 +99,7 @@ function InstallHelp({ ios, onClose }: { ios: boolean; onClose: () => void }) {
     <div role="dialog" aria-modal="true" aria-labelledby="install-title" className="fixed inset-0 z-[70] flex items-end justify-center bg-black/55 p-3 sm:items-center" onClick={onClose}>
       <div className="max-h-[calc(100dvh-1.5rem)] w-full max-w-md overflow-y-auto rounded-[10px] bg-cream p-6 text-ink shadow-2xl" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-start justify-between gap-4">
-          <h2 id="install-title" className="text-2xl">Put Bug &amp; Drug on your home screen</h2>
+          <h2 id="install-title" className="text-2xl">Put MedWise on your home screen</h2>
           <button type="button" onClick={onClose} aria-label="Close" className="-mr-2 -mt-1 inline-flex size-11 items-center justify-center text-muted hover:text-ink"><X className="size-5" /></button>
         </div>
         <p className="mt-2 text-ink-soft">It opens full screen like an app, and the pages you have read stay available when the ward Wi-Fi drops.</p>

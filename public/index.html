@@ -12,6 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="brand/icon-32.png" type="image/png">
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<link rel="manifest" href="/medwise.webmanifest">
 <meta name="theme-color" content="#eef3f6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0d22" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -60,7 +61,7 @@ b.querySelector('a').onclick=function(){try{localStorage.setItem(k,'1')}catch(e)
     <div class="bar glass">
       <a class="logo" href="#top" aria-label="MedWise home"><img class="logo__mark" src="brand/logo-mark.png" alt="" width="252" height="272"><img class="logo__word" src="brand/logo-word.png" alt="" width="593" height="150"></a>
       <nav class="links" id="menu" aria-label="Main">
-        <a href="#modules">Modules</a><a href="/bug-and-drug">Bug &amp; Drug</a><a href="#reasoning">Reasoning</a><a href="#ecg">ECG course</a>
+        <a href="#modules">Modules</a><a href="/bug-and-drug">Bug &amp; Drug</a><a href="#reasoning">Reasoning</a><a href="#ecg">ECG course</a><a href="#install" data-install>Install app</a>
         <a class="links__cta btn lit" href="/ecg">Learn ECG</a>
       </nav>
       <a class="btn lit small bar__cta" href="/ecg">Learn ECG</a>
@@ -82,7 +83,7 @@ b.querySelector('a').onclick=function(){try{localStorage.setItem(k,'1')}catch(e)
         <div class="btn-row rise d3">
           <a class="btn lit" href="/ecg#/placement">Find my ECG level, free</a>
           <a class="btn" href="/bug-and-drug">Open Bug &amp; Drug, free</a>
-          <a class="btn" href="/ecg#/install"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Install the ECG app</a>
+          <button class="btn" type="button" data-install><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Install the MedWise app</button>
         </div>
       </div>
 
@@ -303,5 +304,34 @@ b.querySelector('a').onclick=function(){try{localStorage.setItem(k,'1')}catch(e)
 
 <script type="module" src="landing-glass.js"></script>
 <script type="module" src="landing.js"></script>
+<dialog id="install-help" class="install-help" aria-labelledby="ih-h">
+  <h2 id="ih-h">Install MedWise</h2>
+  <p>One app for the ECG course, Bug &amp; Drug and every MedWise tool.</p>
+  <ol data-ios hidden><li>Tap the <b>Share</b> button (square with an arrow) at the bottom of Safari.</li><li>Scroll and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>.</li></ol>
+  <ol data-other hidden><li>Open your browser's menu (<b>&#8942;</b> top right in Chrome).</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Tap <b>Install</b>.</li></ol>
+  <form method="dialog"><button class="btn lit">Got it</button></form>
+</dialog>
+<style>
+.install-help{max-width:min(420px,calc(100% - 32px));border:0;border-radius:18px;padding:22px 22px 18px;color:#0b0d22;background:#fff;box-shadow:0 20px 60px rgba(11,13,34,.35)}
+.install-help::backdrop{background:rgba(11,13,34,.45)}
+.install-help h2{font-size:1.3rem;margin:0 0 6px}.install-help p{margin:0 0 10px}
+.install-help ol{margin:0 0 16px;padding-left:1.2em;line-height:1.55}
+</style>
+<script>
+(function(){
+  if('serviceWorker' in navigator) addEventListener('load',function(){navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(function(){})});
+  var deferred=null,btns=document.querySelectorAll('[data-install]'),dlg=document.getElementById('install-help');
+  var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  if(standalone){btns.forEach(function(b){b.hidden=true;b.style.display='none'});return}
+  addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e});
+  addEventListener('appinstalled',function(){deferred=null;btns.forEach(function(b){b.style.display='none'})});
+  var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.userAgent.indexOf('Macintosh')>-1&&navigator.maxTouchPoints>1);
+  btns.forEach(function(b){b.addEventListener('click',function(ev){ev.preventDefault();
+    if(deferred){deferred.prompt();deferred.userChoice.finally(function(){deferred=null});return}
+    dlg.querySelector('[data-ios]').hidden=!ios;dlg.querySelector('[data-other]').hidden=ios;
+    if(dlg.showModal)dlg.showModal();else alert(ios?'Tap Share, then Add to Home Screen.':'Open the browser menu and tap Install app.');
+  })});
+})();
+</script>
 </body>
 </html>
