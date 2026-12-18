@@ -122,7 +122,7 @@ export default async function OrganismPage({ params }: Props) {
             </DSec>
           )}
           {lab && (
-            <DSec n={num()} title="How it does in Indian labs" sub={lab.axis === 'region' ? 'ICMR AMRSN 2025, by region of India.' : 'ICMR AMRSN 2025, sorted for where you treat.'} id="lab" span={sp['lab']}>
+            <DSec n={num()} title="How it does in Indian labs" sub={lab.axis === 'region' ? 'ICMR AMRSN 2025, all India.' : 'ICMR AMRSN 2025, sorted for where you treat.'} id="lab" span={sp['lab']}>
               <AmrsnBars e={lab} source={labSrc} />
             </DSec>
           )}

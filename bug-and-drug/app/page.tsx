@@ -138,7 +138,7 @@ export default function Landing() {
               <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-agar font-mono text-[0.9375rem] font-semibold">1</span>
               <span>
                 <span className="block text-[1.125rem] font-semibold leading-snug">Tell us where you treat</span>
-                <span className="mt-1 block text-ink-soft">Bug pages then sort Indian lab results (ICMR AMRSN 2025) for OPD, ward or ICU, and for your region where the report has it. Saved on this phone only.</span>
+                <span className="mt-1 block text-ink-soft">Bug pages then sort Indian lab results (ICMR AMRSN 2025) for OPD, ward or ICU. Saved on this phone only.</span>
               </span>
             </div>
             <SetupPicker />

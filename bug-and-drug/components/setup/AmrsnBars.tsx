@@ -10,20 +10,14 @@ const COLS = {
   total: ['All'],
 } as const;
 
-/** % susceptible in Indian labs, sorted for the reader's own setting (or region, for typhoid). */
+/** % susceptible in Indian labs, sorted for the reader's own setting. Region columns are not shown for now (all-India only). */
 export function AmrsnBars({ e, source }: { e: AmrsnEntry; source: string }) {
   const [s] = useSetup();
   const cols: readonly string[] = COLS[e.axis];
   let col = 0;
   let note = '';
   if (e.axis === 'setting' && s.setting) col = cols.indexOf(s.setting === 'opd' ? 'OPD' : s.setting === 'ward' ? 'Ward' : 'ICU');
-  if (e.axis === 'region' && s.region) {
-    const i = cols.indexOf(s.region);
-    if (e.rows.some((r) => r.s[i] != null)) col = i;
-    else note = `Too few isolates from the ${s.region} region (under 30), so national figures are shown.`;
-  }
   if (e.axis === 'total' && s.setting) note = 'The report gives no OPD, ward or ICU split for this bug; all samples are shown.';
-  if (e.axis !== 'region' && s.region) note = [note, 'Region-wise figures exist only for typhoid.'].filter(Boolean).join(' ');
   const rows = [...e.rows].sort((a, b) => (b.s[col] ?? -1) - (a.s[col] ?? -1));
   return (
     <div>
@@ -45,7 +39,7 @@ export function AmrsnBars({ e, source }: { e: AmrsnEntry; source: string }) {
       </ul>
       {note && <p className="mt-3 border-l-2 border-gold pl-3 font-serif text-[1rem] text-ink-soft">{note}</p>}
       <details className="mt-4">
-        <summary className="label cursor-pointer !text-[0.75rem] text-agar-deep">{s.setting || s.region ? 'Change where you treat' : 'Tell us where you treat to sort this for you'}</summary>
+        <summary className="label cursor-pointer !text-[0.75rem] text-agar-deep">{s.setting ? 'Change where you treat' : 'Tell us where you treat to sort this for you'}</summary>
         <SetupPicker className="mt-3" />
       </details>
       <p className="mt-4 font-mono text-[0.75rem] leading-relaxed text-muted">
