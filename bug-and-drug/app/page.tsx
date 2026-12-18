@@ -15,7 +15,7 @@ import { CollegeSignup } from '@/components/CollegeSignup';
 import { HomeSearch, type SearchItem } from '@/components/HomeSearch';
 import { InstallButton } from '@/components/help/InstallButton';
 import { withBase } from '@/lib/base';
-import { loadCases, loadCoverage, loadDrugClasses, loadDrugs, loadModules, loadOrganismGroups, loadOrganisms, loadSettings, loadTools } from '@/lib/content';
+import { loadCases, loadCoverage, loadDrugClasses, loadDrugs, loadModules, loadOrganismGroups, loadOrganisms, loadSettings, loadTools, loadTb } from '@/lib/content';
 import { getMatrixData } from '@/lib/matrixData';
 import { displayRating } from '@/lib/ratings';
 import { catalogueStats } from '@/lib/stats';
@@ -60,6 +60,7 @@ export default function Landing() {
   const groupNames = new Map(loadOrganismGroups().map((g) => [g.id, g.name]));
   const searchItems: SearchItem[] = [
     ...drugs.map((d) => ({ kind: 'drug' as const, id: d.id, name: d.name, sub: classNames.get(d.class) ?? d.class, aka: d.aka, brands: d.brands })),
+    ...loadTb().filter((t) => !t.drug).map((t) => ({ kind: 'tb' as const, id: t.id, name: t.name, sub: `TB · ${t.group}`, aka: t.abbr, brands: t.brands })),
     ...orgs.map((o) => ({ kind: 'org' as const, id: o.id, name: o.name, sub: groupNames.get(o.group) ?? o.group, aka: o.short !== o.name ? o.short : undefined })),
   ];
 

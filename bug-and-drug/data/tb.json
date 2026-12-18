@@ -1,0 +1,685 @@
+[
+  {
+    "id": "isoniazid",
+    "name": "Isoniazid",
+    "abbr": "H",
+    "kind": "drug",
+    "type": "Single drug",
+    "group": "First-line",
+    "use": "DS-TB; TB preventive therapy (6H); with rifapentine in 3HP",
+    "brands": [
+      "Isokin (Pfizer)"
+    ],
+    "strengths": "100 mg, 300 mg; 100 mg DT (paediatric)",
+    "dose": "5 mg/kg (max 300 mg) OD",
+    "monitoring": [
+      "Hepatitis",
+      "Peripheral neuropathy — give pyridoxine"
+    ],
+    "supply": "NTEP free + retail"
+  },
+  {
+    "id": "rifampicin",
+    "name": "Rifampicin",
+    "abbr": "R",
+    "kind": "drug",
+    "type": "Single drug",
+    "group": "First-line (rifamycin)",
+    "use": "DS-TB",
+    "brands": [
+      "R-Cin (Lupin)",
+      "Rimactane (Novartis)"
+    ],
+    "strengths": "150, 300, 450, 600 mg",
+    "dose": "10 mg/kg (max 600 mg) OD",
+    "monitoring": [
+      "Hepatitis",
+      "Orange body fluids",
+      "Strong CYP inducer (ART, OCPs, warfarin)"
+    ],
+    "supply": "NTEP free + retail",
+    "drug": "rifampicin"
+  },
+  {
+    "id": "pyrazinamide",
+    "name": "Pyrazinamide",
+    "abbr": "Z",
+    "kind": "drug",
+    "type": "Single drug",
+    "group": "First-line",
+    "use": "DS-TB intensive phase; DR-TB regimens",
+    "brands": [
+      "Pyzina (Lupin)"
+    ],
+    "strengths": "500, 750 mg; 150 mg DT",
+    "dose": "25 mg/kg OD",
+    "monitoring": [
+      "Hepatitis",
+      "Hyperuricaemia, arthralgia"
+    ],
+    "supply": "NTEP free + retail"
+  },
+  {
+    "id": "ethambutol",
+    "name": "Ethambutol",
+    "abbr": "E",
+    "kind": "drug",
+    "type": "Single drug",
+    "group": "First-line",
+    "use": "DS-TB; DR-TB regimens",
+    "brands": [
+      "Combutol (Lupin)",
+      "Myambutol"
+    ],
+    "strengths": "400, 800 mg; 100 mg DT",
+    "dose": "15–20 mg/kg OD",
+    "monitoring": [
+      "Optic neuritis — check acuity and colour vision",
+      "Dose-adjust in CKD"
+    ],
+    "supply": "NTEP free + retail"
+  },
+  {
+    "id": "rifapentine",
+    "name": "Rifapentine",
+    "abbr": "P",
+    "kind": "drug",
+    "type": "Single drug",
+    "group": "Rifamycin",
+    "use": "TB preventive therapy (3HP, with isoniazid)",
+    "brands": [
+      "NTEP-supplied (150 mg)",
+      "Priftin (Sanofi) internationally"
+    ],
+    "strengths": "150 mg",
+    "dose": "900 mg once weekly × 12 doses (≥50 kg, with INH 900 mg)",
+    "monitoring": [
+      "Flu-like reactions",
+      "Hepatitis",
+      "CYP induction"
+    ],
+    "supply": "NTEP free"
+  },
+  {
+    "id": "rifabutin",
+    "name": "Rifabutin",
+    "abbr": "Rfb",
+    "kind": "drug",
+    "type": "Single drug",
+    "group": "Rifamycin",
+    "use": "TB in PLHIV on protease inhibitors",
+    "brands": [],
+    "strengths": "150 mg",
+    "dose": "150 mg OD with boosted PI; 300 mg OD otherwise",
+    "monitoring": [
+      "Uveitis, neutropenia",
+      "Fewer interactions than rifampicin"
+    ],
+    "supply": "Retail / programme on request"
+  },
+  {
+    "id": "streptomycin",
+    "name": "Streptomycin",
+    "abbr": "S",
+    "kind": "drug",
+    "type": "Single drug",
+    "group": "Injectable aminoglycoside",
+    "use": "Rarely used now",
+    "brands": [
+      "Ambistryn-S (Piramal)"
+    ],
+    "strengths": "0.75 g, 1 g vial",
+    "dose": "15 mg/kg IM OD",
+    "monitoring": [
+      "Ototoxicity, nephrotoxicity"
+    ],
+    "supply": "Retail",
+    "drug": "streptomycin"
+  },
+  {
+    "id": "hrze-4fdc",
+    "name": "HRZE 4FDC (H75 + R150 + Z400 + E275)",
+    "abbr": "HRZE",
+    "kind": "fdc",
+    "type": "FDC",
+    "group": "First-line combination",
+    "use": "DS-TB intensive phase (2 months, daily)",
+    "brands": [
+      "Forecox (Macleods)",
+      "Akurit-4 (Lupin)",
+      "NTEP DSTB-IP strip"
+    ],
+    "strengths": "Per tablet: H75/R150/Z400/E275",
+    "dose": "Weight band: 2 tabs (25–34 kg) to 5 tabs (≥75 kg) OD",
+    "monitoring": [
+      "As for components"
+    ],
+    "supply": "NTEP free + retail",
+    "parts": [
+      "isoniazid",
+      "rifampicin",
+      "pyrazinamide",
+      "ethambutol"
+    ]
+  },
+  {
+    "id": "hre-3fdc",
+    "name": "HRE 3FDC (H75 + R150 + E275)",
+    "abbr": "HRE",
+    "kind": "fdc",
+    "type": "FDC",
+    "group": "First-line combination",
+    "use": "DS-TB continuation phase (4 months, daily)",
+    "brands": [
+      "NTEP DSTB-CP strip"
+    ],
+    "strengths": "Per tablet: H75/R150/E275",
+    "dose": "Same weight bands as 4FDC",
+    "monitoring": [
+      "As for components"
+    ],
+    "supply": "NTEP free",
+    "parts": [
+      "isoniazid",
+      "rifampicin",
+      "ethambutol"
+    ]
+  },
+  {
+    "id": "hr-2fdc",
+    "name": "HR 2FDC (H + R)",
+    "abbr": "HR",
+    "kind": "fdc",
+    "type": "FDC",
+    "group": "First-line combination",
+    "use": "Continuation phase in private sector when E not used",
+    "brands": [
+      "R-Cinex (Lupin)"
+    ],
+    "strengths": "R450/H300, R600/H300",
+    "dose": "1 tablet OD (by weight)",
+    "monitoring": [
+      "As for components"
+    ],
+    "supply": "Retail",
+    "parts": [
+      "isoniazid",
+      "rifampicin"
+    ]
+  },
+  {
+    "id": "hrze-combipack",
+    "name": "HRZE combipack (loose tablets in one kit)",
+    "abbr": "Kit",
+    "kind": "fdc",
+    "type": "FDC / combipack",
+    "group": "First-line combination",
+    "use": "Private-sector intensive phase",
+    "brands": [
+      "AKT-4 (Lupin)",
+      "Forecox Kit (Macleods)"
+    ],
+    "strengths": "R450 + H300 + E800 + Z750 per kit",
+    "dose": "1 kit OD",
+    "monitoring": [
+      "Less preferred than true FDC (pill burden)"
+    ],
+    "supply": "Retail",
+    "parts": [
+      "isoniazid",
+      "rifampicin",
+      "pyrazinamide",
+      "ethambutol"
+    ]
+  },
+  {
+    "id": "paediatric-fdc",
+    "name": "Paediatric HRZ 3FDC dispersible + E 100 DT",
+    "abbr": "Paed",
+    "kind": "fdc",
+    "type": "FDC (paediatric)",
+    "group": "First-line combination",
+    "use": "Paediatric DS-TB",
+    "brands": [
+      "NTEP paediatric DSTB strips"
+    ],
+    "strengths": "H50/R75/Z150 DT; E100 DT",
+    "dose": "By paediatric weight band",
+    "monitoring": [
+      "As for components"
+    ],
+    "supply": "NTEP free",
+    "parts": [
+      "isoniazid",
+      "rifampicin",
+      "pyrazinamide",
+      "ethambutol"
+    ]
+  },
+  {
+    "id": "bedaquiline",
+    "name": "Bedaquiline",
+    "abbr": "Bdq",
+    "kind": "drug",
+    "type": "Single drug",
+    "group": "Diarylquinoline — WHO Group A",
+    "use": "BPaLM/BPaL; shorter and longer oral DR-TB regimens",
+    "brands": [
+      "Sirturo (J&J)",
+      "NTEP-supplied"
+    ],
+    "strengths": "100 mg; 20 mg (paediatric)",
+    "dose": "400 mg OD × 2 wk, then 200 mg thrice weekly",
+    "monitoring": [
+      "QT prolongation — ECG",
+      "Hepatitis"
+    ],
+    "supply": "NTEP free"
+  },
+  {
+    "id": "pretomanid",
+    "name": "Pretomanid",
+    "abbr": "Pa",
+    "kind": "drug",
+    "type": "Single drug",
+    "group": "Nitroimidazole",
+    "use": "BPaLM / BPaL only",
+    "brands": [
+      "NTEP-supplied"
+    ],
+    "strengths": "200 mg",
+    "dose": "200 mg OD × 26 wk",
+    "monitoring": [
+      "Hepatitis, peripheral and optic neuropathy (with linezolid)"
+    ],
+    "supply": "NTEP free"
+  },
+  {
+    "id": "linezolid",
+    "name": "Linezolid",
+    "abbr": "Lzd",
+    "kind": "drug",
+    "type": "Single drug",
+    "group": "Oxazolidinone — WHO Group A",
+    "use": "BPaLM/BPaL; DR-TB regimens",
+    "brands": [
+      "Linospan (Cipla)",
+      "Lizolid (Glenmark)"
+    ],
+    "strengths": "600 mg",
+    "dose": "600 mg OD (BPaLM)",
+    "monitoring": [
+      "Myelosuppression, peripheral and optic neuropathy, lactic acidosis"
+    ],
+    "supply": "NTEP free + retail",
+    "drug": "linezolid"
+  },
+  {
+    "id": "moxifloxacin",
+    "name": "Moxifloxacin",
+    "abbr": "Mfx",
+    "kind": "drug",
+    "type": "Single drug",
+    "group": "Fluoroquinolone — WHO Group A",
+    "use": "BPaLM; DR-TB regimens",
+    "brands": [
+      "Avelox (Bayer)",
+      "NTEP-supplied"
+    ],
+    "strengths": "400 mg; 100 mg DT",
+    "dose": "400 mg OD",
+    "monitoring": [
+      "QT prolongation",
+      "Tendinopathy"
+    ],
+    "supply": "NTEP free + retail",
+    "drug": "moxifloxacin"
+  },
+  {
+    "id": "levofloxacin",
+    "name": "Levofloxacin",
+    "abbr": "Lfx",
+    "kind": "drug",
+    "type": "Single drug",
+    "group": "Fluoroquinolone — WHO Group A",
+    "use": "Shorter/longer DR-TB regimens; H-resistant TB",
+    "brands": [
+      "Levoflox (Cipla)",
+      "Glevo (Glenmark)"
+    ],
+    "strengths": "250, 500, 750 mg; 100 mg DT",
+    "dose": "750–1000 mg OD (weight-based)",
+    "monitoring": [
+      "QT prolongation",
+      "Tendinopathy"
+    ],
+    "supply": "NTEP free + retail",
+    "drug": "levofloxacin"
+  },
+  {
+    "id": "clofazimine",
+    "name": "Clofazimine",
+    "abbr": "Cfz",
+    "kind": "drug",
+    "type": "Single drug",
+    "group": "Riminophenazine — WHO Group B",
+    "use": "Shorter and longer DR-TB regimens",
+    "brands": [
+      "Lamprene (Novartis)"
+    ],
+    "strengths": "50, 100 mg",
+    "dose": "100 mg OD",
+    "monitoring": [
+      "Skin discolouration",
+      "QT prolongation"
+    ],
+    "supply": "NTEP free"
+  },
+  {
+    "id": "cycloserine",
+    "name": "Cycloserine",
+    "abbr": "Cs",
+    "kind": "drug",
+    "type": "Single drug",
+    "group": "WHO Group B",
+    "use": "Longer DR-TB regimens",
+    "brands": [
+      "NTEP-supplied"
+    ],
+    "strengths": "250 mg; 125 mg (paediatric)",
+    "dose": "10–15 mg/kg (500–750 mg) daily",
+    "monitoring": [
+      "Psychosis, depression, seizures — give pyridoxine"
+    ],
+    "supply": "NTEP free"
+  },
+  {
+    "id": "delamanid",
+    "name": "Delamanid",
+    "abbr": "Dlm",
+    "kind": "drug",
+    "type": "Single drug",
+    "group": "Nitroimidazole — WHO Group C",
+    "use": "Longer DR-TB regimens",
+    "brands": [
+      "Deltyba (Otsuka)",
+      "NTEP-supplied"
+    ],
+    "strengths": "50 mg",
+    "dose": "100 mg BD × 24 wk",
+    "monitoring": [
+      "QT prolongation"
+    ],
+    "supply": "NTEP free"
+  },
+  {
+    "id": "ethionamide",
+    "name": "Ethionamide",
+    "abbr": "Eto",
+    "kind": "drug",
+    "type": "Single drug",
+    "group": "Thioamide — WHO Group C",
+    "use": "Shorter DR-TB regimen; TB meningitis",
+    "brands": [
+      "NTEP-supplied"
+    ],
+    "strengths": "250 mg; 125 mg DT",
+    "dose": "15–20 mg/kg (max 1 g) daily",
+    "monitoring": [
+      "GI upset, hypothyroidism, hepatitis"
+    ],
+    "supply": "NTEP free"
+  },
+  {
+    "id": "pas",
+    "name": "p-Aminosalicylic acid",
+    "abbr": "PAS",
+    "kind": "drug",
+    "type": "Single drug",
+    "group": "WHO Group C",
+    "use": "Longer DR-TB regimens (rarely)",
+    "brands": [],
+    "strengths": "Granules 4 g sachet",
+    "dose": "8–12 g/day in 2–3 doses",
+    "monitoring": [
+      "GI intolerance, hypothyroidism"
+    ],
+    "supply": "NTEP free"
+  },
+  {
+    "id": "amikacin",
+    "name": "Amikacin",
+    "abbr": "Am",
+    "kind": "drug",
+    "type": "Single drug",
+    "group": "Aminoglycoside — WHO Group C",
+    "use": "Longer DR-TB regimens when oral options fail",
+    "brands": [
+      "Mikacin (Aristo)"
+    ],
+    "strengths": "500 mg/2 mL",
+    "dose": "15 mg/kg IM/IV OD",
+    "monitoring": [
+      "Ototoxicity (audiometry), nephrotoxicity"
+    ],
+    "supply": "NTEP free + retail",
+    "drug": "amikacin"
+  },
+  {
+    "id": "meropenem-clavulanate",
+    "name": "Meropenem + clavulanate",
+    "abbr": "Mpm-Clv",
+    "kind": "drug",
+    "type": "Combination (separate products)",
+    "group": "Carbapenem — WHO Group C",
+    "use": "Longer XDR-TB regimens",
+    "brands": [
+      "Meronem (Pfizer) + Augmentin (GSK)"
+    ],
+    "strengths": "1 g vial; clavulanate as amox-clav",
+    "dose": "Meropenem 1 g TDS + clavulanate",
+    "monitoring": [
+      "Clavulanate is essential",
+      "IV access needed"
+    ],
+    "supply": "NTEP / hospital",
+    "drug": "meropenem"
+  },
+  {
+    "id": "high-dose-isoniazid",
+    "name": "High-dose isoniazid",
+    "abbr": "Hh",
+    "kind": "drug",
+    "type": "Single drug",
+    "group": "First-line drug used at high dose",
+    "use": "Shorter DR-TB regimen (inhA mutation only)",
+    "brands": [
+      "Isokin (Pfizer)"
+    ],
+    "strengths": "300 mg",
+    "dose": "10–15 mg/kg OD",
+    "monitoring": [
+      "Hepatitis, neuropathy — pyridoxine"
+    ],
+    "supply": "NTEP free",
+    "parts": [
+      "isoniazid"
+    ]
+  },
+  {
+    "id": "2hrze-4hre",
+    "name": "2HRZE / 4HRE",
+    "abbr": "2HRZE/4HRE",
+    "kind": "regimen",
+    "type": "Regimen",
+    "group": "DS-TB regimen",
+    "use": "All new and previously treated drug-sensitive TB",
+    "brands": [],
+    "strengths": "",
+    "dose": "6 months daily, weight-band FDCs",
+    "monitoring": [
+      "LFT if risk factors",
+      "Vision checks"
+    ],
+    "supply": "NTEP free",
+    "parts": [
+      "hrze-4fdc",
+      "hre-3fdc"
+    ],
+    "made_of": "Uses 4FDC then 3FDC"
+  },
+  {
+    "id": "3hp",
+    "name": "3HP (rifapentine + isoniazid weekly)",
+    "abbr": "3HP",
+    "kind": "regimen",
+    "type": "Regimen",
+    "group": "TB preventive therapy",
+    "use": "Household contacts and PLHIV (TPT)",
+    "brands": [
+      "NTEP-supplied"
+    ],
+    "strengths": "P150 mg + H300 mg",
+    "dose": "Once weekly × 12 weeks",
+    "monitoring": [
+      "Flu-like reactions"
+    ],
+    "supply": "NTEP free",
+    "parts": [
+      "rifapentine",
+      "isoniazid"
+    ]
+  },
+  {
+    "id": "6h",
+    "name": "6H",
+    "abbr": "6H",
+    "kind": "regimen",
+    "type": "Regimen",
+    "group": "TB preventive therapy",
+    "use": "TPT alternative (e.g., children, PLHIV)",
+    "brands": [
+      "Isokin (Pfizer)"
+    ],
+    "strengths": "",
+    "dose": "Isoniazid daily × 6 months",
+    "monitoring": [
+      "Hepatitis, neuropathy"
+    ],
+    "supply": "NTEP free",
+    "parts": [
+      "isoniazid"
+    ]
+  },
+  {
+    "id": "bpalm",
+    "name": "BPaLM",
+    "abbr": "BPaLM",
+    "kind": "regimen",
+    "type": "Regimen",
+    "group": "DR-TB regimen",
+    "use": "MDR/RR-TB, fluoroquinolone-susceptible (age ≥14)",
+    "brands": [],
+    "strengths": "",
+    "dose": "6 months (26 weeks)",
+    "monitoring": [
+      "ECG, CBC, LFT, vision, neuropathy screening"
+    ],
+    "supply": "NTEP free",
+    "parts": [
+      "bedaquiline",
+      "pretomanid",
+      "linezolid",
+      "moxifloxacin"
+    ],
+    "made_of": "Bdq + Pa + Lzd + Mfx"
+  },
+  {
+    "id": "bpal",
+    "name": "BPaL",
+    "abbr": "BPaL",
+    "kind": "regimen",
+    "type": "Regimen",
+    "group": "DR-TB regimen",
+    "use": "Pre-XDR TB (fluoroquinolone-resistant)",
+    "brands": [],
+    "strengths": "",
+    "dose": "6 months (extendable to 9)",
+    "monitoring": [
+      "As BPaLM"
+    ],
+    "supply": "NTEP free",
+    "parts": [
+      "bedaquiline",
+      "pretomanid",
+      "linezolid"
+    ],
+    "made_of": "Bdq + Pa + Lzd"
+  },
+  {
+    "id": "shorter-oral-regimen",
+    "name": "Shorter oral Bdq-containing regimen",
+    "abbr": "Shorter",
+    "kind": "regimen",
+    "type": "Regimen",
+    "group": "DR-TB regimen",
+    "use": "MDR/RR-TB not eligible for BPaLM",
+    "brands": [],
+    "strengths": "",
+    "dose": "9–11 months",
+    "monitoring": [
+      "ECG, LFT, thyroid"
+    ],
+    "supply": "NTEP free",
+    "parts": [
+      "bedaquiline",
+      "levofloxacin",
+      "clofazimine",
+      "pyrazinamide",
+      "ethambutol",
+      "high-dose-isoniazid",
+      "ethionamide"
+    ],
+    "made_of": "Bdq + Lfx + Cfz + Z + E + Hh + Eto (per NTEP)"
+  },
+  {
+    "id": "longer-oral-regimen",
+    "name": "Longer oral M/XDR-TB regimen",
+    "abbr": "Longer",
+    "kind": "regimen",
+    "type": "Regimen",
+    "group": "DR-TB regimen",
+    "use": "XDR-TB or failure/ineligibility for shorter regimens",
+    "brands": [],
+    "strengths": "",
+    "dose": "18–20 months",
+    "monitoring": [
+      "Drug-specific monitoring"
+    ],
+    "supply": "NTEP free",
+    "made_of": "Individualised (Group A + B, then C)"
+  },
+  {
+    "id": "lfx-rze",
+    "name": "(Lfx)RZE — H mono/poly-resistant",
+    "abbr": "(Lfx)RZE",
+    "kind": "regimen",
+    "type": "Regimen",
+    "group": "DR-TB regimen",
+    "use": "Isoniazid-resistant, rifampicin-susceptible TB",
+    "brands": [],
+    "strengths": "",
+    "dose": "6 months",
+    "monitoring": [
+      "QT, LFT"
+    ],
+    "supply": "NTEP free",
+    "parts": [
+      "levofloxacin",
+      "rifampicin",
+      "pyrazinamide",
+      "ethambutol"
+    ],
+    "made_of": "Lfx + 4FDC/RZE"
+  }
+]

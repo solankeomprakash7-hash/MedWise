@@ -8,6 +8,7 @@ const TABS = [
   { href: '/reference', label: 'Spectrum Matrix' },
   { href: '/reference/drugs', label: 'Drugs' },
   { href: '/reference/organisms', label: 'Organisms' },
+  { href: '/reference/tb', label: 'TB drugs' },
 ];
 
 export function ReferenceTabs({ active }: { active: string }) {

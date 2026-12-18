@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { AwareBadge, ReferenceTabs } from '@/components/reference';
 import { Container } from '@/components/ui';
 import { getReferenceIndex } from '@/lib/reference';
@@ -19,6 +21,14 @@ export default function DrugsIndex() {
       <nav aria-label="Jump to class" className="mt-5 flex flex-wrap gap-2">
         {classes.map((c) => <a key={c.id} href={`#${c.id}`} className="label min-h-9 rounded-full border border-rule-strong px-3 py-2 !text-[0.75rem] text-ink-soft hover:border-red hover:text-red">{c.name}</a>)}
       </nav>
+      <Link href="/reference/tb" className="lift mt-6 flex flex-wrap items-center justify-between gap-3 rounded-[14px] bg-bench px-5 py-4 text-bench-ink hover:ring-2 hover:ring-agar">
+        <span>
+          <span className="label !text-[0.75rem] text-agar">New · India NTEP</span>
+          <span className="mt-1 block font-display text-[1.375rem] font-extrabold leading-tight">TB drugs, combinations and regimens</span>
+          <span className="mt-0.5 block font-serif text-[1rem] text-bench-muted">HRZE strips, BPaLM, 3HP and every second-line drug, with doses and brands.</span>
+        </span>
+        <ArrowRight className="size-5 text-agar" aria-hidden />
+      </Link>
       <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-10 lg:grid-cols-2">
         {classes.map((c) => (
           <section key={c.id} id={c.id} className="min-w-0 scroll-mt-24">

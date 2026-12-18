@@ -5,14 +5,16 @@ import { ArrowRight, GitCompareArrows } from 'lucide-react';
 import { MechanismDiagram } from '@/components/MechanismDiagram';
 import { Legend, RatingSwatch } from '@/components/Legend';
 import { AwareBadge, DraftBadge, RatingChip, SourceList } from '@/components/reference';
-import type { ReactNode } from 'react';
 import { Container, Ruler } from '@/components/ui';
-import { loadDrugs } from '@/lib/content';
+import { loadDrugs, loadTb } from '@/lib/content';
 import { LEGEND_ORDER, RATING_META } from '@/lib/ratings';
 import { getDrugPage } from '@/lib/reference';
 import { DoseText, DrugMotion } from '@/components/DrugMotion';
 import { DrugSectionNav } from '@/components/DrugSectionNav';
 import { DrugAnimatedList } from '@/components/DrugAnimatedList';
+import { DSec, GlanceRow, Glow, Lines } from '@/components/drugPage';
+import { Gradient } from '@/components/Gradient';
+import { StarButton } from '@/components/StarButton';
 
 type Props = { params: Promise<{ drug: string }> };
 
@@ -36,8 +38,11 @@ export default async function DrugPage({ params }: Props) {
   const p = getDrugPage((await params).drug);
   if (!p) notFound();
   const { drug } = p;
+  const tb = loadTb().find((t) => t.drug === drug.id);
+  const lead = drug.doses[0];
   const navItems = ([
     ['dose', 'Doses', true],
+    ['tb', 'In TB', !!tb],
     ['give', 'How to give', drug.administration.length > 0],
     ['side-effects', 'Side effects', true],
     ['watch', 'Look out for', drug.monitoring.length > 0],
@@ -57,29 +62,48 @@ export default async function DrugPage({ params }: Props) {
 
   return (
     <DrugMotion>
-      <section className="border-b border-rule bg-paper/50">
-        <Container className="py-8 sm:py-12">
-          <nav aria-label="Breadcrumb" className="label !text-[0.75rem] text-muted">
-            <Link href="/reference" className="hover:text-ink">Reference</Link> /{' '}
-            <Link href="/reference/drugs" className="hover:text-ink">Drugs</Link> / <span className="text-ink-soft">{p.className}</span>
-          </nav>
-          <p data-gs="kicker" className="label mt-5 text-red">{p.className}</p>
-          <h1 data-gs="title" className="mt-2 font-display text-[2.75rem] font-black leading-[0.95] tracking-[-0.03em] [font-stretch:112%] sm:text-[4.75rem]">{drug.name}</h1>
-          {drug.aka && <p className="mt-3 font-serif text-lg italic text-ink-soft">Also: {drug.aka}</p>}
-          <div data-gs="badges" className="mt-4 flex flex-wrap items-center gap-2">
-            <AwareBadge group={drug.aware} note={drug.aware_note} />
-            {drug.routes.map((r) => <span key={r} className="label inline-flex h-6 items-center border border-ink px-2 !text-[0.75rem]">{r}</span>)}
-            <DraftBadge reviewed={drug.reviewed} />
+      <section className="border-b border-bench-rule bg-bench text-bench-ink">
+        <Container className="grid grid-cols-1 items-start gap-8 py-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_23rem] lg:gap-12">
+          <div className="min-w-0">
+            <nav aria-label="Breadcrumb" className="label !text-[0.75rem] text-bench-muted">
+              <Link href="/reference" className="hover:text-bench-ink">Reference</Link> /{' '}
+              <Link href="/reference/drugs" className="hover:text-bench-ink">Drugs</Link> / <span className="text-bench-ink">{p.className}</span>
+            </nav>
+            <p data-gs="kicker" className="label mt-5 !text-[0.8125rem]"><Gradient on="bench">{p.className}</Gradient></p>
+            <h1 data-gs="title" className="mt-2 font-display text-[2.75rem] font-black leading-[0.95] tracking-[-0.03em] [font-stretch:112%] sm:text-[4.75rem]">{drug.name}</h1>
+            {drug.aka && <p className="mt-3 font-serif text-lg italic text-bench-muted">Also: {drug.aka}</p>}
+            <div data-gs="badges" className="mt-4 flex flex-wrap items-center gap-2">
+              <span className="rounded-[5px] bg-cream-raised"><AwareBadge group={drug.aware} note={drug.aware_note} /></span>
+              {drug.routes.map((r) => <span key={r} className="label inline-flex h-6 items-center rounded-[4px] border border-bench-rule px-2 !text-[0.75rem] text-bench-ink">{r}</span>)}
+              {tb && <Link href={`/reference/tb/${tb.id}`} className="label inline-flex h-6 items-center rounded-[4px] bg-agar px-2 !text-[0.75rem] text-ink hover:bg-cream-raised">TB drug · {tb.abbr}</Link>}
+              <DraftBadge reviewed={drug.reviewed} />
+            </div>
+            <p data-gs="lead" className="mt-6 max-w-2xl font-serif text-[1.25rem] leading-[1.45] text-bench-ink/85 sm:text-[1.4375rem]">{drug.summary}</p>
+            {drug.aware_note && <p className="label mt-3 !text-[0.75rem] text-bench-muted">* {drug.aware_note}</p>}
+            <div data-gs="actions" className="mt-7 flex flex-wrap items-center gap-3">
+              <StarButton href={`/reference?drug=${drug.id}`} tone="agar">Show in the matrix <ArrowRight className="size-4" aria-hidden /></StarButton>
+              <Link href={`/reference?compare=${drug.id}`} className="inline-flex min-h-12 items-center gap-2 rounded-[10px] border border-bench-rule px-5 text-[1.0625rem] font-semibold text-bench-ink hover:border-agar hover:text-agar">
+                <GitCompareArrows className="size-4" aria-hidden /> Compare
+              </Link>
+            </div>
           </div>
-          <p data-gs="lead" className="mt-6 max-w-2xl font-serif text-[1.25rem] leading-[1.45] text-ink-soft sm:text-[1.4375rem]">{drug.summary}</p>
-          {drug.aware_note && <p className="label mt-3 !text-[0.75rem] text-muted">* {drug.aware_note}</p>}
-          <div data-gs="actions" className="mt-6 flex flex-wrap gap-3">
-            <Link href={`/reference?drug=${drug.id}`} className="label inline-flex min-h-11 items-center gap-2 bg-ink px-4 !text-[0.75rem] text-cream hover:bg-red">
-              Show in the matrix <ArrowRight className="size-4" aria-hidden />
-            </Link>
-            <Link href={`/reference?compare=${drug.id}`} className="label inline-flex min-h-11 items-center gap-2 border border-ink px-4 !text-[0.75rem] hover:border-red hover:text-red">
-              <GitCompareArrows className="size-4" aria-hidden /> Compare with another drug
-            </Link>
+          <div data-gs="aside">
+            <Glow>
+              <p className="font-mono text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-agar">At a glance</p>
+              <div className="mt-4">
+                {lead && (
+                  <GlanceRow k={lead.setting}>
+                    <span className="font-display text-[1.625rem] font-black leading-[1.1] tracking-[-0.01em] [font-stretch:92%]"><DoseText text={lead.dose} /></span>
+                  </GlanceRow>
+                )}
+                <GlanceRow k="Covers reliably">
+                  <span className="font-display text-[1.625rem] font-black tabular-nums">{p.breadth}</span><span className="text-bench-muted"> of {p.totalOrgs} organisms</span>
+                  <span aria-hidden className="mt-2 block h-1.5 overflow-hidden rounded-full bg-bench-rule"><span className="block h-full rounded-full bg-agar" style={{ width: `${Math.max(2, (p.breadth / p.totalOrgs) * 100)}%` }} /></span>
+                </GlanceRow>
+                {(drug.renal_adjustment || drug.hepatic_adjustment) && <GlanceRow k="Adjust for">{drug.renal_adjustment ? (drug.hepatic_adjustment ? 'Kidney and liver' : 'Kidney') : 'Liver'} impairment <a href="#dose" className="text-agar hover:underline">see doses</a></GlanceRow>}
+                {p.intrinsic.length > 0 && <GlanceRow k="Never covers">{p.intrinsic.flatMap((g) => g.orgs).slice(0, 4).map((o) => o.short).join(', ')}{p.intrinsic.flatMap((g) => g.orgs).length > 4 && '…'} <a href="#intrinsic" className="text-agar hover:underline">why</a></GlanceRow>}
+              </div>
+            </Glow>
           </div>
         </Container>
       </section>
@@ -121,6 +145,22 @@ export default async function DrugPage({ params }: Props) {
               </p>
             </DSec>
 
+            {tb && (
+              <DSec n={num('tb')} title="In TB (NTEP)" sub={`${tb.group}. How India's TB programme uses ${drug.name}.`} id="tb">
+                <div data-gs="rise" className="overflow-hidden rounded-[12px] border border-ink bg-cream-raised">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2 bg-ink px-4 py-3 text-cream">
+                    <p className="font-display text-[1.25rem] font-extrabold">{tb.abbr} <span className="font-serif text-[1rem] font-normal italic text-cream/75">{tb.use}</span></p>
+                    <span className="label rounded-full bg-agar px-2 py-0.5 !text-[0.6875rem] text-ink">{tb.supply}</span>
+                  </div>
+                  <dl className="grid gap-x-6 gap-y-3 px-4 py-4 sm:grid-cols-2">
+                    <div><dt className="label !text-[0.6875rem] text-muted">TB dose</dt><dd className="mt-1 font-display text-[1.3125rem] font-bold leading-tight"><DoseText text={tb.dose} /></dd></div>
+                    {tb.strengths && <div><dt className="label !text-[0.6875rem] text-muted">Strengths</dt><dd className="mt-1 font-serif text-[1.0625rem]">{tb.strengths}</dd></div>}
+                    {tb.monitoring.length > 0 && <div className="sm:col-span-2"><dt className="label !text-[0.6875rem] text-muted">Watch in TB</dt><dd className="mt-1 font-serif text-[1.0625rem]">{tb.monitoring.join('; ')}</dd></div>}
+                  </dl>
+                  <Link href={`/reference/tb/${tb.id}`} className="label flex min-h-11 items-center gap-1.5 border-t border-rule px-4 !text-[0.75rem] text-red hover:bg-red-wash">Full TB page: combinations and regimens <ArrowRight className="size-3.5" aria-hidden /></Link>
+                </div>
+              </DSec>
+            )}
             {drug.administration.length > 0 && <DSec n={num('give')} title="How to give it" id="give"><Lines items={drug.administration} /></DSec>}
             <DSec n={num('side-effects')} title="Side effects" id="side-effects"><Lines items={drug.toxicities} /></DSec>
             {drug.monitoring.length > 0 && <DSec n={num('watch')} title="Look out for" id="watch"><Lines items={drug.monitoring} /></DSec>}
@@ -266,55 +306,5 @@ export default async function DrugPage({ params }: Props) {
         <DSec n={num('sources')} title="Sources" id="sources"><SourceList sources={p.sources} /></DSec>
       </Container>
     </DrugMotion>
-  );
-}
-
-/* ---------- Drug-page typography ----------
-   Order of the eye: drug name (widest, heaviest) → numbered section titles → the doses and drug names
-   inside them (bold sans) → explanations (serif, softer) → small mono tags. */
-
-function DSec({ n, title, sub, id, children }: { n: string; title: string; sub?: string; id: string; children: ReactNode }) {
-  return (
-    <section id={id} data-gs-section className="reveal mt-14 sm:mt-16">
-      <h2 className="flex items-baseline gap-3 border-t-2 border-ink pt-3">
-        <span className="font-mono text-[0.8125rem] font-medium tabular-nums text-red">{n}</span>
-        <span className="font-display text-[1.875rem] font-extrabold leading-[1.02] tracking-[-0.025em] [font-stretch:85%] sm:text-[2.5rem]">{title}</span>
-      </h2>
-      {sub && <p className="mt-2 pl-[calc(0.8125rem*2+0.75rem)] font-serif text-[1.0625rem] italic leading-snug text-muted">{sub}</p>}
-      <div className="mt-6">{children}</div>
-    </section>
-  );
-}
-
-/** Splits a line into a bold lead (the thing to spot) and a softer explanation. */
-function splitLead(t: string): [string, string] {
-  const at = (sep: string, max: number) => { const i = t.indexOf(sep); return i > 2 && i <= max ? i : -1; };
-  let i = at(': ', 80); if (i > -1) return [t.slice(0, i), t.slice(i)];
-  i = at('; ', 70); if (i > -1) return [t.slice(0, i), t.slice(i)];
-  i = at(' (', 60); if (i > -1) return [t.slice(0, i), t.slice(i)];
-  i = at(', ', 50); if (i > -1) return [t.slice(0, i), t.slice(i)];
-  // A full stop ends the lead only after a real word, not an abbreviation such as 'C. difficile' or 'E. coli'
-  const m = /[a-z]{3,}\. /.exec(t); i = m ? m.index + m[0].length - 2 : -1;
-  if (i > 2 && i <= 70) return [t.slice(0, i + 1), t.slice(i + 1)];
-  return t.length <= 60 ? [t, ''] : ['', t];
-}
-
-function Lines({ items, empty = 'None of note.' }: { items: string[]; empty?: string }) {
-  if (!items.length) return <p className="font-serif text-[1.0625rem] italic text-muted">{empty}</p>;
-  return (
-    <ul className="divide-y divide-rule border-y border-rule">
-      {items.map((t) => {
-        const [lead, rest] = splitLead(t);
-        return (
-          <li key={t} className="flex gap-3.5 py-3.5">
-            <span aria-hidden className="mt-[0.6em] size-2 shrink-0 rotate-45 bg-red" />
-            <p className="leading-snug">
-              {lead && <span className="font-display text-[1.1875rem] font-bold tracking-[-0.005em] text-ink">{lead}</span>}
-              {rest && <span className="font-serif text-[1.0625rem] text-ink-soft">{rest}</span>}
-            </p>
-          </li>
-        );
-      })}
-    </ul>
   );
 }

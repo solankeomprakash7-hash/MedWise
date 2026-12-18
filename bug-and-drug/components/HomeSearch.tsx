@@ -6,7 +6,7 @@ import { Pill, Microscope, X } from 'lucide-react';
 import SignalOrb from './reactbits/SignalOrb';
 
 export type SearchItem = {
-  kind: 'drug' | 'org';
+  kind: 'drug' | 'org' | 'tb';
   id: string;
   name: string;
   /** Shown under the name: the class, or the organism group */
@@ -43,7 +43,7 @@ function rank(items: SearchItem[], raw: string): Hit[] {
     }
     if (best) hits.push(best);
   }
-  return hits.sort((a, b) => a.score - b.score || (a.item.kind === b.item.kind ? 0 : a.item.kind === 'drug' ? -1 : 1) || a.item.name.localeCompare(b.item.name)).slice(0, 8);
+  return hits.sort((a, b) => a.score - b.score || (a.item.kind === b.item.kind ? 0 : a.item.kind === 'org' ? 1 : b.item.kind === 'org' ? -1 : 0) || a.item.name.localeCompare(b.item.name)).slice(0, 8);
 }
 
 export function HomeSearch({ items }: { items: SearchItem[] }) {
@@ -120,13 +120,13 @@ export function HomeSearch({ items }: { items: SearchItem[] }) {
         <ul ref={listRef} id={listId} role="listbox" className="absolute inset-x-0 top-full z-40 mt-2 max-h-[min(26rem,60vh)] overflow-auto rounded-[10px] border border-rule-strong bg-cream-raised p-1.5 text-ink shadow-[0_24px_60px_-20px_rgb(0_0_0/0.7)]">
           {hits.length === 0 && <li className="px-3 py-3 text-ink-soft">No antibiotic or organism matches “{q.trim()}”.</li>}
           {hits.map((h, i) => {
-            const Icon = h.item.kind === 'drug' ? Pill : Microscope;
+            const Icon = h.item.kind === 'org' ? Microscope : Pill;
             return (
               <li key={h.item.kind + h.item.id} id={`${listId}-${i}`} role="option" aria-selected={i === active}>
                 <Link
                   data-hit
                   tabIndex={-1}
-                  href={h.item.kind === 'drug' ? `/reference/drugs/${h.item.id}` : `/reference/organisms/${h.item.id}`}
+                  href={h.item.kind === 'drug' ? `/reference/drugs/${h.item.id}` : h.item.kind === 'tb' ? `/reference/tb/${h.item.id}` : `/reference/organisms/${h.item.id}`}
                   onMouseEnter={() => setActive(i)}
                   className={`flex min-h-12 items-center gap-3 rounded-[8px] px-3 py-2 ${i === active ? 'bg-agar' : ''}`}
                 >
@@ -137,7 +137,7 @@ export function HomeSearch({ items }: { items: SearchItem[] }) {
                       {h.via ? <>{h.item.brands?.includes(h.via) ? 'Brand' : 'Also'}: {h.via} · </> : null}{h.item.sub}
                     </span>
                   </span>
-                  <span className="label shrink-0 !text-[0.6875rem] text-muted">{h.item.kind === 'drug' ? 'Drug' : 'Organism'}</span>
+                  <span className="label shrink-0 !text-[0.6875rem] text-muted">{h.item.kind === 'drug' ? 'Drug' : h.item.kind === 'tb' ? 'TB' : 'Organism'}</span>
                 </Link>
               </li>
             );

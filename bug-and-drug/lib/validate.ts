@@ -50,6 +50,15 @@ export function validateContent(): { problems: string[]; summary: Record<string,
   dupes('modules', modules.map((m) => m.id));
   dupes('coverage', coverage.map((c) => `${c.drug} × ${c.organism}`));
 
+  // TB drugs (NTEP): unique ids, links to real drug pages, and parts that exist.
+  const tb = attempt('data/tb.json', C.loadTb) ?? [];
+  dupes('tb', tb.map((t) => t.id));
+  const tbIds = new Set(tb.map((t) => t.id));
+  for (const t of tb) {
+    if (t.drug && !drugIds.has(t.drug)) problems.push(`tb ${t.id}: unknown drug "${t.drug}"`);
+    for (const x of t.parts ?? []) if (!tbIds.has(x)) problems.push(`tb ${t.id}: unknown part "${x}"`);
+  }
+
   const src = (where: string, id: string) => { if (!sourceIds.has(id)) problems.push(`${where}: unknown source "${id}" (add it to data/sources.json)`); };
   const drug = (where: string, id: string) => { if (!drugIds.has(id)) problems.push(`${where}: unknown drug "${id}"`); };
   const org = (where: string, id: string) => { if (!orgIds.has(id)) problems.push(`${where}: unknown organism "${id}"`); };
@@ -202,7 +211,7 @@ export function validateContent(): { problems: string[]; summary: Record<string,
       unreviewedCells: coverage.filter((c) => !c.reviewed).length,
       modules: modules.filter((m) => m.visibility === 'live').length,
       lessonsWritten: modules.flatMap((m) => m.lessons).filter((l) => l.status === 'written').length,
-      quizzes: quizzes.length, cases: cases.length, syndromes: syndromes.length, challenges: challenges.length, flashcards: cards.length,
+      quizzes: quizzes.length, tbEntries: tb.length, cases: cases.length, syndromes: syndromes.length, challenges: challenges.length, flashcards: cards.length,
     },
   };
 }

@@ -221,3 +221,10 @@ Read this first in any new session. It records what is done, what is next, and e
     - Hero title enlarged: font up to 128px, the title may use 95% of its column, and the left hero column is wider on laptops (1.08fr : 0.92fr).
     - Line under the title (the user's own idea): "The one-stop place for anyone learning antibiotics: what each drug covers, the right dose, what to watch for, and when it fails on Indian wards." On wider screens it adds "96 antibiotics, 71 organisms, all in one place."
     - Header logo is now the main MedWise logo (the M mark and the "MedWise" word with its gold rule, white on the dark bar, as the main site does in dark mode), with "Bug & Drug" in small violet capitals underneath. A faint light outline keeps the navy half of the mark visible on dark.
+
+93. **TB drugs (NTEP) added; drug pages refined with React Bits (18 Dec 2026).**
+    - **Data:** your "India antibiotic index – TB drugs" sheet is now `data/tb.json` (20 single drugs, 5 fixed-dose combinations, 8 regimens), checked by `npm run validate`. Each entry has a short code (H, Bdq, HRZE, BPaLM…), and combinations and regimens list their component drugs so they link to each other.
+    - **New pages:** `/reference/tb` (a "TB drugs" tab next to Drugs and Organisms) shows regimens as coloured formulas (green first-line, red drug-resistant, violet preventive), the strips and kits, and single drugs by WHO group. Each entry has its own page: dose, strengths, supply, watch-for, brands, and "Used in".
+    - **Linked drugs:** rifampicin, streptomycin, linezolid, moxifloxacin, levofloxacin, amikacin and meropenem pages show a "TB drug" badge and an "In TB (NTEP)" section with the programme dose.
+    - **Search:** TB drugs, strips and regimens are found from the home search (try "bedaq", "Forecox", "BPaLM").
+    - **Drug page look:** dark top section with the class name in a moving gradient (GradientText), the main button with the running light (StarBorder), and an "At a glance" card (SpotlightCard) with the main dose, coverage, kidney/liver flag and what it never covers. The Drugs list has a TB banner.

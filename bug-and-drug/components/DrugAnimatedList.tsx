@@ -9,7 +9,8 @@ import { InjectionIcon, Medicine01Icon } from '@hugeicons/core-free-icons';
 import AnimatedList from '@/components/reactbits/AnimatedList';
 import { AWARE_TONE } from '@/components/reference';
 
-export type DrugListItem = { id: string; name: string; sub?: string; aware: string; routes: string[] };
+/** href defaults to the drug page; badge replaces the AWaRe tag (TB entries show their short code, e.g. Bdq). */
+export type DrugListItem = { id: string; name: string; sub?: string; aware: string; routes: string[]; href?: string; badge?: string };
 
 export function DrugAnimatedList({ items, maxHeight = 'none', label }: { items: DrugListItem[]; maxHeight?: number | string; label?: string }) {
   const root = useRef<HTMLDivElement>(null);
@@ -40,7 +41,7 @@ export function DrugAnimatedList({ items, maxHeight = 'none', label }: { items: 
           const iv = d.routes.some((r) => /IV|IM/i.test(r)) && !d.routes.some((r) => /oral/i.test(r));
           return (
             <Link
-              href={`/reference/drugs/${d.id}`}
+              href={d.href ?? `/reference/drugs/${d.id}`}
               data-drug-link
               tabIndex={-1}
               onClick={() => { fromLink.current = true; }}
@@ -53,7 +54,9 @@ export function DrugAnimatedList({ items, maxHeight = 'none', label }: { items: 
                 <span className="font-display text-[1.0625rem] font-bold leading-tight tracking-[-0.01em] text-ink [overflow-wrap:anywhere]">{d.name}</span>
                 {d.sub && <span className="truncate font-serif text-[0.875rem] leading-snug text-muted">{d.sub}</span>}
               </span>
-              <span title={`WHO AWaRe: ${d.aware}`} className={`label inline-flex h-6 shrink-0 items-center rounded-[4px] border px-1.5 !text-[0.6875rem] ${AWARE_TONE[d.aware] ?? ''}`}>{d.aware === 'Not classified' ? '—' : d.aware}</span>
+              {d.badge
+                ? <span className="label inline-flex h-6 shrink-0 items-center rounded-[4px] border border-ink/25 bg-cream-raised px-1.5 !text-[0.6875rem] text-ink">{d.badge}</span>
+                : <span title={`WHO AWaRe: ${d.aware}`} className={`label inline-flex h-6 shrink-0 items-center rounded-[4px] border px-1.5 !text-[0.6875rem] ${AWARE_TONE[d.aware] ?? ''}`}>{d.aware === 'Not classified' ? '—' : d.aware}</span>}
             </Link>
           );
         }}

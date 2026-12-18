@@ -9,6 +9,7 @@ import {
 } from './schema';
 import { WardDoseSchema, WardPathwaySchema } from './ward';
 import { OrderSpecSchema } from './order';
+import { TbEntrySchema } from './tb';
 
 export const ROOT = process.cwd();
 const read = (rel: string) => JSON.parse(fs.readFileSync(path.join(/*turbopackIgnore: true*/ ROOT, rel), 'utf8'));
@@ -34,6 +35,7 @@ export const loadMechanismActs = () => z.array(MechanismActSchema).parse(read('d
 export const loadWardDoses = () => z.array(WardDoseSchema).parse(read('data/ward/doses.json'));
 export const loadWardPathways = () => z.array(WardPathwaySchema).parse(read('data/ward/pathways.json'));
 export const loadOrders = () => readDir('data/orders').map((f) => OrderSpecSchema.parse(f.data));
+export const loadTb = () => z.array(TbEntrySchema).parse(read('data/tb.json'));
 export const loadCases = () => readDir('data/cases').map((f) => CaseSchema.parse(f.data));
 
 /** Every module, including the hidden 'later' ones, in catalogue order. */
