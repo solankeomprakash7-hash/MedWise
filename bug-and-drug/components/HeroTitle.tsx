@@ -16,7 +16,7 @@ export function HeroTitle({ lines, text }: { lines: string[]; text: string }) {
             <ParticleText
               text={l}
               align="left"
-              fontFamily="'Archivo Variable', Archivo, sans-serif"
+              fontFamily="'Bricolage Grotesque Variable', 'Bricolage Grotesque', sans-serif"
               fontWeight={800}
               fontSize={128}
               color={i === 1 ? '#a796ff' : '#ece8de'}

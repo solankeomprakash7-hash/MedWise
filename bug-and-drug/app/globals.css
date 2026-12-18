@@ -20,7 +20,7 @@
   --font-serif: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, serif;
   --font-mono: 'Martian Mono Variable', 'Martian Mono', ui-monospace, Menlo, monospace;
   --font-hand: 'Kalam', 'Segoe Print', cursive;
-  --font-title: 'Playfair Display Variable', 'Playfair Display', Georgia, serif;
+  --font-title: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', 'Archivo Variable', system-ui, sans-serif;
 
   /* Lab-report paper */
   --color-cream: #f3f1ec;
@@ -268,3 +268,6 @@ main:has(.bench-page) + footer { margin-top: 0; }
 /* The small coloured dot before a bento card's tag */
 .bento-dot { display: inline-block; width: 0.5rem; height: 0.5rem; border-radius: 999px; background: rgb(var(--tone)); box-shadow: 0 0 0 3px rgb(var(--tone) / 0.15); }
 @media (prefers-reduced-motion: reduce) { .bento, .bento:hover { transition: none; transform: none; } }
+
+/* Bricolage Grotesque titles: tight, chunky and characterful at large sizes. */
+.font-title { font-optical-sizing: auto; letter-spacing: -0.025em; }

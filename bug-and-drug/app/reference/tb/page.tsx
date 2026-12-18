@@ -73,7 +73,7 @@ export default function TbIndex() {
         <ReferenceTabs active="/reference/tb" />
 
         <section id="regimen" data-gs-section className="mt-10 scroll-mt-28">
-          <h2 className="border-b-2 border-ink pb-2 font-title text-[2rem] font-bold tracking-[-0.01em] sm:text-[2.625rem]">Regimens</h2>
+          <h2 className="border-b-2 border-ink pb-2 font-title text-[2rem] font-extrabold tracking-[-0.01em] sm:text-[2.625rem]">Regimens</h2>
           <p className="mt-2 font-serif text-[1.0625rem] italic text-muted">What the patient actually gets. Tap a code to open that drug.</p>
           <ul data-gs="combos" className="mt-5 grid gap-3 md:grid-cols-2">
             {of('regimen').map((e) => (
@@ -91,7 +91,7 @@ export default function TbIndex() {
         </section>
 
         <section id="fdc" data-gs-section className="mt-14 scroll-mt-28">
-          <h2 className="border-b-2 border-ink pb-2 font-title text-[2rem] font-bold tracking-[-0.01em] sm:text-[2.625rem]">Fixed-dose combinations</h2>
+          <h2 className="border-b-2 border-ink pb-2 font-title text-[2rem] font-extrabold tracking-[-0.01em] sm:text-[2.625rem]">Fixed-dose combinations</h2>
           <p className="mt-2 font-serif text-[1.0625rem] italic text-muted">The strips and kits you will see on the ward. Dosed by weight band.</p>
           <ul data-gs="combos" className="mt-5 grid gap-3 md:grid-cols-2">
             {of('fdc').map((e) => (
@@ -106,7 +106,7 @@ export default function TbIndex() {
         </section>
 
         <section id="drug" data-gs-section className="mt-14 scroll-mt-28">
-          <h2 className="border-b-2 border-ink pb-2 font-title text-[2rem] font-bold tracking-[-0.01em] sm:text-[2.625rem]">Single drugs</h2>
+          <h2 className="border-b-2 border-ink pb-2 font-title text-[2rem] font-extrabold tracking-[-0.01em] sm:text-[2.625rem]">Single drugs</h2>
           <div className="mt-6 grid grid-cols-1 gap-x-8 gap-y-8 lg:grid-cols-2">
             {groups.map((g) => (
               <div key={g.id} className="min-w-0">

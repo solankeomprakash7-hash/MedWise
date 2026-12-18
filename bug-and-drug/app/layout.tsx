@@ -4,7 +4,7 @@ import '@fontsource-variable/archivo/wdth-italic.css';
 import '@fontsource-variable/source-serif-4';
 import '@fontsource-variable/martian-mono/wdth.css';
 import '@fontsource/kalam/400.css';
-import '@fontsource-variable/playfair-display/wght.css';
+import '@fontsource-variable/bricolage-grotesque/standard.css';
 import './globals.css';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';

@@ -12,7 +12,7 @@ export function DSec({ n, title, sub, id, children }: { n: string; title: string
     <section id={id} data-gs-section className="reveal mt-14 sm:mt-16">
       <h2 className="flex items-baseline gap-3 border-t-2 border-ink pt-3">
         <span className="font-mono text-[0.8125rem] font-medium tabular-nums text-red">{n}</span>
-        <span className="font-title text-[2rem] font-bold leading-[1.05] tracking-[-0.01em] sm:text-[2.625rem]">{title}</span>
+        <span className="font-title text-[2rem] font-extrabold leading-[1.05] tracking-[-0.01em] sm:text-[2.625rem]">{title}</span>
       </h2>
       {sub && <p className="mt-2 pl-[calc(0.8125rem*2+0.75rem)] font-serif text-[1.0625rem] italic leading-snug text-muted">{sub}</p>}
       <div className="mt-6">{children}</div>

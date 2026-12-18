@@ -31,10 +31,10 @@ function WordmarkInner() {
     <span className="flex items-center gap-2">
       {/* The MedWise logo as on the main MedWise site: the M mark (a faint light outline keeps its navy half
           visible on the dark bar), the word in white, and "Bug & Drug" tucked underneath. */}
-      <img src={withBase('/brand/logo-mark.png')} alt="" width={252} height={272} className="h-[32px] w-auto [filter:drop-shadow(0_0_0.6px_rgba(255,255,255,0.9))_drop-shadow(0_0_6px_rgba(255,255,255,0.12))]" />
-      <span className="flex flex-col items-start gap-[3px]">
-        <img src={withBase('/brand/logo-word.png')} alt="MedWise" width={593} height={150} className="h-[19px] w-auto [filter:brightness(0)_invert(1)]" />
-        <span className="font-mono text-[0.625rem] uppercase leading-none tracking-[0.14em] text-agar [font-stretch:85%]">Bug&nbsp;&amp;&nbsp;Drug</span>
+      <img src={withBase('/brand/logo-mark.png')} alt="" width={252} height={272} className="h-[42px] w-auto [filter:drop-shadow(0_0_0.6px_rgba(255,255,255,0.9))_drop-shadow(0_0_6px_rgba(255,255,255,0.12))]" />
+      <span className="flex flex-col items-start gap-[4px]">
+        <img src={withBase('/brand/logo-word.png')} alt="MedWise" width={593} height={150} className="h-[25px] w-auto [filter:brightness(0)_invert(1)]" />
+        <span className="font-mono text-[0.75rem] uppercase leading-none tracking-[0.14em] text-agar [font-stretch:85%]">Bug&nbsp;&amp;&nbsp;Drug</span>
       </span>
     </span>
   );
