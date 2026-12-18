@@ -204,3 +204,9 @@ Read this first in any new session. It records what is done, what is next, and e
     - **Home:** ParticleText title "Which antibiotic covers this bug?" (tap or sweep to scatter), RotatingText "Made for …" line, SwarmCursor specks behind the hero that follow the pointer or finger, SignalOrb in the search box (rests, listens on focus, thinks while typing, answers when results show).
     - **Founder card:** new photo on the lanyard card front and the small founder photo.
     - TechText and CardNav files removed (no longer used).
+
+91. **Founder Spotlight card, no offer bar, new "Made for" list, crystal-violet accent (18 Dec 2026).**
+    - About page: the 3D lanyard is replaced by a React Bits SpotlightCard (`components/FounderCard.tsx`): the founder photo with "Founder" and "DNB Medicine" tags, under a violet spotlight that follows the finger or mouse. The lanyard, its images and the extra three.js package are removed.
+    - The orange Founding Member bar at the very top is removed (the offer stays on the Pricing page and the Get full access button).
+    - "Made for": MBBS students, medicos, interns, PG residents, practising doctors, anyone learning antibiotics.
+    - Accent colour: the bright amber on the dark pages is now crystal violet (#a796ff, the Gram-stain colour). The `agar` token keeps its name. The muted `gold` stays because it carries meaning (AWaRe Watch, "It depends" ratings, India notes). The agar plate keeps its real amber.

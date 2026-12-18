@@ -53,7 +53,7 @@ export default async function PricingPage() {
             </div>
           </PixelCard>
 
-          <PixelCard theme="dark" colors={['#8a5a12', '#e2a23a', '#f6d28b']} gap={6} speed={24} trigger="hover" intro radius={18} className="!h-auto !w-full !place-items-stretch ring-2 ring-agar">
+          <PixelCard theme="dark" colors={['#5b47d6', '#a796ff', '#d9d0ff']} gap={6} speed={24} trigger="hover" intro radius={18} className="!h-auto !w-full !place-items-stretch ring-2 ring-agar">
             <div id="offer" className="relative z-[3] m-2 flex h-[calc(100%-1rem)] flex-col rounded-[13px] bg-[#16171a]/90 p-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <p className="label !text-[0.8125rem] text-agar">Full plan</p>

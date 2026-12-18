@@ -38,16 +38,6 @@ function WordmarkInner() {
   );
 }
 
-export function OfferBanner({ text, short }: { text: string; short: string }) {
-  return (
-    <aside aria-label="Launch offer" className="bg-agar text-ink">
-      <div className="mx-auto flex max-w-6xl items-center justify-center gap-3 px-5 py-2 text-center">
-        <span className="text-[0.8125rem] font-medium sm:text-[0.875rem]"><span className="sm:hidden">{short}</span><span className="hidden sm:inline">{text}</span></span>
-        <Link href="/pricing" className="shrink-0 text-[0.8125rem] font-semibold underline underline-offset-4 sm:text-[0.875rem]">View offer</Link>
-      </div>
-    </aside>
-  );
-}
 
 /* The header is 99.5% opaque on purpose: a fully opaque bar makes Chrome skip the pixels it
    thinks are hidden behind it, and the live plate canvas then draws with a gap. */
@@ -89,7 +79,7 @@ export function SiteHeader({ showPricing = false }: { showPricing?: boolean }) {
           </Link>
           <Link
             href={cta.href}
-            className="ml-1.5 inline-flex min-h-10 items-center rounded-[10px] bg-gradient-to-b from-[#f0b452] to-agar px-3.5 text-[0.875rem] font-semibold text-ink shadow-[0_6px_18px_-8px_rgb(226_162_58/0.7)] transition-transform active:scale-[0.97] sm:px-4"
+            className="ml-1.5 inline-flex min-h-10 items-center rounded-[10px] bg-gradient-to-b from-[#bcaeff] to-agar px-3.5 text-[0.875rem] font-semibold text-ink shadow-[0_6px_18px_-8px_rgb(167_150_255/0.7)] transition-transform active:scale-[0.97] sm:px-4"
           >
             <span className="sm:hidden">{cta.short}</span><span className="hidden sm:inline">{cta.label}</span>
           </Link>

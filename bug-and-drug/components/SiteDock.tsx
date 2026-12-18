@@ -70,7 +70,7 @@ export function SiteDock() {
           panelHeight={narrow ? size + 12 : 62}
           gap={narrow ? 4 : 8}
           roundness={0.55}
-          accentColor="#e2a23a"
+          accentColor="#a796ff"
           tiles
           showLabels={!narrow}
           showIndicators={!narrow}

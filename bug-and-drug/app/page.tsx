@@ -104,7 +104,7 @@ export default function Landing() {
     <>
       {/* The bench: the question, and a plate that answers it */}
       <section className="relative overflow-hidden bg-bench text-bench-ink">
-        <div aria-hidden className="pointer-events-none absolute inset-0" style={{ backgroundImage: 'radial-gradient(circle at 76% 34%, rgb(226 162 58 / 0.08), transparent 42%)' }} />
+        <div aria-hidden className="pointer-events-none absolute inset-0" style={{ backgroundImage: 'radial-gradient(circle at 76% 34%, rgb(167 150 255 / 0.08), transparent 42%)' }} />
         <HeroSwarm />
         <Container className="relative grid items-start gap-6 pb-14 pt-6 sm:pt-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-14 lg:pb-24 lg:pt-20">
           <div className="lg:sticky lg:top-28">
@@ -293,7 +293,7 @@ export default function Landing() {
                   <tr className="bg-ink text-cream">
                     <th scope="col" className="p-3 text-[0.875rem] font-semibold">What you get</th>
                     <th scope="col" className="w-[28%] p-3 text-center text-[0.875rem] font-semibold">Free</th>
-                    <th scope="col" className="w-[30%] p-3 text-center text-[0.875rem] font-semibold text-agar">{offer.name}</th>
+                    <th scope="col" className="w-[30%] p-3 text-center text-[0.875rem] font-semibold text-agar-deep">{offer.name}</th>
                   </tr>
                 </thead>
                 <tbody>

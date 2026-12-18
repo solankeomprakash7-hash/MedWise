@@ -4,7 +4,7 @@ import GradientText from './reactbits/GradientText';
 
 /** A few words in a slowly moving colour gradient. "bench" for dark sections, "paper" for light ones. */
 const COLORS = {
-  bench: ['#e2a23a', '#f6d28b', '#ef6b74', '#e2a23a'],
+  bench: ['#a796ff', '#d9d0ff', '#ef6b74', '#a796ff'],
   paper: ['#b0202e', '#c48716', '#8a1622', '#b0202e'],
 };
 

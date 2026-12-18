@@ -52,8 +52,9 @@
   --color-bench-rule: #2e3136;
   --color-bench-ink: #ece8de;
   --color-bench-muted: #a9a59b;
-  --color-agar: #e2a23a;
-  --color-agar-deep: #8a5a12;
+  /* Crystal violet (Gram stain): the accent on the dark bench. The token keeps its old name. */
+  --color-agar: #a796ff;
+  --color-agar-deep: #5b47d6;
   --color-lawn: #efe6cf;
   --color-marker-light: #8fa8ff;
 
@@ -220,7 +221,7 @@
 /* Hero parts stay hidden until GSAP brings them in (only when JS has marked the page, see the head script). */
 html.gs .gs-page :is([data-gs="kicker"], [data-gs="title"], [data-gs="lead"], [data-gs="aside"], [data-gs="badges"] > *, [data-gs="actions"] > *) { visibility: hidden; }
 /* Marker-pen highlight behind the numbers in a dose. GSAP sweeps it in. */
-.dose-hl { background-image: linear-gradient(transparent 58%, rgb(226 162 58 / 0.6) 58%, rgb(226 162 58 / 0.6) 92%, transparent 92%); background-repeat: no-repeat; background-size: 100% 100%; padding: 0 0.08em; margin: 0 -0.08em; }
+.dose-hl { background-image: linear-gradient(transparent 58%, rgb(167 150 255 / 0.6) 58%, rgb(167 150 255 / 0.6) 92%, transparent 92%); background-repeat: no-repeat; background-size: 100% 100%; padding: 0 0.08em; margin: 0 -0.08em; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .card-hover { transition: transform 0.2s var(--ease-calm), box-shadow 0.2s var(--ease-calm); }
   .card-hover:hover { transform: translateY(-3px); box-shadow: 0 16px 30px -20px rgb(0 0 0 / 0.45); }

@@ -85,7 +85,7 @@ export function HomeSearch({ items }: { items: SearchItem[] }) {
       <label htmlFor={`${listId}-input`} className="sr-only">Search any antibiotic, brand or organism</label>
       <div className="relative">
         <span aria-hidden className="pointer-events-none absolute left-2 top-1/2 grid size-10 -translate-y-1/2 place-items-center">
-          <SignalOrb state={orb} size={40} color="#b0202e" highlight="#f6d28b" intensity={0.9} speed={0.9} followPointer={false} />
+          <SignalOrb state={orb} size={40} color="#b0202e" highlight="#d9d0ff" intensity={0.9} speed={0.9} followPointer={false} />
         </span>
         <input
           id={`${listId}-input`}

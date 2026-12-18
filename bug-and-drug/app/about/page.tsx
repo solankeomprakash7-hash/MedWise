@@ -2,26 +2,28 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Container } from '@/components/ui';
 import { business } from '@/lib/business';
-import { FounderLanyard } from '@/components/FounderLanyard';
+import { FounderCard } from '@/components/FounderCard';
 
 export const metadata: Metadata = {
   title: 'About the founder',
-  description: 'Dr Omprakash Solanke, a DNB General Medicine resident, on why he built MedWise Bug & Drug.',
+  description: 'Dr Omprakash Solanke, DNB Medicine and founder of MedWise, on why he built MedWise Bug & Drug.',
 };
 
 export default function AboutPage() {
   const b = business();
   return (
     <Container className="py-10 sm:py-14">
-      <div className="grid items-center gap-2 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-10">
-        <div className="-mx-5 -mt-6 sm:mx-0 md:order-2 md:-mt-10">
-          <FounderLanyard />
+      <div className="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-10">
+        <div className="md:order-2">
+          <FounderCard />
         </div>
         <div className="md:order-1">
           <p className="label text-red">The founder</p>
           <h1 className="mt-3 text-[2.4rem] leading-[1.02] sm:text-6xl">Dr Omprakash Solanke</h1>
-          <p className="mt-3 font-mono text-[0.8125rem] uppercase tracking-[0.05em] text-muted">DNB General Medicine resident · founder of MedWise</p>
-          <p className="mt-5 text-[0.9375rem] text-ink-soft">Drag the card to swing it. Tap it to read the back.</p>
+          <p className="mt-4 flex flex-wrap gap-2">
+            <span className="rounded-full bg-ink px-3 py-1 font-mono text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-cream">Founder</span>
+            <span className="rounded-full border border-ink px-3 py-1 font-mono text-[0.75rem] font-semibold uppercase tracking-[0.08em]">DNB Medicine</span>
+          </p>
         </div>
       </div>
 

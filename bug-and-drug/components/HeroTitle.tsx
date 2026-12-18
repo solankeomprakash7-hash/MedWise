@@ -20,8 +20,8 @@ export function HeroTitle({ lines, text }: { lines: string[]; text: string }) {
               fontFamily="'Archivo Variable', Archivo, sans-serif"
               fontWeight={800}
               fontSize={104}
-              color={i === 1 ? '#e2a23a' : '#ece8de'}
-              highlightColor={i === 1 ? '#f6d28b' : '#e2a23a'}
+              color={i === 1 ? '#a796ff' : '#ece8de'}
+              highlightColor={i === 1 ? '#d9d0ff' : '#a796ff'}
               particleSize={fine ? 1.35 : 1.5}
               density={fine ? 2 : 3}
               intro="gather"

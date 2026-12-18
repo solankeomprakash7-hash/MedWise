@@ -7,13 +7,13 @@ import { cx } from './ui';
 /** The site's main call-to-action: a button with a light that runs round its border. */
 const TONES = {
   // gold button on the dark bench
-  agar: { backgroundColor: '#e2a23a', textColor: '#16181b', borderColor: 'rgba(22,24,27,0.25)', color: '#fff6df', theme: 'dark' as const },
+  agar: { backgroundColor: '#a796ff', textColor: '#16181b', borderColor: 'rgba(22,24,27,0.25)', color: '#fff6df', theme: 'dark' as const },
   // dark button on the bench, gold light
-  bench: { backgroundColor: '#1c1e21', textColor: '#ece8de', borderColor: '#2e3136', color: '#e2a23a', theme: 'dark' as const },
+  bench: { backgroundColor: '#1c1e21', textColor: '#ece8de', borderColor: '#2e3136', color: '#a796ff', theme: 'dark' as const },
   // red button on report paper
   red: { backgroundColor: '#b0202e', textColor: '#fbfaf7', borderColor: 'rgba(22,24,27,0.2)', color: '#ffd9a0', theme: 'dark' as const },
   // ink button on report paper
-  ink: { backgroundColor: '#16181b', textColor: '#f3f1ec', borderColor: '#16181b', color: '#e2a23a', theme: 'dark' as const },
+  ink: { backgroundColor: '#16181b', textColor: '#f3f1ec', borderColor: '#16181b', color: '#a796ff', theme: 'dark' as const },
 };
 
 export function StarButton({ href, tone = 'agar', children, className, onClick, type, disabled }: {

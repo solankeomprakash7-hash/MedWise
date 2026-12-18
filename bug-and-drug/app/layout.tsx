@@ -5,7 +5,7 @@ import '@fontsource-variable/source-serif-4';
 import '@fontsource-variable/martian-mono/wdth.css';
 import '@fontsource/kalam/400.css';
 import './globals.css';
-import { OfferBanner, SiteHeader } from '@/components/SiteHeader';
+import { SiteHeader } from '@/components/SiteHeader';
 import { SiteDock } from '@/components/SiteDock';
 import { SiteFooter } from '@/components/SiteFooter';
 import { CloudSync } from '@/components/CloudSync';
@@ -41,7 +41,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:bg-ink focus:px-3 focus:py-2 focus:text-cream">
           Skip to content
         </a>
-        {settings.showPricing && <OfferBanner text={settings.offer.bannerText} short={settings.offer.bannerTextShort} />}
         <SiteHeader showPricing={settings.showPricing} />
         <main id="main">{children}</main>
         <Tour />

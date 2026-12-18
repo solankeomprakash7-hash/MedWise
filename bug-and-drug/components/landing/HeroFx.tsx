@@ -9,16 +9,16 @@ export function MadeFor() {
     <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[0.8125rem] uppercase tracking-[0.06em] text-bench-muted sm:text-[0.875rem]">
       <span>Made for</span>
       <RotatingText
-        texts={['interns on night duty', 'PG residents', 'MBBS students', 'ICU teams', 'consultants who teach', 'pharmacists']}
+        texts={['MBBS students', 'medicos', 'interns', 'PG residents', 'practising doctors', 'anyone learning antibiotics']}
         effect="slide"
         highlight
-        highlightColor="#e2a23a"
+        highlightColor="#a796ff"
         rotationInterval={2400}
         staggerDuration={0.018}
         staggerFrom="first"
         transition={{ type: 'spring', damping: 26, stiffness: 380 }}
         mainClassName="!text-ink font-semibold"
-        aria-label="Made for interns, residents, students, ICU teams, consultants and pharmacists"
+        aria-label="Made for MBBS students, medicos, interns, PG residents, practising doctors and anyone who wants to learn antibiotics"
       />
     </p>
   );
@@ -38,7 +38,7 @@ export function HeroSwarm() {
         count={count}
         size={2.2}
         shape="streak"
-        color="#e2a23a"
+        color="#a796ff"
         accentColor="#ef6b74"
         spread={110}
         speed={0.85}

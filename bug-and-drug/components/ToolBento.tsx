@@ -28,7 +28,7 @@ export type BentoTile = {
 const SKINS: Record<'bench' | 'paper', { theme: 'dark' | 'light'; glow: string; style: CSSProperties; text: string; muted: string; accent: string }> = {
   bench: {
     theme: 'dark',
-    glow: '#e2a23a',
+    glow: '#a796ff',
     text: 'text-bench-ink',
     muted: 'text-bench-muted',
     accent: 'text-agar',

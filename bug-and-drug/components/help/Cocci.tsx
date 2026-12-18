@@ -1,6 +1,6 @@
 /**
  * Cocci: the Bug & Drug guide. A round, friendly coccus wearing a lab badge.
- * Drawn in the site palette (agar amber body, colony ring, marker-blue badge).
+ * Drawn in the site palette (crystal-violet body, as a Gram-positive coccus stains; colony ring, marker-blue badge).
  * It bobs and blinks gently; under "reduce motion" it stays still (see .cocci rules in globals.css).
  */
 export function Cocci({ size = 64, className, still = false }: { size?: number; className?: string; still?: boolean }) {
@@ -17,7 +17,7 @@ export function Cocci({ size = 64, className, still = false }: { size?: number; 
         <ellipse cx="48" cy="90" rx="24" ry="4" fill="rgb(0 0 0 / 0.22)" className="cocci-shadow" />
         {/* cell wall ring and body */}
         <circle cx="48" cy="46" r="38" fill="#b9791f" />
-        <circle cx="48" cy="46" r="34.5" fill="#e2a23a" />
+        <circle cx="48" cy="46" r="34.5" fill="#a796ff" />
         {/* surface speckles, like a colony seen close up */}
         <circle cx="26" cy="32" r="2.2" fill="#f1c576" />
         <circle cx="70" cy="28" r="1.6" fill="#f1c576" />
