@@ -5,14 +5,14 @@ import { ArrowRight, GitCompareArrows } from 'lucide-react';
 import { MechanismDiagram } from '@/components/MechanismDiagram';
 import { Legend, RatingSwatch } from '@/components/Legend';
 import { AwareBadge, DraftBadge, RatingChip, SourceList } from '@/components/reference';
-import { Container, Ruler } from '@/components/ui';
+import { Container } from '@/components/ui';
 import { loadDrugs, loadTb } from '@/lib/content';
 import { LEGEND_ORDER, RATING_META } from '@/lib/ratings';
 import { getDrugPage } from '@/lib/reference';
 import { DoseText, DrugMotion } from '@/components/DrugMotion';
 import { DrugSectionNav } from '@/components/DrugSectionNav';
 import { DrugAnimatedList } from '@/components/DrugAnimatedList';
-import { DSec, GlanceRow, Glow, Lines } from '@/components/drugPage';
+import { BentoGrid, DSec, GlanceRow, Glow, Lines, tileSpans } from '@/components/drugPage';
 import { Gradient } from '@/components/Gradient';
 import { StarButton } from '@/components/StarButton';
 
@@ -58,6 +58,26 @@ export default async function DrugPage({ params }: Props) {
     ['sources', 'Sources', true],
   ] as const).filter(([, , show]) => show).map(([id, label]) => ({ id, label }));
   const num = (id: string) => String(navItems.findIndex((i) => i.id === id) + 1).padStart(2, '0');
+  // Tile widths on a laptop (out of 4 columns), in reading order; tileSpans stretches tiles so no row has a hole.
+  const sp = tileSpans(([
+    ['dose', 2, true],
+    ['tb', 2, !!tb],
+    ['give', 1, drug.administration.length > 0],
+    ['side-effects', 1, true],
+    ['watch', 1, drug.monitoring.length > 0],
+    ['interactions', 1, true],
+    ['combos', 2, drug.combos.length > 0],
+    ['pregnancy', 1, !!drug.pregnancy],
+    ['brands', 1, drug.brands.length > 0 || !!drug.brands_note],
+    ['quirks', 1, true],
+    ['india', 1, drug.india_notes.length > 0],
+    ['intrinsic', 2, true],
+    ['how', 2, true],
+    ['also', 2, p.sameClass.length > 0],
+    ['spectrum', 4, true],
+    ['pairings', 4, p.pearls.length > 0],
+    ['sources', 4, true],
+  ] as const).filter(([, , show]) => show).map(([id, w]) => ({ id, w })));
   const pct = Math.round((p.breadthRank / (loadDrugs().length - 1)) * 100);
 
   return (
@@ -110,141 +130,138 @@ export default async function DrugPage({ params }: Props) {
 
       <DrugSectionNav name={drug.name} items={navItems} />
 
-      <Container className="pb-16">
-        <div className="grid grid-cols-1 gap-x-12 lg:grid-cols-[minmax(0,1fr)_22rem]">
-          <div className="min-w-0">
-            <DSec n={num('dose')} title="Doses by condition" sub="Usual adult doses; adjust for kidney and liver below." id="dose">
-              {drug.doses.length ? (
-                <>
-                  <ul data-gs="doses" className="grid gap-3 sm:grid-cols-2">
-                    {drug.doses.map((d, i) => {
-                      const lead = i === 0 && /^(usual|adult|oral, usual|standard)/i.test(d.setting);
-                      return (
-                        <li key={d.setting} data-gs-item data-tone={lead ? undefined : 'marker'} className={`bento px-5 py-4 ${lead ? 'bento-dark sm:col-span-2' : ''}`}>
-                          <p className={`label flex items-center gap-2 !text-[0.6875rem] ${lead ? 'text-agar' : 'text-marker-deep'}`}><span aria-hidden className="bento-dot" />{d.setting}</p>
-                          <p className={`mt-1.5 font-display leading-[1.15] tracking-[-0.01em] ${lead ? 'text-[1.875rem] font-black [font-stretch:92%] sm:text-[2.375rem]' : 'text-[1.3125rem] font-bold text-ink'}`}><DoseText text={d.dose} /></p>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                  {(drug.renal_adjustment || drug.hepatic_adjustment) && (
-                    <ul data-gs="doses" className="mt-3 grid gap-3 sm:grid-cols-2">
-                      {([['Kidney impairment', drug.renal_adjustment], ['Liver impairment', drug.hepatic_adjustment]] as const).filter(([, v]) => v).map(([k, v]) => (
-                        <li key={k} data-gs-item data-tone="gold" className="bento px-5 py-4">
-                          <p className="label flex items-center gap-2 !text-[0.6875rem] text-gold-ink"><span aria-hidden className="bento-dot" />{k}</p>
-                          <p className="mt-1.5 font-serif text-[1.0625rem] leading-snug text-ink">{v}</p>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </>
-              ) : <p className="text-muted">Dose to be added.</p>}
-              <p className="mt-4 font-serif text-[0.9375rem] italic leading-snug text-muted">
-                Usual adult doses with normal kidney function, for learning. Check your formulary, the patient’s weight and kidney function, and drug levels where relevant.
-                {p.doseSource && <> Source: {p.doseSource.short}.</>}
-              </p>
-            </DSec>
-
-            {tb && (
-              <DSec n={num('tb')} title="In TB (NTEP)" sub={`${tb.group}. How India's TB programme uses ${drug.name}.`} id="tb">
-                <div data-gs="rise" className="bento bento-dark overflow-hidden">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-bench-rule px-5 py-4">
-                    <p className="font-title text-[1.5rem] font-bold">{tb.abbr} <span className="font-serif text-[1rem] font-normal italic text-bench-muted">{tb.use}</span></p>
-                    <span className="label rounded-full bg-agar px-2 py-0.5 !text-[0.6875rem] text-ink">{tb.supply}</span>
-                  </div>
-                  <dl className="grid gap-x-6 gap-y-3 px-5 py-4 sm:grid-cols-2">
-                    <div><dt className="label !text-[0.6875rem] text-bench-muted">TB dose</dt><dd className="mt-1 font-display text-[1.3125rem] font-bold leading-tight"><DoseText text={tb.dose} /></dd></div>
-                    {tb.strengths && <div><dt className="label !text-[0.6875rem] text-bench-muted">Strengths</dt><dd className="mt-1 font-serif text-[1.0625rem]">{tb.strengths}</dd></div>}
-                    {tb.monitoring.length > 0 && <div className="sm:col-span-2"><dt className="label !text-[0.6875rem] text-bench-muted">Watch in TB</dt><dd className="mt-1 font-serif text-[1.0625rem]">{tb.monitoring.join('; ')}</dd></div>}
-                  </dl>
-                  <Link href={`/reference/tb/${tb.id}`} className="label flex min-h-11 items-center gap-1.5 border-t border-bench-rule px-5 !text-[0.75rem] text-agar hover:bg-white/5">Full TB page: combinations and regimens <ArrowRight className="size-3.5" aria-hidden /></Link>
-                </div>
-              </DSec>
-            )}
-            {drug.administration.length > 0 && <DSec n={num('give')} title="How to give it" id="give"><Lines items={drug.administration} /></DSec>}
-            <DSec n={num('side-effects')} title="Side effects" id="side-effects"><Lines items={drug.toxicities} /></DSec>
-            {drug.monitoring.length > 0 && <DSec n={num('watch')} title="Look out for" id="watch"><Lines items={drug.monitoring} /></DSec>}
-            <DSec n={num('interactions')} title="Major interactions" id="interactions"><Lines items={drug.interactions} empty="No major interactions of note." /></DSec>
-            {drug.combos.length > 0 && (
-              <DSec n={num('combos')} title="Synergy and combinations" sub="What works better together, and what to keep apart." id="combos">
-                <ul data-gs="combos" className="grid gap-3 sm:grid-cols-2">
-                  {drug.combos.map((c) => {
-                    const k = COMBO[c.kind];
+      <Container className="pb-16 pt-6">
+        <BentoGrid>
+          <DSec n={num('dose')} title="Doses by condition" sub="Usual adult doses; adjust for kidney and liver." id="dose" dark span={sp['dose']}>
+            {drug.doses.length ? (
+              <>
+                <ul data-gs="doses" className="divide-y divide-bench-rule">
+                  {drug.doses.map((d, i) => {
+                    const lead = i === 0 && /^(usual|adult|oral, usual|standard)/i.test(d.setting);
                     return (
-                      <li key={c.with + c.kind} data-gs-item data-tone={k.tone} className="bento flex flex-col px-5 py-4">
-                        <span data-gs="tag" className={`label inline-flex w-fit items-center rounded-full px-2 py-0.5 !text-[0.6875rem] text-cream ${k.pill}`}>{k.label}</span>
-                        <p className="mt-2.5 font-title text-[1.4375rem] font-bold leading-tight">
-                          <span data-gs="sym" aria-hidden className="inline-block">{c.kind === 'avoid' ? '✕' : '+'}</span>{' '}
-                          {c.drug && c.drug !== drug.id ? <Link href={`/reference/drugs/${c.drug}`} className="underline decoration-1 underline-offset-2 hover:text-red">{c.with}</Link> : c.with}
-                        </p>
-                        <p className="mt-1.5 font-serif text-[1.0625rem] leading-snug text-ink-soft">{c.note}</p>
+                      <li key={d.setting} data-gs-item className="py-3 first:pt-0">
+                        <p className="label flex items-center gap-2 !text-[0.6875rem] text-agar"><span aria-hidden className="bento-dot" />{d.setting}</p>
+                        <p className={`mt-1 font-display leading-[1.15] tracking-[-0.01em] text-bench-ink ${lead ? 'text-[1.75rem] font-black [font-stretch:92%] sm:text-[2.125rem]' : 'text-[1.1875rem] font-bold'}`}><DoseText text={d.dose} /></p>
                       </li>
                     );
                   })}
+                  {([['Kidney impairment', drug.renal_adjustment], ['Liver impairment', drug.hepatic_adjustment]] as const).filter(([, v]) => v).map(([k, v]) => (
+                    <li key={k} data-gs-item className="py-3">
+                      <p className="label flex items-center gap-2 !text-[0.6875rem] text-[#e6b450]"><span aria-hidden className="inline-block size-2 rounded-full bg-[#e6b450]" />{k}</p>
+                      <p className="mt-1 font-serif text-[1rem] leading-snug text-bench-ink">{v}</p>
+                    </li>
+                  ))}
                 </ul>
-              </DSec>
-            )}
-            {drug.pregnancy && (
-              <DSec n={num('pregnancy')} title="Pregnancy and breastfeeding" id="pregnancy">
-                <p className="max-w-2xl font-serif text-[1.1875rem] leading-[1.5]">{drug.pregnancy}</p>
-              </DSec>
-            )}
-            {(drug.brands.length > 0 || drug.brands_note) && (
-              <DSec n={num('brands')} title="Brands in India" id="brands">
-                {drug.brands.length > 0 && (
-                  <ul className="flex flex-wrap gap-1.5">
-                    {drug.brands.map((b) => <li key={b} className="inline-flex min-h-10 items-center rounded-full border-2 border-ink bg-cream-raised px-4 font-display text-[1.0625rem] font-bold">{b}</li>)}
-                  </ul>
-                )}
-                {drug.brands_note && <p className="mt-3 font-serif text-[1.0625rem] leading-snug text-ink-soft">{drug.brands_note}</p>}
-                <p className="mt-3 font-serif text-[0.9375rem] italic leading-snug text-muted">Examples of brands sold in India, in alphabetical order. Listed for recognition only, not as a recommendation. Brands and strengths change; check the pack.</p>
-              </DSec>
-            )}
-            <DSec n={num('quirks')} title="Quirks and traps" sub="What catches people out." id="quirks"><Lines items={drug.quirks} /></DSec>
+              </>
+            ) : <p className="text-bench-muted">Dose to be added.</p>}
+            <p className="mt-3 border-t border-bench-rule pt-3 font-serif text-[0.875rem] italic leading-snug text-bench-muted">
+              Usual adult doses with normal kidney function, for learning. Check your formulary, the patient’s weight and kidney function, and drug levels where relevant.
+              {p.doseSource && <> Source: {p.doseSource.short}.</>}
+            </p>
+          </DSec>
 
-            {drug.india_notes.length > 0 && (
-              <aside data-gs="rise" id="india" aria-label="India notes" data-tone="gold" className="bento mt-12 px-5 py-5">
-                <p className="flex items-center gap-2.5 font-title text-[1.5rem] font-bold text-gold-ink"><span aria-hidden className="bento-dot" />India note</p>
-                <div className="mt-2 space-y-2 font-serif text-[1.125rem] leading-[1.5]">{drug.india_notes.map((n) => <p key={n}>{n}</p>)}</div>
-              </aside>
-            )}
-
-            <DSec n={num('intrinsic')} title="Intrinsic resistance" sub="Bugs it never covers, whatever the report says." id="intrinsic">
-              {p.intrinsic.length > 0 ? (
-                <>
-                  <p className="mb-4 max-w-2xl font-serif text-[1.0625rem] leading-snug text-ink-soft">These organisms are resistant to {drug.name} by nature, not because of resistance they picked up. No susceptibility report will change that.</p>
-                  <ul data-gs="intrinsic" className="space-y-3">
-                    {p.intrinsic.map((g) => (
-                      <li key={g.why} data-gs-item data-tone="red" className="bento px-5 py-4">
-                        <ul className="flex flex-wrap gap-1.5">
-                          {g.orgs.map((o) => (
-                            <li key={o.id} data-gs="stamp"><Link href={`/reference/organisms/${o.id}`} className="inline-flex min-h-9 items-center rounded-full bg-red-wash px-3 font-display text-[1.0625rem] font-extrabold text-red-deep hover:underline">{o.short}</Link></li>
-                          ))}
-                        </ul>
-                        <p data-gs="why" className="mt-2.5 font-serif text-[1.0625rem] leading-snug text-ink">{g.why}</p>
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              ) : (
-                <p className="max-w-2xl bento px-5 py-4 font-serif text-[1.0625rem] leading-snug text-ink-soft">No organism in the matrix is intrinsically resistant to {drug.name}. Where it fails, the cause is acquired resistance, which varies by hospital: see Coverage below and your local antibiogram.</p>
-              )}
+          {tb && (
+            <DSec n={num('tb')} title="In TB (NTEP)" sub={tb.group} id="tb" dark span={sp['tb']}>
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <p className="font-title text-[1.375rem] font-bold">{tb.abbr} <span className="font-serif text-[1rem] font-normal italic text-bench-muted">{tb.use}</span></p>
+                <span className="label rounded-full bg-agar px-2 py-0.5 !text-[0.6875rem] text-ink">{tb.supply}</span>
+              </div>
+              <dl className="mt-3 grid gap-x-6 gap-y-3 sm:grid-cols-2">
+                <div><dt className="label !text-[0.6875rem] text-bench-muted">TB dose</dt><dd className="mt-1 font-display text-[1.1875rem] font-bold leading-tight"><DoseText text={tb.dose} /></dd></div>
+                {tb.strengths && <div><dt className="label !text-[0.6875rem] text-bench-muted">Strengths</dt><dd className="mt-1 font-serif text-[1rem]">{tb.strengths}</dd></div>}
+                {tb.monitoring.length > 0 && <div className="sm:col-span-2"><dt className="label !text-[0.6875rem] text-bench-muted">Watch in TB</dt><dd className="mt-1 font-serif text-[1rem]">{tb.monitoring.join('; ')}</dd></div>}
+              </dl>
+              <Link href={`/reference/tb/${tb.id}`} className="label mt-3 inline-flex min-h-11 items-center gap-1.5 !text-[0.75rem] text-agar hover:underline">Full TB page <ArrowRight className="size-3.5" aria-hidden /></Link>
             </DSec>
+          )}
+          {drug.administration.length > 0 && <DSec n={num('give')} title="How to give it" id="give" span={sp['give']}><Lines items={drug.administration} /></DSec>}
+          <DSec n={num('side-effects')} title="Side effects" id="side-effects" span={sp['side-effects']}><Lines items={drug.toxicities} /></DSec>
+          {drug.monitoring.length > 0 && <DSec n={num('watch')} title="Look out for" id="watch" span={sp['watch']}><Lines items={drug.monitoring} /></DSec>}
+          <DSec n={num('interactions')} title="Major interactions" id="interactions" span={sp['interactions']}><Lines items={drug.interactions} empty="No major interactions of note." /></DSec>
 
-            <DSec n={num('spectrum')} title="Coverage" id="spectrum">
-              <div className="flex flex-wrap items-end gap-x-5 gap-y-2">
-                <p className="font-display text-[4rem] font-black leading-[0.85] tracking-[-0.04em] [font-stretch:88%] sm:text-[5rem]">
-                  <span data-gs="count" data-value={p.breadth} className="tabular-nums">{p.breadth}</span><span className="text-[0.45em] text-rule-strong">/{p.totalOrgs}</span>
-                </p>
-                <p className="max-w-sm pb-1 font-serif text-[1.0625rem] leading-snug text-ink-soft">
-                  organisms in the matrix reliably covered
-                  {p.breadth > 0 && (pct >= 100 ? <>: the broadest of all the drugs listed</> : pct < 5 ? <>: among the narrowest of the drugs listed</> : <>, broader than <strong className="font-sans font-bold text-ink">{pct}%</strong> of the other drugs</>)}.
-                </p>
-              </div>
-              <div aria-hidden className="mt-4 h-2.5 max-w-md overflow-hidden rounded-full bg-paper">
-                <div data-gs="bar" className="h-full origin-left rounded-full bg-r-preferred" style={{ width: `${Math.max(2, (p.breadth / p.totalOrgs) * 100)}%` }} />
-              </div>
-              <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5">
+          {drug.combos.length > 0 && (
+            <DSec n={num('combos')} title="Synergy and combinations" sub="What works better together, and what to keep apart." id="combos" span={sp['combos']}>
+              <ul data-gs="combos" className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
+                {drug.combos.map((c) => {
+                  const k = COMBO[c.kind];
+                  return (
+                    <li key={c.with + c.kind} data-gs-item className="flex flex-col">
+                      <span data-gs="tag" className={`label inline-flex w-fit items-center rounded-full px-2 py-0.5 !text-[0.6875rem] text-cream ${k.pill}`}>{k.label}</span>
+                      <p className="mt-2 font-title text-[1.1875rem] font-bold leading-tight">
+                        <span data-gs="sym" aria-hidden className="inline-block">{c.kind === 'avoid' ? '✕' : '+'}</span>{' '}
+                        {c.drug && c.drug !== drug.id ? <Link href={`/reference/drugs/${c.drug}`} className="underline decoration-1 underline-offset-2 hover:text-red">{c.with}</Link> : c.with}
+                      </p>
+                      <p className="mt-1 font-serif text-[1rem] leading-snug text-ink-soft">{c.note}</p>
+                    </li>
+                  );
+                })}
+              </ul>
+            </DSec>
+          )}
+          {drug.pregnancy && (
+            <DSec n={num('pregnancy')} title="Pregnancy and breastfeeding" id="pregnancy" span={sp['pregnancy']}>
+              <p className="font-serif text-[1.0625rem] leading-[1.5]">{drug.pregnancy}</p>
+            </DSec>
+          )}
+          {(drug.brands.length > 0 || drug.brands_note) && (
+            <DSec n={num('brands')} title="Brands in India" id="brands" span={sp['brands']}>
+              {drug.brands.length > 0 && (
+                <ul className="flex flex-wrap gap-1.5">
+                  {drug.brands.map((b) => <li key={b} className="inline-flex min-h-9 items-center rounded-full border-2 border-ink bg-cream-raised px-3 font-display text-[1rem] font-bold">{b}</li>)}
+                </ul>
+              )}
+              {drug.brands_note && <p className="mt-3 font-serif text-[1rem] leading-snug text-ink-soft">{drug.brands_note}</p>}
+              <p className="mt-3 font-serif text-[0.875rem] italic leading-snug text-muted">Examples sold in India, alphabetical. For recognition only, not a recommendation; check the pack.</p>
+            </DSec>
+          )}
+          <DSec n={num('quirks')} title="Quirks and traps" sub="What catches people out." id="quirks" span={sp['quirks']}><Lines items={drug.quirks} /></DSec>
+
+          {drug.india_notes.length > 0 && (
+            <DSec n={num('india')} title="India note" id="india" tone="gold" span={sp['india']}>
+              <div className="space-y-2 font-serif text-[1.0625rem] leading-[1.5]">{drug.india_notes.map((n) => <p key={n}>{n}</p>)}</div>
+            </DSec>
+          )}
+
+          <DSec n={num('intrinsic')} title="Intrinsic resistance" sub="Bugs it never covers, whatever the report says." id="intrinsic" tone="red" span={sp['intrinsic']}>
+            {p.intrinsic.length > 0 ? (
+              <ul data-gs="intrinsic" className="divide-y divide-rule">
+                {p.intrinsic.map((g) => (
+                  <li key={g.why} data-gs-item className="py-3 first:pt-0 last:pb-0">
+                    <ul className="flex flex-wrap gap-1.5">
+                      {g.orgs.map((o) => (
+                        <li key={o.id} data-gs="stamp"><Link href={`/reference/organisms/${o.id}`} className="inline-flex min-h-9 items-center rounded-full bg-red-wash px-3 font-display text-[1rem] font-extrabold text-red-deep hover:underline">{o.short}</Link></li>
+                      ))}
+                    </ul>
+                    <p data-gs="why" className="mt-2 font-serif text-[1rem] leading-snug text-ink">{g.why}</p>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="font-serif text-[1rem] leading-snug text-ink-soft">No organism in the matrix is intrinsically resistant to {drug.name}. Where it fails, the cause is acquired resistance, which varies by hospital: see Coverage and your local antibiogram.</p>
+            )}
+          </DSec>
+
+          <section data-gs="rise" aria-label="How it works" className={`bento flex min-w-0 flex-col p-5 sm:p-6 ${sp.how}`}>
+            <h2 className="border-b border-rule pb-3 font-title text-[1.375rem] font-extrabold leading-[1.1] sm:text-[1.5rem]">How it works</h2>
+            <div className="mt-4 flex-1"><MechanismDiagram mechanism={drug.mechanism} /></div>
+          </section>
+          {p.sameClass.length > 0 && (
+            <section data-gs="rise" aria-label={`Also in ${p.className}`} className={`bento flex min-w-0 flex-col p-5 sm:p-6 ${sp.also}`}>
+              <h2 className="border-b border-rule pb-3 font-title text-[1.375rem] font-extrabold leading-[1.1] sm:text-[1.5rem]">Also in {p.className}</h2>
+              <div className="mt-4 flex-1"><DrugAnimatedList items={p.sameClass} maxHeight={360} label={`Other drugs in ${p.className}`} /></div>
+            </section>
+          )}
+
+          <DSec n={num('spectrum')} title="Coverage" id="spectrum" span={sp['spectrum']}>
+            <div className="flex flex-wrap items-end gap-x-5 gap-y-2">
+              <p className="font-display text-[3.5rem] font-black leading-[0.85] tracking-[-0.04em] [font-stretch:88%] sm:text-[4.5rem]">
+                <span data-gs="count" data-value={p.breadth} className="tabular-nums">{p.breadth}</span><span className="text-[0.45em] text-rule-strong">/{p.totalOrgs}</span>
+              </p>
+              <p className="max-w-sm pb-1 font-serif text-[1rem] leading-snug text-ink-soft">
+                organisms in the matrix reliably covered
+                {p.breadth > 0 && (pct >= 100 ? <>: the broadest of all the drugs listed</> : pct < 5 ? <>: among the narrowest of the drugs listed</> : <>, broader than <strong className="font-sans font-bold text-ink">{pct}%</strong> of the other drugs</>)}.
+              </p>
+              <ul className="flex flex-wrap gap-x-4 gap-y-1.5 pb-1 lg:ml-auto">
                 {LEGEND_ORDER.filter((r) => p.counts[r]).map((r) => (
                   <li key={r} className="flex items-center gap-1.5">
                     <RatingSwatch rating={r} className="!size-5 !text-[0.75rem]" />
@@ -252,58 +269,47 @@ export default async function DrugPage({ params }: Props) {
                   </li>
                 ))}
               </ul>
-              <div className="mt-5 divide-y divide-rule border-y border-rule">
-                {p.groups.map((g) => (
-                  <div key={g.id} className="grid gap-2 py-3 sm:grid-cols-[10rem_1fr]">
-                    <h3 className="label pt-2 !text-[0.75rem] text-muted">{g.name}</h3>
-                    <div data-gs="chips" className="flex flex-wrap gap-1.5">
-                      {g.items.map((x) => (
-                        <RatingChip key={x.id} href={`/reference/organisms/${x.id}`} rating={x.shown} label={x.short} title={`${RATING_META[x.shown].label}: ${x.reason}`} />
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <details className="mt-3">
-                <summary className="label cursor-pointer !text-[0.75rem] text-muted">What the colours mean</summary>
-                <div className="mt-3"><Legend /></div>
-              </details>
-            </DSec>
-
-            {p.pearls.length > 0 && (
-              <DSec n={num('pairings')} title="Common pairings" sub="From the Redundancy Detector: overlap or real gain?" id="pairings">
-                <ul data-gs="combos" className="grid gap-3 sm:grid-cols-2">
-                  {p.pearls.map((pl) => (
-                    <li key={pl.id} data-gs-item data-tone={pl.verdict === 'redundant' ? 'red' : pl.verdict === 'depends' ? 'gold' : 'green'} className="bento flex flex-col p-5">
-                      <span className={`label !text-[0.75rem] ${pl.verdict === 'redundant' ? 'text-red' : pl.verdict === 'depends' ? 'text-gold-ink' : 'text-green'}`}>{VERDICT[pl.verdict]}</span>
-                      <p className="mt-1.5 font-title text-[1.4375rem] font-bold leading-tight">{pl.names.join(' + ')}</p>
-                      <p className="mt-2 flex-1 font-serif text-[1.0625rem] leading-snug text-ink-soft">{pl.note}</p>
-                      <Link href={`/reference?compare=${pl.drugs.join(',')}`} className="label mt-3 inline-flex min-h-9 items-center gap-1 !text-[0.75rem] text-red hover:underline">
-                        See the overlap <ArrowRight className="size-3.5" aria-hidden />
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </DSec>
-            )}
-          </div>
-
-          <aside data-gs="aside" className="min-w-0 lg:pt-16">
-            <div className="lg:sticky lg:top-[9rem]">
-              <h2 className="label !text-[0.75rem] text-red">How it works</h2>
-              <div className="mt-3"><MechanismDiagram mechanism={drug.mechanism} /></div>
-              {p.sameClass.length > 0 && (
-                <div className="mt-8">
-                  <h2 className="label !text-[0.75rem] text-red">Also in {p.className}</h2>
-                  <div className="mt-3"><DrugAnimatedList items={p.sameClass} maxHeight={420} label={`Other drugs in ${p.className}`} /></div>
-                </div>
-              )}
             </div>
-          </aside>
-        </div>
+            <div aria-hidden className="mt-4 h-2.5 overflow-hidden rounded-full bg-paper">
+              <div data-gs="bar" className="h-full origin-left rounded-full bg-r-preferred" style={{ width: `${Math.max(2, (p.breadth / p.totalOrgs) * 100)}%` }} />
+            </div>
+            <div className="mt-4">
+              {p.groups.map((g) => (
+                <div key={g.id} className="grid gap-2 border-t border-rule py-3 sm:grid-cols-[9rem_1fr]">
+                  <h3 className="label pt-2 !text-[0.75rem] text-muted">{g.name}</h3>
+                  <div data-gs="chips" className="flex flex-wrap gap-1.5">
+                    {g.items.map((x) => (
+                      <RatingChip key={x.id} href={`/reference/organisms/${x.id}`} rating={x.shown} label={x.short} title={`${RATING_META[x.shown].label}: ${x.reason}`} />
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+            <details className="mt-3">
+              <summary className="label cursor-pointer !text-[0.75rem] text-muted">What the colours mean</summary>
+              <div className="mt-3"><Legend /></div>
+            </details>
+          </DSec>
 
-        <Ruler className="mt-14" />
-        <DSec n={num('sources')} title="Sources" id="sources"><SourceList sources={p.sources} /></DSec>
+          {p.pearls.length > 0 && (
+            <DSec n={num('pairings')} title="Common pairings" sub="Overlap or real gain?" id="pairings" span={sp['pairings']}>
+              <ul data-gs="combos" className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
+                {p.pearls.map((pl) => (
+                  <li key={pl.id} data-gs-item className="flex flex-col">
+                    <span className={`label !text-[0.75rem] ${pl.verdict === 'redundant' ? 'text-red' : pl.verdict === 'depends' ? 'text-gold-ink' : 'text-green'}`}>{VERDICT[pl.verdict]}</span>
+                    <p className="mt-1 font-title text-[1.1875rem] font-bold leading-tight">{pl.names.join(' + ')}</p>
+                    <p className="mt-1 flex-1 font-serif text-[1rem] leading-snug text-ink-soft">{pl.note}</p>
+                    <Link href={`/reference?compare=${pl.drugs.join(',')}`} className="label mt-2 inline-flex min-h-9 items-center gap-1 !text-[0.75rem] text-red hover:underline">
+                      See the overlap <ArrowRight className="size-3.5" aria-hidden />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </DSec>
+          )}
+
+          <DSec n={num('sources')} title="Sources" id="sources" span={sp['sources']}><SourceList sources={p.sources} /></DSec>
+        </BentoGrid>
       </Container>
     </DrugMotion>
   );

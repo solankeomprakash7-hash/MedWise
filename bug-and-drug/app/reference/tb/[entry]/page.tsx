@@ -5,7 +5,7 @@ import { ArrowRight } from 'lucide-react';
 import { Container } from '@/components/ui';
 import { loadDrugs, loadTb } from '@/lib/content';
 import { TB_KIND, TB_TONE, tbTone } from '@/lib/tb';
-import { DSec, GlanceRow, Glow, Lines } from '@/components/drugPage';
+import { BentoGrid, DSec, GlanceRow, Glow, Lines, tileSpans } from '@/components/drugPage';
 import { Gradient } from '@/components/Gradient';
 import { StarButton } from '@/components/StarButton';
 import { TbFormula } from '@/components/TbFormula';
@@ -33,14 +33,22 @@ export default async function TbEntryPage({ params }: Props) {
   const fullDrug = e.drug ? loadDrugs().find((d) => d.id === e.drug) : undefined;
 
   const navItems = ([
-    ['made', e.kind === 'regimen' ? 'What it is made of' : 'Components', !!(e.parts?.length || e.made_of)],
     ['dose', 'Dose', true],
+    ['made', e.kind === 'regimen' ? 'What it is made of' : 'Components', !!(e.parts?.length || e.made_of)],
     ['watch', 'Watch for', e.monitoring.length > 0],
     ['brands', 'Brands', e.brands.length > 0],
     ['used', 'Used in', usedIn.length > 0],
     ['more', 'Full drug page', !!fullDrug],
   ] as const).filter(([, , show]) => show).map(([id, label]) => ({ id, label }));
   const num = (id: string) => String(navItems.findIndex((i) => i.id === id) + 1).padStart(2, '0');
+  const sp = tileSpans(([
+    ['dose', 2, true],
+    ['made', 2, !!(e.parts?.length || e.made_of)],
+    ['watch', 1, e.monitoring.length > 0],
+    ['brands', 1, e.brands.length > 0],
+    ['used', 2, usedIn.length > 0],
+    ['more', 2, !!fullDrug],
+  ] as const).filter(([, , show]) => show).map(([id, w]) => ({ id, w })));
 
   return (
     <DrugMotion>
@@ -82,55 +90,57 @@ export default async function TbEntryPage({ params }: Props) {
 
       <DrugSectionNav name={e.abbr} items={navItems} />
 
-      <Container className="pb-16">
-        <div className="max-w-3xl">
+      <Container className="pb-16 pt-6">
+        <BentoGrid>
+          <DSec n={num('dose')} title="Dose" sub="Usual adult dose under NTEP, for learning." id="dose" dark span={sp['dose']}>
+            <ul data-gs="doses" className="divide-y divide-bench-rule">
+              <li data-gs-item className="py-3 first:pt-0">
+                <p className="label !text-[0.6875rem] text-agar">{e.kind === 'regimen' ? 'Duration' : 'Adult dose'}</p>
+                <p className="mt-1 font-display text-[1.75rem] font-black leading-[1.15] [font-stretch:92%] sm:text-[2.125rem]"><DoseText text={e.dose} /></p>
+              </li>
+              {e.strengths && (
+                <li data-gs-item className="py-3">
+                  <p className="label !text-[0.6875rem] text-agar">Strengths</p>
+                  <p className="mt-1 font-display text-[1.1875rem] font-bold leading-tight">{e.strengths}</p>
+                </li>
+              )}
+              <li data-gs-item className="py-3">
+                <p className="label !text-[0.6875rem] text-[#e6b450]">Supply</p>
+                <p className="mt-1 font-display text-[1.1875rem] font-bold leading-tight">{e.supply}</p>
+              </li>
+            </ul>
+            <p className="mt-3 border-t border-bench-rule pt-3 font-serif text-[0.875rem] italic leading-snug text-bench-muted">Follow the current NTEP guidelines and weight bands; children and adults under 30 kg are dosed differently.</p>
+          </DSec>
+
           {(e.parts?.length || e.made_of) && (
-            <DSec n={num('made')} title={e.kind === 'regimen' ? 'What it is made of' : 'Components'} sub="Tap a code to open that drug." id="made">
+            <DSec n={num('made')} title={e.kind === 'regimen' ? 'What it is made of' : 'Components'} sub="Tap a code to open that drug." id="made" span={sp['made']}>
               {e.parts?.length ? <TbFormula parts={e.parts} all={all} size="lg" /> : null}
-              {e.made_of && (!e.parts?.length || /[a-z]{3,}/.test(e.made_of)) && <p className="mt-4 font-serif text-[1.1875rem] leading-snug text-ink-soft">{e.made_of}</p>}
+              {e.made_of && (!e.parts?.length || /[a-z]{3,}/.test(e.made_of)) && <p className="mt-3 font-serif text-[1.0625rem] leading-snug text-ink-soft">{e.made_of}</p>}
             </DSec>
           )}
 
-          <DSec n={num('dose')} title="Dose" sub="Usual adult dose under NTEP, for learning." id="dose">
-            <ul data-gs="doses" className="grid gap-3 sm:grid-cols-2">
-              <li data-gs-item className="bento bento-dark px-5 py-4 sm:col-span-2">
-                <p className="label !text-[0.6875rem] text-agar">{e.kind === 'regimen' ? 'Duration' : 'Adult dose'}</p>
-                <p className="mt-1.5 font-display text-[1.75rem] font-black leading-[1.15] [font-stretch:92%] sm:text-[2.25rem]"><DoseText text={e.dose} /></p>
-              </li>
-              {e.strengths && (
-                <li data-gs-item data-tone="marker" className="bento px-5 py-4">
-                  <p className="label flex items-center gap-2 !text-[0.6875rem] text-marker-deep"><span aria-hidden className="bento-dot" />Strengths</p>
-                  <p className="mt-1.5 font-display text-[1.25rem] font-bold leading-tight">{e.strengths}</p>
-                </li>
-              )}
-              <li data-gs-item data-tone="gold" className="bento px-5 py-4">
-                <p className="label flex items-center gap-2 !text-[0.6875rem] text-gold-ink"><span aria-hidden className="bento-dot" />Supply</p>
-                <p className="mt-1.5 font-display text-[1.25rem] font-bold leading-tight">{e.supply}</p>
-              </li>
-            </ul>
-            <p className="mt-4 font-serif text-[0.9375rem] italic leading-snug text-muted">Follow the current NTEP guidelines and weight bands; children and adults under 30 kg are dosed differently.</p>
-          </DSec>
-
-          {e.monitoring.length > 0 && <DSec n={num('watch')} title="Watch for" id="watch"><Lines items={e.monitoring} /></DSec>}
+          {e.monitoring.length > 0 && <DSec n={num('watch')} title="Watch for" id="watch" span={sp['watch']}><Lines items={e.monitoring} /></DSec>}
 
           {e.brands.length > 0 && (
-            <DSec n={num('brands')} title="Brands and strips" id="brands">
+            <DSec n={num('brands')} title="Brands and strips" id="brands" span={sp['brands']}>
               <ul className="flex flex-wrap gap-1.5">
-                {e.brands.map((b) => <li key={b} className="inline-flex min-h-10 items-center rounded-full border-2 border-ink bg-cream-raised px-4 font-display text-[1.0625rem] font-bold">{b}</li>)}
+                {e.brands.map((b) => <li key={b} className="inline-flex min-h-9 items-center rounded-full border-2 border-ink bg-cream-raised px-3 font-display text-[1rem] font-bold">{b}</li>)}
               </ul>
-              <p className="mt-3 font-serif text-[0.9375rem] italic leading-snug text-muted">Examples for recognition only, not a recommendation. Brands change; check the pack.</p>
+              <p className="mt-3 font-serif text-[0.875rem] italic leading-snug text-muted">Examples for recognition only, not a recommendation. Brands change; check the pack.</p>
             </DSec>
           )}
 
           {usedIn.length > 0 && (
-            <DSec n={num('used')} title="Used in" sub={`Combinations and regimens that contain ${e.abbr}.`} id="used">
-              <ul data-gs="combos" className="grid gap-3 sm:grid-cols-2">
+            <DSec n={num('used')} title="Used in" sub={`Combinations and regimens that contain ${e.abbr}.`} id="used" span={sp['used']}>
+              <ul data-gs="combos" className="divide-y divide-rule">
                 {usedIn.map((x) => (
                   <li key={x.id} data-gs-item>
-                    <Link href={`/reference/tb/${x.id}`} data-tone={TB_TONE[tbTone(x)].bento} className="bento flex h-full flex-col p-5">
-                      <span data-gs="tag" className="label !text-[0.6875rem] text-muted">{TB_KIND[x.kind].one}</span>
-                      <span className="mt-1 font-title text-[1.4375rem] font-bold leading-tight">{x.kind === 'regimen' && !['Shorter', 'Longer'].includes(x.abbr) ? x.abbr : x.name}</span>
-                      <span className="mt-1.5 font-serif text-[1rem] leading-snug text-ink-soft">{x.use}</span>
+                    <Link href={`/reference/tb/${x.id}`} className="group flex items-baseline gap-3 py-2.5">
+                      <span className={`label shrink-0 rounded-full px-2 py-0.5 !text-[0.625rem] text-cream ${TB_TONE[tbTone(x)].chip}`}>{TB_KIND[x.kind].one}</span>
+                      <span className="min-w-0">
+                        <span className="font-title text-[1.125rem] font-bold leading-tight group-hover:text-red">{x.kind === 'regimen' && !['Shorter', 'Longer'].includes(x.abbr) ? x.abbr : x.name}</span>
+                        <span className="font-serif text-[0.9375rem] text-ink-soft"> · {x.use}</span>
+                      </span>
                     </Link>
                   </li>
                 ))}
@@ -139,12 +149,12 @@ export default async function TbEntryPage({ params }: Props) {
           )}
 
           {fullDrug && (
-            <DSec n={num('more')} title={`More on ${fullDrug.name}`} id="more">
-              <p className="max-w-2xl font-serif text-[1.1875rem] leading-[1.5] text-ink-soft">{fullDrug.summary}</p>
-              <Link href={`/reference/drugs/${fullDrug.id}`} className="label mt-4 inline-flex min-h-11 items-center gap-1.5 !text-[0.75rem] text-red hover:underline">Spectrum, side effects and interactions <ArrowRight className="size-3.5" aria-hidden /></Link>
+            <DSec n={num('more')} title={`More on ${fullDrug.name}`} id="more" span={sp['more']}>
+              <p className="font-serif text-[1.0625rem] leading-[1.5] text-ink-soft">{fullDrug.summary}</p>
+              <Link href={`/reference/drugs/${fullDrug.id}`} className="label mt-3 inline-flex min-h-11 items-center gap-1.5 !text-[0.75rem] text-red hover:underline">Spectrum, side effects and interactions <ArrowRight className="size-3.5" aria-hidden /></Link>
             </DSec>
           )}
-        </div>
+        </BentoGrid>
       </Container>
     </DrugMotion>
   );
