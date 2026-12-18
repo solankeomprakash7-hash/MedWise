@@ -58,7 +58,7 @@ export default function WaitlistPage() {
       </ol>
 
       <div className="mt-14 rounded-[10px] border border-rule-strong bg-cream-raised p-6">
-        <p className="text-[1.125rem]">Can’t wait? The Spectrum Matrix is open now, free, no sign-in.</p>
+        <p className="text-[1.125rem]">Can’t wait? Pick a bug on the Spectrum Matrix now, free, no sign-in.</p>
         <Link href="/reference" className="mt-3 inline-flex items-center gap-2 font-semibold text-marker underline underline-offset-4">Try the Spectrum Matrix <ArrowRight className="size-4" aria-hidden /></Link>
       </div>
       <p className="mt-6 text-[0.9375rem] text-muted">Built by a resident, for residents. <Link href="/about" className="underline underline-offset-4">About the founder</Link> · <Link href="/privacy" className="underline underline-offset-4">Privacy</Link></p>

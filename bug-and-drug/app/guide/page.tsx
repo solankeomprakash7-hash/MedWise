@@ -147,7 +147,7 @@ export default function GuidePage() {
           <Section id="faq" title="Questions">
             <dl className="grid gap-5">
               {[
-                ['Do I need to sign in?', 'No. The matrix, the free lessons and most of Practice work straight away. Sign in only to keep progress across devices or to buy the full plan.'],
+                ['Do I need to sign in?', 'No. Pick a bug, every drug and organism page, the free lessons and most of Practice work straight away. Sign in only to keep progress across devices or to buy the full plan.'],
                 ['Is this advice for my patient?', 'No. It is for learning. For a patient in front of you, follow your local antibiogram, hospital policy and treating consultant.'],
                 ['Where do the ratings come from?', `All ${(loadDrugs().length * loadOrganisms().length).toLocaleString('en-IN')} coverage ratings come from standard references (ICMR, WHO AWaRe, Harrison's, Sanford, IDSA). Each rating shows its source when you tap it.`],
                 ['I think something is wrong.', 'Please tell us the page and what your source says. Every correction is checked and fixed.'],

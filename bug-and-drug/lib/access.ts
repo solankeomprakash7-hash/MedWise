@@ -1,5 +1,5 @@
 /* Who can open what. Pure functions, shared by pages and tests.
-   Free: the full Spectrum Matrix and reference pages, the first lessons of every module, the free case,
+   Free: 'Pick a bug' on the Spectrum Matrix (the full grid and compare mode are paid), every drug and organism page, the first lessons of every module, the free case,
    the Daily Challenge, the Gram Stain Lab, the Mechanism Theatre, and tasters of the Quiz Bank, Flashcards and Build-a-Regimen.
    Pro (Founding Member or annual plan): everything. */
 export type Viewer = { uid: string; email: string; pro: boolean; plan?: string; until?: string; admin: boolean };

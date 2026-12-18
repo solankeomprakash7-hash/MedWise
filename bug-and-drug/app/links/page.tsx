@@ -18,7 +18,7 @@ export default async function LinksPage() {
   const b = business();
   const links = [
     { href: '/waitlist', icon: BellRing, title: 'Join the waitlist', note: 'One email the day Bug & Drug opens', gold: true },
-    { href: '/reference', icon: Grid3x3, title: 'Try the Spectrum Matrix', note: `${loadDrugs().length} drugs × ${loadOrganisms().length} organisms · free, no sign-in` },
+    { href: '/reference', icon: Grid3x3, title: 'Pick a bug, get the drug', note: `First-choice drugs and Indian lab data for ${loadOrganisms().length} organisms · free, no sign-in` },
     { href: '/practice/daily-challenge', icon: Flame, title: 'Today’s Bug Challenge', note: 'One question a day · keep your streak' },
     s.previewAllLessons
       ? { href: '/learn', icon: BookOpen, title: 'Start the lessons', note: `${loadModules().length} modules, every lesson open` }

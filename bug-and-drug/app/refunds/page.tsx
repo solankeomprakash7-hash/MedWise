@@ -9,7 +9,7 @@ export default function RefundsPage() {
   return (
     <LegalPage title="Cancellation and refund policy">
       <h2>Try first, then pay</h2>
-      <p>The full Spectrum Matrix, two lessons in every module, a complete case and the Daily Challenge are free, so you can judge Bug &amp; Drug before you pay.</p>
+      <p>Pick a bug on the Spectrum Matrix, every drug and organism page, two lessons in every module, a complete case and the Daily Challenge are free, so you can judge Bug &amp; Drug before you pay.</p>
 
       <h2>{b.refundDays}-day refund</h2>
       <p>If you are not happy, write to us within {b.refundDays} days of your first payment for a plan, from the email on your account, and we will refund the full amount. No reasons needed. After a refund your account returns to the Free plan.</p>

@@ -5,6 +5,9 @@ import { Container } from '@/components/ui';
 import { loadAmrsn, loadOrganisms, loadPearls, loadSettings, loadSources } from '@/lib/content';
 import { BugFinder } from '@/components/BugFinder';
 import { MatrixModes } from '@/components/MatrixModes';
+import { Paywall } from '@/components/account/Paywall';
+import { hasFullAccess } from '@/lib/access';
+import { getViewer } from '@/lib/server/viewer';
 import { getCompactMatrix } from '@/lib/matrixData';
 
 export const metadata: Metadata = {
@@ -12,9 +15,12 @@ export const metadata: Metadata = {
   description: 'Which antibiotic covers which organism, with reasons, India notes and sources.',
 };
 
-export default function ReferencePage() {
+export default async function ReferencePage() {
+  const viewer = await getViewer();
   const m = getCompactMatrix();
-  const { showDraftRatings } = loadSettings();
+  const settings = loadSettings();
+  const { showDraftRatings } = settings;
+  const full = hasFullAccess(settings, viewer);
   const reviewed = [...m.reviewed].filter((c) => c === '1').length;
   const cells = m.ratings.length;
   const amr = loadAmrsn();
@@ -37,8 +43,9 @@ export default function ReferencePage() {
       )}
       <div className="mt-6">
         <MatrixModes
+          locked={!full}
           finder={<BugFinder m={m} showDrafts={showDraftRatings} amr={amr.entries} choice={Object.fromEntries(loadOrganisms().map((o) => [o.id, o.drugs_of_choice]))} source={loadSources().find((x) => x.id === amr.source)?.short ?? 'ICMR AMRSN 2025'} />}
-          grid={<SpectrumMatrix m={m} showDrafts={showDraftRatings} pearls={loadPearls().map(({ id, drugs, verdict, title, note }) => ({ id, drugs, verdict, title, note }))} />}
+          grid={!full ? <Paywall title="The full grid and compare mode" body={`Pick a bug is free. The full grid of ${m.drugs.length} drugs × ${m.orgs.length} organisms, with tap-to-see reasons and compare mode for two or three drugs, unlocks with the Founding Member plan.`} signedIn={!!viewer} next="/reference" /> : <SpectrumMatrix m={m} showDrafts={showDraftRatings} pearls={loadPearls().map(({ id, drugs, verdict, title, note }) => ({ id, drugs, verdict, title, note }))} />}
         />
       </div>
     </Container>

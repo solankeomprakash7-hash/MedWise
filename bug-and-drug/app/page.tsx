@@ -90,7 +90,7 @@ export default function Landing() {
   ];
 
   const plans: { feature: string; free: string | boolean; paid: string | boolean }[] = [
-    { feature: 'Spectrum Matrix', free: 'Full view', paid: 'Full, with compare mode' },
+    { feature: 'Spectrum Matrix', free: 'Pick a bug', paid: 'Full grid, with compare mode' },
     { feature: 'Lessons', free: `${settings.freeLessonsPerModule} in every module`, paid: 'All' },
     { feature: 'Case Simulator', free: '1 case', paid: 'All cases' },
     { feature: 'Daily Bug Challenge and share cards', free: true, paid: true },

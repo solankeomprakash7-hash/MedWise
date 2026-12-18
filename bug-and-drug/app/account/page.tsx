@@ -7,7 +7,7 @@ import { adminConfigured } from '@/lib/server/firebaseAdmin';
 import { getViewer } from '@/lib/server/viewer';
 import { loadSettings } from '@/lib/content';
 
-export const metadata: Metadata = { title: 'Your account', robots: { index: false } };
+export const metadata: Metadata = { title: 'Sign in', robots: { index: false } };
 
 const fmt = (iso?: string) => (iso ? new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) : '');
 
@@ -19,10 +19,10 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
     <Container narrow className="py-10 sm:py-14">
       {!v ? (
         <>
-          <h1 className="mt-3 text-4xl sm:text-5xl">Sign in</h1>
-          <p className="mt-3 max-w-xl text-ink-soft">Keep your lessons, quiz scores, streak and flashcards on every device, and unlock the full plan.</p>
-          {!adminConfigured() && <p className="mt-6 border-l-[3px] border-gold bg-gold-wash/40 px-4 py-2">Accounts open soon. Until then, your progress is saved on this device.</p>}
-          <div className="mt-8"><SignIn next={next} /></div>
+          <h1 className="sr-only">Sign in to Bug &amp; Drug</h1>
+          {!adminConfigured() && <p className="mx-auto mb-6 max-w-md border-l-[3px] border-gold bg-gold-wash/40 px-4 py-2">Accounts open soon. Until then, your progress is saved on this device.</p>}
+          <SignIn next={next} />
+          <p className="mx-auto mt-3 max-w-md text-center text-[1rem] text-ink-soft">Signing in keeps your lessons, scores and streak on every device, and unlocks the full plan once you have it.</p>
         </>
       ) : (
         <>

@@ -11,12 +11,12 @@ The owner is a physician, not a coder. Make technical calls yourself and explain
 - Current state and every past decision live in `bug-and-drug/PROGRESS.md` (read its last ~40 lines, not all of it).
 
 ## Bug & Drug app (`bug-and-drug/`)
-- Next.js app, `basePath: '/bug-and-drug'`. Private: NOT linked from the main MedWise site (that site is for ECG users). Don't touch the main site without the owner's go-ahead.
+- Next.js app, `basePath: '/bug-and-drug'`. Since 18 Dec 2026 it is wired into the main MedWise site (root `netlify.toml` forwards /bug-and-drug, tab in `public/index.html`); it goes live when the branch is merged to main. Otherwise don't touch the main site without the owner's go-ahead.
 - Checks: `npx tsc --noEmit`, `npm run validate`, `npx vitest run`, `npm run build`.
 - Medical content lives in JSON/MDX under `data/` and `content/`. Never invent facts, testimonials or anecdotes. Don't mention specialist review on the site. No NMC competency codes. No Reel Mode.
 - Footer line: "For education only. Follow your local antibiogram, hospital policy and treating consultant."
 - Look: dark bench, crystal violet accent (#a796ff / #5b47d6), titles in Bricolage Grotesque, drug pages as a bento tile grid.
-- Demo settings to undo before launch: `previewAllLessons: true` (turn off). `showPricing` is on.
+- `previewAllLessons` is off (18 Dec 2026): free users get Pick a bug, drug/organism pages and the free lessons; the full matrix grid and compare mode are paid. `showPricing` is on.
 - Mobile first; most visitors come from Instagram on phones.
 
 ## Privacy and safety
