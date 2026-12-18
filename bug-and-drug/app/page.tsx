@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Check, Minus } from 'lucide-react';
+import { BookOpen, Check, FlaskConical, Grid3x3, Minus, Pill, Scissors, Stethoscope } from 'lucide-react';
 import { AgarPlate, type PlateData } from '@/components/plate/AgarPlate';
 import { MatrixPreview } from '@/components/MatrixPreview';
 import { ButtonLink, Container } from '@/components/ui';
@@ -15,7 +15,7 @@ import { CollegeSignup } from '@/components/CollegeSignup';
 import { HomeSearch, type SearchItem } from '@/components/HomeSearch';
 import { InstallButton } from '@/components/help/InstallButton';
 import { withBase } from '@/lib/base';
-import { loadCases, loadCoverage, loadDrugClasses, loadDrugs, loadModules, loadOrganismGroups, loadOrganisms, loadSettings, loadTools, loadTb } from '@/lib/content';
+import { loadCases, loadCoverage, loadDrugClasses, loadDrugs, loadModules, loadOrganismGroups, loadOrganisms, loadSettings, loadTools, loadTb, loadWardPathways } from '@/lib/content';
 import { getMatrixData } from '@/lib/matrixData';
 import { displayRating } from '@/lib/ratings';
 import { catalogueStats } from '@/lib/stats';
@@ -54,6 +54,7 @@ export default function Landing() {
   const coverage = loadCoverage();
   const reviewed = coverage.filter((c) => c.reviewed).length;
   const cases = loadCases().length;
+  const wardCount = loadWardPathways().length;
   const { offer } = settings;
   const inr = (n: number) => `₹${n.toLocaleString('en-IN')}`;
   const classNames = new Map(loadDrugClasses().map((c) => [c.id, c.name]));
@@ -120,8 +121,37 @@ export default function Landing() {
               <StarButton href="/learn" tone="bench">Start free lessons</StarButton>
             </div>
             <p className="mt-4 hidden text-[0.9375rem] text-bench-muted sm:block">No sign-in needed.</p>
+            <a href="#inside" className="mt-4 inline-flex min-h-11 items-center gap-1 font-semibold text-agar underline underline-offset-4 lg:hidden">New here? See what’s inside the app ↓</a>
           </div>
           <div data-tour="plate" className="min-w-0"><AgarPlate data={plate} defaultOrg="esbl-e-coli" demo={['ceftriaxone', 'meropenem']} /></div>
+        </Container>
+      </section>
+
+      {/* What is this app: every feature in one glance, right under the hero (phones see it second) */}
+      <section id="inside" aria-labelledby="inside-h" className="scroll-mt-20 border-b border-rule py-10 sm:py-14">
+        <Container>
+          <p className="label text-agar-deep">What is Bug &amp; Drug?</p>
+          <h2 id="inside-h" className="mt-2 max-w-3xl text-[1.75rem] leading-[1.08] sm:text-[2.4rem]">An antibiotic app for medical students and doctors. Here is what is inside.</h2>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              [Grid3x3, 'Spectrum Matrix', `${drugs.length} antibiotics × ${orgs.length} bugs. Pick a bug, see the first choice and what else works.`, '/reference'],
+              [Pill, 'Drug and bug pages', 'Dose from Indian guidelines, side effects, Indian brands and coverage. Every bug with its stain and drugs of choice.', '/reference/drugs'],
+              [BookOpen, 'Lessons', `${stats.lessons} short lessons in ${stats.modules} modules, each with a ward scene and a quiz.`, '/learn'],
+              [FlaskConical, 'Practice', `${cases} patient cases, quizzes, flashcards, a Gram stain lab and a daily question.`, '/practice'],
+              [Stethoscope, 'Ward mode', `${wardCount} infections, from the syndrome to the empiric regimen, for the bedside.`, '/ward'],
+              [Scissors, 'Before surgery', 'Antibiotic prophylaxis by operation: drug, dose and timing.', '/reference/surgical-prophylaxis'],
+            ].map(([Icon, t, d, href]) => {
+              const I = Icon as typeof Grid3x3;
+              return (
+                <li key={t as string}>
+                  <Link href={href as string} className="lift group flex h-full gap-4 rounded-[12px] border border-rule-strong bg-cream-raised p-4 transition-colors hover:border-ink sm:p-5">
+                    <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-[10px] bg-bench text-agar"><I className="size-5" strokeWidth={1.8} /></span>
+                    <span><span className="block text-[1.125rem] font-semibold leading-snug">{t as string} <span aria-hidden className="inline-block text-marker transition-transform group-hover:translate-x-1">→</span></span><span className="mt-1 block text-[0.975rem] leading-snug text-ink-soft">{d as string}</span></span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </Container>
       </section>
 

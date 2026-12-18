@@ -301,7 +301,7 @@ function CompareTray({ m, picked, cmp, notice, pearls, onlyPicked, setOnlyPicked
       initial={reduce ? false : { y: 30, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed inset-x-0 bottom-[calc(3.5rem+1px+env(safe-area-inset-bottom))] z-40 border-t-2 border-red bg-cream-raised shadow-[0_-10px_30px_rgb(0_0_0/0.14)] md:bottom-0 md:pb-[env(safe-area-inset-bottom)]"
+      className="fixed inset-x-0 bottom-[calc(3.5rem+1px+env(safe-area-inset-bottom))] lg:bottom-0 z-40 border-t-2 border-red bg-cream-raised shadow-[0_-10px_30px_rgb(0_0_0/0.14)] md:bottom-0 md:pb-[env(safe-area-inset-bottom)]"
     >
       <div className="mx-auto max-w-6xl px-4 py-3 sm:px-8">
         <div className="flex flex-wrap items-center gap-2">

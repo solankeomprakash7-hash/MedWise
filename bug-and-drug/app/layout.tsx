@@ -8,6 +8,7 @@ import '@fontsource-variable/bricolage-grotesque/standard.css';
 import './globals.css';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
+import { BottomTabs } from '@/components/BottomTabs';
 import { CloudSync } from '@/components/CloudSync';
 import { SmoothScroll } from '@/components/motion/SmoothScroll';
 import { loadSettings } from '@/lib/content';
@@ -38,13 +39,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Lets the drug-page hero start hidden so GSAP can animate it in without a flash. Removed after 4 s as a safety net. */}
         <script dangerouslySetInnerHTML={{ __html: "if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var d=document.documentElement;d.classList.add('gs');setTimeout(function(){d.classList.remove('gs')},4000)}" }} />
       </head>
-      <body className="min-h-dvh">
+      <body className="min-h-dvh max-lg:pb-[calc(3.5rem+1px+env(safe-area-inset-bottom))]">
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:bg-ink focus:px-3 focus:py-2 focus:text-cream">
           Skip to content
         </a>
         <SiteHeader showPricing={settings.showPricing} />
         <main id="main">{children}</main>
         <SiteFooter disclaimer={settings.footerDisclaimer} />
+        <BottomTabs />
         <CloudSync />
         <SmoothScroll />
       </body>
