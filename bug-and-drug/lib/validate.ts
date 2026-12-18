@@ -59,6 +59,11 @@ export function validateContent(): { problems: string[]; summary: Record<string,
     for (const x of t.parts ?? []) if (!tbIds.has(x)) problems.push(`tb ${t.id}: unknown part "${x}"`);
   }
 
+  // Indian-guideline doses and surgical prophylaxis: every drug id must have a page.
+  for (const r of attempt('data/india-doses.json', C.loadIndiaDoses) ?? []) if (!drugIds.has(r.drug)) problems.push(`india-doses: unknown drug "${r.drug}"`);
+  const proph = attempt('data/surgical-prophylaxis.json', C.loadSurgicalProphylaxis);
+  if (proph && !sourceIds.has(proph.source)) problems.push(`surgical-prophylaxis: unknown source "${proph.source}"`);
+
   const src = (where: string, id: string) => { if (!sourceIds.has(id)) problems.push(`${where}: unknown source "${id}" (add it to data/sources.json)`); };
   const drug = (where: string, id: string) => { if (!drugIds.has(id)) problems.push(`${where}: unknown drug "${id}"`); };
   const org = (where: string, id: string) => { if (!orgIds.has(id)) problems.push(`${where}: unknown organism "${id}"`); };

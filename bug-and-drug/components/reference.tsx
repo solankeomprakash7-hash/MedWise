@@ -9,12 +9,13 @@ const TABS = [
   { href: '/reference/drugs', label: 'Drugs' },
   { href: '/reference/organisms', label: 'Organisms' },
   { href: '/reference/tb', label: 'TB drugs' },
+  { href: '/reference/surgical-prophylaxis', label: 'Surgery' },
 ];
 
 export function ReferenceTabs({ active }: { active: string }) {
   return (
     <nav aria-label="Reference sections" className="border-b border-rule">
-      <ul className="flex gap-6">
+      <ul className="flex gap-6 overflow-x-auto whitespace-nowrap [scrollbar-width:none]">
         {TABS.map((t) => (
           <li key={t.href}>
             <Link

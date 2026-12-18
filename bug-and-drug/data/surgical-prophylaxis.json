@@ -1,0 +1,52 @@
+{
+  "source": "ncdc-icmr-2025",
+  "chapter": "10.7 Surgical Prophylaxis",
+  "principles": [
+    "Routine antibiotic prophylaxis is not recommended for clean, non-prosthetic, uncomplicated surgery.",
+    "Give the dose within 60 minutes before incision; vancomycin and fluoroquinolones within 2 hours before incision.",
+    "A single dose is adequate for most procedures.",
+    "Repeat the dose if surgery lasts more than 4 hours.",
+    "Stop at wound closure, except in implant-based breast reconstruction, joint arthroplasty and cardiac procedures, where the best duration is unknown.",
+    "If cefazolin is not available, use cefuroxime 1.5 g IV instead.",
+    "Chlorhexidine gluconate (2–4%) bath or body wipes, preferably the day before and on the day of surgery, and hair clipping instead of shaving, reduce surgical site infection."
+  ],
+  "wounds": [
+    { "class": "Clean", "criteria": "Elective, not emergency, non-traumatic, primarily closed; no acute inflammation; no break in technique; respiratory, gastrointestinal, biliary and genitourinary tracts not entered.", "risk": "under 2%" },
+    { "class": "Clean-contaminated", "criteria": "Urgent or emergency case that is otherwise clean; elective opening of the respiratory, gastrointestinal, biliary or genitourinary tract with minimal spillage (e.g. appendicectomy), not meeting infected urine or bile; minor break in technique.", "risk": "under 10%" },
+    { "class": "Contaminated", "criteria": "Non-purulent inflammation; gross spillage from the gastrointestinal tract; entry into the biliary or genitourinary tract with infected bile or urine; major break in technique; penetrating trauma under 4 hours old; chronic open wounds to be grafted or covered.", "risk": "about 20%" },
+    { "class": "Dirty", "criteria": "Purulent inflammation (e.g. abscess); perforation of the respiratory, gastrointestinal, biliary or genitourinary tract before surgery; penetrating trauma over 4 hours old.", "risk": "about 40%" }
+  ],
+  "groups": [
+    { "id": "general", "name": "General and GI surgery", "rows": [
+      { "op": "Oesophagus", "bugs": "S. aureus, streptococci", "drug": "Cefazolin", "dose": "1–2 g IV" },
+      { "op": "Gastroduodenal", "bugs": "Gram-positive cocci, enteric Gram-negative bacilli", "drug": "Cefazolin", "dose": "1–2 g IV" },
+      { "op": "Biliary", "bugs": "Enteric Gram-negative bacilli", "drug": "Cefazolin", "dose": "1–2 g IV" },
+      { "op": "Appendicectomy for uncomplicated appendicitis", "bugs": "Enteric Gram-negative bacilli, anaerobes", "drug": "Cefuroxime", "dose": "1–2 g IV" },
+      { "op": "Small intestine, not obstructed", "drug": "Cefazolin", "dose": "1–2 g IV", "note": "The dose column also lists “+500 mg”; only cefazolin is named for this row." },
+      { "op": "Small intestine, obstructed", "drug": "Cefazolin + metronidazole", "dose": "1–2 g IV + 500 mg" },
+      { "op": "Colorectal", "bugs": "Enteric Gram-negative bacilli, anaerobes", "drug": "Cefazolin + metronidazole", "dose": "1–2 g IV + 500 mg" },
+      { "op": "Breast and hernia", "bugs": "S. aureus, S. epidermidis", "drug": "Cefazolin", "dose": "1–2 g IV" }
+    ]},
+    { "id": "obgy", "name": "Obstetrics and gynaecology", "rows": [
+      { "op": "Caesarean section", "drug": "Cefazolin", "dose": "1–2 g IV" },
+      { "op": "Hysterectomy", "drug": "Cefazolin", "dose": "1–2 g IV" }
+    ]},
+    { "id": "cardio", "name": "Thoracic, cardiac and vascular", "rows": [
+      { "op": "Thoracic", "bugs": "S. aureus, S. epidermidis", "drug": "Cefazolin", "dose": "1–2 g IV" },
+      { "op": "Vascular", "bugs": "S. aureus, S. epidermidis, enteric Gram-negative bacilli", "drug": "Cefazolin", "dose": "1–2 g IV" },
+      { "op": "Heart or lung transplant", "drug": "Cefazolin", "dose": "1–2 g IV" }
+    ]},
+    { "id": "neuro", "name": "Neurosurgery", "rows": [
+      { "op": "Neurosurgery", "drug": "Cefazolin", "dose": "1–2 g IV" }
+    ]},
+    { "id": "uro", "name": "Urology", "rows": [
+      { "op": "Clean, with entry into the urinary tract", "drug": "Cefazolin", "note": "A single dose of an aminoglycoside may be added when prosthetic material is placed (e.g. penile prosthesis)." },
+      { "op": "Clean, without entry into the urinary tract", "drug": "Cefazolin", "note": "A single dose of an aminoglycoside may be added when prosthetic material is placed (e.g. penile prosthesis)." },
+      { "op": "Lower tract instrumentation with risk factors for infection, including transrectal prostate biopsy", "drug": "Fluoroquinolone or cefazolin" }
+    ]},
+    { "id": "transplant", "name": "Transplant", "rows": [
+      { "op": "Liver transplant", "drug": "Piperacillin-tazobactam", "dose": "4.5 g" }
+    ]}
+  ],
+  "ortho": "The guideline has no separate orthopaedic row. For joint arthroplasty it says only that the best duration beyond wound closure is unknown; follow your hospital policy."
+}

@@ -100,10 +100,6 @@
         "dose": "2.4 million units IM weekly for 3 weeks"
       },
       {
-        "setting": "Rheumatic fever secondary prophylaxis",
-        "dose": "1.2 million units IM every 3 weeks (every 4 weeks in low-risk patients)"
-      },
-      {
         "setting": "Streptococcal pharyngitis (single dose)",
         "dose": "1.2 million units IM, single dose"
       }
@@ -163,10 +159,6 @@
       {
         "setting": "Streptococcal pharyngitis",
         "dose": "500 mg orally every 12 h (or 250 mg every 6 h) for 10 days"
-      },
-      {
-        "setting": "Rheumatic fever secondary prophylaxis",
-        "dose": "250 mg orally every 12 h"
       },
       {
         "setting": "Post-splenectomy prophylaxis",
@@ -315,16 +307,8 @@
         "dose": "500 mg orally every 8 h"
       },
       {
-        "setting": "Community-acquired pneumonia (high dose)",
-        "dose": "1 g orally every 8 h for 5 days"
-      },
-      {
         "setting": "Streptococcal pharyngitis",
         "dose": "500 mg orally every 12 h or 1 g once daily for 10 days"
-      },
-      {
-        "setting": "Acute sinusitis, otitis media",
-        "dose": "500 mg–1 g orally every 8 h for 5–7 days"
       },
       {
         "setting": "H. pylori eradication (with PPI and clarithromycin or metronidazole)",
@@ -487,14 +471,6 @@
         "dose": "1.2 g IV every 8 h"
       },
       {
-        "setting": "Animal and human bites",
-        "dose": "625 mg orally every 8 h for 3–5 days (prophylaxis) or longer for infection"
-      },
-      {
-        "setting": "Acute sinusitis, otitis media (second line), COPD exacerbation",
-        "dose": "625 mg orally every 8 h for 5–7 days"
-      },
-      {
         "setting": "Diabetic foot (mild), community intra-abdominal infection (mild)",
         "dose": "625 mg orally every 8 h, or 1.2 g IV every 8 h"
       }
@@ -636,10 +612,6 @@
       {
         "setting": "Hospital-acquired or ventilator pneumonia",
         "dose": "4.5 g IV every 6 h, extended infusion"
-      },
-      {
-        "setting": "Complicated intra-abdominal infection",
-        "dose": "4.5 g IV every 6–8 h"
       }
     ],
     "dose_source": "sanford",
@@ -1283,18 +1255,6 @@
         "dose": "1–2 g IV once daily"
       },
       {
-        "setting": "Bacterial meningitis",
-        "dose": "2 g IV every 12 h"
-      },
-      {
-        "setting": "Community-acquired pneumonia (admitted)",
-        "dose": "1–2 g IV once daily, with azithromycin or doxycycline"
-      },
-      {
-        "setting": "Complicated enteric fever",
-        "dose": "2 g IV once daily (up to 4 g in severe disease) for 10–14 days"
-      },
-      {
         "setting": "Pyelonephritis",
         "dose": "1–2 g IV once daily"
       },
@@ -1408,10 +1368,6 @@
         "dose": "1–2 g IV every 8 h"
       },
       {
-        "setting": "Bacterial meningitis",
-        "dose": "2 g IV every 4–6 h"
-      },
-      {
         "setting": "Severe infection",
         "dose": "2 g IV every 6–8 h"
       }
@@ -1476,10 +1432,6 @@
       {
         "setting": "Usual",
         "dose": "200 mg orally every 12 h, or 400 mg once daily"
-      },
-      {
-        "setting": "Uncomplicated enteric fever (second line to azithromycin)",
-        "dose": "20 mg/kg/day in two doses (adult usually 200–400 mg every 12 h) for 10–14 days"
       },
       {
         "setting": "Oral step-down after ceftriaxone (enteric fever, UTI)",
@@ -2018,10 +1970,6 @@
       {
         "setting": "Usual",
         "dose": "1 g IV every 8 h"
-      },
-      {
-        "setting": "Bacterial meningitis",
-        "dose": "2 g IV every 8 h"
       },
       {
         "setting": "Febrile neutropenia, HAP/VAP, ESBL sepsis",
@@ -3826,14 +3774,6 @@
     "summary": "A long-acting macrolide for atypicals, enteric fever, shigellosis, Campylobacter and chlamydia.",
     "doses": [
       {
-        "setting": "Community-acquired pneumonia (with a β-lactam, or alone if mild atypical)",
-        "dose": "500 mg orally or IV once daily for 3 days (or 500 mg day 1, then 250 mg days 2–5)"
-      },
-      {
-        "setting": "Uncomplicated enteric fever (first line, NCDC-ICMR)",
-        "dose": "500 mg–1 g orally once daily (20 mg/kg/day) for 7 days"
-      },
-      {
         "setting": "Scrub typhus in pregnancy or doxycycline intolerance",
         "dose": "500 mg orally once daily for 5 days"
       },
@@ -4158,10 +4098,6 @@
       {
         "setting": "Acute undifferentiated fever, empirical (covers scrub typhus and leptospirosis)",
         "dose": "100 mg every 12 h, after testing for malaria and dengue"
-      },
-      {
-        "setting": "Community-acquired pneumonia (atypical cover)",
-        "dose": "100 mg every 12 h (200 mg first dose)"
       },
       {
         "setting": "Chlamydia, non-gonococcal urethritis",
@@ -5152,10 +5088,6 @@
         "dose": "500 mg orally or IV every 8 h"
       },
       {
-        "setting": "Amoebic liver abscess, amoebic colitis",
-        "dose": "750 mg orally every 8 h for 7–10 days, then a luminal agent"
-      },
-      {
         "setting": "Giardiasis",
         "dose": "400 mg orally every 8 h for 5 days (or 2 g once daily for 3 days)"
       },
@@ -5174,10 +5106,6 @@
       {
         "setting": "Fulminant C. difficile (IV, added to oral vancomycin)",
         "dose": "500 mg IV every 8 h"
-      },
-      {
-        "setting": "Tetanus",
-        "dose": "500 mg IV every 6–8 h for 7–10 days"
       }
     ],
     "dose_source": "sanford",
@@ -5334,10 +5262,6 @@
       {
         "setting": "Amoebiasis (intestinal)",
         "dose": "2 g orally once daily for 3 days"
-      },
-      {
-        "setting": "Amoebic liver abscess",
-        "dose": "2 g orally once daily for 3–5 days"
       },
       {
         "setting": "Bacterial vaginosis",
@@ -5589,10 +5513,6 @@
     "summary": "A urinary antiseptic: high levels in the bladder, almost none in blood or kidney tissue.",
     "doses": [
       {
-        "setting": "Uncomplicated cystitis",
-        "dose": "100 mg modified-release orally every 12 h for 5 days"
-      },
-      {
         "setting": "Cystitis in pregnancy (not near term)",
         "dose": "100 mg modified-release every 12 h for 5–7 days"
       },
@@ -5779,10 +5699,6 @@
       {
         "setting": "Usual",
         "dose": "960 mg (one double-strength tablet) orally every 12 h"
-      },
-      {
-        "setting": "Uncomplicated cystitis (if local resistance is low)",
-        "dose": "960 mg every 12 h for 3 days"
       },
       {
         "setting": "Pneumocystis pneumonia, treatment",

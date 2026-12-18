@@ -1,6 +1,6 @@
 /* Server-side data for the drug and organism pages. */
 import { cellIndex, drugsForOrganism, shownAt } from './compact';
-import { loadDrugs, loadOrganisms, loadPearls, loadSettings, loadSources } from './content';
+import { loadDrugs, loadIndiaDoses, loadOrganisms, loadPearls, loadSettings, loadSources } from './content';
 import { getCompactMatrix } from './matrixData';
 import type { DisplayRating } from './ratings';
 
@@ -29,6 +29,8 @@ export function getDrugPage(id: string) {
     className: m.classes.find((c) => c.id === drug.class)?.name ?? drug.class,
     groups,
     mustKnow: mustKnow(groups),
+    india: indiaDoses(id),
+    indiaSource: sources.get('ncdc-icmr-2025'),
     pearls: loadPearls().filter((p) => p.drugs.includes(id)).map((p) => ({ ...p, names: p.drugs.map((d) => m.drugs.find((x) => x.id === d)?.name ?? d) })),
     sources: drug.sources.map((s) => sources.get(s)).filter((s) => !!s),
     doseSource: drug.dose_source ? sources.get(drug.dose_source) : undefined,
@@ -37,6 +39,14 @@ export function getDrugPage(id: string) {
     intrinsic: intrinsicGaps(groups),
     comboNames: Object.fromEntries(m.drugs.map((d) => [d.id, d.name])),
   };
+}
+
+/** The drug's doses in the Indian national guideline, one entry per distinct dose with every condition it is given for;
+ *  the dose used for the most conditions comes first. */
+export function indiaDoses(id: string) {
+  const byDose = new Map<string, string[]>();
+  for (const r of loadIndiaDoses()) if (r.drug === id) byDose.set(r.dose, [...(byDose.get(r.dose) ?? []), r.use]);
+  return [...byDose].map(([dose, uses]) => ({ dose, uses })).sort((a, b) => b.uses.length - a.uses.length);
 }
 
 /* The coverage questions a ward doctor actually asks, each answered from the matrix ratings of the organisms that stand for it. */

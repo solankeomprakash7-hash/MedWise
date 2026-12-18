@@ -118,7 +118,11 @@ export default async function DrugPage({ params }: Props) {
             <Glow>
               <p className="font-mono text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-agar">At a glance</p>
               <div className="mt-4">
-                {lead && (
+                {p.india[0] ? (
+                  <GlanceRow k={`Indian guideline · ${p.india[0].uses[0].replace(/ \([\d., ]+\)$/, '')}`}>
+                    <span className="font-display text-[1.625rem] font-black leading-[1.1] tracking-[-0.01em] [font-stretch:92%]"><DoseText text={p.india[0].dose} /></span>
+                  </GlanceRow>
+                ) : lead && (
                   <GlanceRow k={lead.setting}>
                     <span className="font-display text-[1.625rem] font-black leading-[1.1] tracking-[-0.01em] [font-stretch:92%]"><DoseText text={lead.dose} /></span>
                   </GlanceRow>
@@ -136,12 +140,34 @@ export default async function DrugPage({ params }: Props) {
 
       <Container className="pb-16 pt-6">
         <BentoGrid>
-          <DSec n={num('dose')} title="Doses by condition" sub="Usual adult doses; adjust for kidney and liver." id="dose" dark span={sp['dose']}>
-            {drug.doses.length ? (
+          <DSec n={num('dose')} title="Doses by condition" sub="Adult doses, Indian national guideline first; adjust for kidney and liver." id="dose" dark span={sp['dose']}>
+            {p.india.length > 0 && (
               <>
-                <ul data-gs="doses" className="divide-y divide-bench-rule">
+                <p className="label flex items-center gap-2 !text-[0.6875rem] text-agar"><span aria-hidden className="bento-dot" />Indian guideline · NCDC–ICMR 2025</p>
+                <ul data-gs="doses" className="mt-1 divide-y divide-bench-rule">
+                  {p.india.map((g, i) => (
+                    <li key={g.dose} data-gs-item className="py-3">
+                      <p className={`font-display leading-[1.15] tracking-[-0.01em] text-bench-ink ${i === 0 ? 'text-[1.625rem] font-black [font-stretch:92%] sm:text-[1.875rem]' : 'text-[1.1875rem] font-bold'}`}><DoseText text={g.dose} /></p>
+                      <ul className="mt-1.5 space-y-0.5 font-serif text-[0.9375rem] leading-snug text-bench-muted">
+                        {g.uses.slice(0, 4).map((u) => <li key={u}>{u}</li>)}
+                      </ul>
+                      {g.uses.length > 4 && (
+                        <details className="mt-1">
+                          <summary className="label cursor-pointer !text-[0.6875rem] text-agar">{g.uses.length - 4} more conditions</summary>
+                          <ul className="mt-1 space-y-0.5 font-serif text-[0.9375rem] leading-snug text-bench-muted">{g.uses.slice(4).map((u) => <li key={u}>{u}</li>)}</ul>
+                        </details>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {drug.doses.length > 0 && (
+              <>
+                {p.india.length > 0 && <p className="label mt-3 border-t border-bench-rule pt-3 !text-[0.6875rem] text-bench-muted">Other doses{p.doseSource && <> · {p.doseSource.short}</>}</p>}
+                <ul className="divide-y divide-bench-rule">
                   {drug.doses.map((d, i) => {
-                    const lead = i === 0 && /^(usual|adult|oral, usual|standard)/i.test(d.setting);
+                    const lead = !p.india.length && i === 0 && /^(usual|adult|oral, usual|standard)/i.test(d.setting);
                     return (
                       <li key={d.setting} data-gs-item className="py-3 first:pt-0">
                         <p className="label flex items-center gap-2 !text-[0.6875rem] text-agar"><span aria-hidden className="bento-dot" />{d.setting}</p>
@@ -149,18 +175,24 @@ export default async function DrugPage({ params }: Props) {
                       </li>
                     );
                   })}
-                  {([['Kidney impairment', drug.renal_adjustment], ['Liver impairment', drug.hepatic_adjustment]] as const).filter(([, v]) => v).map(([k, v]) => (
-                    <li key={k} data-gs-item className="py-3">
-                      <p className="label flex items-center gap-2 !text-[0.6875rem] text-[#e6b450]"><span aria-hidden className="inline-block size-2 rounded-full bg-[#e6b450]" />{k}</p>
-                      <p className="mt-1 font-serif text-[1rem] leading-snug text-bench-ink">{v}</p>
-                    </li>
-                  ))}
                 </ul>
               </>
-            ) : <p className="text-bench-muted">Dose to be added.</p>}
+            )}
+            {(drug.renal_adjustment || drug.hepatic_adjustment) && (
+              <ul className="divide-y divide-bench-rule border-t border-bench-rule">
+                {([['Kidney impairment', drug.renal_adjustment], ['Liver impairment', drug.hepatic_adjustment]] as const).filter(([, v]) => v).map(([k, v]) => (
+                  <li key={k} data-gs-item className="py-3">
+                    <p className="label flex items-center gap-2 !text-[0.6875rem] text-[#e6b450]"><span aria-hidden className="inline-block size-2 rounded-full bg-[#e6b450]" />{k}</p>
+                    <p className="mt-1 font-serif text-[1rem] leading-snug text-bench-ink">{v}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {!p.india.length && !drug.doses.length && <p className="text-bench-muted">Dose to be added.</p>}
             <p className="mt-3 border-t border-bench-rule pt-3 font-serif text-[0.875rem] italic leading-snug text-bench-muted">
               Usual adult doses with normal kidney function, for learning. Check your formulary, the patient’s weight and kidney function, and drug levels where relevant.
-              {p.doseSource && <> Source: {p.doseSource.short}.</>}
+              {p.india.length > 0 && <> Indian doses: {p.indiaSource?.short ?? 'NCDC–ICMR 2025'}, chapter in brackets; where the guideline gives a range, so does this page.</>}
+              {p.doseSource && <> {p.india.length ? 'Other doses' : 'Source'}: {p.doseSource.short}.</>}
             </p>
           </DSec>
 

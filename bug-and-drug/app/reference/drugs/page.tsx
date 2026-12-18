@@ -29,6 +29,14 @@ export default function DrugsIndex() {
         </span>
         <ArrowRight className="size-5 text-agar" aria-hidden />
       </Link>
+      <Link href="/reference/surgical-prophylaxis" className="lift mt-3 flex flex-wrap items-center justify-between gap-3 rounded-[14px] bg-bench px-5 py-4 text-bench-ink hover:ring-2 hover:ring-agar">
+        <span>
+          <span className="label !text-[0.75rem] text-agar">New · NCDC–ICMR 2025</span>
+          <span className="mt-1 block font-display text-[1.375rem] font-extrabold leading-tight">Antibiotics before surgery</span>
+          <span className="mt-0.5 block font-serif text-[1rem] text-bench-muted">Prophylaxis by operation: general surgery, OBGY, cardiothoracic, neuro, urology and transplant.</span>
+        </span>
+        <ArrowRight className="size-5 text-agar" aria-hidden />
+      </Link>
       <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-10 lg:grid-cols-2">
         {classes.map((c) => (
           <section key={c.id} id={c.id} className="min-w-0 scroll-mt-24">

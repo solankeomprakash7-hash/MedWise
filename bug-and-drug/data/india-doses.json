@@ -1,0 +1,1667 @@
+[
+  {
+    "drug": "benzylpenicillin",
+    "dose": "4 million units IV every 4 h for 4 weeks, with gentamicin",
+    "use": "Infective endocarditis, native valve, empirical (1.1)"
+  },
+  {
+    "drug": "benzylpenicillin",
+    "dose": "4 million units IV every 4 h, with clindamycin 600–900 mg every 8 h",
+    "use": "Necrotising fasciitis, group A streptococcus isolated (9.4)"
+  },
+  {
+    "drug": "benzylpenicillin",
+    "dose": "2 million (20 lakh) units IV every 6 h for 14 days",
+    "use": "Diphtheria, adults, with antitoxin (13.2)"
+  },
+  {
+    "drug": "benzylpenicillin",
+    "dose": "2–4 million units every 4 h for 7–10 days",
+    "use": "Tetanus, with human tetanus immunoglobulin (13.3)"
+  },
+  {
+    "drug": "benzylpenicillin",
+    "dose": "24 million units a day, with clindamycin 900 mg every 8 h, for 7–10 days",
+    "use": "Toxic shock syndrome (13.4)"
+  },
+  {
+    "drug": "benzathine-penicillin",
+    "dose": "1.2 million units IM, single dose (0.6 million if under 27 kg)",
+    "use": "Rheumatic fever, treatment of streptococcal infection (1.4)"
+  },
+  {
+    "drug": "benzathine-penicillin",
+    "dose": "0.6–1.2 million units IM every 3 weeks",
+    "use": "Rheumatic fever, secondary prophylaxis (1.4)"
+  },
+  {
+    "drug": "phenoxymethylpenicillin",
+    "dose": "500 mg orally every 8 h for 10 days",
+    "use": "Rheumatic fever, treatment of streptococcal infection (1.4)"
+  },
+  {
+    "drug": "phenoxymethylpenicillin",
+    "dose": "250 mg orally every 12 h",
+    "use": "Rheumatic fever, secondary prophylaxis (1.4)"
+  },
+  {
+    "drug": "phenoxymethylpenicillin",
+    "dose": "250–500 mg orally every 6 h",
+    "use": "Cellulitis, non-purulent (9.3)"
+  },
+  {
+    "drug": "ampicillin",
+    "dose": "2 g IV every 4 h for 4 weeks, with gentamicin",
+    "use": "Infective endocarditis, native valve, empirical (1.1)"
+  },
+  {
+    "drug": "ampicillin",
+    "dose": "2 g IV every 6 h, with gentamicin 5 mg/kg once daily and metronidazole 500 mg every 8 h",
+    "use": "Septic abortion (6.3)"
+  },
+  {
+    "drug": "ampicillin",
+    "dose": "2 g IV every 6 h, with gentamicin 5 mg/kg once daily and metronidazole 500 mg every 8 h",
+    "use": "Chorioamnionitis (6.10)"
+  },
+  {
+    "drug": "amoxicillin",
+    "dose": "500 mg orally every 8 h for 10 days",
+    "use": "Rheumatic fever, treatment of streptococcal infection (1.4)"
+  },
+  {
+    "drug": "amoxicillin",
+    "dose": "1 g orally every 8 h for 5–7 days",
+    "use": "Acute pharyngitis, Centor score 3 or more (7.2)"
+  },
+  {
+    "drug": "amoxicillin",
+    "dose": "1 g orally every 8 h for 5–7 days",
+    "use": "Complicated sinusitis (7.3)"
+  },
+  {
+    "drug": "amoxicillin",
+    "dose": "1 g orally every 8 h for 5–7 days",
+    "use": "Community-acquired pneumonia, outpatient, no comorbidities (12.5)"
+  },
+  {
+    "drug": "amoxicillin",
+    "dose": "500 mg orally every 8 h",
+    "use": "Acute paronychia (9.1)"
+  },
+  {
+    "drug": "amoxicillin",
+    "dose": "500 mg orally every 8 h",
+    "use": "Impetigo, extensive, for 5 days (9.2)"
+  },
+  {
+    "drug": "amoxicillin",
+    "dose": "500 mg orally every 8 h",
+    "use": "Cellulitis, non-purulent (9.3)"
+  },
+  {
+    "drug": "amoxicillin",
+    "dose": "500 mg orally every 8 h",
+    "use": "Folliculitis with many lesions, furuncles (9.6)"
+  },
+  {
+    "drug": "amoxicillin",
+    "dose": "1 g orally every 8 h",
+    "use": "Odontogenic infection, complicated, when advised (16.1)"
+  },
+  {
+    "drug": "cloxacillin",
+    "dose": "500 mg orally every 6 h",
+    "use": "Cellulitis, non-purulent (9.3)"
+  },
+  {
+    "drug": "cloxacillin",
+    "dose": "500 mg orally every 6 h",
+    "use": "Folliculitis, furuncles (9.6)"
+  },
+  {
+    "drug": "cloxacillin",
+    "dose": "500 mg orally every 6 h",
+    "use": "Diabetic foot infection, mild, 1–2 weeks (9.7)"
+  },
+  {
+    "drug": "cloxacillin",
+    "dose": "500 mg orally every 6 h",
+    "use": "Primary pyomyositis, oral (9.5)"
+  },
+  {
+    "drug": "cloxacillin",
+    "dose": "2 g IV every 6 h",
+    "use": "Primary pyomyositis (9.5)"
+  },
+  {
+    "drug": "cloxacillin",
+    "dose": "2 g IV every 6 h",
+    "use": "Acute osteomyelitis, haematogenous or contiguous (10.1)"
+  },
+  {
+    "drug": "cloxacillin",
+    "dose": "2 g every 4 h",
+    "use": "Dose table for CNS and bone and joint infections (2.5, 10.7)"
+  },
+  {
+    "drug": "amoxicillin-clavulanate",
+    "dose": "1.2 g IV every 8 h",
+    "use": "Appendicitis without abscess, for 5 days (4.5)"
+  },
+  {
+    "drug": "amoxicillin-clavulanate",
+    "dose": "1.2 g IV every 8 h",
+    "use": "Septic abortion, 7–10 days (6.3)"
+  },
+  {
+    "drug": "amoxicillin-clavulanate",
+    "dose": "1.2 g IV every 8 h",
+    "use": "Chorioamnionitis, 7–10 days (6.10)"
+  },
+  {
+    "drug": "amoxicillin-clavulanate",
+    "dose": "1.2 g IV every 8 h",
+    "use": "Complicated sinusitis, 5–7 days (7.3)"
+  },
+  {
+    "drug": "amoxicillin-clavulanate",
+    "dose": "1.2 g IV every 8 h",
+    "use": "Otitis externa, 5–7 days (7.5)"
+  },
+  {
+    "drug": "amoxicillin-clavulanate",
+    "dose": "1.2 g IV every 8 h",
+    "use": "Peritonsillar, parapharyngeal or retropharyngeal abscess, 7 days (7.6)"
+  },
+  {
+    "drug": "amoxicillin-clavulanate",
+    "dose": "1.2 g IV every 8 h",
+    "use": "Cellulitis, moderate to severe (9.3)"
+  },
+  {
+    "drug": "amoxicillin-clavulanate",
+    "dose": "1.2 g IV every 8 h",
+    "use": "Primary pyomyositis (9.5)"
+  },
+  {
+    "drug": "amoxicillin-clavulanate",
+    "dose": "1.2 g IV every 8 h",
+    "use": "Acute osteomyelitis, alternative (10.1)"
+  },
+  {
+    "drug": "amoxicillin-clavulanate",
+    "dose": "1.2 g IV every 8 h",
+    "use": "Contaminated wound with sepsis, 3–7 days (10.5)"
+  },
+  {
+    "drug": "amoxicillin-clavulanate",
+    "dose": "1.2 g IV every 8 h",
+    "use": "Community-acquired pneumonia, ward, alternative, with azithromycin (12.5)"
+  },
+  {
+    "drug": "amoxicillin-clavulanate",
+    "dose": "1.2 g IV every 8 h",
+    "use": "Primary lung abscess (12.6)"
+  },
+  {
+    "drug": "amoxicillin-clavulanate",
+    "dose": "1.2 g IV every 8 h",
+    "use": "Empyema, 4 weeks (12.7)"
+  },
+  {
+    "drug": "amoxicillin-clavulanate",
+    "dose": "1.2 g IV every 8 h",
+    "use": "Fever in asplenia, 7 days, alternative (17.3)"
+  },
+  {
+    "drug": "amoxicillin-clavulanate",
+    "dose": "1 g orally every 12 h",
+    "use": "Cholecystitis or cholangitis without sepsis (4.4)"
+  },
+  {
+    "drug": "amoxicillin-clavulanate",
+    "dose": "1 g orally every 12 h",
+    "use": "Epididymo-orchitis or acute prostatitis in older men (6.5, 6.7)"
+  },
+  {
+    "drug": "amoxicillin-clavulanate",
+    "dose": "1 g orally every 12 h",
+    "use": "Acute pharyngitis, Centor 3 or more, alternative, 5–7 days (7.2)"
+  },
+  {
+    "drug": "amoxicillin-clavulanate",
+    "dose": "1 g orally every 12 h",
+    "use": "Complicated sinusitis, oral (7.3)"
+  },
+  {
+    "drug": "amoxicillin-clavulanate",
+    "dose": "1 g orally every 12 h",
+    "use": "Otitis externa, oral, 5–7 days (7.5)"
+  },
+  {
+    "drug": "amoxicillin-clavulanate",
+    "dose": "1 g orally every 12 h",
+    "use": "COPD or asthma infective exacerbation, 5 days (12.3)"
+  },
+  {
+    "drug": "amoxicillin-clavulanate",
+    "dose": "1 g orally every 12 h",
+    "use": "Bronchiectasis exacerbation, outpatient, 5–7 days (12.4)"
+  },
+  {
+    "drug": "amoxicillin-clavulanate",
+    "dose": "1 g orally every 12 h",
+    "use": "Community-acquired pneumonia, outpatient with comorbidities, with doxycycline or azithromycin, 5–7 days (12.5)"
+  },
+  {
+    "drug": "amoxicillin-clavulanate",
+    "dose": "1 g orally every 12 h",
+    "use": "Odontogenic infection, complicated, alternative (16.1)"
+  },
+  {
+    "drug": "amoxicillin-clavulanate",
+    "dose": "875/125 mg orally every 12 h for 5–7 days",
+    "use": "Laryngitis or URTI, complicated (7.2)"
+  },
+  {
+    "drug": "amoxicillin-clavulanate",
+    "dose": "625 mg orally every 8 h",
+    "use": "Acute paronychia, 5–10 days (9.1)"
+  },
+  {
+    "drug": "amoxicillin-clavulanate",
+    "dose": "625 mg orally every 8 h",
+    "use": "Impetigo, extensive (9.2)"
+  },
+  {
+    "drug": "amoxicillin-clavulanate",
+    "dose": "625 mg orally every 8 h",
+    "use": "Folliculitis, furuncles (9.6)"
+  },
+  {
+    "drug": "amoxicillin-clavulanate",
+    "dose": "625 mg orally every 8 h",
+    "use": "Diabetic foot infection, moderate, 1–2 weeks (9.7)"
+  },
+  {
+    "drug": "amoxicillin-clavulanate",
+    "dose": "625 mg orally every 8 h",
+    "use": "Contaminated or contused wound, 3–7 days (10.5)"
+  },
+  {
+    "drug": "amoxicillin-clavulanate",
+    "dose": "625 mg orally every 8 h",
+    "use": "Animal bite (cat, dog, bat, rat and others), 3–5 days (14.1)"
+  },
+  {
+    "drug": "amoxicillin-clavulanate",
+    "dose": "625 mg orally every 8 h",
+    "use": "Human bite, not yet infected, 3–5 days (14.1)"
+  },
+  {
+    "drug": "amoxicillin-clavulanate",
+    "dose": "625 mg orally every 8 h",
+    "use": "Insect bite with secondary infection, 3–5 days (14.2)"
+  },
+  {
+    "drug": "ampicillin-sulbactam",
+    "dose": "1.5 g IV every 6 h",
+    "use": "Human bite with signs of infection (14.1)"
+  },
+  {
+    "drug": "piperacillin-tazobactam",
+    "dose": "4.5 g IV every 6 h",
+    "use": "Sepsis, community-acquired, no source found (3.4)"
+  },
+  {
+    "drug": "piperacillin-tazobactam",
+    "dose": "4.5 g IV every 6 h",
+    "use": "Cholecystitis or cholangitis with sepsis (4.4)"
+  },
+  {
+    "drug": "piperacillin-tazobactam",
+    "dose": "4.5 g IV every 6 h",
+    "use": "Liver abscess with biliary disease, alternative (4.4)"
+  },
+  {
+    "drug": "piperacillin-tazobactam",
+    "dose": "4.5 g IV every 6 h",
+    "use": "Complicated appendicitis, 7–10 days (4.5)"
+  },
+  {
+    "drug": "piperacillin-tazobactam",
+    "dose": "4.5 g IV every 6 h",
+    "use": "Diverticulitis, alternative (4.6)"
+  },
+  {
+    "drug": "piperacillin-tazobactam",
+    "dose": "4.5 g IV every 6 h",
+    "use": "Spontaneous bacterial peritonitis, 7–10 days (4.7)"
+  },
+  {
+    "drug": "piperacillin-tazobactam",
+    "dose": "4.5 g IV every 6 h",
+    "use": "Secondary peritonitis (4.7)"
+  },
+  {
+    "drug": "piperacillin-tazobactam",
+    "dose": "4.5 g IV every 6 h",
+    "use": "Infected pancreatic necrosis (4.9)"
+  },
+  {
+    "drug": "piperacillin-tazobactam",
+    "dose": "4.5 g IV every 6 h",
+    "use": "Acute pyelonephritis, 7–10 days (5.2)"
+  },
+  {
+    "drug": "piperacillin-tazobactam",
+    "dose": "4.5 g IV every 6 h",
+    "use": "Septic abortion with sepsis, 7–10 days (6.3)"
+  },
+  {
+    "drug": "piperacillin-tazobactam",
+    "dose": "4.5 g IV every 6 h",
+    "use": "Puerperal sepsis, 7–14 days (6.8)"
+  },
+  {
+    "drug": "piperacillin-tazobactam",
+    "dose": "4.5 g IV every 6 h",
+    "use": "Chorioamnionitis with sepsis, 7–14 days (6.10)"
+  },
+  {
+    "drug": "piperacillin-tazobactam",
+    "dose": "4.5 g IV every 6 h",
+    "use": "Epididymo-orchitis or prostatitis in older men, alternative (6.5, 6.7)"
+  },
+  {
+    "drug": "piperacillin-tazobactam",
+    "dose": "4.5 g IV every 6 h",
+    "use": "Malignant otitis externa (7.5)"
+  },
+  {
+    "drug": "piperacillin-tazobactam",
+    "dose": "4.5 g IV every 6 h",
+    "use": "Deep neck abscess, unstable or immunocompromised (7.6)"
+  },
+  {
+    "drug": "piperacillin-tazobactam",
+    "dose": "4.5 g IV every 6 h",
+    "use": "Necrotising fasciitis, with clindamycin (9.4)"
+  },
+  {
+    "drug": "piperacillin-tazobactam",
+    "dose": "4.5 g IV every 6 h",
+    "use": "Spontaneous gas gangrene, with clindamycin, 10–21 days (10.3)"
+  },
+  {
+    "drug": "piperacillin-tazobactam",
+    "dose": "4.5 g IV every 6 h",
+    "use": "Complicated osteomyelitis (10.1)"
+  },
+  {
+    "drug": "piperacillin-tazobactam",
+    "dose": "4.5 g IV every 6 h",
+    "use": "Diabetic foot infection, moderate, after recent antibiotics or Pseudomonas (9.7)"
+  },
+  {
+    "drug": "piperacillin-tazobactam",
+    "dose": "4.5 g IV every 6 h",
+    "use": "Bronchiectasis exacerbation, admitted, 5–7 days (12.4)"
+  },
+  {
+    "drug": "piperacillin-tazobactam",
+    "dose": "4.5 g IV every 6 h",
+    "use": "Pneumonia in ICU with Pseudomonas risk, with azithromycin, 7 days (12.5)"
+  },
+  {
+    "drug": "piperacillin-tazobactam",
+    "dose": "4.5 g IV every 6 h",
+    "use": "Lung abscess (12.6)"
+  },
+  {
+    "drug": "piperacillin-tazobactam",
+    "dose": "4.5 g IV every 6 h",
+    "use": "Febrile neutropenia, stable (17.1)"
+  },
+  {
+    "drug": "piperacillin-tazobactam",
+    "dose": "4.5 g IV every 6 h",
+    "use": "Ventilator-associated pneumonia (18.3)"
+  },
+  {
+    "drug": "piperacillin-tazobactam",
+    "dose": "4.5 g IV every 6 h",
+    "use": "Central line bloodstream infection, with vancomycin or teicoplanin (18.4)"
+  },
+  {
+    "drug": "piperacillin-tazobactam",
+    "dose": "4.5 g IV every 6 h",
+    "use": "Catheter UTI, severely ill (18.6)"
+  },
+  {
+    "drug": "piperacillin-tazobactam",
+    "dose": "4.5 g IV every 8 h",
+    "use": "Diabetic foot infection, severe (9.7)"
+  },
+  {
+    "drug": "piperacillin-tazobactam",
+    "dose": "4.5 g IV every 8 h",
+    "use": "Camel, bear or alligator bite, 5–7 days (14.1)"
+  },
+  {
+    "drug": "piperacillin-tazobactam",
+    "dose": "4.5 g IV every 8 h",
+    "use": "Human bite with signs of infection, 3–5 days (14.1)"
+  },
+  {
+    "drug": "piperacillin-tazobactam",
+    "dose": "4.5 g IV",
+    "use": "Surgical prophylaxis, liver transplant (10.7)"
+  },
+  {
+    "drug": "cefazolin",
+    "dose": "1 g IV every 8 h",
+    "use": "Primary pyomyositis (9.5)"
+  },
+  {
+    "drug": "cefazolin",
+    "dose": "1 g IV every 8 h",
+    "use": "Acute osteomyelitis (10.1)"
+  },
+  {
+    "drug": "cefazolin",
+    "dose": "1–2 g IV every 8 h",
+    "use": "Cellulitis, moderate to severe (9.3)"
+  },
+  {
+    "drug": "cefalexin",
+    "dose": "500 mg orally every 6 h",
+    "use": "Diabetic foot infection, mild (9.7)"
+  },
+  {
+    "drug": "cefalexin",
+    "dose": "500 mg orally every 6 h",
+    "use": "Impetigo, extensive, for 5 days (9.2)"
+  },
+  {
+    "drug": "cefalexin",
+    "dose": "500 mg orally every 6–8 h for 5–10 days",
+    "use": "Acute paronychia (9.1)"
+  },
+  {
+    "drug": "cefalexin",
+    "dose": "250–500 mg orally every 6 h",
+    "use": "Cellulitis, non-purulent (9.3)"
+  },
+  {
+    "drug": "cefalexin",
+    "dose": "250–500 mg orally every 6 h",
+    "use": "Folliculitis, furuncles (9.6)"
+  },
+  {
+    "drug": "cefalexin",
+    "dose": "500 mg orally every 8 h",
+    "use": "Primary pyomyositis (9.5)"
+  },
+  {
+    "drug": "cefadroxil",
+    "dose": "500 mg orally every 12 h",
+    "use": "Cellulitis, non-purulent (9.3)"
+  },
+  {
+    "drug": "cefadroxil",
+    "dose": "500 mg orally every 12 h",
+    "use": "Folliculitis (9.6)"
+  },
+  {
+    "drug": "cefadroxil",
+    "dose": "500 mg orally every 12 h",
+    "use": "Diabetic foot infection, mild (9.7)"
+  },
+  {
+    "drug": "cefuroxime",
+    "dose": "1.5 g IV every 8 h",
+    "use": "Cellulitis, moderate to severe, alternative (9.3)"
+  },
+  {
+    "drug": "cefuroxime",
+    "dose": "1.5 g IV every 8 h",
+    "use": "Carbuncle in a sick patient (9.6)"
+  },
+  {
+    "drug": "cefuroxime",
+    "dose": "1.5 g IV every 8 h",
+    "use": "Acute osteomyelitis (10.1)"
+  },
+  {
+    "drug": "cefuroxime",
+    "dose": "1.5 g IV every 12 h",
+    "use": "Diabetic foot infection, moderate, alternative (9.7)"
+  },
+  {
+    "drug": "cefuroxime",
+    "dose": "500 mg orally every 12 h",
+    "use": "Diabetic foot infection, moderate (9.7)"
+  },
+  {
+    "drug": "cefuroxime",
+    "dose": "500 mg orally every 12 h",
+    "use": "Contaminated wound, alternative (10.5)"
+  },
+  {
+    "drug": "cefuroxime",
+    "dose": "500 mg orally every 12 h",
+    "use": "COPD or asthma infective exacerbation (12.3)"
+  },
+  {
+    "drug": "cefuroxime",
+    "dose": "500 mg orally every 12 h",
+    "use": "Bronchiectasis exacerbation, outpatient, 5–7 days (12.4)"
+  },
+  {
+    "drug": "cefuroxime",
+    "dose": "500 mg orally every 12 h",
+    "use": "Community-acquired pneumonia, outpatient with comorbidities, alternative (12.5)"
+  },
+  {
+    "drug": "cefuroxime",
+    "dose": "500 mg orally every 12 h",
+    "use": "Animal bite, alternative (14.1)"
+  },
+  {
+    "drug": "cefuroxime",
+    "dose": "250 mg orally every 12 h for 5–7 days",
+    "use": "Acute otitis media, severe (7.4)"
+  },
+  {
+    "drug": "ceftriaxone",
+    "dose": "2 g IV every 12 h",
+    "use": "Brain abscess, with metronidazole (2.1)"
+  },
+  {
+    "drug": "ceftriaxone",
+    "dose": "2 g IV every 12 h",
+    "use": "Encephalitis syndrome, until CSF results (2.2)"
+  },
+  {
+    "drug": "ceftriaxone",
+    "dose": "2 g IV every 12 h",
+    "use": "Acute bacterial meningitis, 10–14 days (2.3)"
+  },
+  {
+    "drug": "ceftriaxone",
+    "dose": "2 g IV every 12 h",
+    "use": "Orbital cellulitis with intracranial extension (11.3)"
+  },
+  {
+    "drug": "ceftriaxone",
+    "dose": "2 g IV every 12 h",
+    "use": "Fever in asplenia, 7 days (17.3)"
+  },
+  {
+    "drug": "ceftriaxone",
+    "dose": "2 g IV every 12 h",
+    "use": "Dose table for CNS infections (2.5)"
+  },
+  {
+    "drug": "ceftriaxone",
+    "dose": "2 g IV once daily",
+    "use": "Enteric fever, complicated, 10–14 days (3.2)"
+  },
+  {
+    "drug": "ceftriaxone",
+    "dose": "2 g IV once daily",
+    "use": "Acute diarrhoea with danger signs, admitted, 5 days (4.2)"
+  },
+  {
+    "drug": "ceftriaxone",
+    "dose": "2 g IV once daily",
+    "use": "Liver abscess with biliary disease, with metronidazole 750 mg every 8 h (4.4)"
+  },
+  {
+    "drug": "ceftriaxone",
+    "dose": "2 g IV once daily",
+    "use": "Cholecystitis or cholangitis without sepsis, alternative (4.4)"
+  },
+  {
+    "drug": "ceftriaxone",
+    "dose": "2 g IV once daily",
+    "use": "Appendicitis, alternative, with metronidazole (4.5)"
+  },
+  {
+    "drug": "ceftriaxone",
+    "dose": "2 g IV once daily",
+    "use": "Diverticulitis without sepsis, with metronidazole (4.6)"
+  },
+  {
+    "drug": "ceftriaxone",
+    "dose": "2 g IV once daily",
+    "use": "Deep neck abscess, alternative, with metronidazole, 7 days (7.6)"
+  },
+  {
+    "drug": "ceftriaxone",
+    "dose": "2 g IV once daily",
+    "use": "COPD or asthma infective exacerbation, alternative (12.3)"
+  },
+  {
+    "drug": "ceftriaxone",
+    "dose": "2 g IV once daily",
+    "use": "Community-acquired pneumonia, ward and ICU, with azithromycin or doxycycline, 5–7 days (12.5)"
+  },
+  {
+    "drug": "ceftriaxone",
+    "dose": "2 g IV once daily",
+    "use": "Empyema, 4 weeks (12.7)"
+  },
+  {
+    "drug": "ceftriaxone",
+    "dose": "1 g IV once daily for 2 weeks",
+    "use": "Gonococcal septic arthritis (10.4)"
+  },
+  {
+    "drug": "ceftriaxone",
+    "dose": "500 mg IM, single dose, with doxycycline 100 mg every 12 h for 10 days",
+    "use": "Epididymo-orchitis or acute prostatitis in young, sexually active men (6.5, 6.7)"
+  },
+  {
+    "drug": "cefotaxime",
+    "dose": "2 g IV every 6 h",
+    "use": "Brain abscess, with metronidazole (2.1)"
+  },
+  {
+    "drug": "cefotaxime",
+    "dose": "2 g IV every 6 h",
+    "use": "Dose table for CNS and bone and joint infections (2.5)"
+  },
+  {
+    "drug": "cefotaxime",
+    "dose": "2 g IV every 4–6 h",
+    "use": "Acute bacterial meningitis (2.3)"
+  },
+  {
+    "drug": "cefotaxime",
+    "dose": "2 g IV every 8 h",
+    "use": "Community-acquired pneumonia, ICU, alternative (12.5)"
+  },
+  {
+    "drug": "cefotaxime",
+    "dose": "2 g IV every 8 h",
+    "use": "Fever in asplenia, alternative (17.3)"
+  },
+  {
+    "drug": "cefotaxime",
+    "dose": "1–2 g IV every 8 h",
+    "use": "Community-acquired pneumonia, ward, alternative (12.5)"
+  },
+  {
+    "drug": "cefixime",
+    "dose": "20 mg/kg a day for 10–14 days",
+    "use": "Enteric fever, uncomplicated, alternative (3.2)"
+  },
+  {
+    "drug": "cefixime",
+    "dose": "400 mg orally every 12 h",
+    "use": "Acute diarrhoea with danger signs, 5 days, alternative (4.2)"
+  },
+  {
+    "drug": "cefixime",
+    "dose": "400 mg orally every 12 h",
+    "use": "Cholecystitis or cholangitis without sepsis, alternative (4.4)"
+  },
+  {
+    "drug": "cefixime",
+    "dose": "400 mg orally every 12 h",
+    "use": "Diverticulitis without sepsis, with metronidazole 400 mg every 8 h (4.6)"
+  },
+  {
+    "drug": "cefixime",
+    "dose": "400 mg orally every 12 h",
+    "use": "Complicated sinusitis, alternative, 7 days (7.3)"
+  },
+  {
+    "drug": "cefixime",
+    "dose": "800 mg orally, single dose, with doxycycline 100 mg every 12 h for 10 days",
+    "use": "Epididymo-orchitis or acute prostatitis in young men, alternative (6.5, 6.7)"
+  },
+  {
+    "drug": "cefpodoxime",
+    "dose": "200 mg orally every 12 h",
+    "use": "COPD or asthma infective exacerbation (12.3)"
+  },
+  {
+    "drug": "cefpodoxime",
+    "dose": "200 mg orally every 12 h",
+    "use": "Community-acquired pneumonia, outpatient with comorbidities, alternative (12.5)"
+  },
+  {
+    "drug": "ceftazidime",
+    "dose": "2 g IV every 8 h",
+    "use": "CSF shunt infection, with vancomycin (2.4)"
+  },
+  {
+    "drug": "ceftazidime",
+    "dose": "2 g IV every 8 h",
+    "use": "Endophthalmitis, systemic treatment, with vancomycin 1 g every 12 h (11.2)"
+  },
+  {
+    "drug": "ceftazidime",
+    "dose": "2 g IV every 6 h",
+    "use": "Malignant otitis externa, alternative (7.5)"
+  },
+  {
+    "drug": "ceftazidime",
+    "dose": "2 g every 6–8 h",
+    "use": "Dose table for CNS and bone and joint infections (2.5)"
+  },
+  {
+    "drug": "cefepime",
+    "dose": "2 g IV every 8 h",
+    "use": "CSF shunt infection, with vancomycin (2.4)"
+  },
+  {
+    "drug": "cefepime",
+    "dose": "2 g every 8–12 h",
+    "use": "Dose table for CNS and bone and joint infections (2.5)"
+  },
+  {
+    "drug": "cefoperazone-sulbactam",
+    "dose": "3 g IV every 12 h",
+    "use": "Sepsis, community-acquired, no source, alternative (3.4)"
+  },
+  {
+    "drug": "cefoperazone-sulbactam",
+    "dose": "3 g IV every 12 h",
+    "use": "Liver abscess with biliary disease, with metronidazole (4.4)"
+  },
+  {
+    "drug": "cefoperazone-sulbactam",
+    "dose": "3 g IV every 12 h",
+    "use": "Cholecystitis or cholangitis with sepsis (4.4)"
+  },
+  {
+    "drug": "cefoperazone-sulbactam",
+    "dose": "3 g IV every 12 h",
+    "use": "Complicated appendicitis, 7–10 days (4.5)"
+  },
+  {
+    "drug": "cefoperazone-sulbactam",
+    "dose": "3 g IV every 12 h",
+    "use": "Diverticulitis, alternative (4.6)"
+  },
+  {
+    "drug": "cefoperazone-sulbactam",
+    "dose": "3 g IV every 12 h",
+    "use": "Spontaneous bacterial peritonitis, alternative (4.7)"
+  },
+  {
+    "drug": "cefoperazone-sulbactam",
+    "dose": "3 g IV every 12 h",
+    "use": "Secondary peritonitis (4.7)"
+  },
+  {
+    "drug": "cefoperazone-sulbactam",
+    "dose": "3 g IV every 12 h",
+    "use": "Acute pyelonephritis (5.2)"
+  },
+  {
+    "drug": "cefoperazone-sulbactam",
+    "dose": "3 g IV every 12 h",
+    "use": "Diabetic foot infection, moderate or severe (9.7)"
+  },
+  {
+    "drug": "cefoperazone-sulbactam",
+    "dose": "3 g IV every 12 h",
+    "use": "Complicated osteomyelitis, alternative (10.1)"
+  },
+  {
+    "drug": "cefoperazone-sulbactam",
+    "dose": "3 g IV every 12 h",
+    "use": "Bronchiectasis exacerbation, admitted, 5–7 days (12.4)"
+  },
+  {
+    "drug": "cefoperazone-sulbactam",
+    "dose": "3 g IV every 12 h",
+    "use": "Lung abscess (12.6)"
+  },
+  {
+    "drug": "cefoperazone-sulbactam",
+    "dose": "3 g IV every 12 h",
+    "use": "Febrile neutropenia, stable (17.1)"
+  },
+  {
+    "drug": "cefoperazone-sulbactam",
+    "dose": "3 g IV every 12 h",
+    "use": "Ventilator-associated pneumonia (18.3)"
+  },
+  {
+    "drug": "cefoperazone-sulbactam",
+    "dose": "3 g IV every 12 h",
+    "use": "Central line bloodstream infection (18.4)"
+  },
+  {
+    "drug": "ceftazidime-avibactam",
+    "dose": "2.5 g IV every 8 h, with aztreonam 2 g IV every 8 h",
+    "use": "Targeted therapy only, after susceptibility testing, for carbapenem-resistant Klebsiella; not for empirical use (3.4, 18.3, 18.4)"
+  },
+  {
+    "drug": "meropenem",
+    "dose": "1 g IV every 8 h",
+    "use": "Infective endocarditis, complicated, with vancomycin, 4–6 weeks (1.1)"
+  },
+  {
+    "drug": "meropenem",
+    "dose": "1 g IV every 8 h",
+    "use": "Septic shock, community-acquired, with teicoplanin or vancomycin (3.4)"
+  },
+  {
+    "drug": "meropenem",
+    "dose": "1 g IV every 8 h",
+    "use": "Sepsis, hospital-acquired (3.4)"
+  },
+  {
+    "drug": "meropenem",
+    "dose": "1 g IV every 8 h",
+    "use": "Cholecystitis or cholangitis with sepsis, alternative (4.4)"
+  },
+  {
+    "drug": "meropenem",
+    "dose": "1 g IV every 8 h",
+    "use": "Complicated appendicitis, alternative, 5 days (4.5)"
+  },
+  {
+    "drug": "meropenem",
+    "dose": "1 g IV every 8 h",
+    "use": "Diverticulitis with sepsis (4.6)"
+  },
+  {
+    "drug": "meropenem",
+    "dose": "1 g IV every 8 h",
+    "use": "Secondary peritonitis, alternative (4.7)"
+  },
+  {
+    "drug": "meropenem",
+    "dose": "1 g IV every 8 h",
+    "use": "Splenic abscess, unstable, with vancomycin (4.8)"
+  },
+  {
+    "drug": "meropenem",
+    "dose": "1 g IV every 8 h",
+    "use": "Infected pancreatic necrosis, alternative (4.9)"
+  },
+  {
+    "drug": "meropenem",
+    "dose": "1 g IV every 8 h",
+    "use": "Septic abortion with sepsis, alternative (6.3)"
+  },
+  {
+    "drug": "meropenem",
+    "dose": "1 g IV every 8 h",
+    "use": "Puerperal sepsis in septic shock, 7–14 days (6.8)"
+  },
+  {
+    "drug": "meropenem",
+    "dose": "1 g IV every 8 h",
+    "use": "Malignant otitis externa, alternative (7.5)"
+  },
+  {
+    "drug": "meropenem",
+    "dose": "1 g IV every 8 h",
+    "use": "Deep neck abscess, unstable, alternative (7.6)"
+  },
+  {
+    "drug": "meropenem",
+    "dose": "1 g IV every 8 h",
+    "use": "Necrotising fasciitis, alternative, with clindamycin (9.4)"
+  },
+  {
+    "drug": "meropenem",
+    "dose": "1 g IV every 8 h",
+    "use": "Diabetic foot infection, severe or septic shock (9.7)"
+  },
+  {
+    "drug": "meropenem",
+    "dose": "1 g IV every 8 h",
+    "use": "Bronchiectasis exacerbation, admitted, alternative (12.4)"
+  },
+  {
+    "drug": "meropenem",
+    "dose": "1 g IV every 8 h",
+    "use": "Secondary lung abscess, alternative (12.6)"
+  },
+  {
+    "drug": "meropenem",
+    "dose": "1 g IV every 8 h",
+    "use": "Febrile neutropenia, unstable, with vancomycin and polymyxin B (17.1)"
+  },
+  {
+    "drug": "meropenem",
+    "dose": "1 g IV every 8 h",
+    "use": "Ventilator-associated pneumonia, after recent β-lactam–β-lactamase inhibitor or carbapenem, with polymyxin B or colistin (18.3)"
+  },
+  {
+    "drug": "meropenem",
+    "dose": "1 g IV every 8 h",
+    "use": "Central line bloodstream infection, alternative (18.4)"
+  },
+  {
+    "drug": "meropenem",
+    "dose": "1 g IV every 8 h",
+    "use": "Catheter UTI, severely ill (18.6)"
+  },
+  {
+    "drug": "meropenem",
+    "dose": "1 g IV every 8 h",
+    "use": "Tertiary peritonitis (18.7)"
+  },
+  {
+    "drug": "meropenem",
+    "dose": "2 g IV every 8 h",
+    "use": "Brain abscess, alternative or neurologically unstable, with vancomycin (2.1)"
+  },
+  {
+    "drug": "meropenem",
+    "dose": "2 g IV every 8 h",
+    "use": "Meningitis over 50 years or immunocompromised, with vancomycin, 10–14 days (2.3)"
+  },
+  {
+    "drug": "meropenem",
+    "dose": "2 g IV every 8 h",
+    "use": "CSF shunt infection in a sick patient, with vancomycin (2.4)"
+  },
+  {
+    "drug": "meropenem",
+    "dose": "2 g IV every 8 h",
+    "use": "Ventriculitis after neurosurgery or head trauma, with vancomycin, 14–21 days (2.5)"
+  },
+  {
+    "drug": "imipenem-cilastatin",
+    "dose": "500 mg IV every 6 h",
+    "use": "Diverticulitis with sepsis (4.6)"
+  },
+  {
+    "drug": "imipenem-cilastatin",
+    "dose": "500 mg IV every 6 h",
+    "use": "Complicated appendicitis, alternative (4.5)"
+  },
+  {
+    "drug": "imipenem-cilastatin",
+    "dose": "500 mg IV every 6 h",
+    "use": "Cholecystitis or cholangitis with sepsis, alternative (4.4)"
+  },
+  {
+    "drug": "imipenem-cilastatin",
+    "dose": "500 mg IV every 6 h",
+    "use": "Secondary peritonitis, alternative (4.7)"
+  },
+  {
+    "drug": "imipenem-cilastatin",
+    "dose": "500 mg IV every 6 h",
+    "use": "Infected pancreatic necrosis, alternative (4.9)"
+  },
+  {
+    "drug": "imipenem-cilastatin",
+    "dose": "500 mg IV every 6 h",
+    "use": "Puerperal sepsis in septic shock (6.8)"
+  },
+  {
+    "drug": "imipenem-cilastatin",
+    "dose": "500 mg IV every 6 h",
+    "use": "Chorioamnionitis with sepsis, alternative (6.10)"
+  },
+  {
+    "drug": "imipenem-cilastatin",
+    "dose": "500 mg IV every 6 h",
+    "use": "Diabetic foot infection, severe, alternative (9.7)"
+  },
+  {
+    "drug": "imipenem-cilastatin",
+    "dose": "500 mg IV every 6 h",
+    "use": "Bronchiectasis exacerbation, admitted, alternative (12.4)"
+  },
+  {
+    "drug": "imipenem-cilastatin",
+    "dose": "500 mg IV every 6 h",
+    "use": "Secondary lung abscess (12.6)"
+  },
+  {
+    "drug": "imipenem-cilastatin",
+    "dose": "500 mg IV every 6 h",
+    "use": "Febrile neutropenia, alternative (17.1)"
+  },
+  {
+    "drug": "imipenem-cilastatin",
+    "dose": "500 mg IV every 6 h",
+    "use": "Ventilator-associated pneumonia, alternative (18.3)"
+  },
+  {
+    "drug": "imipenem-cilastatin",
+    "dose": "500 mg IV every 6 h",
+    "use": "Central line bloodstream infection, alternative (18.4)"
+  },
+  {
+    "drug": "imipenem-cilastatin",
+    "dose": "500 mg IV every 6 h",
+    "use": "Tertiary peritonitis (18.7)"
+  },
+  {
+    "drug": "imipenem-cilastatin",
+    "dose": "1 g IV first dose, then 500 mg every 6 h",
+    "use": "Septic shock, community-acquired, alternative (3.4)"
+  },
+  {
+    "drug": "imipenem-cilastatin",
+    "dose": "1 g IV first dose, then 500 mg every 6 h",
+    "use": "Sepsis, hospital-acquired (3.4)"
+  },
+  {
+    "drug": "imipenem-cilastatin",
+    "dose": "1 g IV first dose, then 500 mg every 6 h",
+    "use": "Ventilator-associated pneumonia after recent β-lactam–β-lactamase inhibitor or carbapenem (18.3)"
+  },
+  {
+    "drug": "imipenem-cilastatin",
+    "dose": "1 g IV first dose, then 500 mg every 6 h",
+    "use": "Central line bloodstream infection after recent carbapenem, or unstable (18.4)"
+  },
+  {
+    "drug": "ertapenem",
+    "dose": "1 g IV once daily",
+    "use": "Secondary peritonitis (4.7)"
+  },
+  {
+    "drug": "ertapenem",
+    "dose": "1 g IV once daily",
+    "use": "Diverticulitis, alternative (4.6)"
+  },
+  {
+    "drug": "ertapenem",
+    "dose": "1 g IV once daily",
+    "use": "Acute pyelonephritis, alternative, 7–10 days (5.2)"
+  },
+  {
+    "drug": "ertapenem",
+    "dose": "1 g IV once daily",
+    "use": "Epididymo-orchitis or prostatitis in older men, alternative, 7–10 days (6.5, 6.7)"
+  },
+  {
+    "drug": "aztreonam",
+    "dose": "2 g IV every 8 h, with vancomycin 1 g every 12 h",
+    "use": "Brain abscess with allergy to penicillins, cephalosporins and carbapenems (2.1)"
+  },
+  {
+    "drug": "gentamicin",
+    "dose": "1 mg/kg IV or IM every 8 h",
+    "use": "Infective endocarditis, with penicillin or ampicillin, first 2 weeks (native) or 4–6 weeks (complicated) (1.1)"
+  },
+  {
+    "drug": "gentamicin",
+    "dose": "5 mg/kg IV once daily",
+    "use": "Septic abortion (6.3)"
+  },
+  {
+    "drug": "gentamicin",
+    "dose": "5 mg/kg IV once daily",
+    "use": "Puerperal sepsis, with clindamycin, if penicillin-allergic (6.8)"
+  },
+  {
+    "drug": "gentamicin",
+    "dose": "5 mg/kg IV once daily",
+    "use": "Chorioamnionitis (6.10)"
+  },
+  {
+    "drug": "amikacin",
+    "dose": "15 mg/kg IV once daily",
+    "use": "Acute pyelonephritis, alternative (5.2)"
+  },
+  {
+    "drug": "amikacin",
+    "dose": "15 mg/kg IV once daily",
+    "use": "Chorioamnionitis with sepsis, add-on (6.10)"
+  },
+  {
+    "drug": "amikacin",
+    "dose": "15 mg/kg IV once daily",
+    "use": "Endophthalmitis, systemic treatment (11.2)"
+  },
+  {
+    "drug": "amikacin",
+    "dose": "15 mg/kg, single dose",
+    "use": "Catheter UTI, not severely ill, alternative (18.6)"
+  },
+  {
+    "drug": "azithromycin",
+    "dose": "20 mg/kg a day (maximum 1 g a day) for 7 days",
+    "use": "Enteric fever, uncomplicated or admitted (3.2)"
+  },
+  {
+    "drug": "azithromycin",
+    "dose": "500 mg once daily",
+    "use": "Acute diarrhoea with danger signs, 3 days (4.2)"
+  },
+  {
+    "drug": "azithromycin",
+    "dose": "500 mg once daily",
+    "use": "Rheumatic fever, if penicillin-allergic, 5 days (1.4)"
+  },
+  {
+    "drug": "azithromycin",
+    "dose": "500 mg once daily",
+    "use": "Laryngitis or URTI, complicated, alternative, 3 days (7.2)"
+  },
+  {
+    "drug": "azithromycin",
+    "dose": "500 mg once daily",
+    "use": "Membranous pharyngitis (7.2)"
+  },
+  {
+    "drug": "azithromycin",
+    "dose": "500 mg once daily",
+    "use": "Community-acquired pneumonia, with ceftriaxone (ward, ICU) or as outpatient alternative, 5–7 days (12.5)"
+  },
+  {
+    "drug": "azithromycin",
+    "dose": "500 mg once daily",
+    "use": "Insect bite with secondary infection, alternative, 3–5 days (14.2)"
+  },
+  {
+    "drug": "azithromycin",
+    "dose": "1 g orally, single dose",
+    "use": "Epididymo-orchitis in young men, instead of doxycycline (6.5)"
+  },
+  {
+    "drug": "azithromycin",
+    "dose": "1 g orally, single dose",
+    "use": "Trachoma, adults (11.1)"
+  },
+  {
+    "drug": "clarithromycin",
+    "dose": "500 mg every 12 h",
+    "use": "Community-acquired pneumonia, outpatient, alternative (12.5)"
+  },
+  {
+    "drug": "erythromycin",
+    "dose": "500 mg IV every 6 h",
+    "use": "Membranous pharyngitis (7.2)"
+  },
+  {
+    "drug": "erythromycin",
+    "dose": "500 mg orally every 6 h after food for 14 days",
+    "use": "Diphtheria, adults (13.2)"
+  },
+  {
+    "drug": "erythromycin",
+    "dose": "250 mg orally every 6 h after food for 10 days",
+    "use": "Diphtheria contacts, adults (13.2)"
+  },
+  {
+    "drug": "clindamycin",
+    "dose": "600 mg IV every 8 h",
+    "use": "Septic abortion or chorioamnionitis, with gentamicin, alternative (6.3, 6.10)"
+  },
+  {
+    "drug": "clindamycin",
+    "dose": "600 mg IV every 8 h",
+    "use": "Deep neck abscess, unstable, 7 days (7.6)"
+  },
+  {
+    "drug": "clindamycin",
+    "dose": "600 mg IV every 8 h",
+    "use": "Primary lung abscess (12.6)"
+  },
+  {
+    "drug": "clindamycin",
+    "dose": "600–900 mg IV every 8 h",
+    "use": "Puerperal sepsis, with gentamicin, if penicillin-allergic, 14 days (6.8)"
+  },
+  {
+    "drug": "clindamycin",
+    "dose": "600–900 mg IV every 8 h",
+    "use": "Cellulitis, moderate to severe, if penicillin-allergic (9.3)"
+  },
+  {
+    "drug": "clindamycin",
+    "dose": "600–900 mg IV every 8 h",
+    "use": "Necrotising fasciitis, with piperacillin-tazobactam (9.4)"
+  },
+  {
+    "drug": "clindamycin",
+    "dose": "600–900 mg IV every 8 h",
+    "use": "Toxic shock syndrome, alternative regimen (13.4)"
+  },
+  {
+    "drug": "clindamycin",
+    "dose": "900 mg IV every 8 h",
+    "use": "Gas gangrene, with penicillin G or piperacillin-tazobactam (10.3)"
+  },
+  {
+    "drug": "clindamycin",
+    "dose": "900 mg IV every 8 h",
+    "use": "Complicated osteomyelitis (10.1)"
+  },
+  {
+    "drug": "clindamycin",
+    "dose": "900 mg IV every 8 h",
+    "use": "Toxic shock syndrome, with penicillin (13.4)"
+  },
+  {
+    "drug": "clindamycin",
+    "dose": "300 mg orally every 8 h",
+    "use": "Contaminated wound, alternative (10.5)"
+  },
+  {
+    "drug": "clindamycin",
+    "dose": "300 mg orally every 8 h",
+    "use": "Uncomplicated orbital cellulitis, alternative (11.3)"
+  },
+  {
+    "drug": "doxycycline",
+    "dose": "100 mg every 12 h",
+    "use": "Encephalitis where scrub typhus is endemic (2.2)"
+  },
+  {
+    "drug": "doxycycline",
+    "dose": "100 mg every 12 h",
+    "use": "Sepsis without a source, scrub typhus or rickettsial areas, IV (3.4)"
+  },
+  {
+    "drug": "doxycycline",
+    "dose": "100 mg every 12 h",
+    "use": "Complicated sinusitis, alternative, 5–10 days (7.3)"
+  },
+  {
+    "drug": "doxycycline",
+    "dose": "100 mg every 12 h",
+    "use": "Epididymo-orchitis or prostatitis in young men, 10 days (6.5, 6.7)"
+  },
+  {
+    "drug": "doxycycline",
+    "dose": "100 mg every 12 h",
+    "use": "Cellulitis with MRSA risk, mild, alternative (9.3)"
+  },
+  {
+    "drug": "doxycycline",
+    "dose": "100 mg every 12 h",
+    "use": "Community-acquired pneumonia, alone or with a β-lactam, 5–7 days (12.5)"
+  },
+  {
+    "drug": "doxycycline",
+    "dose": "100 mg every 12 h",
+    "use": "Tetanus, alternative, 7–10 days (13.3)"
+  },
+  {
+    "drug": "doxycycline",
+    "dose": "100 mg every 12 h",
+    "use": "Animal bite, alternative, 3–5 days (14.1)"
+  },
+  {
+    "drug": "doxycycline",
+    "dose": "100 mg every 12 h",
+    "use": "Dose table for CNS and bone and joint infections (2.5)"
+  },
+  {
+    "drug": "doxycycline",
+    "dose": "200 mg on day 1, then 100 mg once daily",
+    "use": "Diabetic foot infection, mild, alternative (9.7)"
+  },
+  {
+    "drug": "doxycycline",
+    "dose": "100 mg every 12 h for 21 days",
+    "use": "Trachoma, adults, alternative (11.1)"
+  },
+  {
+    "drug": "tetracycline",
+    "dose": "250 mg orally every 6 h for 14 days",
+    "use": "Trachoma, adults, alternative (11.1)"
+  },
+  {
+    "drug": "minocycline",
+    "dose": "200 mg IV every 12 h",
+    "use": "Ventilator-associated pneumonia, add-on, by local antibiogram (18.3)"
+  },
+  {
+    "drug": "tigecycline",
+    "dose": "200 mg IV first dose, then 100 mg every 12 h",
+    "use": "Ventilator-associated pneumonia, add-on, by local antibiogram (18.3)"
+  },
+  {
+    "drug": "tigecycline",
+    "dose": "200 mg IV first dose, then 100 mg every 12 h",
+    "use": "Tertiary peritonitis, with a carbapenem, if carbapenem-resistant organisms are likely (18.7)"
+  },
+  {
+    "drug": "vancomycin",
+    "dose": "15 mg/kg IV every 12 h (maximum 1 g a dose)",
+    "use": "Infective endocarditis, native valve alternative, prosthetic valve, or complicated (1.1)"
+  },
+  {
+    "drug": "vancomycin",
+    "dose": "25 mg/kg IV first dose, then 15 mg/kg every 8–12 h",
+    "use": "Brain abscess, neurologically unstable (2.1)"
+  },
+  {
+    "drug": "vancomycin",
+    "dose": "25 mg/kg IV first dose, then 15 mg/kg every 8–12 h",
+    "use": "Meningitis, if pneumococcal resistance is a concern (2.3)"
+  },
+  {
+    "drug": "vancomycin",
+    "dose": "25 mg/kg IV first dose, then 15 mg/kg every 8–12 h",
+    "use": "CSF shunt infection (2.4)"
+  },
+  {
+    "drug": "vancomycin",
+    "dose": "25 mg/kg IV first dose, then 15 mg/kg every 8–12 h",
+    "use": "Ventriculitis after neurosurgery (2.5)"
+  },
+  {
+    "drug": "vancomycin",
+    "dose": "25 mg/kg IV first dose, then 15 mg/kg every 8–12 h",
+    "use": "Septic shock, community-acquired, alternative (3.4)"
+  },
+  {
+    "drug": "vancomycin",
+    "dose": "25 mg/kg IV first dose, then 15 mg/kg every 8–12 h",
+    "use": "Febrile neutropenia, unstable (17.1)"
+  },
+  {
+    "drug": "vancomycin",
+    "dose": "25 mg/kg IV first dose, then 15 mg/kg every 8–12 h",
+    "use": "Pneumonia in ICU with MRSA risk (12.5)"
+  },
+  {
+    "drug": "vancomycin",
+    "dose": "15–20 mg/kg IV every 8–12 h",
+    "use": "Cellulitis with MRSA risk, moderate to severe (9.3)"
+  },
+  {
+    "drug": "vancomycin",
+    "dose": "15–20 mg/kg IV every 8–12 h",
+    "use": "Necrotising fasciitis if MRSA suspected, instead of clindamycin (9.4)"
+  },
+  {
+    "drug": "vancomycin",
+    "dose": "15–20 mg/kg IV every 8–12 h",
+    "use": "Complicated osteomyelitis (10.1)"
+  },
+  {
+    "drug": "vancomycin",
+    "dose": "15–20 mg/kg IV every 8–12 h",
+    "use": "Orbital cellulitis with intracranial extension (11.3)"
+  },
+  {
+    "drug": "vancomycin",
+    "dose": "1 g IV every 12 h",
+    "use": "Splenic abscess, unstable, with meropenem (4.8)"
+  },
+  {
+    "drug": "vancomycin",
+    "dose": "1 g IV every 12 h",
+    "use": "Deep neck abscess, unstable (7.6)"
+  },
+  {
+    "drug": "vancomycin",
+    "dose": "1 g IV every 12 h",
+    "use": "Endophthalmitis, systemic treatment (11.2)"
+  },
+  {
+    "drug": "vancomycin",
+    "dose": "15 mg/kg (maximum 2 g) every 8 h",
+    "use": "Dose table for CNS and bone and joint infections (2.5, 10.7)"
+  },
+  {
+    "drug": "vancomycin",
+    "dose": "125 mg orally every 6 h",
+    "use": "C. difficile (antibiotic-associated) diarrhoea (18.5)"
+  },
+  {
+    "drug": "teicoplanin",
+    "dose": "12 mg/kg IV every 12 h for 3 doses, then 6–12 mg/kg once daily",
+    "use": "Infective endocarditis, complicated, with gentamicin, 4–6 weeks (1.1)"
+  },
+  {
+    "drug": "teicoplanin",
+    "dose": "400 mg IV every 12 h for 3 doses, then 6–12 mg/kg once daily",
+    "use": "Septic shock, community-acquired, with meropenem (3.4)"
+  },
+  {
+    "drug": "teicoplanin",
+    "dose": "400 mg IV every 12 h for 3 doses, then 400 mg once daily",
+    "use": "Splenic abscess, alternative to vancomycin (4.8)"
+  },
+  {
+    "drug": "teicoplanin",
+    "dose": "400 mg IV every 12 h for 3 doses, then 400 mg once daily",
+    "use": "Deep neck abscess, unstable, 7 days (7.6)"
+  },
+  {
+    "drug": "teicoplanin",
+    "dose": "400 mg IV every 12 h for 3 doses, then 400 mg once daily",
+    "use": "Pneumonia in ICU with MRSA risk (12.5)"
+  },
+  {
+    "drug": "teicoplanin",
+    "dose": "400 mg IV every 12 h for 3 doses, then 400 mg once daily",
+    "use": "Central line bloodstream infection (18.4)"
+  },
+  {
+    "drug": "linezolid",
+    "dose": "600 mg every 12 h",
+    "use": "Cellulitis with MRSA risk, moderate to severe, alternative (9.3)"
+  },
+  {
+    "drug": "linezolid",
+    "dose": "600 mg every 12 h",
+    "use": "Pneumonia in ICU with MRSA risk, after TB is excluded (12.5)"
+  },
+  {
+    "drug": "daptomycin",
+    "dose": "10 mg/kg IV once daily",
+    "use": "Infective endocarditis, prosthetic valve or complicated, alternative (1.1)"
+  },
+  {
+    "drug": "colistin",
+    "dose": "9 million units IV first dose, then 4.5 million units every 12 h",
+    "use": "Sepsis, hospital-acquired, alternative (3.4)"
+  },
+  {
+    "drug": "colistin",
+    "dose": "9 million units IV first dose, then 4.5 million units every 12 h",
+    "use": "Ventilator-associated pneumonia after recent β-lactam–β-lactamase inhibitor or carbapenem (18.3)"
+  },
+  {
+    "drug": "colistin",
+    "dose": "9 million units IV first dose, then 4.5 million units every 12 h",
+    "use": "Central line bloodstream infection after recent carbapenem (18.4)"
+  },
+  {
+    "drug": "colistin",
+    "dose": "9 million units IV first dose, then 4.5 million units every 12 h",
+    "use": "Catheter UTI, cover for carbapenem-resistant organisms (18.6)"
+  },
+  {
+    "drug": "colistin",
+    "dose": "9 million units IV first dose, then 4.5 million units every 12 h",
+    "use": "Tertiary peritonitis, cover for carbapenem-resistant organisms (18.7)"
+  },
+  {
+    "drug": "colistin",
+    "dose": "9 million units first dose, then 3 million units every 8 h",
+    "use": "Dose table for CNS and bone and joint infections (2.5, 10.7)"
+  },
+  {
+    "drug": "polymyxin-b",
+    "dose": "15–20 lakh units IV first dose, then 7.5–10 lakh units every 12 h",
+    "use": "Sepsis, hospital-acquired, with meropenem (3.4)"
+  },
+  {
+    "drug": "polymyxin-b",
+    "dose": "15–20 lakh units IV first dose, then 7.5–10 lakh units every 12 h",
+    "use": "Febrile neutropenia, unstable (17.1)"
+  },
+  {
+    "drug": "polymyxin-b",
+    "dose": "15–20 lakh units IV first dose, then 7.5–10 lakh units every 12 h",
+    "use": "Ventilator-associated pneumonia after recent β-lactam–β-lactamase inhibitor or carbapenem (18.3)"
+  },
+  {
+    "drug": "polymyxin-b",
+    "dose": "15–20 lakh units IV first dose, then 7.5–10 lakh units every 12 h",
+    "use": "Central line bloodstream infection after recent carbapenem (18.4)"
+  },
+  {
+    "drug": "polymyxin-b",
+    "dose": "15–20 lakh units IV first dose, then 7.5–10 lakh units every 12 h",
+    "use": "Tertiary peritonitis, cover for carbapenem-resistant organisms (18.7)"
+  },
+  {
+    "drug": "polymyxin-b",
+    "dose": "15 lakh units IV first dose, then 7.5 lakh units every 12 h",
+    "use": "Ventriculitis with carbapenem-resistant Gram-negatives likely (2.5)"
+  },
+  {
+    "drug": "polymyxin-b",
+    "dose": "25,000 units/kg first dose, then 12,500 units/kg every 12 h",
+    "use": "Dose table for CNS infections (2.5)"
+  },
+  {
+    "drug": "fosfomycin-iv",
+    "dose": "4 g IV every 6 h",
+    "use": "Ventriculitis with carbapenem-resistant Gram-negatives likely (2.5)"
+  },
+  {
+    "drug": "fosfomycin-iv",
+    "dose": "4 g IV every 6 h",
+    "use": "Ventilator-associated pneumonia or line infection, add-on (18.3, 18.4)"
+  },
+  {
+    "drug": "fosfomycin-iv",
+    "dose": "4 g IV every 6 h",
+    "use": "Catheter UTI, cover for carbapenem-resistant organisms, with a carbapenem (18.6)"
+  },
+  {
+    "drug": "fosfomycin-iv",
+    "dose": "4 g IV every 6 h",
+    "use": "Tertiary peritonitis, with a carbapenem (18.7)"
+  },
+  {
+    "drug": "fosfomycin-oral",
+    "dose": "3 g orally, single dose",
+    "use": "Catheter UTI, not severely ill (18.6)"
+  },
+  {
+    "drug": "metronidazole",
+    "dose": "750 mg IV or orally every 8 h for 10 days",
+    "use": "Amoebic liver abscess, no biliary disease (4.4)"
+  },
+  {
+    "drug": "metronidazole",
+    "dose": "750 mg every 8 h",
+    "use": "Liver abscess with biliary disease, with ceftriaxone or cefoperazone-sulbactam (4.4)"
+  },
+  {
+    "drug": "metronidazole",
+    "dose": "500 mg IV every 8 h",
+    "use": "Brain abscess, with ceftriaxone or cefotaxime (2.1)"
+  },
+  {
+    "drug": "metronidazole",
+    "dose": "500 mg IV every 8 h",
+    "use": "Appendicitis, with ceftriaxone (4.5)"
+  },
+  {
+    "drug": "metronidazole",
+    "dose": "500 mg IV every 8 h",
+    "use": "Diverticulitis, with ceftriaxone (4.6)"
+  },
+  {
+    "drug": "metronidazole",
+    "dose": "500 mg IV every 8 h",
+    "use": "Septic abortion and chorioamnionitis, with ampicillin and gentamicin (6.3, 6.10)"
+  },
+  {
+    "drug": "metronidazole",
+    "dose": "500 mg IV every 8 h",
+    "use": "Deep neck abscess, with ceftriaxone, 7 days (7.6)"
+  },
+  {
+    "drug": "metronidazole",
+    "dose": "500 mg IV every 8 h",
+    "use": "C. difficile with toxic megacolon, ileus or hypotension, added to oral vancomycin (18.5)"
+  },
+  {
+    "drug": "metronidazole",
+    "dose": "500 mg IV every 6 h for 7–10 days",
+    "use": "Tetanus, with human tetanus immunoglobulin (13.3)"
+  },
+  {
+    "drug": "metronidazole",
+    "dose": "400 mg orally every 8 h",
+    "use": "Dysentery, if amoebiasis possible (4.2)"
+  },
+  {
+    "drug": "metronidazole",
+    "dose": "400 mg orally every 8 h",
+    "use": "Diverticulitis, oral, with cefixime (4.6)"
+  },
+  {
+    "drug": "metronidazole",
+    "dose": "400 mg orally every 8 h",
+    "use": "Periodontitis, 5 days (16.1)"
+  },
+  {
+    "drug": "metronidazole",
+    "dose": "400 mg orally every 8 h",
+    "use": "Complicated odontogenic infection (16.1)"
+  },
+  {
+    "drug": "tinidazole",
+    "dose": "2 g orally once daily for 5 days",
+    "use": "Amoebic liver abscess, alternative (4.4)"
+  },
+  {
+    "drug": "nitrofurantoin",
+    "dose": "100 mg orally every 12 h for 5 days",
+    "use": "Uncomplicated cystitis (5.1)"
+  },
+  {
+    "drug": "co-trimoxazole",
+    "dose": "960 mg orally every 12 h",
+    "use": "Uncomplicated cystitis, alternative, 5 days (5.1)"
+  },
+  {
+    "drug": "co-trimoxazole",
+    "dose": "960 mg orally every 12 h",
+    "use": "Enteric fever, uncomplicated, for 2 weeks (3.2)"
+  },
+  {
+    "drug": "co-trimoxazole",
+    "dose": "960 mg orally every 12 h",
+    "use": "Cellulitis with MRSA risk, mild (9.3)"
+  },
+  {
+    "drug": "co-trimoxazole",
+    "dose": "960 mg orally every 12 h",
+    "use": "Diabetic foot infection, mild, alternative (9.7)"
+  },
+  {
+    "drug": "co-trimoxazole",
+    "dose": "960 mg orally every 12 h",
+    "use": "Gram-negative folliculitis, 10–14 days (9.6)"
+  },
+  {
+    "drug": "chloramphenicol",
+    "dose": "1–2 g every 6 h",
+    "use": "Dose table for CNS and bone and joint infections (2.5, 10.7)"
+  },
+  {
+    "drug": "rifampicin",
+    "dose": "600 mg once daily",
+    "use": "Dose table for CNS infections (2.5)"
+  },
+  {
+    "drug": "ciprofloxacin",
+    "dose": "500 mg orally every 12 h, with clindamycin, for 5–7 days",
+    "use": "Preseptal cellulitis, alternative (11.3)"
+  }
+]
