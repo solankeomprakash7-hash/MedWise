@@ -185,6 +185,9 @@ const ParticleText = ({
     const motionQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)');
     let reducedMotion = !!motionQuery?.matches;
     let particles: Particle[] = [];
+    // MedWise patch: once the dots settle, the real lettering fades in on top so the words are smooth, not pixelated.
+    let crisp: { font: string; x: number; y: number; text: string } | null = null;
+    let solid = 0;
     let raf = 0;
     let sampleFrame = 0;
     let buildId = 0;
@@ -424,6 +427,7 @@ const ParticleText = ({
       let settling = false;
 
       for (const bucket of buckets) bucket.length = 0;
+      let disorder = 0;
 
       for (const particle of particles) {
         let baseX = particle.targetX;
@@ -487,6 +491,7 @@ const ParticleText = ({
         const moveY = (baseY - particle.y) * follow;
         particle.x += moveX;
         particle.y += moveY;
+        disorder += Math.abs(particle.x - particle.targetX) + Math.abs(particle.y - particle.targetY);
         if (Math.abs(moveX) + Math.abs(moveY) > 0.02) moving = true;
 
         if (lines) {
@@ -514,6 +519,11 @@ const ParticleText = ({
 
       if (gathering && complete) gathering = false;
       if (bursting && !settling) bursting = false;
+      const settled = particles.length > 0 && !gathering && !bursting && disorder / particles.length < 1.2;
+      const want = settled ? 1 : 0;
+      solid += (want - solid) * (1 - Math.pow(settled ? 0.9 : 0.6, frames));
+      if (Math.abs(want - solid) < 0.01) solid = want;
+      const blending = solid !== want;
 
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.globalAlpha = 1;
@@ -555,7 +565,7 @@ const ParticleText = ({
       }
 
       for (let fade = 0; fade < FADES; fade++) {
-        ctx.globalAlpha = fadeAlpha(fade);
+        ctx.globalAlpha = fadeAlpha(fade) * (1 - solid);
         for (let tone = 0; tone < TONES; tone++) {
           const group = buckets[fade * TONES + tone];
           if (!group.length) continue;
@@ -564,11 +574,19 @@ const ParticleText = ({
           drawGroup(ctx, group, sizeBase, s.shape);
         }
       }
+      if (solid > 0 && crisp) {
+        ctx.globalAlpha = solid;
+        ctx.font = crisp.font;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillStyle = s.color;
+        ctx.fillText(crisp.text, crisp.x, crisp.y);
+      }
       ctx.globalAlpha = 1;
 
       const scanning = drawScan(now, s);
 
-      return gathering || moving || repel || drift || bursting || scanning;
+      return gathering || moving || repel || drift || bursting || scanning || blending;
     };
 
     const frame = (now: number) => {
@@ -653,6 +671,13 @@ const ParticleText = ({
       const imageData = offCtx.getImageData(0, 0, offscreen.width, offscreen.height);
       const targets: Target[] = [];
       const sampleStep = Math.max(2, Math.floor(s.density));
+      crisp = {
+        font,
+        x: (s.align === 'left' ? 0 : nextWidth / 2 - offscreen.width / 2) + padding - left,
+        y: nextHeight / 2 - offscreen.height / 2 + padding + ascent,
+        text: content
+      };
+      solid = 0;
 
       for (let y = 0; y < offscreen.height; y += sampleStep) {
         for (let x = 0; x < offscreen.width; x += sampleStep) {

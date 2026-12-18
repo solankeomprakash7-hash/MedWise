@@ -4,7 +4,7 @@ import ParticleText from './reactbits/ParticleText';
 /** The home-page question, drawn in particles that gather into words (tap a line to scatter it).
     The real words stay in a visually hidden <h1> for screen readers and search. */
 export function HeroTitle({ lines, text }: { lines: string[]; text: string }) {
-  // Square dots sit edge to edge and barely drift once settled, so the words read as solid letters.
+  // The dots gather into the words; once they settle, smooth lettering fades in over them.
   return (
     <>
       <h1 className="sr-only">{text}</h1>
@@ -21,8 +21,7 @@ export function HeroTitle({ lines, text }: { lines: string[]; text: string }) {
               fontSize={104}
               color={i === 1 ? '#a796ff' : '#ece8de'}
               highlightColor={i === 1 ? '#d9d0ff' : '#a796ff'}
-              shape="square"
-              particleSize={2.3}
+              particleSize={2}
               density={2}
               intro="gather"
               gatherDuration={1500}
