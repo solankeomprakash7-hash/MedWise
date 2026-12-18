@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MedWise: clinical decision support tools for doctors</title>
-<meta name="description" content="MedWise ECG and MedWise Antibiotics are open: learn ECG on real 12-lead tracings, and empiric antibiotics by syndrome on the 2025 Indian national guidelines. Hypertension, diabetes and pre-op evaluation are coming next.">
+<meta name="description" content="MedWise ECG and MedWise Bug &amp; Drug are open: learn ECG on real 12-lead tracings, and which antibiotic covers which bug, on Indian guidelines and resistance data. Hypertension, diabetes and pre-op evaluation are coming next.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="MedWise: clinical decision support tools for doctors">
 <meta property="og:description" content="The future of medicine isn't AI replacing doctors. It's doctors with AI, making wiser decisions: antibiotics, antihypertensives, OHAs, insulin and ECGs.">
@@ -40,13 +40,27 @@
 <canvas id="aurora" aria-hidden="true"></canvas>
 <div class="grain" aria-hidden="true"></div>
 <a class="skip" href="#top">Skip to content</a>
+<div class="bd-live" id="bd-live" role="status" hidden>
+  <a href="/bug-and-drug"><b>New:</b> MedWise Bug &amp; Drug is live. Which antibiotic covers this bug? Try it free &rarr;</a>
+  <button type="button" aria-label="Dismiss">&times;</button>
+</div>
+<style>
+.bd-live{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:6px;width:min(560px,calc(100% - 24px));padding:10px 8px 10px 16px;border-radius:14px;background:#1b1530;border:1px solid #a796ff;box-shadow:0 8px 30px rgba(91,71,214,.45);font-size:15px;line-height:1.35}
+.bd-live a{color:#fff;text-decoration:none;flex:1}.bd-live b{color:#a796ff}
+.bd-live button{background:none;border:0;color:#cfc8ff;font-size:24px;line-height:1;padding:4px 10px;cursor:pointer}
+</style>
+<script>
+(function(){var k='mw-bd-live-seen',b=document.getElementById('bd-live');try{if(localStorage.getItem(k))return}catch(e){}
+b.hidden=false;b.querySelector('button').onclick=function(){b.remove();try{localStorage.setItem(k,'1')}catch(e){}};
+b.querySelector('a').onclick=function(){try{localStorage.setItem(k,'1')}catch(e){}};})();
+</script>
 
 <header class="top">
   <div class="wrap">
     <div class="bar glass">
       <a class="logo" href="#top" aria-label="MedWise home"><img class="logo__mark" src="brand/logo-mark.png" alt="" width="252" height="272"><img class="logo__word" src="brand/logo-word.png" alt="" width="593" height="150"></a>
       <nav class="links" id="menu" aria-label="Main">
-        <a href="#modules">Modules</a><a href="/antibiotics">Antibiotics</a><a href="/bug-and-drug">Bug &amp; Drug</a><a href="#reasoning">Reasoning</a><a href="#ecg">ECG course</a>
+        <a href="#modules">Modules</a><a href="/bug-and-drug">Bug &amp; Drug</a><a href="#reasoning">Reasoning</a><a href="#ecg">ECG course</a>
         <a class="links__cta btn lit" href="/ecg">Learn ECG</a>
       </nav>
       <a class="btn lit small bar__cta" href="/ecg">Learn ECG</a>
@@ -61,13 +75,13 @@
   <section class="hero" aria-labelledby="hero-h">
     <div class="wrap hero__grid">
       <div class="hero__copy">
-        <p class="kicker rise"><span class="dot" aria-hidden="true"></span>New: MedWise Antibiotics is open, beside the ECG course</p>
+        <p class="kicker rise"><span class="dot" aria-hidden="true"></span><a href="/bug-and-drug" style="color:inherit">New: MedWise Bug &amp; Drug is live, beside the ECG course</a></p>
         <h1 id="hero-h" class="rise d1">Clinical decision support tools <em>for doctors</em></h1>
         <p class="lede rise d2"><b class="lede__big">The future of medicine isn't AI replacing doctors. It's doctors with AI, making wiser decisions.</b>
-          Which antibiotic? Which antihypertensive? Which OHA? Which insulin? What's this ECG? Ask MedWise: AI answers backed by current guidelines, explained step by step, so your patients do better. <span class="lede__note">ECG and antibiotics are live today; hypertension and diabetes are coming soon.</span></p>
+          Which antibiotic? Which antihypertensive? Which OHA? Which insulin? What's this ECG? Ask MedWise: AI answers backed by current guidelines, explained step by step, so your patients do better. <span class="lede__note">ECG and Bug &amp; Drug are live today; hypertension and diabetes are coming soon.</span></p>
         <div class="btn-row rise d3">
           <a class="btn lit" href="/ecg#/placement">Find my ECG level, free</a>
-          <a class="btn" href="/antibiotics">Learn antibiotics, free</a>
+          <a class="btn" href="/bug-and-drug">Open Bug &amp; Drug, free</a>
           <a class="btn" href="/ecg#/install"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Install the ECG app</a>
         </div>
       </div>
@@ -96,10 +110,10 @@
     <div class="wrap">
       <div class="head">
         <p class="label">Five clinical modules</p>
-        <h2 id="modules-h">ECG and antibiotics are live. Each module names the guideline it follows.</h2>
+        <h2 id="modules-h">ECG and Bug &amp; Drug are live. Each module names the guideline it follows.</h2>
       </div>
       <div class="tabs glass" role="tablist" aria-label="MedWise modules">
-        <button class="tab" role="tab" id="tab-abx" aria-selected="true" aria-controls="p-abx">Antibiotics</button>
+        <button class="tab" role="tab" id="tab-abx" aria-selected="true" aria-controls="p-abx">Bug &amp; Drug</button>
         <button class="tab" role="tab" id="tab-ecg" aria-selected="false" aria-controls="p-ecg" tabindex="-1">ECG course</button>
         <button class="tab" role="tab" id="tab-htn" aria-selected="false" aria-controls="p-htn" tabindex="-1">Hypertension</button>
         <button class="tab" role="tab" id="tab-dm" aria-selected="false" aria-controls="p-dm" tabindex="-1">Diabetes</button>
@@ -108,10 +122,10 @@
 
       <div class="panel glass" role="tabpanel" id="p-abx" aria-labelledby="tab-abx">
         <div class="panel__text">
-          <h3>Empiric antibiotics, from the syndrome up</h3>
-          <p>10 syndromes and 35 settings: the likely organisms, what must be covered, the guideline regimen and why. Four Basics lessons, 21 bedside cases and a spectrum table of 37 antibiotics. Follows the 2025 Indian national treatment guidelines.</p>
-          <p class="state live">Live as MedWise Antibiotics</p>
-          <a class="link" href="/antibiotics">Open MedWise Antibiotics</a>
+          <h3>Which antibiotic covers this bug?</h3>
+          <p>Pick a bug and see the first-choice drugs, what else works and what to avoid, with Indian lab resistance data for your region and setting. Drug and organism pages, lessons, cases and surgical prophylaxis, on the 2025 Indian national treatment guidelines.</p>
+          <p class="state live">Live as MedWise Bug &amp; Drug</p>
+          <a class="link" href="/bug-and-drug">Open MedWise Bug &amp; Drug</a>
         </div>
         <div class="demo" data-demo="abx">
           <div class="mw-seg" role="radiogroup" aria-label="Suspected source">
@@ -259,7 +273,7 @@
     <div class="closing glass strong">
       <div class="closing__text">
         <h2 id="close-h">Start reading ECGs <em>with confidence</em></h2>
-        <p class="lede">The ECG course and MedWise Antibiotics are open now. Leave your email to hear when the next modules open.</p>
+        <p class="lede">The ECG course and MedWise Bug &amp; Drug are open now. Leave your email to hear when the next modules open.</p>
       </div>
       <form class="join" data-firestore novalidate>
         <label for="join-email">Email</label>
@@ -278,7 +292,7 @@
         <p>Guideline-based decision support and teaching for doctors.</p>
       </div>
       <nav class="foot__cols" aria-label="Footer">
-        <div><h3>Modules</h3><a href="#modules">All five modules</a><a href="/antibiotics">MedWise Antibiotics</a><a href="/bug-and-drug">MedWise Bug &amp; Drug</a><a href="/ecg">MedWise ECG</a></div>
+        <div><h3>Modules</h3><a href="#modules">All five modules</a><a href="/bug-and-drug">MedWise Bug &amp; Drug</a><a href="/ecg">MedWise ECG</a></div>
         <div><h3>Learn</h3><a href="/ecg#/lab">ECG lab</a><a href="/ecg#/placement">Placement test</a><a href="/ecg#/legal/terms">Terms and policies</a></div>
         <div><h3>MedWise</h3><a href="#contact">Join the list</a><a href="https://www.instagram.com/medwisee/" rel="noopener" target="_blank">Instagram</a></div>
       </nav>

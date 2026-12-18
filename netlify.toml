@@ -48,29 +48,18 @@
   to = "/app.html"
   status = 200
 
-# /antibiotics is the landing page; the learning app it sends people to is /antibiotics/app.
-# force = true: without it Netlify would serve antibiotics.html (the app) for /antibiotics.
+# MedWise Antibiotics was retired on 18 Dec 2026; Bug & Drug replaces it. Old links go there.
 [[redirects]]
   from = "/antibiotics"
-  to = "/antibiotics-learn.html"
-  status = 200
+  to = "/bug-and-drug"
+  status = 301
   force = true
 
 [[redirects]]
-  from = "/antibiotics/"
-  to = "/antibiotics-learn.html"
-  status = 200
+  from = "/antibiotics/*"
+  to = "/bug-and-drug"
+  status = 301
   force = true
-
-[[redirects]]
-  from = "/antibiotics/app"
-  to = "/antibiotics.html"
-  status = 200
-
-[[redirects]]
-  from = "/antibiotics/app/"
-  to = "/antibiotics.html"
-  status = 200
 
 [context.production.environment]
   NODE_VERSION = "20"
