@@ -105,7 +105,7 @@ export function InstallPage() {
       <div className="card p-5 flex flex-col gap-3">
         {how === 'installed' ? <p className="font-medium flex items-center gap-2"><Check size={18} className="text-ok" />Installed. You are using the app.</p>
           : how === 'prompt' ? <><p className="font-medium">One tap:</p><div><button className="btn-primary !h-12 !text-base" onClick={install}><Download size={18} />Install the app</button></div></>
-          : how === 'desktop' ? <p className="text-sm">Open <b>medwiseee.netlify.app/ecg</b> on your phone to install it there.</p>
+          : how === 'desktop' ? <p className="text-sm">Open <b>medwisee.in/ecg</b> on your phone to install it there.</p>
           : <><p className="font-medium">On this phone:</p><InstallSteps how={how} /></>}
       </div>
       {how !== 'installed' && <details className="card p-4"><summary className="cursor-pointer text-sm font-medium">Steps for other phones</summary>
