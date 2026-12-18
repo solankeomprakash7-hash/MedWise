@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Container } from '@/components/ui';
 import { business } from '@/lib/business';
-import { FounderCard } from '@/components/FounderCard';
+import { AboutLanyard, AboutName } from '@/components/AboutHero';
 
 export const metadata: Metadata = {
   title: 'About me',
@@ -15,11 +15,12 @@ export default function AboutPage() {
     <Container className="py-10 sm:py-14">
       <div className="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-10">
         <div className="md:order-2">
-          <FounderCard />
+          <AboutLanyard />
         </div>
         <div className="md:order-1">
           <p className="label text-red">About me</p>
-          <h1 className="mt-3 font-title text-[2.6rem] font-extrabold leading-[1.02] sm:text-6xl">Dr Omprakash Solanke</h1>
+          <h1 className="sr-only">Dr Omprakash Solanke</h1>
+          <div className="mt-3"><AboutName /></div>
           <p className="mt-3 text-[1.125rem] text-ink-soft">DNB General Medicine resident · Founder of MedWise</p>
           <p className="mt-6 max-w-md border-l-4 border-agar-deep pl-4 font-serif text-[1.375rem] italic leading-snug">“I build the learning tools I wish I’d had.”</p>
         </div>
