@@ -28,18 +28,19 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
         <>
           <h1 className="mt-3 text-4xl sm:text-5xl">Your account</h1>
           {sp.welcome && v.pro && (
-            <p className="mt-6 flex items-start gap-3 border-l-[3px] border-green bg-green/5 px-4 py-3 text-[1.0625rem]"><CheckCircle2 className="mt-0.5 size-5 shrink-0 text-green" aria-hidden /> Welcome, Founding Member. Everything is unlocked.</p>
+            <p className="mt-6 flex items-start gap-3 border-l-[3px] border-green bg-green/5 px-4 py-3 text-[1.0625rem]"><CheckCircle2 className="mt-0.5 size-5 shrink-0 text-green" aria-hidden /> Welcome{v.plan === 'founding' ? ', Founding Member' : ''}. Everything is unlocked.</p>
           )}
           <dl className="mt-8 divide-y divide-rule border-y border-rule">
             <div className="flex flex-wrap items-center justify-between gap-3 py-4"><dt className="label !text-[0.75rem] text-muted">Signed in as</dt><dd>{v.email}</dd></div>
             <div className="flex flex-wrap items-center justify-between gap-3 py-4">
               <dt className="label !text-[0.75rem] text-muted">Plan</dt>
-              <dd>{v.pro ? <span className="flex items-center gap-2"><Badge tone="gold">{v.plan === 'founding' ? 'Founding Member' : 'Annual'}</Badge> until {fmt(v.until)}</span> : <Badge tone="muted">Free</Badge>}</dd>
+              <dd>{v.pro ? <span className="flex items-center gap-2"><Badge tone="gold">{v.plan === 'founding' ? 'Founding Member' : v.plan === 'code' ? 'Full plan (access code)' : 'Annual'}</Badge> until {fmt(v.until)}</span> : <Badge tone="muted">Free</Badge>}</dd>
             </div>
           </dl>
           <div className="mt-8 flex flex-wrap gap-3">
             {v.admin && <ButtonLink href="/admin" variant="secondary">Admin dashboard</ButtonLink>}
             {!v.pro && loadSettings().showPricing && <ButtonLink href="/pricing" variant="gold">Get the full plan</ButtonLink>}
+            {!v.pro && <ButtonLink href="/pricing#code" variant="secondary">Use an access code</ButtonLink>}
             <ButtonLink href="/learn" variant="secondary">Continue learning</ButtonLink>
             <SignOut />
           </div>

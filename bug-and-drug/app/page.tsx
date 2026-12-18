@@ -7,6 +7,7 @@ import { Checklist } from '@/components/landing/Checklist';
 import { IndiaMarquee } from '@/components/landing/Marquee';
 import { Gradient } from '@/components/Gradient';
 import { HeroTitle } from '@/components/HeroTitle';
+import { HeroSwarm, MadeFor } from '@/components/landing/HeroFx';
 import { StarButton } from '@/components/StarButton';
 import CountUp from '@/components/reactbits/CountUp';
 import { ToolBento } from '@/components/ToolBento';
@@ -104,9 +105,11 @@ export default function Landing() {
       {/* The bench: the question, and a plate that answers it */}
       <section className="relative overflow-hidden bg-bench text-bench-ink">
         <div aria-hidden className="pointer-events-none absolute inset-0" style={{ backgroundImage: 'radial-gradient(circle at 76% 34%, rgb(226 162 58 / 0.08), transparent 42%)' }} />
+        <HeroSwarm />
         <Container className="relative grid items-start gap-6 pb-14 pt-6 sm:pt-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-14 lg:pb-24 lg:pt-20">
           <div className="lg:sticky lg:top-28">
-            <HeroTitle text="Which antibiotic clears this bug?" lines={['Which antibiotic', 'clears this bug?']} />
+            <MadeFor />
+            <div className="mt-3"><HeroTitle text="Which antibiotic covers this bug?" lines={['Which antibiotic', 'covers this bug?']} /></div>
             <p className="mt-4 max-w-xl text-[1.0625rem] leading-relaxed text-bench-muted sm:mt-5 sm:text-xl">
               {drugs.length} antibiotics against {orgs.length} organisms, {coverage.length.toLocaleString('en-IN')} coverage ratings, with India’s resistance built in.<span className="hidden sm:inline"> Then lessons and cases that turn it into prescribing.</span>
             </p>

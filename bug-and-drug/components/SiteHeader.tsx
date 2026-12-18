@@ -1,7 +1,9 @@
 'use client';
 import Link from 'next/link';
-import { BookOpen, FlaskConical, Grid3x3, Home, IdCard, Stethoscope } from 'lucide-react';
-import CardNav, { type CardNavItem } from './reactbits/CardNav';
+import { usePathname } from 'next/navigation';
+import { BookOpen, CircleHelp, FlaskConical, Grid3x3, Home, IdCard, Stethoscope, UserRound } from 'lucide-react';
+import { InstallButton } from './help/InstallButton';
+import { cx } from './ui';
 
 export const NAV = [
   { href: '/', label: 'Home', icon: Home },
@@ -12,7 +14,7 @@ export const NAV = [
   { href: '/about', label: 'Founder', icon: IdCard },
 ] as const;
 
-const isActive = (path: string, href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`));
+export const isActive = (path: string, href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`));
 
 export function Wordmark() {
   return (
@@ -50,75 +52,49 @@ export function OfferBanner({ text, short }: { text: string; short: string }) {
 /* The header is 99.5% opaque on purpose: a fully opaque bar makes Chrome skip the pixels it
    thinks are hidden behind it, and the live plate canvas then draws with a gap. */
 
-/** Menu cards: one per part of the app, each with its most-used pages. */
-const CARDS: CardNavItem[] = [
-  {
-    label: 'Learn',
-    description: '84 short lessons in 11 modules, each ending in a quiz',
-    bgColor: '#1c1e21',
-    textColor: '#ece8de',
-    links: [
-      { label: 'All modules', href: '/learn' },
-      { label: 'Learning paths', href: '/learn/paths' },
-      { label: 'How to use Bug & Drug', href: '/guide' },
-    ],
-  },
-  {
-    label: 'Practice',
-    description: 'Treat patients and test yourself',
-    bgColor: '#e2a23a',
-    textColor: '#16181b',
-    links: [
-      { label: 'Case Simulator', href: '/practice/case-simulator' },
-      { label: 'Quiz Bank', href: '/practice/quiz-bank' },
-      { label: 'Daily Bug Challenge', href: '/practice/daily-challenge' },
-      { label: 'All practice tools', href: '/practice' },
-    ],
-  },
-  {
-    label: 'Reference',
-    description: 'Every antibiotic against every organism',
-    bgColor: '#f3f1ec',
-    textColor: '#16181b',
-    links: [
-      { label: 'Spectrum Matrix', href: '/reference' },
-      { label: 'Drug guide', href: '/reference/drugs' },
-      { label: 'Organisms', href: '/reference/organisms' },
-    ],
-  },
-  {
-    label: 'Ward',
-    description: 'At the bedside: plan and dose in seconds',
-    bgColor: '#b0202e',
-    textColor: '#fbfaf7',
-    links: [
-      { label: 'Ward mode', href: '/ward' },
-      { label: 'About the founder', href: '/about' },
-      { label: 'Join the waitlist', href: '/waitlist' },
-    ],
-  },
-];
-
 export function SiteHeader({ showPricing = false }: { showPricing?: boolean }) {
-  const cta = showPricing ? { label: 'Get full access', href: '/pricing' } : { label: 'Join the waitlist', href: '/waitlist' };
+  const path = usePathname();
+  const cta = showPricing ? { label: 'Get full access', short: 'Unlock', href: '/pricing' } : { label: 'Join the waitlist', short: 'Waitlist', href: '/waitlist' };
+  const icon = (href: string) => cx('inline-flex size-11 items-center justify-center rounded-[8px] transition-colors hover:text-bench-ink', isActive(path, href) ? 'text-agar' : 'text-bench-muted');
   return (
-    <header data-tour="tabs" className="sticky top-0 z-40 h-[var(--header-h)] bg-bench/[0.995] px-2 pt-1.5 text-bench-ink sm:px-4">
-      <CardNav
-        logo={<WordmarkInner />}
-        logoAlt="MedWise Bug & Drug, home"
-        logoHref="/"
-        items={CARDS}
-        cta={cta}
-        theme="dark"
-        surface="solid"
-        cardEffect="rise"
-        cardHeight={210}
-        maxWidth={1152}
-        accentColor="#e2a23a"
-        linkComponent={Link}
-        intro={false}
-        style={{ '--cn-solid': '#1c1e21', '--cn-bar': '60px', '--cn-cta': 'linear-gradient(180deg, #f0b452 0%, #e2a23a 100%)', '--cn-cta-ink': '#16181b' } as React.CSSProperties}
-      />
+    <header className="sticky top-0 z-40 h-[var(--header-h)] border-b border-bench-rule bg-bench/[0.995] text-bench-ink">
+      <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-8">
+        <Wordmark />
+        {/* Every tab in plain sight on laptops; on phones the same tabs sit in the dock at the bottom. */}
+        <nav aria-label="Main" data-tour="tabs" className="hidden items-center gap-0.5 lg:flex">
+          {NAV.map((n) => {
+            const on = isActive(path, n.href);
+            return (
+              <Link
+                key={n.href}
+                href={n.href}
+                aria-current={on ? 'page' : undefined}
+                className={cx(
+                  'relative rounded-[8px] px-3 py-2 text-[0.9375rem] font-medium transition-colors duration-200',
+                  on ? 'text-bench-ink after:absolute after:inset-x-3 after:-bottom-[13px] after:h-[2px] after:bg-agar' : 'text-bench-muted hover:bg-white/5 hover:text-bench-ink',
+                )}
+              >
+                {n.label}
+              </Link>
+            );
+          })}
+        </nav>
+        <div className="flex items-center gap-0.5">
+          <span data-tour="install" className="hidden sm:inline-flex"><InstallButton /></span>
+          <Link href="/guide" aria-label="How to use Bug & Drug" title="How to use" className={cx(icon('/guide'), 'max-sm:hidden')}>
+            <CircleHelp className="size-5" strokeWidth={1.6} />
+          </Link>
+          <Link href="/account" aria-label="Your account" title="Your account" className={icon('/account')}>
+            <UserRound className="size-5" strokeWidth={1.6} />
+          </Link>
+          <Link
+            href={cta.href}
+            className="ml-1.5 inline-flex min-h-10 items-center rounded-[10px] bg-gradient-to-b from-[#f0b452] to-agar px-3.5 text-[0.875rem] font-semibold text-ink shadow-[0_6px_18px_-8px_rgb(226_162_58/0.7)] transition-transform active:scale-[0.97] sm:px-4"
+          >
+            <span className="sm:hidden">{cta.short}</span><span className="hidden sm:inline">{cta.label}</span>
+          </Link>
+        </div>
+      </div>
     </header>
   );
 }

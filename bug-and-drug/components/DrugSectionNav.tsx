@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from 'react';
 type Item = { id: string; label: string };
 type LenisLike = { scrollTo: (target: Element, opts?: { offset?: number }) => void };
 
-const OFFSET = 143; // fallback: header (72 px) + this bar (about 55 px) + breathing room
+const OFFSET = 131; // fallback: header (60 px) + this bar (about 55 px) + breathing room
 
 export function DrugSectionNav({ name, items }: { name: string; items: Item[] }) {
   const [active, setActive] = useState(items[0]?.id);
@@ -34,7 +34,7 @@ export function DrugSectionNav({ name, items }: { name: string; items: Item[] })
       }
       if (title) setShowName(title.getBoundingClientRect().bottom < 60);
       // Headings should land just under the bar, whatever its height (it grows on phones when the name shows).
-      if (navRef.current) document.documentElement.style.setProperty('--drug-bar', `${Math.round(navRef.current.getBoundingClientRect().height + (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 72) + 12)}px`);
+      if (navRef.current) document.documentElement.style.setProperty('--drug-bar', `${Math.round(navRef.current.getBoundingClientRect().height + (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 60) + 12)}px`);
       const max = document.documentElement.scrollHeight - window.innerHeight;
       if (progress.current) progress.current.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
     };

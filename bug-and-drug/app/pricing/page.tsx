@@ -4,12 +4,12 @@ import { Check, CreditCard, KeyRound, Minus, Repeat, ShieldCheck } from 'lucide-
 import PixelCard from '@/components/reactbits/PixelCard';
 import { Gradient } from '@/components/Gradient';
 import { PayButton } from '@/components/account/PayButton';
+import { AccessCode } from '@/components/account/AccessCode';
 import { ButtonLink, Container } from '@/components/ui';
 import { loadCases, loadModules, loadSettings } from '@/lib/content';
 import { currentPrice } from '@/lib/server/payments';
 import { getViewer } from '@/lib/server/viewer';
 
-// While the site is in demo mode (showPricing false) this page works by direct link only and is kept out of search.
 export const metadata: Metadata = { title: 'Founding Member offer', description: 'Unlock every lesson, case, quiz and flashcard in MedWise Bug & Drug.', ...(loadSettings().showPricing ? {} : { robots: { index: false, follow: false } }) };
 
 const fmt = (iso?: string) => (iso ? new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) : '');
@@ -81,6 +81,8 @@ export default async function PricingPage() {
             </div>
           </PixelCard>
         </div>
+
+        {!v?.pro && <div className="mt-6"><AccessCode signedIn={!!v} /></div>}
 
         <ul className="mt-8 grid gap-3 text-[1rem] text-bench-muted sm:grid-cols-2 lg:grid-cols-4">
           <li className="flex gap-2"><ShieldCheck className="size-5 shrink-0 text-agar" aria-hidden />Full refund within 7 days if it is not for you</li>

@@ -195,3 +195,12 @@ Read this first in any new session. It records what is done, what is next, and e
     - **GradientText** (`components/Gradient.tsx`) on four phrases: "Indian wards", "not a cheat sheet", "hard way." (waitlist) and "all of Bug & Drug" (pricing).
     - **Carousel = choosing** (`components/OptionCarousel.tsx`): learning paths (Learn page and /learn/paths) and the six patients in Case Simulator. Swipe or arrows; tapping a side card brings it forward, tapping the front card opens it.
     - **PixelCard = pricing** (`/pricing`, now a dark page): Free and Full plan cards; gold pixels sweep round the Full plan on hover, behind a solid panel so the price stays readable. Adds the struck-out regular price, "about ₹1.37 a day", and four reassurances (7-day refund, never auto-renews, UPI/cards, one MedWise account). While `showPricing` is false the page works by direct link only and is hidden from search.
+
+90. **Pricing on, access codes, visible tabs, dock as tab bar, new home effects (18 Dec 2026).**
+    - `showPricing` is now true: offer bar, "Get full access" (phones: "Unlock") button and the Pricing page are live.
+    - **Access codes:** a box on the Pricing page (and a link on the Account page). A signed-in user types a code; the server checks it against the hosting setting `BD_ACCESS_CODES` and unlocks the full plan for a year (plan "code"). Each person can use a code once; a code can have a use limit; 8 tries an hour per account. The database stores only a fingerprint of each code. Code: `lib/server/codes.ts`, `app/api/redeem/route.ts`, `components/account/AccessCode.tsx`, test `tests/codes.test.ts`.
+    - **Header:** the hidden card menu (CardNav) is gone. Laptops show every tab in the top bar again; phones show the logo, account and Unlock.
+    - **Dock = tab bar:** Home, Learn, Practice, Matrix (Reference), Ward, Founder and Search. Phones show the name under each icon; press and hold Learn, Practice or Reference for their sub-pages.
+    - **Home:** ParticleText title "Which antibiotic covers this bug?" (tap or sweep to scatter), RotatingText "Made for …" line, SwarmCursor specks behind the hero that follow the pointer or finger, SignalOrb in the search box (rests, listens on focus, thinks while typing, answers when results show).
+    - **Founder card:** new photo on the lanyard card front and the small founder photo.
+    - TechText and CardNav files removed (no longer used).

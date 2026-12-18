@@ -2,7 +2,8 @@
 /* The homepage search: any antibiotic (generic, other name or Indian brand) or organism, straight to its page. */
 import Link from 'next/link';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { Pill, Search, Microscope, X } from 'lucide-react';
+import { Pill, Microscope, X } from 'lucide-react';
+import SignalOrb from './reactbits/SignalOrb';
 
 export type SearchItem = {
   kind: 'drug' | 'org';
@@ -53,6 +54,12 @@ export function HomeSearch({ items }: { items: SearchItem[] }) {
   const listRef = useRef<HTMLUListElement>(null);
   const hits = useMemo(() => rank(items, q), [items, q]);
   const show = open && q.trim().length > 0;
+  // The orb at the start of the box: resting, listening when the box has focus, thinking while
+  // you type, answering once results are showing.
+  const [typing, setTyping] = useState(false);
+  const [focused, setFocused] = useState(false);
+  useEffect(() => { if (!typing) return; const t = setTimeout(() => setTyping(false), 450); return () => clearTimeout(t); }, [typing, q]);
+  const orb = typing ? 'thinking' : show && hits.length ? 'speaking' : focused ? 'listening' : 'idle';
 
   // The dock's Search button opens /#find: put the cursor straight in the box.
   useEffect(() => {
@@ -77,7 +84,9 @@ export function HomeSearch({ items }: { items: SearchItem[] }) {
     <div id="find" className="relative max-w-xl scroll-mt-28" onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setOpen(false); }}>
       <label htmlFor={`${listId}-input`} className="sr-only">Search any antibiotic, brand or organism</label>
       <div className="relative">
-        <Search aria-hidden className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-bench-muted" />
+        <span aria-hidden className="pointer-events-none absolute left-2 top-1/2 grid size-10 -translate-y-1/2 place-items-center">
+          <SignalOrb state={orb} size={40} color="#b0202e" highlight="#f6d28b" intensity={0.9} speed={0.9} followPointer={false} />
+        </span>
         <input
           id={`${listId}-input`}
           type="search"
@@ -90,15 +99,16 @@ export function HomeSearch({ items }: { items: SearchItem[] }) {
           spellCheck={false}
           value={q}
           placeholder="Search a drug, brand or bug: ceftriaxone, Monocef, E. coli"
-          onChange={(e) => { setQ(e.target.value); setActive(0); setOpen(true); }}
-          onFocus={() => setOpen(true)}
+          onChange={(e) => { setQ(e.target.value); setActive(0); setOpen(true); setTyping(true); }}
+          onFocus={() => { setOpen(true); setFocused(true); }}
+          onBlur={() => setFocused(false)}
           onKeyDown={(e) => {
             if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(true); setActive((a) => Math.min(a + 1, hits.length - 1)); }
             else if (e.key === 'ArrowUp') { e.preventDefault(); setActive((a) => Math.max(a - 1, 0)); }
             else if (e.key === 'Enter' && hits.length) { e.preventDefault(); go(active); }
             else if (e.key === 'Escape') { setOpen(false); }
           }}
-          className="h-14 w-full rounded-[10px] border border-bench-rule bg-bench-raised pl-12 pr-12 text-[1.0625rem] text-bench-ink shadow-[0_10px_30px_-18px_rgb(0_0_0/0.9)] outline-none transition-colors placeholder:text-bench-muted focus:border-gold [&::-webkit-search-cancel-button]:hidden"
+          className="h-14 w-full rounded-[10px] border border-bench-rule bg-bench-raised pl-[3.4rem] pr-12 text-[1.0625rem] text-bench-ink shadow-[0_10px_30px_-18px_rgb(0_0_0/0.9)] outline-none transition-colors placeholder:text-bench-muted focus:border-gold [&::-webkit-search-cancel-button]:hidden"
         />
         {q && (
           <button type="button" aria-label="Clear search" onClick={() => { setQ(''); setOpen(false); }} className="absolute right-2 top-1/2 grid size-10 -translate-y-1/2 place-items-center text-bench-muted hover:text-bench-ink">
