@@ -638,7 +638,7 @@ const ParticleText = ({
       if (!offCtx) return;
 
       const content = String(s.text || ' ');
-      const maxTextWidth = nextWidth * (s.align === 'left' ? 0.88 : 0.92);
+      const maxTextWidth = nextWidth * (s.align === 'left' ? 0.95 : 0.92);
       offCtx.font = font;
       let metrics = offCtx.measureText(content);
       const measuredWidth = Math.max(1, metrics.width);

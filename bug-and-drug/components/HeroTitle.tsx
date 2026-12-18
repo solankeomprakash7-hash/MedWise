@@ -12,13 +12,13 @@ export function HeroTitle({ lines, text }: { lines: string[]; text: string }) {
         {/* A soft dark halo so the moving bacilli behind never cut through the words. */}
         <div className="pointer-events-none absolute -inset-x-6 -inset-y-4 rounded-[2.5rem] bg-bench/85 blur-2xl" />
         {lines.map((l, i) => (
-          <div key={l} className="relative h-[4.1rem] sm:h-[5.8rem] lg:h-[6.4rem]">
+          <div key={l} className="relative h-[4.5rem] sm:h-[6.6rem] lg:h-[6.9rem]">
             <ParticleText
               text={l}
               align="left"
               fontFamily="'Archivo Variable', Archivo, sans-serif"
               fontWeight={800}
-              fontSize={104}
+              fontSize={128}
               color={i === 1 ? '#a796ff' : '#ece8de'}
               highlightColor={i === 1 ? '#d9d0ff' : '#a796ff'}
               particleSize={2}
