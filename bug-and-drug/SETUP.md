@@ -14,7 +14,7 @@ Your main site stays exactly as it is: nothing is merged into it.
 2. Click **Add new project** (or **Add new site**) → **Import an existing project** → **GitHub**.
 3. Choose the **MedWise** repository.
 4. On the settings screen:
-   - **Branch to deploy:** `claude/blissful-fermi-eh5haq`, the branch with the Bug & Drug work. Your main site keeps deploying from `main`, so it doesn't change.
+   - **Branch to deploy:** `main` (Bug & Drug was merged into main on 18 Dec 2026).
    - **Base directory:** `bug-and-drug` (this matters).
    - Leave **Build command** and **Publish directory** as Netlify fills them in. They come from `bug-and-drug/netlify.toml`.
 5. Click **Deploy**.
@@ -67,7 +67,7 @@ Netlify → your Bug & Drug site → **Site configuration** → **Environment va
 |---|---|---|
 | `ADMIN_EMAILS` | your own Google email | Only this email can open `/admin`, and it sees every lesson unlocked |
 | `BD_ACCESS_CODES` | e.g. `WARDROUND:100, GUIDE2026:5` | Access codes for the box on the Pricing page. Each is `CODE` or `CODE:limit` (how many people may use it). A code unlocks the full plan for a year. Leave empty for no codes; change it any time and redeploy |
-| `NEXT_PUBLIC_SITE_URL` | `https://medwise-bug-and-drug.netlify.app` (at launch: your main address, see step 8) | Link previews on WhatsApp and Instagram |
+| `NEXT_PUBLIC_SITE_URL` | `https://medwisee.in` | Link previews on WhatsApp and Instagram |
 | `LEGAL_NAME` | Dr Omprakash Solanke (or your registered business name, as on Razorpay) | Policy pages, which Razorpay checks |
 | `SUPPORT_EMAIL` | your support email | Contact and policy pages |
 | `SUPPORT_PHONE` | your support phone | Contact page (Razorpay asks for it) |
