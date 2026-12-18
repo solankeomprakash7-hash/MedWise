@@ -1,0 +1,996 @@
+{
+  "source": "amrsn-2025",
+  "entries": [
+    {
+      "orgs": [
+        "escherichia-coli"
+      ],
+      "table": "2.2",
+      "sample": "All samples except faeces and urine",
+      "axis": "setting",
+      "n": [
+        13876,
+        3060,
+        8931,
+        1885
+      ],
+      "rows": [
+        {
+          "drug": "piperacillin-tazobactam",
+          "name": "Piperacillin-tazobactam",
+          "s": [
+            42.6,
+            51.2,
+            41,
+            36.5
+          ]
+        },
+        {
+          "drug": "cefotaxime",
+          "name": "Cefotaxime",
+          "s": [
+            18.4,
+            24.5,
+            17.7,
+            10.5
+          ]
+        },
+        {
+          "drug": "ceftazidime",
+          "name": "Ceftazidime",
+          "s": [
+            24.7,
+            33.5,
+            23,
+            17.8
+          ]
+        },
+        {
+          "drug": "ertapenem",
+          "name": "Ertapenem",
+          "s": [
+            60.5,
+            67.1,
+            59.7,
+            53.8
+          ]
+        },
+        {
+          "drug": "imipenem-cilastatin",
+          "name": "Imipenem",
+          "s": [
+            63.1,
+            69.1,
+            63,
+            54.8
+          ]
+        },
+        {
+          "drug": "meropenem",
+          "name": "Meropenem",
+          "s": [
+            65.3,
+            71.6,
+            64.7,
+            58.2
+          ]
+        },
+        {
+          "drug": "colistin",
+          "name": "Colistin",
+          "s": [
+            99.8,
+            99.7,
+            99.9,
+            99.8
+          ]
+        },
+        {
+          "drug": "amikacin",
+          "name": "Amikacin",
+          "s": [
+            73,
+            75,
+            73.7,
+            66.4
+          ]
+        },
+        {
+          "drug": "ciprofloxacin",
+          "name": "Ciprofloxacin",
+          "s": [
+            9,
+            11.5,
+            8.7,
+            6.6
+          ]
+        },
+        {
+          "drug": "levofloxacin",
+          "name": "Levofloxacin",
+          "s": [
+            18.2,
+            22.8,
+            17.1,
+            14.8
+          ]
+        },
+        {
+          "drug": "minocycline",
+          "name": "Minocycline",
+          "s": [
+            67.5,
+            70.1,
+            67.7,
+            62.2
+          ]
+        },
+        {
+          "drug": "cefoperazone-sulbactam",
+          "name": "Cefoperazone-sulbactam",
+          "s": [
+            53.3,
+            61.6,
+            51.8,
+            46.3
+          ]
+        },
+        {
+          "drug": "ceftazidime-avibactam",
+          "name": "Ceftazidime-avibactam",
+          "s": [
+            51.5,
+            58.3,
+            51.6,
+            39.8
+          ]
+        },
+        {
+          "drug": "tigecycline",
+          "name": "Tigecycline",
+          "s": [
+            93,
+            91.6,
+            93.5,
+            92.3
+          ]
+        }
+      ],
+      "notes": [
+        "Colistin: the report gives the intermediate %, as colistin has no susceptible category.",
+        "Ceftazidime-avibactam was tested only on carbapenem-resistant isolates."
+      ]
+    },
+    {
+      "orgs": [
+        "klebsiella-pneumoniae"
+      ],
+      "table": "2.3",
+      "sample": "All samples except faeces and urine",
+      "axis": "setting",
+      "n": [
+        14161,
+        2733,
+        8003,
+        3425
+      ],
+      "rows": [
+        {
+          "drug": "piperacillin-tazobactam",
+          "name": "Piperacillin-tazobactam",
+          "s": [
+            29.2,
+            43.4,
+            28.8,
+            18.7
+          ]
+        },
+        {
+          "drug": "cefotaxime",
+          "name": "Cefotaxime",
+          "s": [
+            23.8,
+            36.5,
+            22.8,
+            14.9
+          ]
+        },
+        {
+          "drug": "ceftazidime",
+          "name": "Ceftazidime",
+          "s": [
+            27.3,
+            46.3,
+            25.7,
+            13.5
+          ]
+        },
+        {
+          "drug": "ertapenem",
+          "name": "Ertapenem",
+          "s": [
+            39.3,
+            56.4,
+            39.1,
+            26.1
+          ]
+        },
+        {
+          "drug": "imipenem-cilastatin",
+          "name": "Imipenem",
+          "s": [
+            36.5,
+            52.9,
+            36.2,
+            24.9
+          ]
+        },
+        {
+          "drug": "meropenem",
+          "name": "Meropenem",
+          "s": [
+            40.4,
+            60,
+            39.6,
+            26.3
+          ]
+        },
+        {
+          "drug": "colistin",
+          "name": "Colistin",
+          "s": [
+            98.6,
+            99.4,
+            98.9,
+            97.2
+          ]
+        },
+        {
+          "drug": "amikacin",
+          "name": "Amikacin",
+          "s": [
+            44.5,
+            59.7,
+            44.7,
+            32.1
+          ]
+        },
+        {
+          "drug": "ciprofloxacin",
+          "name": "Ciprofloxacin",
+          "s": [
+            19.7,
+            32,
+            18.7,
+            12
+          ]
+        },
+        {
+          "drug": "levofloxacin",
+          "name": "Levofloxacin",
+          "s": [
+            28.8,
+            44.3,
+            27.6,
+            17.3
+          ]
+        },
+        {
+          "drug": "minocycline",
+          "name": "Minocycline",
+          "s": [
+            50.1,
+            58.4,
+            51.6,
+            40.3
+          ]
+        },
+        {
+          "drug": "cefoperazone-sulbactam",
+          "name": "Cefoperazone-sulbactam",
+          "s": [
+            38.1,
+            55.4,
+            37.2,
+            25.7
+          ]
+        },
+        {
+          "drug": "ceftazidime-avibactam",
+          "name": "Ceftazidime-avibactam",
+          "s": [
+            37.7,
+            49,
+            36.6,
+            32.8
+          ]
+        },
+        {
+          "drug": "tigecycline",
+          "name": "Tigecycline",
+          "s": [
+            79.3,
+            78.9,
+            80.8,
+            75.7
+          ]
+        }
+      ],
+      "notes": [
+        "Colistin: the report gives the intermediate %, as colistin has no susceptible category.",
+        "Ceftazidime-avibactam was tested only on carbapenem-resistant isolates."
+      ]
+    },
+    {
+      "orgs": [
+        "mssa"
+      ],
+      "table": "6.2",
+      "sample": "All samples except urine and faeces (MSSA)",
+      "axis": "setting",
+      "n": null,
+      "rows": [
+        {
+          "drug": "vancomycin",
+          "name": "Vancomycin",
+          "s": [
+            100,
+            100,
+            100,
+            100
+          ]
+        },
+        {
+          "drug": "teicoplanin",
+          "name": "Teicoplanin",
+          "s": [
+            100,
+            100,
+            100,
+            100
+          ]
+        },
+        {
+          "drug": "linezolid",
+          "name": "Linezolid",
+          "s": [
+            96.1,
+            96.7,
+            95.6,
+            96.9
+          ]
+        },
+        {
+          "drug": "tetracycline",
+          "name": "Tetracycline",
+          "s": [
+            94.8,
+            94.9,
+            94.3,
+            97.1
+          ]
+        },
+        {
+          "drug": "co-trimoxazole",
+          "name": "Co-trimoxazole",
+          "s": [
+            86.8,
+            86.8,
+            86.9,
+            85.3
+          ]
+        },
+        {
+          "drug": "clindamycin",
+          "name": "Clindamycin",
+          "s": [
+            83.8,
+            84.1,
+            83.8,
+            82.3
+          ]
+        },
+        {
+          "drug": "erythromycin",
+          "name": "Erythromycin",
+          "s": [
+            47.6,
+            47.7,
+            47,
+            51.1
+          ]
+        },
+        {
+          "drug": "ciprofloxacin",
+          "name": "Ciprofloxacin",
+          "s": [
+            31.7,
+            30.4,
+            32.3,
+            34.5
+          ]
+        },
+        {
+          "drug": "tigecycline",
+          "name": "Tigecycline",
+          "s": [
+            100,
+            100,
+            100,
+            100
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "orgs": [
+        "mrsa"
+      ],
+      "table": "6.2",
+      "sample": "All samples except urine and faeces (MRSA)",
+      "axis": "setting",
+      "n": null,
+      "rows": [
+        {
+          "drug": "vancomycin",
+          "name": "Vancomycin",
+          "s": [
+            100,
+            100,
+            100,
+            100
+          ]
+        },
+        {
+          "drug": "teicoplanin",
+          "name": "Teicoplanin",
+          "s": [
+            100,
+            100,
+            100,
+            100
+          ]
+        },
+        {
+          "drug": "linezolid",
+          "name": "Linezolid",
+          "s": [
+            93.7,
+            93.4,
+            94.2,
+            92
+          ]
+        },
+        {
+          "drug": "tetracycline",
+          "name": "Tetracycline",
+          "s": [
+            88.5,
+            88.8,
+            88.4,
+            87.4
+          ]
+        },
+        {
+          "drug": "co-trimoxazole",
+          "name": "Co-trimoxazole",
+          "s": [
+            75.4,
+            76.8,
+            75.5,
+            69
+          ]
+        },
+        {
+          "drug": "clindamycin",
+          "name": "Clindamycin",
+          "s": [
+            74,
+            77,
+            72.5,
+            68.8
+          ]
+        },
+        {
+          "drug": "erythromycin",
+          "name": "Erythromycin",
+          "s": [
+            26.1,
+            26.3,
+            26.8,
+            21
+          ]
+        },
+        {
+          "drug": "ciprofloxacin",
+          "name": "Ciprofloxacin",
+          "s": [
+            13.3,
+            13,
+            13.7,
+            12.5
+          ]
+        },
+        {
+          "drug": "tigecycline",
+          "name": "Tigecycline",
+          "s": [
+            100,
+            100,
+            100,
+            100
+          ]
+        }
+      ],
+      "notes": []
+    },
+    {
+      "orgs": [
+        "enterococcus-faecalis"
+      ],
+      "table": "6.14",
+      "sample": "All samples",
+      "axis": "setting",
+      "n": [
+        3217,
+        1060,
+        1809,
+        348
+      ],
+      "rows": [
+        {
+          "drug": "ampicillin",
+          "name": "Ampicillin",
+          "s": [
+            67.7,
+            71.2,
+            66.3,
+            63.1
+          ]
+        },
+        {
+          "drug": "vancomycin",
+          "name": "Vancomycin",
+          "s": [
+            92.9,
+            93.3,
+            93.1,
+            90.3
+          ]
+        },
+        {
+          "drug": "teicoplanin",
+          "name": "Teicoplanin",
+          "s": [
+            92.7,
+            92.7,
+            93.2,
+            89.7
+          ]
+        },
+        {
+          "drug": "gentamicin",
+          "name": "Gentamicin (high-level)",
+          "s": [
+            55.3,
+            60.4,
+            54.2,
+            47.2
+          ]
+        },
+        {
+          "drug": "ciprofloxacin",
+          "name": "Ciprofloxacin",
+          "s": [
+            18.5,
+            20.3,
+            16.5,
+            22.9
+          ]
+        },
+        {
+          "drug": "nitrofurantoin",
+          "name": "Nitrofurantoin",
+          "s": [
+            79.9,
+            83.3,
+            78.2,
+            70.1
+          ]
+        },
+        {
+          "drug": "linezolid",
+          "name": "Linezolid",
+          "s": [
+            97.2,
+            97.4,
+            97.2,
+            96.2
+          ]
+        }
+      ],
+      "notes": [
+        "High-level gentamicin decides whether gentamicin can be added for synergy."
+      ]
+    },
+    {
+      "orgs": [
+        "enterococcus-faecium"
+      ],
+      "table": "6.14",
+      "sample": "All samples",
+      "axis": "setting",
+      "n": [
+        3128,
+        510,
+        1929,
+        689
+      ],
+      "rows": [
+        {
+          "drug": "ampicillin",
+          "name": "Ampicillin",
+          "s": [
+            20.8,
+            29.8,
+            20.2,
+            14.8
+          ]
+        },
+        {
+          "drug": "vancomycin",
+          "name": "Vancomycin",
+          "s": [
+            71.1,
+            77.9,
+            74.1,
+            57.1
+          ]
+        },
+        {
+          "drug": "teicoplanin",
+          "name": "Teicoplanin",
+          "s": [
+            71.3,
+            77,
+            74.9,
+            56.7
+          ]
+        },
+        {
+          "drug": "gentamicin",
+          "name": "Gentamicin (high-level)",
+          "s": [
+            38,
+            47.4,
+            38,
+            31.5
+          ]
+        },
+        {
+          "drug": "ciprofloxacin",
+          "name": "Ciprofloxacin",
+          "s": [
+            6.9,
+            9.9,
+            6.2,
+            4.7
+          ]
+        },
+        {
+          "drug": "nitrofurantoin",
+          "name": "Nitrofurantoin",
+          "s": [
+            30.3,
+            44.7,
+            26.8,
+            21.6
+          ]
+        },
+        {
+          "drug": "linezolid",
+          "name": "Linezolid",
+          "s": [
+            91.8,
+            94.7,
+            93.4,
+            84.8
+          ]
+        }
+      ],
+      "notes": [
+        "High-level gentamicin decides whether gentamicin can be added for synergy."
+      ]
+    },
+    {
+      "orgs": [
+        "pseudomonas-aeruginosa"
+      ],
+      "table": "3.3",
+      "sample": "All samples, 2025",
+      "axis": "total",
+      "n": [
+        13835
+      ],
+      "rows": [
+        {
+          "drug": "piperacillin-tazobactam",
+          "name": "Piperacillin-tazobactam",
+          "s": [
+            68.2
+          ]
+        },
+        {
+          "drug": "cefepime",
+          "name": "Cefepime",
+          "s": [
+            67.9
+          ]
+        },
+        {
+          "drug": "ceftazidime",
+          "name": "Ceftazidime",
+          "s": [
+            67.1
+          ]
+        },
+        {
+          "drug": "imipenem-cilastatin",
+          "name": "Imipenem",
+          "s": [
+            64.1
+          ]
+        },
+        {
+          "drug": "meropenem",
+          "name": "Meropenem",
+          "s": [
+            67.9
+          ]
+        },
+        {
+          "drug": "colistin",
+          "name": "Colistin",
+          "s": [
+            97.5
+          ]
+        },
+        {
+          "drug": "amikacin",
+          "name": "Amikacin",
+          "s": [
+            72.7
+          ]
+        },
+        {
+          "drug": "gentamicin",
+          "name": "Gentamicin",
+          "s": [
+            70.6
+          ]
+        },
+        {
+          "drug": "tobramycin",
+          "name": "Tobramycin",
+          "s": [
+            72.1
+          ]
+        },
+        {
+          "drug": "ciprofloxacin",
+          "name": "Ciprofloxacin",
+          "s": [
+            56.6
+          ]
+        },
+        {
+          "drug": "levofloxacin",
+          "name": "Levofloxacin",
+          "s": [
+            56.8
+          ]
+        }
+      ],
+      "notes": [
+        "Colistin: the report gives the intermediate %, as colistin has no susceptible category."
+      ]
+    },
+    {
+      "orgs": [
+        "acinetobacter-baumannii"
+      ],
+      "table": "3.6",
+      "sample": "All samples except faeces, 2025",
+      "axis": "total",
+      "n": [
+        10714
+      ],
+      "rows": [
+        {
+          "drug": "piperacillin-tazobactam",
+          "name": "Piperacillin-tazobactam",
+          "s": [
+            13.6
+          ]
+        },
+        {
+          "drug": "cefepime",
+          "name": "Cefepime",
+          "s": [
+            11.8
+          ]
+        },
+        {
+          "drug": "ceftazidime",
+          "name": "Ceftazidime",
+          "s": [
+            11.7
+          ]
+        },
+        {
+          "drug": "imipenem-cilastatin",
+          "name": "Imipenem",
+          "s": [
+            11.3
+          ]
+        },
+        {
+          "drug": "meropenem",
+          "name": "Meropenem",
+          "s": [
+            12.8
+          ]
+        },
+        {
+          "drug": "colistin",
+          "name": "Colistin",
+          "s": [
+            98.5
+          ]
+        },
+        {
+          "drug": "amikacin",
+          "name": "Amikacin",
+          "s": [
+            15.7
+          ]
+        },
+        {
+          "drug": "minocycline",
+          "name": "Minocycline",
+          "s": [
+            57.4
+          ]
+        },
+        {
+          "drug": "levofloxacin",
+          "name": "Levofloxacin",
+          "s": [
+            15.0
+          ]
+        }
+      ],
+      "notes": [
+        "Colistin: the report gives the intermediate %, as colistin has no susceptible category."
+      ]
+    },
+    {
+      "orgs": [
+        "salmonella-typhi"
+      ],
+      "table": "4.2",
+      "sample": "Blood",
+      "axis": "region",
+      "n": [
+        1055,
+        704,
+        239,
+        85,
+        21,
+        6
+      ],
+      "rows": [
+        {
+          "drug": "ceftriaxone",
+          "name": "Ceftriaxone",
+          "s": [
+            96.6,
+            98.4,
+            96.7,
+            83.3,
+            null,
+            null
+          ]
+        },
+        {
+          "drug": "azithromycin",
+          "name": "Azithromycin",
+          "s": [
+            99.4,
+            99.7,
+            98.7,
+            100,
+            null,
+            null
+          ]
+        },
+        {
+          "drug": "cefixime",
+          "name": "Cefixime",
+          "s": [
+            95.3,
+            97.7,
+            89.6,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "drug": "ampicillin",
+          "name": "Ampicillin",
+          "s": [
+            93.6,
+            95.2,
+            94.1,
+            78,
+            null,
+            null
+          ]
+        },
+        {
+          "drug": "chloramphenicol",
+          "name": "Chloramphenicol",
+          "s": [
+            96.4,
+            97.7,
+            95.9,
+            87,
+            null,
+            null
+          ]
+        },
+        {
+          "drug": "co-trimoxazole",
+          "name": "Co-trimoxazole",
+          "s": [
+            97.1,
+            98,
+            97.1,
+            89.9,
+            null,
+            null
+          ]
+        },
+        {
+          "drug": "levofloxacin",
+          "name": "Levofloxacin",
+          "s": [
+            0,
+            0,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "drug": "ciprofloxacin",
+          "name": "Ciprofloxacin",
+          "s": [
+            2,
+            0.3,
+            6.2,
+            4.7,
+            null,
+            null
+          ]
+        }
+      ],
+      "notes": [
+        "A blank means fewer than 30 isolates, so the report gives no %."
+      ]
+    }
+  ]
+}

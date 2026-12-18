@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 import { SpectrumMatrix } from '@/components/SpectrumMatrix';
 import { ReferenceTabs } from '@/components/reference';
 import { Container } from '@/components/ui';
-import { loadPearls, loadSettings } from '@/lib/content';
+import { loadAmrsn, loadOrganisms, loadPearls, loadSettings, loadSources } from '@/lib/content';
+import { BugFinder } from '@/components/BugFinder';
+import { MatrixModes } from '@/components/MatrixModes';
 import { getCompactMatrix } from '@/lib/matrixData';
 
 export const metadata: Metadata = {
@@ -15,12 +17,13 @@ export default function ReferencePage() {
   const { showDraftRatings } = loadSettings();
   const reviewed = [...m.reviewed].filter((c) => c === '1').length;
   const cells = m.ratings.length;
+  const amr = loadAmrsn();
   return (
     <Container className="py-8 sm:py-12">
       <h1 className="mt-3 text-4xl sm:text-5xl">The Spectrum Matrix</h1>
       <p className="mt-3 max-w-2xl text-ink-soft">
-        {m.drugs.length} antibiotics across the top, {m.orgs.length} organisms down the side. Tap any cell for the rating, the
-        reason, the India note and its source. Tap a drug or an organism name to see everything it covers, or switch on Compare to see where two drugs overlap.
+        <strong>Start with the bug.</strong> Pick what you are treating and get the first-choice drug, what else works, and how
+        it does in Indian labs. Open the full grid ({m.drugs.length} drugs × {m.orgs.length} organisms) to browse or compare two drugs.
       </p>
       <div className="mt-5"><ReferenceTabs active="/reference" /></div>
       <p className="label mt-4 !text-[0.75rem] text-muted">
@@ -33,7 +36,10 @@ export default function ReferencePage() {
         </p>
       )}
       <div className="mt-6">
-        <SpectrumMatrix m={m} showDrafts={showDraftRatings} pearls={loadPearls().map(({ id, drugs, verdict, title, note }) => ({ id, drugs, verdict, title, note }))} />
+        <MatrixModes
+          finder={<BugFinder m={m} showDrafts={showDraftRatings} amr={amr.entries} choice={Object.fromEntries(loadOrganisms().map((o) => [o.id, o.drugs_of_choice]))} source={loadSources().find((x) => x.id === amr.source)?.short ?? 'ICMR AMRSN 2025'} />}
+          grid={<SpectrumMatrix m={m} showDrafts={showDraftRatings} pearls={loadPearls().map(({ id, drugs, verdict, title, note }) => ({ id, drugs, verdict, title, note }))} />}
+        />
       </div>
     </Container>
   );

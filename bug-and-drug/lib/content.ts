@@ -44,6 +44,14 @@ export const loadSurgicalProphylaxis = () => z.object({
   wounds: z.array(z.object({ class: z.string(), criteria: z.string(), risk: z.string() })),
   groups: z.array(z.object({ id: z.string(), name: z.string(), rows: z.array(ProphRow) })),
 }).parse(read('data/surgical-prophylaxis.json'));
+export const AmrsnEntrySchema = z.object({
+  orgs: z.array(z.string()), table: z.string(), sample: z.string(), axis: z.enum(['setting', 'region', 'total']),
+  n: z.array(z.number()).nullable(), notes: z.array(z.string()),
+  rows: z.array(z.object({ drug: z.string(), name: z.string(), s: z.array(z.number().nullable()) })),
+});
+export type AmrsnEntry = z.infer<typeof AmrsnEntrySchema>;
+/** ICMR AMRSN 2025 susceptibility %, by OPD/ward/ICU (or region for S. Typhi). */
+export const loadAmrsn = () => z.object({ source: z.string(), entries: z.array(AmrsnEntrySchema) }).parse(read('data/amrsn-2025.json'));
 export const loadCases = () => readDir('data/cases').map((f) => CaseSchema.parse(f.data));
 
 /** Every module, including the hidden 'later' ones, in catalogue order. */

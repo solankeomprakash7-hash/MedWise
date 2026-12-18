@@ -13,6 +13,7 @@ import CountUp from '@/components/reactbits/CountUp';
 import { ToolBento } from '@/components/ToolBento';
 import { CollegeSignup } from '@/components/CollegeSignup';
 import { HomeSearch, type SearchItem } from '@/components/HomeSearch';
+import { SetupPicker } from '@/components/setup/SetupPicker';
 import { InstallButton } from '@/components/help/InstallButton';
 import { withBase } from '@/lib/base';
 import { loadCases, loadCoverage, loadDrugClasses, loadDrugs, loadModules, loadOrganismGroups, loadOrganisms, loadSettings, loadTools, loadTb } from '@/lib/content';
@@ -129,14 +130,24 @@ export default function Landing() {
       <section aria-labelledby="start-here" className="reveal border-b border-rule bg-paper/60 py-12 sm:py-16">
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
-            <h2 id="start-here" className="text-[1.9rem] leading-[1.05] sm:text-[2.6rem]">New here? Start with one of these</h2>
+            <h2 id="start-here" className="text-[1.9rem] leading-[1.05] sm:text-[2.6rem]">New here? Start in 30 seconds</h2>
             <Link href="/guide" className="inline-flex min-h-11 items-center font-semibold text-marker underline underline-offset-4">How to use Bug &amp; Drug →</Link>
           </div>
-          <ol className="mt-7 grid gap-3 sm:grid-cols-3 sm:gap-4">
+          <div className="mt-7 grid gap-5 rounded-[12px] border-2 border-agar/50 bg-cream-raised p-5 sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] sm:p-6">
+            <div className="flex gap-4">
+              <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-agar font-mono text-[0.9375rem] font-semibold">1</span>
+              <span>
+                <span className="block text-[1.125rem] font-semibold leading-snug">Tell us where you treat</span>
+                <span className="mt-1 block text-ink-soft">Bug pages then sort Indian lab results (ICMR AMRSN 2025) for OPD, ward or ICU, and for your region where the report has it. Saved on this phone only.</span>
+              </span>
+            </div>
+            <SetupPicker />
+          </div>
+          <ol className="mt-3 grid gap-3 sm:mt-4 sm:grid-cols-3 sm:gap-4">
             {[
-              ['1', 'Look up a bug', 'Tap any square on the matrix for the rating, the reason and the source.', '/reference', 'Open the matrix'],
-              ['2', 'Take a free lesson', `Ten minutes, a ward scene and a quiz. ${settings.freeLessonsPerModule} lessons free in every module.`, '/learn/bedside-decision', 'Start Module 0'],
-              ['3', 'Answer today’s question', 'One question a day. Keep the streak going.', '/practice/daily-challenge', 'Play the challenge'],
+              ['2', 'Pick the bug you are treating', 'Get the first-choice drug, what else works, and how it fares in Indian labs.', '/reference', 'Find a drug for a bug'],
+              ['3', 'Take a free lesson', `Ten minutes, a ward scene and a quiz. ${settings.freeLessonsPerModule} lessons free in every module.`, '/learn/bedside-decision', 'Start Module 0'],
+              ['4', 'Answer today’s question', 'One question a day. Keep the streak going.', '/practice/daily-challenge', 'Play the challenge'],
             ].map(([n, t, d, href, cta]) => (
               <li key={n}>
                 <Link href={href} className="lift group flex h-full gap-4 rounded-[12px] border border-rule-strong bg-cream-raised p-5 transition-colors hover:border-ink">

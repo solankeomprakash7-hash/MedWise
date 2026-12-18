@@ -10,7 +10,8 @@ import { DrugMotion } from '@/components/DrugMotion';
 import { Gradient } from '@/components/Gradient';
 import { StarButton } from '@/components/StarButton';
 import { StainSlide } from '@/components/StainSlide';
-import { loadDrugs, loadOrganisms } from '@/lib/content';
+import { loadAmrsn, loadDrugs, loadOrganisms, loadSources } from '@/lib/content';
+import { AmrsnBars } from '@/components/setup/AmrsnBars';
 import { RATING_META } from '@/lib/ratings';
 import { getOrganismPage } from '@/lib/reference';
 
@@ -36,11 +37,15 @@ export default async function OrganismPage({ params }: Props) {
   const inChoice = new Set(choice.map((c) => c.id));
   const reliable = p.ranked.filter((x) => (x.shown === 'preferred' || x.shown === 'active') && !inChoice.has(x.id));
   const conditional = p.ranked.filter((x) => x.shown !== 'preferred' && x.shown !== 'active' && !inChoice.has(x.id));
+  const amr = loadAmrsn();
+  const lab = amr.entries.find((e) => e.orgs.includes(org.id));
+  const labSrc = loadSources().find((x) => x.id === amr.source)?.short ?? 'ICMR AMRSN 2025';
   const sp = tileSpans(([
     ['choice', 2, true],
     ['does', 1, true],
     ['lives', 1, true],
     ['india', 2, !!org.india_resistance],
+    ['lab', 4, !!lab],
     ['intrinsic', 2, true],
     ['reliable', 4, reliable.length > 0],
     ['conditional', 4, conditional.length > 0],
@@ -114,6 +119,11 @@ export default async function OrganismPage({ params }: Props) {
           {org.india_resistance && (
             <DSec n={num()} title="Resistance in India" id="india" tone="gold" span={sp['india']}>
               <p className="font-serif text-[1.0625rem] leading-[1.5]">{org.india_resistance}</p>
+            </DSec>
+          )}
+          {lab && (
+            <DSec n={num()} title="How it does in Indian labs" sub={lab.axis === 'region' ? 'ICMR AMRSN 2025, by region of India.' : 'ICMR AMRSN 2025, sorted for where you treat.'} id="lab" span={sp['lab']}>
+              <AmrsnBars e={lab} source={labSrc} />
             </DSec>
           )}
           <DSec n={num()} title="Intrinsic resistance" sub="Drugs it always resists, whatever the report says." id="intrinsic" tone="red" span={sp['intrinsic']}>

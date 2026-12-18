@@ -146,5 +146,11 @@
     "short": "IDSA febrile neutropenia 2011",
     "full": "Freifeld AG et al. Clinical practice guideline for the use of antimicrobial agents in neutropenic patients with cancer: 2010 update by the Infectious Diseases Society of America. Clin Infect Dis 2011;52(4):e56–e93.",
     "url": "https://doi.org/10.1093/cid/cir073"
+  },
+  {
+    "id": "amrsn-2025",
+    "short": "ICMR AMRSN 2025",
+    "full": "Antimicrobial Resistance Research and Surveillance Network, Annual Report 2025. Indian Council of Medical Research.",
+    "note": "Susceptibility % from Indian tertiary-care labs, by OPD, ward and ICU, and by region for S. Typhi."
   }
 ]

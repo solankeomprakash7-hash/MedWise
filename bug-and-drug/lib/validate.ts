@@ -64,6 +64,19 @@ export function validateContent(): { problems: string[]; summary: Record<string,
   const proph = attempt('data/surgical-prophylaxis.json', C.loadSurgicalProphylaxis);
   if (proph && !sourceIds.has(proph.source)) problems.push(`surgical-prophylaxis: unknown source "${proph.source}"`);
 
+  const amr = attempt('data/amrsn-2025.json', C.loadAmrsn);
+  if (amr) {
+    if (!sourceIds.has(amr.source)) problems.push(`amrsn: unknown source "${amr.source}"`);
+    const width = { setting: 4, region: 6, total: 1 };
+    for (const e of amr.entries) {
+      for (const o of e.orgs) if (!orgIds.has(o)) problems.push(`amrsn ${e.table}: unknown organism "${o}"`);
+      for (const r of e.rows) {
+        if (!drugIds.has(r.drug)) problems.push(`amrsn ${e.table}: unknown drug "${r.drug}"`);
+        if (r.s.length !== width[e.axis]) problems.push(`amrsn ${e.table} ${r.name}: needs ${width[e.axis]} values`);
+      }
+    }
+  }
+
   const src = (where: string, id: string) => { if (!sourceIds.has(id)) problems.push(`${where}: unknown source "${id}" (add it to data/sources.json)`); };
   const drug = (where: string, id: string) => { if (!drugIds.has(id)) problems.push(`${where}: unknown drug "${id}"`); };
   const org = (where: string, id: string) => { if (!orgIds.has(id)) problems.push(`${where}: unknown organism "${id}"`); };
