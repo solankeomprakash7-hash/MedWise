@@ -26,7 +26,7 @@ export function AboutLanyard() {
     <div className="h-[460px] w-full sm:h-[540px]" role="img" aria-label="Dr Omprakash Solanke in a white coat with a stethoscope, smiling, on a lanyard ID card">
       <Lanyard
         frontImage={withBase('/brand/founder-portrait.webp')}
-        backImage={withBase('/brand/app-512.png')}
+        backImage={withBase('/brand/founder-card-back.webp')}
         imageFit="cover"
         strapColor="#5b47d6"
         cardColor="#121315"
