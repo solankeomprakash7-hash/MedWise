@@ -24,31 +24,28 @@ export function MadeFor() {
   );
 }
 
-/** A field of fine dots behind the hero, drawn into a slowly turning ring that follows the pointer or finger. */
+/** A field of rod-shaped bacilli behind the hero, drawn into a slowly turning ring that follows the pointer or finger. */
 export function HeroField() {
   const [count, setCount] = useState(0);
   const [phone, setPhone] = useState(false);
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     setPhone(window.innerWidth < 640);
-    setCount(window.innerWidth < 640 ? 320 : 850);
+    setCount(window.innerWidth < 640 ? 500 : 1300);
   }, []);
   if (!count) return null;
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 opacity-50 [mask-image:linear-gradient(to_bottom,black_70%,transparent)]">
+    <div aria-hidden className="pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,black_70%,transparent)]">
       <Antigravity
         count={count}
         colors={['#a796ff', '#d9d0ff', '#ef6b74']}
         colorMode="conic"
-        particleShape="sphere"
-        particleSize={phone ? 0.2 : 0.26}
-        particleVariance={0.4}
-        pulseSpeed={1}
-        lerpSpeed={0.03}
+        particleShape="capsule"
+        particleSize={phone ? 0.55 : 0.7}
         magnetRadius={10}
         ringRadius={8}
-        waveSpeed={0.25}
-        waveAmplitude={0.5}
+        waveSpeed={0.4}
+        waveAmplitude={1}
         autoAnimate
         interactive
         clickBurst={false}

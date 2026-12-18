@@ -667,7 +667,8 @@ const ParticleText = ({
         }
       }
 
-      const maxParticles = Math.max(900, Math.min(5200, Math.floor((nextWidth * nextHeight) / 90)));
+      // MedWise patch: a much higher cap, so letters keep every sampled dot and read as solid words.
+      const maxParticles = Math.max(3000, Math.min(16000, Math.floor((nextWidth * nextHeight) / 12)));
       const stride = Math.max(1, Math.ceil(targets.length / maxParticles));
       const selected = targets.filter((_, index) => index % stride === 0);
       const intro = introPending && !reducedMotion;
