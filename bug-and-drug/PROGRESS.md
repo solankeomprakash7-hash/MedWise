@@ -215,3 +215,4 @@ Read this first in any new session. It records what is done, what is next, and e
     - "Install the app" in the phone menu opens the phone's own install prompt (or the how-to card on iPhone).
     - On narrower laptops (1024–1279px) the Install and Get full access buttons show short labels so the bar never spills off the screen.
     - Home hero background: the SwarmCursor is replaced by React Bits Antigravity, a field of violet and red specks drawn into a slow ring that follows the pointer or finger. Fewer, smaller specks on phones; off for "reduce motion".
+    - Same day, after feedback: the background dots are now tiny round points (about a third of the size), fewer (850 on laptops, 320 on phones), slower and fainter, so they read as fine dust rather than bugs. Crystal violet stays as the accent.
