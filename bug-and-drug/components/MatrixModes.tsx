@@ -1,7 +1,6 @@
 'use client';
 /* The Reference page opens on "Pick a bug"; the full grid is one tap away (and opens directly for deep links). */
 import { useEffect, useState, type ReactNode } from 'react';
-import { Lock } from 'lucide-react';
 import { cx } from '@/components/ui';
 
 export function MatrixModes({ finder, grid, locked }: { finder: ReactNode; grid: ReactNode; locked?: boolean }) {
@@ -17,7 +16,7 @@ export function MatrixModes({ finder, grid, locked }: { finder: ReactNode; grid:
     <div>
       <div role="tablist" className="inline-flex w-full gap-1 rounded-[12px] border border-rule-strong bg-cream-raised p-1 sm:w-auto">
         {tab('bug', 'Pick a bug')}
-        {tab('grid', <>Full grid{locked && <Lock className="size-4" aria-label="locked" />}</>)}
+        {tab('grid', <>{locked ? 'Grid preview' : 'Full grid'}</>)}
       </div>
       <div className="mt-6">{mode === 'bug' ? finder : grid}</div>
     </div>

@@ -10,7 +10,6 @@ import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { CloudSync } from '@/components/CloudSync';
 import { SmoothScroll } from '@/components/motion/SmoothScroll';
-import { Tour } from '@/components/help/Tour';
 import { loadSettings } from '@/lib/content';
 import { withBase } from '@/lib/base';
 
@@ -45,7 +44,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <SiteHeader showPricing={settings.showPricing} />
         <main id="main">{children}</main>
-        <Tour />
         <SiteFooter disclaimer={settings.footerDisclaimer} />
         <CloudSync />
         <SmoothScroll />

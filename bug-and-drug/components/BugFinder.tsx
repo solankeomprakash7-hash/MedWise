@@ -1,18 +1,16 @@
 'use client';
-/* "What are you treating?": pick one bug, get the drugs in the order you'd reach for them, plus Indian lab data. */
+/* "What are you treating?": pick one bug, get the drugs in the order you'd reach for them. */
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
 import { cellIndex, drugsForOrganism, type CompactMatrix } from '@/lib/compact';
-import type { AmrsnEntry } from '@/lib/content';
 import { RATING_META } from '@/lib/ratings';
 import { RatingSwatch } from '@/components/Legend';
-import { AmrsnBars } from '@/components/setup/AmrsnBars';
 import { cx } from '@/components/ui';
 
 const COMMON = ['escherichia-coli', 'klebsiella-pneumoniae', 'mssa', 'mrsa', 'pseudomonas-aeruginosa', 'acinetobacter-baumannii', 'enterococcus-faecalis', 'streptococcus-pneumoniae', 'salmonella-typhi', 'orientia-tsutsugamushi'];
 
-export function BugFinder({ m, showDrafts, amr, source, choice }: { m: CompactMatrix; showDrafts: boolean; amr: AmrsnEntry[]; source: string; choice: Record<string, string[]> }) {
+export function BugFinder({ m, showDrafts, choice }: { m: CompactMatrix; showDrafts: boolean; choice: Record<string, string[]> }) {
   const [q, setQ] = useState('');
   const [oi, setOi] = useState(-1);
   useEffect(() => {
@@ -38,7 +36,6 @@ export function BugFinder({ m, showDrafts, amr, source, choice }: { m: CompactMa
   const firstIds = new Set(first.map((x) => x.di));
   const also = list.filter((x) => (x.shown === 'preferred' || x.shown === 'active') && !firstIds.has(x.di));
   const cond = list.filter((x) => x.shown !== 'preferred' && x.shown !== 'active' && !firstIds.has(x.di));
-  const lab = o ? amr.find((e) => e.orgs.includes(o.id)) : undefined;
   const reason = (di: number) => m.reasons[m.reason[cellIndex(m, di, oi)]] ?? '';
 
   return (
@@ -70,10 +67,10 @@ export function BugFinder({ m, showDrafts, amr, source, choice }: { m: CompactMa
           <h2 className="mt-1 text-[1.8rem] italic leading-tight sm:text-[2.2rem]">{o.name}</h2>
           {o.india && <p className="mt-2 max-w-3xl border-l-2 border-gold pl-3 font-serif text-[1.0625rem] leading-snug text-ink-soft"><span className="label mr-1 !text-[0.75rem] text-gold-ink">India</span>{o.india}</p>}
 
-          <div className="mt-6 grid gap-6 lg:grid-cols-[1.2fr_1fr]">
+          <div className="mt-6 max-w-3xl">
             <div>
               <h3 className="label !text-[0.8125rem] text-agar-deep">1 · First choice</h3>
-              {first.length === 0 && <p className="mt-2 text-ink-soft">No single first choice: it depends on the site of infection and local resistance. Use the list below with the Indian lab data.</p>}
+              {first.length === 0 && <p className="mt-2 text-ink-soft">No single first choice: it depends on the site of infection and local resistance. Use the list below with your hospital antibiogram.</p>}
               <ul className="mt-2 grid gap-2">
                 {first.map((x) => (
                   <li key={x.di}>
@@ -95,10 +92,6 @@ export function BugFinder({ m, showDrafts, amr, source, choice }: { m: CompactMa
                 </details>
               </>}
               <Link href={`/reference/organisms/${o.id}`} className="label mt-6 inline-flex min-h-11 items-center bg-ink px-4 !text-[0.75rem] text-cream hover:bg-red">Full {o.short} page: stain, disease, doses →</Link>
-            </div>
-            <div>
-              <h3 className="label !text-[0.8125rem] text-gold-ink">How it does in Indian labs</h3>
-              {lab ? <div className="mt-2"><AmrsnBars e={lab} source={source} /></div> : <p className="mt-2 font-serif text-[1.0625rem] text-ink-soft">ICMR AMRSN 2025 has no drug-by-drug table for this bug. Use the matrix rating and your hospital antibiogram.</p>}
             </div>
           </div>
         </div>

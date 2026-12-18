@@ -82,3 +82,21 @@ export function visibleIndices(m: CompactMatrix, opts: { query: string; cls: str
   const orgs = m.orgs.map((o, i) => ({ o, i })).filter(({ o }) => (anyOrg ? orgMatch(o) : true)).map(({ i }) => i);
   return { drugs, orgs, noMatch: !!q && !anyDrug && !anyOrg };
 }
+
+/** A smaller matrix with only the given drugs and organisms (same order as given): the free taste of the full grid. */
+export function subsetMatrix(m: CompactMatrix, drugIds: string[], orgIds: string[]): CompactMatrix {
+  const dis = drugIds.map((id) => m.drugs.findIndex((d) => d.id === id)).filter((i) => i >= 0);
+  const ois = orgIds.map((id) => m.orgs.findIndex((o) => o.id === id)).filter((i) => i >= 0);
+  const out: CompactMatrix = { ...m, drugs: dis.map((i) => m.drugs[i]), orgs: ois.map((i) => m.orgs[i]), ratings: '', reviewed: '', reason: [], source: [], india: {} };
+  let ratings = '', reviewed = '';
+  dis.forEach((di) => ois.forEach((oi) => {
+    const from = cellIndex(m, di, oi), to = ratings.length;
+    ratings += m.ratings[from]; reviewed += m.reviewed[from];
+    out.reason.push(m.reason[from]); out.source.push(m.source[from]);
+    if (m.india[from]) out.india[to] = m.india[from];
+  }));
+  out.ratings = ratings; out.reviewed = reviewed;
+  out.classes = m.classes.filter((c) => out.drugs.some((d) => d.cls === c.id));
+  out.groups = m.groups.filter((g) => out.orgs.some((o) => o.group === g.id));
+  return out;
+}

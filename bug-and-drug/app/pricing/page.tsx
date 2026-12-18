@@ -21,7 +21,7 @@ export default async function PricingPage() {
   const lessons = modules.reduce((n, m) => n + m.lessons.length, 0);
   const cases = loadCases().length;
   const rows: [string, string | boolean, string | boolean][] = [
-    ['Drug and organism pages, Pick a bug', true, true],
+    ['Drug and organism pages, Pick a bug, grid preview (10 drugs × 8 bugs)', true, true],
     ['Full Spectrum Matrix grid and compare mode', false, true],
     ['Lessons', `First ${s.freeLessonsPerModule} in every module`, `All ${lessons}`],
     ['Case Simulator', '1 case', `All ${cases} cases`],
@@ -32,7 +32,7 @@ export default async function PricingPage() {
     ['Progress saved to your account', true, true],
   ];
   const perDay = (price.rupees / 365).toFixed(2);
-  const freeList = ['Pick a bug, and every drug and organism page', `The first ${s.freeLessonsPerModule} lessons of every module`, '1 patient case and the Daily Bug Challenge', 'Gram Stain Lab and Mechanism Theatre'];
+  const freeList = ['Pick a bug, a grid preview, and every drug and organism page', `The first ${s.freeLessonsPerModule} lessons of every module`, '1 patient case and the Daily Bug Challenge', 'Gram Stain Lab and Mechanism Theatre'];
   const fullList = [`All ${lessons} lessons in ${modules.length} modules`, `All ${cases} patient cases, admission to stop date`, 'Every quiz question and all five flashcard decks', 'Build-a-Regimen for every syndrome', 'Progress saved to your account on every device', 'Every new lesson and case added this year'];
   return (
     <div className="bench-page bg-bench text-bench-ink">
