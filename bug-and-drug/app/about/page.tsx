@@ -6,7 +6,7 @@ import { FounderCard } from '@/components/FounderCard';
 
 export const metadata: Metadata = {
   title: 'About me',
-  description: 'Dr Omprakash Solanke, DNB Medicine and founder of MedWise, on why he built MedWise Bug & Drug.',
+  description: 'Dr Omprakash Solanke, DNB General Medicine resident and founder of MedWise: why I built MedWise Bug & Drug.',
 };
 
 export default function AboutPage() {
@@ -18,22 +18,31 @@ export default function AboutPage() {
           <FounderCard />
         </div>
         <div className="md:order-1">
-          <p className="label text-red">The founder</p>
-          <h1 className="mt-3 text-[2.4rem] leading-[1.02] sm:text-6xl">Dr Omprakash Solanke</h1>
-          <p className="mt-4 flex flex-wrap gap-2">
-            <span className="rounded-full bg-ink px-3 py-1 font-mono text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-cream">Founder</span>
-            <span className="rounded-full border border-ink px-3 py-1 font-mono text-[0.75rem] font-semibold uppercase tracking-[0.08em]">DNB Medicine</span>
-          </p>
+          <p className="label text-red">About me</p>
+          <h1 className="mt-3 font-title text-[2.6rem] font-extrabold leading-[1.02] sm:text-6xl">Dr Omprakash Solanke</h1>
+          <p className="mt-3 text-[1.125rem] text-ink-soft">DNB General Medicine resident · Founder of MedWise</p>
+          <p className="mt-6 max-w-md border-l-4 border-agar-deep pl-4 font-serif text-[1.375rem] italic leading-snug">“I build the learning tools I wish I’d had.”</p>
         </div>
       </div>
 
       <div className="mx-auto max-w-3xl">
-      <div className="mt-10 grid gap-5 text-[1.125rem] leading-relaxed">
-        <p>Hi, I’m Omprakash. I’m a DNB General Medicine resident, and I build the learning tools I wish I’d had.</p>
-        <p>Antibiotics are the drugs we prescribe most and are taught least. On the ward, the question is never “name the mechanism of ceftriaxone”. It is: this patient, this culture report, this hospital. Which drug, what dose, and when do I stop?</p>
-        <p>In India that question is harder. ESBL and carbapenem resistance are common in our wards, scrub typhus and enteric fever walk into casualty every week, and most charts we learn from were made for somewhere else.</p>
-        <p>Bug &amp; Drug is my attempt to put the whole picture in one place: every antibiotic against every organism, each rating with its reason and its source, and lessons and cases that turn that chart into prescribing decisions.</p>
-        <p>I build MedWise alongside my duties, so it grows a little every week, and much of it comes from what learners ask me. If something is unclear, wrong or missing, please tell me. I read every message.</p>
+      <div className="mt-12 grid gap-8 text-[1.125rem] leading-relaxed">
+        <section>
+          <h2 className="font-title text-[1.625rem] font-extrabold">Why antibiotics</h2>
+          <p className="mt-3"><strong className="bg-agar/25 px-1 font-semibold text-ink [box-decoration-break:clone]">Antibiotics are the drugs we prescribe most and are taught least.</strong> On the ward, the question is never “name the mechanism of ceftriaxone”. It is: this patient, this culture report, this hospital. <strong className="bg-agar/25 px-1 font-semibold text-ink [box-decoration-break:clone]">Which drug, what dose, and when do I stop?</strong></p>
+        </section>
+        <section>
+          <h2 className="font-title text-[1.625rem] font-extrabold">Why India needs its own</h2>
+          <p className="mt-3">In India that question is harder. <strong className="bg-agar/25 px-1 font-semibold text-ink [box-decoration-break:clone]">ESBL and carbapenem resistance are common in our wards,</strong> scrub typhus and enteric fever walk into casualty every week, and most charts we learn from were made for somewhere else.</p>
+        </section>
+        <section>
+          <h2 className="font-title text-[1.625rem] font-extrabold">What Bug &amp; Drug is</h2>
+          <p className="mt-3">My attempt to put the whole picture in one place: <strong className="bg-agar/25 px-1 font-semibold text-ink [box-decoration-break:clone]">every antibiotic against every organism, each rating with its reason and its source,</strong> and lessons and cases that turn that chart into prescribing decisions.</p>
+        </section>
+        <section>
+          <h2 className="font-title text-[1.625rem] font-extrabold">How it grows</h2>
+          <p className="mt-3">I build MedWise alongside my duties, so it grows a little every week, and much of it comes from what learners ask me. If something is unclear, wrong or missing, please tell me. <strong className="bg-agar/25 px-1 font-semibold text-ink [box-decoration-break:clone]">I read every message.</strong></p>
+        </section>
         <p className="hand text-[1.6rem] text-marker">Dr Omprakash</p>
       </div>
 
