@@ -15,7 +15,7 @@ export default function DrugsIndex() {
   const total = classes.reduce((n, c) => n + c.drugs.length, 0);
   return (
     <Container className="py-8 sm:py-12">
-      <h1 className="mt-3 text-4xl sm:text-5xl">Drugs</h1>
+      <h1 className="mt-3 font-title text-[2.75rem] font-extrabold tracking-[-0.015em] sm:text-[3.75rem]">Drugs</h1>
       <p className="mt-3 max-w-2xl text-ink-soft">{total} antibiotics in {classes.length} classes. Each page shows the spectrum, how the drug works, the usual dose, toxicities and the traps.</p>
       <div className="mt-6"><ReferenceTabs active="/reference/drugs" /></div>
       <nav aria-label="Jump to class" className="mt-5 flex flex-wrap gap-2">
@@ -32,7 +32,7 @@ export default function DrugsIndex() {
       <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-10 lg:grid-cols-2">
         {classes.map((c) => (
           <section key={c.id} id={c.id} className="min-w-0 scroll-mt-24">
-            <h2 className="border-b border-ink pb-2 text-2xl">{c.name} <span className="label align-middle !text-[0.75rem] text-muted">{c.drugs.length}</span></h2>
+            <h2 className="border-b border-ink pb-2 font-title text-[1.75rem] font-bold">{c.name} <span className="label align-middle !text-[0.75rem] text-muted">{c.drugs.length}</span></h2>
             <div className="mt-3"><DrugAnimatedList items={c.drugs.map((d) => ({ id: d.id, name: d.name, aware: d.aware, routes: full.get(d.id)?.routes ?? [], sub: full.get(d.id)?.summary }))} label={`${c.name}: drugs`} /></div>
           </section>
         ))}

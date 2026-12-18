@@ -20,6 +20,7 @@
   --font-serif: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, serif;
   --font-mono: 'Martian Mono Variable', 'Martian Mono', ui-monospace, Menlo, monospace;
   --font-hand: 'Kalam', 'Segoe Print', cursive;
+  --font-title: 'Playfair Display Variable', 'Playfair Display', Georgia, serif;
 
   /* Lab-report paper */
   --color-cream: #f3f1ec;
@@ -239,3 +240,31 @@ main:has(.bench-page) + footer { margin-top: 0; }
 .bd-phone-nav .pill-nav__panel { pointer-events: auto; }
 /* The always-collapsed menu never needs its hidden width-measuring row, which would widen the page. */
 .bd-phone-nav .pill-nav__measure { display: none; }
+
+/* Bento cards (inspired by React Bits MagicBento): a soft raised surface whose edge glows and whose
+   inside lights up under the pointer. DrugMotion sets --mx/--my/--glow. data-tone picks the glow colour. */
+.bento {
+  --mx: 50%; --my: 50%; --glow: 0; --tone: 91 71 214;
+  position: relative; isolation: isolate; border-radius: 16px;
+  background: linear-gradient(180deg, #fbfaf7 0%, #f1efe9 100%);
+  border: 1px solid rgb(22 24 27 / 0.11);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.8) inset, 0 10px 24px -20px rgb(0 0 0 / 0.35);
+  transition: transform 0.25s var(--ease-calm), box-shadow 0.25s var(--ease-calm);
+}
+.bento::before, .bento::after { content: ''; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; }
+.bento::before { z-index: -1; background: radial-gradient(280px circle at var(--mx) var(--my), rgb(var(--tone) / calc(0.10 * var(--glow))), transparent 65%); }
+.bento::after {
+  padding: 1.5px;
+  background: radial-gradient(240px circle at var(--mx) var(--my), rgb(var(--tone) / calc(0.95 * var(--glow))), transparent 62%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
+}
+.bento:hover { transform: translateY(-3px); box-shadow: 0 1px 0 rgb(255 255 255 / 0.8) inset, 0 22px 36px -24px rgb(0 0 0 / 0.45); }
+.bento-dark { --tone: 167 150 255; background: linear-gradient(180deg, #1c1e21 0%, #141518 100%); border-color: rgb(236 232 222 / 0.09); color: var(--color-bench-ink); box-shadow: 0 14px 30px -22px rgb(0 0 0 / 0.7); }
+.bento[data-tone='green'] { --tone: 38 104 74; }
+.bento[data-tone='red'] { --tone: 176 32 46; }
+.bento[data-tone='gold'] { --tone: 176 120 20; }
+.bento[data-tone='marker'] { --tone: 35 71 197; }
+/* The small coloured dot before a bento card's tag */
+.bento-dot { display: inline-block; width: 0.5rem; height: 0.5rem; border-radius: 999px; background: rgb(var(--tone)); box-shadow: 0 0 0 3px rgb(var(--tone) / 0.15); }
+@media (prefers-reduced-motion: reduce) { .bento, .bento:hover { transition: none; transform: none; } }

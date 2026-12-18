@@ -52,7 +52,7 @@ export default async function TbEntryPage({ params }: Props) {
               <Link href="/reference/tb" className="hover:text-bench-ink">TB drugs</Link> / <span className="text-bench-ink">{TB_KIND[e.kind].label}</span>
             </nav>
             <p data-gs="kicker" className="label mt-5 !text-[0.8125rem]"><Gradient on="bench">{e.group}</Gradient></p>
-            <h1 data-gs="title" className="mt-2 font-display text-[2.5rem] font-black leading-[0.98] tracking-[-0.03em] [font-stretch:108%] sm:text-[4.25rem]">{e.name}</h1>
+            <h1 data-gs="title" className="mt-2 font-title text-[2.75rem] font-extrabold leading-[1.02] tracking-[-0.015em] sm:text-[4.5rem]">{e.name}</h1>
             <div data-gs="badges" className="mt-4 flex flex-wrap items-center gap-2">
               {e.abbr !== e.name && <span className={`inline-flex h-8 items-center rounded-[6px] px-2.5 font-display text-[1.125rem] font-extrabold ${tone.chip}`}>{e.abbr}</span>}
               <span className="label inline-flex h-6 items-center rounded-[4px] border border-bench-rule px-2 !text-[0.75rem]">{TB_KIND[e.kind].one}</span>
@@ -92,19 +92,19 @@ export default async function TbEntryPage({ params }: Props) {
           )}
 
           <DSec n={num('dose')} title="Dose" sub="Usual adult dose under NTEP, for learning." id="dose">
-            <ul data-gs="doses" className="grid gap-2.5 sm:grid-cols-2">
-              <li data-gs-item className="card-hover rounded-[10px] border-l-4 border-agar bg-ink px-4 py-3.5 text-cream sm:col-span-2">
+            <ul data-gs="doses" className="grid gap-3 sm:grid-cols-2">
+              <li data-gs-item className="bento bento-dark px-5 py-4 sm:col-span-2">
                 <p className="label !text-[0.6875rem] text-agar">{e.kind === 'regimen' ? 'Duration' : 'Adult dose'}</p>
                 <p className="mt-1.5 font-display text-[1.75rem] font-black leading-[1.15] [font-stretch:92%] sm:text-[2.25rem]"><DoseText text={e.dose} /></p>
               </li>
               {e.strengths && (
-                <li data-gs-item className="card-hover rounded-[10px] border-l-4 border-marker bg-marker-wash px-4 py-3.5">
-                  <p className="label !text-[0.6875rem] text-marker-deep">Strengths</p>
+                <li data-gs-item data-tone="marker" className="bento px-5 py-4">
+                  <p className="label flex items-center gap-2 !text-[0.6875rem] text-marker-deep"><span aria-hidden className="bento-dot" />Strengths</p>
                   <p className="mt-1.5 font-display text-[1.25rem] font-bold leading-tight">{e.strengths}</p>
                 </li>
               )}
-              <li data-gs-item className="card-hover rounded-[10px] border-l-4 border-gold bg-gold-wash px-4 py-3.5">
-                <p className="label !text-[0.6875rem] text-gold-ink">Supply</p>
+              <li data-gs-item data-tone="gold" className="bento px-5 py-4">
+                <p className="label flex items-center gap-2 !text-[0.6875rem] text-gold-ink"><span aria-hidden className="bento-dot" />Supply</p>
                 <p className="mt-1.5 font-display text-[1.25rem] font-bold leading-tight">{e.supply}</p>
               </li>
             </ul>
@@ -127,9 +127,9 @@ export default async function TbEntryPage({ params }: Props) {
               <ul data-gs="combos" className="grid gap-3 sm:grid-cols-2">
                 {usedIn.map((x) => (
                   <li key={x.id} data-gs-item>
-                    <Link href={`/reference/tb/${x.id}`} className={`lift flex h-full flex-col rounded-[12px] border border-rule border-l-4 bg-cream-raised p-4 ${TB_TONE[tbTone(x)].edge}`}>
+                    <Link href={`/reference/tb/${x.id}`} data-tone={TB_TONE[tbTone(x)].bento} className="bento flex h-full flex-col p-5">
                       <span data-gs="tag" className="label !text-[0.6875rem] text-muted">{TB_KIND[x.kind].one}</span>
-                      <span className="mt-1 font-display text-[1.3125rem] font-extrabold leading-tight">{x.kind === 'regimen' && !['Shorter', 'Longer'].includes(x.abbr) ? x.abbr : x.name}</span>
+                      <span className="mt-1 font-title text-[1.4375rem] font-bold leading-tight">{x.kind === 'regimen' && !['Shorter', 'Longer'].includes(x.abbr) ? x.abbr : x.name}</span>
                       <span className="mt-1.5 font-serif text-[1rem] leading-snug text-ink-soft">{x.use}</span>
                     </Link>
                   </li>

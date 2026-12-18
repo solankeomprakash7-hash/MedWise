@@ -8,7 +8,7 @@
    - Intrinsic resistance: the block wipes in, then each organism is stamped in.
    - Coverage: the count runs up, the breadth bar fills, and the organism chips ripple in group by group.
    Reduced motion: no movement; parts fade in quickly and highlights are shown at once. */
-import { useRef, type ReactNode } from 'react';
+import { useRef, type ReactNode, useEffect } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
@@ -102,6 +102,34 @@ export function DrugMotion({ children }: { children: ReactNode }) {
 
     return () => mm.revert();
   }, { scope: ref });
+
+  /* MagicBento-style glow: cards near the pointer light their edge and a soft spotlight where the finger or mouse is. */
+  useEffect(() => {
+    const root = ref.current;
+    if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let frame = 0;
+    let last: PointerEvent | null = null;
+    const paint = () => {
+      frame = 0;
+      if (!last) return;
+      const { clientX: x, clientY: y } = last;
+      root.querySelectorAll<HTMLElement>('.bento').forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > innerHeight + 200) return;
+        const dx = Math.max(r.left - x, 0, x - r.right);
+        const dy = Math.max(r.top - y, 0, y - r.bottom);
+        const glow = Math.max(0, 1 - Math.hypot(dx, dy) / 260);
+        el.style.setProperty('--mx', `${x - r.left}px`);
+        el.style.setProperty('--my', `${y - r.top}px`);
+        el.style.setProperty('--glow', glow.toFixed(3));
+      });
+    };
+    const move = (e: PointerEvent) => { last = e; if (!frame) frame = requestAnimationFrame(paint); };
+    const leave = () => root.querySelectorAll<HTMLElement>('.bento').forEach((el) => el.style.setProperty('--glow', '0'));
+    root.addEventListener('pointermove', move, { passive: true });
+    root.addEventListener('pointerleave', leave);
+    return () => { root.removeEventListener('pointermove', move); root.removeEventListener('pointerleave', leave); cancelAnimationFrame(frame); };
+  }, []);
 
   return <div ref={ref} className="gs-page">{children}</div>;
 }

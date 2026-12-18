@@ -42,8 +42,8 @@ export function tbTone(e: TbEntry): 'first' | 'dr' | 'tpt' | 'other' {
 }
 
 export const TB_TONE = {
-  first: { label: 'First-line', chip: 'bg-green text-cream-raised', edge: 'border-green' },
-  dr: { label: 'Drug-resistant TB', chip: 'bg-red text-cream-raised', edge: 'border-red' },
-  tpt: { label: 'Preventive therapy', chip: 'bg-agar-deep text-cream-raised', edge: 'border-agar-deep' },
-  other: { label: 'Other', chip: 'bg-ink text-cream-raised', edge: 'border-ink' },
+  first: { label: 'First-line', chip: 'bg-green text-cream-raised', edge: 'border-green', bento: 'green' },
+  dr: { label: 'Drug-resistant TB', chip: 'bg-red text-cream-raised', edge: 'border-red', bento: 'red' },
+  tpt: { label: 'Preventive therapy', chip: 'bg-agar-deep text-cream-raised', edge: 'border-agar-deep', bento: undefined },
+  other: { label: 'Other', chip: 'bg-ink text-cream-raised', edge: 'border-ink', bento: undefined },
 } as const;

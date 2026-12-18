@@ -45,7 +45,7 @@ export default function TbIndex() {
             <Link href="/reference" className="hover:text-bench-ink">Reference</Link> / <span className="text-bench-ink">TB drugs</span>
           </nav>
           <p data-gs="kicker" className="label mt-5 !text-[0.8125rem]"><Gradient on="bench">India · NTEP</Gradient></p>
-          <h1 data-gs="title" className="mt-2 font-display text-[2.75rem] font-black leading-[0.95] tracking-[-0.03em] [font-stretch:112%] sm:text-[4.75rem]">TB drugs</h1>
+          <h1 data-gs="title" className="mt-2 font-title text-[3rem] font-extrabold leading-[1] tracking-[-0.015em] sm:text-[5rem]">TB drugs</h1>
           <p data-gs="lead" className="mt-5 max-w-2xl font-serif text-[1.25rem] leading-[1.45] text-bench-ink/85 sm:text-[1.4375rem]">
             Every drug, fixed-dose combination and regimen used under India’s National TB Elimination Programme, with the dose, the strengths on the strip and what to watch.
           </p>
@@ -73,30 +73,30 @@ export default function TbIndex() {
         <ReferenceTabs active="/reference/tb" />
 
         <section id="regimen" data-gs-section className="mt-10 scroll-mt-28">
-          <h2 className="border-b-2 border-ink pb-2 font-display text-[1.875rem] font-extrabold tracking-[-0.025em] [font-stretch:85%] sm:text-[2.5rem]">Regimens</h2>
+          <h2 className="border-b-2 border-ink pb-2 font-title text-[2rem] font-bold tracking-[-0.01em] sm:text-[2.625rem]">Regimens</h2>
           <p className="mt-2 font-serif text-[1.0625rem] italic text-muted">What the patient actually gets. Tap a code to open that drug.</p>
           <ul data-gs="combos" className="mt-5 grid gap-3 md:grid-cols-2">
             {of('regimen').map((e) => (
-              <li key={e.id} data-gs-item className={`lift flex flex-col rounded-[12px] border border-rule border-l-4 bg-cream-raised p-4 sm:p-5 ${TB_TONE[tbTone(e)].edge}`}>
+              <li key={e.id} data-gs-item data-tone={TB_TONE[tbTone(e)].bento} className="bento flex flex-col p-5">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <Link href={`/reference/tb/${e.id}`} className="font-display text-[1.5rem] font-black leading-tight tracking-[-0.015em] hover:text-red">{e.abbr === 'Shorter' || e.abbr === 'Longer' ? e.name : e.abbr}</Link>
+                  <Link href={`/reference/tb/${e.id}`} className="font-title text-[1.625rem] font-bold leading-tight hover:text-red">{e.abbr === 'Shorter' || e.abbr === 'Longer' ? e.name : e.abbr}</Link>
                   <span data-gs="tag" className="label !text-[0.6875rem] text-muted">{e.group}</span>
                 </div>
                 <p className="mt-1 font-serif text-[1.0625rem] leading-snug text-ink-soft">{e.use}</p>
                 <div className="mt-3">{e.parts?.length ? <TbFormula parts={e.parts} all={all} /> : <p className="font-display text-[1.0625rem] font-bold">{e.made_of}</p>}</div>
-                <p className="mt-3 rounded-[8px] bg-marker-wash px-3 py-2 font-display text-[1.0625rem] font-bold text-ink">{e.dose}</p>
+                <p className="mt-4 flex items-center gap-2 border-t border-rule pt-3 font-display text-[1.0625rem] font-bold text-ink"><span aria-hidden className="bento-dot" />{e.dose}</p>
               </li>
             ))}
           </ul>
         </section>
 
         <section id="fdc" data-gs-section className="mt-14 scroll-mt-28">
-          <h2 className="border-b-2 border-ink pb-2 font-display text-[1.875rem] font-extrabold tracking-[-0.025em] [font-stretch:85%] sm:text-[2.5rem]">Fixed-dose combinations</h2>
+          <h2 className="border-b-2 border-ink pb-2 font-title text-[2rem] font-bold tracking-[-0.01em] sm:text-[2.625rem]">Fixed-dose combinations</h2>
           <p className="mt-2 font-serif text-[1.0625rem] italic text-muted">The strips and kits you will see on the ward. Dosed by weight band.</p>
           <ul data-gs="combos" className="mt-5 grid gap-3 md:grid-cols-2">
             {of('fdc').map((e) => (
-              <li key={e.id} data-gs-item className="lift flex flex-col rounded-[12px] border border-rule bg-cream-raised p-4 sm:p-5">
-                <Link href={`/reference/tb/${e.id}`} className="font-display text-[1.3125rem] font-extrabold leading-tight tracking-[-0.01em] hover:text-red">{e.name}</Link>
+              <li key={e.id} data-gs-item className="bento flex flex-col p-5">
+                <Link href={`/reference/tb/${e.id}`} className="font-title text-[1.4375rem] font-bold leading-tight hover:text-red">{e.name}</Link>
                 <p className="mt-1 font-serif text-[1.0625rem] leading-snug text-ink-soft">{e.use}</p>
                 {e.parts && <div className="mt-3"><TbFormula parts={e.parts} all={all} /></div>}
                 {e.brands.length > 0 && <p className="mt-3 text-[0.9375rem] text-muted">{e.brands.join(' · ')}</p>}
@@ -106,7 +106,7 @@ export default function TbIndex() {
         </section>
 
         <section id="drug" data-gs-section className="mt-14 scroll-mt-28">
-          <h2 className="border-b-2 border-ink pb-2 font-display text-[1.875rem] font-extrabold tracking-[-0.025em] [font-stretch:85%] sm:text-[2.5rem]">Single drugs</h2>
+          <h2 className="border-b-2 border-ink pb-2 font-title text-[2rem] font-bold tracking-[-0.01em] sm:text-[2.625rem]">Single drugs</h2>
           <div className="mt-6 grid grid-cols-1 gap-x-8 gap-y-8 lg:grid-cols-2">
             {groups.map((g) => (
               <div key={g.id} className="min-w-0">

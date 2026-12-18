@@ -27,9 +27,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const COMBO = {
-  synergy: { label: 'Synergy', box: 'border-green bg-green-wash', pill: 'bg-green' },
-  partner: { label: 'Used together', box: 'border-marker bg-marker-wash', pill: 'bg-marker-deep' },
-  avoid: { label: 'Avoid', box: 'border-red bg-red-wash', pill: 'bg-red' },
+  synergy: { label: 'Synergy', tone: 'green', pill: 'bg-green' },
+  partner: { label: 'Used together', tone: 'marker', pill: 'bg-marker-deep' },
+  avoid: { label: 'Avoid', tone: 'red', pill: 'bg-red' },
 } as const;
 
 const VERDICT: Record<string, string> = { redundant: 'Redundant', complementary: 'Complementary', synergy: 'Synergy', depends: 'It depends' };
@@ -70,7 +70,7 @@ export default async function DrugPage({ params }: Props) {
               <Link href="/reference/drugs" className="hover:text-bench-ink">Drugs</Link> / <span className="text-bench-ink">{p.className}</span>
             </nav>
             <p data-gs="kicker" className="label mt-5 !text-[0.8125rem]"><Gradient on="bench">{p.className}</Gradient></p>
-            <h1 data-gs="title" className="mt-2 font-display text-[2.75rem] font-black leading-[0.95] tracking-[-0.03em] [font-stretch:112%] sm:text-[4.75rem]">{drug.name}</h1>
+            <h1 data-gs="title" className="mt-2 font-title text-[3rem] font-extrabold leading-[1] tracking-[-0.015em] sm:text-[5rem]">{drug.name}</h1>
             {drug.aka && <p className="mt-3 font-serif text-lg italic text-bench-muted">Also: {drug.aka}</p>}
             <div data-gs="badges" className="mt-4 flex flex-wrap items-center gap-2">
               <span className="rounded-[5px] bg-cream-raised"><AwareBadge group={drug.aware} note={drug.aware_note} /></span>
@@ -116,22 +116,22 @@ export default async function DrugPage({ params }: Props) {
             <DSec n={num('dose')} title="Doses by condition" sub="Usual adult doses; adjust for kidney and liver below." id="dose">
               {drug.doses.length ? (
                 <>
-                  <ul data-gs="doses" className="grid gap-2.5 sm:grid-cols-2">
+                  <ul data-gs="doses" className="grid gap-3 sm:grid-cols-2">
                     {drug.doses.map((d, i) => {
                       const lead = i === 0 && /^(usual|adult|oral, usual|standard)/i.test(d.setting);
                       return (
-                        <li key={d.setting} data-gs-item className={`card-hover rounded-[10px] border-l-4 px-4 py-3.5 ${lead ? 'border-agar bg-ink text-cream sm:col-span-2' : 'border-marker bg-marker-wash'}`}>
-                          <p className={`label !text-[0.6875rem] ${lead ? 'text-agar' : 'text-marker-deep'}`}>{d.setting}</p>
+                        <li key={d.setting} data-gs-item data-tone={lead ? undefined : 'marker'} className={`bento px-5 py-4 ${lead ? 'bento-dark sm:col-span-2' : ''}`}>
+                          <p className={`label flex items-center gap-2 !text-[0.6875rem] ${lead ? 'text-agar' : 'text-marker-deep'}`}><span aria-hidden className="bento-dot" />{d.setting}</p>
                           <p className={`mt-1.5 font-display leading-[1.15] tracking-[-0.01em] ${lead ? 'text-[1.875rem] font-black [font-stretch:92%] sm:text-[2.375rem]' : 'text-[1.3125rem] font-bold text-ink'}`}><DoseText text={d.dose} /></p>
                         </li>
                       );
                     })}
                   </ul>
                   {(drug.renal_adjustment || drug.hepatic_adjustment) && (
-                    <ul data-gs="doses" className="mt-2.5 grid gap-2.5 sm:grid-cols-2">
+                    <ul data-gs="doses" className="mt-3 grid gap-3 sm:grid-cols-2">
                       {([['Kidney impairment', drug.renal_adjustment], ['Liver impairment', drug.hepatic_adjustment]] as const).filter(([, v]) => v).map(([k, v]) => (
-                        <li key={k} data-gs-item className="card-hover rounded-[10px] border-l-4 border-gold bg-gold-wash px-4 py-3.5">
-                          <p className="label !text-[0.6875rem] text-gold-ink">{k}</p>
+                        <li key={k} data-gs-item data-tone="gold" className="bento px-5 py-4">
+                          <p className="label flex items-center gap-2 !text-[0.6875rem] text-gold-ink"><span aria-hidden className="bento-dot" />{k}</p>
                           <p className="mt-1.5 font-serif text-[1.0625rem] leading-snug text-ink">{v}</p>
                         </li>
                       ))}
@@ -147,17 +147,17 @@ export default async function DrugPage({ params }: Props) {
 
             {tb && (
               <DSec n={num('tb')} title="In TB (NTEP)" sub={`${tb.group}. How India's TB programme uses ${drug.name}.`} id="tb">
-                <div data-gs="rise" className="overflow-hidden rounded-[12px] border border-ink bg-cream-raised">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2 bg-ink px-4 py-3 text-cream">
-                    <p className="font-display text-[1.25rem] font-extrabold">{tb.abbr} <span className="font-serif text-[1rem] font-normal italic text-cream/75">{tb.use}</span></p>
+                <div data-gs="rise" className="bento bento-dark overflow-hidden">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-bench-rule px-5 py-4">
+                    <p className="font-title text-[1.5rem] font-bold">{tb.abbr} <span className="font-serif text-[1rem] font-normal italic text-bench-muted">{tb.use}</span></p>
                     <span className="label rounded-full bg-agar px-2 py-0.5 !text-[0.6875rem] text-ink">{tb.supply}</span>
                   </div>
-                  <dl className="grid gap-x-6 gap-y-3 px-4 py-4 sm:grid-cols-2">
-                    <div><dt className="label !text-[0.6875rem] text-muted">TB dose</dt><dd className="mt-1 font-display text-[1.3125rem] font-bold leading-tight"><DoseText text={tb.dose} /></dd></div>
-                    {tb.strengths && <div><dt className="label !text-[0.6875rem] text-muted">Strengths</dt><dd className="mt-1 font-serif text-[1.0625rem]">{tb.strengths}</dd></div>}
-                    {tb.monitoring.length > 0 && <div className="sm:col-span-2"><dt className="label !text-[0.6875rem] text-muted">Watch in TB</dt><dd className="mt-1 font-serif text-[1.0625rem]">{tb.monitoring.join('; ')}</dd></div>}
+                  <dl className="grid gap-x-6 gap-y-3 px-5 py-4 sm:grid-cols-2">
+                    <div><dt className="label !text-[0.6875rem] text-bench-muted">TB dose</dt><dd className="mt-1 font-display text-[1.3125rem] font-bold leading-tight"><DoseText text={tb.dose} /></dd></div>
+                    {tb.strengths && <div><dt className="label !text-[0.6875rem] text-bench-muted">Strengths</dt><dd className="mt-1 font-serif text-[1.0625rem]">{tb.strengths}</dd></div>}
+                    {tb.monitoring.length > 0 && <div className="sm:col-span-2"><dt className="label !text-[0.6875rem] text-bench-muted">Watch in TB</dt><dd className="mt-1 font-serif text-[1.0625rem]">{tb.monitoring.join('; ')}</dd></div>}
                   </dl>
-                  <Link href={`/reference/tb/${tb.id}`} className="label flex min-h-11 items-center gap-1.5 border-t border-rule px-4 !text-[0.75rem] text-red hover:bg-red-wash">Full TB page: combinations and regimens <ArrowRight className="size-3.5" aria-hidden /></Link>
+                  <Link href={`/reference/tb/${tb.id}`} className="label flex min-h-11 items-center gap-1.5 border-t border-bench-rule px-5 !text-[0.75rem] text-agar hover:bg-white/5">Full TB page: combinations and regimens <ArrowRight className="size-3.5" aria-hidden /></Link>
                 </div>
               </DSec>
             )}
@@ -167,13 +167,13 @@ export default async function DrugPage({ params }: Props) {
             <DSec n={num('interactions')} title="Major interactions" id="interactions"><Lines items={drug.interactions} empty="No major interactions of note." /></DSec>
             {drug.combos.length > 0 && (
               <DSec n={num('combos')} title="Synergy and combinations" sub="What works better together, and what to keep apart." id="combos">
-                <ul data-gs="combos" className="grid gap-2.5 sm:grid-cols-2">
+                <ul data-gs="combos" className="grid gap-3 sm:grid-cols-2">
                   {drug.combos.map((c) => {
                     const k = COMBO[c.kind];
                     return (
-                      <li key={c.with + c.kind} data-gs-item className={`card-hover flex flex-col rounded-[10px] border-l-4 px-4 py-3.5 ${k.box}`}>
+                      <li key={c.with + c.kind} data-gs-item data-tone={k.tone} className="bento flex flex-col px-5 py-4">
                         <span data-gs="tag" className={`label inline-flex w-fit items-center rounded-full px-2 py-0.5 !text-[0.6875rem] text-cream ${k.pill}`}>{k.label}</span>
-                        <p className="mt-2.5 font-display text-[1.375rem] font-extrabold leading-tight tracking-[-0.01em] [font-stretch:92%]">
+                        <p className="mt-2.5 font-title text-[1.4375rem] font-bold leading-tight">
                           <span data-gs="sym" aria-hidden className="inline-block">{c.kind === 'avoid' ? '✕' : '+'}</span>{' '}
                           {c.drug && c.drug !== drug.id ? <Link href={`/reference/drugs/${c.drug}`} className="underline decoration-1 underline-offset-2 hover:text-red">{c.with}</Link> : c.with}
                         </p>
@@ -203,8 +203,8 @@ export default async function DrugPage({ params }: Props) {
             <DSec n={num('quirks')} title="Quirks and traps" sub="What catches people out." id="quirks"><Lines items={drug.quirks} /></DSec>
 
             {drug.india_notes.length > 0 && (
-              <aside data-gs="rise" id="india" aria-label="India notes" className="mt-12 rounded-[10px] border-l-4 border-gold bg-gold-wash px-5 py-5">
-                <p className="font-display text-[1.375rem] font-extrabold tracking-[-0.01em] text-gold-ink [font-stretch:92%]">India note</p>
+              <aside data-gs="rise" id="india" aria-label="India notes" data-tone="gold" className="bento mt-12 px-5 py-5">
+                <p className="flex items-center gap-2.5 font-title text-[1.5rem] font-bold text-gold-ink"><span aria-hidden className="bento-dot" />India note</p>
                 <div className="mt-2 space-y-2 font-serif text-[1.125rem] leading-[1.5]">{drug.india_notes.map((n) => <p key={n}>{n}</p>)}</div>
               </aside>
             )}
@@ -213,12 +213,12 @@ export default async function DrugPage({ params }: Props) {
               {p.intrinsic.length > 0 ? (
                 <>
                   <p className="mb-4 max-w-2xl font-serif text-[1.0625rem] leading-snug text-ink-soft">These organisms are resistant to {drug.name} by nature, not because of resistance they picked up. No susceptibility report will change that.</p>
-                  <ul data-gs="intrinsic" className="space-y-2.5">
+                  <ul data-gs="intrinsic" className="space-y-3">
                     {p.intrinsic.map((g) => (
-                      <li key={g.why} data-gs-item className="rounded-[10px] border-l-4 border-red bg-red-wash px-4 py-3.5">
+                      <li key={g.why} data-gs-item data-tone="red" className="bento px-5 py-4">
                         <ul className="flex flex-wrap gap-1.5">
                           {g.orgs.map((o) => (
-                            <li key={o.id} data-gs="stamp"><Link href={`/reference/organisms/${o.id}`} className="inline-flex min-h-9 items-center rounded-full bg-cream-raised px-3 font-display text-[1.0625rem] font-extrabold text-red-deep hover:underline">{o.short}</Link></li>
+                            <li key={o.id} data-gs="stamp"><Link href={`/reference/organisms/${o.id}`} className="inline-flex min-h-9 items-center rounded-full bg-red-wash px-3 font-display text-[1.0625rem] font-extrabold text-red-deep hover:underline">{o.short}</Link></li>
                           ))}
                         </ul>
                         <p data-gs="why" className="mt-2.5 font-serif text-[1.0625rem] leading-snug text-ink">{g.why}</p>
@@ -227,7 +227,7 @@ export default async function DrugPage({ params }: Props) {
                   </ul>
                 </>
               ) : (
-                <p className="max-w-2xl rounded-[10px] border-l-4 border-rule-strong bg-paper/60 px-4 py-3.5 font-serif text-[1.0625rem] leading-snug text-ink-soft">No organism in the matrix is intrinsically resistant to {drug.name}. Where it fails, the cause is acquired resistance, which varies by hospital: see Coverage below and your local antibiogram.</p>
+                <p className="max-w-2xl bento px-5 py-4 font-serif text-[1.0625rem] leading-snug text-ink-soft">No organism in the matrix is intrinsically resistant to {drug.name}. Where it fails, the cause is acquired resistance, which varies by hospital: see Coverage below and your local antibiogram.</p>
               )}
             </DSec>
 
@@ -274,9 +274,9 @@ export default async function DrugPage({ params }: Props) {
               <DSec n={num('pairings')} title="Common pairings" sub="From the Redundancy Detector: overlap or real gain?" id="pairings">
                 <ul data-gs="combos" className="grid gap-3 sm:grid-cols-2">
                   {p.pearls.map((pl) => (
-                    <li key={pl.id} data-gs-item className="lift flex flex-col rounded-[12px] border border-rule bg-cream-raised p-4">
+                    <li key={pl.id} data-gs-item data-tone={pl.verdict === 'redundant' ? 'red' : pl.verdict === 'depends' ? 'gold' : 'green'} className="bento flex flex-col p-5">
                       <span className={`label !text-[0.75rem] ${pl.verdict === 'redundant' ? 'text-red' : pl.verdict === 'depends' ? 'text-gold-ink' : 'text-green'}`}>{VERDICT[pl.verdict]}</span>
-                      <p className="mt-1.5 font-display text-[1.3125rem] font-extrabold leading-tight tracking-[-0.01em] [font-stretch:92%]">{pl.names.join(' + ')}</p>
+                      <p className="mt-1.5 font-title text-[1.4375rem] font-bold leading-tight">{pl.names.join(' + ')}</p>
                       <p className="mt-2 flex-1 font-serif text-[1.0625rem] leading-snug text-ink-soft">{pl.note}</p>
                       <Link href={`/reference?compare=${pl.drugs.join(',')}`} className="label mt-3 inline-flex min-h-9 items-center gap-1 !text-[0.75rem] text-red hover:underline">
                         See the overlap <ArrowRight className="size-3.5" aria-hidden />
