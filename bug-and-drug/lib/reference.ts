@@ -1,5 +1,5 @@
 /* Server-side data for the drug and organism pages. */
-import { cellIndex, drugBreadth, drugsForOrganism, shownAt } from './compact';
+import { cellIndex, drugsForOrganism, shownAt } from './compact';
 import { loadDrugs, loadOrganisms, loadPearls, loadSettings, loadSources } from './content';
 import { getCompactMatrix } from './matrixData';
 import type { DisplayRating } from './ratings';
@@ -12,7 +12,6 @@ export function getDrugPage(id: string) {
   const m = getCompactMatrix();
   const { showDraftRatings } = loadSettings();
   const di = m.drugs.findIndex((d) => d.id === id);
-  const breadth = drugBreadth(m);
   const groups = m.groups.map((g) => ({
     id: g.id,
     name: g.name,
@@ -24,17 +23,12 @@ export function getDrugPage(id: string) {
         return { id: o.id, short: o.short, name: o.name, shown: shownAt(m, i, showDraftRatings) as DisplayRating, reason: m.reasons[m.reason[i]] };
       }),
   }));
-  const counts: Partial<Record<DisplayRating, number>> = {};
-  groups.forEach((g) => g.items.forEach((x) => { counts[x.shown] = (counts[x.shown] ?? 0) + 1; }));
   const sources = sourceMap();
   return {
     drug,
     className: m.classes.find((c) => c.id === drug.class)?.name ?? drug.class,
     groups,
-    counts,
-    breadth: breadth[di],
-    breadthRank: breadth.filter((b) => b < breadth[di]).length,
-    totalOrgs: m.orgs.length,
+    mustKnow: mustKnow(groups),
     pearls: loadPearls().filter((p) => p.drugs.includes(id)).map((p) => ({ ...p, names: p.drugs.map((d) => m.drugs.find((x) => x.id === d)?.name ?? d) })),
     sources: drug.sources.map((s) => sources.get(s)).filter((s) => !!s),
     doseSource: drug.dose_source ? sources.get(drug.dose_source) : undefined,
@@ -43,6 +37,38 @@ export function getDrugPage(id: string) {
     intrinsic: intrinsicGaps(groups),
     comboNames: Object.fromEntries(m.drugs.map((d) => [d.id, d.name])),
   };
+}
+
+/* The coverage questions a ward doctor actually asks, each answered from the matrix ratings of the organisms that stand for it. */
+const MUST_KNOW: { side: string; label: string; orgs: string[] }[] = [
+  { side: 'Gram-positive', label: 'Streptococci', orgs: ['streptococcus-pyogenes', 'streptococcus-pneumoniae'] },
+  { side: 'Gram-positive', label: 'MSSA', orgs: ['mssa'] },
+  { side: 'Gram-positive', label: 'MRSA', orgs: ['mrsa'] },
+  { side: 'Gram-positive', label: 'Enterococcus', orgs: ['enterococcus-faecalis'] },
+  { side: 'Gram-negative', label: 'E. coli and Klebsiella', orgs: ['escherichia-coli', 'klebsiella-pneumoniae'] },
+  { side: 'Gram-negative', label: 'ESBL producers', orgs: ['esbl-e-coli', 'esbl-k-pneumoniae'] },
+  { side: 'Gram-negative', label: 'Carbapenem-resistant (CRE)', orgs: ['cre-kpc', 'cre-oxa-48', 'cre-ndm'] },
+  { side: 'Gram-negative', label: 'Pseudomonas', orgs: ['pseudomonas-aeruginosa'] },
+  { side: 'Gram-negative', label: 'Acinetobacter', orgs: ['acinetobacter-baumannii'] },
+  { side: 'Others', label: 'Gut anaerobes (B. fragilis)', orgs: ['bacteroides-fragilis'] },
+  { side: 'Others', label: 'Atypicals', orgs: ['mycoplasma-pneumoniae', 'legionella-pneumophila', 'chlamydia-pneumoniae'] },
+];
+export type Verdict = 'yes' | 'partly' | 'no' | 'unknown';
+
+/** yes: every organism that stands for the group is reliably covered; no: none is covered at all; partly: anything between. */
+export function verdictOf(ratings: DisplayRating[]): Verdict {
+  const known = ratings.filter((r) => r !== 'unreviewed');
+  if (!known.length) return 'unknown';
+  if (known.length === ratings.length && known.every((r) => r === 'preferred' || r === 'active')) return 'yes';
+  return known.every((r) => r === 'not_active') ? 'no' : 'partly';
+}
+
+function mustKnow(groups: { items: { id: string; short: string; shown: DisplayRating; reason: string }[] }[]) {
+  const all = new Map(groups.flatMap((g) => g.items).map((x) => [x.id, x]));
+  return MUST_KNOW.map((k) => {
+    const orgs = k.orgs.map((id) => all.get(id)).filter((x) => !!x);
+    return { ...k, orgs, verdict: verdictOf(orgs.map((o) => o.shown)) };
+  });
 }
 
 /** Organisms this drug never covers by nature, read from the matrix: cells rated not active whose reason says intrinsic.

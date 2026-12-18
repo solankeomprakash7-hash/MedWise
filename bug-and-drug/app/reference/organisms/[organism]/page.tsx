@@ -3,9 +3,14 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowRight } from 'lucide-react';
 import { RatingSwatch } from '@/components/Legend';
-import { AwareBadge, Bullets, DraftBadge, Section, SourceList } from '@/components/reference';
-import { Container, Kicker, Ruler, cx } from '@/components/ui';
-import { loadOrganisms } from '@/lib/content';
+import { AwareBadge, DraftBadge, SourceList } from '@/components/reference';
+import { Container } from '@/components/ui';
+import { BentoGrid, DSec, Glow, Lines, tileSpans } from '@/components/drugPage';
+import { DrugMotion } from '@/components/DrugMotion';
+import { Gradient } from '@/components/Gradient';
+import { StarButton } from '@/components/StarButton';
+import { StainSlide } from '@/components/StainSlide';
+import { loadDrugs, loadOrganisms } from '@/lib/content';
 import { RATING_META } from '@/lib/ratings';
 import { getOrganismPage } from '@/lib/reference';
 
@@ -25,111 +30,118 @@ export default async function OrganismPage({ params }: Props) {
   const p = getOrganismPage((await params).organism);
   if (!p) notFound();
   const { org } = p;
-  const first = p.ranked.filter((x) => x.shown === 'preferred');
-  const reliable = p.ranked.filter((x) => x.shown === 'active');
-  const conditional = p.ranked.filter((x) => x.shown !== 'preferred' && x.shown !== 'active');
+  const byName = new Map(loadDrugs().map((d) => [d.name, d.id]));
+  const rated = new Map(p.ranked.map((x) => [x.id, x]));
+  const choice = org.drugs_of_choice.map((n) => ({ name: n, id: byName.get(n), x: rated.get(byName.get(n) ?? '') }));
+  const inChoice = new Set(choice.map((c) => c.id));
+  const reliable = p.ranked.filter((x) => (x.shown === 'preferred' || x.shown === 'active') && !inChoice.has(x.id));
+  const conditional = p.ranked.filter((x) => x.shown !== 'preferred' && x.shown !== 'active' && !inChoice.has(x.id));
+  const sp = tileSpans(([
+    ['choice', 2, true],
+    ['does', 1, true],
+    ['lives', 1, true],
+    ['india', 2, !!org.india_resistance],
+    ['intrinsic', 2, true],
+    ['reliable', 4, reliable.length > 0],
+    ['conditional', 4, conditional.length > 0],
+    ['not', 4, p.notActive.length > 0],
+    ['sources', 4, true],
+  ] as const).filter(([, , show]) => show).map(([id, w]) => ({ id, w })));
+  let n = 0;
+  const num = () => String(++n).padStart(2, '0');
 
   const DrugRow = ({ x }: { x: (typeof p.ranked)[number] }) => (
     <li>
-      <Link href={`/reference/drugs/${x.id}`} className="group grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 py-3 hover:bg-paper/50 sm:grid-cols-[auto_14rem_1fr]">
-        <RatingSwatch rating={x.shown} className="mt-0.5" />
-        <span className="flex flex-wrap items-center gap-2">
-          <span className="text-[1.0625rem] group-hover:text-red">{x.name}</span>
-          <AwareBadge group={x.aware} />
-        </span>
-        <span className="col-start-2 text-[1rem] leading-snug text-ink-soft sm:col-start-3">
-          {x.reason}
-          {x.india && <span className="mt-1 block text-gold-ink"><span className="label mr-1 !text-[0.75rem]">India</span>{x.india}</span>}
+      <Link href={`/reference/drugs/${x.id}`} className="group flex gap-3 py-3">
+        <RatingSwatch rating={x.shown} className="mt-0.5 shrink-0" />
+        <span className="min-w-0">
+          <span className="flex flex-wrap items-center gap-2"><span className="font-display text-[1.0625rem] font-bold group-hover:text-red">{x.name}</span><AwareBadge group={x.aware} /></span>
+          <span className="mt-0.5 block font-serif text-[1rem] leading-snug text-ink-soft">{x.reason}</span>
+          {x.india && <span className="mt-1 block font-serif text-[1rem] leading-snug text-gold-ink"><span className="label mr-1 !text-[0.75rem]">India</span>{x.india}</span>}
         </span>
       </Link>
     </li>
   );
 
   return (
-    <>
-      <section className="border-b border-rule bg-paper/50">
-        <Container className="py-8 sm:py-12">
-          <nav aria-label="Breadcrumb" className="label !text-[0.75rem] text-muted">
-            <Link href="/reference" className="hover:text-ink">Reference</Link> /{' '}
-            <Link href="/reference/organisms" className="hover:text-ink">Organisms</Link> / <span className="text-ink-soft">{p.groupName}</span>
-          </nav>
-          <Kicker className="mt-5">{p.groupName}</Kicker>
-          <h1 className="mt-2 text-4xl italic sm:text-6xl">{org.name}</h1>
-          {org.short !== org.name && <p className="mt-2 font-display text-lg text-ink-soft">“{org.short}” in the matrix</p>}
-          <div className="mt-4 flex flex-wrap items-center gap-2">
-            <span className={cx('label inline-flex h-6 items-center border px-2 !text-[0.75rem]', org.gram === 'positive' ? 'border-gram-pos text-gram-pos' : org.gram === 'negative' ? 'border-gram-neg text-gram-neg' : 'border-rule-strong text-muted')}>
-              {GRAM[org.gram] ?? org.gram}
-            </span>
-            <span className="label inline-flex h-6 items-center border border-ink px-2 !text-[0.75rem]">{org.shape}</span>
-            <span className="label inline-flex h-6 items-center border border-ink px-2 !text-[0.75rem]">{org.oxygen}</span>
-            <DraftBadge reviewed={org.reviewed} />
+    <DrugMotion>
+      <section className="border-b border-bench-rule bg-bench text-bench-ink">
+        <Container className="grid grid-cols-1 items-start gap-8 py-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_23rem] lg:gap-12">
+          <div className="min-w-0">
+            <nav aria-label="Breadcrumb" className="label !text-[0.75rem] text-bench-muted">
+              <Link href="/reference" className="hover:text-bench-ink">Reference</Link> /{' '}
+              <Link href="/reference/organisms" className="hover:text-bench-ink">Organisms</Link> / <span className="text-bench-ink">{p.groupName}</span>
+            </nav>
+            <p className="label mt-5 !text-[0.8125rem]"><Gradient on="bench">{p.groupName}</Gradient></p>
+            <h1 className="mt-2 font-title text-[2.75rem] font-extrabold italic leading-[1] tracking-[-0.015em] sm:text-[4.5rem]">{org.name}</h1>
+            {org.short !== org.name && <p className="mt-3 font-serif text-lg italic text-bench-muted">“{org.short}” in the matrix</p>}
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              <span className={`label inline-flex h-6 items-center rounded-[4px] px-2 !text-[0.75rem] ${org.gram === 'positive' ? 'bg-gram-pos text-cream' : org.gram === 'negative' ? 'bg-gram-neg text-cream' : 'border border-bench-rule text-bench-ink'}`}>{GRAM[org.gram] ?? org.gram}</span>
+              <span className="label inline-flex h-6 items-center rounded-[4px] border border-bench-rule px-2 !text-[0.75rem]">{org.shape}</span>
+              <span className="label inline-flex h-6 items-center rounded-[4px] border border-bench-rule px-2 !text-[0.75rem]">{org.oxygen}</span>
+              <DraftBadge reviewed={org.reviewed} />
+            </div>
+            {p.related.length > 0 && (
+              <p className="mt-4 flex flex-wrap items-center gap-2 text-[1rem] text-bench-muted">
+                <span className="label !text-[0.75rem]">Related</span>
+                {p.related.map((r) => <Link key={r.id} href={`/reference/organisms/${r.id}`} className="border-b border-bench-rule italic text-bench-ink hover:border-agar hover:text-agar">{r.short}</Link>)}
+              </p>
+            )}
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <StarButton href={`/reference?organism=${org.id}`} tone="agar">Show in the matrix <ArrowRight className="size-4" aria-hidden /></StarButton>
+            </div>
           </div>
-          {p.related.length > 0 && (
-            <p className="mt-4 flex flex-wrap items-center gap-2 text-[1rem] text-ink-soft">
-              <span className="label !text-[0.75rem] text-muted">Related</span>
-              {p.related.map((r) => <Link key={r.id} href={`/reference/organisms/${r.id}`} className="border-b border-rule-strong italic hover:border-red hover:text-red">{r.short}</Link>)}
-            </p>
-          )}
-          <div className="mt-6">
-            <Link href={`/reference?organism=${org.id}`} className="label inline-flex min-h-11 items-center gap-2 bg-ink px-4 !text-[0.75rem] text-cream hover:bg-red">
-              Show in the matrix <ArrowRight className="size-4" aria-hidden />
-            </Link>
-          </div>
+          <Glow><StainSlide org={org} /></Glow>
         </Container>
       </section>
 
-      <Container className="pb-16">
-        {org.india_resistance && (
-          <aside className="mt-8 border border-gold bg-gold-wash/50 px-5 py-4">
-            <p className="label !text-[0.75rem] text-gold-ink">Resistance in India</p>
-            <p className="mt-2 text-[1.0625rem] leading-snug">{org.india_resistance}</p>
-          </aside>
-        )}
-
-        <div className="grid gap-x-10 md:grid-cols-3">
-          <Section title="Where it lives"><Bullets items={org.habitat} /></Section>
-          <Section title="Infections it causes"><Bullets items={org.infections} /></Section>
-          <Section title="Intrinsic resistance"><Bullets items={org.intrinsic_resistance} empty="No class-wide intrinsic resistance in the matrix." /></Section>
-        </div>
-
-        <Section title="Drugs of choice" id="drugs">
-          {first.length > 0 ? (
-            <ul className="divide-y divide-rule border-y-2 border-ink">{first.map((x) => <DrugRow key={x.id} x={x} />)}</ul>
-          ) : (
-            <p className="text-ink-soft">
-              {p.showDrafts ? 'No single first-line drug: choose from the reliable options below, guided by susceptibility.' : 'Ratings for this organism are awaiting specialist review.'}
-            </p>
-          )}
-        </Section>
-
-        {reliable.length > 0 && (
-          <Section title={`Also reliably active · Access first, then narrowest (${reliable.length})`}>
-            <ul className="divide-y divide-rule border-y border-rule">{reliable.map((x) => <DrugRow key={x.id} x={x} />)}</ul>
-          </Section>
-        )}
-
-        {conditional.length > 0 && (
-          <Section title={`With conditions (${conditional.length})`}>
-            <p className="mb-2 text-[1rem] text-muted">{RATING_META.urinary_only.label}, {RATING_META.combination_only.label.toLowerCase()}, or {RATING_META.variable.label.toLowerCase()}.</p>
-            <ul className="divide-y divide-rule border-y border-rule">{conditional.map((x) => <DrugRow key={x.id} x={x} />)}</ul>
-          </Section>
-        )}
-
-        {p.notActive.length > 0 && (
-          <details className="mt-10">
-            <summary className="label cursor-pointer !text-[0.75rem] text-red">Not active or not reliable ({p.notActive.length})</summary>
-            <ul className="mt-3 flex flex-wrap gap-1.5">
-              {p.notActive.map((d) => (
-                <li key={d.id}><Link href={`/reference/drugs/${d.id}`} className="inline-flex min-h-9 items-center gap-1.5 border border-rule pr-2.5 text-[1rem] text-ink-soft hover:border-ink"><RatingSwatch rating="not_active" className="!size-9 rounded-none" />{d.name}</Link></li>
+      <Container className="pb-16 pt-6">
+        <BentoGrid>
+          <DSec n={num()} title="Drugs of choice" sub="Preferred first; the matrix reason is under each." id="drugs" dark span={sp['choice']}>
+            <ul className="divide-y divide-bench-rule">
+              {choice.map((c) => (
+                <li key={c.name} className="py-3 first:pt-0">
+                  {c.id ? <Link href={`/reference/drugs/${c.id}`} className="font-display text-[1.5rem] font-black leading-tight tracking-[-0.01em] hover:text-agar">{c.name}</Link> : <span className="font-display text-[1.5rem] font-black">{c.name}</span>}
+                  {c.x?.reason && <p className="mt-1 font-serif text-[1rem] leading-snug text-bench-muted">{c.x.reason}</p>}
+                  {c.x?.india && <p className="mt-1 font-serif text-[1rem] leading-snug text-[#e6b450]"><span className="label mr-1 !text-[0.6875rem]">India</span>{c.x.india}</p>}
+                </li>
               ))}
             </ul>
-          </details>
-        )}
-        {p.unreviewedCount > 0 && <p className="mt-6 text-[1rem] text-muted">{p.unreviewedCount} drug ratings for this organism are awaiting specialist review.</p>}
-
-        <Ruler className="mt-14" />
-        <Section title="Sources"><SourceList sources={p.sources} /></Section>
+            {!choice.length && <p className="text-bench-muted">No single first-line drug: choose from the reliable options, guided by susceptibility.</p>}
+          </DSec>
+          <DSec n={num()} title="What it causes" id="does" span={sp['does']}><Lines items={org.infections} /></DSec>
+          <DSec n={num()} title="Where it lives" id="lives" span={sp['lives']}><Lines items={org.habitat} /></DSec>
+          {org.india_resistance && (
+            <DSec n={num()} title="Resistance in India" id="india" tone="gold" span={sp['india']}>
+              <p className="font-serif text-[1.0625rem] leading-[1.5]">{org.india_resistance}</p>
+            </DSec>
+          )}
+          <DSec n={num()} title="Intrinsic resistance" sub="Drugs it always resists, whatever the report says." id="intrinsic" tone="red" span={sp['intrinsic']}>
+            <Lines items={org.intrinsic_resistance} empty="No class-wide intrinsic resistance in the matrix." />
+          </DSec>
+          {reliable.length > 0 && (
+            <DSec n={num()} title={`Also reliably active (${reliable.length})`} sub="Access drugs first, then the narrowest." id="reliable" span={sp['reliable']}>
+              <ul className="grid gap-x-8 divide-y divide-rule md:grid-cols-2 md:divide-y-0">{reliable.map((x) => <DrugRow key={x.id} x={x} />)}</ul>
+            </DSec>
+          )}
+          {conditional.length > 0 && (
+            <DSec n={num()} title={`With conditions (${conditional.length})`} sub={`${RATING_META.urinary_only.label}, ${RATING_META.combination_only.label.toLowerCase()}, or ${RATING_META.variable.label.toLowerCase()}.`} id="conditional" span={sp['conditional']}>
+              <ul className="grid gap-x-8 divide-y divide-rule md:grid-cols-2 md:divide-y-0">{conditional.map((x) => <DrugRow key={x.id} x={x} />)}</ul>
+            </DSec>
+          )}
+          {p.notActive.length > 0 && (
+            <DSec n={num()} title={`Not active or not reliable (${p.notActive.length})`} id="not" tone="red" span={sp['not']}>
+              <ul className="flex flex-wrap gap-1.5">
+                {p.notActive.map((d) => (
+                  <li key={d.id}><Link href={`/reference/drugs/${d.id}`} className="inline-flex min-h-9 items-center gap-1.5 overflow-hidden rounded-[8px] border border-rule pr-2.5 text-[1rem] text-ink-soft hover:border-ink"><RatingSwatch rating="not_active" className="!size-9 !rounded-none" />{d.name}</Link></li>
+                ))}
+              </ul>
+              {p.unreviewedCount > 0 && <p className="mt-3 text-[1rem] text-muted">{p.unreviewedCount} drug ratings for this organism are awaiting review.</p>}
+            </DSec>
+          )}
+          <DSec n={num()} title="Sources" id="sources" span={sp['sources']}><SourceList sources={p.sources} /></DSec>
+        </BentoGrid>
       </Container>
-    </>
+    </DrugMotion>
   );
 }

@@ -7,7 +7,7 @@ import { Legend, RatingSwatch } from '@/components/Legend';
 import { AwareBadge, DraftBadge, RatingChip, SourceList } from '@/components/reference';
 import { Container } from '@/components/ui';
 import { loadDrugs, loadTb } from '@/lib/content';
-import { LEGEND_ORDER, RATING_META } from '@/lib/ratings';
+import { RATING_META } from '@/lib/ratings';
 import { getDrugPage } from '@/lib/reference';
 import { DoseText, DrugMotion } from '@/components/DrugMotion';
 import { DrugSectionNav } from '@/components/DrugSectionNav';
@@ -30,6 +30,13 @@ const COMBO = {
   synergy: { label: 'Synergy', tone: 'green', pill: 'bg-green' },
   partner: { label: 'Used together', tone: 'marker', pill: 'bg-marker-deep' },
   avoid: { label: 'Avoid', tone: 'red', pill: 'bg-red' },
+} as const;
+
+const VERDICT_MK = {
+  yes: { mark: '✓', label: 'Covers', cls: 'bg-r-preferred text-cream', text: 'text-green' },
+  partly: { mark: '~', label: 'Partly', cls: 'bg-gold-wash text-gold-ink', text: 'text-gold-ink' },
+  no: { mark: '✕', label: 'No', cls: 'bg-red-wash text-red-deep', text: 'text-red' },
+  unknown: { mark: '?', label: 'Not rated', cls: 'bg-paper text-muted', text: 'text-muted' },
 } as const;
 
 const VERDICT: Record<string, string> = { redundant: 'Redundant', complementary: 'Complementary', synergy: 'Synergy', depends: 'It depends' };
@@ -78,7 +85,7 @@ export default async function DrugPage({ params }: Props) {
     ['pairings', 4, p.pearls.length > 0],
     ['sources', 4, true],
   ] as const).filter(([, , show]) => show).map(([id, w]) => ({ id, w })));
-  const pct = Math.round((p.breadthRank / (loadDrugs().length - 1)) * 100);
+  const covers = p.mustKnow.filter((k) => k.verdict === 'yes').map((k) => k.label);
 
   return (
     <DrugMotion>
@@ -116,10 +123,7 @@ export default async function DrugPage({ params }: Props) {
                     <span className="font-display text-[1.625rem] font-black leading-[1.1] tracking-[-0.01em] [font-stretch:92%]"><DoseText text={lead.dose} /></span>
                   </GlanceRow>
                 )}
-                <GlanceRow k="Covers reliably">
-                  <span className="font-display text-[1.625rem] font-black tabular-nums">{p.breadth}</span><span className="text-bench-muted"> of {p.totalOrgs} organisms</span>
-                  <span aria-hidden className="mt-2 block h-1.5 overflow-hidden rounded-full bg-bench-rule"><span className="block h-full rounded-full bg-agar" style={{ width: `${Math.max(2, (p.breadth / p.totalOrgs) * 100)}%` }} /></span>
-                </GlanceRow>
+                <GlanceRow k="Covers">{covers.length ? covers.join(', ') : 'None of the must-know groups reliably'} <a href="#spectrum" className="text-agar hover:underline">see coverage</a></GlanceRow>
                 {(drug.renal_adjustment || drug.hepatic_adjustment) && <GlanceRow k="Adjust for">{drug.renal_adjustment ? (drug.hepatic_adjustment ? 'Kidney and liver' : 'Kidney') : 'Liver'} impairment <a href="#dose" className="text-agar hover:underline">see doses</a></GlanceRow>}
                 {p.intrinsic.length > 0 && <GlanceRow k="Never covers">{p.intrinsic.flatMap((g) => g.orgs).slice(0, 4).map((o) => o.short).join(', ')}{p.intrinsic.flatMap((g) => g.orgs).length > 4 && '…'} <a href="#intrinsic" className="text-agar hover:underline">why</a></GlanceRow>}
               </div>
@@ -253,26 +257,28 @@ export default async function DrugPage({ params }: Props) {
           )}
 
           <DSec n={num('spectrum')} title="Coverage" id="spectrum" span={sp['spectrum']}>
-            <div className="flex flex-wrap items-end gap-x-5 gap-y-2">
-              <p className="font-display text-[3.5rem] font-black leading-[0.85] tracking-[-0.04em] [font-stretch:88%] sm:text-[4.5rem]">
-                <span data-gs="count" data-value={p.breadth} className="tabular-nums">{p.breadth}</span><span className="text-[0.45em] text-rule-strong">/{p.totalOrgs}</span>
-              </p>
-              <p className="max-w-sm pb-1 font-serif text-[1rem] leading-snug text-ink-soft">
-                organisms in the matrix reliably covered
-                {p.breadth > 0 && (pct >= 100 ? <>: the broadest of all the drugs listed</> : pct < 5 ? <>: among the narrowest of the drugs listed</> : <>, broader than <strong className="font-sans font-bold text-ink">{pct}%</strong> of the other drugs</>)}.
-              </p>
-              <ul className="flex flex-wrap gap-x-4 gap-y-1.5 pb-1 lg:ml-auto">
-                {LEGEND_ORDER.filter((r) => p.counts[r]).map((r) => (
-                  <li key={r} className="flex items-center gap-1.5">
-                    <RatingSwatch rating={r} className="!size-5 !text-[0.75rem]" />
-                    <span className="label !text-[0.75rem] text-ink-soft">{RATING_META[r].label} {p.counts[r]}</span>
-                  </li>
-                ))}
-              </ul>
+            <div className="grid gap-4 md:grid-cols-3">
+              {['Gram-positive', 'Gram-negative', 'Others'].map((side) => (
+                <div key={side}>
+                  <h3 className="label !text-[0.75rem] text-muted">{side === 'Others' ? 'Anaerobes and atypicals' : side}</h3>
+                  <ul className="mt-2 divide-y divide-rule">
+                    {p.mustKnow.filter((k) => k.side === side).map((k) => {
+                      const v = VERDICT_MK[k.verdict];
+                      return (
+                        <li key={k.label} title={k.orgs.map((o) => `${o.short}: ${RATING_META[o.shown].label}`).join(' · ')} className="flex items-center gap-3 py-2.5">
+                          <span aria-hidden className={`grid size-7 shrink-0 place-items-center rounded-full text-[0.9375rem] font-black ${v.cls}`}>{v.mark}</span>
+                          <span className="min-w-0 flex-1 font-display text-[1.0625rem] font-bold leading-tight">{k.label}</span>
+                          <span className={`label shrink-0 !text-[0.6875rem] ${v.text}`}>{v.label}</span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
             </div>
-            <div aria-hidden className="mt-4 h-2.5 overflow-hidden rounded-full bg-paper">
-              <div data-gs="bar" className="h-full origin-left rounded-full bg-r-preferred" style={{ width: `${Math.max(2, (p.breadth / p.totalOrgs) * 100)}%` }} />
-            </div>
+            <p className="mt-3 font-serif text-[0.9375rem] italic leading-snug text-muted">Partly: some of the group, only in urine, only in combination, or it depends on susceptibility. Tap an organism below for the reason.</p>
+            <details className="mt-3 border-t border-rule pt-3">
+              <summary className="label cursor-pointer !text-[0.75rem] text-red">Every organism in the matrix</summary>
             <div className="mt-4">
               {p.groups.map((g) => (
                 <div key={g.id} className="grid gap-2 border-t border-rule py-3 sm:grid-cols-[9rem_1fr]">
@@ -285,9 +291,7 @@ export default async function DrugPage({ params }: Props) {
                 </div>
               ))}
             </div>
-            <details className="mt-3">
-              <summary className="label cursor-pointer !text-[0.75rem] text-muted">What the colours mean</summary>
-              <div className="mt-3"><Legend /></div>
+            <div className="mt-3"><Legend /></div>
             </details>
           </DSec>
 

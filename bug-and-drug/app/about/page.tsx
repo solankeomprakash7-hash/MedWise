@@ -5,7 +5,7 @@ import { business } from '@/lib/business';
 import { FounderCard } from '@/components/FounderCard';
 
 export const metadata: Metadata = {
-  title: 'About the founder',
+  title: 'About me',
   description: 'Dr Omprakash Solanke, DNB Medicine and founder of MedWise, on why he built MedWise Bug & Drug.',
 };
 

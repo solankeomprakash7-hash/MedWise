@@ -13,7 +13,7 @@ export const NAV = [
   { href: '/practice', label: 'Practice', icon: FlaskConical },
   { href: '/reference', label: 'Reference', icon: Grid3x3 },
   { href: '/ward', label: 'Ward', icon: Stethoscope },
-  { href: '/about', label: 'Founder', icon: IdCard },
+  { href: '/about', label: 'About me', icon: IdCard },
 ] as const;
 
 export const isActive = (path: string, href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`));
