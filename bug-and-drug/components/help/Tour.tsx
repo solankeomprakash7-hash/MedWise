@@ -24,7 +24,7 @@ const STEPS: Step[] = [
 ];
 
 function visibleTarget(name: string): HTMLElement | null {
-  const els = document.querySelectorAll<HTMLElement>(`[data-tour="${name}"]`);
+  const els = document.querySelectorAll<HTMLElement>(`[data-tour="${name}"],[data-tour="${name}-phone"]`);
   for (const el of els) {
     const r = el.getBoundingClientRect();
     if (r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden') return el;

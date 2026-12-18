@@ -210,3 +210,8 @@ Read this first in any new session. It records what is done, what is next, and e
     - The orange Founding Member bar at the very top is removed (the offer stays on the Pricing page and the Get full access button).
     - "Made for": MBBS students, medicos, interns, PG residents, practising doctors, anyone learning antibiotics.
     - Accent colour: the bright amber on the dark pages is now crystal violet (#a796ff, the Gram-stain colour). The `agar` token keeps its name. The muted `gold` stays because it carries meaning (AWaRe Watch, "It depends" ratings, India notes). The agar plate keeps its real amber.
+92. **Pill navigation, no dock, Antigravity hero background (18 Dec 2026).**
+    - The floating dock at the bottom is removed. The top bar now uses React Bits PillNav: on laptops every tab (Home, Learn, Practice, Reference, Ward, Founder) is a pill in plain sight; on phones and tablets one menu button opens all tabs plus Search, How to use, Install the app and Your account.
+    - "Install the app" in the phone menu opens the phone's own install prompt (or the how-to card on iPhone).
+    - On narrower laptops (1024–1279px) the Install and Get full access buttons show short labels so the bar never spills off the screen.
+    - Home hero background: the SwarmCursor is replaced by React Bits Antigravity, a field of violet and red specks drawn into a slow ring that follows the pointer or finger. Fewer, smaller specks on phones; off for "reduce motion".

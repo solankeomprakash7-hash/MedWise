@@ -44,7 +44,7 @@ export function InstallButton({ variant = 'header', className }: { variant?: 'he
     return () => { listeners.delete(update); };
   }, []);
 
-  // The dock's Install button sends this event; the silent copy answers it.
+  // The phone menu's 'Install the app' item sends this event; the silent copy answers it.
   useEffect(() => {
     if (variant !== 'silent') return;
     const run = () => { void onClickRef.current?.(); };
@@ -77,7 +77,7 @@ export function InstallButton({ variant = 'header', className }: { variant?: 'he
       {variant === 'header' ? (
         <button type="button" onClick={onClick} className={cx('inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-[8px] sm:px-2.5 text-[0.875rem] font-medium text-bench-muted transition-colors hover:text-bench-ink', className)}>
           <Download className="size-[18px]" strokeWidth={1.8} aria-hidden />
-          <span className="max-sm:sr-only">Install app</span>
+          <span className="max-sm:sr-only lg:max-xl:sr-only">Install app</span>
         </button>
       ) : (
         <button type="button" onClick={onClick} className={cx('inline-flex min-h-12 items-center justify-center gap-2 rounded-[8px] bg-marker px-5 font-semibold text-white transition-colors hover:bg-marker/90', className)}>

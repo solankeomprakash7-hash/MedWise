@@ -6,7 +6,6 @@ import '@fontsource-variable/martian-mono/wdth.css';
 import '@fontsource/kalam/400.css';
 import './globals.css';
 import { SiteHeader } from '@/components/SiteHeader';
-import { SiteDock } from '@/components/SiteDock';
 import { SiteFooter } from '@/components/SiteFooter';
 import { CloudSync } from '@/components/CloudSync';
 import { SmoothScroll } from '@/components/motion/SmoothScroll';
@@ -45,7 +44,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <Tour />
         <SiteFooter disclaimer={settings.footerDisclaimer} />
-        <SiteDock />
         <CloudSync />
         <SmoothScroll />
       </body>

@@ -11,8 +11,8 @@
    marker handwriting.
    ============================================================ */
 
-/* Heights of the sticky header (CardNav) and the floating dock. */
-:root { --header-h: 60px; --dock-h: 84px; }
+/* Height of the sticky header. */
+:root { --header-h: 60px; }
 
 @theme {
   --font-display: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
@@ -233,3 +233,9 @@ html.gs .gs-page :is([data-gs="kicker"], [data-gs="title"], [data-gs="lead"], [d
 
 /* A page that ends on the dark bench runs straight into the footer, without a cream strip. */
 main:has(.bench-page) + footer { margin-top: 0; }
+
+/* Phone menu: the bar overlay lets taps through, except on the menu button and its open panel. */
+.bd-phone-nav .pill-nav__toggle,
+.bd-phone-nav .pill-nav__panel { pointer-events: auto; }
+/* The always-collapsed menu never needs its hidden width-measuring row, which would widen the page. */
+.bd-phone-nav .pill-nav__measure { display: none; }

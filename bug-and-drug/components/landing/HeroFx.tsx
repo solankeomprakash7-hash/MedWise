@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import RotatingText from '../reactbits/RotatingText';
-import SwarmCursor from '../reactbits/SwarmCursor';
+import Antigravity from '../reactbits/Antigravity';
 
 /** "Made for …": who Bug & Drug is for, one reader at a time. */
 export function MadeFor() {
@@ -24,32 +24,33 @@ export function MadeFor() {
   );
 }
 
-/** A swarm of bacteria-like specks behind the hero that drifts after the pointer or finger. */
-export function HeroSwarm() {
+/** A field of specks behind the hero, drawn into a slowly turning ring that follows the pointer or finger. */
+export function HeroField() {
   const [count, setCount] = useState(0);
+  const [phone, setPhone] = useState(false);
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    setCount(window.innerWidth < 640 ? 240 : 520);
+    setPhone(window.innerWidth < 640);
+    setCount(window.innerWidth < 640 ? 450 : 1200);
   }, []);
   if (!count) return null;
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 opacity-70">
-      <SwarmCursor
+    <div aria-hidden className="pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,black_70%,transparent)]">
+      <Antigravity
         count={count}
-        size={2.2}
-        shape="streak"
-        color="#a796ff"
-        accentColor="#ef6b74"
-        spread={110}
-        speed={0.85}
-        swirl={0.7}
-        tail={0.5}
-        trail={0.55}
-        wander={0.6}
-        depth={0.6}
-        idle="roam"
-        clickEffect="none"
+        colors={['#a796ff', '#d9d0ff', '#ef6b74']}
+        colorMode="conic"
+        particleShape="capsule"
+        particleSize={phone ? 0.5 : 0.7}
+        magnetRadius={10}
+        ringRadius={8}
+        waveSpeed={0.4}
+        waveAmplitude={1}
+        autoAnimate
+        interactive
+        clickBurst={false}
         intro
+        maxDevicePixelRatio={1.75}
       />
     </div>
   );

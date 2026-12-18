@@ -7,7 +7,7 @@ import { Checklist } from '@/components/landing/Checklist';
 import { IndiaMarquee } from '@/components/landing/Marquee';
 import { Gradient } from '@/components/Gradient';
 import { HeroTitle } from '@/components/HeroTitle';
-import { HeroSwarm, MadeFor } from '@/components/landing/HeroFx';
+import { HeroField, MadeFor } from '@/components/landing/HeroFx';
 import { StarButton } from '@/components/StarButton';
 import CountUp from '@/components/reactbits/CountUp';
 import { ToolBento } from '@/components/ToolBento';
@@ -105,7 +105,7 @@ export default function Landing() {
       {/* The bench: the question, and a plate that answers it */}
       <section className="relative overflow-hidden bg-bench text-bench-ink">
         <div aria-hidden className="pointer-events-none absolute inset-0" style={{ backgroundImage: 'radial-gradient(circle at 76% 34%, rgb(167 150 255 / 0.08), transparent 42%)' }} />
-        <HeroSwarm />
+        <HeroField />
         <Container className="relative grid items-start gap-6 pb-14 pt-6 sm:pt-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-14 lg:pb-24 lg:pt-20">
           <div className="lg:sticky lg:top-28">
             <MadeFor />
