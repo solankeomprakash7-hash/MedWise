@@ -9,3 +9,7 @@
   # The Firebase web API key is public by design (every Firebase web app sends it to the browser);
   # data is protected by firestore.rules. Real secrets stay in Netlify's environment variables.
   SECRETS_SCAN_SMART_DETECTION_OMIT_VALUES = "AIzaSyDokxhZi3IFo94JabdMAnv7DFQxBsBwFSo"
+
+# Netlify's Next.js support, named here so it is always used (without it the build output is served as plain files: every page 404s).
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
