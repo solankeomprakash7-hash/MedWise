@@ -5,6 +5,7 @@ import { BookOpen, CircleHelp, Download, FlaskConical, Grid3x3, Home, IdCard, Se
 import PillNav, { type PillNavItem } from './reactbits/PillNav';
 import { InstallButton } from './help/InstallButton';
 import { cx } from './ui';
+import { withBase } from '@/lib/base';
 
 export const NAV = [
   { href: '/', label: 'Home', icon: Home },
@@ -27,14 +28,14 @@ export function Wordmark() {
 
 function WordmarkInner() {
   return (
-    <span className="flex items-center gap-2.5">
-      {/* the mark: an antibiotic disc with its clear zone */}
-      <span aria-hidden className="relative grid size-7 place-items-center rounded-full bg-agar">
-        <span className="absolute inset-[3px] rounded-full bg-bench" />
-        <span className="relative size-2.5 rounded-full bg-lawn" />
+    <span className="flex items-center gap-2">
+      {/* The MedWise logo as on the main MedWise site: the M mark (a faint light outline keeps its navy half
+          visible on the dark bar), the word in white, and "Bug & Drug" tucked underneath. */}
+      <img src={withBase('/brand/logo-mark.png')} alt="" width={252} height={272} className="h-[32px] w-auto [filter:drop-shadow(0_0_0.6px_rgba(255,255,255,0.9))_drop-shadow(0_0_6px_rgba(255,255,255,0.12))]" />
+      <span className="flex flex-col items-start gap-[3px]">
+        <img src={withBase('/brand/logo-word.png')} alt="MedWise" width={593} height={150} className="h-[19px] w-auto [filter:brightness(0)_invert(1)]" />
+        <span className="font-mono text-[0.625rem] uppercase leading-none tracking-[0.14em] text-agar [font-stretch:85%]">Bug&nbsp;&amp;&nbsp;Drug</span>
       </span>
-      <span className="text-[1.125rem] font-bold tracking-[-0.01em] [font-stretch:85%]">MedWise</span>
-      <span className="font-mono text-[0.75rem] uppercase tracking-[0.06em] text-agar [font-stretch:85%]">Bug&nbsp;&amp;&nbsp;Drug</span>
     </span>
   );
 }
