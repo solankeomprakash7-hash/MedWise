@@ -111,7 +111,7 @@ export default function Landing() {
             <MadeFor />
             <div className="mt-3"><HeroTitle text="Which antibiotic covers this bug?" lines={['Which antibiotic', 'covers this bug?']} /></div>
             <p className="mt-4 max-w-xl text-[1.0625rem] leading-relaxed text-bench-muted sm:mt-5 sm:text-xl">
-              {drugs.length} antibiotics against {orgs.length} organisms, {coverage.length.toLocaleString('en-IN')} coverage ratings, with India’s resistance built in.<span className="hidden sm:inline"> Then lessons and cases that turn it into prescribing.</span>
+              The one-stop place for anyone learning antibiotics: what each drug covers, the right dose, what to watch for, and when it fails on Indian wards.<span className="hidden sm:inline"> {drugs.length} antibiotics, {orgs.length} organisms, all in one place.</span>
             </p>
             <div className="mt-5 sm:mt-7"><HomeSearch items={searchItems} /></div>
             <div data-tour="matrix" className="mt-4 flex flex-wrap gap-2.5 sm:mt-5 sm:gap-3">
