@@ -22,6 +22,7 @@ export default function AboutPage() {
           <h1 className="sr-only">Dr Omprakash Solanke</h1>
           <div className="mt-3"><AboutName /></div>
           <p className="mt-3 text-[1.125rem] text-ink-soft">DNB General Medicine resident · Founder of MedWise</p>
+          <p className="mt-5 max-w-md text-[1.1875rem] leading-snug"><strong className="font-semibold">Stethoscope in one hand, AI in the other.</strong> I believe <strong className="bg-agar/25 px-1 font-semibold [box-decoration-break:clone]">doctors using AI will bring the next revolutionary change</strong> in healthcare and patient outcomes.</p>
           <p className="mt-6 max-w-md border-l-4 border-agar-deep pl-4 font-serif text-[1.375rem] italic leading-snug">“I build the learning tools I wish I’d had.”</p>
         </div>
       </div>
