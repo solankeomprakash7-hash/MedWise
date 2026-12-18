@@ -1,10 +1,12 @@
-import { OG_SIZE, OG_TYPE, ogImage } from '@/lib/og';
-import { homeCard } from '@/lib/ogCards';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 
-export const size = OG_SIZE;
-export const contentType = OG_TYPE;
-export const alt = 'MedWise Bug & Drug';
+// The link preview (WhatsApp, Instagram, etc.): a designed picture, assets/og-home.jpg.
+// Served from a route, not as app/opengraph-image.jpg, because the static file's URL gets the base path twice.
+export const size = { width: 1200, height: 630 };
+export const contentType = 'image/jpeg';
+export const alt = 'MedWise Bug & Drug: which antibiotic covers this bug? Free at medwisee.in/bug-and-drug';
 
 export default function Image() {
-  return ogImage(homeCard());
+  return new Response(readFileSync(path.join(process.cwd(), 'assets/og-home.jpg')), { headers: { 'content-type': 'image/jpeg' } });
 }
