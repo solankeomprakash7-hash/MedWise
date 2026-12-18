@@ -641,9 +641,9 @@ const ParticleText = ({
       const maxTextWidth = nextWidth * (s.align === 'left' ? 0.95 : 0.92);
       offCtx.font = font;
       let metrics = offCtx.measureText(content);
-      const measuredWidth = Math.max(1, metrics.width);
-      if (measuredWidth > maxTextWidth) {
-        resolvedSize = Math.max(18, resolvedSize * (maxTextWidth / measuredWidth));
+      // Variable fonts with an optical-size axis draw wider at small sizes, so shrink until it really fits.
+      for (let i = 0; i < 4 && metrics.width > maxTextWidth && resolvedSize > 18; i++) {
+        resolvedSize = Math.max(18, resolvedSize * (maxTextWidth / Math.max(1, metrics.width)) * 0.99);
         font = `${s.fontWeight} ${resolvedSize}px ${resolvedFamily}`;
         await waitForFonts(font);
         if (currentBuild !== buildId || !alive) return;
