@@ -31,7 +31,7 @@ export const TOGGLE_HELP = 'Student: learn antibiotics. Clinician: use them on t
 
 /** "Start in 30 seconds", Clinician view (the Student view keeps its built-in three steps). */
 export const CLINICIAN_STEPS = [
-  { title: 'Open Ward mode', text: 'Pick the syndrome and allergy; kidney details only if renal failure is suspected. Get the regimen and dose.', href: '/ward', cta: 'Open Ward mode' },
+  { title: 'Open Ward mode', text: 'Pick the syndrome and see the ICMR AMRTG 2025 regimen, with allergy and kidney flags.', href: '/ward', cta: 'Open Ward mode' },
   { title: 'Going to OT?', text: 'Check prophylaxis by specialty: what to give, when to re-dose, when to stop.', href: '/specialties?s=Surgery', cta: 'Surgical prophylaxis' },
   { title: 'Look up any drug', text: 'Dose by condition, kidney and liver changes, interactions, Indian brands.', href: '/reference/drugs', cta: 'Drug guide' },
 ];

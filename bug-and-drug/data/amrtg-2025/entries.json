@@ -11,6 +11,12 @@
     "comments_raw": "These are among the few conditions where combination antimicrobial therapy is contemplated as synergism of antimicrobials is established. If patient is stable, ideally wait for blood cultures and modify antibiotics based on culture results and complete 4-6 weeks of antibiotics. Two sets of blood cultures within 1 h of each other in patients with suspected endocarditis and acute sepsis and three sets of blood cultures spaced ≥6 h apart in cases of suspected subacute or chronic endocarditis are recommended for best results.",
     "first_line": [],
     "alternatives": [],
+    "drugs_mentioned": [
+      "benzylpenicillin",
+      "ampicillin",
+      "gentamicin",
+      "vancomycin"
+    ],
     "unlinked_drugs": [
       "weeksgentamicin"
     ],
@@ -36,7 +42,7 @@
     "comments_raw": "",
     "first_line": [
       {
-        "text": "Vancomycin 15mg/kg IV 12 hrly (maximum 1g 12 h) for 6 weeks + Gentamicin 1mg/kg IM IV 8 hrly for first 2 weeks",
+        "text": "Vancomycin 15mg/kg IV 12 hrly (maximum 1g 12 h) for 6 weeks + Gentamicin 1mg/kg IM or IV 8 hrly for first 2 weeks",
         "drugs": [
           "gentamicin",
           "vancomycin"
@@ -45,12 +51,17 @@
     ],
     "alternatives": [
       {
-        "text": "Daptomycin 10mg/kg every 24 hours + Gentamicin 1mg/kg IM IV 8hrly for first 2 weeks",
+        "text": "Daptomycin 10mg/kg every 24 hours + Gentamicin 1mg/kg IM or IV 8hrly for first 2 weeks",
         "drugs": [
           "gentamicin",
           "daptomycin"
         ]
       }
+    ],
+    "drugs_mentioned": [
+      "gentamicin",
+      "vancomycin",
+      "daptomycin"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.1",
@@ -72,43 +83,35 @@
     "comments_raw": "",
     "first_line": [
       {
-        "text": "Vancomycin 15mg/kg IV 12 hrly (maximum 1g 12 h) for 4-6 weeks +",
+        "text": "Vancomycin 15mg/kg IV 12 hrly (maximum 1g 12 h) for 4-6 weeks + Meropenem 1g IV q8h for 4-6 weeks",
         "drugs": [
-          "vancomycin"
-        ]
-      },
-      {
-        "text": "Meropenem 1g IV q8h for 4-6 weeks",
-        "drugs": [
+          "vancomycin",
           "meropenem"
         ]
       },
       {
-        "text": "Teicoplanin 12mg/kg IV 12 hrly x 3 doses followed by 6 - 12mg OD IV depending upon severity +",
+        "text": "Teicoplanin 12mg/kg IV 12 hrly x 3 doses followed by 6 - 12mg OD IV depending upon severity + Gentamicin 1mg/kg IM or IV 8 h for 4-6 weeks",
         "drugs": [
-          "teicoplanin"
-        ]
-      },
-      {
-        "text": "Gentamicin 1mg/kg IM IV 8 h for 4-6 weeks",
-        "drugs": [
+          "teicoplanin",
           "gentamicin"
         ]
       }
     ],
     "alternatives": [
       {
-        "text": "Daptomycin 10mg/kg IV OD +",
+        "text": "Daptomycin 10mg/kg IV OD + Meropenem 1g IV q8h Duration: 4-6 weeks",
         "drugs": [
-          "daptomycin"
-        ]
-      },
-      {
-        "text": "Meropenem 1g IV q8h Duration: 4-6 weeks",
-        "drugs": [
+          "daptomycin",
           "meropenem"
         ]
       }
+    ],
+    "drugs_mentioned": [
+      "teicoplanin",
+      "gentamicin",
+      "vancomycin",
+      "daptomycin",
+      "meropenem"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.1",
@@ -135,6 +138,7 @@
       }
     ],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.1",
     "source_url": "https://amrtg.icmr.org.in/section-info/1/2",
@@ -160,6 +164,7 @@
       }
     ],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.1",
     "source_url": "https://amrtg.icmr.org.in/section-info/1/2",
@@ -185,6 +190,7 @@
       }
     ],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.1",
     "source_url": "https://amrtg.icmr.org.in/section-info/1/3",
@@ -210,6 +216,7 @@
       }
     ],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.1",
     "source_url": "https://amrtg.icmr.org.in/section-info/1/3",
@@ -228,37 +235,13 @@
     "first_line_raw": "Penicillin G benzathine 0.6\nmillion {weight < 27 Kgs}, 1.2 million\n{>27Kgs} units IM as a single dose\nPenicillin V, 500 mg q8h for 10 days\nOr\nAmoxicillin 500 mg q8h for 10 days",
     "alternative_raw": "Confirmed penicillin\nallergy – Azithromycin 500 mg per oral / q24h for 5 days",
     "comments_raw": "Secondary prophylaxis:\nAn injection of 0.6-1.2 million units of Benzathine penicillin G\nintramuscularly every 3 weeks is the recommended regimen\nOr\nPenicillin V, 250 mg BD\nOr\nOral erythromycin 20 mg/Kg/dose Maximum dose of 500 mg BD.",
-    "first_line": [
-      {
-        "text": "Penicillin G benzathine 0.6 million {weight < 27 Kgs}, 1.2 million {>27Kgs} units IM as a single dose",
-        "drugs": [
-          "benzylpenicillin"
-        ]
-      },
-      {
-        "text": "Penicillin V, 500 mg q8h for 10 days Or",
-        "drugs": [
-          "phenoxymethylpenicillin"
-        ]
-      },
-      {
-        "text": "Amoxicillin 500 mg q8h for 10 days",
-        "drugs": [
-          "amoxicillin"
-        ]
-      }
-    ],
-    "alternatives": [
-      {
-        "text": "Confirmed penicillin",
-        "drugs": []
-      },
-      {
-        "text": "allergy – Azithromycin 500 mg per oral / q24h for 5 days",
-        "drugs": [
-          "azithromycin"
-        ]
-      }
+    "first_line": [],
+    "alternatives": [],
+    "drugs_mentioned": [
+      "benzylpenicillin",
+      "phenoxymethylpenicillin",
+      "azithromycin",
+      "amoxicillin"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.1",
@@ -266,7 +249,10 @@
     "guideline": "ICMR AMRTG 2025",
     "accessed_on": "2026-12-19",
     "population": "adult",
-    "parse_confidence": "high"
+    "parse_confidence": "low",
+    "low_reasons": [
+      "two drug lines with no \"Or\" or \"+\" between them"
+    ]
   },
   {
     "id": "2.1.1",
@@ -278,45 +264,15 @@
     "first_line_raw": "Ceftriaxone 2g IV\nq12h Or\nCefotaxime 2g IV q6h\n+\nMetronidazole 500mgIV q8h (10 mg/kg/dose)",
     "alternative_raw": "Inj Meropenem 2g IV q8h\nIn case of allergy to penicillins, cephalosporins and carbapenems antibiotics:\nVancomycin 1g IV q12h\n+\nAztreonam IV 2g q8h",
     "comments_raw": "To exclude TB, Nocardia, Aspergillus, Mucor, Cladophialophora, Candida, Cryptococcus neoformans, Entamoeba histolytica, Listeria monocytogenes. Duration of treatment: 3- 12 weeks (depending on resolution of lesions and symptoms.",
-    "first_line": [
-      {
-        "text": "Ceftriaxone 2g IV q12h",
-        "drugs": [
-          "ceftriaxone"
-        ]
-      },
-      {
-        "text": "Cefotaxime 2g IV q6h +",
-        "drugs": [
-          "cefotaxime"
-        ]
-      },
-      {
-        "text": "Metronidazole 500mgIV q8h (10 mg/kg/dose)",
-        "drugs": [
-          "metronidazole"
-        ]
-      }
-    ],
-    "alternatives": [
-      {
-        "text": "Inj Meropenem 2g IV q8h In case of allergy to penicillins, cephalosporins and carbapenems antibiotics:",
-        "drugs": [
-          "meropenem"
-        ]
-      },
-      {
-        "text": "Vancomycin 1g IV q12h +",
-        "drugs": [
-          "vancomycin"
-        ]
-      },
-      {
-        "text": "Aztreonam IV 2g q8h",
-        "drugs": [
-          "aztreonam"
-        ]
-      }
+    "first_line": [],
+    "alternatives": [],
+    "drugs_mentioned": [
+      "metronidazole",
+      "ceftriaxone",
+      "cefotaxime",
+      "vancomycin",
+      "meropenem",
+      "aztreonam"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.2",
@@ -324,7 +280,10 @@
     "guideline": "ICMR AMRTG 2025",
     "accessed_on": "2026-12-19",
     "population": "adult",
-    "parse_confidence": "high"
+    "parse_confidence": "low",
+    "low_reasons": [
+      "two drug lines with no \"Or\" or \"+\" between them"
+    ]
   },
   {
     "id": "2.1.2",
@@ -338,19 +297,18 @@
     "comments_raw": "Drain pus, rationalize antibiotics according to culture and sensitivity and continue for 3 to 12 weeks.",
     "first_line": [
       {
-        "text": "Meropenem 2g IV q8h +",
+        "text": "Meropenem 2g IV q8h + Vancomycin 25 mg/kg IV stat followed by 15mg/kg q 8-12h",
         "drugs": [
-          "meropenem"
-        ]
-      },
-      {
-        "text": "Vancomycin 25 mg/kg IV stat followed by 15mg/kg q 8-12h",
-        "drugs": [
+          "meropenem",
           "vancomycin"
         ]
       }
     ],
     "alternatives": [],
+    "drugs_mentioned": [
+      "vancomycin",
+      "meropenem"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.2",
     "source_url": "https://amrtg.icmr.org.in/section-info/2/1",
@@ -369,18 +327,27 @@
     "first_line_raw": "Acyclovir (use in all suspected sporadic viral encephalitis): 10 mg/kg IV q8h.\nDuration of IV acyclovir therapy: 14-21 days\n+\nCeftriaxone 2g IV q12h (when not certain bacterial or viral and\ntill CSF cell count, sugar, protein or culture results are available)\n+\nDoxycycline 100mg PO q12h/IV (Where scrub typhus is endemic)\nDuration: 10-14 days",
     "alternative_raw": "",
     "comments_raw": "Empiric therapy should be started immediately after drawing blood cultures pending results of tests.\nIf RDT positive, follow malaria treatment guidelines;\nAttempts to have tele consult from\nneurologist/ID Physician. (utilize govt tele consult services).\nUse CSF cultures, PCR tests and other serology markers to exclude pathogens and change to targeted therapy.",
-    "first_line": [],
+    "first_line": [
+      {
+        "text": "Acyclovir (use in all suspected sporadic viral encephalitis): 10 mg/kg IV q8h. Duration of IV acyclovir therapy: 14-21 days + Ceftriaxone 2g IV q12h (when not certain bacterial or viral and till CSF cell count, sugar, protein or culture results are available) + Doxycycline 100mg PO q12h/IV (Where scrub typhus is endemic) Duration: 10-14 days",
+        "drugs": [
+          "ceftriaxone",
+          "doxycycline"
+        ]
+      }
+    ],
     "alternatives": [],
+    "drugs_mentioned": [
+      "ceftriaxone",
+      "doxycycline"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.2",
     "source_url": "https://amrtg.icmr.org.in/section-info/2/2",
     "guideline": "ICMR AMRTG 2025",
     "accessed_on": "2026-12-19",
     "population": "adult",
-    "parse_confidence": "low",
-    "low_reasons": [
-      "a first-line option names no drug we have a page for"
-    ]
+    "parse_confidence": "high"
   },
   {
     "id": "2.3.1",
@@ -392,55 +359,13 @@
     "first_line_raw": "Ceftriaxone 2g IV 12 h Or\nCefotaxime 2g IV 4-6 h\n+\nVancomycin 25 mg/kg IV stat followed by 15mg/kg q 8-12h (if penicillin or\nCeftriaxone/\nCefotaxime resistance in pneumococcus is a concern)\nDuration:10-14 days",
     "alternative_raw": "In\nimmunocompromised and patients with age more than 50 yrs\nInj Meropenem 2g IV q8hr\n+\nVancomycin 25 mg/kg IV stat followed by 15mg/kg q8-12h\nDuration:10-14 days",
     "comments_raw": "Antibiotics should be started as soon as possible without waiting for CT scan or LP results.\nIf difficult to distinguish between meningitis and encephalitis, follow\nsame treatment as under encephalitis. Duration of therapy: 10-14 days.\nIf infection with Listeria spp. is\nsuspected, add Inj Ampicillin 2g q4h IV (immunocompromised/pregnant host) Duration of therapy in Listeria infections: 21 days.",
-    "first_line": [
-      {
-        "text": "Ceftriaxone 2g IV 12 h",
-        "drugs": [
-          "ceftriaxone"
-        ]
-      },
-      {
-        "text": "Cefotaxime 2g IV 4-6 h +",
-        "drugs": [
-          "cefotaxime"
-        ]
-      },
-      {
-        "text": "Vancomycin 25 mg/kg IV stat followed by 15mg/kg q 8-12h (if penicillin",
-        "drugs": [
-          "vancomycin"
-        ]
-      },
-      {
-        "text": "Ceftriaxone/",
-        "drugs": [
-          "ceftriaxone"
-        ]
-      },
-      {
-        "text": "Cefotaxime resistance in pneumococcus is a concern) Duration:10-14 days",
-        "drugs": [
-          "cefotaxime"
-        ]
-      }
-    ],
-    "alternatives": [
-      {
-        "text": "In immunocompromised and patients with age more than 50 yrs",
-        "drugs": []
-      },
-      {
-        "text": "Inj Meropenem 2g IV q8hr +",
-        "drugs": [
-          "meropenem"
-        ]
-      },
-      {
-        "text": "Vancomycin 25 mg/kg IV stat followed by 15mg/kg q8-12h Duration:10-14 days",
-        "drugs": [
-          "vancomycin"
-        ]
-      }
+    "first_line": [],
+    "alternatives": [],
+    "drugs_mentioned": [
+      "ceftriaxone",
+      "cefotaxime",
+      "vancomycin",
+      "meropenem"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.2",
@@ -448,7 +373,10 @@
     "guideline": "ICMR AMRTG 2025",
     "accessed_on": "2026-12-19",
     "population": "adult",
-    "parse_confidence": "high"
+    "parse_confidence": "low",
+    "low_reasons": [
+      "two drug lines with no \"Or\" or \"+\" between them"
+    ]
   },
   {
     "id": "2.4.1",
@@ -462,14 +390,9 @@
     "comments_raw": "For confirmed shunt infections, the shunt should be removed and a temporary external ventricular drain inserted. The shunt should be sent for cultures.\nAdjunctive intraventricular antibiotics are not\nroutinely necessary for treatment of CSF shunt infections.\nIntraventricular antibiotics may be required for: infections that are\nrefractory to appropriate systemic antibiotic therapy, infections caused by highly resistant organisms susceptible only to\nantimicrobials with poor CSF penetration, and infections in which the shunt cannot be removed. When intraventricular antibiotics are used, they should be administered in combination with\nintravenous therapy.\nUncomplicated shunt infections can be treated with a total course of 7–12 days of intra-ventricular and intravenous antibiotics.\nComplicated shunt infections can be treated with 2 weeks intra- ventricular (given OD) and 3 weeks intravenous antibiotics.\nComplicated shunt infections are defined for the purpose of this protocol as multiple compartment hydrocephalus, multiple organism shunt infection, severe peritonitis, or infections in other sites of\nthe body.",
     "first_line": [
       {
-        "text": "Vancomycin 25 mg/kg IV stat followed by 15mg/kg q 8-12h +",
+        "text": "Vancomycin 25 mg/kg IV stat followed by 15mg/kg q 8-12h + Ceftazidime 2g IV q8h",
         "drugs": [
-          "vancomycin"
-        ]
-      },
-      {
-        "text": "Ceftazidime 2g IV q8h",
-        "drugs": [
+          "vancomycin",
           "ceftazidime"
         ]
       },
@@ -481,6 +404,11 @@
       }
     ],
     "alternatives": [],
+    "drugs_mentioned": [
+      "ceftazidime",
+      "vancomycin",
+      "cefepime"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.2",
     "source_url": "https://amrtg.icmr.org.in/section-info/2/4",
@@ -501,19 +429,18 @@
     "comments_raw": "",
     "first_line": [
       {
-        "text": "Vancomycin 25 mg/kg IV stat followed by 15mg/kg q8-12h +",
+        "text": "Vancomycin 25 mg/kg IV stat followed by 15mg/kg q8-12h + Meropenem 2g IV 8 h",
         "drugs": [
-          "vancomycin"
-        ]
-      },
-      {
-        "text": "Meropenem 2g IV 8 h",
-        "drugs": [
+          "vancomycin",
           "meropenem"
         ]
       }
     ],
     "alternatives": [],
+    "drugs_mentioned": [
+      "vancomycin",
+      "meropenem"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.2",
     "source_url": "https://amrtg.icmr.org.in/section-info/2/4",
@@ -534,31 +461,22 @@
     "comments_raw": "Healthcare associated Ventriculitis and meningitis maybe a sequelae of infections occurring in the proximal part of CSF shunts.",
     "first_line": [
       {
-        "text": "Meropenem 2g IV q8h +",
+        "text": "Meropenem 2g IV q8h + Vancomycin 25 mg/kg IV stat followed by 15mg/kg q 8-12h + If local antibiograms of healthcare associated ventriculitis are suggestive of high incidence of carbapenem resistant Gram- negative bacteria; then add cover for carbapenem resistant organisms (Inj Fosfomycin 4g IV q6h or Inj Polymyxin B 15lacs IV stat and 7.5lacs IU BD) Duration of treatment: 14 -21 days",
         "drugs": [
-          "meropenem"
-        ]
-      },
-      {
-        "text": "Vancomycin 25 mg/kg IV stat followed by 15mg/kg q 8-12h +",
-        "drugs": [
-          "vancomycin"
-        ]
-      },
-      {
-        "text": "If local antibiograms of healthcare associated ventriculitis are suggestive of high incidence of carbapenem resistant Gram- negative bacteria; then add cover for carbapenem resistant organisms (Inj Fosfomycin 4g IV q6h",
-        "drugs": [
+          "meropenem",
+          "vancomycin",
+          "polymyxin-b",
           "fosfomycin-oral"
-        ]
-      },
-      {
-        "text": "Inj Polymyxin B 15lacs IV stat and 7.5lacs IU BD) Duration of treatment: 14 -21 days",
-        "drugs": [
-          "polymyxin-b"
         ]
       }
     ],
     "alternatives": [],
+    "drugs_mentioned": [
+      "polymyxin-b",
+      "vancomycin",
+      "fosfomycin-oral",
+      "meropenem"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.2",
     "source_url": "https://amrtg.icmr.org.in/section-info/2/5",
@@ -579,6 +497,7 @@
     "comments_raw": "",
     "first_line": [],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.3",
     "source_url": "https://amrtg.icmr.org.in/section-info/3/1",
@@ -622,6 +541,11 @@
         ]
       }
     ],
+    "drugs_mentioned": [
+      "co-trimoxazole",
+      "azithromycin",
+      "cefixime"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.3",
     "source_url": "https://amrtg.icmr.org.in/section-info/3/2",
@@ -655,6 +579,10 @@
       }
     ],
     "alternatives": [],
+    "drugs_mentioned": [
+      "azithromycin",
+      "ceftriaxone"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.3",
     "source_url": "https://amrtg.icmr.org.in/section-info/3/2",
@@ -680,6 +608,7 @@
       }
     ],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.3",
     "source_url": "https://amrtg.icmr.org.in/section-info/3/3",
@@ -714,6 +643,10 @@
         ]
       }
     ],
+    "drugs_mentioned": [
+      "piperacillin-tazobactam",
+      "cefoperazone-sulbactam"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.3",
     "source_url": "https://amrtg.icmr.org.in/section-info/3/4",
@@ -734,31 +667,27 @@
     "comments_raw": "Add Doxycycline 100mg q12h IV if from endemic area for rickettsial infections.\nDuration of therapy will depend upon:\n• Finding focus of infection\n• Identification of infectious agent\n• Patient clinical status\nIf blood cultures are negative at 48 hours and if patient is improving, antibiotics can be de-escalated.",
     "first_line": [
       {
-        "text": "Inj Meropenem 1g IV q8h +",
+        "text": "Inj Meropenem 1g IV q8h + Inj Teicoplanin 400mg IV q12h for 3 doses followed by 6-12mg/kg IV q24h",
         "drugs": [
-          "meropenem"
-        ]
-      },
-      {
-        "text": "Inj Teicoplanin 400mg IV q12h for 3 doses followed by 6-12mg/kg IV q24h",
-        "drugs": [
+          "meropenem",
           "teicoplanin"
         ]
       }
     ],
     "alternatives": [
       {
-        "text": "Inj Imipenem- cilastatin 1g stat and 500mg IV q6h +",
+        "text": "Inj Imipenem- cilastatin 1g stat and 500mg IV q6h + Inj vancomycin 25 mg/kg IV stat followed by 15mg/kg q8-12h",
         "drugs": [
-          "imipenem-cilastatin"
-        ]
-      },
-      {
-        "text": "Inj vancomycin 25 mg/kg IV stat followed by 15mg/kg q8-12h",
-        "drugs": [
+          "imipenem-cilastatin",
           "vancomycin"
         ]
       }
+    ],
+    "drugs_mentioned": [
+      "imipenem-cilastatin",
+      "teicoplanin",
+      "vancomycin",
+      "meropenem"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.3",
@@ -794,14 +723,9 @@
     ],
     "alternatives": [
       {
-        "text": "Meropenem 1g IV q8h +",
+        "text": "Meropenem 1g IV q8h + Polymyxin B 15-20 lakhs units IV stat, then 7.5-10 lakhs IV q12h",
         "drugs": [
-          "meropenem"
-        ]
-      },
-      {
-        "text": "Polymyxin B 15-20 lakhs units IV stat, then 7.5-10 lakhs IV q12h",
-        "drugs": [
+          "meropenem",
           "polymyxin-b"
         ]
       },
@@ -811,6 +735,12 @@
           "colistin"
         ]
       }
+    ],
+    "drugs_mentioned": [
+      "imipenem-cilastatin",
+      "polymyxin-b",
+      "meropenem",
+      "colistin"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.3",
@@ -837,6 +767,7 @@
       }
     ],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.3",
     "source_url": "https://amrtg.icmr.org.in/section-info/3/4",
@@ -857,7 +788,7 @@
     "comments_raw": "Most common cause of Oesophagitis is Candida, followed by HSV and CMV. Oesophageal Candidiasis can be picked up by endoscopic examination, HSV and CMV requires histopathology examination. Rule out immunocompromised condition (eg: HIV), if clinical diagnosis of esophagitis is made. Minimize or discontinue the use of broad-spectrum antimicrobial agents and immunosuppressants.",
     "first_line": [
       {
-        "text": "Fluconazole 6- 12mg/kg (200-400 mg orally IV on day 1 then 200 to 400 mg daily) for 2 weeks",
+        "text": "Fluconazole 6- 12mg/kg (200-400 mg orally or IV on day 1 then 200 to 400 mg daily) for 2 weeks",
         "drugs": []
       }
     ],
@@ -867,6 +798,7 @@
         "drugs": []
       }
     ],
+    "drugs_mentioned": [],
     "unlinked_drugs": [
       "fluconazole",
       "itraconazole"
@@ -900,6 +832,7 @@
         "drugs": []
       }
     ],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.4",
     "source_url": "https://amrtg.icmr.org.in/section-info/4/2",
@@ -940,6 +873,11 @@
         ]
       }
     ],
+    "drugs_mentioned": [
+      "azithromycin",
+      "ceftriaxone",
+      "cefixime"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.4",
     "source_url": "https://amrtg.icmr.org.in/section-info/4/2",
@@ -965,6 +903,7 @@
       }
     ],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.4",
     "source_url": "https://amrtg.icmr.org.in/section-info/4/2",
@@ -985,6 +924,7 @@
     "comments_raw": "",
     "first_line": [],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.4",
     "source_url": "https://amrtg.icmr.org.in/section-info/4/3",
@@ -1022,6 +962,10 @@
         ]
       }
     ],
+    "drugs_mentioned": [
+      "metronidazole",
+      "tinidazole"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.4",
     "source_url": "https://amrtg.icmr.org.in/section-info/4/4",
@@ -1042,41 +986,38 @@
     "comments_raw": "It is recommended to aspirate the abscess to look for possible pathogens.\nEmpiric regimes will cover for bacterial and amoebic etiology, and will need to be de-escalated based on aspirate results.\nDuration of therapy: 3-4 weeks",
     "first_line": [
       {
-        "text": "Ceftriaxone 2g IV OD +",
+        "text": "Ceftriaxone 2g IV OD + Metronidazole 750mg q8h",
         "drugs": [
-          "ceftriaxone"
-        ]
-      },
-      {
-        "text": "Metronidazole 750mg q8h",
-        "drugs": [
+          "ceftriaxone",
           "metronidazole"
         ]
       }
     ],
     "alternatives": [
       {
-        "text": "Piperacillin- tazobactam 4.5g IV q6h Or",
+        "text": "Piperacillin- tazobactam 4.5g IV q6h",
         "drugs": []
       },
       {
-        "text": "Meropenem 1g IV q8h Or",
+        "text": "Meropenem 1g IV q8h",
         "drugs": [
           "meropenem"
         ]
       },
       {
-        "text": "Cefoperazone- sulbactam 3g IV q12h +",
+        "text": "Cefoperazone- sulbactam 3g IV q12h + Metronidazole 750mg q8h",
         "drugs": [
-          "cefoperazone-sulbactam"
-        ]
-      },
-      {
-        "text": "Metronidazole 750mg q8h",
-        "drugs": [
+          "cefoperazone-sulbactam",
           "metronidazole"
         ]
       }
+    ],
+    "drugs_mentioned": [
+      "piperacillin-tazobactam",
+      "cefoperazone-sulbactam",
+      "metronidazole",
+      "ceftriaxone",
+      "meropenem"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.4",
@@ -1118,6 +1059,11 @@
         ]
       }
     ],
+    "drugs_mentioned": [
+      "amoxicillin-clavulanate",
+      "ceftriaxone",
+      "cefixime"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.4",
     "source_url": "https://amrtg.icmr.org.in/section-info/4/4",
@@ -1138,7 +1084,7 @@
     "comments_raw": "Drainage of biliary\ntract/reliving of any obstruction in biliary tract is of utmost\nimportance.\nDuration of therapy 5-7 days (if surgical drainage done and no\ncomplications like liver abscess identified)",
     "first_line": [
       {
-        "text": "Piperacillin-tazobactam 4.5g IV q6h Or",
+        "text": "Piperacillin-tazobactam 4.5g IV q6h",
         "drugs": [
           "piperacillin-tazobactam"
         ]
@@ -1152,7 +1098,7 @@
     ],
     "alternatives": [
       {
-        "text": "Meropenem 1g IV q8h Or",
+        "text": "Meropenem 1g IV q8h",
         "drugs": [
           "meropenem"
         ]
@@ -1163,6 +1109,12 @@
           "imipenem-cilastatin"
         ]
       }
+    ],
+    "drugs_mentioned": [
+      "piperacillin-tazobactam",
+      "cefoperazone-sulbactam",
+      "imipenem-cilastatin",
+      "meropenem"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.4",
@@ -1192,17 +1144,17 @@
     ],
     "alternatives": [
       {
-        "text": "Inj Ceftriaxone 2g IV OD +",
+        "text": "Inj Ceftriaxone 2g IV OD + Inj Metronidazole 500 mg IV q8h",
         "drugs": [
-          "ceftriaxone"
-        ]
-      },
-      {
-        "text": "Inj Metronidazole 500 mg IV q8h",
-        "drugs": [
+          "ceftriaxone",
           "metronidazole"
         ]
       }
+    ],
+    "drugs_mentioned": [
+      "amoxicillin-clavulanate",
+      "metronidazole",
+      "ceftriaxone"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.4",
@@ -1224,13 +1176,17 @@
     "comments_raw": "Surgery is the primary mode of treatment.",
     "first_line": [
       {
-        "text": "Inj Piperacillin- tazobactam 4.5g IVq6h Inj Cefoperazone- sulbactam 3g IV q12h for 7-10 days",
+        "text": "Inj Piperacillin- tazobactam 4.5g IVq6h",
+        "drugs": []
+      },
+      {
+        "text": "Inj Cefoperazone- sulbactam 3g IV q12h for 7-10 days",
         "drugs": []
       }
     ],
     "alternatives": [
       {
-        "text": "Imipenem-cilastatin 500mg IV q6h Or",
+        "text": "Imipenem-cilastatin 500mg IV q6h",
         "drugs": [
           "imipenem-cilastatin"
         ]
@@ -1241,6 +1197,12 @@
           "meropenem"
         ]
       }
+    ],
+    "drugs_mentioned": [
+      "piperacillin-tazobactam",
+      "cefoperazone-sulbactam",
+      "imipenem-cilastatin",
+      "meropenem"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.4",
@@ -1262,36 +1224,30 @@
     "comments_raw": "Ceftriaxone to be changed to oral cefixime when patient is afebrile.\nBL-BLI agents and carbapenems have very good anaerobic cover, so no need to add\nmetronidazole.\nDuration of therapy: 5-7 days",
     "first_line": [
       {
-        "text": "Ceftriaxone 2g IV q24h +",
+        "text": "Ceftriaxone 2g IV q24h + Inj Metronidazole 500 mg IV q8h",
         "drugs": [
-          "ceftriaxone"
-        ]
-      },
-      {
-        "text": "Inj Metronidazole 500 mg IV q8h Or",
-        "drugs": [
+          "ceftriaxone",
           "metronidazole"
         ]
       },
       {
-        "text": "Tab Cefixime 400 mg BD +",
+        "text": "Tab Cefixime 400 mg BD + Metronidazole 400 mg TDS",
         "drugs": [
-          "cefixime"
-        ]
-      },
-      {
-        "text": "Metronidazole 400 mg TDS",
-        "drugs": [
+          "cefixime",
           "metronidazole"
         ]
       }
     ],
     "alternatives": [
       {
-        "text": "Piperacillin-tazobactam 4.5 g IV q6h Or Cefoperazone- sulbactam 3g IV q12h",
+        "text": "Piperacillin-tazobactam 4.5 g IV q6h",
         "drugs": [
           "piperacillin-tazobactam"
         ]
+      },
+      {
+        "text": "Cefoperazone- sulbactam 3g IV q12h",
+        "drugs": []
       },
       {
         "text": "Ertapenem 1g IV q24h",
@@ -1299,6 +1255,14 @@
           "ertapenem"
         ]
       }
+    ],
+    "drugs_mentioned": [
+      "piperacillin-tazobactam",
+      "cefoperazone-sulbactam",
+      "metronidazole",
+      "ceftriaxone",
+      "ertapenem",
+      "cefixime"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.4",
@@ -1320,7 +1284,7 @@
     "comments_raw": "Duration of therapy: 5-7 days",
     "first_line": [
       {
-        "text": "Meropenem 1g IV q8h Or",
+        "text": "Meropenem 1g IV q8h",
         "drugs": [
           "meropenem"
         ]
@@ -1333,6 +1297,10 @@
       }
     ],
     "alternatives": [],
+    "drugs_mentioned": [
+      "imipenem-cilastatin",
+      "meropenem"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.4",
     "source_url": "https://amrtg.icmr.org.in/section-info/4/6",
@@ -1367,6 +1335,10 @@
         ]
       }
     ],
+    "drugs_mentioned": [
+      "piperacillin-tazobactam",
+      "cefoperazone-sulbactam"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.4",
     "source_url": "https://amrtg.icmr.org.in/section-info/4/7",
@@ -1387,13 +1359,13 @@
     "comments_raw": "Surgical drainage is required.\nDuration of therapy: 5-7 days (surgical drainage done and no complications like persistent\nabscess/collection identified).",
     "first_line": [
       {
-        "text": "Piperacillin- tazobactam 4.5g IV q6h Or",
+        "text": "Piperacillin- tazobactam 4.5g IV q6h",
         "drugs": [
           "piperacillin-tazobactam"
         ]
       },
       {
-        "text": "Cefoperazone- sulbactam 3g IV q12h Or",
+        "text": "Cefoperazone- sulbactam 3g IV q12h",
         "drugs": [
           "cefoperazone-sulbactam"
         ]
@@ -1407,7 +1379,7 @@
     ],
     "alternatives": [
       {
-        "text": "Meropenem 1g IV q8h Or",
+        "text": "Meropenem 1g IV q8h",
         "drugs": [
           "meropenem"
         ]
@@ -1418,6 +1390,13 @@
           "imipenem-cilastatin"
         ]
       }
+    ],
+    "drugs_mentioned": [
+      "piperacillin-tazobactam",
+      "cefoperazone-sulbactam",
+      "imipenem-cilastatin",
+      "meropenem",
+      "ertapenem"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.4",
@@ -1444,6 +1423,7 @@
       }
     ],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.4",
     "source_url": "https://amrtg.icmr.org.in/section-info/4/8",
@@ -1480,6 +1460,11 @@
         ]
       }
     ],
+    "drugs_mentioned": [
+      "teicoplanin",
+      "vancomycin",
+      "meropenem"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.4",
     "source_url": "https://amrtg.icmr.org.in/section-info/4/8",
@@ -1505,6 +1490,7 @@
       }
     ],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.4",
     "source_url": "https://amrtg.icmr.org.in/section-info/4/9",
@@ -1533,7 +1519,7 @@
     ],
     "alternatives": [
       {
-        "text": "Imipenem- cilastatin 500mg IV q6h Or",
+        "text": "Imipenem- cilastatin 500mg IV q6h",
         "drugs": []
       },
       {
@@ -1542,6 +1528,11 @@
           "meropenem"
         ]
       }
+    ],
+    "drugs_mentioned": [
+      "piperacillin-tazobactam",
+      "imipenem-cilastatin",
+      "meropenem"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.4",
@@ -1577,6 +1568,10 @@
         ]
       }
     ],
+    "drugs_mentioned": [
+      "nitrofurantoin",
+      "co-trimoxazole"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.5",
     "source_url": "https://amrtg.icmr.org.in/section-info/5/1",
@@ -1605,7 +1600,7 @@
     ],
     "alternatives": [
       {
-        "text": "Ertapenem 1g IV/IM q24h for 7-10 days Or",
+        "text": "Ertapenem 1g IV/IM q24h for 7-10 days",
         "drugs": [
           "ertapenem"
         ]
@@ -1622,6 +1617,12 @@
           "amikacin"
         ]
       }
+    ],
+    "drugs_mentioned": [
+      "piperacillin-tazobactam",
+      "cefoperazone-sulbactam",
+      "ertapenem",
+      "amikacin"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.5",
@@ -1643,6 +1644,7 @@
     "comments_raw": "",
     "first_line": [],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.6",
     "source_url": "https://amrtg.icmr.org.in/section-info/6/1",
@@ -1666,6 +1668,7 @@
     "comments_raw": "",
     "first_line": [],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.6",
     "source_url": "https://amrtg.icmr.org.in/section-info/6/2",
@@ -1689,20 +1692,10 @@
     "comments_raw": "Be vigilant and\nsuspect sepsis\nearly.\nThese\nsymptoms\nusually appear\nwithin 24 to 48\nhours after an\nabortion.\nObtain blood\nand cervical\ncultures to help\nguide antibiotic\ntherapy.",
     "first_line": [
       {
-        "text": "Ampicillin 2g IV q6h +",
+        "text": "Ampicillin 2g IV q6h + Gentamicin 5 mg/kg daily IV + Metronidazole 500 mg IV q8h",
         "drugs": [
-          "ampicillin"
-        ]
-      },
-      {
-        "text": "Gentamicin 5 mg/kg daily IV +",
-        "drugs": [
-          "gentamicin"
-        ]
-      },
-      {
-        "text": "Metronidazole 500 mg IV q8h Or",
-        "drugs": [
+          "ampicillin",
+          "gentamicin",
           "metronidazole"
         ]
       },
@@ -1715,17 +1708,19 @@
     ],
     "alternatives": [
       {
-        "text": "Clindamycin 600 IV q8h +",
+        "text": "Clindamycin 600 IV q8h + Gentamicin 5 mg/kg daily IV for 7-10 days",
         "drugs": [
-          "clindamycin"
-        ]
-      },
-      {
-        "text": "Gentamicin 5 mg/kg daily IV for 7-10 days",
-        "drugs": [
+          "clindamycin",
           "gentamicin"
         ]
       }
+    ],
+    "drugs_mentioned": [
+      "amoxicillin-clavulanate",
+      "metronidazole",
+      "clindamycin",
+      "ampicillin",
+      "gentamicin"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.6",
@@ -1761,6 +1756,10 @@
         ]
       }
     ],
+    "drugs_mentioned": [
+      "piperacillin-tazobactam",
+      "meropenem"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.6",
     "source_url": "https://amrtg.icmr.org.in/section-info/6/3",
@@ -1781,6 +1780,7 @@
     "comments_raw": "",
     "first_line": [],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.6",
     "source_url": "https://amrtg.icmr.org.in/section-info/6/4",
@@ -1824,6 +1824,11 @@
         ]
       }
     ],
+    "drugs_mentioned": [
+      "amoxicillin-clavulanate",
+      "piperacillin-tazobactam",
+      "ertapenem"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.6",
     "source_url": "https://amrtg.icmr.org.in/section-info/6/5",
@@ -1844,37 +1849,33 @@
     "comments_raw": "Seen in young, sexually active with no structural urinary tract abnormality.",
     "first_line": [
       {
-        "text": "Ceftriaxone 500mg IM Stat +",
+        "text": "Ceftriaxone 500mg IM Stat + Doxycycline 100mg BD for 10 days",
         "drugs": [
-          "ceftriaxone"
-        ]
-      },
-      {
-        "text": "Doxycycline 100mg BD for 10 days",
-        "drugs": [
+          "ceftriaxone",
           "doxycycline"
         ]
       }
     ],
     "alternatives": [
       {
-        "text": "Tab Cefixime 800mg stat +",
+        "text": "Tab Cefixime 800mg stat + Doxycycline 100mg BD for 10 days",
         "drugs": [
-          "cefixime"
-        ]
-      },
-      {
-        "text": "Doxycycline 100mg BD for 10 days",
-        "drugs": [
+          "cefixime",
           "doxycycline"
         ]
       },
       {
-        "text": "Or Azithromycin 1g stat",
+        "text": "Azithromycin 1g stat",
         "drugs": [
           "azithromycin"
         ]
       }
+    ],
+    "drugs_mentioned": [
+      "azithromycin",
+      "ceftriaxone",
+      "doxycycline",
+      "cefixime"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.6",
@@ -1896,6 +1897,7 @@
     "comments_raw": "",
     "first_line": [],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.6",
     "source_url": "https://amrtg.icmr.org.in/section-info/6/6",
@@ -1919,31 +1921,26 @@
     "comments_raw": "",
     "first_line": [
       {
-        "text": "Ceftriaxone 500 IM Stat +",
+        "text": "Ceftriaxone 500 IM Stat + Doxycycline 100mg BD for 10 days",
         "drugs": [
-          "ceftriaxone"
-        ]
-      },
-      {
-        "text": "Doxycycline 100mg BD for 10 days",
-        "drugs": [
+          "ceftriaxone",
           "doxycycline"
         ]
       }
     ],
     "alternatives": [
       {
-        "text": "Tab Cefixime 800mg stat +",
+        "text": "Tab Cefixime 800mg stat + Doxycycline 100mg BD for 10 days",
         "drugs": [
-          "cefixime"
-        ]
-      },
-      {
-        "text": "Doxycycline 100mg BD for 10 days",
-        "drugs": [
+          "cefixime",
           "doxycycline"
         ]
       }
+    ],
+    "drugs_mentioned": [
+      "ceftriaxone",
+      "doxycycline",
+      "cefixime"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.6",
@@ -1963,21 +1960,12 @@
     "first_line_raw": "Amoxicillin- clavulanate 1g BD Or\nPiperacillin-\ntazobactam 4.5g IV 6 hrly",
     "alternative_raw": "Ertapenem 1g IV OD for 7-10 days",
     "comments_raw": "Urine and prostatic massage specimen for cultures to be collected before antibiotics.\nDuration of therapy 14 days or longer if complications like abscess present.",
-    "first_line": [
-      {
-        "text": "Amoxicillin- clavulanate 1g BD Piperacillin- tazobactam 4.5g IV 6 hrly",
-        "drugs": [
-          "amoxicillin-clavulanate"
-        ]
-      }
-    ],
-    "alternatives": [
-      {
-        "text": "Ertapenem 1g IV OD for 7-10 days",
-        "drugs": [
-          "ertapenem"
-        ]
-      }
+    "first_line": [],
+    "alternatives": [],
+    "drugs_mentioned": [
+      "amoxicillin-clavulanate",
+      "piperacillin-tazobactam",
+      "ertapenem"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.6",
@@ -1985,7 +1973,10 @@
     "guideline": "ICMR AMRTG 2025",
     "accessed_on": "2026-12-19",
     "population": "adult",
-    "parse_confidence": "high"
+    "parse_confidence": "low",
+    "low_reasons": [
+      "a first-line option names no drug we have a page for"
+    ]
   },
   {
     "id": "6.8.1",
@@ -2007,17 +1998,17 @@
     ],
     "alternatives": [
       {
-        "text": "Clindamycin 600-900mg IV q8h +",
+        "text": "Clindamycin 600-900mg IV q8h + Gentamicin 5mg/kg IV OD (if penicillin allergic) for 7- 14 days",
         "drugs": [
-          "clindamycin"
-        ]
-      },
-      {
-        "text": "Gentamicin 5mg/kg IV OD (if penicillin allergic) for 7- 14 days",
-        "drugs": [
+          "clindamycin",
           "gentamicin"
         ]
       }
+    ],
+    "drugs_mentioned": [
+      "piperacillin-tazobactam",
+      "clindamycin",
+      "gentamicin"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.6",
@@ -2047,6 +2038,10 @@
       }
     ],
     "alternatives": [],
+    "drugs_mentioned": [
+      "imipenem-cilastatin",
+      "meropenem"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.6",
     "source_url": "https://amrtg.icmr.org.in/section-info/6/8",
@@ -2067,6 +2062,7 @@
     "comments_raw": "",
     "first_line": [],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.6",
     "source_url": "https://amrtg.icmr.org.in/section-info/6/9",
@@ -2090,20 +2086,10 @@
     "comments_raw": "",
     "first_line": [
       {
-        "text": "Ampicillin 2g IV q6h +",
+        "text": "Ampicillin 2g IV q6h + Gentamicin 5 mg/kg daily OD IV + Metronidazole 500mg IV q8 h",
         "drugs": [
-          "ampicillin"
-        ]
-      },
-      {
-        "text": "Gentamicin 5 mg/kg daily OD IV +",
-        "drugs": [
-          "gentamicin"
-        ]
-      },
-      {
-        "text": "Metronidazole 500mg IV q8 h Or",
-        "drugs": [
+          "ampicillin",
+          "gentamicin",
           "metronidazole"
         ]
       },
@@ -2116,17 +2102,19 @@
     ],
     "alternatives": [
       {
-        "text": "Clindamycin 600 IV q8h +",
+        "text": "Clindamycin 600 IV q8h + Gentamicin 5 mg/kg daily IV for 7-10 days",
         "drugs": [
-          "clindamycin"
-        ]
-      },
-      {
-        "text": "Gentamicin 5 mg/kg daily IV for 7-10 days",
-        "drugs": [
+          "clindamycin",
           "gentamicin"
         ]
       }
+    ],
+    "drugs_mentioned": [
+      "amoxicillin-clavulanate",
+      "metronidazole",
+      "clindamycin",
+      "ampicillin",
+      "gentamicin"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.6",
@@ -2146,27 +2134,12 @@
     "first_line_raw": "Inj Piperacillin-tazobactam 4.5g IV q6h for 7-14 days",
     "alternative_raw": "Imipenem 500mg IV q6h / Meropenem 1-2g IV q8h\n+/-\nAmikacin 15 mg/kg IV OD\nfor 7-10 days",
     "comments_raw": "If the patient is in septic shock, consider adding Vancomycin or Teicoplanin to cover MRSA.",
-    "first_line": [
-      {
-        "text": "Inj Piperacillin-tazobactam 4.5g IV q6h for 7-14 days",
-        "drugs": [
-          "piperacillin-tazobactam"
-        ]
-      }
-    ],
-    "alternatives": [
-      {
-        "text": "Imipenem 500mg IV q6h / Meropenem 1-2g IV q8h +/-",
-        "drugs": [
-          "meropenem"
-        ]
-      },
-      {
-        "text": "Amikacin 15 mg/kg IV OD for 7-10 days",
-        "drugs": [
-          "amikacin"
-        ]
-      }
+    "first_line": [],
+    "alternatives": [],
+    "drugs_mentioned": [
+      "piperacillin-tazobactam",
+      "meropenem",
+      "amikacin"
     ],
     "unlinked_drugs": [
       "imipenem"
@@ -2176,7 +2149,10 @@
     "guideline": "ICMR AMRTG 2025",
     "accessed_on": "2026-12-19",
     "population": "adult",
-    "parse_confidence": "high"
+    "parse_confidence": "low",
+    "low_reasons": [
+      "two drug lines with no \"Or\" or \"+\" between them"
+    ]
   },
   {
     "id": "7.1.1",
@@ -2195,6 +2171,7 @@
       }
     ],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.7",
     "source_url": "https://amrtg.icmr.org.in/section-info/7/1",
@@ -2220,6 +2197,7 @@
       }
     ],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.7",
     "source_url": "https://amrtg.icmr.org.in/section-info/7/1",
@@ -2245,6 +2223,7 @@
       }
     ],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.7",
     "source_url": "https://amrtg.icmr.org.in/section-info/7/2",
@@ -2270,6 +2249,7 @@
       }
     ],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.7",
     "source_url": "https://amrtg.icmr.org.in/section-info/7/3",
@@ -2290,13 +2270,13 @@
     "comments_raw": "",
     "first_line": [
       {
-        "text": "Amoxicillin 1000 mg q8h for 5-7 days Or",
+        "text": "Amoxicillin 1000 mg q8h for 5-7 days",
         "drugs": [
           "amoxicillin"
         ]
       },
       {
-        "text": "Amoxicillin-clavulanate 1.2g IV q8h in adults for 5 -7 days Or",
+        "text": "Amoxicillin-clavulanate 1.2g IV q8h in adults for 5 -7 days",
         "drugs": [
           "amoxicillin-clavulanate"
         ]
@@ -2310,7 +2290,7 @@
     ],
     "alternatives": [
       {
-        "text": "Cefixime 400mg BD for 7 days Or",
+        "text": "Cefixime 400mg BD for 7 days",
         "drugs": [
           "cefixime"
         ]
@@ -2321,6 +2301,12 @@
           "doxycycline"
         ]
       }
+    ],
+    "drugs_mentioned": [
+      "amoxicillin-clavulanate",
+      "amoxicillin",
+      "doxycycline",
+      "cefixime"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.7",
@@ -2347,6 +2333,7 @@
       }
     ],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.7",
     "source_url": "https://amrtg.icmr.org.in/section-info/7/3",
@@ -2372,6 +2359,7 @@
       }
     ],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.7",
     "source_url": "https://amrtg.icmr.org.in/section-info/7/4",
@@ -2406,24 +2394,22 @@
         ]
       },
       {
-        "text": "Piperacillin- tazobactam 4.5g IV 8h",
+        "text": "Piperacillin- tazobactam 4.5g IV 8h or Cefepime or Ceftazidime 2g IV OD and Metronidazole (in immunocompromised or intracranial extension/ diabetes mellitus)",
         "drugs": [
-          "piperacillin-tazobactam"
-        ]
-      },
-      {
-        "text": "Cefepime",
-        "drugs": [
+          "piperacillin-tazobactam",
+          "metronidazole",
+          "ceftazidime",
           "cefepime"
         ]
-      },
-      {
-        "text": "Ceftazidime 2g IV OD and Metronidazole (in immunocompromised or intracranial extension/ diabetes mellitus)",
-        "drugs": [
-          "metronidazole",
-          "ceftazidime"
-        ]
       }
+    ],
+    "drugs_mentioned": [
+      "amoxicillin-clavulanate",
+      "piperacillin-tazobactam",
+      "metronidazole",
+      "ceftazidime",
+      "cefuroxime",
+      "cefepime"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.7",
@@ -2452,6 +2438,9 @@
       }
     ],
     "alternatives": [],
+    "drugs_mentioned": [
+      "amoxicillin-clavulanate"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.7",
     "source_url": "https://amrtg.icmr.org.in/section-info/7/5",
@@ -2470,33 +2459,13 @@
     "first_line_raw": "Piperacillin- tazobactam\n4.5g IV q6h Or\nCeftazidime 2g IV q8h\nfor 4-6 weeks",
     "alternative_raw": "Meropenem 1g IV q8h\n/Imipenem- cilastatin 500mg IV q6h\nfor 4-6 weeks",
     "comments_raw": "Debridement may be required.\nSend samples for culture at the\nearliest (from ear canal or surgical debridement specimen).\nEvaluate for osteomyelitis; Do CT or MRI, if bone is involved.",
-    "first_line": [
-      {
-        "text": "Piperacillin- tazobactam 4.5g IV q6h",
-        "drugs": [
-          "piperacillin-tazobactam"
-        ]
-      },
-      {
-        "text": "Ceftazidime 2g IV q8h for 4-6 weeks",
-        "drugs": [
-          "ceftazidime"
-        ]
-      }
-    ],
-    "alternatives": [
-      {
-        "text": "Meropenem 1g IV q8h",
-        "drugs": [
-          "meropenem"
-        ]
-      },
-      {
-        "text": "/Imipenem- cilastatin 500mg IV q6h for 4-6 weeks",
-        "drugs": [
-          "imipenem-cilastatin"
-        ]
-      }
+    "first_line": [],
+    "alternatives": [],
+    "drugs_mentioned": [
+      "piperacillin-tazobactam",
+      "imipenem-cilastatin",
+      "ceftazidime",
+      "meropenem"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.7",
@@ -2504,7 +2473,10 @@
     "guideline": "ICMR AMRTG 2025",
     "accessed_on": "2026-12-19",
     "population": "adult",
-    "parse_confidence": "high"
+    "parse_confidence": "low",
+    "low_reasons": [
+      "two drug lines with no \"Or\" or \"+\" between them"
+    ]
   },
   {
     "id": "7.6.1",
@@ -2526,17 +2498,17 @@
     ],
     "alternatives": [
       {
-        "text": "Inj Ceftriaxone 2g IV OD +",
+        "text": "Inj Ceftriaxone 2g IV OD + Inj Metronidazole 500mg IV TDS for 7 days",
         "drugs": [
-          "ceftriaxone"
-        ]
-      },
-      {
-        "text": "Inj Metronidazole 500mg IV TDS for 7 days",
-        "drugs": [
+          "ceftriaxone",
           "metronidazole"
         ]
       }
+    ],
+    "drugs_mentioned": [
+      "amoxicillin-clavulanate",
+      "metronidazole",
+      "ceftriaxone"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.7",
@@ -2556,39 +2528,14 @@
     "first_line_raw": "Inj Piperacillin-tazobactam 4.5g IV q6h\n+\nInj Clindamycin 600mg IV TDS for 7 days",
     "alternative_raw": "Inj Meropenem 1g IV TDS\n+\nInj Vancomycin 1g q12h/ Inj\nTeicoplanin 400mg IV BD for 3 doses and then 400mg OD for 7 days",
     "comments_raw": "Work up for tuberculosis as per indication.\nTreatment for 2-3 weeks depending on source control and patient's clinical response.",
-    "first_line": [
-      {
-        "text": "Inj Piperacillin-tazobactam 4.5g IV q6h +",
-        "drugs": [
-          "piperacillin-tazobactam"
-        ]
-      },
-      {
-        "text": "Inj Clindamycin 600mg IV TDS for 7 days",
-        "drugs": [
-          "clindamycin"
-        ]
-      }
-    ],
-    "alternatives": [
-      {
-        "text": "Inj Meropenem 1g IV TDS +",
-        "drugs": [
-          "meropenem"
-        ]
-      },
-      {
-        "text": "Inj Vancomycin 1g q12h/ Inj",
-        "drugs": [
-          "vancomycin"
-        ]
-      },
-      {
-        "text": "Teicoplanin 400mg IV BD for 3 doses and then 400mg OD for 7 days",
-        "drugs": [
-          "teicoplanin"
-        ]
-      }
+    "first_line": [],
+    "alternatives": [],
+    "drugs_mentioned": [
+      "piperacillin-tazobactam",
+      "clindamycin",
+      "teicoplanin",
+      "vancomycin",
+      "meropenem"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.7",
@@ -2596,7 +2543,10 @@
     "guideline": "ICMR AMRTG 2025",
     "accessed_on": "2026-12-19",
     "population": "adult",
-    "parse_confidence": "high"
+    "parse_confidence": "low",
+    "low_reasons": [
+      "two drug lines with no \"Or\" or \"+\" between them"
+    ]
   },
   {
     "id": "8.1.1",
@@ -2620,6 +2570,7 @@
         "drugs": []
       }
     ],
+    "drugs_mentioned": [],
     "unlinked_drugs": [
       "clotrimazole",
       "fluconazole"
@@ -2653,6 +2604,7 @@
         "drugs": []
       }
     ],
+    "drugs_mentioned": [],
     "unlinked_drugs": [
       "fluconazole",
       "itraconazole"
@@ -2676,6 +2628,11 @@
     "comments_raw": "Fluctuant paronychia is usually treated with incision and drainage.",
     "first_line": [],
     "alternatives": [],
+    "drugs_mentioned": [
+      "amoxicillin-clavulanate",
+      "amoxicillin",
+      "cefalexin"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.9",
     "source_url": "https://amrtg.icmr.org.in/section-info/9/1",
@@ -2699,6 +2656,9 @@
     "comments_raw": "Wash skin, remove crust and use disinfectants.",
     "first_line": [],
     "alternatives": [],
+    "drugs_mentioned": [
+      "fusidic-acid"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.9",
     "source_url": "https://amrtg.icmr.org.in/section-info/9/2",
@@ -2707,7 +2667,7 @@
     "population": "adult",
     "parse_confidence": "low",
     "low_reasons": [
-      "a first-line option names no drug we have a page for"
+      "two drug lines with no \"Or\" or \"+\" between them"
     ]
   },
   {
@@ -2722,6 +2682,12 @@
     "comments_raw": "",
     "first_line": [],
     "alternatives": [],
+    "drugs_mentioned": [
+      "amoxicillin-clavulanate",
+      "fusidic-acid",
+      "amoxicillin",
+      "cefalexin"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.9",
     "source_url": "https://amrtg.icmr.org.in/section-info/9/2",
@@ -2730,7 +2696,7 @@
     "population": "adult",
     "parse_confidence": "low",
     "low_reasons": [
-      "a first-line option names no drug we have a page for"
+      "two drug lines with no \"Or\" or \"+\" between them"
     ]
   },
   {
@@ -2745,7 +2711,7 @@
     "comments_raw": "Duration of therapy is 5 to 7 days based on clinical response.",
     "first_line": [
       {
-        "text": "Prefer β-lactams. Penicillin V 250-500 q6h Or",
+        "text": "Prefer β-lactams. Penicillin V 250-500 q6h",
         "drugs": [
           "phenoxymethylpenicillin"
         ]
@@ -2782,6 +2748,14 @@
           "clindamycin"
         ]
       }
+    ],
+    "drugs_mentioned": [
+      "phenoxymethylpenicillin",
+      "amoxicillin",
+      "cloxacillin",
+      "clindamycin",
+      "cefalexin",
+      "cefadroxil"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.9",
@@ -2829,6 +2803,12 @@
         ]
       }
     ],
+    "drugs_mentioned": [
+      "amoxicillin-clavulanate",
+      "clindamycin",
+      "cefuroxime",
+      "cefazolin"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.9",
     "source_url": "https://amrtg.icmr.org.in/section-info/9/3",
@@ -2863,6 +2843,10 @@
         ]
       }
     ],
+    "drugs_mentioned": [
+      "co-trimoxazole",
+      "doxycycline"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.9",
     "source_url": "https://amrtg.icmr.org.in/section-info/9/3",
@@ -2881,25 +2865,11 @@
     "first_line_raw": "Inj Piperacillin- tazobactam 4.5g q6h\n±\nVancomycin 15 to 20\nmg/kg/dose every 8\nto 12 hours\nalong with surgical debridement",
     "alternative_raw": "As per culture susceptibility reports",
     "comments_raw": "Duration of therapy is 7 to 10 days based on severity.",
-    "first_line": [
-      {
-        "text": "Inj Piperacillin- tazobactam 4.5g q6h ±",
-        "drugs": [
-          "piperacillin-tazobactam"
-        ]
-      },
-      {
-        "text": "Vancomycin 15 to 20 mg/kg/dose every 8 to 12 hours along with surgical debridement",
-        "drugs": [
-          "vancomycin"
-        ]
-      }
-    ],
-    "alternatives": [
-      {
-        "text": "As per culture susceptibility reports",
-        "drugs": []
-      }
+    "first_line": [],
+    "alternatives": [],
+    "drugs_mentioned": [
+      "piperacillin-tazobactam",
+      "vancomycin"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.9",
@@ -2907,7 +2877,10 @@
     "guideline": "ICMR AMRTG 2025",
     "accessed_on": "2026-12-19",
     "population": "adult",
-    "parse_confidence": "high"
+    "parse_confidence": "low",
+    "low_reasons": [
+      "two drug lines with no \"Or\" or \"+\" between them"
+    ]
   },
   {
     "id": "9.4.1",
@@ -2921,6 +2894,12 @@
     "comments_raw": "These patients are extremely ill and should be\ntransferred\nimmediately to the intensive care unit.\nThe treatment of\nnecrotizing fasciitis is surgery, and no time should be wasted\ncalling for a surgical consult. The earlier the surgery is\nundertaken, the better the outcome. Based on culture reports, prompt de- escalation should be done.\nGram stain may be used for de-\nescalation.",
     "first_line": [],
     "alternatives": [],
+    "drugs_mentioned": [
+      "piperacillin-tazobactam",
+      "clindamycin",
+      "vancomycin",
+      "meropenem"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.9",
     "source_url": "https://amrtg.icmr.org.in/section-info/9/4",
@@ -2929,7 +2908,7 @@
     "population": "adult",
     "parse_confidence": "low",
     "low_reasons": [
-      "a first-line option names no drug we have a page for"
+      "two drug lines with no \"Or\" or \"+\" between them"
     ]
   },
   {
@@ -2942,49 +2921,15 @@
     "first_line_raw": "Amoxicillin- clavulanic acid\n1g+200 mg q8h IV) Or\nCefalexin 500 mg q8h per oral\nOr\nInj Cloxacillin 2g q6h IV\nOr\n500 mg q6h per oral Or\nInj Cefazolin 1g q8h Duration: 48-72 hours after clinical\nimprovement and adequate source\ncontrol",
     "alternative_raw": "In case of primary pyomyositis with features of sepsis, consider\nInj Piperacillin- tazobactam 4.5g q6h\n+\nInj Vancomycin 15-\n20 mg/kg/day every\n8 to 12 hours.\nDuration: 48-72 hours after clinical improvement and adequate source control",
     "comments_raw": "Optimize antibiotics based on pus culture and susceptibility report.",
-    "first_line": [
-      {
-        "text": "Amoxicillin- clavulanic acid 1g+200 mg q8h IV)",
-        "drugs": [
-          "amoxicillin-clavulanate"
-        ]
-      },
-      {
-        "text": "Cefalexin 500 mg q8h per oral Or",
-        "drugs": [
-          "cefalexin"
-        ]
-      },
-      {
-        "text": "Inj Cloxacillin 2g q6h IV Or 500 mg q6h per oral",
-        "drugs": [
-          "cloxacillin"
-        ]
-      },
-      {
-        "text": "Inj Cefazolin 1g q8h Duration: 48-72 hours after clinical improvement and adequate source control",
-        "drugs": [
-          "cefazolin"
-        ]
-      }
-    ],
-    "alternatives": [
-      {
-        "text": "In case of primary pyomyositis with features of sepsis, consider",
-        "drugs": []
-      },
-      {
-        "text": "Inj Piperacillin- tazobactam 4.5g q6h +",
-        "drugs": [
-          "piperacillin-tazobactam"
-        ]
-      },
-      {
-        "text": "Inj Vancomycin 15- 20 mg/kg/day every 8 to 12 hours. Duration: 48-72 hours after clinical improvement and adequate source control",
-        "drugs": [
-          "vancomycin"
-        ]
-      }
+    "first_line": [],
+    "alternatives": [],
+    "drugs_mentioned": [
+      "amoxicillin-clavulanate",
+      "piperacillin-tazobactam",
+      "cloxacillin",
+      "vancomycin",
+      "cefazolin",
+      "cefalexin"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.9",
@@ -2992,7 +2937,11 @@
     "guideline": "ICMR AMRTG 2025",
     "accessed_on": "2026-12-19",
     "population": "adult",
-    "parse_confidence": "high"
+    "parse_confidence": "low",
+    "low_reasons": [
+      "two drug lines with no \"Or\" or \"+\" between them",
+      "a first-line option names no drug we have a page for"
+    ]
   },
   {
     "id": "9.6.1",
@@ -3006,6 +2955,14 @@
     "comments_raw": "Non-infectious causes of folliculitis include: excessive use of oils\n(especially in hot humid season), waxing, epilation, occlusive dressings, etc.\nIn case of recurrent lesions, look for nasal Staphylococcus\ncarriage.\nSimple cases of Gram- negative folliculitis,\nStaphylococcal\nfolliculitis, will generally resolve spontaneously after 7 to 10 days with good skin hygiene.\nA large furuncle may also require drainage.",
     "first_line": [],
     "alternatives": [],
+    "drugs_mentioned": [
+      "amoxicillin-clavulanate",
+      "fusidic-acid",
+      "amoxicillin",
+      "cloxacillin",
+      "cefalexin",
+      "cefadroxil"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.9",
     "source_url": "https://amrtg.icmr.org.in/section-info/9/6",
@@ -3014,6 +2971,7 @@
     "population": "adult",
     "parse_confidence": "low",
     "low_reasons": [
+      "two drug lines with no \"Or\" or \"+\" between them",
       "a first-line option names no drug we have a page for"
     ]
   },
@@ -3029,6 +2987,7 @@
     "comments_raw": "",
     "first_line": [],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.9",
     "source_url": "https://amrtg.icmr.org.in/section-info/9/6",
@@ -3063,6 +3022,10 @@
         ]
       }
     ],
+    "drugs_mentioned": [
+      "co-trimoxazole",
+      "amoxicillin"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.9",
     "source_url": "https://amrtg.icmr.org.in/section-info/9/6",
@@ -3083,11 +3046,16 @@
     "comments_raw": "",
     "first_line": [
       {
-        "text": "Itraconazole 100- 200mg/day for 3 weeks Fluconazole 100- 200mg/day for 1-2 weeks*",
+        "text": "Itraconazole 100- 200mg/day for 3 weeks",
+        "drugs": []
+      },
+      {
+        "text": "Fluconazole 100- 200mg/day for 1-2 weeks*",
         "drugs": []
       }
     ],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [
       "itraconazole",
       "fluconazole"
@@ -3109,18 +3077,25 @@
     "first_line_raw": "Topical Permethrin\n+\nMetronidazole 400mg q12h\nDuration based on clinical response; may range from weeks to\nmonths.",
     "alternative_raw": "",
     "comments_raw": "",
-    "first_line": [],
+    "first_line": [
+      {
+        "text": "Topical Permethrin + Metronidazole 400mg q12h Duration based on clinical response; may range from weeks to months.",
+        "drugs": [
+          "metronidazole"
+        ]
+      }
+    ],
     "alternatives": [],
+    "drugs_mentioned": [
+      "metronidazole"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.9",
     "source_url": "https://amrtg.icmr.org.in/section-info/9/6",
     "guideline": "ICMR AMRTG 2025",
     "accessed_on": "2026-12-19",
     "population": "adult",
-    "parse_confidence": "low",
-    "low_reasons": [
-      "a first-line option names no drug we have a page for"
-    ]
+    "parse_confidence": "high"
   },
   {
     "id": "9.6.6",
@@ -3139,6 +3114,7 @@
       }
     ],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [
       "itraconazole"
     ],
@@ -3161,13 +3137,13 @@
     "comments_raw": "Start antibiotic\ntreatment as soon as\npossible. Take samples\nfor microbiological\ntesting before, or as\nclose as possible to the\nstart of treatment.\nWhen choosing an\nantibiotic, take account\nof severity, risk of\ncomplications, previous\nmicrobiological results\nand antibiotic use.\nEmpiric antibiotic\nregimen should include\nan agent active\nagainst Staphylococcus\naureus, including\nmethicillin-resistant S.\naureus if necessary, and\nStreptococci.\nSurgery is the\ncornerstone of\ntreatment for deep\ndiabetic foot infections.\nProcedures range from\nsimple incision and\ndrainage to extensive\nmultiple surgical\ndebridement and\namputation.",
     "first_line": [
       {
-        "text": "Cloxacillin 500 mg q6h Or",
+        "text": "Cloxacillin 500 mg q6h",
         "drugs": [
           "cloxacillin"
         ]
       },
       {
-        "text": "Cephalexin 500 mg q6h Or",
+        "text": "Cephalexin 500 mg q6h",
         "drugs": [
           "cefalexin"
         ]
@@ -3181,7 +3157,7 @@
     ],
     "alternatives": [
       {
-        "text": "Sulfamethoxazole/trim ethoprim (Bactrim) 160/800 mg orally BD Or",
+        "text": "Sulfamethoxazole/trim ethoprim (Bactrim) 160/800 mg orally BD",
         "drugs": []
       },
       {
@@ -3190,6 +3166,12 @@
           "doxycycline"
         ]
       }
+    ],
+    "drugs_mentioned": [
+      "cloxacillin",
+      "doxycycline",
+      "cefalexin",
+      "cefadroxil"
     ],
     "unlinked_drugs": [
       "sulfamethoxazole"
@@ -3213,19 +3195,19 @@
     "comments_raw": "Same as above",
     "first_line": [
       {
-        "text": "Amoxicillin-clavulanic acid 625mg q8h Or",
+        "text": "Amoxicillin-clavulanic acid 625mg q8h",
         "drugs": [
           "amoxicillin"
         ]
       },
       {
-        "text": "Cefuroxime 500mg q12h Or",
+        "text": "Cefuroxime 500mg q12h",
         "drugs": [
           "cefuroxime"
         ]
       },
       {
-        "text": "Inj Piperacillintazobactam 4.5 q6h [if there is history of recent antibiotic use Pseudomonas colonization] Duration: 1 to 2 weeks based on clinical response",
+        "text": "Inj Piperacillintazobactam 4.5 q6h [if there is history of recent antibiotic use or Pseudomonas colonization] Duration: 1 to 2 weeks based on clinical response",
         "drugs": [
           "piperacillin-tazobactam"
         ]
@@ -3233,7 +3215,7 @@
     ],
     "alternatives": [
       {
-        "text": "Inj Cefuroxime 1.5g q12h Or",
+        "text": "Inj Cefuroxime 1.5g q12h",
         "drugs": [
           "cefuroxime"
         ]
@@ -3244,6 +3226,12 @@
           "cefoperazone-sulbactam"
         ]
       }
+    ],
+    "drugs_mentioned": [
+      "amoxicillin-clavulanate",
+      "piperacillin-tazobactam",
+      "cefoperazone-sulbactam",
+      "cefuroxime"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.9",
@@ -3263,51 +3251,14 @@
     "first_line_raw": "Cefoperazonesulbactam 3g IV q12h\nOr\nPiperacillin-tazobactam\n4.5g IV q8h\nIf patient is in septic\nshock, then:\nMeropenem 1g IV q8h\nor Imipenem-cilastatin\n500 q6h should be\nadded as first line\nantibiotic.\nIn case of MRSA risk\nfactors, Inj Vancomycin\nmust be added.\nDuration: 1 to 2 weeks\nbased on clinical\nresponse. Consider\ncontinuing treatment\nfor 3-4 weeks, if the\ninfection is improving,\nbut is extensive and is\nresolving slower than",
     "alternative_raw": "Meropenem 1g IV q8h\nOr\nImipenem- cilastatin\n500mg IV q6h",
     "comments_raw": "Same as above",
-    "first_line": [
-      {
-        "text": "Cefoperazonesulbactam 3g IV q12h Or",
-        "drugs": [
-          "cefoperazone-sulbactam"
-        ]
-      },
-      {
-        "text": "Piperacillin-tazobactam 4.5g IV q8h If patient is in septic shock, then:",
-        "drugs": [
-          "piperacillin-tazobactam"
-        ]
-      },
-      {
-        "text": "Meropenem 1g IV q8h",
-        "drugs": [
-          "meropenem"
-        ]
-      },
-      {
-        "text": "or Imipenem-cilastatin 500 q6h should be added as first line antibiotic. In case of MRSA risk",
-        "drugs": [
-          "imipenem-cilastatin"
-        ]
-      },
-      {
-        "text": "factors, Inj Vancomycin must be added. Duration: 1 to 2 weeks based on clinical response. Consider continuing treatment for 3-4 weeks, if the infection is improving, but is extensive and is resolving slower than",
-        "drugs": [
-          "vancomycin"
-        ]
-      }
-    ],
-    "alternatives": [
-      {
-        "text": "Meropenem 1g IV q8h Or",
-        "drugs": [
-          "meropenem"
-        ]
-      },
-      {
-        "text": "Imipenem- cilastatin 500mg IV q6h",
-        "drugs": [
-          "imipenem-cilastatin"
-        ]
-      }
+    "first_line": [],
+    "alternatives": [],
+    "drugs_mentioned": [
+      "piperacillin-tazobactam",
+      "cefoperazone-sulbactam",
+      "imipenem-cilastatin",
+      "vancomycin",
+      "meropenem"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.9",
@@ -3315,7 +3266,10 @@
     "guideline": "ICMR AMRTG 2025",
     "accessed_on": "2026-12-19",
     "population": "adult",
-    "parse_confidence": "high"
+    "parse_confidence": "low",
+    "low_reasons": [
+      "two drug lines with no \"Or\" or \"+\" between them"
+    ]
   },
   {
     "id": "10.1.1",
@@ -3337,7 +3291,7 @@
     ],
     "alternatives": [
       {
-        "text": "Amoxicillin-clavulanic acid 1g + 200mg q8h IV Inj Cefazolin 1g q8h Or",
+        "text": "Amoxicillin-clavulanic acid 1g + 200mg q8h IV Inj Cefazolin 1g q8h",
         "drugs": [
           "amoxicillin-clavulanate",
           "cefazolin"
@@ -3349,6 +3303,12 @@
           "cefuroxime"
         ]
       }
+    ],
+    "drugs_mentioned": [
+      "amoxicillin-clavulanate",
+      "cloxacillin",
+      "cefuroxime",
+      "cefazolin"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.10",
@@ -3370,6 +3330,7 @@
     "comments_raw": "",
     "first_line": [],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.10",
     "source_url": "https://amrtg.icmr.org.in/section-info/10/1",
@@ -3390,6 +3351,7 @@
     "comments_raw": "",
     "first_line": [],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.10",
     "source_url": "https://amrtg.icmr.org.in/section-info/10/1",
@@ -3420,6 +3382,7 @@
         "drugs": []
       }
     ],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.10",
     "source_url": "https://amrtg.icmr.org.in/section-info/10/2",
@@ -3440,14 +3403,9 @@
     "comments_raw": "Immediately start treatment with antibiotics, early surgical\nconsultation with extensive\ndebridement, intravenous fluid\nresuscitation, ICU monitoring, and samples should be collected for anaerobic culture.",
     "first_line": [
       {
-        "text": "Penicillin G 4million Units per day 4 hrly +",
+        "text": "Penicillin G 4million Units per day 4 hrly + Clindamycin 900mg 8 hr + Aggressive surgical debridement",
         "drugs": [
-          "benzylpenicillin"
-        ]
-      },
-      {
-        "text": "Clindamycin 900mg 8 hr + Aggressive surgical debridement",
-        "drugs": [
+          "benzylpenicillin",
           "clindamycin"
         ]
       }
@@ -3459,6 +3417,10 @@
           "clindamycin"
         ]
       }
+    ],
+    "drugs_mentioned": [
+      "benzylpenicillin",
+      "clindamycin"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.10",
@@ -3480,6 +3442,10 @@
     "comments_raw": "Fasciotomy may be necessary to relieve compartment pressures.\nIt is important to have coordinated care for these critically ill patients with an intensivist, general surgeon, orthopaedic surgeon, urologist (in\nthe setting of Fournier’s gangrene of the testicles and perineal\nstructures), gynaecologist (in the setting of uterine gas gangrene), infectious disease specialist,\ngastroenterologist (in the setting of spontaneous gas gangrene).",
     "first_line": [],
     "alternatives": [],
+    "drugs_mentioned": [
+      "piperacillin-tazobactam",
+      "clindamycin"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.10",
     "source_url": "https://amrtg.icmr.org.in/section-info/10/3",
@@ -3488,7 +3454,7 @@
     "population": "adult",
     "parse_confidence": "low",
     "low_reasons": [
-      "a first-line option names no drug we have a page for"
+      "two drug lines with no \"Or\" or \"+\" between them"
     ]
   },
   {
@@ -3503,6 +3469,9 @@
     "comments_raw": "Acute septic Arthritis (in hip joints) may be secondary to osteomyelitis of proximal femur; Duration of\ntherapy may be 3-6 weeks.\nAcute septic arthritis of hip joint is an emergency condition that often requires early decompression of hip joint with early initiation of antibiotics to avoid Tom Smith arthritis.",
     "first_line": [],
     "alternatives": [],
+    "drugs_mentioned": [
+      "ceftriaxone"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.10",
     "source_url": "https://amrtg.icmr.org.in/section-info/10/4",
@@ -3511,7 +3480,7 @@
     "population": "adult",
     "parse_confidence": "low",
     "low_reasons": [
-      "a first-line option names no drug we have a page for"
+      "two drug lines with no \"Or\" or \"+\" between them"
     ]
   },
   {
@@ -3531,6 +3500,7 @@
       }
     ],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.10",
     "source_url": "https://amrtg.icmr.org.in/section-info/10/5",
@@ -3549,32 +3519,12 @@
     "first_line_raw": "Amoxicillin- clavulanate 625mg q8h for 3 to 7 days based on\nclinical response",
     "alternative_raw": "Oral\nCefuroxime 500mg BD /oral Clindamycin 300mg q8h\nIn case of features of sepsis:\nInj Amoxicillin- clavulanic acid\n1.2g q8h\nfor 3 to 7 days based on\nclinical response",
     "comments_raw": "These wounds need to be washed thoroughly with sterile normal saline and need surgical debridement depending on the degree of\ncontusion/contamination.\nIn case of a contaminated/dirty wound, give a booster dose of tetanus toxoid, if last dose was taken more than 5 years back.\nNo need for additional metronidazole.",
-    "first_line": [
-      {
-        "text": "Amoxicillin- clavulanate 625mg q8h for 3 to 7 days based on clinical response",
-        "drugs": [
-          "amoxicillin-clavulanate"
-        ]
-      }
-    ],
-    "alternatives": [
-      {
-        "text": "Oral",
-        "drugs": []
-      },
-      {
-        "text": "Cefuroxime 500mg BD /oral Clindamycin 300mg q8h In case of features of sepsis:",
-        "drugs": [
-          "clindamycin",
-          "cefuroxime"
-        ]
-      },
-      {
-        "text": "Inj Amoxicillin- clavulanic acid 1.2g q8h for 3 to 7 days based on clinical response",
-        "drugs": [
-          "amoxicillin-clavulanate"
-        ]
-      }
+    "first_line": [],
+    "alternatives": [],
+    "drugs_mentioned": [
+      "amoxicillin-clavulanate",
+      "clindamycin",
+      "cefuroxime"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.10",
@@ -3582,7 +3532,10 @@
     "guideline": "ICMR AMRTG 2025",
     "accessed_on": "2026-12-19",
     "population": "adult",
-    "parse_confidence": "high"
+    "parse_confidence": "low",
+    "low_reasons": [
+      "two drug lines with no \"Or\" or \"+\" between them"
+    ]
   },
   {
     "id": "10.6.1",
@@ -3606,6 +3559,7 @@
         "drugs": []
       }
     ],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.10",
     "source_url": "https://amrtg.icmr.org.in/section-info/10/6",
@@ -3631,6 +3585,7 @@
       }
     ],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.10",
     "source_url": "https://amrtg.icmr.org.in/section-info/10/7",
@@ -3661,6 +3616,7 @@
         "drugs": []
       }
     ],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.11",
     "source_url": "https://amrtg.icmr.org.in/section-info/11/1",
@@ -3681,7 +3637,7 @@
     "comments_raw": "Lid hygiene. Protective glasses Patient education regarding\nlikelihood of\ntransmission to others.\nIf Contact lens associated & Pseudomonas spp.\nkeratoconjunctivit is suspected- Gentamicin 14\nmg/ml 1 drop 1 hrly or\nTobramycin fortified e/d 1.3 % 1 drop 1 hrly (Contact lens solution to be sent for\nmicrobiological testing with cultures).\nDuration: 15 days.\nSteroid use with antibiotics is controversial as studies report mixed results in reducing corneal scarring.\nConjunctival swab to be sent for\nGram stain and culture.",
     "first_line": [
       {
-        "text": "Chloramphenicol eye drops 6 hrly for 5 to 7 days Or",
+        "text": "Chloramphenicol eye drops 6 hrly for 5 to 7 days",
         "drugs": [
           "chloramphenicol"
         ]
@@ -3695,11 +3651,20 @@
     ],
     "alternatives": [
       {
-        "text": "Ciprofloxacin eye drops q12h for 5-7 days Or Gatifloxacin 0.3% eye drops Dose: 1-2 drops every 2h during the first 2 days, then every 4-8hrs Duration: 7 days",
+        "text": "Ciprofloxacin eye drops q12h for 5-7 days",
         "drugs": [
           "ciprofloxacin"
         ]
+      },
+      {
+        "text": "Gatifloxacin 0.3% eye drops Dose: 1-2 drops every 2h during the first 2 days, then every 4-8hrs Duration: 7 days",
+        "drugs": []
       }
+    ],
+    "drugs_mentioned": [
+      "chloramphenicol",
+      "ciprofloxacin",
+      "gentamicin"
     ],
     "unlinked_drugs": [
       "gatifloxacin"
@@ -3737,6 +3702,10 @@
         ]
       }
     ],
+    "drugs_mentioned": [
+      "azithromycin",
+      "ceftriaxone"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.11",
     "source_url": "https://amrtg.icmr.org.in/section-info/11/1",
@@ -3763,20 +3732,9 @@
         ]
       },
       {
-        "text": "Erythromycin 0.5 % eye ointment +",
+        "text": "Erythromycin 0.5 % eye ointment + Azithromycin 20 mg/kg/dose in a child or Azithromycin 1g single dose in adult.",
         "drugs": [
-          "erythromycin"
-        ]
-      },
-      {
-        "text": "Azithromycin 20 mg/kg/dose in a child",
-        "drugs": [
-          "azithromycin"
-        ]
-      },
-      {
-        "text": "Azithromycin 1g single dose in adult.",
-        "drugs": [
+          "erythromycin",
           "azithromycin"
         ]
       }
@@ -3794,6 +3752,12 @@
           "tetracycline"
         ]
       }
+    ],
+    "drugs_mentioned": [
+      "erythromycin",
+      "azithromycin",
+      "tetracycline",
+      "doxycycline"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.11",
@@ -3815,6 +3779,9 @@
     "comments_raw": "Inform patients about ways to maintain hygiene to prevent\ntransmission of infection to\nothers.",
     "first_line": [],
     "alternatives": [],
+    "drugs_mentioned": [
+      "gentamicin"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.11",
     "source_url": "https://amrtg.icmr.org.in/section-info/11/1",
@@ -3823,7 +3790,7 @@
     "population": "adult",
     "parse_confidence": "low",
     "low_reasons": [
-      "a first-line option names no drug we have a page for"
+      "two drug lines with no \"Or\" or \"+\" between them"
     ]
   },
   {
@@ -3836,43 +3803,14 @@
     "first_line_raw": "Size of ulcer < 3 mm and not involving centre visual axis: Moxifloxacin eye drops 1 hrly for first 48hrs and then reduce as per response\nSize of ulcer > 3 mm or involving centre visual axis or non- resolving keratitis on single antibiotic within 48 hours:\nCefazolin eye drops 5% 1 hrly Or\nTobramycin eye drops 1.3% 1 hrly",
     "alternative_raw": "Size of ulcer <3 mm and not involving centre visual axis:\nGatifloxacin eye drops Or\nLevofloxacin eye drops Or\nBesifloxacin eye drops Or\nCeftazidime eye drops 5% 1 hrly",
     "comments_raw": "Oral fluoroquinolones (Ciprofloxacin/ Moxifloxacin) maybe added in corneal ulcers over 5 mm in size or >50% deep\naccompanied with limbal involvement/ perforated ulcer or following\nkeratoplasty.\nCorneal scrapings to be sent for\nmicrobiological testing (Gram stain/\nKOH/cultures). Once the culture results are\navailable after 48 to 72 hours, the treatment\nmust be switched to targeted antibacterial\ntherapy. Duration of therapy: Few\nweeks to months, depending on resolution of\nsigns and symptoms until ulcer heals.",
-    "first_line": [
-      {
-        "text": "Size of ulcer < 3 mm and not involving centre visual axis: Moxifloxacin eye drops 1 hrly for first 48hrs and then reduce as per response Size of ulcer > 3 mm or involving centre visual axis or non- resolving keratitis on single antibiotic within 48 hours:",
-        "drugs": [
-          "moxifloxacin"
-        ]
-      },
-      {
-        "text": "Cefazolin eye drops 5% 1 hrly",
-        "drugs": [
-          "cefazolin"
-        ]
-      },
-      {
-        "text": "Tobramycin eye drops 1.3% 1 hrly",
-        "drugs": [
-          "tobramycin"
-        ]
-      }
-    ],
-    "alternatives": [
-      {
-        "text": "Size of ulcer <3 mm and not involving centre visual axis: Gatifloxacin eye drops",
-        "drugs": []
-      },
-      {
-        "text": "Levofloxacin eye drops Besifloxacin eye drops",
-        "drugs": [
-          "levofloxacin"
-        ]
-      },
-      {
-        "text": "Ceftazidime eye drops 5% 1 hrly",
-        "drugs": [
-          "ceftazidime"
-        ]
-      }
+    "first_line": [],
+    "alternatives": [],
+    "drugs_mentioned": [
+      "levofloxacin",
+      "moxifloxacin",
+      "ceftazidime",
+      "tobramycin",
+      "cefazolin"
     ],
     "unlinked_drugs": [
       "gatifloxacin",
@@ -3883,7 +3821,10 @@
     "guideline": "ICMR AMRTG 2025",
     "accessed_on": "2026-12-19",
     "population": "adult",
-    "parse_confidence": "high"
+    "parse_confidence": "low",
+    "low_reasons": [
+      "two drug lines with no \"Or\" or \"+\" between them"
+    ]
   },
   {
     "id": "11.1.7",
@@ -3897,6 +3838,7 @@
     "comments_raw": "",
     "first_line": [],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.11",
     "source_url": "https://amrtg.icmr.org.in/section-info/11/1",
@@ -3927,6 +3869,7 @@
         "drugs": []
       }
     ],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.11",
     "source_url": "https://amrtg.icmr.org.in/section-info/11/1",
@@ -3947,6 +3890,9 @@
     "comments_raw": "",
     "first_line": [],
     "alternatives": [],
+    "drugs_mentioned": [
+      "moxifloxacin"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.11",
     "source_url": "https://amrtg.icmr.org.in/section-info/11/1",
@@ -3955,7 +3901,7 @@
     "population": "adult",
     "parse_confidence": "low",
     "low_reasons": [
-      "a first-line option names no drug we have a page for"
+      "two drug lines with no \"Or\" or \"+\" between them"
     ]
   },
   {
@@ -3970,6 +3916,9 @@
     "comments_raw": "",
     "first_line": [],
     "alternatives": [],
+    "drugs_mentioned": [
+      "moxifloxacin"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.11",
     "source_url": "https://amrtg.icmr.org.in/section-info/11/1",
@@ -3978,7 +3927,7 @@
     "population": "adult",
     "parse_confidence": "low",
     "low_reasons": [
-      "a first-line option names no drug we have a page for"
+      "two drug lines with no \"Or\" or \"+\" between them"
     ]
   },
   {
@@ -3993,6 +3942,11 @@
     "comments_raw": "",
     "first_line": [],
     "alternatives": [],
+    "drugs_mentioned": [
+      "ciprofloxacin",
+      "moxifloxacin",
+      "gentamicin"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.11",
     "source_url": "https://amrtg.icmr.org.in/section-info/11/1",
@@ -4001,7 +3955,7 @@
     "population": "adult",
     "parse_confidence": "low",
     "low_reasons": [
-      "a first-line option names no drug we have a page for"
+      "two drug lines with no \"Or\" or \"+\" between them"
     ]
   },
   {
@@ -4016,11 +3970,16 @@
     "comments_raw": "Diagnosis based on clinical\npresentation, history of trauma with vegetative matter. Corneal\nscraping to be sent for Gram stain/KOH test with culture/sensitivity",
     "first_line": [
       {
-        "text": "Natamycin: first line treatment For filamentous fungi: Natamycin 5% Eye drops half hrly for the first two days after which it is reduced to one drop every hour. Further reduction based on response to treatment. Based on response to treatment and clinical course over 48-72 hours and no results coming on culture, decision to add another topical antifungal agent is to be taken. In resistant cases or poor response to Natamycin- Voriconazole to be used alone or in combination with Natamycin. For Candida spp., Aspergillus spp., Scedosporium spp., Fusarium spp., and Paecilomyces spp.: Voriconazole eye drops (1 mg/ml) q1h, then tapered over 4-6 weeks Amphotericin B 0.15% eye drops (Good activity against Aspergillus and Candida) : initially q1-2h, then tapered over 4-6 weeks. (For cases not responding to topical Natamycin, first line choice for Candida) Atropine 1% eye ointment Homatropine eye drops 2 % BD to be added as cycloplegics Duration: 4 weeks Corneal scraping to be sent at presentation Debridement- Every 48 hours Systemic antifungal therapy: Large corneal ulcers reaching the limbus, severe deep keratitis or if ulcer is associated with scleritis/endophthalmitis or patients being considered for keratoplasty: Oral fluconazole 200 mg OD Voriconazole 200 mg BD for 4 to 6 weeks",
+        "text": "Natamycin: first line treatment For filamentous fungi: Natamycin 5% Eye drops half hrly for the first two days after which it is reduced to one drop every hour. Further reduction based on response to treatment. Based on response to treatment and clinical course over 48-72 hours and no results coming on culture, decision to add another topical antifungal agent is to be taken. In resistant cases or poor response to Natamycin- Voriconazole to be used alone or in combination with Natamycin. For Candida spp., Aspergillus spp., Scedosporium spp., Fusarium spp., and Paecilomyces spp.: Voriconazole eye drops (1 mg/ml) q1h, then tapered over 4-6 weeks Amphotericin B 0.15% eye drops (Good activity against Aspergillus and Candida) : initially q1-2h, then tapered over 4-6 weeks. (For cases not responding to topical Natamycin, first line choice for Candida) Atropine 1% eye ointment or Homatropine eye drops 2 % BD to be added as cycloplegics Duration: 4 weeks Corneal scraping to be sent at presentation Debridement- Every 48 hours Systemic antifungal therapy: Large corneal ulcers reaching the limbus, severe deep keratitis or if ulcer is associated with scleritis/endophthalmitis or patients being considered for keratoplasty: Oral fluconazole 200 mg OD",
+        "drugs": []
+      },
+      {
+        "text": "Voriconazole 200 mg BD for 4 to 6 weeks",
         "drugs": []
       }
     ],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [
       "natamycin",
       "voriconazole",
@@ -4043,79 +4002,17 @@
     "first_line_raw": "Intravitreal antibiotics: Vancomycin 1 mg/0.1 ml (0.1 ml) intravitreal with Ceftazidime 2.25 mg/0.1 mL (0.1 ml) /intravitreal Amikacin 0.4 mg/0.1 ml (0.1 ml); instead of\nCeftazidime if Penicillin allergy.\n+\nSystemic antibiotics: Vancomycin (15-20 mg/kg every 12 hrly) 1g IV BD and Amikacin (15 mg/kg q24h) 240 mg IV TDS\nOr\nVancomycin 1 g IV BD and Ceftazidime 2g IV q8h\n+\nTopical antibiotics: Fortified Tobramycin 1.3% with fortified\nCefazolin 5% eye drop 1 hrly to be reduced\naccording to response Duration: 2 weeks",
     "alternative_raw": "Intravitreal Piperacillin- tazobactam (250 μg/0.1 ml) repeated in 48 hours with\nAmikacin 7.5 mg/kg initial dose followed by 6 mg/kg every 12 hrly\nOr\nPiperacillin- tazobactam; If creatinine clearance > 40 ml/min and is normal\n- 3.375 IV q6hr for 7 to 10 days\nOr Meropenem\n+\nMoxifloxacin eye drops 0.5% in hrly or two hrly frequency",
     "comments_raw": "Post Surgical:\nStaphylococcus\nepidermidis, (60-70%), Staphylococcus aureus, Streptococcus &\nEnterococcus (5-10%) Gram negative Bacilli (- 5%) Propionibacterium acnes (delayed disease)\nPost- traumatic:\nStaphylococcus\nspecies, Streptococcus species, Bacillus cereus.\nVitreous tap/ Aqueous tap or vitreous biopsy to be sent for\nmicrobiological testing prior to administration of the first dose of\nintravitreal injection. Vitrectomy improves retinal oxygenation, reduces the\ninflammatory load within the eye, provides specimens for diagnostic evaluation, allows direct inspection of the\nretina, allows definitive treatment, reduces the load of infection, and reduces the severity of the disease, and\naccelerates visual rehabilitation.\nCorticosteroids topical maybe added based on response to treatment.\nHomatropine 2%/ atropine 1% are\nessential part of\ntreatment to relieve ciliary spasms and preventing synechiae\nformation.",
-    "first_line": [
-      {
-        "text": "Intravitreal antibiotics: Vancomycin 1 mg/0.1 ml (0.1 ml) intravitreal with Ceftazidime 2.25 mg/0.1 mL (0.1 ml) /intravitreal Amikacin 0.4 mg/0.1 ml (0.1 ml); instead of",
-        "drugs": [
-          "ceftazidime",
-          "vancomycin",
-          "amikacin"
-        ]
-      },
-      {
-        "text": "Ceftazidime if Penicillin allergy. +",
-        "drugs": [
-          "ceftazidime"
-        ]
-      },
-      {
-        "text": "Systemic antibiotics: Vancomycin (15-20 mg/kg every 12 hrly) 1g IV BD and Amikacin (15 mg/kg q24h) 240 mg IV TDS Or",
-        "drugs": [
-          "vancomycin",
-          "amikacin"
-        ]
-      },
-      {
-        "text": "Vancomycin 1 g IV BD and Ceftazidime 2g IV q8h +",
-        "drugs": [
-          "ceftazidime",
-          "vancomycin"
-        ]
-      },
-      {
-        "text": "Topical antibiotics: Fortified Tobramycin 1.3% with fortified",
-        "drugs": [
-          "tobramycin"
-        ]
-      },
-      {
-        "text": "Cefazolin 5% eye drop 1 hrly to be reduced according to response Duration: 2 weeks",
-        "drugs": [
-          "cefazolin"
-        ]
-      }
-    ],
-    "alternatives": [
-      {
-        "text": "Intravitreal Piperacillin- tazobactam (250 μg/0.1 ml) repeated in 48 hours with",
-        "drugs": [
-          "piperacillin-tazobactam"
-        ]
-      },
-      {
-        "text": "Amikacin 7.5 mg/kg initial dose followed by 6 mg/kg every 12 hrly Or",
-        "drugs": [
-          "amikacin"
-        ]
-      },
-      {
-        "text": "Piperacillin- tazobactam; If creatinine clearance > 40 ml/min and is normal - 3.375 IV q6hr for 7 to 10 days",
-        "drugs": [
-          "piperacillin-tazobactam"
-        ]
-      },
-      {
-        "text": "Or Meropenem +",
-        "drugs": [
-          "meropenem"
-        ]
-      },
-      {
-        "text": "Moxifloxacin eye drops 0.5% in hrly or two hrly frequency",
-        "drugs": [
-          "moxifloxacin"
-        ]
-      }
+    "first_line": [],
+    "alternatives": [],
+    "drugs_mentioned": [
+      "piperacillin-tazobactam",
+      "moxifloxacin",
+      "ceftazidime",
+      "tobramycin",
+      "vancomycin",
+      "cefazolin",
+      "meropenem",
+      "amikacin"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.11",
@@ -4123,7 +4020,10 @@
     "guideline": "ICMR AMRTG 2025",
     "accessed_on": "2026-12-19",
     "population": "adult",
-    "parse_confidence": "high"
+    "parse_confidence": "low",
+    "low_reasons": [
+      "two drug lines with no \"Or\" or \"+\" between them"
+    ]
   },
   {
     "id": "11.2.2",
@@ -4135,52 +4035,15 @@
     "first_line_raw": "Intravitreal ceftazidime (2.25 mg/0.1 ml)\nAnd\nIntravitreal vancomycin (1 mg/0.1 ml)\n+\nTopical Vancomycin (50 mg/ml) and Amikacin\n(20 mg/ml) every 4 hrly\n/Ceftazidime or Cefazolin)\nDuration: few weeks\ndepending on resolution of signs and symptoms",
     "alternative_raw": "Intravitreal Piperacillin- tazobactam (250 μg/0.1 ml) repeated in 48 hours\n+\nIntracameral Moxifloxacin 500\nmcg/0.1 ml- in select cases",
     "comments_raw": "The decision for systemic treatment may be taken in\nconsultation with the ophthalmologist.\nVitreous humor\nsample to be sent for microbiological testing: Gram stain/ cultures with prolonged incubation for slow growing organisms.\nPCR to be done if\ncultures are negative.",
-    "first_line": [
-      {
-        "text": "Intravitreal ceftazidime (2.25 mg/0.1 ml) And",
-        "drugs": [
-          "ceftazidime"
-        ]
-      },
-      {
-        "text": "Intravitreal vancomycin (1 mg/0.1 ml) +",
-        "drugs": [
-          "vancomycin"
-        ]
-      },
-      {
-        "text": "Topical Vancomycin (50 mg/ml) and Amikacin (20 mg/ml) every 4 hrly",
-        "drugs": [
-          "vancomycin",
-          "amikacin"
-        ]
-      },
-      {
-        "text": "/Ceftazidime",
-        "drugs": [
-          "ceftazidime"
-        ]
-      },
-      {
-        "text": "Cefazolin) Duration: few weeks depending on resolution of signs and symptoms",
-        "drugs": [
-          "cefazolin"
-        ]
-      }
-    ],
-    "alternatives": [
-      {
-        "text": "Intravitreal Piperacillin- tazobactam (250 μg/0.1 ml) repeated in 48 hours +",
-        "drugs": [
-          "piperacillin-tazobactam"
-        ]
-      },
-      {
-        "text": "Intracameral Moxifloxacin 500 mcg/0.1 ml- in select cases",
-        "drugs": [
-          "moxifloxacin"
-        ]
-      }
+    "first_line": [],
+    "alternatives": [],
+    "drugs_mentioned": [
+      "piperacillin-tazobactam",
+      "moxifloxacin",
+      "ceftazidime",
+      "vancomycin",
+      "cefazolin",
+      "amikacin"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.11",
@@ -4188,7 +4051,10 @@
     "guideline": "ICMR AMRTG 2025",
     "accessed_on": "2026-12-19",
     "population": "adult",
-    "parse_confidence": "high"
+    "parse_confidence": "low",
+    "low_reasons": [
+      "two drug lines with no \"Or\" or \"+\" between them"
+    ]
   },
   {
     "id": "11.2.3",
@@ -4200,40 +4066,22 @@
     "first_line_raw": "Intravitreal antibiotics: (Inj Vancomycin + Inj\nCeftazidime) along with Systemic antibiotics\nSystemic antibiotics: Inj Ceftazidime 2 g IV q8h\n+\nInj Vancomycin 1 g IV q12h\nDuration: Systemic antibiotics given for 7 to 10 days or more depending on culture reports and based on resolution of clinical\nsigns.",
     "alternative_raw": "",
     "comments_raw": "Streptococcus pneumoniae,\nStaphylococcus aureus, Group B\nStreptococcus,\nKlebsiella pneumoniae, Neisseria meningitidis Endocarditis is the source in 40% of cases.\nSystemic antibiotics are mandatory in\ntreatment of endogenous/hematog enous\nendophthalmitis. Appropriate cultures (Blood culture/urine\nculture etc) to be sent\nfor microbiological\ntesting before initiation of antibiotics.",
-    "first_line": [
-      {
-        "text": "Intravitreal antibiotics: (Inj Vancomycin + Inj",
-        "drugs": [
-          "vancomycin"
-        ]
-      },
-      {
-        "text": "Ceftazidime) along with Systemic antibiotics",
-        "drugs": [
-          "ceftazidime"
-        ]
-      },
-      {
-        "text": "Systemic antibiotics: Inj Ceftazidime 2 g IV q8h +",
-        "drugs": [
-          "ceftazidime"
-        ]
-      },
-      {
-        "text": "Inj Vancomycin 1 g IV q12h Duration: Systemic antibiotics given for 7 to 10 days or more depending on culture reports and based on resolution of clinical signs.",
-        "drugs": [
-          "vancomycin"
-        ]
-      }
-    ],
+    "first_line": [],
     "alternatives": [],
+    "drugs_mentioned": [
+      "ceftazidime",
+      "vancomycin"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.11",
     "source_url": "https://amrtg.icmr.org.in/section-info/11/2",
     "guideline": "ICMR AMRTG 2025",
     "accessed_on": "2026-12-19",
     "population": "adult",
-    "parse_confidence": "high"
+    "parse_confidence": "low",
+    "low_reasons": [
+      "two drug lines with no \"Or\" or \"+\" between them"
+    ]
   },
   {
     "id": "11.2.4",
@@ -4247,11 +4095,20 @@
     "comments_raw": "Duration is dependent on resolution of eye lesions.\nCandida spp.: 4-6 weeks.\nMucorales: if spreads to eye- needs systemic treatment. Refer to ROCM.\nAppropriate cultures (Blood culture/urine\nculture etc) to be sent for microbiological testing before initiation of antifungals.",
     "first_line": [
       {
-        "text": "Intravitreal antifungal therapy: Amphotericin B (5 micrograms/0.1 ml (0.1 ml) Or Voriconazole 100 micrograms/0.1 ml (0.1 ml) Empiric systemic antifungal therapy- Candida suspected/confirmed: Fluconazole- Loading dose of 800 mg (12mg/kg) then 400-800 mg (6-12 mg/kg) daily Or Voriconazole – 400 mg loading dose (6 mg/kg) PO/IV q12h for 2 doses, then 200 mg (4 mg/kg) PO/IV q12h Duration: IV 10 days (range 2-90 days); PO 76 days (range 2-232 days). Systemic antifungal treatment typically lasts 4 to 6 weeks or longer, depending on the clinical response and presence of other organ involvement, with serial examinations to assess treatment response.",
+        "text": "Intravitreal antifungal therapy: Amphotericin B (5 micrograms/0.1 ml (0.1 ml)",
+        "drugs": []
+      },
+      {
+        "text": "Voriconazole 100 micrograms/0.1 ml (0.1 ml) Empiric systemic antifungal therapy- Candida suspected/confirmed: Fluconazole- Loading dose of 800 mg (12mg/kg) then 400-800 mg (6-12 mg/kg) daily",
+        "drugs": []
+      },
+      {
+        "text": "Voriconazole – 400 mg loading dose (6 mg/kg) PO/IV q12h for 2 doses, then 200 mg (4 mg/kg) PO/IV q12h Duration: IV 10 days (range 2-90 days); PO 76 days (range 2-232 days). Systemic antifungal treatment typically lasts 4 to 6 weeks or longer, depending on the clinical response and presence of other organ involvement, with serial examinations to assess treatment response.",
         "drugs": []
       }
     ],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [
       "voriconazole",
       "fluconazole"
@@ -4275,7 +4132,7 @@
     "comments_raw": "",
     "first_line": [
       {
-        "text": "Oral Amoxicillin with clavulanic acid 90/6.4 mg /kg/day BID If age < 2 years: 10 days If age > 2 years: 5-7 days Or",
+        "text": "Oral Amoxicillin with clavulanic acid 90/6.4 mg /kg/day BID If age < 2 years: 10 days If age > 2 years: 5-7 days",
         "drugs": [
           "amoxicillin-clavulanate"
         ]
@@ -4289,17 +4146,18 @@
     ],
     "alternatives": [
       {
-        "text": "Clindamycin (10mg/kg/dose {max 600 mg/dose}) with",
+        "text": "Clindamycin (10mg/kg/dose {max 600 mg/dose}) with ciprofloxacin (Oral) 500 mg BD for 5 to 7 days or until resolution of inflammation",
         "drugs": [
-          "clindamycin"
-        ]
-      },
-      {
-        "text": "ciprofloxacin (Oral) 500 mg BD for 5 to 7 days or until resolution of inflammation",
-        "drugs": [
+          "clindamycin",
           "ciprofloxacin"
         ]
       }
+    ],
+    "drugs_mentioned": [
+      "amoxicillin-clavulanate",
+      "co-trimoxazole",
+      "ciprofloxacin",
+      "clindamycin"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.11",
@@ -4321,6 +4179,14 @@
     "comments_raw": "Periorbital cellulitis is an infection of the eyelid or skin around the eye.\nCommon\nmicroorganisms:\nStreptococcus pneumoniae, Hemophilus influenzae,\nStaphylococcus aureus, Gram Negative bacilli post trauma.\nAntibiotic therapy ranges from a total of at least 2 to 4 weeks. Surgery may be needed to drain\nthe abscess or relieve pressure in the space around the eye.",
     "first_line": [],
     "alternatives": [],
+    "drugs_mentioned": [
+      "co-trimoxazole",
+      "amoxicillin-clavulanate",
+      "ciprofloxacin",
+      "metronidazole",
+      "ceftriaxone",
+      "clindamycin"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.11",
     "source_url": "https://amrtg.icmr.org.in/section-info/11/3",
@@ -4329,7 +4195,7 @@
     "population": "adult",
     "parse_confidence": "low",
     "low_reasons": [
-      "a first-line option names no drug we have a page for"
+      "two drug lines with no \"Or\" or \"+\" between them"
     ]
   },
   {
@@ -4342,40 +4208,24 @@
     "first_line_raw": "Vancomycin 15 to 20 mg/kg per day IV every 8 to 12 hours\n+\nCeftriaxone 2 g IV per 12hrs Duration: at least 2 to 3 weeks or until the resolution of inflammation.\nClindamycin 15mg/kg (max 600 mg) IV/oral 8 hrly x 7-10 days\nOr\nTab Cotrimoxazole (8/40mg/ml) 4.20 mg/kg (max 320/1600mg) BD x\n7-10 days",
     "alternative_raw": "",
     "comments_raw": "Surgery is almost always indicated in patients with intracranial extension of the infection.",
-    "first_line": [
-      {
-        "text": "Vancomycin 15 to 20 mg/kg per day IV every 8 to 12 hours +",
-        "drugs": [
-          "vancomycin"
-        ]
-      },
-      {
-        "text": "Ceftriaxone 2 g IV per 12hrs Duration: at least 2 to 3 weeks or until the resolution of inflammation.",
-        "drugs": [
-          "ceftriaxone"
-        ]
-      },
-      {
-        "text": "Clindamycin 15mg/kg (max 600 mg) IV/oral 8 hrly x 7-10 days Or",
-        "drugs": [
-          "clindamycin"
-        ]
-      },
-      {
-        "text": "Tab Cotrimoxazole (8/40mg/ml) 4.20 mg/kg (max 320/1600mg) BD x 7-10 days",
-        "drugs": [
-          "co-trimoxazole"
-        ]
-      }
-    ],
+    "first_line": [],
     "alternatives": [],
+    "drugs_mentioned": [
+      "co-trimoxazole",
+      "ceftriaxone",
+      "clindamycin",
+      "vancomycin"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.11",
     "source_url": "https://amrtg.icmr.org.in/section-info/11/3",
     "guideline": "ICMR AMRTG 2025",
     "accessed_on": "2026-12-19",
     "population": "adult",
-    "parse_confidence": "high"
+    "parse_confidence": "low",
+    "low_reasons": [
+      "two drug lines with no \"Or\" or \"+\" between them"
+    ]
   },
   {
     "id": "11.4.1",
@@ -4389,16 +4239,25 @@
     "comments_raw": "In all cases of infective retinitis, the\nantimicrobial should be initiated first,\nfollowed by steroids.\nInitiating steroids in the presence of\ninfective retinitis or panuveitis without\nantimicrobial coverage may result in severe\nocular damage and could be life-threatening\nif systemic disease is present.",
     "first_line": [
       {
-        "text": "Induction: intravenous Ganciclovir 5 mg/kg every 12 hours for 14 to 21 days & Maintenance phase 5 mg/kg/d Or Valganciclovir induction therapy consists of 900 mg BD, followed by 900 mg/d for maintenance.",
+        "text": "Induction: intravenous Ganciclovir 5 mg/kg every 12 hours for 14 to 21 days & Maintenance phase 5 mg/kg/d",
+        "drugs": []
+      },
+      {
+        "text": "Valganciclovir induction therapy consists of 900 mg BD, followed by 900 mg/d for maintenance.",
         "drugs": []
       }
     ],
     "alternatives": [
       {
-        "text": "Intravitreal injection of Ganciclovir 2.5 mg/0.05 ml weekly for 2 to 3 weeks Or Foscarnet 2.4 mg/injection administered twice weekly for 2 to 4 doses with concurrent systemic therapy",
+        "text": "Intravitreal injection of Ganciclovir 2.5 mg/0.05 ml weekly for 2 to 3 weeks",
+        "drugs": []
+      },
+      {
+        "text": "Foscarnet 2.4 mg/injection administered twice weekly for 2 to 4 doses with concurrent systemic therapy",
         "drugs": []
       }
     ],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.11",
     "source_url": "https://amrtg.icmr.org.in/section-info/11/4",
@@ -4419,11 +4278,16 @@
     "comments_raw": "Same as above",
     "first_line": [
       {
-        "text": "Difluprednate, a topical corticosteroid Periocular or Intraocular glucocorticoid injections Valganciclovir 900mg BD for induction phase of 3 weeks followed by maintenance dose of 900 mg OD and then long term for 3 to 6 months + low dose aspirin",
+        "text": "Difluprednate, a topical corticosteroid Periocular",
+        "drugs": []
+      },
+      {
+        "text": "Intraocular glucocorticoid injections Valganciclovir 900mg BD for induction phase of 3 weeks followed by maintenance dose of 900 mg OD and then long term for 3 to 6 months + low dose aspirin",
         "drugs": []
       }
     ],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.11",
     "source_url": "https://amrtg.icmr.org.in/section-info/11/4",
@@ -4454,6 +4318,7 @@
         "drugs": []
       }
     ],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.12",
     "source_url": "https://amrtg.icmr.org.in/section-info/12/1",
@@ -4479,6 +4344,7 @@
       }
     ],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.12",
     "source_url": "https://amrtg.icmr.org.in/section-info/12/2",
@@ -4505,7 +4371,7 @@
         ]
       },
       {
-        "text": "Tab Cefuroxime 500 mg BD Or",
+        "text": "Tab Cefuroxime 500 mg BD",
         "drugs": [
           "cefuroxime"
         ]
@@ -4524,6 +4390,12 @@
           "ceftriaxone"
         ]
       }
+    ],
+    "drugs_mentioned": [
+      "amoxicillin-clavulanate",
+      "ceftriaxone",
+      "cefpodoxime",
+      "cefuroxime"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.12",
@@ -4559,6 +4431,10 @@
         ]
       }
     ],
+    "drugs_mentioned": [
+      "amoxicillin-clavulanate",
+      "cefuroxime"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.12",
     "source_url": "https://amrtg.icmr.org.in/section-info/12/4",
@@ -4579,7 +4455,7 @@
     "comments_raw": "Sputum culture is recommended for targeted therapy. Duration may be prolonged to 14 days if very slow improvement in symptoms. Avoid empiric use of fluoroquinolones. Use only as targeted therapy (after culture result) and after ruling out TB.",
     "first_line": [
       {
-        "text": "Inj Piperacillin- tazobactam 4.5g IV q6h for 5-7 days Or",
+        "text": "Inj Piperacillin- tazobactam 4.5g IV q6h for 5-7 days",
         "drugs": [
           "piperacillin-tazobactam"
         ]
@@ -4593,7 +4469,7 @@
     ],
     "alternatives": [
       {
-        "text": "Inj Meropenem 1g TDS Or",
+        "text": "Inj Meropenem 1g TDS",
         "drugs": [
           "meropenem"
         ]
@@ -4604,6 +4480,12 @@
           "imipenem-cilastatin"
         ]
       }
+    ],
+    "drugs_mentioned": [
+      "piperacillin-tazobactam",
+      "cefoperazone-sulbactam",
+      "imipenem-cilastatin",
+      "meropenem"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.12",
@@ -4633,7 +4515,7 @@
     ],
     "alternatives": [
       {
-        "text": "Azithromycin 500mg OD /Clarithromycin 500mg BD daily Or",
+        "text": "Azithromycin 500mg OD /Clarithromycin 500mg BD daily",
         "drugs": [
           "clarithromycin",
           "azithromycin"
@@ -4645,6 +4527,12 @@
           "doxycycline"
         ]
       }
+    ],
+    "drugs_mentioned": [
+      "clarithromycin",
+      "azithromycin",
+      "amoxicillin",
+      "doxycycline"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.12",
@@ -4664,41 +4552,14 @@
     "first_line_raw": "Amoxicillin- clavulanate 1g BD\n+\nDoxycycline 100mg BD/\nAzithromycin 500mg daily Duration: 5-7 days",
     "alternative_raw": "Cefuroxime 500 mg BD / Cefpodoxime 200 mg BD\n+\nAzithromycin 500 mg daily /Doxycycline 100mg BD\nDuration: 5-7 days",
     "comments_raw": "",
-    "first_line": [
-      {
-        "text": "Amoxicillin- clavulanate 1g BD +",
-        "drugs": [
-          "amoxicillin-clavulanate"
-        ]
-      },
-      {
-        "text": "Doxycycline 100mg BD/",
-        "drugs": [
-          "doxycycline"
-        ]
-      },
-      {
-        "text": "Azithromycin 500mg daily Duration: 5-7 days",
-        "drugs": [
-          "azithromycin"
-        ]
-      }
-    ],
-    "alternatives": [
-      {
-        "text": "Cefuroxime 500 mg BD / Cefpodoxime 200 mg BD +",
-        "drugs": [
-          "cefpodoxime",
-          "cefuroxime"
-        ]
-      },
-      {
-        "text": "Azithromycin 500 mg daily /Doxycycline 100mg BD Duration: 5-7 days",
-        "drugs": [
-          "azithromycin",
-          "doxycycline"
-        ]
-      }
+    "first_line": [],
+    "alternatives": [],
+    "drugs_mentioned": [
+      "amoxicillin-clavulanate",
+      "azithromycin",
+      "cefpodoxime",
+      "doxycycline",
+      "cefuroxime"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.12",
@@ -4706,7 +4567,10 @@
     "guideline": "ICMR AMRTG 2025",
     "accessed_on": "2026-12-19",
     "population": "adult",
-    "parse_confidence": "high"
+    "parse_confidence": "low",
+    "low_reasons": [
+      "two drug lines with no \"Or\" or \"+\" between them"
+    ]
   },
   {
     "id": "12.5.3",
@@ -4718,51 +4582,14 @@
     "first_line_raw": "Ceftriaxone 2g OD IV\n+\nAzithromycin 500 mg daily\n/Doxycycline 100mg q12h Duration: 5-7 days",
     "alternative_raw": "Cefotaxime 1-2 g TDS IV\nOr\nAmoxicillin- clavulanate 1.2g q8h\n+\nAzithromycin 500 mg daily\nOr\nDoxycycline 100mg q12h\nDuration: 5-7 days",
     "comments_raw": "",
-    "first_line": [
-      {
-        "text": "Ceftriaxone 2g OD IV +",
-        "drugs": [
-          "ceftriaxone"
-        ]
-      },
-      {
-        "text": "Azithromycin 500 mg daily",
-        "drugs": [
-          "azithromycin"
-        ]
-      },
-      {
-        "text": "/Doxycycline 100mg q12h Duration: 5-7 days",
-        "drugs": [
-          "doxycycline"
-        ]
-      }
-    ],
-    "alternatives": [
-      {
-        "text": "Cefotaxime 1-2 g TDS IV Or",
-        "drugs": [
-          "cefotaxime"
-        ]
-      },
-      {
-        "text": "Amoxicillin- clavulanate 1.2g q8h +",
-        "drugs": [
-          "amoxicillin-clavulanate"
-        ]
-      },
-      {
-        "text": "Azithromycin 500 mg daily Or",
-        "drugs": [
-          "azithromycin"
-        ]
-      },
-      {
-        "text": "Doxycycline 100mg q12h Duration: 5-7 days",
-        "drugs": [
-          "doxycycline"
-        ]
-      }
+    "first_line": [],
+    "alternatives": [],
+    "drugs_mentioned": [
+      "amoxicillin-clavulanate",
+      "azithromycin",
+      "ceftriaxone",
+      "doxycycline",
+      "cefotaxime"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.12",
@@ -4770,7 +4597,10 @@
     "guideline": "ICMR AMRTG 2025",
     "accessed_on": "2026-12-19",
     "population": "adult",
-    "parse_confidence": "high"
+    "parse_confidence": "low",
+    "low_reasons": [
+      "two drug lines with no \"Or\" or \"+\" between them"
+    ]
   },
   {
     "id": "12.5.4",
@@ -4784,14 +4614,9 @@
     "comments_raw": "Add MRSA agent if\nNecrotizing pneumonia\npreceding Influenza infection MRSA agents to be considered: Vancomycin 25 mg/kg IV stat followed by 15mg/kg q8-12h\nOr\nTeicoplanin 400 mg twice daily for 3 doses and then 10mg/kg OD\nOr\nLinezolid 600 mg BD PO or IV\n(after TB is excluded)",
     "first_line": [
       {
-        "text": "Ceftriaxone 2g OD IV +",
+        "text": "Ceftriaxone 2g OD IV + Azithromycin 500 mg daily",
         "drugs": [
-          "ceftriaxone"
-        ]
-      },
-      {
-        "text": "Azithromycin 500 mg daily Or",
-        "drugs": [
+          "ceftriaxone",
           "azithromycin"
         ]
       },
@@ -4804,13 +4629,13 @@
     ],
     "alternatives": [
       {
-        "text": "Cefotaxime 2g TDS IV Piperacillin- tazobactam 4.5g IV q6h +",
+        "text": "Cefotaxime 2g TDS IV",
         "drugs": [
           "cefotaxime"
         ]
       },
       {
-        "text": "Azithromycin 500 mg daily Or",
+        "text": "Piperacillin- tazobactam 4.5g IV q6h + Azithromycin 500 mg daily",
         "drugs": [
           "azithromycin"
         ]
@@ -4821,6 +4646,13 @@
           "doxycycline"
         ]
       }
+    ],
+    "drugs_mentioned": [
+      "piperacillin-tazobactam",
+      "azithromycin",
+      "ceftriaxone",
+      "doxycycline",
+      "cefotaxime"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.12",
@@ -4840,8 +4672,41 @@
     "first_line_raw": "Piperacillin-\ntazobactam 4.5g IV q6h\n+\nAzithromycin 500mg daily Or\nDoxycycline 100mg q12h\nDuration: 7 days",
     "alternative_raw": "Imipenem / Meropenem\n+\nAzithromycin 500mg daily\nOr\nDoxycycline 100mg q12h\nDuration: 7 days",
     "comments_raw": "Risk factors for Pseudomonas\ninfections include:\nStructural lung disease like bronchiectasis, healthcare\nexposure or antibiotics in the last 90 days, immunocompromised. Add MRSA agent if Necrotizing pneumonia\npreceding Influenza infection",
-    "first_line": [],
-    "alternatives": [],
+    "first_line": [
+      {
+        "text": "Piperacillin- tazobactam 4.5g IV q6h + Azithromycin 500mg daily",
+        "drugs": [
+          "azithromycin"
+        ]
+      },
+      {
+        "text": "Doxycycline 100mg q12h Duration: 7 days",
+        "drugs": [
+          "doxycycline"
+        ]
+      }
+    ],
+    "alternatives": [
+      {
+        "text": "Imipenem / Meropenem + Azithromycin 500mg daily",
+        "drugs": [
+          "meropenem",
+          "azithromycin"
+        ]
+      },
+      {
+        "text": "Doxycycline 100mg q12h Duration: 7 days",
+        "drugs": [
+          "doxycycline"
+        ]
+      }
+    ],
+    "drugs_mentioned": [
+      "piperacillin-tazobactam",
+      "azithromycin",
+      "doxycycline",
+      "meropenem"
+    ],
     "unlinked_drugs": [
       "imipenem"
     ],
@@ -4850,10 +4715,7 @@
     "guideline": "ICMR AMRTG 2025",
     "accessed_on": "2026-12-19",
     "population": "adult",
-    "parse_confidence": "low",
-    "low_reasons": [
-      "a first-line option names no drug we have a page for"
-    ]
+    "parse_confidence": "high"
   },
   {
     "id": "12.6.1",
@@ -4867,7 +4729,7 @@
     "comments_raw": "Consider source control in the form of drainage.\nChange to targeted therapy as per\nculture results of pus/ sputum / BAL. Switch to oral as and when patient is stable and able to take orally.\nTreat for 4-6 weeks.",
     "first_line": [
       {
-        "text": "Inj Clindamycin 600mg IV q8h Or",
+        "text": "Inj Clindamycin 600mg IV q8h",
         "drugs": [
           "clindamycin"
         ]
@@ -4881,9 +4743,19 @@
     ],
     "alternatives": [
       {
-        "text": "Inj Piperacillin- tazobactam 4.5g IV q6h Cefoperazone- sulbactam 3g IV q12h",
+        "text": "Inj Piperacillin- tazobactam 4.5g IV q6h",
+        "drugs": []
+      },
+      {
+        "text": "Cefoperazone- sulbactam 3g IV q12h",
         "drugs": []
       }
+    ],
+    "drugs_mentioned": [
+      "amoxicillin-clavulanate",
+      "piperacillin-tazobactam",
+      "cefoperazone-sulbactam",
+      "clindamycin"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.12",
@@ -4905,13 +4777,17 @@
     "comments_raw": "Change to targeted therapy as per\nculture result of pus/ sputum / BAL. Treat for 4-6 weeks.",
     "first_line": [
       {
-        "text": "Inj Piperacillin- tazobactam 4.5g IV q6h Cefoperazone- sulbactam 3g IV q12h",
+        "text": "Inj Piperacillin- tazobactam 4.5g IV q6h",
+        "drugs": []
+      },
+      {
+        "text": "Cefoperazone- sulbactam 3g IV q12h",
         "drugs": []
       }
     ],
     "alternatives": [
       {
-        "text": "Imipenem- cilastatin 500 mg IV q6h Or",
+        "text": "Imipenem- cilastatin 500 mg IV q6h",
         "drugs": [
           "imipenem-cilastatin"
         ]
@@ -4922,6 +4798,12 @@
           "meropenem"
         ]
       }
+    ],
+    "drugs_mentioned": [
+      "piperacillin-tazobactam",
+      "cefoperazone-sulbactam",
+      "imipenem-cilastatin",
+      "meropenem"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.12",
@@ -4963,6 +4845,11 @@
         ]
       }
     ],
+    "drugs_mentioned": [
+      "amoxicillin-clavulanate",
+      "piperacillin-tazobactam",
+      "ceftriaxone"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.12",
     "source_url": "https://amrtg.icmr.org.in/section-info/12/7",
@@ -4988,6 +4875,7 @@
       }
     ],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.13",
     "source_url": "https://amrtg.icmr.org.in/section-info/13/1",
@@ -5006,55 +4894,11 @@
     "first_line_raw": "Crystalline penicillin (for cases) and Erythromycin (for contacts/less severe cases etc.) halts the bacterial growth, but cannot alter the toxic systemic\nimpacts of the toxin.\nThe drugs of choice are:\nCrystalline penicillin IV 1.5 lakh Units/Kg/day divided 6 hrly or in adults 20 lakh units 6 hrly for 14 days. Doses as high as 40 lakh units 6hrly have been used in exceptional circumstances.\nErythromycin 40mg/kg/day divided 6 hrly, or in adults 500mg 6hrly orally\nafter food for 14 days.\nDiphtheria antitoxin used in a single intravenous empirical dosage is the mainstay of treatment. Diphtheria antitoxin is given as IV infusion after test dose as per vial instructions. Dose is dependent on degree of general toxicity of the patient, site and size of membrane, and duration of illness (respiratory distress hemodynamic instability)",
     "alternative_raw": "Adult:\nErythromycin 500 mg 4 times a day for a 2-week duration\nFor paediatric:\nErythromycin 40-\n50mg/kg/day in 4 divided doses times a day for a 2-\nweek duration. Azithromycin 10 to\n12 mg/kg OD for 7 days may be used instead of Erythromycin.\nFor contacts: Erythromycin 40mg/Kg/day divided 6hrly or 250mg 6hrly after food for 10 days",
     "comments_raw": "The clinical manifestations of C diphtheriae infection are diverse and depend on factors such as the anatomical site of infection, the immune status of the host, and\nthe production and systemic distribution of toxins.\nIn suspected cases of diphtheria, antitoxin should\nbe administered urgently based\non clinical judgment without waiting for laboratory confirmation.\nAfter recovery patient should be given full course of DT vaccination.",
-    "first_line": [
-      {
-        "text": "Crystalline penicillin (for cases) and Erythromycin (for contacts/less severe cases etc.) halts the bacterial growth, but cannot alter the toxic systemic impacts of the toxin. The drugs of choice are: Crystalline penicillin IV 1.5 lakh Units/Kg/day divided 6 hrly or in adults 20 lakh units 6 hrly for 14 days. Doses as high as 40 lakh units 6hrly have been used in exceptional circumstances.",
-        "drugs": [
-          "erythromycin"
-        ]
-      },
-      {
-        "text": "Erythromycin 40mg/kg/day divided 6 hrly, or in adults 500mg 6hrly orally after food for 14 days. Diphtheria antitoxin used in a single intravenous empirical dosage is the mainstay of treatment. Diphtheria antitoxin is given as IV infusion after test dose as per vial instructions. Dose is dependent on degree of general toxicity of the patient, site and size of membrane, and duration of illness (respiratory distress hemodynamic instability)",
-        "drugs": [
-          "erythromycin"
-        ]
-      }
-    ],
-    "alternatives": [
-      {
-        "text": "Adult:",
-        "drugs": []
-      },
-      {
-        "text": "Erythromycin 500 mg 4 times a day for a 2-week duration For paediatric:",
-        "drugs": [
-          "erythromycin"
-        ]
-      },
-      {
-        "text": "Erythromycin 40- 50mg/kg/day in 4 divided doses times a day for a 2-",
-        "drugs": [
-          "erythromycin"
-        ]
-      },
-      {
-        "text": "week duration. Azithromycin 10 to",
-        "drugs": [
-          "azithromycin"
-        ]
-      },
-      {
-        "text": "12 mg/kg OD for 7 days may be used instead of Erythromycin.",
-        "drugs": [
-          "erythromycin"
-        ]
-      },
-      {
-        "text": "For contacts: Erythromycin 40mg/Kg/day divided 6hrly or 250mg 6hrly after food for 10 days",
-        "drugs": [
-          "erythromycin"
-        ]
-      }
+    "first_line": [],
+    "alternatives": [],
+    "drugs_mentioned": [
+      "erythromycin",
+      "azithromycin"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.13",
@@ -5062,7 +4906,10 @@
     "guideline": "ICMR AMRTG 2025",
     "accessed_on": "2026-12-19",
     "population": "adult",
-    "parse_confidence": "high"
+    "parse_confidence": "low",
+    "low_reasons": [
+      "two drug lines with no \"Or\" or \"+\" between them"
+    ]
   },
   {
     "id": "13.3.1",
@@ -5074,18 +4921,40 @@
     "first_line_raw": "500 international unit (IU) single dose of HTIG (human tetanus immune globulin)\nPLUS\nMetronidazole 500 mg IV q6h for 7 to 10 days.\nOr\nPenicillin G 2-4 million units q4h for 7 to 10 days",
     "alternative_raw": "Doxycycline 100mg q12h for 7-10 days",
     "comments_raw": "Treatment includes tetanus immunoglobulin, antibiotic therapy, neuromuscular\nblockade, and supportive care for respiratory complications, autonomic instability, and muscle spasms.\nAntispasmodics such as benzodiazepines, baclofen,\nvecuronium, pancuronium and propofol have been used based on the clinical scenario. MgSO4 should be used in case of autonomic instability.\nClinical condition should be\nassessed by Ablett score.",
-    "first_line": [],
-    "alternatives": [],
+    "first_line": [
+      {
+        "text": "500 international unit (IU) single dose of HTIG (human tetanus immune globulin) PLUS Metronidazole 500 mg IV q6h for 7 to 10 days.",
+        "drugs": [
+          "metronidazole"
+        ]
+      },
+      {
+        "text": "Penicillin G 2-4 million units q4h for 7 to 10 days",
+        "drugs": [
+          "benzylpenicillin"
+        ]
+      }
+    ],
+    "alternatives": [
+      {
+        "text": "Doxycycline 100mg q12h for 7-10 days",
+        "drugs": [
+          "doxycycline"
+        ]
+      }
+    ],
+    "drugs_mentioned": [
+      "metronidazole",
+      "benzylpenicillin",
+      "doxycycline"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.13",
     "source_url": "https://amrtg.icmr.org.in/section-info/13/3",
     "guideline": "ICMR AMRTG 2025",
     "accessed_on": "2026-12-19",
     "population": "adult",
-    "parse_confidence": "low",
-    "low_reasons": [
-      "a first-line option names no drug we have a page for"
-    ]
+    "parse_confidence": "high"
   },
   {
     "id": "13.4.1",
@@ -5097,18 +4966,41 @@
     "first_line_raw": "Penicillin Crystalline (24 million unit /day)\n+\nClindamycin 900mg 8h\nDuration: 7-\n10 days",
     "alternative_raw": "Cefazolin (1-2mg 8h)\n+\nClindamycin 600- 900 mg IV q8h Or\nVancomycin 15mg/kg IV q8h Duration: 7-10 days",
     "comments_raw": "TSS can be cause by Staphylococcus aureus,\nstreptococcus (Group A) or rarely by Clostridium Sordellii.\nIt may not be possible to pinpoint the etiological\nagents based on clinical syndromes, but presence of a deep-seated foci (like blunt trauma) or clear signs of skin soft tissue infection are more in favour of TSS caused by Group A Streptococcus.\nPresence of a minor superficial skin infection or history of use of vaginal tampons can give clue to TSS caused by Staphylococcus aureus.\nBlood cultures, culture and gram stain from an infected site are needed to attain microbiological diagnosis",
-    "first_line": [],
-    "alternatives": [],
+    "first_line": [
+      {
+        "text": "Penicillin Crystalline (24 million unit /day) + Clindamycin 900mg 8h Duration: 7- 10 days",
+        "drugs": [
+          "clindamycin"
+        ]
+      }
+    ],
+    "alternatives": [
+      {
+        "text": "Cefazolin (1-2mg 8h) + Clindamycin 600- 900 mg IV q8h",
+        "drugs": [
+          "cefazolin",
+          "clindamycin"
+        ]
+      },
+      {
+        "text": "Vancomycin 15mg/kg IV q8h Duration: 7-10 days",
+        "drugs": [
+          "vancomycin"
+        ]
+      }
+    ],
+    "drugs_mentioned": [
+      "clindamycin",
+      "vancomycin",
+      "cefazolin"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.13",
     "source_url": "https://amrtg.icmr.org.in/section-info/13/4",
     "guideline": "ICMR AMRTG 2025",
     "accessed_on": "2026-12-19",
     "population": "adult",
-    "parse_confidence": "low",
-    "low_reasons": [
-      "a first-line option names no drug we have a page for"
-    ]
+    "parse_confidence": "high"
   },
   {
     "id": "14.1.1",
@@ -5122,6 +5014,7 @@
     "comments_raw": "Any bite or suspected bite from mammal requires Rabies prophylaxis.",
     "first_line": [],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.14",
     "source_url": "https://amrtg.icmr.org.in/section-info/14/1",
@@ -5142,6 +5035,7 @@
     "comments_raw": "Bites deeper than superficial, so thorough irrigation under local anaesthesia is needed, and the wound should be left open.",
     "first_line": [],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.14",
     "source_url": "https://amrtg.icmr.org.in/section-info/14/1",
@@ -5182,6 +5076,11 @@
         ]
       }
     ],
+    "drugs_mentioned": [
+      "amoxicillin-clavulanate",
+      "doxycycline",
+      "cefuroxime"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.14",
     "source_url": "https://amrtg.icmr.org.in/section-info/14/1",
@@ -5209,6 +5108,9 @@
       }
     ],
     "alternatives": [],
+    "drugs_mentioned": [
+      "piperacillin-tazobactam"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.14",
     "source_url": "https://amrtg.icmr.org.in/section-info/14/1",
@@ -5234,6 +5136,7 @@
       }
     ],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.14",
     "source_url": "https://amrtg.icmr.org.in/section-info/14/1",
@@ -5254,6 +5157,11 @@
     "comments_raw": "",
     "first_line": [],
     "alternatives": [],
+    "drugs_mentioned": [
+      "amoxicillin-clavulanate",
+      "piperacillin-tazobactam",
+      "ampicillin-sulbactam"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.14",
     "source_url": "https://amrtg.icmr.org.in/section-info/14/1",
@@ -5262,7 +5170,7 @@
     "population": "adult",
     "parse_confidence": "low",
     "low_reasons": [
-      "a first-line option names no drug we have a page for"
+      "two drug lines with no \"Or\" or \"+\" between them"
     ]
   },
   {
@@ -5291,6 +5199,10 @@
         ]
       }
     ],
+    "drugs_mentioned": [
+      "amoxicillin-clavulanate",
+      "azithromycin"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.14",
     "source_url": "https://amrtg.icmr.org.in/section-info/14/2",
@@ -5316,6 +5228,7 @@
       }
     ],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.15",
     "source_url": "https://amrtg.icmr.org.in/section-info/15/1",
@@ -5341,6 +5254,7 @@
       }
     ],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.15",
     "source_url": "https://amrtg.icmr.org.in/section-info/15/2",
@@ -5371,6 +5285,7 @@
         "drugs": []
       }
     ],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.15",
     "source_url": "https://amrtg.icmr.org.in/section-info/15/2",
@@ -5401,6 +5316,7 @@
         "drugs": []
       }
     ],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.16",
     "source_url": "https://amrtg.icmr.org.in/section-info/16/1",
@@ -5419,31 +5335,11 @@
     "first_line_raw": "Metronidazole 400mg q8h",
     "alternative_raw": "If the local treatment and 5 days course of\nMetronidazole 400mg q8h is not effective surgical\ntreatment is required. In very few cases:Amoxicillin 1g q8h may be advised.",
     "comments_raw": "Local treatment (scaling of teeth, pocket\ntreatment) and removal of causative agent.\nIn case patient is diabetic, adequate glycemic control will help in improving.",
-    "first_line": [
-      {
-        "text": "Metronidazole 400mg q8h",
-        "drugs": [
-          "metronidazole"
-        ]
-      }
-    ],
-    "alternatives": [
-      {
-        "text": "If the local treatment and 5 days course of",
-        "drugs": []
-      },
-      {
-        "text": "Metronidazole 400mg q8h is not effective surgical",
-        "drugs": [
-          "metronidazole"
-        ]
-      },
-      {
-        "text": "treatment is required. In very few cases:Amoxicillin 1g q8h may be advised.",
-        "drugs": [
-          "amoxicillin"
-        ]
-      }
+    "first_line": [],
+    "alternatives": [],
+    "drugs_mentioned": [
+      "metronidazole",
+      "amoxicillin"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.16",
@@ -5451,7 +5347,10 @@
     "guideline": "ICMR AMRTG 2025",
     "accessed_on": "2026-12-19",
     "population": "adult",
-    "parse_confidence": "high"
+    "parse_confidence": "low",
+    "low_reasons": [
+      "two drug lines with no \"Or\" or \"+\" between them"
+    ]
   },
   {
     "id": "16.1.3",
@@ -5465,14 +5364,9 @@
     "comments_raw": "Removal of cause of the complication will help.\n(improving immune status and neutrophil counts)",
     "first_line": [
       {
-        "text": "Metronidazole 400mg q8h +",
+        "text": "Metronidazole 400mg q8h + Amoxicillin 1g q8h may be advised.",
         "drugs": [
-          "metronidazole"
-        ]
-      },
-      {
-        "text": "Amoxicillin 1g q8h may be advised.",
-        "drugs": [
+          "metronidazole",
           "amoxicillin"
         ]
       }
@@ -5484,6 +5378,11 @@
           "amoxicillin-clavulanate"
         ]
       }
+    ],
+    "drugs_mentioned": [
+      "amoxicillin-clavulanate",
+      "metronidazole",
+      "amoxicillin"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.16",
@@ -5505,17 +5404,30 @@
     "comments_raw": "If blood cultures are negative, patient is\nhaemodynamically stable but still febrile, blood\nculture should be repeated & alternate cause of fever should be looked for (fungal/viral).\nContinue broad-spectrum antibiotics until the patient is afebrile for at least 3 days.",
     "first_line": [
       {
-        "text": "Piperacillin- tazobactam 4.5g IV q6h Or Cefoperazone- sulbactam 3g IV q12h",
+        "text": "Piperacillin- tazobactam 4.5g IV q6h",
+        "drugs": []
+      },
+      {
+        "text": "Cefoperazone- sulbactam 3g IV q12h",
         "drugs": []
       }
     ],
     "alternatives": [
       {
-        "text": "Meropenem 1g IV q8h Or Imipenem 500mg IV q6h",
+        "text": "Meropenem 1g IV q8h",
         "drugs": [
           "meropenem"
         ]
+      },
+      {
+        "text": "Imipenem 500mg IV q6h",
+        "drugs": []
       }
+    ],
+    "drugs_mentioned": [
+      "piperacillin-tazobactam",
+      "cefoperazone-sulbactam",
+      "meropenem"
     ],
     "unlinked_drugs": [
       "imipenem"
@@ -5539,20 +5451,10 @@
     "comments_raw": "Consider adding Caspofungin if fungal infection is a consideration (persistent fever with\nnegative cultures)\nCeftazidime-avibactam +/- aztreonam is a reserve drug to be used as targeted\ntherapy after susceptibility reporting for CR Klebsiella. Resistance among E coli and Pseudomonas is common and it is inactive against\nAcinetobacter, so it is not\nrecommended for empiric use.",
     "first_line": [
       {
-        "text": "Meropenem 1g IV q8h +",
+        "text": "Meropenem 1g IV q8h + Vancomycin 25 mg/kg loading and 15 mg/kg q8h/12h + Inj Polymyxin B (15-20 lakhs units IV stat, followed by 7.5-10 lakhs IV q12h",
         "drugs": [
-          "meropenem"
-        ]
-      },
-      {
-        "text": "Vancomycin 25 mg/kg loading and 15 mg/kg q8h/12h +",
-        "drugs": [
-          "vancomycin"
-        ]
-      },
-      {
-        "text": "Inj Polymyxin B (15-20 lakhs units IV stat, followed by 7.5-10 lakhs IV q12h",
-        "drugs": [
+          "meropenem",
+          "vancomycin",
           "polymyxin-b"
         ]
       }
@@ -5562,6 +5464,11 @@
         "text": "Imipenem 500mg IV q6h",
         "drugs": []
       }
+    ],
+    "drugs_mentioned": [
+      "polymyxin-b",
+      "vancomycin",
+      "meropenem"
     ],
     "unlinked_drugs": [
       "imipenem"
@@ -5590,6 +5497,7 @@
       }
     ],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.17",
     "source_url": "https://amrtg.icmr.org.in/section-info/17/2",
@@ -5615,6 +5523,7 @@
       }
     ],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.17",
     "source_url": "https://amrtg.icmr.org.in/section-info/17/2",
@@ -5643,7 +5552,7 @@
     ],
     "alternatives": [
       {
-        "text": "Cefotaxime 2g IV q8h Or",
+        "text": "Cefotaxime 2g IV q8h",
         "drugs": [
           "cefotaxime"
         ]
@@ -5654,6 +5563,11 @@
           "amoxicillin-clavulanate"
         ]
       }
+    ],
+    "drugs_mentioned": [
+      "amoxicillin-clavulanate",
+      "ceftriaxone",
+      "cefotaxime"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.17",
@@ -5680,6 +5594,7 @@
       }
     ],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.17",
     "source_url": "https://amrtg.icmr.org.in/section-info/17/3",
@@ -5710,6 +5625,7 @@
         "drugs": []
       }
     ],
+    "drugs_mentioned": [],
     "unlinked_drugs": [
       "anidulafungin",
       "micafungin",
@@ -5734,16 +5650,25 @@
     "comments_raw": "Duration is 6-12 weeks but prolonged treatment may be required depending on the site of infection and resolution of symptoms.\nTherapeutic Dose Monitoring (TDM) of\nvoriconazole/posaconazole is recommended.",
     "first_line": [
       {
-        "text": "Voriconazole (6mg/kg X 2 doses Followed by 4 mg/kg q12h) Or Isavuconazole 200mg TDS for 6 doses and 200mg OD",
+        "text": "Voriconazole (6mg/kg X 2 doses Followed by 4 mg/kg q12h)",
+        "drugs": []
+      },
+      {
+        "text": "Isavuconazole 200mg TDS for 6 doses and 200mg OD",
         "drugs": []
       }
     ],
     "alternatives": [
       {
-        "text": "Posaconazole 300 mg twice on day 1, followed by 300 mg OD Or Liposomal Amphotericin B 3 to 5 mg/kg/day OD",
+        "text": "Posaconazole 300 mg twice on day 1, followed by 300 mg OD",
+        "drugs": []
+      },
+      {
+        "text": "Liposomal Amphotericin B 3 to 5 mg/kg/day OD",
         "drugs": []
       }
     ],
+    "drugs_mentioned": [],
     "unlinked_drugs": [
       "voriconazole",
       "isavuconazole",
@@ -5774,10 +5699,15 @@
     ],
     "alternatives": [
       {
-        "text": "Isavuconazole 200mg TDS for 2 days and 200mg OD Or Posaconazole 300 mg twice on day 1, followed by 300 mg OD",
+        "text": "Isavuconazole 200mg TDS for 2 days and 200mg OD",
+        "drugs": []
+      },
+      {
+        "text": "Posaconazole 300 mg twice on day 1, followed by 300 mg OD",
         "drugs": []
       }
     ],
+    "drugs_mentioned": [],
     "unlinked_drugs": [
       "isavuconazole",
       "posaconazole"
@@ -5806,6 +5736,7 @@
       }
     ],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.18",
     "source_url": "https://amrtg.icmr.org.in/section-info/18/1",
@@ -5826,7 +5757,19 @@
     "comments_raw": "Transition from echinocandins to fluconazole is recommended after 5–7 days\namong patients who have isolates that are susceptible to fluconazole, who are\nclinically stable, and in whom repeat cultures on antifungal\ntherapy are negative.",
     "first_line": [
       {
-        "text": "Echinocandins (caspofungin, anidulafungin, or micafungin) are recommended as first-line agents, regardless of the underlying disease. Micafungin 100 mg IV daily Or Anidulafungin loading dose 200 mg, then 100 mg daily Or Caspofungin loading dose 70 mg, then 50 mg daily Or Fluconazole PO/IV 800mg (12 mg/kg) loading dose, then 400 mg (6 mg/kg) daily (can choose fluconazole if patient is stable and azole resistant candida (like C. glabrata, C. auris and C. krusei) are not commonly seen in particular health care facility",
+        "text": "Echinocandins (caspofungin, anidulafungin, or micafungin) are recommended as first-line agents, regardless of the underlying disease. Micafungin 100 mg IV daily",
+        "drugs": []
+      },
+      {
+        "text": "Anidulafungin loading dose 200 mg, then 100 mg daily",
+        "drugs": []
+      },
+      {
+        "text": "Caspofungin loading dose 70 mg, then 50 mg daily",
+        "drugs": []
+      },
+      {
+        "text": "Fluconazole PO/IV 800mg (12 mg/kg) loading dose, then 400 mg (6 mg/kg) daily (can choose fluconazole if patient is stable and azole resistant candida (like C. glabrata, C. auris and C. krusei) are not commonly seen in particular health care facility",
         "drugs": []
       }
     ],
@@ -5836,6 +5779,7 @@
         "drugs": []
       }
     ],
+    "drugs_mentioned": [],
     "unlinked_drugs": [
       "caspofungin",
       "anidulafungin",
@@ -5859,21 +5803,12 @@
     "first_line_raw": "Piperacillin-tazobactam\n4.5g IV q6h Or\nCefoperazone-\nsulbactam 3g IV q12h",
     "alternative_raw": "Meropenem 1g IV q8h\nOr\nImipenem 500 mg IV q6h",
     "comments_raw": "All hospital onset infections; should be managed as per hospital antibiograms; these\nrecommendations are general especially for places where there is no antibiogram (it is highly recommended to\ngenerate antibiograms).\nChange the empiric regimen based on susceptibility testing.\nDuration of therapy is 7 days",
-    "first_line": [
-      {
-        "text": "Piperacillin-tazobactam 4.5g IV q6h Cefoperazone- sulbactam 3g IV q12h",
-        "drugs": [
-          "piperacillin-tazobactam"
-        ]
-      }
-    ],
-    "alternatives": [
-      {
-        "text": "Meropenem 1g IV q8h Or Imipenem 500 mg IV q6h",
-        "drugs": [
-          "meropenem"
-        ]
-      }
+    "first_line": [],
+    "alternatives": [],
+    "drugs_mentioned": [
+      "piperacillin-tazobactam",
+      "cefoperazone-sulbactam",
+      "meropenem"
     ],
     "unlinked_drugs": [
       "imipenem"
@@ -5883,7 +5818,10 @@
     "guideline": "ICMR AMRTG 2025",
     "accessed_on": "2026-12-19",
     "population": "adult",
-    "parse_confidence": "high"
+    "parse_confidence": "low",
+    "low_reasons": [
+      "a first-line option names no drug we have a page for"
+    ]
   },
   {
     "id": "18.3.2",
@@ -5903,7 +5841,7 @@
         ]
       },
       {
-        "text": "Imipenem 1g Stat and 500mg IV q6h Polymyxin B 15-20 lakhs units IV stat, followed by 7.5-10 lakhs IV q12h Or",
+        "text": "Imipenem 1g Stat and 500mg IV q6h Polymyxin B 15-20 lakhs units IV stat, followed by 7.5-10 lakhs IV q12h",
         "drugs": [
           "polymyxin-b"
         ]
@@ -5935,6 +5873,14 @@
         ]
       }
     ],
+    "drugs_mentioned": [
+      "minocycline",
+      "tigecycline",
+      "polymyxin-b",
+      "fosfomycin-oral",
+      "meropenem",
+      "colistin"
+    ],
     "unlinked_drugs": [
       "imipenem"
     ],
@@ -5963,14 +5909,9 @@
         ]
       },
       {
-        "text": "Cefoperazone-sulbactam 3g iv bd +",
+        "text": "Cefoperazone-sulbactam 3g iv bd + Inj Vancomycin (15 mg/kg IV q8–12h)",
         "drugs": [
-          "cefoperazone-sulbactam"
-        ]
-      },
-      {
-        "text": "Inj Vancomycin (15 mg/kg IV q8–12h) Or",
-        "drugs": [
+          "cefoperazone-sulbactam",
           "vancomycin"
         ]
       },
@@ -5983,20 +5924,15 @@
     ],
     "alternatives": [
       {
-        "text": "Meropenem 1g iv q8h Or",
+        "text": "Meropenem 1g iv q8h",
         "drugs": [
           "meropenem"
         ]
       },
       {
-        "text": "Imipenem -cilastatin 500 mg IV q6h +",
+        "text": "Imipenem -cilastatin 500 mg IV q6h + Inj Vancomycin 1g iv bd",
         "drugs": [
-          "imipenem-cilastatin"
-        ]
-      },
-      {
-        "text": "Inj Vancomycin 1g iv bd Or",
-        "drugs": [
+          "imipenem-cilastatin",
           "vancomycin"
         ]
       },
@@ -6006,6 +5942,14 @@
           "teicoplanin"
         ]
       }
+    ],
+    "drugs_mentioned": [
+      "piperacillin-tazobactam",
+      "cefoperazone-sulbactam",
+      "imipenem-cilastatin",
+      "teicoplanin",
+      "vancomycin",
+      "meropenem"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.18",
@@ -6027,13 +5971,13 @@
     "comments_raw": "All hospital onset\ninfections; should be\nmanaged as per hospital\nantibiograms; these\nrecommendations are\ngeneral and especially for\nplaces where there is no\nantibiogram (it is highly\nrecommended to\ngenerate antibiograms).\nTarget therapy based on\nsusceptibility testing\nresults.\nCombination of\nCeftazidime-avibactam\n2.5g IV q8h + Aztreonam\n2g IV q8h is discouraged\nto be used empirically as\nthere is resistance\nreported to this in E.coli\nand Pseudomonas spp.; it\nis intrinsically resistant to\nAcinetobacter baumannii.\nDuration of therapy is 7-\n10 days (depending on\npathogen).",
     "first_line": [
       {
-        "text": "Meropenem 1g q8h Or Imipenem 1g Stat and 500mg IV q6h +",
+        "text": "Meropenem 1g q8h",
         "drugs": [
           "meropenem"
         ]
       },
       {
-        "text": "Polymyxin B 15-20 lakhs units IV stat, then 7.5-10 lakhs IV q12h or",
+        "text": "Imipenem 1g Stat and 500mg IV q6h + Polymyxin B 15-20 lakhs units IV stat, then 7.5-10 lakhs IV q12h",
         "drugs": [
           "polymyxin-b"
         ]
@@ -6052,6 +5996,12 @@
           "fosfomycin-oral"
         ]
       }
+    ],
+    "drugs_mentioned": [
+      "polymyxin-b",
+      "fosfomycin-oral",
+      "meropenem",
+      "colistin"
     ],
     "unlinked_drugs": [
       "imipenem"
@@ -6075,6 +6025,7 @@
     "comments_raw": "",
     "first_line": [],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.18",
     "source_url": "https://amrtg.icmr.org.in/section-info/18/5",
@@ -6112,6 +6063,10 @@
         ]
       }
     ],
+    "drugs_mentioned": [
+      "fosfomycin-oral",
+      "amikacin"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.18",
     "source_url": "https://amrtg.icmr.org.in/section-info/18/6",
@@ -6132,6 +6087,14 @@
     "comments_raw": "All hospital onset infections; should be managed as per\nhospital antibiograms; these\nrecommendations are general and especially for places where there is no antibiogram (it is highly recommended to generate antibiograms) Duration: 5-7 days (if source reduction is being done)\nAdd Candida cover (Fluconazole or\nEchinocandin) if risk factors for candida\npresent",
     "first_line": [],
     "alternatives": [],
+    "drugs_mentioned": [
+      "imipenem-cilastatin",
+      "tigecycline",
+      "polymyxin-b",
+      "fosfomycin-oral",
+      "meropenem",
+      "colistin"
+    ],
     "unlinked_drugs": [
       "imipenem"
     ],
@@ -6142,6 +6105,7 @@
     "population": "adult",
     "parse_confidence": "low",
     "low_reasons": [
+      "two drug lines with no \"Or\" or \"+\" between them",
       "a first-line option names no drug we have a page for"
     ]
   },
@@ -6155,38 +6119,13 @@
     "first_line_raw": "Amoxicillin\n20-40 mg/kg/dose PO* q8h\nOr\nAmpicillin\n≤ 34 weeks GA* and ≤ 7 days PNA*: 50 mg/kg/dose IV q12h\n≤ 34 weeks GA and ≥8 to ≤28 days PNA: 75 mg/kg/dose IV q12h\n>34 weeks GA and ≤ 28 days PNA: 50 mg/kg/dose IV q8h)\nAND\nGentamicin\n< 37 weeks PMA*: 5 mg/kg/dose IV q48h\n37 to < 40 weeks PMA: 5 mg/kg/dose IV q36h\n≥ 40 weeks PMA: 5 mg/kg/dose IV q24h\nDuration of treatment:\nIf culture-negative: 5- 7 days\nIf culture positive: 7- 14 days",
     "alternative_raw": "In case of meningitis:\nAmpicillin (dose as mentioned in left- hand side column) AND Cefotaxime\n< 1-week PNA: 50 mg/kg/dose IV q 12h\n1-4 weeks PNA: 50 mg/kg/dose IV q8h\n> 4 weeks PNA: 37.5 mg/kg/dose IV q6h Duration of treatment:\n21 days",
     "comments_raw": "Consider PSBI if any one of the following signs is present:\nNot able to feed since birth or stopped feeding well (confirmed by observation)\nNo movement or movement only on stimulation\nConvulsions\nFast breathing (60 breaths per minute or more) in infants younger than 7 days of age\nSevere chest in-drawing\nFever (≥ 38.0 oC)\nLow body temperature (< 35.5 °C) Signs are nonspecific.",
-    "first_line": [
-      {
-        "text": "Amoxicillin 20-40 mg/kg/dose PO* q8h Or",
-        "drugs": [
-          "amoxicillin"
-        ]
-      },
-      {
-        "text": "Ampicillin ≤ 34 weeks GA* and ≤ 7 days PNA*: 50 mg/kg/dose IV q12h ≤ 34 weeks GA and ≥8 to ≤28 days PNA: 75 mg/kg/dose IV q12h >34 weeks GA and ≤ 28 days PNA: 50 mg/kg/dose IV q8h) AND",
-        "drugs": [
-          "ampicillin"
-        ]
-      },
-      {
-        "text": "Gentamicin < 37 weeks PMA*: 5 mg/kg/dose IV q48h 37 to < 40 weeks PMA: 5 mg/kg/dose IV q36h ≥ 40 weeks PMA: 5 mg/kg/dose IV q24h Duration of treatment: If culture-negative: 5- 7 days If culture positive: 7- 14 days",
-        "drugs": [
-          "gentamicin"
-        ]
-      }
-    ],
-    "alternatives": [
-      {
-        "text": "In case of meningitis:",
-        "drugs": []
-      },
-      {
-        "text": "Ampicillin (dose as mentioned in left- hand side column) AND Cefotaxime < 1-week PNA: 50 mg/kg/dose IV q 12h 1-4 weeks PNA: 50 mg/kg/dose IV q8h > 4 weeks PNA: 37.5 mg/kg/dose IV q6h Duration of treatment: 21 days",
-        "drugs": [
-          "ampicillin",
-          "cefotaxime"
-        ]
-      }
+    "first_line": [],
+    "alternatives": [],
+    "drugs_mentioned": [
+      "amoxicillin",
+      "ampicillin",
+      "cefotaxime",
+      "gentamicin"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.19",
@@ -6194,7 +6133,10 @@
     "guideline": "ICMR AMRTG 2025",
     "accessed_on": "2026-12-19",
     "population": "paediatric",
-    "parse_confidence": "high"
+    "parse_confidence": "low",
+    "low_reasons": [
+      "two drug lines with no \"Or\" or \"+\" between them"
+    ]
   },
   {
     "id": "19.1.2",
@@ -6206,39 +6148,14 @@
     "first_line_raw": "Amikacin\n< 30 weeks PMA and ≤7 days PNA: 15 mg/kg/dose over 30 minutes slow IV q48 h\n< 30 weeks PMA and >7 days PNA or 30-36 weeks PMA and ≤ 7 days PNA: 15 mg/kg/dose over 30 minutes slow IV q36 h\n30-36 weeks PMA and >7 days PNA or ≥37 weeks PMA: 15 mg/kg/dose over 30 minutes slow IV q24 h\nAND\n(Piperacillin- tazobactam\n≤ 30 weeks PMA: 100 mg/kg/dose IV infusion over one hour q8h\n>30 and ≤ 35 weeks PMA: 80 mg/kg/dose IV infusion over one- hour q6h\n>35 and ≤ 49 weeks PMA: 80 mg/kg/dose IV infusion over one hour q4h\nOr\nCiprofloxacin (may be avoided in neonates because of concerns of arthropathy) 10 mg/kg/dose IV q12 h)\nDuration of treatment:\nIf culture-negative: 5- 7 days\nIf culture positive: 7-14 days",
     "alternative_raw": "Meropenem\n<32 weeks GA and <14 days PNA: 20 mg/kg/dose IV q 12h\n< 32 weeks GA and ≥ 14 days PNA: 20 mg/kg/dose IV q 8h\n≥ 32 weeks GA: 30 mg/kg/dose IV q8h In case of high rates of MRSA, ADD Teicoplanin\n10 mg/kg/dose IV q 12 h for 3 doses, then 10mg/kg/day IV/IM q 24 h\nDuration of treatment:\nIf culture- negative: 5-7 days\nIf culture positive: 7-14 days\nIf treating for possible MRSA, prefer 14 days",
     "comments_raw": "Do not mix amikacin with Piperacillin-tazobactam due to Y - site incompatibilities.\nSince in vitro response to teicoplanin is much better and being less nephrotoxic, it may replace vancomycin which requires mandatory TDM's",
-    "first_line": [
-      {
-        "text": "Amikacin < 30 weeks PMA and ≤7 days PNA: 15 mg/kg/dose over 30 minutes slow IV q48 h < 30 weeks PMA and >7 days PNA or 30-36 weeks PMA and ≤ 7 days PNA: 15 mg/kg/dose over 30 minutes slow IV q36 h 30-36 weeks PMA and >7 days PNA or ≥37 weeks PMA: 15 mg/kg/dose over 30 minutes slow IV q24 h AND",
-        "drugs": [
-          "amikacin"
-        ]
-      },
-      {
-        "text": "(Piperacillin- tazobactam ≤ 30 weeks PMA: 100 mg/kg/dose IV infusion over one hour q8h >30 and ≤ 35 weeks PMA: 80 mg/kg/dose IV infusion over one- hour q6h >35 and ≤ 49 weeks PMA: 80 mg/kg/dose IV infusion over one hour q4h Or",
-        "drugs": [
-          "piperacillin-tazobactam"
-        ]
-      },
-      {
-        "text": "Ciprofloxacin (may be avoided in neonates because of concerns of arthropathy) 10 mg/kg/dose IV q12 h) Duration of treatment: If culture-negative: 5- 7 days If culture positive: 7-14 days",
-        "drugs": [
-          "ciprofloxacin"
-        ]
-      }
-    ],
-    "alternatives": [
-      {
-        "text": "Meropenem <32 weeks GA and <14 days PNA: 20 mg/kg/dose IV q 12h < 32 weeks GA and ≥ 14 days PNA: 20 mg/kg/dose IV q 8h",
-        "drugs": [
-          "meropenem"
-        ]
-      },
-      {
-        "text": "≥ 32 weeks GA: 30 mg/kg/dose IV q8h In case of high rates of MRSA, ADD Teicoplanin 10 mg/kg/dose IV q 12 h for 3 doses, then 10mg/kg/day IV/IM q 24 h Duration of treatment: If culture- negative: 5-7 days If culture positive: 7-14 days If treating for possible MRSA, prefer 14 days",
-        "drugs": [
-          "teicoplanin"
-        ]
-      }
+    "first_line": [],
+    "alternatives": [],
+    "drugs_mentioned": [
+      "piperacillin-tazobactam",
+      "ciprofloxacin",
+      "teicoplanin",
+      "meropenem",
+      "amikacin"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.19",
@@ -6246,7 +6163,10 @@
     "guideline": "ICMR AMRTG 2025",
     "accessed_on": "2026-12-19",
     "population": "paediatric",
-    "parse_confidence": "high"
+    "parse_confidence": "low",
+    "low_reasons": [
+      "two drug lines with no \"Or\" or \"+\" between them"
+    ]
   },
   {
     "id": "19.1.3",
@@ -6258,33 +6178,13 @@
     "first_line_raw": "Cefotaxime (dose as mentioned above)\nDuration of treatment:\n21 days",
     "alternative_raw": "Ampicillin (dose as mentioned above)\nAND\nCefepime\n< 36 weeks GA and < 30 days PNA: 30-50 mg/kg/dose IV q 12 h\n≥ 36 weeks GA and < 30 days PNA: 50 mg/kg/dose IV q 12h\nIf ESBL prevalence is > 10%: Meropenem (dose as mentioned above)\nDuration of treatment:\n21 days",
     "comments_raw": "May avoid aminoglycosides for meningitis due to poor CSF penetration",
-    "first_line": [
-      {
-        "text": "Cefotaxime (dose as mentioned above) Duration of treatment: 21 days",
-        "drugs": [
-          "cefotaxime"
-        ]
-      }
-    ],
-    "alternatives": [
-      {
-        "text": "Ampicillin (dose as mentioned above) AND",
-        "drugs": [
-          "ampicillin"
-        ]
-      },
-      {
-        "text": "Cefepime < 36 weeks GA and < 30 days PNA: 30-50 mg/kg/dose IV q 12 h ≥ 36 weeks GA and < 30 days PNA: 50 mg/kg/dose IV q 12h",
-        "drugs": [
-          "cefepime"
-        ]
-      },
-      {
-        "text": "If ESBL prevalence is > 10%: Meropenem (dose as mentioned above) Duration of treatment: 21 days",
-        "drugs": [
-          "meropenem"
-        ]
-      }
+    "first_line": [],
+    "alternatives": [],
+    "drugs_mentioned": [
+      "ampicillin",
+      "cefotaxime",
+      "meropenem",
+      "cefepime"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.19",
@@ -6292,7 +6192,10 @@
     "guideline": "ICMR AMRTG 2025",
     "accessed_on": "2026-12-19",
     "population": "paediatric",
-    "parse_confidence": "high"
+    "parse_confidence": "low",
+    "low_reasons": [
+      "two drug lines with no \"Or\" or \"+\" between them"
+    ]
   },
   {
     "id": "19.1.4",
@@ -6306,6 +6209,10 @@
     "comments_raw": "",
     "first_line": [],
     "alternatives": [],
+    "drugs_mentioned": [
+      "gentamicin",
+      "tobramycin"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.19",
     "source_url": "https://amrtg.icmr.org.in/section-info/19/1",
@@ -6314,6 +6221,7 @@
     "population": "paediatric",
     "parse_confidence": "low",
     "low_reasons": [
+      "two drug lines with no \"Or\" or \"+\" between them",
       "a first-line option names no drug we have a page for"
     ]
   },
@@ -6327,39 +6235,12 @@
     "first_line_raw": "Mild Cloxacillin\n25-50 mg/kg/dose PO* q6h\nDuration of treatment:\n5-7 days\nSevere Cloxacillin\n≤7 days of PNA and <2 kg: 25 mg/kg/dose IV q12h\n≤7 days of PNA and <2 kg: 25 mg/kg/dose IV q8h\n7-28 days PNA and < 2 kg: 25 mg/kg/dose IV q8h\n7-28 days PNA and > 2 kg: 25 mg/kg/dose IV q6h\nAND\nGentamicin (Dose as mentioned above)\nDuration of treatment:\n7-10 days",
     "alternative_raw": "Clindamycin\n<4 weeks PNA: 15-20 mg/kg/day IV 6- 8 hrly No dosing recommendation for preterm neonates\nAND\nGentamicin (Dose as mentioned above)\nDuration of treatment:\n7-10 days",
     "comments_raw": "",
-    "first_line": [
-      {
-        "text": "Mild Cloxacillin 25-50 mg/kg/dose PO* q6h Duration of treatment: 5-7 days",
-        "drugs": [
-          "cloxacillin"
-        ]
-      },
-      {
-        "text": "Severe Cloxacillin ≤7 days of PNA and <2 kg: 25 mg/kg/dose IV q12h ≤7 days of PNA and <2 kg: 25 mg/kg/dose IV q8h 7-28 days PNA and < 2 kg: 25 mg/kg/dose IV q8h 7-28 days PNA and > 2 kg: 25 mg/kg/dose IV q6h AND",
-        "drugs": [
-          "cloxacillin"
-        ]
-      },
-      {
-        "text": "Gentamicin (Dose as mentioned above) Duration of treatment: 7-10 days",
-        "drugs": [
-          "gentamicin"
-        ]
-      }
-    ],
-    "alternatives": [
-      {
-        "text": "Clindamycin <4 weeks PNA: 15-20 mg/kg/day IV 6- 8 hrly No dosing recommendation for preterm neonates AND",
-        "drugs": [
-          "clindamycin"
-        ]
-      },
-      {
-        "text": "Gentamicin (Dose as mentioned above) Duration of treatment: 7-10 days",
-        "drugs": [
-          "gentamicin"
-        ]
-      }
+    "first_line": [],
+    "alternatives": [],
+    "drugs_mentioned": [
+      "cloxacillin",
+      "clindamycin",
+      "gentamicin"
     ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.19",
@@ -6367,7 +6248,10 @@
     "guideline": "ICMR AMRTG 2025",
     "accessed_on": "2026-12-19",
     "population": "paediatric",
-    "parse_confidence": "high"
+    "parse_confidence": "low",
+    "low_reasons": [
+      "two drug lines with no \"Or\" or \"+\" between them"
+    ]
   },
   {
     "id": "19.1.6",
@@ -6379,18 +6263,34 @@
     "first_line_raw": "Tetanus Immunoglobulin\n6,000 IU* IM* once\nAND\nMetronidazole\n< 34 weeks PMA: 15 mg/kg LD* followed by 7.5 mg/kg/dose q12h\n34 to 40 weeks PMA: 15 mg/kg LD followed by 7.5 mg/kg/dose q8h\n> 40 weeks PMA: 15 mg/kg LD followed by 7.5 mg/kg/dose q6h",
     "alternative_raw": "Alternative to metronidazole is penicillin G (less preferred as it may worsen spasms)\n50,000 IU/kg/dose IV q 6-8h",
     "comments_raw": "India was declared free of maternal and neonatal tetanus on 15th May, 2015.",
-    "first_line": [],
-    "alternatives": [],
+    "first_line": [
+      {
+        "text": "Tetanus Immunoglobulin 6,000 IU* IM* once AND Metronidazole < 34 weeks PMA: 15 mg/kg LD* followed by 7.5 mg/kg/dose q12h 34 to 40 weeks PMA: 15 mg/kg LD followed by 7.5 mg/kg/dose q8h > 40 weeks PMA: 15 mg/kg LD followed by 7.5 mg/kg/dose q6h",
+        "drugs": [
+          "metronidazole"
+        ]
+      }
+    ],
+    "alternatives": [
+      {
+        "text": "Alternative to metronidazole is penicillin G (less preferred as it may worsen spasms) 50,000 IU/kg/dose IV q 6-8h",
+        "drugs": [
+          "metronidazole",
+          "benzylpenicillin"
+        ]
+      }
+    ],
+    "drugs_mentioned": [
+      "metronidazole",
+      "benzylpenicillin"
+    ],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.19",
     "source_url": "https://amrtg.icmr.org.in/section-info/19/1",
     "guideline": "ICMR AMRTG 2025",
     "accessed_on": "2026-12-19",
     "population": "paediatric",
-    "parse_confidence": "low",
-    "low_reasons": [
-      "a first-line option names no drug we have a page for"
-    ]
+    "parse_confidence": "high"
   },
   {
     "id": "19.1.7",
@@ -6404,16 +6304,29 @@
     "comments_raw": "",
     "first_line": [
       {
-        "text": "Localised Cutaneous Term and late preterm infants Clotrimazole 1% ointment locally q 8-12h Oral 2% nystatin suspension after every feed Or 1% clotrimazole suspension after every feed Duration of treatment: 7-10 days and 48 hours after lesions have cleared Preterm infants (especially extremely preterm) Fluconazole 12 mg/kg/dose q24 h Or Amphotericin B 1 mg/kg/dose q24h Duration of treatment: 14-21 days",
+        "text": "Localised Cutaneous Term and late preterm infants Clotrimazole 1% ointment locally q 8-12h Oral 2% nystatin suspension after every feed",
+        "drugs": []
+      },
+      {
+        "text": "1% clotrimazole suspension after every feed Duration of treatment: 7-10 days and 48 hours after lesions have cleared Preterm infants (especially extremely preterm) Fluconazole 12 mg/kg/dose q24 h",
+        "drugs": []
+      },
+      {
+        "text": "Amphotericin B 1 mg/kg/dose q24h Duration of treatment: 14-21 days",
         "drugs": []
       }
     ],
     "alternatives": [
       {
-        "text": "Widespread (burn like) or cutaneous candidiasis [term or preterm] Fluconazole (dose mentioned in the left-hand side column) Amphotericin B (dose mentioned in the left-hand side column)",
+        "text": "Widespread (burn like) or cutaneous candidiasis [term or preterm] Fluconazole (dose mentioned in the left-hand side column)",
+        "drugs": []
+      },
+      {
+        "text": "Amphotericin B (dose mentioned in the left-hand side column)",
         "drugs": []
       }
     ],
+    "drugs_mentioned": [],
     "unlinked_drugs": [
       "clotrimazole",
       "fluconazole"
@@ -6442,6 +6355,7 @@
       }
     ],
     "alternatives": [],
+    "drugs_mentioned": [],
     "unlinked_drugs": [],
     "annexure_url": "https://amrtg.icmr.org.in/annexure-info/2#B.19",
     "source_url": "https://amrtg.icmr.org.in/section-info/19/1",

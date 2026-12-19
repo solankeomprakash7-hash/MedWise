@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { Container } from '@/components/ui';
 import { WaitlistForm } from '@/components/WaitlistForm';
-import { loadDrugs, loadModules, loadOrganisms, loadSettings, loadWardPathways } from '@/lib/content';
+import { loadDrugs, loadModules, loadOrganisms, loadSettings, loadAmrtg } from '@/lib/content';
 
 export const metadata: Metadata = {
   title: 'Join the waitlist',
@@ -17,14 +17,14 @@ export default function WaitlistPage() {
   const s = loadSettings();
   const modules = loadModules();
   const lessons = modules.reduce((n, m) => n + m.lessons.length, 0);
-  const ward = loadWardPathways();
-  const situations = ward.reduce((n, p) => n + Object.keys(p.plans).length, 0);
+  const amrtg = loadAmrtg();
+  const syndromes = new Set(amrtg.map((e) => `${e.chapter_no}.${e.entry_no}`)).size;
   const parts = [
     { name: 'Bugs', what: `${loadOrganisms().length} organisms: where they live, what they cause, how they resist.`, href: '/reference' },
     { name: 'Drugs', what: `${loadDrugs().length} antibiotics on one Spectrum Matrix, with India notes and sources.`, href: '/reference' },
-    { name: 'Doses', what: 'Loading doses, renal adjustment and the bedside doses for common syndromes.', href: '/ward' },
+    { name: 'Doses', what: 'Loading doses and renal adjustment on every drug page.', href: '/ward' },
     { name: 'Stewardship', what: `${modules.length} modules and ${lessons} lessons, from the first dose to the stop date.`, href: '/learn' },
-    { name: 'Cases', what: `Ward mode: ${situations} situations from ${ward.length} syndromes, plus patient cases day 0 to day 7.`, href: '/practice' },
+    { name: 'Cases', what: `Ward mode: ${syndromes} ICMR AMRTG 2025 syndromes, plus patient cases day 0 to day 7.`, href: '/practice' },
   ];
   return (
     <Container narrow className="py-10 sm:py-14">

@@ -21,7 +21,7 @@ import { CollegeSignup } from '@/components/CollegeSignup';
 import { HomeSearch, type SearchItem } from '@/components/HomeSearch';
 import { InstallButton } from '@/components/help/InstallButton';
 import { withBase } from '@/lib/base';
-import { loadCases, loadCoverage, loadDrugClasses, loadDrugs, loadModules, loadOrganismGroups, loadOrganisms, loadSettings, loadTools, loadTb, loadWardPathways } from '@/lib/content';
+import { loadCases, loadCoverage, loadDrugClasses, loadDrugs, loadModules, loadOrganismGroups, loadOrganisms, loadSettings, loadTools, loadTb, loadAmrtg } from '@/lib/content';
 import { getMatrixData } from '@/lib/matrixData';
 import { displayRating } from '@/lib/ratings';
 import { catalogueStats } from '@/lib/stats';
@@ -60,7 +60,7 @@ export default function Landing() {
   const coverage = loadCoverage();
   const reviewed = coverage.filter((c) => c.reviewed).length;
   const cases = loadCases().length;
-  const wardCount = loadWardPathways().length;
+  const wardCount = new Set(loadAmrtg().map((e) => `${e.chapter_no}.${e.entry_no}`)).size;
   const { offer } = settings;
   const inr = (n: number) => `₹${n.toLocaleString('en-IN')}`;
   const classNames = new Map(loadDrugClasses().map((c) => [c.id, c.name]));
@@ -166,7 +166,7 @@ export default function Landing() {
               ['pages', Pill, 'Drug and bug pages', 'Dose from Indian guidelines, side effects, Indian brands and coverage. Every bug with its stain and drugs of choice.', '/reference/drugs'],
               ['lessons', BookOpen, 'Lessons', `${stats.lessons} short lessons in ${stats.modules} modules, each with a ward scene and a quiz.`, '/learn'],
               ['practice', FlaskConical, 'Practice', `${cases} patient cases, quizzes, flashcards, a Gram stain lab and a daily question.`, '/practice'],
-              ['ward', Stethoscope, 'Ward mode', `${wardCount} infections, from the syndrome to the empiric regimen, for the bedside.`, '/ward'],
+              ['ward', Stethoscope, 'Ward mode', `${wardCount} ICMR AMRTG 2025 syndromes, first line to comments, for the bedside.`, '/ward'],
               ['specialties', Scissors, 'Specialties', 'Surgery by operation, obs & gynae (labour, pregnancy, breastfeeding) and paediatric doses with a weight calculator.', '/specialties'],
             ] as const).map((x) => [x[0], x] as const));
             return (
@@ -236,7 +236,7 @@ export default function Landing() {
           <Link href="/ward" className="lift group mt-3 flex items-center gap-4 rounded-[12px] bg-ink p-5 text-cream sm:mt-4">
             <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-gold font-mono text-[0.9375rem] font-semibold text-ink">+</span>
             <span className="flex flex-1 flex-col sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-              <span><span className="block text-[1.125rem] font-semibold leading-snug">On duty right now?</span><span className="mt-1 block text-cream/75">Ward mode picks a first antibiotic for 20 common infections, from pneumonia to bites, following the national guideline, with the dose adjusted for the kidneys.</span></span>
+              <span><span className="block text-[1.125rem] font-semibold leading-snug">On duty right now?</span><span className="mt-1 block text-cream/75">Ward mode shows the ICMR AMRTG 2025 regimen for every syndrome in the national guideline, linked to its page.</span></span>
               <span className="mt-3 shrink-0 font-semibold text-gold sm:mt-0">Open Ward <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">→</span></span>
             </span>
           </Link>

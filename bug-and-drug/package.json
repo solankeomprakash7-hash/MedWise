@@ -12,7 +12,9 @@
     "typecheck": "tsc --noEmit",
     "review:export": "tsx scripts/review-export.ts",
     "review:import": "tsx scripts/review-import.ts",
-    "seed:matrix": "python3 scripts/seed/build_master_sheet.py"
+    "seed:matrix": "python3 scripts/seed/build_master_sheet.py",
+    "amrtg:check": "tsx scripts/amrtg/check.ts",
+    "amrtg:extract": "tsx scripts/amrtg/extract.ts"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",

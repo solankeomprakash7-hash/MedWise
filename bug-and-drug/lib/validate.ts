@@ -28,8 +28,8 @@ export function validateContent(): { problems: string[]; summary: Record<string,
   const acts = attempt('data/mechanism-theatre.json', C.loadMechanismActs) ?? [];
   const syndromes = attempt('data/syndromes.json', C.loadSyndromes) ?? [];
   const cards = attempt('data/flashcards.json', C.loadFlashcards) ?? [];
-  const wardDoses = attempt('data/ward/doses.json', C.loadWardDoses) ?? [];
-  const wardPaths = attempt('data/ward/pathways.json', C.loadWardPathways) ?? [];
+  const amrtg = attempt('data/amrtg-2025/entries.json', C.loadAmrtg) ?? [];
+  attempt('data/amrtg-2025/meta.json', C.loadAmrtgMeta);
   const orders = attempt('data/orders', C.loadOrders) ?? [];
   attempt('content/settings.json', C.loadSettings);
 
@@ -198,23 +198,11 @@ export function validateContent(): { problems: string[]; summary: Record<string,
     dupes(`syndrome ${sy.id} organism`, sy.organisms.map((o) => o.id));
   }
   for (const a of acts) { a.examples.forEach((d) => drug(`mechanism theatre ${a.id}`, d)); src(`mechanism theatre ${a.id}`, a.source); }
-  // Ward mode: every dose and level must resolve, so the bedside page never breaks.
-  const doseIds = new Set(wardDoses.map((d) => d.id));
-  dupes('ward dose', wardDoses.map((d) => d.id));
-  for (const d of wardDoses) { if (d.drug) drug(`ward dose ${d.id}`, d.drug); src(`ward dose ${d.id}`, d.source); }
-  for (const pw of wardPaths) {
-    const where = `ward pathway ${pw.id}`;
-    pw.sources.forEach((s) => src(where, s));
-    const [mod, slug] = pw.lesson.split('/');
-    if (!modules.find((m) => m.id === mod)?.lessons.some((l) => l.slug === slug)) problems.push(`${where}: unknown lesson "${pw.lesson}"`);
-    for (const lv of pw.levels) if (!pw.plans[lv.id]) problems.push(`${where}: no plan for level "${lv.id}"`);
-    for (const [lv, plan] of Object.entries(pw.plans)) {
-      const items = [...plan.variants.flatMap((v) => v.regimen), ...plan.addons.flatMap((a) => a.regimen)];
-      items.forEach((it) => [it.dose, it.or].filter(Boolean).forEach((k) => { if (!doseIds.has(k!)) problems.push(`${where}/${lv}: unknown ward dose "${k}"`); }));
-      plan.variants.forEach((v, i) => { if (!v.regimen.length && !v.stop && !v.discuss) problems.push(`${where}/${lv}: option ${i + 1} has no drug, stop or discuss`); });
-      const last = plan.variants[plan.variants.length - 1];
-      if (Object.keys(last.when).length) problems.push(`${where}/${lv}: the last option must be the default (empty "when")`);
-    }
+  // Ward mode (ICMR AMRTG 2025): every linked drug must have a page, every row a source link.
+  dupes('AMRTG row', amrtg.map((e) => e.id));
+  for (const e of amrtg) {
+    e.drugs_mentioned.forEach((d) => drug(`AMRTG ${e.id}`, d));
+    [...e.first_line, ...e.alternatives].forEach((o) => o.drugs.forEach((d) => drug(`AMRTG ${e.id}`, d)));
   }
   for (const o of orders) {
     o.sources.forEach((s) => src(`order ${o.id}`, s));

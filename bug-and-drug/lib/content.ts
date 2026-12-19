@@ -7,7 +7,7 @@ import {
   ModuleSchema, OrganismGroupSchema, OrganismSchema, PathSchema, PearlSchema, QuizSchema, SettingsSchema, MechanismActSchema, SourceSchema, SyndromeSchema, ToolSchema,
   type Module, type Settings,
 } from './schema';
-import { WardDoseSchema, WardPathwaySchema } from './ward';
+import type { AmrtgEntry } from './amrtg';
 import { OrderSpecSchema } from './order';
 import { TbEntrySchema } from './tb';
 
@@ -32,8 +32,14 @@ export const loadFlashcards = () => z.array(FlashcardSchema).parse(read('data/fl
 export const loadQuizzes = () => readDir('data/quizzes').map((f) => QuizSchema.parse(f.data));
 export const loadSyndromes = () => z.array(SyndromeSchema).parse(read('data/syndromes.json'));
 export const loadMechanismActs = () => z.array(MechanismActSchema).parse(read('data/mechanism-theatre.json'));
-export const loadWardDoses = () => z.array(WardDoseSchema).parse(read('data/ward/doses.json'));
-export const loadWardPathways = () => z.array(WardPathwaySchema).parse(read('data/ward/pathways.json'));
+const AmrtgOpt = z.object({ text: z.string(), drugs: z.array(z.string()) });
+export const loadAmrtg = () => z.array(z.object({
+  id: z.string(), chapter_no: z.number(), chapter: z.string(), entry_no: z.number(), syndrome: z.string(), type_of_infection: z.string(),
+  first_line_raw: z.string(), alternative_raw: z.string(), comments_raw: z.string(), first_line: z.array(AmrtgOpt), alternatives: z.array(AmrtgOpt),
+  drugs_mentioned: z.array(z.string()), annexure_url: z.string().nullable(), source_url: z.string().url(), guideline: z.literal('ICMR AMRTG 2025'),
+  accessed_on: z.string(), population: z.enum(['adult', 'paediatric']), parse_confidence: z.enum(['high', 'low']),
+})).parse(read('data/amrtg-2025/entries.json')) as AmrtgEntry[];
+export const loadAmrtgMeta = () => z.object({ accessed_on: z.string(), checked_on: z.string() }).parse(read('data/amrtg-2025/meta.json'));
 export const loadOrders = () => readDir('data/orders').map((f) => OrderSpecSchema.parse(f.data));
 export const loadTb = () => z.array(TbEntrySchema).parse(read('data/tb.json'));
 /** Adult doses copied from the NCDC–ICMR 2025 national guideline, one row per condition (scripts/seed/india-doses.py). */
