@@ -9,3 +9,5 @@
    - Orthopaedics: AAOS guidance and the International Consensus Meeting on periprosthetic joint infection; open fractures (BOA/BAPRAS, EAST).
    - ENT: AAO-HNS clinical practice guidelines (e.g. tonsillectomy: no routine antibiotics).
    - Ophthalmology: ESCRS guidance on intracameral antibiotics for cataract surgery; AAO preferred practice patterns.
+
+3. Research, then build a separate Paediatrics section: antibiotic choice and weight-based doses (mg/kg, maximums, frequency) by condition for children, with neonates separately (dose by gestational/postnatal age). Every dose cited from paediatric guidelines, nothing from memory. Sources to read: NCDC–ICMR 2025 paediatric rows (already uploaded guideline), IAP (Indian Academy of Pediatrics) guidelines, WHO Pocket Book of Hospital Care for Children and the WHO AWaRe antibiotic book (paediatric doses), NNF (National Neonatology Forum India) guidance for neonates, BNF for Children / Harriet Lane as reference checks.
