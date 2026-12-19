@@ -33,16 +33,17 @@ export function WardMode({ pathways, doses, sources }: { pathways: WardPathway[]
   const [showResult, setShowResult] = useState(false);
   const [p, setP] = useState<Patient>(EMPTY);
   const [raw, setRaw] = useState({ age: '', weight: '', creatinine: '' });
+  const [kidney, setKidney] = useState<boolean | undefined>(undefined);
   const [copied, setCopied] = useState(false);
 
   const pw = pathways.find((x) => x.id === pwId);
   const lv = pw?.levels.find((x) => x.id === level);
-  const patient: Patient = { ...p, age: num(raw.age), weight: num(raw.weight), creatinine: num(raw.creatinine) };
+  const patient: Patient = kidney ? { ...p, age: num(raw.age), weight: num(raw.weight), creatinine: num(raw.creatinine) } : { ...p, dialysis: false };
   const clearance = crcl(patient);
   const step = !pw ? 0 : !lv ? 1 : !showResult ? 2 : 3;
   const result = pw && lv && showResult ? recommend(pw, lv.id, patient, doseMap) : undefined;
 
-  const restart = () => { setPw(undefined); setLevel(undefined); setShowResult(false); setP(EMPTY); setRaw({ age: '', weight: '', creatinine: '' }); };
+  const restart = () => { setPw(undefined); setLevel(undefined); setShowResult(false); setP(EMPTY); setRaw({ age: '', weight: '', creatinine: '' }); setKidney(undefined); };
   const back = () => { if (step === 3) setShowResult(false); else if (step === 2) setLevel(undefined); else setPw(undefined); };
   const copy = async () => {
     if (!pw || !lv || !result) return;
@@ -115,11 +116,16 @@ export function WardMode({ pathways, doses, sources }: { pathways: WardPathway[]
             <section>
               <p className="label !text-[0.75rem] text-muted">{pw.title} · {lv.label}</p>
               <h2 className="mt-1 text-[1.5rem]">About the patient</h2>
-              <p className="mt-1 text-[0.9375rem] text-muted">Fill what you know. Kidney function adjusts the doses.</p>
+              <p className="mt-1 text-[0.9375rem] text-muted">Fill what you know.</p>
 
               <fieldset className="mt-5">
-                <legend className="font-semibold">Kidney function</legend>
-                <div className="mt-2 grid grid-cols-3 gap-2">
+                <legend className="font-semibold">Kidney problem (renal failure or CKD)?</legend>
+                <div className="mt-2 grid grid-cols-2 gap-2">
+                  <Toggle on={kidney === false} onClick={() => setKidney(false)} full>No</Toggle>
+                  <Toggle on={kidney === true} onClick={() => setKidney(true)} full>Yes</Toggle>
+                </div>
+                {kidney && (<>
+                <div className="mt-3 grid grid-cols-3 gap-2">
                   {([['age', 'Age', 'years'], ['weight', 'Weight', 'kg'], ['creatinine', 'Creatinine', 'mg/dL']] as const).map(([k, l, u]) => (
                     <label key={k} className="block">
                       <span className="text-[0.875rem] text-ink-soft">{l}</span>
@@ -132,13 +138,17 @@ export function WardMode({ pathways, doses, sources }: { pathways: WardPathway[]
                   ))}
                 </div>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  <Toggle on={!!p.female} onClick={() => setP((x) => ({ ...x, female: !x.female, pregnant: x.female ? false : x.pregnant }))}>Female</Toggle>
                   <Toggle on={!!p.dialysis} onClick={() => setP((x) => ({ ...x, dialysis: !x.dialysis }))}>On dialysis</Toggle>
-                  {p.female && <Toggle on={p.pregnant} onClick={() => setP((x) => ({ ...x, pregnant: !x.pregnant }))}>Pregnant</Toggle>}
                 </div>
                 <p className="mt-2 text-[0.9375rem] text-ink-soft" aria-live="polite">
                   {p.dialysis ? 'On dialysis: dialysis doses will be used.' : clearance !== undefined ? <>Creatinine clearance (Cockcroft–Gault): <strong>{clearance} mL/min</strong></> : 'Add age, weight and creatinine to adjust doses for the kidneys.'}
                 </p>
+                </>)}
+                {kidney === false && <p className="mt-2 text-[0.9375rem] text-ink-soft">Standard doses will be shown.</p>}
+                <div className="mt-4 flex flex-wrap gap-2">
+                  <Toggle on={!!p.female} onClick={() => setP((x) => ({ ...x, female: !x.female, pregnant: x.female ? false : x.pregnant }))}>Female</Toggle>
+                  {p.female && <Toggle on={p.pregnant} onClick={() => setP((x) => ({ ...x, pregnant: !x.pregnant }))}>Pregnant</Toggle>}
+                </div>
               </fieldset>
 
               <fieldset className="mt-6">

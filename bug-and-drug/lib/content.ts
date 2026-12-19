@@ -39,10 +39,20 @@ export const loadTb = () => z.array(TbEntrySchema).parse(read('data/tb.json'));
 /** Adult doses copied from the NCDC–ICMR 2025 national guideline, one row per condition (scripts/seed/india-doses.py). */
 export const loadIndiaDoses = () => z.array(z.object({ drug: z.string(), dose: z.string(), use: z.string() })).parse(read('data/india-doses.json'));
 const ProphRow = z.object({ op: z.string(), bugs: z.string().optional(), drug: z.string(), dose: z.string().optional(), note: z.string().optional() });
+const PaedSrc = { source: z.string(), url: z.string().url() };
+export const loadPaediatric = () => z.object({
+  drugs: z.array(z.object({ drug: z.string(), child: z.string(), neonate: z.string(), max: z.string(), ...PaedSrc })),
+  conditions: z.array(z.object({ condition: z.string(), neonate: z.boolean(), regimen: z.string(), duration: z.string(), ...PaedSrc })),
+}).parse(read('data/paediatric.json'));
+
 export const loadSurgicalProphylaxis = () => z.object({
   source: z.string(), chapter: z.string(), principles: z.array(z.string()), ortho: z.string(),
   wounds: z.array(z.object({ class: z.string(), criteria: z.string(), risk: z.string() })),
   groups: z.array(z.object({ id: z.string(), name: z.string(), rows: z.array(ProphRow) })),
+  specialties: z.array(z.object({ id: z.string(), name: z.string(), rows: z.array(z.object({
+    op: z.string(), give: z.boolean(), regimen: z.string(), allergy: z.string(), timing: z.string(), redose: z.string(), duration: z.string(), source: z.string(), url: z.string().url(),
+  })) })),
+  specialtyRules: z.array(z.object({ text: z.string(), source: z.string(), url: z.string().url() })),
 }).parse(read('data/surgical-prophylaxis.json'));
 export const AmrsnEntrySchema = z.object({
   orgs: z.array(z.string()), table: z.string(), sample: z.string(), axis: z.enum(['setting', 'region', 'total']),

@@ -61,10 +61,11 @@ b.querySelector('a').onclick=function(){try{localStorage.setItem(k,'1')}catch(e)
     <div class="bar glass">
       <a class="logo" href="#top" aria-label="MedWise home"><img class="logo__mark" src="brand/logo-mark.png" alt="" width="252" height="272"><img class="logo__word" src="brand/logo-word.png" alt="" width="593" height="150"></a>
       <nav class="links" id="menu" aria-label="Main">
-        <a href="#modules">Modules</a><a href="/bug-and-drug">Bug &amp; Drug</a><a href="#reasoning">Reasoning</a><a href="#ecg">ECG course</a><a href="#install" data-install>Install app</a>
+        <a href="#modules">Modules</a><a href="/bug-and-drug">Learn antibiotics</a><a href="#reasoning">Reasoning</a><a href="#ecg">ECG course</a><a href="#install" data-install>Install app</a>
         <a class="links__cta btn lit" href="/ecg">Learn ECG</a>
       </nav>
-      <a class="btn lit small bar__cta" href="/ecg">Learn ECG</a>
+      <a class="btn lit small bar__cta" href="/bug-and-drug"><span class="cta-long">Learn antibiotics</span><span class="cta-short">Antibiotics</span></a>
+      <a class="btn lit small bar__cta bar__cta2" href="/ecg"><span class="cta-long">Learn ECG</span><span class="cta-short">ECG</span></a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
         <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       </button>

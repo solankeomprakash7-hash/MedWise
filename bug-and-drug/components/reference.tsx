@@ -10,6 +10,8 @@ const TABS = [
   { href: '/reference/organisms', label: 'Organisms' },
   { href: '/reference/tb', label: 'TB drugs' },
   { href: '/reference/surgical-prophylaxis', label: 'Surgery' },
+  { href: '/reference/paediatrics', label: 'Paediatrics' },
+  { href: '/reference/interactions', label: 'Interactions' },
 ];
 
 export function ReferenceTabs({ active }: { active: string }) {

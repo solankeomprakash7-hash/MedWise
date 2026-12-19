@@ -1,0 +1,270 @@
+{
+  "drugs": [
+    {
+      "drug": "amoxicillin",
+      "child": "Oral 80–90 mg/kg/day in 2 doses (weight bands: 3–<6 kg 250 mg, 6–<10 kg 375 mg, 10–<15 kg 500 mg, 15–<20 kg 750 mg, ≥20 kg 1 g, every 12 h)",
+      "neonate": "",
+      "max": "",
+      "source": "WHO AWaRe antibiotic book (2022)",
+      "url": "https://www.who.int/publications/i/item/9789240062382"
+    },
+    {
+      "drug": "amoxicillin-clavulanate",
+      "child": "Oral 80–90 mg/kg/day of amoxicillin, same weight bands as amoxicillin, every 12 h",
+      "neonate": "",
+      "max": "",
+      "source": "WHO AWaRe antibiotic book (2022)",
+      "url": "https://www.who.int/publications/i/item/9789240062382"
+    },
+    {
+      "drug": "ampicillin",
+      "child": "IV 50 mg/kg/dose every 8 h (with gentamicin) for sepsis",
+      "neonate": "≤34 wk GA: 50 mg/kg every 12 h in week 1, 75 mg/kg every 12 h from day 8–28; >34 wk GA: 50 mg/kg every 8 h",
+      "max": "",
+      "source": "ICMR 2025 (neonates); WHO AWaRe book (children)",
+      "url": "https://amrtg.icmr.org.in/section-info/19/1"
+    },
+    {
+      "drug": "gentamicin",
+      "child": "IV 7.5 mg/kg once daily",
+      "neonate": "<37 wk PMA: 5 mg/kg every 48 h; 37–<40 wk: every 36 h; ≥40 wk: every 24 h",
+      "max": "",
+      "source": "ICMR 2025 (neonates); WHO AWaRe book (children)",
+      "url": "https://amrtg.icmr.org.in/section-info/19/1"
+    },
+    {
+      "drug": "amikacin",
+      "child": "IV 15 mg/kg once daily",
+      "neonate": "IV 15 mg/kg once daily",
+      "max": "",
+      "source": "WHO AWaRe antibiotic book (2022)",
+      "url": "https://www.who.int/publications/i/item/9789240062382"
+    },
+    {
+      "drug": "ceftriaxone",
+      "child": "IV/IM 50–100 mg/kg once daily",
+      "neonate": "50–80 mg/kg once daily (up to 100 mg/kg in meningitis)",
+      "max": "4 g/day",
+      "source": "MSF essential drugs: ceftriaxone",
+      "url": "https://medicalguidelines.msf.org/en/viewport/EssDr/english/ceftriaxone-injectable-16682532.html"
+    },
+    {
+      "drug": "cefotaxime",
+      "child": "IV 50 mg/kg every 8 h",
+      "neonate": "0–7 days: 50 mg/kg every 12 h; 8 days to 1 month: every 8 h",
+      "max": "2 g/dose",
+      "source": "MSF essential drugs: cefotaxime",
+      "url": "https://medicalguidelines.msf.org/en/viewport/EssDr/english/cefotaxime-injectable-16682521.html"
+    },
+    {
+      "drug": "cefepime",
+      "child": "IV 50 mg/kg every 12 h (every 8 h in febrile neutropenia)",
+      "neonate": "<36 wk GA, <30 days: 30–50 mg/kg every 12 h; ≥36 wk GA: 50 mg/kg every 12 h",
+      "max": "Adult dose",
+      "source": "US FDA label (children); UCSF (neonates)",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/050817s012lbl.pdf"
+    },
+    {
+      "drug": "ceftazidime",
+      "child": "",
+      "neonate": "50 mg/kg/dose every 12 h in the first week (longer if preterm), then every 8 h",
+      "max": "",
+      "source": "UCSF neonatal antimicrobial dosing",
+      "url": "https://idmp.ucsf.edu/neonatal-antimicrobial-dosing-benioff-childrens-hospitals"
+    },
+    {
+      "drug": "piperacillin-tazobactam",
+      "child": "IV 100 mg/kg (piperacillin) every 8 h",
+      "neonate": "IV 100 mg/kg every 8 h",
+      "max": "",
+      "source": "WHO AWaRe antibiotic book (2022)",
+      "url": "https://www.who.int/publications/i/item/9789240062382"
+    },
+    {
+      "drug": "meropenem",
+      "child": "IV 20 mg/kg every 8 h",
+      "neonate": "IV 40 mg/kg every 8 h",
+      "max": "",
+      "source": "WHO AWaRe antibiotic book (2022)",
+      "url": "https://www.who.int/publications/i/item/9789240062382"
+    },
+    {
+      "drug": "vancomycin",
+      "child": "IV 15 mg/kg every 8 h",
+      "neonate": "IV 15 mg/kg every 12 h",
+      "max": "",
+      "source": "WHO AWaRe antibiotic book (2022)",
+      "url": "https://www.who.int/publications/i/item/9789240062382"
+    },
+    {
+      "drug": "linezolid",
+      "child": "IV/oral 10 mg/kg every 8 h",
+      "neonate": "Week 1: 10 mg/kg every 12 h; after: every 8 h",
+      "max": "",
+      "source": "WHO AWaRe antibiotic book (2022)",
+      "url": "https://www.who.int/publications/i/item/9789240062382"
+    },
+    {
+      "drug": "clindamycin",
+      "child": "IV/oral 10 mg/kg every 8 h",
+      "neonate": "5 mg/kg every 8 h",
+      "max": "",
+      "source": "WHO AWaRe antibiotic book (2022)",
+      "url": "https://www.who.int/publications/i/item/9789240062382"
+    },
+    {
+      "drug": "metronidazole",
+      "child": "Oral 10–15 mg/kg every 8 h",
+      "neonate": "7.5 mg/kg every 12 h",
+      "max": "",
+      "source": "WHO AWaRe antibiotic book (2022)",
+      "url": "https://www.who.int/publications/i/item/9789240062382"
+    },
+    {
+      "drug": "colistin",
+      "child": "0.625–1.25 mg/kg CBA every 6 h, or 1.25–2.5 mg/kg CBA every 12 h",
+      "neonate": "Same as children",
+      "max": "",
+      "source": "WHO AWaRe antibiotic book (2022)",
+      "url": "https://www.who.int/publications/i/item/9789240062382"
+    },
+    {
+      "drug": "ciprofloxacin",
+      "child": "Oral 15 mg/kg every 12 h (≥30 kg: adult dose)",
+      "neonate": "",
+      "max": "",
+      "source": "WHO AWaRe antibiotic book (2022)",
+      "url": "https://www.who.int/publications/i/item/9789240062382"
+    },
+    {
+      "drug": "azithromycin",
+      "child": "Oral 10 mg/kg on day 1, then 5 mg/kg daily for 4 days (pertussis); 20 mg/kg/day for typhoid",
+      "neonate": "",
+      "max": "500 mg day 1, then 250 mg",
+      "source": "WHO Pocket book of hospital care for children (2013)",
+      "url": "https://www.who.int/publications/i/item/978-92-4-154837-3"
+    },
+    {
+      "drug": "cefixime",
+      "child": "Oral 10 mg/kg once daily",
+      "neonate": "",
+      "max": "",
+      "source": "WHO AWaRe antibiotic book (2022)",
+      "url": "https://www.who.int/publications/i/item/9789240062382"
+    },
+    {
+      "drug": "clarithromycin",
+      "child": "Oral 7.5 mg/kg every 12 h",
+      "neonate": "",
+      "max": "1 g/day",
+      "source": "WHO AWaRe antibiotic book (2022)",
+      "url": "https://www.who.int/publications/i/item/9789240062382"
+    },
+    {
+      "drug": "co-trimoxazole",
+      "child": "Oral 20 mg/kg SMX + 4 mg/kg TMP every 12 h (3–<6 kg 100+20 mg; 6–<10 kg 200+40; 10–<30 kg 400+80; ≥30 kg 800+160)",
+      "neonate": "",
+      "max": "",
+      "source": "WHO AWaRe antibiotic book (2022)",
+      "url": "https://www.who.int/publications/i/item/9789240062382"
+    },
+    {
+      "drug": "nitrofurantoin",
+      "child": "Oral 1 mg/kg every 6 h, or 2 mg/kg every 12 h",
+      "neonate": "",
+      "max": "",
+      "source": "WHO AWaRe antibiotic book (2022)",
+      "url": "https://www.who.int/publications/i/item/9789240062382"
+    }
+  ],
+  "conditions": [
+    {
+      "condition": "Possible serious bacterial infection (community acquired)",
+      "neonate": true,
+      "regimen": "Ampicillin (or oral amoxicillin 20–40 mg/kg every 8 h if well enough) + gentamicin, doses by gestational age",
+      "duration": "Culture negative 5–7 days; culture positive 7–14 days",
+      "source": "ICMR treatment guidelines 2025, 19.1 Neonatal infections",
+      "url": "https://amrtg.icmr.org.in/section-info/19/1"
+    },
+    {
+      "condition": "Neonatal meningitis",
+      "neonate": true,
+      "regimen": "Ampicillin + cefotaxime (cefepime as alternative)",
+      "duration": "21 days",
+      "source": "ICMR treatment guidelines 2025, 19.1 Neonatal infections",
+      "url": "https://amrtg.icmr.org.in/section-info/19/1"
+    },
+    {
+      "condition": "Sepsis in children",
+      "neonate": false,
+      "regimen": "Ampicillin 50 mg/kg every 8 h + gentamicin 7.5 mg/kg once daily",
+      "duration": "7 days (14 if meningitis)",
+      "source": "WHO AWaRe antibiotic book (2022)",
+      "url": "https://www.who.int/publications/i/item/9789240062382"
+    },
+    {
+      "condition": "Community-acquired pneumonia (fast breathing or chest indrawing)",
+      "neonate": false,
+      "regimen": "Oral amoxicillin 80–90 mg/kg/day",
+      "duration": "3 days; 5 days with chest indrawing",
+      "source": "WHO AWaRe antibiotic book (2022)",
+      "url": "https://www.who.int/publications/i/item/9789240062382"
+    },
+    {
+      "condition": "Acute otitis media",
+      "neonate": false,
+      "regimen": "Oral amoxicillin 80–90 mg/kg/day",
+      "duration": "5 days",
+      "source": "WHO AWaRe antibiotic book (2022)",
+      "url": "https://www.who.int/publications/i/item/9789240062382"
+    },
+    {
+      "condition": "Streptococcal pharyngitis",
+      "neonate": false,
+      "regimen": "Oral amoxicillin 80–90 mg/kg/day",
+      "duration": "5 or 10 days (by local rheumatic fever risk)",
+      "source": "WHO AWaRe antibiotic book (2022)",
+      "url": "https://www.who.int/publications/i/item/9789240062382"
+    },
+    {
+      "condition": "Lower UTI (cystitis)",
+      "neonate": false,
+      "regimen": "Oral amoxicillin-clavulanate 80–90 mg/kg/day of amoxicillin",
+      "duration": "3–5 days",
+      "source": "WHO AWaRe antibiotic book (2022)",
+      "url": "https://www.who.int/publications/i/item/9789240062382"
+    },
+    {
+      "condition": "Mild cellulitis or impetigo",
+      "neonate": false,
+      "regimen": "Oral amoxicillin-clavulanate 80–90 mg/kg/day of amoxicillin",
+      "duration": "5 days",
+      "source": "WHO AWaRe antibiotic book (2022)",
+      "url": "https://www.who.int/publications/i/item/9789240062382"
+    },
+    {
+      "condition": "Enteric fever",
+      "neonate": false,
+      "regimen": "Oral ciprofloxacin 15 mg/kg every 12 h; if no response in 48 h, IV ceftriaxone 80 mg/kg/day or oral azithromycin 20 mg/kg/day",
+      "duration": "7 days (10 if severe); 5–7 days for the second-line drugs",
+      "source": "WHO Pocket book of hospital care for children (2013)",
+      "url": "https://www.who.int/publications/i/item/978-92-4-154837-3"
+    },
+    {
+      "condition": "Bloody diarrhoea (dysentery)",
+      "neonate": false,
+      "regimen": "Oral ciprofloxacin 15 mg/kg every 12 h",
+      "duration": "3 days",
+      "source": "WHO AWaRe antibiotic book (2022)",
+      "url": "https://www.who.int/publications/i/item/9789240062382"
+    },
+    {
+      "condition": "Pertussis",
+      "neonate": false,
+      "regimen": "Oral azithromycin 10 mg/kg on day 1 (max 500 mg), then 5 mg/kg daily (max 250 mg)",
+      "duration": "5 days in total",
+      "source": "WHO Pocket book of hospital care for children (2013)",
+      "url": "https://www.who.int/publications/i/item/978-92-4-154837-3"
+    }
+  ]
+}

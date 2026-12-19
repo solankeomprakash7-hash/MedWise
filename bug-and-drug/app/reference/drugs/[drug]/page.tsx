@@ -3,10 +3,9 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowRight, GitCompareArrows } from 'lucide-react';
 import { MechanismDiagram } from '@/components/MechanismDiagram';
-import { Legend, RatingSwatch } from '@/components/Legend';
-import { AwareBadge, DraftBadge, RatingChip, SourceList } from '@/components/reference';
+import { AwareBadge, DraftBadge, SourceList } from '@/components/reference';
 import { Container } from '@/components/ui';
-import { loadDrugs, loadTb } from '@/lib/content';
+import { loadDrugs, loadPaediatric, loadTb } from '@/lib/content';
 import { RATING_META } from '@/lib/ratings';
 import { getDrugPage } from '@/lib/reference';
 import { DoseText, DrugMotion } from '@/components/DrugMotion';
@@ -48,19 +47,22 @@ export default async function DrugPage({ params }: Props) {
   const tb = loadTb().find((t) => t.drug === drug.id);
   const lead = drug.doses[0];
   const navItems = ([
-    ['dose', 'Doses', true],
+    ['dose', 'Adult dose', true],
+    ['paeds', 'Paediatric dose', true],
+    ['adjust', 'Dose adjustment', true],
     ['tb', 'In TB', !!tb],
-    ['give', 'How to give', drug.administration.length > 0],
-    ['side-effects', 'Side effects', true],
-    ['watch', 'Look out for', drug.monitoring.length > 0],
-    ['interactions', 'Interactions', true],
-    ['combos', 'Synergy', drug.combos.length > 0],
     ['pregnancy', 'Pregnancy', !!drug.pregnancy],
-    ['brands', 'Brands', drug.brands.length > 0 || !!drug.brands_note],
-    ['quirks', 'Traps', true],
+    ['how', 'Mechanism', true],
+    ['side-effects', 'Adverse effects', true],
+    ['interactions', 'Interactions', true],
+    ['quirks', 'Warnings', true],
+    ['give', 'How to give', drug.administration.length > 0],
+    ['combos', 'Synergy', drug.combos.length > 0],
     ['india', 'India', drug.india_notes.length > 0],
-    ['intrinsic', 'Intrinsic resistance', true],
+    ['brands', 'Brands', drug.brands.length > 0 || !!drug.brands_note],
+    ['watch', 'Monitoring', drug.monitoring.length > 0],
     ['spectrum', 'Coverage', true],
+    ['intrinsic', 'Intrinsic resistance', true],
     ['pairings', 'Pairings', p.pearls.length > 0],
     ['sources', 'Sources', true],
   ] as const).filter(([, , show]) => show).map(([id, label]) => ({ id, label }));
@@ -68,23 +70,29 @@ export default async function DrugPage({ params }: Props) {
   // Tile widths on a laptop (out of 4 columns), in reading order; tileSpans stretches tiles so no row has a hole.
   const sp = tileSpans(([
     ['dose', 2, true],
+    ['paeds', 1, true],
+    ['adjust', 1, true],
     ['tb', 2, !!tb],
-    ['give', 1, drug.administration.length > 0],
-    ['side-effects', 1, true],
-    ['watch', 1, drug.monitoring.length > 0],
-    ['interactions', 1, true],
-    ['combos', 2, drug.combos.length > 0],
     ['pregnancy', 1, !!drug.pregnancy],
-    ['brands', 1, drug.brands.length > 0 || !!drug.brands_note],
-    ['quirks', 1, true],
-    ['india', 1, drug.india_notes.length > 0],
-    ['intrinsic', 2, true],
     ['how', 2, true],
-    ['also', 2, p.sameClass.length > 0],
+    ['side-effects', 1, true],
+    ['interactions', 2, true],
+    ['quirks', 2, true],
+    ['give', 1, drug.administration.length > 0],
+    ['combos', 2, drug.combos.length > 0],
+    ['india', 1, drug.india_notes.length > 0],
+    ['brands', 1, drug.brands.length > 0 || !!drug.brands_note],
+    ['watch', 1, drug.monitoring.length > 0],
     ['spectrum', 4, true],
+    ['intrinsic', 2, true],
+    ['also', 2, p.sameClass.length > 0],
     ['pairings', 4, p.pearls.length > 0],
     ['sources', 4, true],
   ] as const).filter(([, , show]) => show).map(([id, w]) => ({ id, w })));
+  const paed = loadPaediatric().drugs.find((x) => x.drug === drug.id);
+  const RANK = { yes: 0, partly: 1, unknown: 2, no: 3 } as const;
+  const score = (side: string) => p.mustKnow.filter((k) => k.side === side && k.verdict === 'yes').length;
+  const sides = ['Gram-positive', 'Gram-negative', 'Others'].sort((x, y) => score(y) - score(x));
   const covers = p.mustKnow.filter((k) => k.verdict === 'yes').map((k) => k.label);
 
   return (
@@ -140,7 +148,7 @@ export default async function DrugPage({ params }: Props) {
 
       <Container className="pb-16 pt-6">
         <BentoGrid>
-          <DSec n={num('dose')} title="Doses by condition" sub="Adult doses, Indian national guideline first; adjust for kidney and liver." id="dose" dark span={sp['dose']}>
+          <DSec n={num('dose')} title="Adult dose" sub="By condition, Indian national guideline first." id="dose" dark span={sp['dose']}>
             {p.india.length > 0 && (
               <>
                 <p className="label flex items-center gap-2 !text-[0.6875rem] text-agar"><span aria-hidden className="bento-dot" />Indian guideline · NCDC–ICMR 2025</p>
@@ -178,22 +186,36 @@ export default async function DrugPage({ params }: Props) {
                 </ul>
               </>
             )}
-            {(drug.renal_adjustment || drug.hepatic_adjustment) && (
-              <ul className="divide-y divide-bench-rule border-t border-bench-rule">
-                {([['Kidney impairment', drug.renal_adjustment], ['Liver impairment', drug.hepatic_adjustment]] as const).filter(([, v]) => v).map(([k, v]) => (
-                  <li key={k} data-gs-item className="py-3">
-                    <p className="label flex items-center gap-2 !text-[0.6875rem] text-[#e6b450]"><span aria-hidden className="inline-block size-2 rounded-full bg-[#e6b450]" />{k}</p>
-                    <p className="mt-1 font-serif text-[1rem] leading-snug text-bench-ink">{v}</p>
-                  </li>
-                ))}
-              </ul>
-            )}
             {!p.india.length && !drug.doses.length && <p className="text-bench-muted">Dose to be added.</p>}
             <p className="mt-3 border-t border-bench-rule pt-3 font-serif text-[0.875rem] italic leading-snug text-bench-muted">
               Usual adult doses with normal kidney function, for learning. Check your formulary, the patient’s weight and kidney function, and drug levels where relevant.
               {p.india.length > 0 && <> Indian doses: {p.indiaSource?.short ?? 'NCDC–ICMR 2025'}, chapter in brackets; where the guideline gives a range, so does this page.</>}
               {p.doseSource && <> {p.india.length ? 'Other doses' : 'Source'}: {p.doseSource.short}.</>}
             </p>
+          </DSec>
+
+          <DSec n={num('paeds')} title="Paediatric dose" id="paeds" span={sp['paeds']}>
+            {paed ? (
+              <dl className="space-y-2 font-serif text-[1rem] leading-snug">
+                {([['Children', paed.child], ['Neonates', paed.neonate], ['Maximum', paed.max]] as const).filter(([, v]) => v).map(([k, v]) => (
+                  <div key={k}><dt className="label !text-[0.6875rem] text-red">{k}</dt><dd>{v}</dd></div>
+                ))}
+                <p className="text-[0.8125rem] text-muted">Source: <a href={paed.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{paed.source}</a></p>
+              </dl>
+            ) : <p className="text-muted">Not yet added from a cited source. See <Link href="/reference/paediatrics" className="underline underline-offset-2">Paediatrics</Link>.</p>}
+          </DSec>
+
+          <DSec n={num('adjust')} title="Dose adjustment" sub="Kidney and liver." id="adjust" span={sp['adjust']}>
+            {(drug.renal_adjustment || drug.hepatic_adjustment) ? (
+              <ul className="divide-y divide-rule">
+                {([['Kidney impairment', drug.renal_adjustment], ['Liver impairment', drug.hepatic_adjustment]] as const).filter(([, v]) => v).map(([k, v]) => (
+                  <li key={k} data-gs-item className="py-3">
+                    <p className="label flex items-center gap-2 !text-[0.6875rem] text-gold-ink"><span aria-hidden className="inline-block size-2 rounded-full bg-gold" />{k}</p>
+                    <p className="mt-1 font-serif text-[1rem] leading-snug text-ink">{v}</p>
+                  </li>
+                ))}
+              </ul>
+            ) : <p className="text-muted">No kidney or liver adjustment listed yet.</p>}
           </DSec>
 
           {tb && (
@@ -210,10 +232,25 @@ export default async function DrugPage({ params }: Props) {
               <Link href={`/reference/tb/${tb.id}`} className="label mt-3 inline-flex min-h-11 items-center gap-1.5 !text-[0.75rem] text-agar hover:underline">Full TB page <ArrowRight className="size-3.5" aria-hidden /></Link>
             </DSec>
           )}
-          {drug.administration.length > 0 && <DSec n={num('give')} title="How to give it" id="give" span={sp['give']}><Lines items={drug.administration} /></DSec>}
-          <DSec n={num('side-effects')} title="Side effects" id="side-effects" span={sp['side-effects']}><Lines items={drug.toxicities} /></DSec>
-          {drug.monitoring.length > 0 && <DSec n={num('watch')} title="Look out for" id="watch" span={sp['watch']}><Lines items={drug.monitoring} /></DSec>}
+
+          {drug.pregnancy && (
+            <DSec n={num('pregnancy')} title="Pregnancy and lactation" id="pregnancy" span={sp['pregnancy']}>
+              <p className="font-serif text-[1.0625rem] leading-[1.5]">{drug.pregnancy}</p>
+            </DSec>
+          )}
+
+          <section data-gs="rise" aria-label="Mechanism of action" id="how" className={`bento flex min-w-0 flex-col p-5 sm:p-6 ${sp.how}`}>
+            <h2 className="border-b border-rule pb-3 font-title text-[1.375rem] font-extrabold leading-[1.1] sm:text-[1.5rem]">Mechanism of action</h2>
+            <div className="mt-4 flex-1"><MechanismDiagram mechanism={drug.mechanism} /></div>
+          </section>
+
+          <DSec n={num('side-effects')} title="Adverse drug reactions" id="side-effects" span={sp['side-effects']}><Lines items={drug.toxicities} /></DSec>
+
           <DSec n={num('interactions')} title="Major interactions" id="interactions" span={sp['interactions']}><Lines items={drug.interactions} empty="No major interactions of note." /></DSec>
+
+          <DSec n={num('quirks')} title="Warnings and traps" sub="What catches people out." id="quirks" span={sp['quirks']}><Lines items={drug.quirks} /></DSec>
+
+          {drug.administration.length > 0 && <DSec n={num('give')} title="How to give it" sub="General considerations" id="give" span={sp['give']}><Lines items={drug.administration} /></DSec>}
 
           {drug.combos.length > 0 && (
             <DSec n={num('combos')} title="Synergy and combinations" sub="What works better together, and what to keep apart." id="combos" span={sp['combos']}>
@@ -234,11 +271,13 @@ export default async function DrugPage({ params }: Props) {
               </ul>
             </DSec>
           )}
-          {drug.pregnancy && (
-            <DSec n={num('pregnancy')} title="Pregnancy and breastfeeding" id="pregnancy" span={sp['pregnancy']}>
-              <p className="font-serif text-[1.0625rem] leading-[1.5]">{drug.pregnancy}</p>
+
+          {drug.india_notes.length > 0 && (
+            <DSec n={num('india')} title="India note" id="india" tone="gold" span={sp['india']}>
+              <div className="space-y-2 font-serif text-[1.0625rem] leading-[1.5]">{drug.india_notes.map((n) => <p key={n}>{n}</p>)}</div>
             </DSec>
           )}
+
           {(drug.brands.length > 0 || drug.brands_note) && (
             <DSec n={num('brands')} title="Brands in India" id="brands" span={sp['brands']}>
               {drug.brands.length > 0 && (
@@ -250,13 +289,32 @@ export default async function DrugPage({ params }: Props) {
               <p className="mt-3 font-serif text-[0.875rem] italic leading-snug text-muted">Examples sold in India, alphabetical. For recognition only, not a recommendation; check the pack.</p>
             </DSec>
           )}
-          <DSec n={num('quirks')} title="Quirks and traps" sub="What catches people out." id="quirks" span={sp['quirks']}><Lines items={drug.quirks} /></DSec>
 
-          {drug.india_notes.length > 0 && (
-            <DSec n={num('india')} title="India note" id="india" tone="gold" span={sp['india']}>
-              <div className="space-y-2 font-serif text-[1.0625rem] leading-[1.5]">{drug.india_notes.map((n) => <p key={n}>{n}</p>)}</div>
-            </DSec>
-          )}
+          {drug.monitoring.length > 0 && <DSec n={num('watch')} title="Monitoring" id="watch" span={sp['watch']}><Lines items={drug.monitoring} /></DSec>}
+
+          <DSec n={num('spectrum')} title="Coverage" id="spectrum" span={sp['spectrum']}>
+            <div className="grid gap-4 md:grid-cols-3">
+              {sides.map((side) => (
+                <div key={side}>
+                  <h3 className="label !text-[0.75rem] text-muted">{side === 'Others' ? 'Anaerobes and atypicals' : side}</h3>
+                  <ul className="mt-2 divide-y divide-rule">
+                    {p.mustKnow.filter((k) => k.side === side).sort((x, y) => RANK[x.verdict] - RANK[y.verdict]).map((k) => {
+                      const v = VERDICT_MK[k.verdict];
+                      return (
+                        <li key={k.label} title={k.orgs.map((o) => `${o.short}: ${RATING_META[o.shown].label}`).join(' · ')} className="flex items-center gap-3 py-2.5">
+                          <span aria-hidden className={`grid size-7 shrink-0 place-items-center rounded-full text-[0.9375rem] font-black ${v.cls}`}>{v.mark}</span>
+                          <span className="min-w-0 flex-1 font-display text-[1.0625rem] font-bold leading-tight">{k.label}</span>
+                          <span className={`label shrink-0 !text-[0.6875rem] ${v.text}`}>{v.label}</span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <p className="mt-3 font-serif text-[0.9375rem] italic leading-snug text-muted">Partly: some of the group, only in urine, only in combination, or it depends on susceptibility. Tap an organism below for the reason.</p>
+            <Link href={`/reference?drug=${drug.id}`} className="mt-3 inline-flex min-h-10 items-center text-[0.9375rem] font-semibold text-red underline underline-offset-4">Every organism: open {drug.name} in the Spectrum Matrix</Link>
+          </DSec>
 
           <DSec n={num('intrinsic')} title="Intrinsic resistance" sub="Bugs it never covers, whatever the report says." id="intrinsic" tone="red" span={sp['intrinsic']}>
             {p.intrinsic.length > 0 ? (
@@ -277,55 +335,12 @@ export default async function DrugPage({ params }: Props) {
             )}
           </DSec>
 
-          <section data-gs="rise" aria-label="How it works" className={`bento flex min-w-0 flex-col p-5 sm:p-6 ${sp.how}`}>
-            <h2 className="border-b border-rule pb-3 font-title text-[1.375rem] font-extrabold leading-[1.1] sm:text-[1.5rem]">How it works</h2>
-            <div className="mt-4 flex-1"><MechanismDiagram mechanism={drug.mechanism} /></div>
-          </section>
           {p.sameClass.length > 0 && (
             <section data-gs="rise" aria-label={`Also in ${p.className}`} className={`bento flex min-w-0 flex-col p-5 sm:p-6 ${sp.also}`}>
               <h2 className="border-b border-rule pb-3 font-title text-[1.375rem] font-extrabold leading-[1.1] sm:text-[1.5rem]">Also in {p.className}</h2>
               <div className="mt-4 flex-1"><DrugAnimatedList items={p.sameClass} maxHeight={360} label={`Other drugs in ${p.className}`} /></div>
             </section>
           )}
-
-          <DSec n={num('spectrum')} title="Coverage" id="spectrum" span={sp['spectrum']}>
-            <div className="grid gap-4 md:grid-cols-3">
-              {['Gram-positive', 'Gram-negative', 'Others'].map((side) => (
-                <div key={side}>
-                  <h3 className="label !text-[0.75rem] text-muted">{side === 'Others' ? 'Anaerobes and atypicals' : side}</h3>
-                  <ul className="mt-2 divide-y divide-rule">
-                    {p.mustKnow.filter((k) => k.side === side).map((k) => {
-                      const v = VERDICT_MK[k.verdict];
-                      return (
-                        <li key={k.label} title={k.orgs.map((o) => `${o.short}: ${RATING_META[o.shown].label}`).join(' · ')} className="flex items-center gap-3 py-2.5">
-                          <span aria-hidden className={`grid size-7 shrink-0 place-items-center rounded-full text-[0.9375rem] font-black ${v.cls}`}>{v.mark}</span>
-                          <span className="min-w-0 flex-1 font-display text-[1.0625rem] font-bold leading-tight">{k.label}</span>
-                          <span className={`label shrink-0 !text-[0.6875rem] ${v.text}`}>{v.label}</span>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              ))}
-            </div>
-            <p className="mt-3 font-serif text-[0.9375rem] italic leading-snug text-muted">Partly: some of the group, only in urine, only in combination, or it depends on susceptibility. Tap an organism below for the reason.</p>
-            <details className="mt-3 border-t border-rule pt-3">
-              <summary className="label cursor-pointer !text-[0.75rem] text-red">Every organism in the matrix</summary>
-            <div className="mt-4">
-              {p.groups.map((g) => (
-                <div key={g.id} className="grid gap-2 border-t border-rule py-3 sm:grid-cols-[9rem_1fr]">
-                  <h3 className="label pt-2 !text-[0.75rem] text-muted">{g.name}</h3>
-                  <div data-gs="chips" className="flex flex-wrap gap-1.5">
-                    {g.items.map((x) => (
-                      <RatingChip key={x.id} href={`/reference/organisms/${x.id}`} rating={x.shown} label={x.short} title={`${RATING_META[x.shown].label}: ${x.reason}`} />
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div className="mt-3"><Legend /></div>
-            </details>
-          </DSec>
 
           {p.pearls.length > 0 && (
             <DSec n={num('pairings')} title="Common pairings" sub="Overlap or real gain?" id="pairings" span={sp['pairings']}>

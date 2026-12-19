@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
 import { BookOpen, CircleHelp, Download, FlaskConical, Grid3x3, Home, IdCard, Search, Stethoscope, UserRound } from 'lucide-react';
 import PillNav, { type PillNavItem } from './reactbits/PillNav';
 import { InstallButton } from './help/InstallButton';
@@ -60,6 +61,9 @@ const NAV_STYLE = {
 
 export function SiteHeader({ showPricing = false }: { showPricing?: boolean }) {
   const path = usePathname();
+  // mw_si=1 is set by the server at sign-in, so the header knows without loading Firebase.
+  const [signedIn, setSignedIn] = useState(false);
+  useEffect(() => { setSignedIn(document.cookie.split('; ').includes('mw_si=1')); }, []);
   const cta = showPricing ? { label: 'Get full access', short: 'Unlock', href: '/pricing' } : { label: 'Join the waitlist', short: 'Waitlist', href: '/waitlist' };
   const icon = (href: string) => cx('inline-flex size-11 items-center justify-center rounded-[8px] transition-colors hover:text-bench-ink', isActive(path, href) ? 'text-agar' : 'text-bench-muted');
   const tabs: PillNavItem[] = NAV.map((n) => ({ label: n.label, href: n.href }));
@@ -94,12 +98,18 @@ export function SiteHeader({ showPricing = false }: { showPricing?: boolean }) {
           <Link href="/guide" data-tour="help" aria-label="How to use Bug & Drug" title="How to use" className={cx(icon('/guide'), 'max-sm:hidden')}>
             <CircleHelp className="size-5" strokeWidth={1.6} />
           </Link>
-          <Link href="/account" aria-label="Your account" title="Your account" className={cx(icon('/account'), 'max-sm:hidden')}>
-            <UserRound className="size-5" strokeWidth={1.6} />
-          </Link>
+          {signedIn ? (
+            <Link href="/account" aria-label="Your account" title="Your account" className={icon('/account')}>
+              <UserRound className="size-5" strokeWidth={1.6} />
+            </Link>
+          ) : (
+            <Link href="/login" className="inline-flex min-h-10 items-center rounded-full border border-bench-muted/50 px-2.5 sm:ml-1 text-[0.8125rem] font-semibold text-bench-ink transition-transform active:scale-[0.97] sm:px-4 sm:text-[0.875rem]">
+              Sign in
+            </Link>
+          )}
           <Link
             href={cta.href}
-            className="ml-1.5 inline-flex min-h-10 items-center rounded-full bg-agar px-4 text-[0.875rem] font-semibold text-ink shadow-[0_6px_18px_-8px_var(--color-agar)] transition-transform active:scale-[0.97]"
+            className="ml-1 inline-flex min-h-10 items-center rounded-full bg-agar px-3 sm:ml-1.5 sm:px-4 text-[0.875rem] font-semibold text-ink shadow-[0_6px_18px_-8px_var(--color-agar)] transition-transform active:scale-[0.97]"
           >
             <span className="sm:hidden lg:max-xl:inline">{cta.short}</span><span className="hidden sm:inline lg:max-xl:hidden">{cta.label}</span>
           </Link>

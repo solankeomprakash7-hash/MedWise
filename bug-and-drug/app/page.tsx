@@ -190,7 +190,7 @@ export default function Landing() {
           <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <Link href="/about" className="flex items-center gap-3 text-ink-soft hover:text-ink">
               <img src={withBase('/brand/founder.webp')} alt="" width={44} height={44} className="size-11 rounded-full object-cover ring-2 ring-agar/60" />
-              <span>Written by <span className="font-semibold text-ink underline underline-offset-4">Dr Omprakash Solanke</span>, a DNB General Medicine resident</span>
+              <span>Written by <span className="font-semibold text-ink underline underline-offset-4">Dr Omprakash Solanke</span>, an MBBS, DNB Medicine resident</span>
             </Link>
             <InstallButton variant="block" className="max-sm:w-full" />
           </div>

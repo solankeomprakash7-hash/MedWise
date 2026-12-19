@@ -52,12 +52,58 @@ export default function SurgicalProphylaxisPage() {
       <Container className="pb-16 pt-6">
         <ReferenceTabs active="/reference/surgical-prophylaxis" />
         <nav aria-label="Jump to specialty" className="mt-5 flex flex-wrap gap-2">
-          {[...sp.groups.map((g) => [g.id, g.name]), ['ortho', 'Orthopaedics']].map(([id, name]) => (
+          {[['specialty', 'By specialty'], ...sp.groups.map((g) => [g.id, g.name]), ['ortho', 'Orthopaedics']].map(([id, name]) => (
             <a key={id} href={`#${id}`} className="label min-h-9 rounded-full border border-rule-strong px-3 py-2 !text-[0.75rem] text-ink-soft hover:border-red hover:text-red">{name}</a>
           ))}
         </nav>
 
-        <BentoGrid className="mt-6">
+        <section id="specialty" className="mt-8 scroll-mt-24" aria-labelledby="specialty-h">
+          <p className="label !text-[0.75rem] text-red">For surgeons · stewardship</p>
+          <h2 id="specialty-h" className="mt-1 font-title text-[2rem] font-extrabold leading-tight sm:text-[2.5rem]">By specialty: before and after the operation</h2>
+          <p className="mt-2 max-w-2xl font-serif text-[1.0625rem] leading-snug text-ink-soft">
+            Each row names its own specialty guideline. <strong>“No antibiotic”</strong> rows matter as much as the others: skipping needless prophylaxis is the stewardship win.
+          </p>
+          <nav aria-label="Jump to specialty" className="mt-4 flex flex-wrap gap-2">
+            {sp.specialties.map((g) => (
+              <a key={g.id} href={`#${g.id}`} className="label min-h-9 rounded-full border border-rule-strong px-3 py-2 !text-[0.75rem] text-ink-soft hover:border-red hover:text-red">{g.name}</a>
+            ))}
+          </nav>
+          <div className="mt-5 grid gap-4 lg:grid-cols-2">
+            {sp.specialties.map((g) => (
+              <div key={g.id} id={g.id} className="scroll-mt-24 rounded-[16px] border border-rule bg-cream-raised p-5">
+                <h3 className="font-title text-[1.5rem] font-extrabold">{g.name}</h3>
+                <ul className="mt-3 divide-y divide-rule">
+                  {g.rows.map((r) => (
+                    <li key={r.op} className="py-3 first:pt-0 last:pb-0">
+                      <p className="flex flex-wrap items-baseline gap-2">
+                        <span className="font-semibold">{r.op}</span>
+                        <span className={`label rounded-full px-2 py-0.5 !text-[0.6875rem] ${r.give ? 'bg-green-wash text-green' : 'bg-gold-wash text-gold-ink'}`}>{r.give ? 'Give' : 'No antibiotic'}</span>
+                      </p>
+                      {r.regimen && <p className="mt-1 font-display text-[1.0625rem] font-bold leading-snug"><DrugNames text={r.regimen} /></p>}
+                      <dl className="mt-1 grid gap-x-3 gap-y-0.5 text-[0.9375rem] leading-snug text-ink-soft sm:grid-cols-[auto_1fr]">
+                        {([['Allergy', r.allergy], ['When', r.timing], ['Re-dose', r.redose], ['Stop', r.duration]] as const).filter(([, v]) => v).map(([k, v]) => (
+                          <div key={k} className="contents"><dt className="font-semibold text-ink">{k}</dt><dd>{v}</dd></div>
+                        ))}
+                      </dl>
+                      <p className="mt-1 text-[0.8125rem] text-muted">Source: <a href={r.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-red">{r.source}</a></p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <div className="mt-4 rounded-[16px] border border-rule bg-cream-raised p-5">
+            <h3 className="font-title text-[1.25rem] font-extrabold">Timing, re-dosing and stopping</h3>
+            <ul className="mt-2 space-y-2 font-serif text-[1rem] leading-snug">
+              {sp.specialtyRules.map((x) => (
+                <li key={x.text}>{x.text} <a href={x.url} target="_blank" rel="noopener noreferrer" className="text-[0.8125rem] text-muted underline underline-offset-2">{x.source}</a></li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <h2 className="mt-10 font-title text-[1.75rem] font-extrabold">India: NCDC–ICMR 2025 by operation</h2>
+        <BentoGrid className="mt-4">
           {sp.groups.map((g, gi) => (
             <DSec key={g.id} n={String(gi + 1).padStart(2, '0')} title={g.name} id={g.id} span="md:col-span-2 xl:col-span-2" dark={g.id === 'general'}>
               <ul className={`divide-y ${g.id === 'general' ? 'divide-bench-rule' : 'divide-rule'}`}>
