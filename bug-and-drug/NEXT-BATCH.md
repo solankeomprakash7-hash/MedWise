@@ -23,3 +23,13 @@
 8. Ward mode (components/ward/WardMode.tsx, e.g. enteric fever): stop asking age, weight and creatinine every time. First ask one question, "Kidney problem (renal failure / CKD)? Yes / No". Only on "Yes" show the age, weight and creatinine boxes for the dose adjustment; on "No" go straight to the regimen with standard doses.
 
 9. Drug page layout, in this order of headings: Adult dose · Paediatric dose · Dose adjustment (renal/hepatic) · Pregnancy and lactation · Mechanism of action · Adverse drug reactions · Interactions · Contraindications and warnings · General considerations · Monitoring · Coverage. Coverage grouped practically (Gram-positive cocci, Gram-negative bacilli, anaerobes, atypicals, etc.), with what the drug mainly covers first; do NOT list every organism on the drug page (that lives in the Spectrum Matrix; link to it instead). Fill missing sections only from cited sources (label, NCDC–ICMR, WHO AWaRe, BNF); show "not yet added" rather than invent. Paediatric dose ties in with item 3, interactions with item 7.
+
+10. Source list for the drug database (owner's list, from a drug-reference app's sources page). Use these for items 3, 7 and 9; every fact cited, written in our own words, never copied wholesale:
+   - US FDA labels (openFDA / Drugs@FDA): public domain, free API (api.fda.gov). Best for doses, ADRs, interactions, contraindications, pregnancy.
+   - NLM: DailyMed labels and RxNav (dailymed.nlm.nih.gov, rxnav.nlm.nih.gov): free.
+   - CDSCO (India): approved drugs and Indian label info (cdsco.gov.in).
+   - EMA medicines database (EPAR/SmPC): reuse allowed with attribution.
+   - National Portal of India drug information; Health Canada Drug Product Database ("Clinical Information Canada").
+   - Guidelines to cite, not copy: ACOG (obs/gyn), NICE, CDC (public domain), WHO publications (mostly CC BY-NC-SA; WHO AWaRe book).
+   - AIOCD AWACS: Indian brand and market data; a paid commercial database, needs a licence before use.
+   This session's network blocks most of these hosts; allow them (or upload PDFs) when we start.
