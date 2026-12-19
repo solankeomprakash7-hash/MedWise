@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ReferenceTabs } from '@/components/reference';
 import { Container } from '@/components/ui';
 import { Gradient } from '@/components/Gradient';
+import { PaedFinder, type PaedItem } from '@/components/finder/PaedFinder';
 import { loadDrugs, loadPaediatric } from '@/lib/content';
 
 export const metadata: Metadata = {
@@ -17,58 +18,31 @@ const Src = ({ source, url }: { source: string; url: string }) => (
 export default function PaediatricsPage() {
   const { drugs, conditions } = loadPaediatric();
   const names = new Map(loadDrugs().map((d) => [d.id, d.name]));
-  const groups = [['Neonates', conditions.filter((c) => c.neonate)], ['Children', conditions.filter((c) => !c.neonate)]] as const;
+  const alias: Record<string, string> = { 'Possible serious bacterial infection': 'PSBI sepsis neonatal', 'Sepsis in children': 'septicaemia', 'Community-acquired pneumonia': 'CAP chest infection', 'Acute otitis media': 'AOM ear', 'Streptococcal pharyngitis': 'sore throat tonsillitis', 'Lower UTI': 'urine cystitis', 'Enteric fever': 'typhoid', 'Bloody diarrhoea': 'shigella', 'Pertussis': 'whooping cough' };
+  const items: PaedItem[] = [
+    ...conditions.map((c, i): PaedItem => ({ key: `c${i}`, kind: 'condition', group: c.neonate ? 'Neonates' : 'Children', title: c.condition,
+      text: `${c.regimen} ${Object.entries(alias).filter(([k]) => c.condition.startsWith(k)).map(([, v]) => v).join(' ')}`, regimen: c.regimen, duration: c.duration, source: c.source, url: c.url })),
+    ...drugs.map((d, i): PaedItem => ({ key: `d${i}`, kind: 'drug', group: 'Dose by drug', title: names.get(d.drug) ?? d.drug, text: d.drug,
+      child: d.child, neonate: d.neonate, max: d.max, drugId: names.has(d.drug) ? d.drug : undefined, source: d.source, url: d.url })),
+  ];
   return (
     <>
       <section className="border-b border-bench-rule bg-bench text-bench-ink">
-        <Container className="py-8 sm:py-12">
+        <Container className="py-7 sm:py-10">
           <nav aria-label="Breadcrumb" className="label !text-[0.75rem] text-bench-muted">
             <Link href="/reference" className="hover:text-bench-ink">Reference</Link> / <span className="text-bench-ink">Paediatrics</span>
           </nav>
           <p className="label mt-5 !text-[0.8125rem]"><Gradient on="bench">Children · neonates</Gradient></p>
           <h1 className="mt-2 font-title text-[2.5rem] font-extrabold leading-[1] tracking-[-0.015em] sm:text-[4rem]">Paediatric antibiotics</h1>
           <p className="mt-5 max-w-2xl font-serif text-[1.25rem] leading-[1.45] text-bench-ink/85">
-            What to give by condition, then the dose per kg. <strong className="text-bench-ink">Never exceed the adult dose</strong>, and check kidney function before aminoglycosides and vancomycin.
+            Type a condition or a drug to see what to give, the dose per kg and how long. <strong className="text-bench-ink">Never exceed the adult dose</strong>, and check kidney function before aminoglycosides and vancomycin.
           </p>
         </Container>
       </section>
-      <Container className="pb-16 pt-6">
-        <ReferenceTabs active="/reference/paediatrics" />
-        {groups.map(([title, list]) => (
-          <section key={title} className="mt-8" aria-label={title}>
-            <h2 className="font-title text-[1.75rem] font-extrabold">{title}: what to give</h2>
-            <ul className="mt-3 grid gap-3 md:grid-cols-2">
-              {list.map((c) => (
-                <li key={c.condition} className="rounded-[14px] border border-rule bg-cream-raised p-4">
-                  <p className="label !text-[0.6875rem] text-red">{c.condition}</p>
-                  <p className="mt-1 font-display text-[1.0625rem] font-bold leading-snug">{c.regimen}</p>
-                  <p className="mt-1 text-[0.9375rem] text-ink-soft"><strong className="text-ink">Duration:</strong> {c.duration}</p>
-                  <p className="mt-1"><Src source={c.source} url={c.url} /></p>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
-        <section className="mt-10" aria-labelledby="doses-h">
-          <h2 id="doses-h" className="font-title text-[1.75rem] font-extrabold">Doses by drug</h2>
-          <div className="mt-3 overflow-x-auto rounded-[14px] border border-rule">
-            <table className="w-full min-w-[640px] text-left text-[0.9375rem]">
-              <thead className="bg-paper"><tr>{['Drug', 'Children', 'Neonates', 'Max', 'Source'].map((h) => <th key={h} className="label px-3 py-2 !text-[0.6875rem]">{h}</th>)}</tr></thead>
-              <tbody className="divide-y divide-rule bg-cream-raised">
-                {drugs.map((d) => (
-                  <tr key={d.drug} className="align-top">
-                    <td className="px-3 py-2.5 font-semibold">{names.has(d.drug) ? <Link href={`/reference/drugs/${d.drug}`} className="underline underline-offset-2 hover:text-red">{names.get(d.drug)}</Link> : d.drug}</td>
-                    <td className="px-3 py-2.5">{d.child || '—'}</td>
-                    <td className="px-3 py-2.5">{d.neonate || '—'}</td>
-                    <td className="px-3 py-2.5">{d.max || '—'}</td>
-                    <td className="px-3 py-2.5"><Src source={d.source} url={d.url} /></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="mt-3 text-[0.9375rem] text-ink-soft">GA: gestational age. PMA: postmenstrual age. CBA: colistin base activity.</p>
-        </section>
+      <Container className="pb-16 pt-5">
+        <PaedFinder items={items} />
+        <p className="mt-6 text-[0.9375rem] text-ink-soft">GA: gestational age. PMA: postmenstrual age. PNA: postnatal age. CBA: colistin base activity. Never exceed the adult dose.</p>
+        <div className="mt-8"><ReferenceTabs active="/reference/paediatrics" /></div>
       </Container>
     </>
   );

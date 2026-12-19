@@ -2,145 +2,93 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ReferenceTabs, SourceList } from '@/components/reference';
 import { Container } from '@/components/ui';
-import { BentoGrid, DSec, Lines } from '@/components/drugPage';
-import { DrugMotion } from '@/components/DrugMotion';
 import { Gradient } from '@/components/Gradient';
+import { SurgeryFinder, type SurgeryItem } from '@/components/finder/SurgeryFinder';
 import { loadDrugs, loadSources, loadSurgicalProphylaxis } from '@/lib/content';
 
 export const metadata: Metadata = {
-  title: 'Surgical antibiotic prophylaxis by specialty',
-  description: 'Antibiotics before and after surgery for general surgery, obstetrics, gynaecology, orthopaedics, ENT and ophthalmology: drug, dose, timing, re-dosing, when to stop and when none is needed.',
+  title: 'Surgical antibiotic prophylaxis: search by operation',
+  description: 'Type an operation and see the antibiotic, dose, timing, re-dosing, when to stop and when none is needed, for general surgery, obstetrics, gynaecology, orthopaedics, ENT, eye and more.',
 };
 
-export default function SurgicalProphylaxisPage() {
+// Search words only: the abbreviations people type on the ward.
+const ALIAS: [RegExp, string][] = [
+  [/caesarean/i, 'LSCS C-section cesarean CS'], [/cholecyst/i, 'lap chole gallbladder'], [/hernia/i, 'hernioplasty mesh'],
+  [/joint replacement/i, 'TKR THR arthroplasty knee hip'], [/hip fracture/i, 'DHS PFN ORIF fixation fracture'], [/spine/i, 'spinal laminectomy'],
+  [/hysterectomy/i, 'TAH VH TLH'], [/uterine evacuation/i, 'D&C MTP abortion miscarriage'], [/appendic|appendectomy/i, 'appendix appendectomy'],
+  [/colorectal|colon/i, 'bowel colectomy'], [/cataract/i, 'phaco SICS IOL'], [/vitreous/i, 'retina vitrectomy'], [/dacryo/i, 'DCR'],
+  [/sinus/i, 'FESS'], [/ear/i, 'tympanoplasty mastoid'], [/head and neck/i, 'thyroid parotid'], [/urinary|urolog/i, 'TURP cystoscopy'],
+];
+const GROUP: Record<string, string> = {
+  general: 'General & GI', obgy: 'Obs & Gynae', cardio: 'Cardiothoracic', neuro: 'Neuro', uro: 'Urology', transplant: 'Transplant',
+  'sp-general': 'General & GI', 'sp-obs': 'Obs & Gynae', 'sp-gyn': 'Obs & Gynae', 'sp-ortho': 'Orthopaedics', 'sp-ent': 'ENT', 'sp-eye': 'Eye',
+};
+
+export default function SurgeryPage() {
   const sp = loadSurgicalProphylaxis();
-  const source = loadSources().filter((s) => s.id === sp.source);
-  const byName = new Map(loadDrugs().map((d) => [d.name.toLowerCase(), d.id]));
-  // 'Cefazolin + metronidazole' -> one link per drug that has a page
-  const DrugNames = ({ text }: { text: string }) => (
-    <>
-      {text.split(/( \+ | or )/).map((part, i) => {
-        const id = byName.get(part.toLowerCase());
-        return id ? <Link key={i} href={`/reference/drugs/${id}`} className="underline decoration-1 underline-offset-2 hover:text-red">{part}</Link> : <span key={i}>{part}</span>;
-      })}
-    </>
-  );
+  const ncdc = loadSources().filter((s) => s.id === sp.source);
+  const drugs = loadDrugs();
+  const links = (text: string) => drugs.filter((d) => new RegExp(`\\b${d.name.replace(/[^a-z]/gi, '.')}\\b`, 'i').test(text)).map((d) => [d.id, d.name] as [string, string]);
+  const alias = (t: string) => ALIAS.filter(([r]) => r.test(t)).map(([, a]) => a).join(' ');
+
+  const items: SurgeryItem[] = [
+    ...sp.groups.flatMap((g) => g.rows.map((r, i): SurgeryItem => ({
+      key: `${g.id}-${i}`, group: GROUP[g.id], title: r.op, text: `${r.drug} ${r.bugs ?? ''} ${alias(r.op)} ${g.name}`, give: true, india: true,
+      regimen: [r.drug, r.dose].filter(Boolean).join(' · '), covers: r.bugs, note: r.note,
+      timing: 'Within 60 min before incision (guideline rule)', redose: 'If surgery lasts over 4 hours', stop: 'At wound closure for most operations',
+      source: 'NCDC–ICMR 2025, ch. 10.7', url: ncdc[0]?.url ?? 'https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf', drugLinks: links(r.drug),
+    }))),
+    ...sp.specialties.flatMap((g) => g.rows.map((r, i): SurgeryItem => ({
+      key: `${g.id}-${i}`, group: GROUP[g.id], title: r.op, text: `${r.regimen} ${alias(r.op)}`, give: r.give, india: false,
+      regimen: r.regimen, allergy: r.allergy, timing: r.timing, redose: r.redose, stop: r.duration, source: r.source, url: r.url, drugLinks: links(r.regimen),
+    }))),
+  ];
 
   return (
-    <DrugMotion>
+    <>
       <section className="border-b border-bench-rule bg-bench text-bench-ink">
-        <Container className="py-8 sm:py-12">
-          <nav aria-label="Breadcrumb" className="label !text-[0.75rem] text-bench-muted">
-            <Link href="/reference" className="hover:text-bench-ink">Reference</Link> / <span className="text-bench-ink">Surgical prophylaxis</span>
-          </nav>
-          <p className="label mt-5 !text-[0.8125rem]"><Gradient on="bench">For surgeons · stewardship</Gradient></p>
-          <h1 className="mt-2 font-title text-[2.75rem] font-extrabold leading-[1] tracking-[-0.015em] sm:text-[4.5rem]">Antibiotics before and after surgery</h1>
-          <p className="mt-5 max-w-2xl font-serif text-[1.25rem] leading-[1.45] text-bench-ink/85">
-            Pick your specialty: what to give, when to give it, when to re-dose and when to stop. <strong className="text-bench-ink">Most operations need one dose only.</strong>
+        <Container className="py-7 sm:py-10">
+          <p className="label !text-[0.8125rem]"><Gradient on="bench">For surgeons · stewardship</Gradient></p>
+          <h1 className="mt-2 font-title text-[2.25rem] font-extrabold leading-[1] tracking-[-0.015em] sm:text-[3.5rem]">Antibiotics for surgery</h1>
+          <p className="mt-3 max-w-2xl font-serif text-[1.125rem] leading-[1.45] text-bench-ink/85">
+            Type the operation. You get the drug, dose, timing, re-dose and when to stop. <strong className="text-bench-ink">Most operations need one dose only.</strong>
           </p>
-          <ul className="mt-6 grid max-w-3xl gap-2.5 sm:grid-cols-3">
-            {[['Within 60 min', 'before incision (vancomycin, fluoroquinolones: 2 h)'], ['Repeat', 'if surgery lasts over 4 hours'], ['Stop', 'at wound closure for most operations']].map(([k, v]) => (
-              <li key={k} className="rounded-[12px] border border-bench-rule bg-bench-raised p-4">
-                <p className="font-display text-[1.5rem] font-black leading-none text-agar">{k}</p>
-                <p className="mt-1.5 text-[0.9375rem] leading-snug text-bench-muted">{v}</p>
+          <ul className="mt-5 grid max-w-3xl grid-cols-3 gap-2">
+            {[['60 min', 'before incision'], ['4 h', 're-dose if longer'], ['Closure', 'stop here, mostly']].map(([k, v]) => (
+              <li key={k} className="rounded-[12px] border border-bench-rule bg-bench-raised p-3">
+                <p className="font-display text-[1.25rem] font-black leading-none text-agar sm:text-[1.5rem]">{k}</p>
+                <p className="mt-1 text-[0.8125rem] leading-snug text-bench-muted sm:text-[0.9375rem]">{v}</p>
               </li>
             ))}
           </ul>
         </Container>
       </section>
+      <Container className="pb-16 pt-5">
+        <SurgeryFinder items={items} />
 
-      <Container className="pb-16 pt-6">
-        <ReferenceTabs active="/surgery" />
-        <nav aria-label="Jump to specialty" className="mt-5 flex flex-wrap gap-2">
-          {[['specialty', 'By specialty'], ...sp.groups.map((g) => [g.id, g.name]), ['ortho', 'Orthopaedics']].map(([id, name]) => (
-            <a key={id} href={`#${id}`} className="label min-h-9 rounded-full border border-rule-strong px-3 py-2 !text-[0.75rem] text-ink-soft hover:border-red hover:text-red">{name}</a>
-          ))}
-        </nav>
-
-        <section id="specialty" className="mt-8 scroll-mt-24" aria-labelledby="specialty-h">
-          <p className="label !text-[0.75rem] text-red">For surgeons · stewardship</p>
-          <h2 id="specialty-h" className="mt-1 font-title text-[2rem] font-extrabold leading-tight sm:text-[2.5rem]">By specialty: before and after the operation</h2>
-          <p className="mt-2 max-w-2xl font-serif text-[1.0625rem] leading-snug text-ink-soft">
-            Each row names its own specialty guideline. <strong>“No antibiotic”</strong> rows matter as much as the others: skipping needless prophylaxis is the stewardship win.
-          </p>
-          <nav aria-label="Jump to specialty" className="mt-4 flex flex-wrap gap-2">
-            {sp.specialties.map((g) => (
-              <a key={g.id} href={`#${g.id}`} className="label min-h-9 rounded-full border border-rule-strong px-3 py-2 !text-[0.75rem] text-ink-soft hover:border-red hover:text-red">{g.name}</a>
+        <details className="mt-10 rounded-[14px] border border-rule bg-cream-raised p-5">
+          <summary className="cursor-pointer font-title text-[1.25rem] font-extrabold">Rules for every operation</summary>
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 font-serif text-[1rem] leading-snug">
+            {sp.principles.map((x) => <li key={x}>{x}</li>)}
+            {sp.specialtyRules.map((x) => <li key={x.text}>{x.text} <a href={x.url} target="_blank" rel="noopener noreferrer" className="text-[0.8125rem] text-muted underline">{x.source}</a></li>)}
+          </ul>
+          <p className="mt-3 font-serif text-[1rem] text-ink-soft"><strong>Orthopaedics in the Indian guideline:</strong> {sp.ortho}</p>
+        </details>
+        <details className="mt-3 rounded-[14px] border border-rule bg-cream-raised p-5">
+          <summary className="cursor-pointer font-title text-[1.25rem] font-extrabold">Wound class and infection risk</summary>
+          <ul className="mt-3 grid gap-4 sm:grid-cols-2">
+            {sp.wounds.map((w) => (
+              <li key={w.class}><p className="font-semibold">{w.class} <span className="label !text-[0.6875rem] text-red">risk {w.risk}</span></p><p className="text-[0.9375rem] text-ink-soft">{w.criteria}</p></li>
             ))}
-          </nav>
-          <div className="mt-5 grid gap-4 lg:grid-cols-2">
-            {sp.specialties.map((g) => (
-              <div key={g.id} id={g.id} className="scroll-mt-24 rounded-[16px] border border-rule bg-cream-raised p-5">
-                <h3 className="font-title text-[1.5rem] font-extrabold">{g.name}</h3>
-                <ul className="mt-3 divide-y divide-rule">
-                  {g.rows.map((r) => (
-                    <li key={r.op} className="py-3 first:pt-0 last:pb-0">
-                      <p className="flex flex-wrap items-baseline gap-2">
-                        <span className="font-semibold">{r.op}</span>
-                        <span className={`label rounded-full px-2 py-0.5 !text-[0.6875rem] ${r.give ? 'bg-green-wash text-green' : 'bg-gold-wash text-gold-ink'}`}>{r.give ? 'Give' : 'No antibiotic'}</span>
-                      </p>
-                      {r.regimen && <p className="mt-1 font-display text-[1.0625rem] font-bold leading-snug"><DrugNames text={r.regimen} /></p>}
-                      <dl className="mt-1 grid gap-x-3 gap-y-0.5 text-[0.9375rem] leading-snug text-ink-soft sm:grid-cols-[auto_1fr]">
-                        {([['Allergy', r.allergy], ['When', r.timing], ['Re-dose', r.redose], ['Stop', r.duration]] as const).filter(([, v]) => v).map(([k, v]) => (
-                          <div key={k} className="contents"><dt className="font-semibold text-ink">{k}</dt><dd>{v}</dd></div>
-                        ))}
-                      </dl>
-                      <p className="mt-1 text-[0.8125rem] text-muted">Source: <a href={r.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-red">{r.source}</a></p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-          <div className="mt-4 rounded-[16px] border border-rule bg-cream-raised p-5">
-            <h3 className="font-title text-[1.25rem] font-extrabold">Timing, re-dosing and stopping</h3>
-            <ul className="mt-2 space-y-2 font-serif text-[1rem] leading-snug">
-              {sp.specialtyRules.map((x) => (
-                <li key={x.text}>{x.text} <a href={x.url} target="_blank" rel="noopener noreferrer" className="text-[0.8125rem] text-muted underline underline-offset-2">{x.source}</a></li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        <h2 className="mt-10 font-title text-[1.75rem] font-extrabold">India: NCDC–ICMR 2025 by operation</h2>
-        <BentoGrid className="mt-4">
-          {sp.groups.map((g, gi) => (
-            <DSec key={g.id} n={String(gi + 1).padStart(2, '0')} title={g.name} id={g.id} span="md:col-span-2 xl:col-span-2" dark={g.id === 'general'}>
-              <ul className={`divide-y ${g.id === 'general' ? 'divide-bench-rule' : 'divide-rule'}`}>
-                {g.rows.map((r) => (
-                  <li key={r.op} className="py-3 first:pt-0 last:pb-0">
-                    <p className={`label !text-[0.6875rem] ${g.id === 'general' ? 'text-agar' : 'text-red'}`}>{r.op}</p>
-                    <p className="mt-1 font-display text-[1.1875rem] font-bold leading-tight"><DrugNames text={r.drug} />{r.dose && <span className="font-black"> · {r.dose}</span>}</p>
-                    {r.bugs && <p className={`mt-0.5 font-serif text-[0.9375rem] italic ${g.id === 'general' ? 'text-bench-muted' : 'text-muted'}`}>Covers: {r.bugs}</p>}
-                    {r.note && <p className={`mt-1 font-serif text-[0.9375rem] leading-snug ${g.id === 'general' ? 'text-bench-muted' : 'text-ink-soft'}`}>{r.note}</p>}
-                  </li>
-                ))}
-              </ul>
-            </DSec>
-          ))}
-          <DSec n={String(sp.groups.length + 1).padStart(2, '0')} title="Orthopaedics" id="ortho" tone="gold" span="md:col-span-2 xl:col-span-2">
-            <p className="font-serif text-[1.0625rem] leading-[1.5]">{sp.ortho}</p>
-          </DSec>
-          <DSec n={String(sp.groups.length + 2).padStart(2, '0')} title="Rules for every operation" id="rules" span="md:col-span-2 xl:col-span-4">
-            <Lines items={sp.principles} />
-          </DSec>
-          <DSec n={String(sp.groups.length + 3).padStart(2, '0')} title="Wound class and infection risk" id="wounds" span="md:col-span-2 xl:col-span-4">
-            <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-              {sp.wounds.map((w) => (
-                <li key={w.class}>
-                  <p className="font-title text-[1.25rem] font-extrabold">{w.class}</p>
-                  <p className="label mt-0.5 !text-[0.75rem] text-red">Infection risk {w.risk}</p>
-                  <p className="mt-1.5 font-serif text-[0.9375rem] leading-snug text-ink-soft">{w.criteria}</p>
-                </li>
-              ))}
-            </ul>
-          </DSec>
-          <DSec n={String(sp.groups.length + 4).padStart(2, '0')} title="Source" id="source" span="md:col-span-2 xl:col-span-4">
-            <p className="mb-2 font-serif text-[1rem] text-ink-soft">Chapter {sp.chapter}. Adult doses; where the guideline gives a range (cefazolin 1–2 g), so does this page.</p>
-            <SourceList sources={source} />
-          </DSec>
-        </BentoGrid>
+          </ul>
+        </details>
+        <details className="mt-3 rounded-[14px] border border-rule bg-cream-raised p-5">
+          <summary className="cursor-pointer font-title text-[1.25rem] font-extrabold">Sources</summary>
+          <div className="mt-3"><SourceList sources={ncdc} /></div>
+          <p className="mt-2 text-[0.9375rem] text-ink-soft">Cards marked International name their own guideline (ACOG, ASHP/IDSA/SIS/SHEA, ESCRS and others). Also see <Link href="/reference/paediatrics" className="underline">children’s doses</Link>.</p>
+        </details>
+        <div className="mt-8"><ReferenceTabs active="/surgery" /></div>
       </Container>
-    </DrugMotion>
+    </>
   );
 }

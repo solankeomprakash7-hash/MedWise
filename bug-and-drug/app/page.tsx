@@ -62,6 +62,9 @@ export default function Landing() {
   const searchItems: SearchItem[] = [
     ...drugs.map((d) => ({ kind: 'drug' as const, id: d.id, name: d.name, sub: classNames.get(d.class) ?? d.class, aka: d.aka, brands: d.brands })),
     ...loadTb().filter((t) => !t.drug).map((t) => ({ kind: 'tb' as const, id: t.id, name: t.name, sub: `TB · ${t.group}`, aka: t.abbr, brands: t.brands })),
+    { kind: 'page', id: 'surgery', href: '/surgery', name: 'Surgery: antibiotic by operation', sub: 'General, obs & gynae, ortho, ENT, eye', aka: 'surgical prophylaxis pre op preop LSCS caesarean cesarean hernia cholecystectomy appendicectomy hysterectomy TKR THR arthroplasty cataract surgeon' },
+    { kind: 'page', id: 'paeds', href: '/reference/paediatrics', name: 'Paediatric and neonatal doses', sub: 'By condition or drug, mg/kg', aka: 'paediatric pediatric child children neonate newborn peds mg kg dose' },
+    { kind: 'page', id: 'ix', href: '/reference/interactions', name: 'Drug interaction checker', sub: 'Antibiotic + other medicines', aka: 'interaction interactions clash warfarin statin QT' },
     ...orgs.map((o) => ({ kind: 'org' as const, id: o.id, name: o.name, sub: groupNames.get(o.group) ?? o.group, aka: o.short !== o.name ? o.short : undefined })),
   ];
 
@@ -120,6 +123,14 @@ export default function Landing() {
               <StarButton href="/reference" tone="agar">Open the matrix</StarButton>
               <StarButton href="/learn" tone="bench">Start free lessons</StarButton>
             </div>
+            <nav aria-label="By specialty" className="mt-4">
+              <p className="label !text-[0.6875rem] text-bench-muted">Jump to</p>
+              <div className="mt-1.5 flex flex-wrap gap-2">
+                {[['Surgery', '/surgery'], ['Obs & Gynae', '/surgery?g=Obs%20%26%20Gynae'], ['Paediatrics', '/reference/paediatrics'], ['Ward (medicine)', '/ward'], ['Interactions', '/reference/interactions']].map(([l, h]) => (
+                  <Link key={l} href={h} className="inline-flex min-h-10 items-center rounded-full border border-bench-rule bg-bench-raised px-3.5 text-[0.9375rem] font-semibold text-bench-ink hover:border-agar hover:text-agar">{l}</Link>
+                ))}
+              </div>
+            </nav>
             <p className="mt-4 hidden text-[0.9375rem] text-bench-muted sm:block">No sign-in needed.</p>
             <a href="#inside" className="mt-4 inline-flex min-h-11 items-center gap-1 font-semibold text-agar underline underline-offset-4 lg:hidden">New here? See what’s inside the app ↓</a>
           </div>

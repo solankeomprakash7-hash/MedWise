@@ -6,7 +6,9 @@ import { Pill, Microscope, X } from 'lucide-react';
 import SignalOrb from './reactbits/SignalOrb';
 
 export type SearchItem = {
-  kind: 'drug' | 'org' | 'tb';
+  kind: 'drug' | 'org' | 'tb' | 'page';
+  /** For kind 'page' */
+  href?: string;
   id: string;
   name: string;
   /** Shown under the name: the class, or the organism group */
@@ -126,7 +128,7 @@ export function HomeSearch({ items }: { items: SearchItem[] }) {
                 <Link
                   data-hit
                   tabIndex={-1}
-                  href={h.item.kind === 'drug' ? `/reference/drugs/${h.item.id}` : h.item.kind === 'tb' ? `/reference/tb/${h.item.id}` : `/reference/organisms/${h.item.id}`}
+                  href={h.item.href ?? (h.item.kind === 'drug' ? `/reference/drugs/${h.item.id}` : h.item.kind === 'tb' ? `/reference/tb/${h.item.id}` : `/reference/organisms/${h.item.id}`)}
                   onMouseEnter={() => setActive(i)}
                   className={`flex min-h-12 items-center gap-3 rounded-[8px] px-3 py-2 ${i === active ? 'bg-agar' : ''}`}
                 >
@@ -137,7 +139,7 @@ export function HomeSearch({ items }: { items: SearchItem[] }) {
                       {h.via ? <>{h.item.brands?.includes(h.via) ? 'Brand' : 'Also'}: {h.via} · </> : null}{h.item.sub}
                     </span>
                   </span>
-                  <span className="label shrink-0 !text-[0.6875rem] text-muted">{h.item.kind === 'drug' ? 'Drug' : h.item.kind === 'tb' ? 'TB' : 'Organism'}</span>
+                  <span className="label shrink-0 !text-[0.6875rem] text-muted">{h.item.kind === 'drug' ? 'Drug' : h.item.kind === 'tb' ? 'TB' : h.item.kind === 'page' ? 'Section' : 'Organism'}</span>
                 </Link>
               </li>
             );
