@@ -139,7 +139,7 @@ export default function Landing() {
               [BookOpen, 'Lessons', `${stats.lessons} short lessons in ${stats.modules} modules, each with a ward scene and a quiz.`, '/learn'],
               [FlaskConical, 'Practice', `${cases} patient cases, quizzes, flashcards, a Gram stain lab and a daily question.`, '/practice'],
               [Stethoscope, 'Ward mode', `${wardCount} infections, from the syndrome to the empiric regimen, for the bedside.`, '/ward'],
-              [Scissors, 'Before surgery', 'Antibiotic prophylaxis by operation: drug, dose and timing.', '/reference/surgical-prophylaxis'],
+              [Scissors, 'Surgeons: before and after surgery', 'By specialty (general surgery, obs & gynae, ortho, ENT, eye): what to give, when to stop, and when no antibiotic is needed.', '/surgery'],
             ].map(([Icon, t, d, href]) => {
               const I = Icon as typeof Grid3x3;
               return (

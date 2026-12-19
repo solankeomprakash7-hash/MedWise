@@ -1,0 +1,3647 @@
+[
+ {
+  "abx": [
+   "azithromycin"
+  ],
+  "drug": "Nelfinavir",
+  "examples": [],
+  "effect": "Increases azithromycin serum concentrations.",
+  "action": "No azithromycin dose adjustment; closely monitor for liver enzyme abnormalities and hearing impairment.",
+  "severity": "moderate",
+  "source": "AZITHROMYCIN tablet, film coated (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=330a082d-57b2-2bf5-e054-00144ff88e88"
+ },
+ {
+  "abx": [
+   "azithromycin"
+  ],
+  "drug": "Oral anticoagulants",
+  "examples": [
+   "warfarin"
+  ],
+  "effect": "May potentiate anticoagulant effects; postmarketing reports suggest increased coagulation times despite no effect in a dedicated warfarin study.",
+  "action": "Carefully monitor prothrombin time/coagulation while coadministered.",
+  "severity": "moderate",
+  "source": "AZITHROMYCIN tablet, film coated (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=330a082d-57b2-2bf5-e054-00144ff88e88"
+ },
+ {
+  "abx": [
+   "azithromycin"
+  ],
+  "drug": "Digoxin or phenytoin",
+  "examples": [
+   "digoxin",
+   "phenytoin"
+  ],
+  "effect": "Potential interaction is uncertain; interactions have occurred with other macrolides, but no clinical-trial interaction was reported for azithromycin.",
+  "action": "Until further data, carefully monitor patients.",
+  "severity": "moderate",
+  "source": "AZITHROMYCIN tablet, film coated (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=330a082d-57b2-2bf5-e054-00144ff88e88"
+ },
+ {
+  "abx": [
+   "clarithromycin"
+  ],
+  "drug": "QT-prolonging antiarrhythmics",
+  "examples": [
+   "disopyramide",
+   "quinidine",
+   "dofetilide",
+   "amiodarone",
+   "sotalol",
+   "procainamide"
+  ],
+  "effect": "May cause QT prolongation/torsades; postmarketing torsades reported with quinidine/disopyramide.",
+  "action": "Not recommended; if used, monitor ECG/QTc, serum concentrations, and blood glucose with disopyramide.",
+  "severity": "major",
+  "source": "Label: CLARITHROMYCIN tablet (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b98b02bb-2609-49a0-b29f-e5911aa0cbc1"
+ },
+ {
+  "abx": [
+   "clarithromycin"
+  ],
+  "drug": "Digoxin",
+  "examples": [],
+  "effect": "P-gp inhibition increases digoxin exposure; toxicity and potentially fatal arrhythmias reported.",
+  "action": "Use caution; consider monitoring serum digoxin, especially at upper therapeutic concentrations.",
+  "severity": "major",
+  "source": "Label: CLARITHROMYCIN tablet (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b98b02bb-2609-49a0-b29f-e5911aa0cbc1"
+ },
+ {
+  "abx": [
+   "clarithromycin"
+  ],
+  "drug": "Oral anticoagulants",
+  "examples": [
+   "warfarin"
+  ],
+  "effect": "May potentiate anticoagulant effects.",
+  "action": "Use caution and carefully monitor prothrombin time.",
+  "severity": "moderate",
+  "source": "Label: CLARITHROMYCIN tablet (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b98b02bb-2609-49a0-b29f-e5911aa0cbc1"
+ },
+ {
+  "abx": [
+   "clarithromycin"
+  ],
+  "drug": "Carbamazepine",
+  "examples": [],
+  "effect": "Increases carbamazepine plasma concentrations via CYP3A interaction.",
+  "action": "Use caution; consider blood-level monitoring and adjust as appropriate.",
+  "severity": "moderate",
+  "source": "Label: CLARITHROMYCIN tablet (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b98b02bb-2609-49a0-b29f-e5911aa0cbc1"
+ },
+ {
+  "abx": [
+   "clarithromycin"
+  ],
+  "drug": "Itraconazole",
+  "examples": [],
+  "effect": "Bidirectional CYP3A substrate/inhibitor interaction may increase itraconazole and clarithromycin concentrations and adverse effects.",
+  "action": "Use caution; closely monitor for increased or prolonged adverse reactions.",
+  "severity": "moderate",
+  "source": "Label: CLARITHROMYCIN tablet (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b98b02bb-2609-49a0-b29f-e5911aa0cbc1"
+ },
+ {
+  "abx": [
+   "clarithromycin"
+  ],
+  "drug": "Colchicine",
+  "examples": [],
+  "effect": "CYP3A/P-gp inhibition can markedly increase colchicine; life-threatening/fatal toxicity reported.",
+  "action": "Contraindicated with renal or hepatic impairment; if normal renal/hepatic function, reduce colchicine dose and use caution.",
+  "severity": "major",
+  "source": "Label: CLARITHROMYCIN tablet (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b98b02bb-2609-49a0-b29f-e5911aa0cbc1"
+ },
+ {
+  "abx": [
+   "clarithromycin"
+  ],
+  "drug": "Pimozide or lurasidone",
+  "examples": [
+   "pimozide",
+   "lurasidone"
+  ],
+  "effect": "Contraindicated interaction; pimozide has serious arrhythmia risk from inhibited metabolism.",
+  "action": "Do not coadminister.",
+  "severity": "major",
+  "source": "Label: CLARITHROMYCIN tablet (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b98b02bb-2609-49a0-b29f-e5911aa0cbc1"
+ },
+ {
+  "abx": [
+   "clarithromycin"
+  ],
+  "drug": "Quetiapine",
+  "examples": [],
+  "effect": "CYP3A4 inhibition increases exposure; somnolence, hypotension, altered consciousness, neuroleptic malignant syndrome, and QT prolongation reported.",
+  "action": "Use the quetiapine dose-reduction recommendations for CYP3A4 inhibitors; monitor clinically.",
+  "severity": "major",
+  "source": "Label: CLARITHROMYCIN tablet (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b98b02bb-2609-49a0-b29f-e5911aa0cbc1"
+ },
+ {
+  "abx": [
+   "clarithromycin"
+  ],
+  "drug": "Tolterodine in CYP2D6 poor metabolizers",
+  "examples": [
+   "tolterodine"
+  ],
+  "effect": "CYP3A inhibition significantly increases tolterodine concentrations.",
+  "action": "Use tolterodine 1 mg twice daily in CYP2D6 poor metabolizers.",
+  "severity": "moderate",
+  "source": "Label: CLARITHROMYCIN tablet (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b98b02bb-2609-49a0-b29f-e5911aa0cbc1"
+ },
+ {
+  "abx": [
+   "clarithromycin"
+  ],
+  "drug": "Atazanavir, saquinavir, ritonavir, etravirine",
+  "examples": [
+   "atazanavir",
+   "saquinavir",
+   "ritonavir",
+   "etravirine"
+  ],
+  "effect": "Bidirectional CYP3A interactions alter concentrations of clarithromycin and antiretrovirals; renal impairment requires additional adjustment.",
+  "action": "Follow label dose reductions/renal adjustments and monitor; reduce clarithromycin 50% with atazanavir.",
+  "severity": "moderate",
+  "source": "Label: CLARITHROMYCIN tablet (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b98b02bb-2609-49a0-b29f-e5911aa0cbc1"
+ },
+ {
+  "abx": [
+   "clarithromycin"
+  ],
+  "drug": "Ergot alkaloids",
+  "examples": [
+   "ergotamine",
+   "dihydroergotamine"
+  ],
+  "effect": "Inhibition can cause acute ergot toxicity with vasospasm and ischemia.",
+  "action": "Contraindicated; do not coadminister.",
+  "severity": "major",
+  "source": "Label: CLARITHROMYCIN tablet (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b98b02bb-2609-49a0-b29f-e5911aa0cbc1"
+ },
+ {
+  "abx": [
+   "clarithromycin"
+  ],
+  "drug": "Lovastatin, simvastatin, lomitapide",
+  "examples": [
+   "lovastatin",
+   "simvastatin",
+   "lomitapide"
+  ],
+  "effect": "Markedly increases statin exposure and myopathy/rhabdomyolysis risk; lomitapide may markedly increase transaminases.",
+  "action": "Contraindicated with lomitapide, lovastatin, or simvastatin; suspend statins if unavoidable.",
+  "severity": "major",
+  "source": "Label: CLARITHROMYCIN tablet (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b98b02bb-2609-49a0-b29f-e5911aa0cbc1"
+ },
+ {
+  "abx": [
+   "clarithromycin"
+  ],
+  "drug": "Atorvastatin, pravastatin, fluvastatin",
+  "examples": [
+   "atorvastatin",
+   "pravastatin",
+   "fluvastatin"
+  ],
+  "effect": "May increase statin exposure and myopathy risk.",
+  "action": "Use caution; use the lowest effective statin dose and monitor for myopathy as label directs.",
+  "severity": "moderate",
+  "source": "Label: CLARITHROMYCIN tablet (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b98b02bb-2609-49a0-b29f-e5911aa0cbc1"
+ },
+ {
+  "abx": [
+   "clarithromycin"
+  ],
+  "drug": "Nateglinide, pioglitazone, repaglinide, rosiglitazone, insulin",
+  "examples": [
+   "nateglinide",
+   "pioglitazone",
+   "repaglinide",
+   "rosiglitazone",
+   "insulin"
+  ],
+  "effect": "Concomitant use has been associated with hypoglycemia.",
+  "action": "Monitor blood glucose.",
+  "severity": "moderate",
+  "source": "Label: CLARITHROMYCIN tablet (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b98b02bb-2609-49a0-b29f-e5911aa0cbc1"
+ },
+ {
+  "abx": [
+   "clarithromycin"
+  ],
+  "drug": "Cyclosporine or tacrolimus",
+  "examples": [
+   "cyclosporine",
+   "tacrolimus"
+  ],
+  "effect": "CYP3A interaction can increase immunosuppressant concentrations.",
+  "action": "Use caution and monitor drug concentrations/clinical toxicity; adjust as appropriate.",
+  "severity": "moderate",
+  "source": "Label: CLARITHROMYCIN tablet (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b98b02bb-2609-49a0-b29f-e5911aa0cbc1"
+ },
+ {
+  "abx": [
+   "clarithromycin"
+  ],
+  "drug": "PDE-5 inhibitors",
+  "examples": [
+   "sildenafil",
+   "tadalafil",
+   "vardenafil"
+  ],
+  "effect": "CYP3A inhibition increases exposure and may increase adverse effects.",
+  "action": "Use caution and follow the PDE-5 inhibitor dose recommendations with strong CYP3A inhibitors.",
+  "severity": "moderate",
+  "source": "Label: CLARITHROMYCIN tablet (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b98b02bb-2609-49a0-b29f-e5911aa0cbc1"
+ },
+ {
+  "abx": [
+   "clarithromycin"
+  ],
+  "drug": "Theophylline",
+  "examples": [],
+  "effect": "May increase theophylline exposure.",
+  "action": "Monitor theophylline concentrations and adjust dosage as needed.",
+  "severity": "moderate",
+  "source": "Label: CLARITHROMYCIN tablet (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b98b02bb-2609-49a0-b29f-e5911aa0cbc1"
+ },
+ {
+  "abx": [
+   "clarithromycin"
+  ],
+  "drug": "Midazolam, alprazolam, triazolam",
+  "examples": [
+   "midazolam",
+   "alprazolam",
+   "triazolam"
+  ],
+  "effect": "CYP3A inhibition decreases clearance and increases benzodiazepine exposure/effects.",
+  "action": "Use caution; reduce dose and/or use alternative route or agent per label recommendations; monitor sedation/respiratory effects.",
+  "severity": "moderate",
+  "source": "Label: CLARITHROMYCIN tablet (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b98b02bb-2609-49a0-b29f-e5911aa0cbc1"
+ },
+ {
+  "abx": [
+   "clarithromycin"
+  ],
+  "drug": "Rifabutin",
+  "examples": [],
+  "effect": "Bidirectional interaction; alters rifabutin/clarithromycin exposure and may cause toxicity.",
+  "action": "Use caution and monitor for adverse effects; follow label recommendations.",
+  "severity": "moderate",
+  "source": "Label: CLARITHROMYCIN tablet (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b98b02bb-2609-49a0-b29f-e5911aa0cbc1"
+ },
+ {
+  "abx": [
+   "clarithromycin"
+  ],
+  "drug": "Other CYP3A substrates",
+  "examples": [
+   "bromocriptine",
+   "cilostazol",
+   "methylprednisolone",
+   "vinblastine",
+   "phenytoin"
+  ],
+  "effect": "CYP3A inhibition can elevate concentrations and prolong therapeutic/adverse effects, especially narrow-therapeutic-index substrates.",
+  "action": "Use caution; adjust dosage when appropriate and closely monitor serum concentrations.",
+  "severity": "moderate",
+  "source": "Label: CLARITHROMYCIN tablet (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b98b02bb-2609-49a0-b29f-e5911aa0cbc1"
+ },
+ {
+  "abx": [
+   "erythromycin"
+  ],
+  "drug": "CYP3A4 substrates",
+  "examples": [
+   "cyclosporine",
+   "carbamazepine",
+   "tacrolimus",
+   "alfentanil",
+   "disopyramide",
+   "rifabutin",
+   "quinidine",
+   "methylprednisolone",
+   "cilostazol",
+   "vinblastine",
+   "bromocriptine"
+  ],
+  "effect": "CYP3A inhibition can elevate concentrations and prolong therapeutic/adverse effects.",
+  "action": "Consider dose adjustment and, when possible, closely monitor serum concentrations.",
+  "severity": "moderate",
+  "source": "DailyMed - ERY-PED- erythromycin ethylsuccinate suspension",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=04775721-ab87-4b66-808c-d67a21032385"
+ },
+ {
+  "abx": [
+   "erythromycin"
+  ],
+  "drug": "Colchicine",
+  "examples": [],
+  "effect": "Increases colchicine concentration via CYP3A4/P-gp inhibition; potentially life-threatening toxicity.",
+  "action": "If necessary, reduce starting and maximum colchicine doses and monitor for toxicity.",
+  "severity": "major",
+  "source": "DailyMed - ERY-PED- erythromycin ethylsuccinate suspension",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=04775721-ab87-4b66-808c-d67a21032385"
+ },
+ {
+  "abx": [
+   "erythromycin"
+  ],
+  "drug": "Lovastatin, simvastatin, atorvastatin",
+  "examples": [
+   "lovastatin",
+   "simvastatin",
+   "atorvastatin"
+  ],
+  "effect": "Increases statin concentrations; rhabdomyolysis reported.",
+  "action": "Do not use with lovastatin or simvastatin; monitor CK/transaminases if lovastatin is used (label warning).",
+  "severity": "major",
+  "source": "DailyMed - ERY-PED- erythromycin ethylsuccinate suspension",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=04775721-ab87-4b66-808c-d67a21032385"
+ },
+ {
+  "abx": [
+   "erythromycin"
+  ],
+  "drug": "Calcium-channel blockers metabolized by CYP3A4",
+  "examples": [
+   "verapamil",
+   "amlodipine",
+   "diltiazem"
+  ],
+  "effect": "Hypotension, bradyarrhythmias, and lactic acidosis observed, especially with verapamil.",
+  "action": "Avoid/use extreme caution and monitor cardiovascular status.",
+  "severity": "major",
+  "source": "DailyMed - ERY-PED- erythromycin ethylsuccinate suspension",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=04775721-ab87-4b66-808c-d67a21032385"
+ },
+ {
+  "abx": [
+   "erythromycin"
+  ],
+  "drug": "Theophylline",
+  "examples": [],
+  "effect": "May increase theophylline levels/toxicity; theophylline may decrease erythromycin concentrations about 35%.",
+  "action": "Reduce theophylline dose during coadministration if toxicity/elevated levels; monitor, and recognize possible subtherapeutic erythromycin.",
+  "severity": "moderate",
+  "source": "DailyMed - ERY-PED- erythromycin ethylsuccinate suspension",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=04775721-ab87-4b66-808c-d67a21032385"
+ },
+ {
+  "abx": [
+   "erythromycin"
+  ],
+  "drug": "Digoxin",
+  "examples": [],
+  "effect": "Elevates digoxin serum levels.",
+  "action": "Monitor digoxin concentrations and toxicity.",
+  "severity": "moderate",
+  "source": "DailyMed - ERY-PED- erythromycin ethylsuccinate suspension",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=04775721-ab87-4b66-808c-d67a21032385"
+ },
+ {
+  "abx": [
+   "erythromycin"
+  ],
+  "drug": "Oral anticoagulants",
+  "examples": [
+   "warfarin"
+  ],
+  "effect": "Increases anticoagulant effects, potentially more pronounced in elderly.",
+  "action": "Monitor anticoagulation closely and adjust as needed.",
+  "severity": "moderate",
+  "source": "DailyMed - ERY-PED- erythromycin ethylsuccinate suspension",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=04775721-ab87-4b66-808c-d67a21032385"
+ },
+ {
+  "abx": [
+   "erythromycin"
+  ],
+  "drug": "Ergotamine/dihydroergotamine",
+  "examples": [
+   "ergotamine",
+   "dihydroergotamine"
+  ],
+  "effect": "Causes acute ergot toxicity with vasospasm and ischemia.",
+  "action": "Contraindicated; do not coadminister.",
+  "severity": "major",
+  "source": "DailyMed - ERY-PED- erythromycin ethylsuccinate suspension",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=04775721-ab87-4b66-808c-d67a21032385"
+ },
+ {
+  "abx": [
+   "erythromycin"
+  ],
+  "drug": "Triazolam, midazolam, alprazolam",
+  "examples": [
+   "triazolam",
+   "midazolam",
+   "alprazolam"
+  ],
+  "effect": "Decreases clearance and increases benzodiazepine pharmacologic effects.",
+  "action": "Use caution; consider dose reduction and monitor sedation/respiratory effects.",
+  "severity": "moderate",
+  "source": "DailyMed - ERY-PED- erythromycin ethylsuccinate suspension",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=04775721-ab87-4b66-808c-d67a21032385"
+ },
+ {
+  "abx": [
+   "erythromycin"
+  ],
+  "drug": "Sildenafil",
+  "examples": [],
+  "effect": "Increases sildenafil AUC/systemic exposure.",
+  "action": "Consider reducing sildenafil dosage.",
+  "severity": "moderate",
+  "source": "DailyMed - ERY-PED- erythromycin ethylsuccinate suspension",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=04775721-ab87-4b66-808c-d67a21032385"
+ },
+ {
+  "abx": [
+   "erythromycin"
+  ],
+  "drug": "Cisapride, pimozide, astemizole, terfenadine",
+  "examples": [
+   "cisapride",
+   "pimozide",
+   "astemizole",
+   "terfenadine"
+  ],
+  "effect": "Inhibits metabolism and can cause QT prolongation, torsades, ventricular arrhythmias, cardiac arrest, and death.",
+  "action": "Contraindicated; do not coadminister.",
+  "severity": "major",
+  "source": "DailyMed - ERY-PED- erythromycin ethylsuccinate suspension",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=04775721-ab87-4b66-808c-d67a21032385"
+ },
+ {
+  "abx": [
+   "erythromycin"
+  ],
+  "drug": "Phenytoin, valproate, hexobarbital",
+  "examples": [
+   "phenytoin",
+   "valproate",
+   "hexobarbital"
+  ],
+  "effect": "Postmarketing interactions reported with drugs not thought to be CYP3A substrates; effects are not specified.",
+  "action": "Use caution and monitor clinically/serum concentrations as appropriate.",
+  "severity": "moderate",
+  "source": "DailyMed - ERY-PED- erythromycin ethylsuccinate suspension",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=04775721-ab87-4b66-808c-d67a21032385"
+ },
+ {
+  "abx": [
+   "ciprofloxacin"
+  ],
+  "drug": "Tizanidine",
+  "examples": [
+   "Zanaflex"
+  ],
+  "effect": "Ciprofloxacin markedly increases tizanidine exposure and potentiates hypotensive and sedative effects.",
+  "action": "Contraindicated; do not coadminister.",
+  "severity": "major",
+  "source": "CIPROFLOXACIN HYDROCHLORIDE- ciprofloxacin hydrochloride tablet, film coated (Highlights and Full Prescribing Information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=30caadee-3255-e0e3-e063-6294a90a8061&type=display"
+ },
+ {
+  "abx": [
+   "ciprofloxacin"
+  ],
+  "drug": "Theophylline",
+  "examples": [
+   "Theo-24",
+   "Elixophyllin"
+  ],
+  "effect": "Increased/prolonged theophylline exposure; serious or fatal CNS, cardiac, seizure, and respiratory reactions have occurred.",
+  "action": "Avoid concomitant use; if unavoidable, monitor serum theophylline and adjust dosage.",
+  "severity": "major",
+  "source": "CIPROFLOXACIN HYDROCHLORIDE- ciprofloxacin hydrochloride tablet, film coated (Highlights and Full Prescribing Information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=30caadee-3255-e0e3-e063-6294a90a8061&type=display"
+ },
+ {
+  "abx": [
+   "ciprofloxacin"
+  ],
+  "drug": "QT-prolonging drugs",
+  "examples": [
+   "quinidine",
+   "procainamide",
+   "amiodarone",
+   "sotalol"
+  ],
+  "effect": "May further prolong QT and increase risk of torsade/arrhythmia.",
+  "action": "Avoid use with QT-prolonging drugs; label gives Class IA/III antiarrhythmics, tricyclic antidepressants, macrolides, and antipsychotics as examples.",
+  "severity": "major",
+  "source": "CIPROFLOXACIN HYDROCHLORIDE- ciprofloxacin hydrochloride tablet, film coated (Highlights and Full Prescribing Information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=30caadee-3255-e0e3-e063-6294a90a8061&type=display"
+ },
+ {
+  "abx": [
+   "ciprofloxacin"
+  ],
+  "drug": "Oral antidiabetic agents/insulin",
+  "examples": [
+   "glyburide",
+   "glimepiride",
+   "insulin"
+  ],
+  "effect": "Hypoglycemia, sometimes severe or fatal, and other glucose disturbances may occur.",
+  "action": "Monitor blood glucose; if hypoglycemia occurs, discontinue ciprofloxacin and treat promptly.",
+  "severity": "moderate",
+  "source": "CIPROFLOXACIN HYDROCHLORIDE- ciprofloxacin hydrochloride tablet, film coated (Highlights and Full Prescribing Information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=30caadee-3255-e0e3-e063-6294a90a8061&type=display"
+ },
+ {
+  "abx": [
+   "ciprofloxacin"
+  ],
+  "drug": "Warfarin/oral anticoagulants",
+  "examples": [
+   "warfarin",
+   "Coumadin"
+  ],
+  "effect": "Anticoagulant effect and INR may increase, with bleeding risk.",
+  "action": "Monitor prothrombin time/INR frequently during and shortly after coadministration; monitor for bleeding.",
+  "severity": "moderate",
+  "source": "CIPROFLOXACIN HYDROCHLORIDE- ciprofloxacin hydrochloride tablet, film coated (Highlights and Full Prescribing Information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=30caadee-3255-e0e3-e063-6294a90a8061&type=display"
+ },
+ {
+  "abx": [
+   "ciprofloxacin"
+  ],
+  "drug": "Multivalent cation-containing products",
+  "examples": [
+   "magnesium/aluminum antacids",
+   "sucralfate",
+   "didanosine",
+   "multivitamins"
+  ],
+  "effect": "Chelation decreases ciprofloxacin absorption and serum/urine concentrations.",
+  "action": "Take ciprofloxacin at least 2 hours before or 6 hours after antacids, sucralfate, didanosine, phosphate binders, or products containing calcium, iron, magnesium, aluminum, or zinc.",
+  "severity": "moderate",
+  "source": "CIPROFLOXACIN HYDROCHLORIDE- ciprofloxacin hydrochloride tablet, film coated (Highlights and Full Prescribing Information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=30caadee-3255-e0e3-e063-6294a90a8061&type=display"
+ },
+ {
+  "abx": [
+   "ciprofloxacin"
+  ],
+  "drug": "Phenytoin",
+  "examples": [
+   "Dilantin"
+  ],
+  "effect": "Serum phenytoin concentrations may increase or decrease, risking loss of seizure control or toxicity.",
+  "action": "Monitor phenytoin therapy and serum concentration during and shortly after coadministration.",
+  "severity": "moderate",
+  "source": "CIPROFLOXACIN HYDROCHLORIDE- ciprofloxacin hydrochloride tablet, film coated (Highlights and Full Prescribing Information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=30caadee-3255-e0e3-e063-6294a90a8061&type=display"
+ },
+ {
+  "abx": [
+   "ciprofloxacin"
+  ],
+  "drug": "Cyclosporine",
+  "examples": [
+   "Neoral",
+   "Sandimmune"
+  ],
+  "effect": "Transient serum creatinine elevations may occur.",
+  "action": "Monitor renal function, particularly serum creatinine.",
+  "severity": "moderate",
+  "source": "CIPROFLOXACIN HYDROCHLORIDE- ciprofloxacin hydrochloride tablet, film coated (Highlights and Full Prescribing Information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=30caadee-3255-e0e3-e063-6294a90a8061&type=display"
+ },
+ {
+  "abx": [
+   "ciprofloxacin"
+  ],
+  "drug": "Ropinirole",
+  "examples": [
+   "Requip"
+  ],
+  "effect": "Ciprofloxacin increases ropinirole exposure and may increase ropinirole adverse effects.",
+  "action": "Monitor for adverse reactions and adjust ropinirole dose during and shortly after coadministration.",
+  "severity": "moderate",
+  "source": "CIPROFLOXACIN HYDROCHLORIDE- ciprofloxacin hydrochloride tablet, film coated (Highlights and Full Prescribing Information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=30caadee-3255-e0e3-e063-6294a90a8061&type=display"
+ },
+ {
+  "abx": [
+   "ciprofloxacin"
+  ],
+  "drug": "Clozapine",
+  "examples": [
+   "Clozaril"
+  ],
+  "effect": "Ciprofloxacin increases clozapine and norclozapine concentrations.",
+  "action": "Closely monitor clozapine adverse effects and adjust dosage during and shortly after coadministration.",
+  "severity": "moderate",
+  "source": "CIPROFLOXACIN HYDROCHLORIDE- ciprofloxacin hydrochloride tablet, film coated (Highlights and Full Prescribing Information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=30caadee-3255-e0e3-e063-6294a90a8061&type=display"
+ },
+ {
+  "abx": [
+   "ciprofloxacin"
+  ],
+  "drug": "NSAIDs",
+  "examples": [
+   "ibuprofen",
+   "indomethacin"
+  ],
+  "effect": "Combination may increase CNS stimulation and seizure risk.",
+  "action": "Use caution and monitor for CNS effects/seizures.",
+  "severity": "moderate",
+  "source": "CIPROFLOXACIN HYDROCHLORIDE- ciprofloxacin hydrochloride tablet, film coated (Highlights and Full Prescribing Information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=30caadee-3255-e0e3-e063-6294a90a8061&type=display"
+ },
+ {
+  "abx": [
+   "ciprofloxacin"
+  ],
+  "drug": "Duloxetine",
+  "examples": [
+   "Cymbalta"
+  ],
+  "effect": "Ciprofloxacin (CYP1A2 inhibitor) can substantially increase duloxetine exposure and toxicity risk.",
+  "action": "Avoid; if unavoidable, monitor for duloxetine toxicity.",
+  "severity": "major",
+  "source": "CIPROFLOXACIN HYDROCHLORIDE- ciprofloxacin hydrochloride tablet, film coated (Highlights and Full Prescribing Information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=30caadee-3255-e0e3-e063-6294a90a8061&type=display"
+ },
+ {
+  "abx": [
+   "ciprofloxacin"
+  ],
+  "drug": "Caffeine/xanthine derivatives",
+  "examples": [
+   "caffeine",
+   "pentoxifylline"
+  ],
+  "effect": "Reduced clearance can elevate levels and prolong half-life, causing xanthine toxicity.",
+  "action": "Monitor for toxicity and adjust doses as necessary.",
+  "severity": "moderate",
+  "source": "CIPROFLOXACIN HYDROCHLORIDE- ciprofloxacin hydrochloride tablet, film coated (Highlights and Full Prescribing Information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=30caadee-3255-e0e3-e063-6294a90a8061&type=display"
+ },
+ {
+  "abx": [
+   "ciprofloxacin"
+  ],
+  "drug": "Probenecid",
+  "examples": [
+   "Probalan"
+  ],
+  "effect": "Inhibits renal tubular secretion and increases ciprofloxacin serum levels, potentially potentiating toxicity.",
+  "action": "Use caution and monitor for adverse effects/toxicity.",
+  "severity": "moderate",
+  "source": "CIPROFLOXACIN HYDROCHLORIDE- ciprofloxacin hydrochloride tablet, film coated (Highlights and Full Prescribing Information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=30caadee-3255-e0e3-e063-6294a90a8061&type=display"
+ },
+ {
+  "abx": [
+   "ciprofloxacin"
+  ],
+  "drug": "Corticosteroids",
+  "examples": [
+   "prednisone"
+  ],
+  "effect": "Concomitant corticosteroids increase risk of fluoroquinolone-associated tendinitis/tendon rupture.",
+  "action": "Use caution; counsel about tendon symptoms and discontinue/reevaluate if they occur.",
+  "severity": "moderate",
+  "source": "CIPROFLOXACIN HYDROCHLORIDE- ciprofloxacin hydrochloride tablet, film coated (Highlights and Full Prescribing Information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=30caadee-3255-e0e3-e063-6294a90a8061&type=display"
+ },
+ {
+  "abx": [
+   "levofloxacin"
+  ],
+  "drug": "Antacids/sucralfate/metal cations/multivitamins",
+  "examples": [
+   "magnesium/aluminum antacids",
+   "iron",
+   "zinc",
+   "didanosine"
+  ],
+  "effect": "Chelation interferes with absorption, producing systemic levels lower than desired.",
+  "action": "Separate oral levofloxacin: take these products at least 2 hours before or 2 hours after.",
+  "severity": "moderate",
+  "source": "LEVOFLOXACIN- levofloxacin tablet, film coated (Levofloxacin 500 mg Tablets label)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=afd5cb35-4232-f8b1-e053-2a95a90a8c5b"
+ },
+ {
+  "abx": [
+   "levofloxacin"
+  ],
+  "drug": "Warfarin",
+  "examples": [],
+  "effect": "May enhance warfarin effects; increased PT/INR and bleeding have been reported.",
+  "action": "Closely monitor PT/INR or other anticoagulation tests and monitor for bleeding.",
+  "severity": "moderate",
+  "source": "LEVOFLOXACIN- levofloxacin tablet, film coated (Levofloxacin 500 mg Tablets label)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=afd5cb35-4232-f8b1-e053-2a95a90a8c5b"
+ },
+ {
+  "abx": [
+   "levofloxacin"
+  ],
+  "drug": "Antidiabetic agents/insulin",
+  "examples": [
+   "glyburide",
+   "insulin"
+  ],
+  "effect": "Hyperglycemia or hypoglycemia, including severe hypoglycemia, may occur.",
+  "action": "Carefully monitor blood glucose; discontinue levofloxacin and treat immediately if hypoglycemia occurs.",
+  "severity": "moderate",
+  "source": "LEVOFLOXACIN- levofloxacin tablet, film coated (Levofloxacin 500 mg Tablets label)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=afd5cb35-4232-f8b1-e053-2a95a90a8c5b"
+ },
+ {
+  "abx": [
+   "levofloxacin"
+  ],
+  "drug": "NSAIDs",
+  "examples": [
+   "ibuprofen"
+  ],
+  "effect": "May increase CNS stimulation and convulsive seizure risk.",
+  "action": "Use caution; monitor for CNS effects and seizures.",
+  "severity": "moderate",
+  "source": "LEVOFLOXACIN- levofloxacin tablet, film coated (Levofloxacin 500 mg Tablets label)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=afd5cb35-4232-f8b1-e053-2a95a90a8c5b"
+ },
+ {
+  "abx": [
+   "levofloxacin"
+  ],
+  "drug": "Theophylline",
+  "examples": [
+   "Theo-24"
+  ],
+  "effect": "Although direct PK effect was not seen in a healthy-volunteer study, fluoroquinolone-associated increased levels/prolonged half-life and adverse reactions are possible.",
+  "action": "Closely monitor theophylline levels and adjust dosage; seizures may occur with or without elevated levels.",
+  "severity": "moderate",
+  "source": "LEVOFLOXACIN- levofloxacin tablet, film coated (Levofloxacin 500 mg Tablets label)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=afd5cb35-4232-f8b1-e053-2a95a90a8c5b"
+ },
+ {
+  "abx": [
+   "levofloxacin"
+  ],
+  "drug": "QT-prolonging drugs",
+  "examples": [
+   "quinidine",
+   "procainamide",
+   "amiodarone",
+   "sotalol"
+  ],
+  "effect": "May prolong QT and increase torsade risk.",
+  "action": "Avoid in known QT prolongation, uncorrected hypokalemia, or with Class IA/III antiarrhythmics; use precaution with other QT-prolonging drugs.",
+  "severity": "major",
+  "source": "LEVOFLOXACIN- levofloxacin tablet, film coated (Levofloxacin 500 mg Tablets label)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=afd5cb35-4232-f8b1-e053-2a95a90a8c5b"
+ },
+ {
+  "abx": [
+   "levofloxacin"
+  ],
+  "drug": "Corticosteroids",
+  "examples": [
+   "prednisone"
+  ],
+  "effect": "Increases risk of severe fluoroquinolone-associated tendon disorder/tendon rupture, especially in older patients.",
+  "action": "Use caution; counsel to stop activity and seek care at tendon symptoms; consider changing antimicrobial.",
+  "severity": "moderate",
+  "source": "LEVOFLOXACIN- levofloxacin tablet, film coated (Levofloxacin 500 mg Tablets label)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=afd5cb35-4232-f8b1-e053-2a95a90a8c5b"
+ },
+ {
+  "abx": [
+   "moxifloxacin"
+  ],
+  "drug": "Multivalent cation-containing products",
+  "examples": [
+   "magnesium/aluminum antacids",
+   "iron",
+   "zinc",
+   "sucralfate",
+   "didanosine"
+  ],
+  "effect": "Chelation substantially reduces absorption and systemic concentrations.",
+  "action": "Take moxifloxacin at least 4 hours before or 8 hours after antacids, sucralfate, iron/zinc-containing multivitamins, or didanosine.",
+  "severity": "moderate",
+  "source": "Moxifloxacin Hydrochloride Tablets, Full Prescribing Information",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=371ca7b2-c62d-ef4b-3076-890b385bfff8&type=display"
+ },
+ {
+  "abx": [
+   "moxifloxacin"
+  ],
+  "drug": "Warfarin",
+  "examples": [],
+  "effect": "May enhance anticoagulant effect of warfarin/derivatives.",
+  "action": "Closely monitor PT/INR or other anticoagulation tests.",
+  "severity": "moderate",
+  "source": "Moxifloxacin Hydrochloride Tablets, Full Prescribing Information",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=371ca7b2-c62d-ef4b-3076-890b385bfff8&type=display"
+ },
+ {
+  "abx": [
+   "moxifloxacin"
+  ],
+  "drug": "Antidiabetic agents/insulin",
+  "examples": [
+   "sulfonylureas",
+   "insulin"
+  ],
+  "effect": "Hyperglycemia and hypoglycemia have been reported, including severe/fatal hypoglycemia.",
+  "action": "Carefully monitor blood glucose; discontinue moxifloxacin and treat immediately if hypoglycemia occurs.",
+  "severity": "moderate",
+  "source": "Moxifloxacin Hydrochloride Tablets, Full Prescribing Information",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=371ca7b2-c62d-ef4b-3076-890b385bfff8&type=display"
+ },
+ {
+  "abx": [
+   "moxifloxacin"
+  ],
+  "drug": "NSAIDs",
+  "examples": [
+   "ibuprofen",
+   "diclofenac"
+  ],
+  "effect": "May increase CNS stimulation and convulsions.",
+  "action": "Use caution and monitor for CNS effects/seizures.",
+  "severity": "moderate",
+  "source": "Moxifloxacin Hydrochloride Tablets, Full Prescribing Information",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=371ca7b2-c62d-ef4b-3076-890b385bfff8&type=display"
+ },
+ {
+  "abx": [
+   "moxifloxacin"
+  ],
+  "drug": "QT-prolonging drugs",
+  "examples": [
+   "quinidine",
+   "procainamide",
+   "amiodarone",
+   "sotalol",
+   "erythromycin"
+  ],
+  "effect": "Additive QTc prolongation may increase torsade/arrhythmia risk.",
+  "action": "Avoid with Class IA and Class III antiarrhythmics and other QT-prolonging drugs; avoid in QT-risk states.",
+  "severity": "major",
+  "source": "Moxifloxacin Hydrochloride Tablets, Full Prescribing Information",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=371ca7b2-c62d-ef4b-3076-890b385bfff8&type=display"
+ },
+ {
+  "abx": [
+   "moxifloxacin"
+  ],
+  "drug": "Corticosteroids",
+  "examples": [
+   "prednisone"
+  ],
+  "effect": "Increases risk of fluoroquinolone-associated tendinitis/tendon rupture.",
+  "action": "Use caution, particularly in older patients; counsel about tendon symptoms and discontinue/reevaluate if they occur.",
+  "severity": "moderate",
+  "source": "Moxifloxacin Hydrochloride Tablets, Full Prescribing Information",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=371ca7b2-c62d-ef4b-3076-890b385bfff8&type=display"
+ },
+ {
+  "abx": [
+   "ofloxacin"
+  ],
+  "drug": "Antacids/sucralfate/metal cations/multivitamins/didanosine",
+  "examples": [
+   "calcium/magnesium/aluminum antacids",
+   "iron",
+   "zinc",
+   "sucralfate",
+   "didanosine"
+  ],
+  "effect": "Chelation substantially interferes with absorption, lowering systemic concentrations.",
+  "action": "Do not take within 2 hours before or 2 hours after ofloxacin.",
+  "severity": "moderate",
+  "source": "OFLOXACIN - ofloxacin tablet, film coated (Full Prescribing Information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=93ed9f70-b44f-496b-bdfc-c1bd5f1c260b&type=display"
+ },
+ {
+  "abx": [
+   "ofloxacin"
+  ],
+  "drug": "Theophylline",
+  "examples": [],
+  "effect": "May prolong theophylline half-life, increase serum levels, and increase adverse reactions including seizures.",
+  "action": "Closely monitor theophylline levels and adjust dosage as appropriate.",
+  "severity": "moderate",
+  "source": "OFLOXACIN - ofloxacin tablet, film coated (Full Prescribing Information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=93ed9f70-b44f-496b-bdfc-c1bd5f1c260b&type=display"
+ },
+ {
+  "abx": [
+   "ofloxacin"
+  ],
+  "drug": "Warfarin",
+  "examples": [],
+  "effect": "Some quinolones may enhance warfarin/derivative effects.",
+  "action": "Closely monitor PT or another suitable coagulation test.",
+  "severity": "moderate",
+  "source": "OFLOXACIN - ofloxacin tablet, film coated (Full Prescribing Information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=93ed9f70-b44f-496b-bdfc-c1bd5f1c260b&type=display"
+ },
+ {
+  "abx": [
+   "ofloxacin"
+  ],
+  "drug": "Antidiabetic agents/insulin",
+  "examples": [
+   "glyburide",
+   "insulin"
+  ],
+  "effect": "May cause hyperglycemia or hypoglycemia; severe hypoglycemia including coma/death has been reported with fluoroquinolones.",
+  "action": "Carefully monitor blood glucose; discontinue ofloxacin and treat promptly if hypoglycemia occurs.",
+  "severity": "moderate",
+  "source": "OFLOXACIN - ofloxacin tablet, film coated (Full Prescribing Information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=93ed9f70-b44f-496b-bdfc-c1bd5f1c260b&type=display"
+ },
+ {
+  "abx": [
+   "ofloxacin"
+  ],
+  "drug": "NSAIDs",
+  "examples": [
+   "ibuprofen"
+  ],
+  "effect": "May increase CNS stimulation and convulsive seizure risk.",
+  "action": "Use caution and monitor for CNS effects/seizures.",
+  "severity": "moderate",
+  "source": "OFLOXACIN - ofloxacin tablet, film coated (Full Prescribing Information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=93ed9f70-b44f-496b-bdfc-c1bd5f1c260b&type=display"
+ },
+ {
+  "abx": [
+   "ofloxacin"
+  ],
+  "drug": "QT-prolonging drugs",
+  "examples": [
+   "quinidine",
+   "procainamide",
+   "amiodarone",
+   "sotalol"
+  ],
+  "effect": "May prolong QT and increase arrhythmia/torsade risk.",
+  "action": "Avoid with known QT prolongation, uncorrected hypokalemia, or Class IA/III antiarrhythmics.",
+  "severity": "major",
+  "source": "OFLOXACIN - ofloxacin tablet, film coated (Full Prescribing Information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=93ed9f70-b44f-496b-bdfc-c1bd5f1c260b&type=display"
+ },
+ {
+  "abx": [
+   "ofloxacin"
+  ],
+  "drug": "Corticosteroids",
+  "examples": [
+   "prednisone"
+  ],
+  "effect": "Increases risk of fluoroquinolone-associated tendinitis/tendon rupture.",
+  "action": "Use caution; counsel about tendon symptoms and discontinue/reevaluate if they occur.",
+  "severity": "moderate",
+  "source": "OFLOXACIN - ofloxacin tablet, film coated (Full Prescribing Information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=93ed9f70-b44f-496b-bdfc-c1bd5f1c260b&type=display"
+ },
+ {
+  "abx": [
+   "doxycycline"
+  ],
+  "drug": "Anticoagulants",
+  "examples": [
+   "warfarin"
+  ],
+  "effect": "Tetracyclines may depress plasma prothrombin activity, increasing anticoagulant effect.",
+  "action": "Monitor clinically and adjust the anticoagulant downward if needed.",
+  "severity": "moderate",
+  "source": "DOXYCYCLINE tablet, film coated — DailyMed label, Drug Interactions",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=4999bbd9-44ed-4749-9730-be2337bdf490&type=display"
+ },
+ {
+  "abx": [
+   "doxycycline"
+  ],
+  "drug": "Penicillin antibiotics",
+  "examples": [
+   "penicillin"
+  ],
+  "effect": "The bacteriostatic action of doxycycline may interfere with the bactericidal action of penicillin.",
+  "action": "Avoid concomitant use when possible.",
+  "severity": "major",
+  "source": "DOXYCYCLINE tablet, film coated — DailyMed label, Drug Interactions",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=4999bbd9-44ed-4749-9730-be2337bdf490&type=display"
+ },
+ {
+  "abx": [
+   "doxycycline"
+  ],
+  "drug": "Aluminum-, calcium-, or magnesium-containing antacids and iron preparations",
+  "examples": [
+   "aluminum hydroxide antacids",
+   "calcium-containing antacids",
+   "magnesium-containing antacids",
+   "iron preparations"
+  ],
+  "effect": "These products impair tetracycline absorption and may reduce doxycycline exposure.",
+  "action": "Separate administration; follow product-specific dosing instructions and avoid simultaneous administration.",
+  "severity": "moderate",
+  "source": "DOXYCYCLINE tablet, film coated — DailyMed label, Drug Interactions",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=4999bbd9-44ed-4749-9730-be2337bdf490&type=display"
+ },
+ {
+  "abx": [
+   "doxycycline"
+  ],
+  "drug": "Barbiturates, carbamazepine, and phenytoin",
+  "examples": [
+   "barbiturates",
+   "carbamazepine",
+   "phenytoin"
+  ],
+  "effect": "These drugs decrease doxycycline half-life, potentially reducing exposure and efficacy.",
+  "action": "Consider the interaction when selecting therapy and monitor clinical response; the label does not specify a dose adjustment.",
+  "severity": "moderate",
+  "source": "DOXYCYCLINE tablet, film coated — DailyMed label, Drug Interactions",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=4999bbd9-44ed-4749-9730-be2337bdf490&type=display"
+ },
+ {
+  "abx": [
+   "doxycycline"
+  ],
+  "drug": "Methoxyflurane",
+  "examples": [],
+  "effect": "Concomitant use has been reported to result in fatal renal toxicity.",
+  "action": "Avoid concomitant use.",
+  "severity": "major",
+  "source": "DOXYCYCLINE tablet, film coated — DailyMed label, Drug Interactions",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=4999bbd9-44ed-4749-9730-be2337bdf490&type=display"
+ },
+ {
+  "abx": [
+   "doxycycline"
+  ],
+  "drug": "Oral contraceptives",
+  "examples": [],
+  "effect": "Concurrent tetracycline use may render oral contraceptives less effective.",
+  "action": "Counsel about possible reduced contraceptive effectiveness and consider additional contraception.",
+  "severity": "moderate",
+  "source": "DOXYCYCLINE tablet, film coated — DailyMed label, Drug Interactions",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=4999bbd9-44ed-4749-9730-be2337bdf490&type=display"
+ },
+ {
+  "abx": [
+   "doxycycline"
+  ],
+  "drug": "Isotretinoin",
+  "examples": [],
+  "effect": "Both drugs are associated with pseudotumor cerebri (intracranial hypertension), creating a risk with concomitant use.",
+  "action": "Avoid concomitant use.",
+  "severity": "major",
+  "source": "DOXYCYCLINE tablet, film coated — DailyMed label, Warnings and Precautions (Intracranial Hypertension)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=4999bbd9-44ed-4749-9730-be2337bdf490&type=display"
+ },
+ {
+  "abx": [
+   "minocycline"
+  ],
+  "drug": "Anticoagulants",
+  "examples": [
+   "warfarin"
+  ],
+  "effect": "Tetracyclines may depress plasma prothrombin activity, increasing anticoagulant effect.",
+  "action": "Monitor and adjust the anticoagulant downward if needed.",
+  "severity": "moderate",
+  "source": "MINOCIN (minocycline hydrochloride) Pellet-Filled Capsules — FDA prescribing information, Drug Interactions",
+  "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2010/050649023lbl.pdf"
+ },
+ {
+  "abx": [
+   "minocycline"
+  ],
+  "drug": "Penicillin antibiotics",
+  "examples": [
+   "penicillin"
+  ],
+  "effect": "The bacteriostatic action of minocycline may interfere with the bactericidal action of penicillin.",
+  "action": "Avoid concomitant use when possible.",
+  "severity": "major",
+  "source": "MINOCIN (minocycline hydrochloride) Pellet-Filled Capsules — FDA prescribing information, Drug Interactions",
+  "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2010/050649023lbl.pdf"
+ },
+ {
+  "abx": [
+   "minocycline"
+  ],
+  "drug": "Aluminum-, calcium-, or magnesium-containing antacids and iron preparations",
+  "examples": [
+   "aluminum hydroxide antacids",
+   "calcium-containing antacids",
+   "magnesium-containing antacids",
+   "iron preparations"
+  ],
+  "effect": "These products impair tetracycline absorption and may reduce minocycline exposure.",
+  "action": "Separate administration; avoid simultaneous administration.",
+  "severity": "moderate",
+  "source": "MINOCIN (minocycline hydrochloride) Pellet-Filled Capsules — FDA prescribing information, Drug Interactions",
+  "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2010/050649023lbl.pdf"
+ },
+ {
+  "abx": [
+   "minocycline"
+  ],
+  "drug": "Methoxyflurane",
+  "examples": [],
+  "effect": "Concomitant use has been reported to result in fatal renal toxicity.",
+  "action": "Avoid concomitant use.",
+  "severity": "major",
+  "source": "MINOCIN (minocycline hydrochloride) Pellet-Filled Capsules — FDA prescribing information, Drug Interactions",
+  "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2010/050649023lbl.pdf"
+ },
+ {
+  "abx": [
+   "minocycline"
+  ],
+  "drug": "Oral contraceptives",
+  "examples": [],
+  "effect": "Concurrent tetracycline use may render oral contraceptives less effective.",
+  "action": "Counsel about possible reduced contraceptive effectiveness and consider additional contraception.",
+  "severity": "moderate",
+  "source": "MINOCIN (minocycline hydrochloride) Pellet-Filled Capsules — FDA prescribing information, Drug Interactions",
+  "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2010/050649023lbl.pdf"
+ },
+ {
+  "abx": [
+   "minocycline"
+  ],
+  "drug": "Isotretinoin",
+  "examples": [],
+  "effect": "Both drugs are associated with pseudotumor cerebri (intracranial hypertension).",
+  "action": "Avoid isotretinoin shortly before, during, and shortly after minocycline therapy.",
+  "severity": "major",
+  "source": "MINOCIN (minocycline hydrochloride) Pellet-Filled Capsules — FDA prescribing information, Drug Interactions",
+  "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2010/050649023lbl.pdf"
+ },
+ {
+  "abx": [
+   "minocycline"
+  ],
+  "drug": "Ergot alkaloids or derivatives",
+  "examples": [
+   "ergot alkaloids",
+   "ergot derivatives"
+  ],
+  "effect": "Concomitant use increases the risk of ergotism.",
+  "action": "Avoid or use only with careful clinical consideration and monitoring for ergot toxicity.",
+  "severity": "major",
+  "source": "MINOCIN (minocycline hydrochloride) Pellet-Filled Capsules — FDA prescribing information, Drug Interactions",
+  "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2010/050649023lbl.pdf"
+ },
+ {
+  "abx": [
+   "tigecycline"
+  ],
+  "drug": "Warfarin",
+  "examples": [],
+  "effect": "Tigecycline decreases warfarin clearance and increases warfarin exposure; the label also reports reduced clearance of both R- and S-warfarin.",
+  "action": "Monitor prothrombin time or another suitable anticoagulation test.",
+  "severity": "moderate",
+  "source": "TIGECYCLINE for injection — DailyMed label, Drug Interactions (7.1)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=230484a8-408c-dcc1-d0c4-d9dd9a46831b&type=display"
+ },
+ {
+  "abx": [
+   "tigecycline"
+  ],
+  "drug": "Calcineurin inhibitors",
+  "examples": [
+   "tacrolimus",
+   "cyclosporine"
+  ],
+  "effect": "Tigecycline may increase serum trough concentrations of calcineurin inhibitors, increasing toxicity risk.",
+  "action": "Monitor serum concentrations during tigecycline treatment to avoid toxicity.",
+  "severity": "moderate",
+  "source": "TIGECYCLINE for injection — DailyMed label, Drug Interactions (7.2)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=230484a8-408c-dcc1-d0c4-d9dd9a46831b&type=display"
+ },
+ {
+  "abx": [
+   "tigecycline"
+  ],
+  "drug": "Oral contraceptives",
+  "examples": [],
+  "effect": "Concurrent antibacterial use may render oral contraceptives less effective.",
+  "action": "Counsel about possible reduced contraceptive effectiveness and consider additional contraception.",
+  "severity": "moderate",
+  "source": "TIGECYCLINE for injection — DailyMed label, Drug Interactions (7.3)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=230484a8-408c-dcc1-d0c4-d9dd9a46831b&type=display"
+ },
+ {
+  "abx": [
+   "rifampicin"
+  ],
+  "drug": "Ritonavir-boosted saquinavir",
+  "examples": [
+   "saquinavir/ritonavir"
+  ],
+  "effect": "Markedly increases hepatocellular toxicity; rifampin also greatly lowers saquinavir exposure.",
+  "action": "Contraindicated.",
+  "severity": "major",
+  "source": "Rifampin Capsules USP (DailyMed prescribing information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bfee6c19-d770-4260-9e8f-bcf62dfdcb27"
+ },
+ {
+  "abx": [
+   "rifampicin"
+  ],
+  "drug": "Antiretroviral protease inhibitors",
+  "examples": [
+   "atazanavir",
+   "darunavir",
+   "fosamprenavir",
+   "saquinavir",
+   "tipranavir"
+  ],
+  "effect": "Substantially decreases exposure (atazanavir AUC 72%, fosamprenavir 82%, saquinavir 70%); loss of antiviral effect and resistance may occur.",
+  "action": "Contraindicated with atazanavir, darunavir, fosamprenavir, saquinavir and tipranavir.",
+  "severity": "major",
+  "source": "Rifampin Capsules USP (DailyMed prescribing information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bfee6c19-d770-4260-9e8f-bcf62dfdcb27"
+ },
+ {
+  "abx": [
+   "rifampicin"
+  ],
+  "drug": "Other antiretrovirals",
+  "examples": [
+   "zidovudine",
+   "indinavir",
+   "efavirenz"
+  ],
+  "effect": "Decreases exposure: zidovudine AUC 47%, indinavir 92%, efavirenz 26%.",
+  "action": "Avoid concomitant use.",
+  "severity": "major",
+  "source": "Rifampin Capsules USP (DailyMed prescribing information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bfee6c19-d770-4260-9e8f-bcf62dfdcb27"
+ },
+ {
+  "abx": [
+   "rifampicin"
+  ],
+  "drug": "Lurasidone",
+  "examples": [],
+  "effect": "Decreases lurasidone exposure.",
+  "action": "Contraindicated.",
+  "severity": "major",
+  "source": "Rifampin Capsules USP (DailyMed prescribing information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bfee6c19-d770-4260-9e8f-bcf62dfdcb27"
+ },
+ {
+  "abx": [
+   "rifampicin"
+  ],
+  "drug": "Praziquantel",
+  "examples": [],
+  "effect": "Decreases plasma praziquantel concentrations to undetectable levels.",
+  "action": "Contraindicated.",
+  "severity": "major",
+  "source": "Rifampin Capsules USP (DailyMed prescribing information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bfee6c19-d770-4260-9e8f-bcf62dfdcb27"
+ },
+ {
+  "abx": [
+   "rifampicin"
+  ],
+  "drug": "Systemic hormonal contraceptives",
+  "examples": [
+   "estrogens",
+   "progestins; oral contraceptives"
+  ],
+  "effect": "Decreases estrogen and progestin exposure, reducing contraceptive reliability.",
+  "action": "Advise non-hormonal birth control during rifampin therapy.",
+  "severity": "major",
+  "source": "Rifampin Capsules USP (DailyMed prescribing information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bfee6c19-d770-4260-9e8f-bcf62dfdcb27"
+ },
+ {
+  "abx": [
+   "rifampicin"
+  ],
+  "drug": "Warfarin and oral anticoagulants",
+  "examples": [
+   "warfarin"
+  ],
+  "effect": "Decreases anticoagulant exposure and can reduce anticoagulant effect.",
+  "action": "Measure prothrombin time daily or as frequently as necessary to establish and maintain the required anticoagulant dose.",
+  "severity": "moderate",
+  "source": "Rifampin Capsules USP (DailyMed prescribing information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bfee6c19-d770-4260-9e8f-bcf62dfdcb27"
+ },
+ {
+  "abx": [
+   "rifampicin"
+  ],
+  "drug": "Clopidogrel",
+  "examples": [],
+  "effect": "Increases active clopidogrel metabolite exposure and bleeding risk.",
+  "action": "Concomitant use should be discouraged.",
+  "severity": "major",
+  "source": "Rifampin Capsules USP (DailyMed prescribing information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bfee6c19-d770-4260-9e8f-bcf62dfdcb27"
+ },
+ {
+  "abx": [
+   "rifampicin"
+  ],
+  "drug": "Ticagrelor",
+  "examples": [],
+  "effect": "Decreases ticagrelor exposure.",
+  "action": "Avoid use.",
+  "severity": "major",
+  "source": "Rifampin Capsules USP (DailyMed prescribing information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bfee6c19-d770-4260-9e8f-bcf62dfdcb27"
+ },
+ {
+  "abx": [
+   "rifampicin"
+  ],
+  "drug": "Phenytoin",
+  "examples": [],
+  "effect": "Decreases phenytoin exposure.",
+  "action": "Adjust dose according to the approved labeling and, where applicable, therapeutic drug monitoring.",
+  "severity": "moderate",
+  "source": "Rifampin Capsules USP (DailyMed prescribing information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bfee6c19-d770-4260-9e8f-bcf62dfdcb27"
+ },
+ {
+  "abx": [
+   "rifampicin"
+  ],
+  "drug": "Itraconazole and other azole antifungals",
+  "examples": [
+   "itraconazole",
+   "ketoconazole",
+   "fluconazole"
+  ],
+  "effect": "Decreases azole exposure; itraconazole exposure is reduced and ketoconazole exposure is decreased.",
+  "action": "Itraconazole is not recommended for 2 weeks before and during rifampin treatment; adjust or monitor other concomitant drugs per their labeling.",
+  "severity": "major",
+  "source": "Rifampin Capsules USP (DailyMed prescribing information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bfee6c19-d770-4260-9e8f-bcf62dfdcb27"
+ },
+ {
+  "abx": [
+   "rifampicin"
+  ],
+  "drug": "Immunosuppressants",
+  "examples": [
+   "cyclosporine",
+   "tacrolimus"
+  ],
+  "effect": "Decreases cyclosporine exposure and tacrolimus AUC (56%).",
+  "action": "Monitor tacrolimus whole-blood concentrations and adjust dose appropriately; adjust other immunosuppressants per labeling/monitoring.",
+  "severity": "moderate",
+  "source": "Rifampin Capsules USP (DailyMed prescribing information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bfee6c19-d770-4260-9e8f-bcf62dfdcb27"
+ },
+ {
+  "abx": [
+   "rifampicin"
+  ],
+  "drug": "Methadone",
+  "examples": [],
+  "effect": "Markedly reduces methadone serum levels; withdrawal symptoms appeared in stabilized patients.",
+  "action": "Monitor clinically for loss of effect and opioid withdrawal and adjust treatment as needed.",
+  "severity": "major",
+  "source": "Rifampin Capsules USP (DailyMed prescribing information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bfee6c19-d770-4260-9e8f-bcf62dfdcb27"
+ },
+ {
+  "abx": [
+   "rifampicin"
+  ],
+  "drug": "Atovaquone",
+  "examples": [],
+  "effect": "Decreases atovaquone concentration and increases rifampin concentration, potentially increasing rifampin toxicity.",
+  "action": "Coadministration is not recommended.",
+  "severity": "major",
+  "source": "Rifampin Capsules USP (DailyMed prescribing information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bfee6c19-d770-4260-9e8f-bcf62dfdcb27"
+ },
+ {
+  "abx": [
+   "rifampicin"
+  ],
+  "drug": "Hepatotoxic drugs",
+  "examples": [
+   "halothane",
+   "isoniazid"
+  ],
+  "effect": "Increases the potential for hepatotoxicity with halothane or isoniazid.",
+  "action": "Avoid rifampin with halothane; closely monitor for hepatotoxicity with isoniazid.",
+  "severity": "major",
+  "source": "Rifampin Capsules USP (DailyMed prescribing information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bfee6c19-d770-4260-9e8f-bcf62dfdcb27"
+ },
+ {
+  "abx": [
+   "rifampicin"
+  ],
+  "drug": "Digoxin",
+  "examples": [],
+  "effect": "Decreases digoxin exposure.",
+  "action": "Measure serum digoxin before rifampin, continue monitoring, and increase digoxin dose approximately 20–40% if necessary.",
+  "severity": "moderate",
+  "source": "Rifampin Capsules USP (DailyMed prescribing information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bfee6c19-d770-4260-9e8f-bcf62dfdcb27"
+ },
+ {
+  "abx": [
+   "rifampicin"
+  ],
+  "drug": "Glyburide and glipizide",
+  "examples": [
+   "glyburide",
+   "glipizide"
+  ],
+  "effect": "Decreases exposure; rifampin may worsen glyburide glucose control.",
+  "action": "Monitor glycemic control and adjust therapy as needed.",
+  "severity": "moderate",
+  "source": "Rifampin Capsules USP (DailyMed prescribing information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bfee6c19-d770-4260-9e8f-bcf62dfdcb27"
+ },
+ {
+  "abx": [
+   "rifampicin"
+  ],
+  "drug": "Irinotecan",
+  "examples": [],
+  "effect": "Decreases irinotecan and active-metabolite exposure.",
+  "action": "Avoid rifampin if possible; substitute a non-enzyme-inducing therapy at least 2 weeks before irinotecan.",
+  "severity": "major",
+  "source": "Rifampin Capsules USP (DailyMed prescribing information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bfee6c19-d770-4260-9e8f-bcf62dfdcb27"
+ },
+ {
+  "abx": [
+   "rifampicin"
+  ],
+  "drug": "Quinine",
+  "examples": [],
+  "effect": "Decreases quinine AUC 75–85%.",
+  "action": "Avoid concomitant use.",
+  "severity": "major",
+  "source": "Rifampin Capsules USP (DailyMed prescribing information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bfee6c19-d770-4260-9e8f-bcf62dfdcb27"
+ },
+ {
+  "abx": [
+   "rifampicin"
+  ],
+  "drug": "Corticosteroids",
+  "examples": [
+   "prednisolone"
+  ],
+  "effect": "Decreases prednisolone exposure; decreased glucocorticoid effect and adrenal crisis/adrenal insufficiency have been reported.",
+  "action": "Monitor for inadequate corticosteroid effect and adrenal insufficiency; adjust therapy as needed.",
+  "severity": "major",
+  "source": "Rifampin Capsules USP (DailyMed prescribing information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bfee6c19-d770-4260-9e8f-bcf62dfdcb27"
+ },
+ {
+  "abx": [
+   "rifaximin"
+  ],
+  "drug": "P-glycoprotein and OATP inhibitors",
+  "examples": [
+   "cyclosporine"
+  ],
+  "effect": "Cyclosporine significantly increases systemic rifaximin exposure.",
+  "action": "Use caution if concomitant treatment with a P-gp inhibitor such as cyclosporine is needed.",
+  "severity": "moderate",
+  "source": "XIFAXAN (rifaximin) tablets, for oral use (DailyMed prescribing information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=c5e8e2fd-7087-4b78-9181-cc259c0be2f1"
+ },
+ {
+  "abx": [
+   "co-trimoxazole"
+  ],
+  "drug": "Warfarin",
+  "examples": [],
+  "effect": "May prolong prothrombin time/raise anticoagulant effect; warfarin is a CYP2C9 substrate.",
+  "action": "Monitor prothrombin time and INR and reassess coagulation time.",
+  "severity": "moderate",
+  "source": "BACTRIM DS—sulfamethoxazole and trimethoprim tablet (Drug Interactions, Table 1)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=f59d0c04-9c66-4d53-a0e1-cb55570deb62"
+ },
+ {
+  "abx": [
+   "co-trimoxazole"
+  ],
+  "drug": "Phenytoin",
+  "examples": [],
+  "effect": "Inhibits phenytoin hepatic metabolism; increases phenytoin half-life by 39% and decreases metabolic clearance by 27%, with possible excessive phenytoin effect.",
+  "action": "Monitor serum phenytoin levels and clinical effects.",
+  "severity": "moderate",
+  "source": "BACTRIM DS—sulfamethoxazole and trimethoprim tablet (Drug Interactions, Table 1)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=f59d0c04-9c66-4d53-a0e1-cb55570deb62"
+ },
+ {
+  "abx": [
+   "co-trimoxazole"
+  ],
+  "drug": "Methotrexate",
+  "examples": [],
+  "effect": "Sulfonamides may displace methotrexate from protein binding and compete for renal transport, increasing free methotrexate concentrations.",
+  "action": "Avoid concurrent use.",
+  "severity": "major",
+  "source": "BACTRIM DS—sulfamethoxazole and trimethoprim tablet (Drug Interactions, Table 1)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=f59d0c04-9c66-4d53-a0e1-cb55570deb62"
+ },
+ {
+  "abx": [
+   "co-trimoxazole"
+  ],
+  "drug": "Cyclosporine",
+  "examples": [],
+  "effect": "Marked but reversible nephrotoxicity has been reported, including in renal transplant recipients.",
+  "action": "Avoid concurrent use.",
+  "severity": "major",
+  "source": "BACTRIM DS—sulfamethoxazole and trimethoprim tablet (Drug Interactions, Table 1)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=f59d0c04-9c66-4d53-a0e1-cb55570deb62"
+ },
+ {
+  "abx": [
+   "co-trimoxazole"
+  ],
+  "drug": "Digoxin",
+  "examples": [],
+  "effect": "May increase digoxin blood levels, especially in older patients.",
+  "action": "Monitor serum digoxin levels.",
+  "severity": "moderate",
+  "source": "BACTRIM DS—sulfamethoxazole and trimethoprim tablet (Drug Interactions, Table 1)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=f59d0c04-9c66-4d53-a0e1-cb55570deb62"
+ },
+ {
+  "abx": [
+   "co-trimoxazole"
+  ],
+  "drug": "Indomethacin",
+  "examples": [],
+  "effect": "May increase sulfamethoxazole blood levels.",
+  "action": "Avoid concurrent use.",
+  "severity": "major",
+  "source": "BACTRIM DS—sulfamethoxazole and trimethoprim tablet (Drug Interactions, Table 1)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=f59d0c04-9c66-4d53-a0e1-cb55570deb62"
+ },
+ {
+  "abx": [
+   "co-trimoxazole"
+  ],
+  "drug": "Thiazide and other diuretics",
+  "examples": [
+   "thiazide diuretics"
+  ],
+  "effect": "In older patients, concomitant certain diuretics (primarily thiazides) have been associated with increased thrombocytopenia with purpura.",
+  "action": "Avoid concurrent use.",
+  "severity": "major",
+  "source": "BACTRIM DS—sulfamethoxazole and trimethoprim tablet (Drug Interactions, Table 1)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=f59d0c04-9c66-4d53-a0e1-cb55570deb62"
+ },
+ {
+  "abx": [
+   "co-trimoxazole"
+  ],
+  "drug": "Oral hypoglycemics",
+  "examples": [
+   "pioglitazone",
+   "repaglinide",
+   "rosiglitazone",
+   "glipizide",
+   "glyburide",
+   "metformin"
+  ],
+  "effect": "Potentiates oral hypoglycemic effects involving CYP2C8/CYP2C9 metabolism or renal OCT2 elimination, potentially increasing hypoglycemia risk.",
+  "action": "Monitor blood glucose more frequently.",
+  "severity": "moderate",
+  "source": "BACTRIM DS—sulfamethoxazole and trimethoprim tablet (Drug Interactions, Table 1)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=f59d0c04-9c66-4d53-a0e1-cb55570deb62"
+ },
+ {
+  "abx": [
+   "co-trimoxazole"
+  ],
+  "drug": "Drugs known to induce hyperkalemia",
+  "examples": [
+   "angiotensin-converting enzyme inhibitors"
+  ],
+  "effect": "Trimethoprim may cause hyperkalemia when such drugs are coadministered, particularly with renal insufficiency or potassium-metabolism disorders.",
+  "action": "Closely monitor serum potassium; the label specifically gives angiotensin-converting enzyme inhibitors as an example and recommends discontinuing BACTRIM to help lower potassium if needed.",
+  "severity": "moderate",
+  "source": "BACTRIM DS—sulfamethoxazole and trimethoprim tablet (Warnings/Precautions and Drug Interactions)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=f59d0c04-9c66-4d53-a0e1-cb55570deb62"
+ },
+ {
+  "abx": [
+   "co-trimoxazole"
+  ],
+  "drug": "Tricyclic antidepressants",
+  "examples": [],
+  "effect": "May decrease tricyclic antidepressant efficacy.",
+  "action": "Monitor therapeutic response and adjust the tricyclic antidepressant dose accordingly.",
+  "severity": "moderate",
+  "source": "BACTRIM DS—sulfamethoxazole and trimethoprim tablet (Drug Interactions, Table 1)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=f59d0c04-9c66-4d53-a0e1-cb55570deb62"
+ },
+ {
+  "abx": [
+   "co-trimoxazole"
+  ],
+  "drug": "Amantadine and other OCT2 substrates",
+  "examples": [
+   "amantadine",
+   "memantine",
+   "metformin"
+  ],
+  "effect": "A case of toxic delirium was reported with amantadine; interactions with other OCT2 substrates (including memantine and metformin) have also been reported.",
+  "action": "Avoid concurrent use with amantadine; use caution with other OCT2 substrates.",
+  "severity": "major",
+  "source": "BACTRIM DS—sulfamethoxazole and trimethoprim tablet (Drug Interactions, Table 1)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=f59d0c04-9c66-4d53-a0e1-cb55570deb62"
+ },
+ {
+  "abx": [
+   "co-trimoxazole"
+  ],
+  "drug": "Procainamide",
+  "examples": [],
+  "effect": "Trimethoprim increases procainamide and N-acetylprocainamide concentrations, associated with further QTc prolongation.",
+  "action": "Closely monitor for procainamide toxicity and ECG signs and/or procainamide/NAPA concentrations if available.",
+  "severity": "moderate",
+  "source": "BACTRIM DS—sulfamethoxazole and trimethoprim tablet (Drug Interactions, Table 1)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=f59d0c04-9c66-4d53-a0e1-cb55570deb62"
+ },
+ {
+  "abx": [
+   "trimethoprim"
+  ],
+  "drug": "Phenytoin",
+  "examples": [],
+  "effect": "Inhibits hepatic phenytoin metabolism; common clinical dosing increased phenytoin half-life by 51% and decreased metabolic clearance by 30%.",
+  "action": "Monitor for excessive phenytoin effect and consider monitoring serum phenytoin concentration.",
+  "severity": "moderate",
+  "source": "Trimethoprim Tablets USP, 100 mg (Drug Interactions)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7d25e3f9-7b0d-452d-953e-f100bb0f2db7"
+ },
+ {
+  "abx": [
+   "nitrofurantoin"
+  ],
+  "drug": "Magnesium trisilicate-containing antacids",
+  "examples": [
+   "magnesium trisilicate antacids"
+  ],
+  "effect": "Reduce the rate and extent of nitrofurantoin absorption, probably by adsorption onto magnesium trisilicate.",
+  "action": "Do not use magnesium trisilicate-containing antacids concomitantly.",
+  "severity": "moderate",
+  "source": "Nitrofurantoin Capsules, USP (Monohydrate/Macrocrystals) (Drug Interactions)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=05f4b126-0fb9-5ee9-c89c-f229e60f84e3"
+ },
+ {
+  "abx": [
+   "nitrofurantoin"
+  ],
+  "drug": "Uricosuric drugs",
+  "examples": [
+   "probenecid",
+   "sulfinpyrazone"
+  ],
+  "effect": "Probenecid and sulfinpyrazone can inhibit renal tubular secretion, increasing nitrofurantoin serum levels/toxicity while reducing urinary levels and potentially efficacy.",
+  "action": "Avoid or use an alternative; the label describes both toxicity and reduced urinary antibacterial efficacy.",
+  "severity": "major",
+  "source": "Nitrofurantoin Capsules, USP (Monohydrate/Macrocrystals) (Drug Interactions)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=05f4b126-0fb9-5ee9-c89c-f229e60f84e3"
+ },
+ {
+  "abx": [
+   "fosfomycin-oral",
+   "fosfomycin-iv"
+  ],
+  "drug": "Metoclopramide and other drugs that increase gastrointestinal motility",
+  "examples": [
+   "metoclopramide"
+  ],
+  "effect": "Metoclopramide lowers fosfomycin serum concentration and urinary excretion; other motility-increasing drugs may have similar effects.",
+  "action": "Avoid concomitant metoclopramide or use an alternative because exposure and urinary antibacterial concentrations may be reduced.",
+  "severity": "moderate",
+  "source": "Fosfomycin Tromethamine Granules for Oral Solution Rx only (Drug Interactions)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=6b9167a9-80e9-44e1-a609-c3eb78960acf&type=display"
+ },
+ {
+  "abx": [
+   "clindamycin"
+  ],
+  "drug": "Neuromuscular blocking agents",
+  "examples": [],
+  "effect": "Clindamycin has neuromuscular-blocking properties and may enhance the action of other neuromuscular blockers.",
+  "action": "Use with caution in patients receiving neuromuscular blocking agents.",
+  "severity": "moderate",
+  "source": "Clindamycin HCl Capsules, USP (Drug Interactions)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=d44d5392-5f8c-4fe8-b185-6ddcdd1c306f&type=display"
+ },
+ {
+  "abx": [
+   "chloramphenicol"
+  ],
+  "drug": "Coumarin anticoagulants (e.g., warfarin)",
+  "examples": [
+   "warfarin"
+  ],
+  "effect": "Chloramphenicol enhances the effects of coumarin anticoagulants.",
+  "action": "If given together, reduce the anticoagulant dose as necessary and monitor anticoagulation/clinical response.",
+  "severity": "moderate",
+  "source": "Chloramphenicol 1 g Powder for Injection — Summary of Product Characteristics, section 4.5",
+  "url": "https://www.medicines.org.uk/emc/product/12869/smpc"
+ },
+ {
+  "abx": [
+   "chloramphenicol"
+  ],
+  "drug": "Hypoglycaemic agents (e.g., tolbutamide)",
+  "examples": [
+   "tolbutamide"
+  ],
+  "effect": "Chloramphenicol enhances the effects of some hypoglycaemic agents.",
+  "action": "If given together, reduce the hypoglycaemic-agent dose as necessary and monitor glucose/clinical response.",
+  "severity": "moderate",
+  "source": "Chloramphenicol 1 g Powder for Injection — Summary of Product Characteristics, section 4.5",
+  "url": "https://www.medicines.org.uk/emc/product/12869/smpc"
+ },
+ {
+  "abx": [
+   "chloramphenicol"
+  ],
+  "drug": "Phenytoin",
+  "examples": [],
+  "effect": "Chloramphenicol enhances the effects of phenytoin.",
+  "action": "If given together, reduce the phenytoin dose as necessary and monitor for toxicity and/or phenytoin response/levels.",
+  "severity": "moderate",
+  "source": "Chloramphenicol 1 g Powder for Injection — Summary of Product Characteristics, section 4.5",
+  "url": "https://www.medicines.org.uk/emc/product/12869/smpc"
+ },
+ {
+  "abx": [
+   "chloramphenicol"
+  ],
+  "drug": "Phenobarbital",
+  "examples": [],
+  "effect": "Concomitant phenobarbital may reduce chloramphenicol plasma concentrations.",
+  "action": "Avoid loss of antibacterial exposure where clinically important; monitor clinical response and consider an alternative or adjustment based on the label-described reduction.",
+  "severity": "moderate",
+  "source": "Chloramphenicol 1 g Powder for Injection — Summary of Product Characteristics, section 4.5",
+  "url": "https://www.medicines.org.uk/emc/product/12869/smpc"
+ },
+ {
+  "abx": [
+   "chloramphenicol"
+  ],
+  "drug": "Rifampicin",
+  "examples": [],
+  "effect": "Concomitant rifampicin may reduce chloramphenicol plasma concentrations.",
+  "action": "Avoid loss of antibacterial exposure where clinically important; monitor clinical response and consider an alternative or adjustment based on the label-described reduction.",
+  "severity": "moderate",
+  "source": "Chloramphenicol 1 g Powder for Injection — Summary of Product Characteristics, section 4.5",
+  "url": "https://www.medicines.org.uk/emc/product/12869/smpc"
+ },
+ {
+  "abx": [
+   "daptomycin"
+  ],
+  "drug": "HMG-CoA reductase inhibitors (statins)",
+  "examples": [
+   "simvastatin"
+  ],
+  "effect": "Both drugs can be associated with myopathy; patients receiving concomitant or prior statin therapy had CPK elevations in a trial, although simvastatin did not alter daptomycin exposure in healthy subjects.",
+  "action": "Because clinical coadministration experience is limited, consider temporarily suspending the statin; monitor for muscle pain/weakness and CPK (more frequently if recent or concomitant statin therapy).",
+  "severity": "moderate",
+  "source": "DAPTOMYCIN for Injection — DailyMed prescribing information, sections 5.2 and 7.1",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=1957b6ce-7382-4a7b-bf02-3595948d09c6&type=display"
+ },
+ {
+  "abx": [
+   "fusidic-acid"
+  ],
+  "drug": "Ciclosporin",
+  "examples": [],
+  "effect": "Systemic coadministration has been reported to increase ciclosporin plasma concentration.",
+  "action": "Use only with clinical/drug-level monitoring and adjust ciclosporin as needed for the increased concentration.",
+  "severity": "moderate",
+  "source": "Sodium Fusidate 500 mg for Intravenous Infusion — Summary of Product Characteristics, section 4.5",
+  "url": "https://www.medicines.org.uk/emc/product/12861/smpc"
+ },
+ {
+  "abx": [
+   "fusidic-acid"
+  ],
+  "drug": "Rifampicin and lincomycin",
+  "examples": [
+   "rifampicin",
+   "lincomycin"
+  ],
+  "effect": "These antibiotics have similar biliary excretion pathways; combined use may increase concern for hepatic adverse effects (elevated liver enzymes and jaundice have occurred during systemic therapy).",
+  "action": "Exercise caution with the combination and perform periodic liver-function testing, particularly with prolonged/high-dose treatment or other hepatic risk factors.",
+  "severity": "moderate",
+  "source": "Sodium Fusidate 500 mg for Intravenous Infusion — Summary of Product Characteristics, section 4.4",
+  "url": "https://www.medicines.org.uk/emc/product/12861/smpc"
+ },
+ {
+  "abx": [
+   "fusidic-acid"
+  ],
+  "drug": "Statins (HMG-CoA reductase inhibitors)",
+  "examples": [
+   "HMG-CoA reductase inhibitors"
+  ],
+  "effect": "The combination increases myopathy/rhabdomyolysis risk, including fatal reports, and may increase concentrations of both agents.",
+  "action": "Do not co-administer; discontinue the statin during sodium fusidate and reintroduce 7 days after the last dose. Exceptional prolonged use requires case-by-case close supervision.",
+  "severity": "major",
+  "source": "Sodium Fusidate 500 mg for Intravenous Infusion — Summary of Product Characteristics, sections 4.4 and 4.5",
+  "url": "https://www.medicines.org.uk/emc/product/12861/smpc"
+ },
+ {
+  "abx": [
+   "fusidic-acid"
+  ],
+  "drug": "CYP3A4-biotransformed drugs",
+  "examples": [
+   "CYP3A4 substrates (label does not name individual examples)"
+  ],
+  "effect": "A mutual inhibition of metabolism is suspected; interaction with CYP3A4-biotransformed drugs can be suspected.",
+  "action": "Avoid systemic sodium fusidate with drugs biotransformed by CYP3A4.",
+  "severity": "major",
+  "source": "Sodium Fusidate 500 mg for Intravenous Infusion — Summary of Product Characteristics, section 4.5",
+  "url": "https://www.medicines.org.uk/emc/product/12861/smpc"
+ },
+ {
+  "abx": [
+   "fusidic-acid"
+  ],
+  "drug": "Oral anticoagulants (coumarin derivatives or similar agents)",
+  "examples": [
+   "coumarin derivatives"
+  ],
+  "effect": "May increase anticoagulant plasma concentrations and anticoagulant effect.",
+  "action": "Closely monitor anticoagulation; reduce the oral-anticoagulant dose if necessary and reassess the maintenance dose after stopping sodium fusidate.",
+  "severity": "moderate",
+  "source": "Sodium Fusidate 500 mg for Intravenous Infusion — Summary of Product Characteristics, section 4.5",
+  "url": "https://www.medicines.org.uk/emc/product/12861/smpc"
+ },
+ {
+  "abx": [
+   "fusidic-acid"
+  ],
+  "drug": "HIV protease inhibitors",
+  "examples": [
+   "ritonavir",
+   "saquinavir"
+  ],
+  "effect": "Ritonavir or saquinavir increase concentrations of both agents, which may result in hepatotoxicity.",
+  "action": "Avoid/not recommended; if use is unavoidable, monitor closely for hepatic toxicity.",
+  "severity": "major",
+  "source": "Sodium Fusidate 500 mg for Intravenous Infusion — Summary of Product Characteristics, section 4.5",
+  "url": "https://www.medicines.org.uk/emc/product/12861/smpc"
+ },
+ {
+  "abx": [
+   "rifampicin"
+  ],
+  "drug": "Hepatitis C antivirals",
+  "examples": [
+   "daclatasvir",
+   "simeprevir",
+   "sofosbuvir",
+   "telaprevir"
+  ],
+  "effect": "Rifampin decreases daclatasvir, simeprevir, sofosbuvir, and telaprevir exposure, risking loss of antiviral effect.",
+  "action": "Avoid concomitant use; select an alternative regimen.",
+  "severity": "major",
+  "source": "Rifampin Capsules USP — DailyMed prescribing information",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bfee6c19-d770-4260-9e8f-bcf62dfdcb27"
+ },
+ {
+  "abx": [
+   "rifampicin"
+  ],
+  "drug": "Antiarrhythmics",
+  "examples": [
+   "disopyramide",
+   "mexiletine",
+   "quinidine",
+   "propafenone",
+   "tocainide"
+  ],
+  "effect": "Rifampin decreases exposure to disopyramide, mexiletine, quinidine, propafenone, and tocainide, potentially reducing antiarrhythmic effect.",
+  "action": "Avoid or use an alternative when possible; monitor rhythm and response and adjust according to the interacting-drug label.",
+  "severity": "moderate",
+  "source": "Rifampin Capsules USP — DailyMed prescribing information",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bfee6c19-d770-4260-9e8f-bcf62dfdcb27"
+ },
+ {
+  "abx": [
+   "rifampicin"
+  ],
+  "drug": "Antiestrogens",
+  "examples": [
+   "tamoxifen",
+   "toremifene"
+  ],
+  "effect": "Rifampin decreases tamoxifen AUC and lowers steady-state toremifene concentrations, potentially reducing endocrine-treatment effect.",
+  "action": "Avoid if possible or use an alternative; monitor for loss of efficacy.",
+  "severity": "moderate",
+  "source": "Rifampin Capsules USP — DailyMed prescribing information",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bfee6c19-d770-4260-9e8f-bcf62dfdcb27"
+ },
+ {
+  "abx": [
+   "rifampicin"
+  ],
+  "drug": "Antifungals",
+  "examples": [
+   "fluconazole",
+   "itraconazole",
+   "ketoconazole"
+  ],
+  "effect": "Rifampin decreases fluconazole, itraconazole, and ketoconazole exposure, risking antifungal treatment failure.",
+  "action": "Avoid itraconazole during and for 2 weeks before rifampin; avoid or closely monitor other combinations and consider alternatives.",
+  "severity": "major",
+  "source": "Rifampin Capsules USP — DailyMed prescribing information",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bfee6c19-d770-4260-9e8f-bcf62dfdcb27"
+ },
+ {
+  "abx": [
+   "rifampicin"
+  ],
+  "drug": "Beta-blockers",
+  "examples": [
+   "metoprolol",
+   "propranolol"
+  ],
+  "effect": "Rifampin decreases metoprolol and propranolol exposure, potentially reducing beta-blocker effect.",
+  "action": "Monitor blood pressure, heart rate, and clinical response; adjust or choose an alternative as needed.",
+  "severity": "moderate",
+  "source": "Rifampin Capsules USP — DailyMed prescribing information",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bfee6c19-d770-4260-9e8f-bcf62dfdcb27"
+ },
+ {
+  "abx": [
+   "rifampicin"
+  ],
+  "drug": "Benzodiazepines and related hypnotics",
+  "examples": [
+   "diazepam",
+   "zopiclone",
+   "zolpidem"
+  ],
+  "effect": "Rifampin decreases diazepam, zopiclone, and zolpidem exposure, reducing sedative effect.",
+  "action": "Monitor for reduced effect and adjust or use an alternative sedative when necessary.",
+  "severity": "moderate",
+  "source": "Rifampin Capsules USP — DailyMed prescribing information",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bfee6c19-d770-4260-9e8f-bcf62dfdcb27"
+ },
+ {
+  "abx": [
+   "rifampicin"
+  ],
+  "drug": "Calcium-channel blockers",
+  "examples": [
+   "diltiazem",
+   "nifedipine",
+   "verapamil"
+  ],
+  "effect": "Rifampin decreases diltiazem, nifedipine, and verapamil exposure, potentially reducing blood-pressure control.",
+  "action": "Monitor blood pressure and response; adjust or use an alternative calcium-channel blocker.",
+  "severity": "moderate",
+  "source": "Rifampin Capsules USP — DailyMed prescribing information",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bfee6c19-d770-4260-9e8f-bcf62dfdcb27"
+ },
+ {
+  "abx": [
+   "rifampicin"
+  ],
+  "drug": "Fluoroquinolones",
+  "examples": [
+   "pefloxacin",
+   "moxifloxacin"
+  ],
+  "effect": "Rifampin decreases pefloxacin and moxifloxacin exposure, potentially reducing antibacterial effect.",
+  "action": "Avoid or monitor closely and follow the antibacterial product label; consider an alternative if efficacy is threatened.",
+  "severity": "moderate",
+  "source": "Rifampin Capsules USP — DailyMed prescribing information",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bfee6c19-d770-4260-9e8f-bcf62dfdcb27"
+ },
+ {
+  "abx": [
+   "rifampicin"
+  ],
+  "drug": "Narcotic analgesics",
+  "examples": [
+   "oxycodone",
+   "morphine"
+  ],
+  "effect": "Rifampin decreases oxycodone and morphine exposure, potentially reducing analgesia and causing withdrawal in opioid-dependent patients.",
+  "action": "Monitor analgesia and withdrawal; adjust opioid dose cautiously or use an alternative under clinical supervision.",
+  "severity": "moderate",
+  "source": "Rifampin Capsules USP — DailyMed prescribing information",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bfee6c19-d770-4260-9e8f-bcf62dfdcb27"
+ },
+ {
+  "abx": [
+   "rifampicin"
+  ],
+  "drug": "Selective 5-HT3 receptor antagonists",
+  "examples": [
+   "ondansetron"
+  ],
+  "effect": "Rifampin decreases ondansetron exposure, potentially reducing antiemetic effect.",
+  "action": "Monitor response and adjust or use an alternative antiemetic if needed.",
+  "severity": "moderate",
+  "source": "Rifampin Capsules USP — DailyMed prescribing information",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bfee6c19-d770-4260-9e8f-bcf62dfdcb27"
+ },
+ {
+  "abx": [
+   "rifampicin"
+  ],
+  "drug": "Statins metabolized by CYP3A4",
+  "examples": [
+   "simvastatin"
+  ],
+  "effect": "Rifampin decreases simvastatin exposure, potentially reducing lipid-lowering effect.",
+  "action": "Monitor lipid response and consider an alternative statin or adjust therapy.",
+  "severity": "moderate",
+  "source": "Rifampin Capsules USP — DailyMed prescribing information",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bfee6c19-d770-4260-9e8f-bcf62dfdcb27"
+ },
+ {
+  "abx": [
+   "rifampicin"
+  ],
+  "drug": "Thiazolidinediones",
+  "examples": [
+   "rosiglitazone"
+  ],
+  "effect": "Rifampin decreases rosiglitazone AUC and may reduce glycemic control.",
+  "action": "Monitor blood glucose and adjust antidiabetic therapy as needed.",
+  "severity": "moderate",
+  "source": "Rifampin Capsules USP — DailyMed prescribing information",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bfee6c19-d770-4260-9e8f-bcf62dfdcb27"
+ },
+ {
+  "abx": [
+   "rifampicin"
+  ],
+  "drug": "Tricyclic antidepressants",
+  "examples": [
+   "nortriptyline"
+  ],
+  "effect": "Rifampin decreases nortriptyline exposure; levels may rise markedly after rifampin withdrawal.",
+  "action": "Monitor clinical response and, when available, concentrations; adjust dose during and after rifampin.",
+  "severity": "moderate",
+  "source": "Rifampin Capsules USP — DailyMed prescribing information",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bfee6c19-d770-4260-9e8f-bcf62dfdcb27"
+ },
+ {
+  "abx": [
+   "rifampicin"
+  ],
+  "drug": "Other CYP/transport substrates",
+  "examples": [
+   "enalapril",
+   "losartan",
+   "levothyroxine",
+   "clarithromycin",
+   "telithromycin",
+   "doxycycline",
+   "chloramphenicol",
+   "dapsone"
+  ],
+  "effect": "Rifampin decreases exposure to enalapril active metabolite, losartan and its active metabolite, levothyroxine, clarithromycin, telithromycin, doxycycline, chloramphenicol, and dapsone; dapsone hydroxylamine formation may increase methemoglobinemia risk.",
+  "action": "Monitor therapeutic response and toxicity; adjust or substitute the affected drug as its prescribing information recommends.",
+  "severity": "moderate",
+  "source": "Rifampin Capsules USP — DailyMed prescribing information",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bfee6c19-d770-4260-9e8f-bcf62dfdcb27"
+ },
+ {
+  "abx": [
+   "rifampicin"
+  ],
+  "drug": "Theophylline",
+  "examples": [],
+  "effect": "Rifampin decreases theophylline exposure by about 20% to 40%, potentially reducing bronchodilator effect.",
+  "action": "Monitor clinical response and serum theophylline concentrations; adjust theophylline dose as needed.",
+  "severity": "moderate",
+  "source": "Rifampin Capsules USP — DailyMed prescribing information",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bfee6c19-d770-4260-9e8f-bcf62dfdcb27"
+ },
+ {
+  "abx": [
+   "rifampicin"
+  ],
+  "drug": "Antacids",
+  "examples": [
+   "aluminum hydroxide antacids",
+   "magnesium-containing antacids"
+  ],
+  "effect": "Antacids may reduce rifampin absorption.",
+  "action": "Give rifampin at least 1 hour before antacids.",
+  "severity": "moderate",
+  "source": "Rifampin Capsules USP — DailyMed prescribing information",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bfee6c19-d770-4260-9e8f-bcf62dfdcb27"
+ },
+ {
+  "abx": [
+   "rifampicin"
+  ],
+  "drug": "Probenecid or co-trimoxazole",
+  "examples": [
+   "probenecid",
+   "co-trimoxazole"
+  ],
+  "effect": "Probenecid and co-trimoxazole increase rifampin concentration, potentially increasing rifampin toxicity.",
+  "action": "Monitor for rifampin adverse reactions during coadministration.",
+  "severity": "moderate",
+  "source": "Rifampin Capsules USP — DailyMed prescribing information",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bfee6c19-d770-4260-9e8f-bcf62dfdcb27"
+ },
+ {
+  "abx": [
+   "co-trimoxazole"
+  ],
+  "drug": "Pyrimethamine",
+  "examples": [],
+  "effect": "Co-trimoxazole with pyrimethamine used for malaria prophylaxis has been associated with megaloblastic anemia.",
+  "action": "Avoid concurrent use, especially with pyrimethamine doses above 25 mg weekly.",
+  "severity": "major",
+  "source": "BACTRIM DS—sulfamethoxazole and trimethoprim tablet — DailyMed prescribing information",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=f59d0c04-9c66-4d53-a0e1-cb55570deb62"
+ },
+ {
+  "abx": [
+   "co-trimoxazole"
+  ],
+  "drug": "Angiotensin-converting enzyme inhibitors",
+  "examples": [],
+  "effect": "Trimethoprim can cause hyperkalemia; cases were reported in elderly patients receiving an ACE inhibitor.",
+  "action": "Avoid concurrent use when possible; if used, closely monitor serum potassium and renal function.",
+  "severity": "major",
+  "source": "BACTRIM DS—sulfamethoxazole and trimethoprim tablet — DailyMed prescribing information",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=f59d0c04-9c66-4d53-a0e1-cb55570deb62"
+ },
+ {
+  "abx": [
+   "co-trimoxazole"
+  ],
+  "drug": "Zidovudine",
+  "examples": [],
+  "effect": "Both drugs can cause hematologic abnormalities, creating additive myelotoxicity.",
+  "action": "Monitor blood counts and other signs of hematologic toxicity.",
+  "severity": "moderate",
+  "source": "BACTRIM DS—sulfamethoxazole and trimethoprim tablet — DailyMed prescribing information",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=f59d0c04-9c66-4d53-a0e1-cb55570deb62"
+ },
+ {
+  "abx": [
+   "co-trimoxazole"
+  ],
+  "drug": "Dofetilide",
+  "examples": [],
+  "effect": "Trimethoprim raises dofetilide concentrations, increasing risk of QT prolongation and torsade de pointes.",
+  "action": "Contraindicated; do not coadminister.",
+  "severity": "major",
+  "source": "BACTRIM DS—sulfamethoxazole and trimethoprim tablet — DailyMed prescribing information",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=f59d0c04-9c66-4d53-a0e1-cb55570deb62"
+ },
+ {
+  "abx": [
+   "ciprofloxacin"
+  ],
+  "drug": "Methotrexate",
+  "examples": [],
+  "effect": "Coadministration may delay methotrexate renal tubular secretion and increase methotrexate toxicity.",
+  "action": "Monitor closely for methotrexate toxicity and follow the methotrexate product label.",
+  "severity": "moderate",
+  "source": "CIPROFLOXACIN HYDROCHLORIDE—ciprofloxacin hydrochloride tablet, film coated (Highlights and Full Prescribing Information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=30caadee-3255-e0e3-e063-6294a90a8061&type=display"
+ },
+ {
+  "abx": [
+   "norfloxacin"
+  ],
+  "drug": "CYP1A2 substrates",
+  "examples": [
+   "caffeine",
+   "clozapine",
+   "ropinirole",
+   "tacrine",
+   "theophylline",
+   "tizanidine"
+  ],
+  "effect": "Norfloxacin inhibits CYP1A2 and may increase concentrations of CYP1A2 substrates.",
+  "action": "Carefully monitor for toxicity and clinical response; adjust the substrate as needed.",
+  "severity": "moderate",
+  "source": "NOROXIN (norfloxacin) — FDA-approved prescribing information",
+  "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2008/019384s052lbl.pdf"
+ },
+ {
+  "abx": [
+   "norfloxacin"
+  ],
+  "drug": "Cyclosporine",
+  "examples": [],
+  "effect": "Elevated cyclosporine serum levels have been reported with concomitant norfloxacin.",
+  "action": "Monitor cyclosporine concentrations and adjust its dose as needed.",
+  "severity": "moderate",
+  "source": "NOROXIN (norfloxacin) — FDA-approved prescribing information",
+  "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2008/019384s052lbl.pdf"
+ },
+ {
+  "abx": [
+   "norfloxacin"
+  ],
+  "drug": "Oral anticoagulants",
+  "examples": [
+   "warfarin"
+  ],
+  "effect": "Norfloxacin may enhance the effects of warfarin and similar anticoagulants.",
+  "action": "Closely monitor prothrombin time or other coagulation tests.",
+  "severity": "moderate",
+  "source": "NOROXIN (norfloxacin) — FDA-approved prescribing information",
+  "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2008/019384s052lbl.pdf"
+ },
+ {
+  "abx": [
+   "norfloxacin"
+  ],
+  "drug": "Glyburide and other sulfonylureas",
+  "examples": [
+   "glyburide"
+  ],
+  "effect": "Concomitant use has occasionally caused severe hypoglycemia.",
+  "action": "Monitor blood glucose when coadministered.",
+  "severity": "moderate",
+  "source": "NOROXIN (norfloxacin) — FDA-approved prescribing information",
+  "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2008/019384s052lbl.pdf"
+ },
+ {
+  "abx": [
+   "norfloxacin"
+  ],
+  "drug": "Probenecid",
+  "examples": [],
+  "effect": "Probenecid can diminish urinary excretion of norfloxacin.",
+  "action": "Use cautiously and monitor clinical response; the label does not give a dose adjustment.",
+  "severity": "moderate",
+  "source": "NOROXIN (norfloxacin) — FDA-approved prescribing information",
+  "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2008/019384s052lbl.pdf"
+ },
+ {
+  "abx": [
+   "norfloxacin"
+  ],
+  "drug": "Nitrofurantoin",
+  "examples": [],
+  "effect": "Nitrofurantoin may antagonize norfloxacin antibacterial effect in the urinary tract.",
+  "action": "Avoid concomitant use.",
+  "severity": "major",
+  "source": "NOROXIN (norfloxacin) — FDA-approved prescribing information",
+  "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2008/019384s052lbl.pdf"
+ },
+ {
+  "abx": [
+   "norfloxacin"
+  ],
+  "drug": "Antacids, iron, zinc, multivitamins, sucralfate, or didanosine",
+  "examples": [
+   "iron",
+   "zinc",
+   "antacids",
+   "sucralfate",
+   "didanosine"
+  ],
+  "effect": "These products reduce norfloxacin absorption and lower serum and urine concentrations.",
+  "action": "Do not administer concomitantly or within 2 hours of norfloxacin.",
+  "severity": "moderate",
+  "source": "NOROXIN (norfloxacin) — FDA-approved prescribing information",
+  "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2008/019384s052lbl.pdf"
+ },
+ {
+  "abx": [
+   "norfloxacin"
+  ],
+  "drug": "Caffeine-containing products",
+  "examples": [
+   "caffeine"
+  ],
+  "effect": "Some quinolones reduce caffeine clearance and prolong its half-life, allowing caffeine accumulation during norfloxacin use.",
+  "action": "Limit or monitor caffeine intake and monitor for stimulant adverse effects.",
+  "severity": "moderate",
+  "source": "NOROXIN (norfloxacin) — FDA-approved prescribing information",
+  "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2008/019384s052lbl.pdf"
+ },
+ {
+  "abx": [
+   "norfloxacin"
+  ],
+  "drug": "NSAIDs",
+  "examples": [],
+  "effect": "Concurrent NSAIDs may increase CNS stimulation and convulsive-seizure risk.",
+  "action": "Use cautiously and monitor for CNS effects or seizures.",
+  "severity": "moderate",
+  "source": "NOROXIN (norfloxacin) — FDA-approved prescribing information",
+  "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2008/019384s052lbl.pdf"
+ },
+ {
+  "abx": [
+   "ofloxacin"
+  ],
+  "drug": "Cyclosporine",
+  "examples": [],
+  "effect": "Elevated cyclosporine levels have been reported with some quinolones; the interaction with ofloxacin has not been studied.",
+  "action": "Use caution and monitor cyclosporine concentrations and clinical response.",
+  "severity": "moderate",
+  "source": "OFLOXACIN — ofloxacin tablet, film coated (Full Prescribing Information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=93ed9f70-b44f-496b-bdfc-c1bd5f1c260b&type=display"
+ },
+ {
+  "abx": [
+   "amoxicillin"
+  ],
+  "drug": "Probenecid",
+  "examples": [],
+  "effect": "Reduced renal tubular secretion can increase and prolong amoxicillin concentrations.",
+  "action": "Concurrent use is not recommended.",
+  "severity": "moderate",
+  "source": "AMOXICILLIN (DailyMed label)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=06e5c07d-d95c-4955-8d35-a4703ca2359e"
+ },
+ {
+  "abx": [
+   "amoxicillin-clavulanate"
+  ],
+  "drug": "Probenecid",
+  "examples": [],
+  "effect": "Increases and prolongs amoxicillin concentrations (without delaying clavulanate excretion).",
+  "action": "Do not coadminister unless benefit outweighs risk; the label says coadministration is not recommended.",
+  "severity": "moderate",
+  "source": "AMOXICILLIN AND CLAVULANATE POTASSIUM (DailyMed label)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c4a6deb5-0bcd-4fa3-b19b-a82fa1dd14f3"
+ },
+ {
+  "abx": [
+   "amoxicillin-clavulanate"
+  ],
+  "drug": "Oral anticoagulants",
+  "examples": [
+   "warfarin"
+  ],
+  "effect": "Abnormal prolongation of prothrombin time/increased INR has been reported.",
+  "action": "Monitor anticoagulation; adjust the oral anticoagulant dose if needed to maintain the desired anticoagulation.",
+  "severity": "moderate",
+  "source": "AMOXICILLIN AND CLAVULANATE POTASSIUM (DailyMed label)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c4a6deb5-0bcd-4fa3-b19b-a82fa1dd14f3"
+ },
+ {
+  "abx": [
+   "amoxicillin-clavulanate"
+  ],
+  "drug": "Allopurinol",
+  "examples": [],
+  "effect": "Increases the incidence/risk of rash.",
+  "action": "Use caution and monitor for rash; discontinue and evaluate if a significant reaction occurs.",
+  "severity": "moderate",
+  "source": "AMOXICILLIN AND CLAVULANATE POTASSIUM (DailyMed label)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c4a6deb5-0bcd-4fa3-b19b-a82fa1dd14f3"
+ },
+ {
+  "abx": [
+   "ampicillin"
+  ],
+  "drug": "Probenecid",
+  "examples": [],
+  "effect": "Decreases renal tubular secretion, increasing blood levels and potentially ampicillin toxicity.",
+  "action": "Use caution; monitor for toxicity and consider the increased exposure.",
+  "severity": "moderate",
+  "source": "AMPICILLIN capsule (DailyMed label)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0a66c5c3-63bf-46e3-835e-26b555ab6954"
+ },
+ {
+  "abx": [
+   "ampicillin"
+  ],
+  "drug": "Oral contraceptives",
+  "examples": [
+   "combined oral estrogen/progestin contraceptives"
+  ],
+  "effect": "May reduce contraceptive effectiveness and cause breakthrough bleeding.",
+  "action": "Advise monitoring for breakthrough bleeding and use of additional/nonhormonal contraception as appropriate.",
+  "severity": "moderate",
+  "source": "AMPICILLIN capsule (DailyMed label)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0a66c5c3-63bf-46e3-835e-26b555ab6954"
+ },
+ {
+  "abx": [
+   "piperacillin-tazobactam"
+  ],
+  "drug": "Aminoglycosides",
+  "examples": [
+   "gentamicin",
+   "tobramycin",
+   "amikacin"
+  ],
+  "effect": "Piperacillin can inactivate aminoglycosides by converting them to microbiologically inert amides; the products may also be physically incompatible.",
+  "action": "Administer separately when concomitant treatment is required; follow aminoglycoside monitoring recommendations.",
+  "severity": "moderate",
+  "source": "PIPERACILLIN AND TAZOBACTAM for Injection (DailyMed label)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=17a400ae-cbaa-4d07-95f4-c6917dfc0585"
+ },
+ {
+  "abx": [
+   "piperacillin-tazobactam"
+  ],
+  "drug": "Probenecid",
+  "examples": [],
+  "effect": "Inhibits tubular secretion and prolongs piperacillin and tazobactam half-lives.",
+  "action": "Do not coadminister unless the benefit outweighs the risk.",
+  "severity": "moderate",
+  "source": "PIPERACILLIN AND TAZOBACTAM (DailyMed label)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=19e89f8b-316b-4dd2-9724-bfe0faeba408"
+ },
+ {
+  "abx": [
+   "piperacillin-tazobactam"
+  ],
+  "drug": "Vancomycin",
+  "examples": [],
+  "effect": "Concomitant use may increase the incidence of acute kidney injury.",
+  "action": "Monitor kidney function closely during concomitant therapy.",
+  "severity": "major",
+  "source": "PIPERACILLIN AND TAZOBACTAM injection (DailyMed label)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=17a400ae-cbaa-4d07-95f4-c6917dfc0585"
+ },
+ {
+  "abx": [
+   "piperacillin-tazobactam"
+  ],
+  "drug": "Heparin or oral anticoagulants",
+  "examples": [
+   "unfractionated heparin",
+   "warfarin"
+  ],
+  "effect": "May affect coagulation; the label calls for coagulation monitoring.",
+  "action": "Monitor coagulation parameters during concomitant use.",
+  "severity": "moderate",
+  "source": "PIPERACILLIN AND TAZOBACTAM injection (DailyMed label)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=17a400ae-cbaa-4d07-95f4-c6917dfc0585"
+ },
+ {
+  "abx": [
+   "piperacillin-tazobactam"
+  ],
+  "drug": "Vecuronium and other non-depolarizing neuromuscular blockers",
+  "examples": [
+   "vecuronium"
+  ],
+  "effect": "May prolong neuromuscular blockade.",
+  "action": "Use caution and monitor neuromuscular function; anticipate prolonged blockade.",
+  "severity": "moderate",
+  "source": "PIPERACILLIN AND TAZOBACTAM injection (DailyMed label)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=17a400ae-cbaa-4d07-95f4-c6917dfc0585"
+ },
+ {
+  "abx": [
+   "piperacillin-tazobactam"
+  ],
+  "drug": "Methotrexate",
+  "examples": [],
+  "effect": "May reduce methotrexate clearance through competition for renal secretion, potentially increasing exposure.",
+  "action": "Use caution and monitor for methotrexate toxicity; consider clearance/exposure implications.",
+  "severity": "moderate",
+  "source": "PIPERACILLIN AND TAZOBACTAM for Injection (DailyMed label)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c78e0931-ec79-58e5-8658-7fe692dc3b8b"
+ },
+ {
+  "abx": [
+   "cefuroxime"
+  ],
+  "drug": "Drugs that reduce gastric acidity",
+  "examples": [
+   "antacids",
+   "H2-receptor blockers",
+   "proton-pump inhibitors"
+  ],
+  "effect": "May lower cefuroxime axetil bioavailability.",
+  "action": "Avoid or use caution when reduced exposure could compromise treatment; the label identifies reduced gastric acidity as lowering absorption.",
+  "severity": "moderate",
+  "source": "CEFUROXIME AXETIL tablets (DailyMed label)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=5b2e7ec0-7c68-4d62-e063-6294a90a7bd5"
+ },
+ {
+  "abx": [
+   "cefuroxime"
+  ],
+  "drug": "Probenecid",
+  "examples": [],
+  "effect": "Increases systemic exposure/serum concentrations of cefuroxime axetil.",
+  "action": "Coadministration is not recommended.",
+  "severity": "moderate",
+  "source": "CEFUROXIME AXETIL tablets (DailyMed label)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=5b2e7ec0-7c68-4d62-e063-6294a90a7bd5"
+ },
+ {
+  "abx": [
+   "cefalexin"
+  ],
+  "drug": "Metformin",
+  "examples": [],
+  "effect": "Increases metformin concentrations, potentially increasing hypoglycemia risk.",
+  "action": "Monitor for hypoglycemia; careful patient monitoring and metformin dose adjustment are recommended.",
+  "severity": "moderate",
+  "source": "CEPHALEXIN capsule (DailyMed label)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=cb7366ce-1778-451f-aba5-65cf73c9b87a"
+ },
+ {
+  "abx": [
+   "cefalexin"
+  ],
+  "drug": "Probenecid",
+  "examples": [],
+  "effect": "Inhibits renal excretion of cephalexin and increases exposure.",
+  "action": "Coadministration is not recommended.",
+  "severity": "moderate",
+  "source": "CEPHALEXIN capsule (DailyMed label)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=cb7366ce-1778-451f-aba5-65cf73c9b87a"
+ },
+ {
+  "abx": [
+   "cefotaxime"
+  ],
+  "drug": "Probenecid",
+  "examples": [],
+  "effect": "Raises cefotaxime plasma concentration and decreases total clearance.",
+  "action": "Use caution and monitor for increased exposure/toxicity.",
+  "severity": "moderate",
+  "source": "CEfotaxime injection (DailyMed label)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ef1a6dc6-bc3d-4f09-8f92-7ff328f56561"
+ },
+ {
+  "abx": [
+   "cefotaxime"
+  ],
+  "drug": "Aminoglycosides",
+  "examples": [
+   "gentamicin",
+   "tobramycin",
+   "amikacin"
+  ],
+  "effect": "Nephrotoxicity may be potentiated with concomitant use.",
+  "action": "Use caution and monitor renal function.",
+  "severity": "moderate",
+  "source": "CEFotaxime injection (DailyMed label)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ef1a6dc6-bc3d-4f09-8f92-7ff328f56561"
+ },
+ {
+  "abx": [
+   "ceftazidime"
+  ],
+  "drug": "Aminoglycosides or potent diuretics",
+  "examples": [
+   "gentamicin",
+   "tobramycin",
+   "amikacin",
+   "furosemide"
+  ],
+  "effect": "Concomitant cephalosporin/aminoglycoside or potent-diuretic therapy has been associated with nephrotoxicity; aminoglycosides also carry ototoxicity risk.",
+  "action": "Monitor renal function carefully, especially with high aminoglycoside doses or prolonged therapy.",
+  "severity": "moderate",
+  "source": "Ceftazidime for Injection, USP (DailyMed label)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=112c5457-8d71-49f5-b531-9761d7d38c93&type=display"
+ },
+ {
+  "abx": [
+   "ceftazidime"
+  ],
+  "drug": "Chloramphenicol",
+  "examples": [],
+  "effect": "May antagonize beta-lactam antibacterial activity; in-vitro antagonism was shown.",
+  "action": "Avoid the combination, particularly when bactericidal activity is desired.",
+  "severity": "moderate",
+  "source": "Ceftazidime for Injection, USP (DailyMed label)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=112c5457-8d71-49f5-b531-9761d7d38c93&type=display"
+ },
+ {
+  "abx": [
+   "meropenem"
+  ],
+  "drug": "Probenecid",
+  "examples": [],
+  "effect": "Probenecid competes with meropenem for active tubular secretion, increasing meropenem plasma concentrations.",
+  "action": "Co-administration is not recommended.",
+  "severity": "major",
+  "source": "HIGHLIGHTS OF PRESCRIBING INFORMATION — MERREM IV (meropenem for injection), for intravenous use",
+  "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/050706s045lbl.pdf"
+ },
+ {
+  "abx": [
+   "meropenem"
+  ],
+  "drug": "Valproic acid or divalproex sodium",
+  "examples": [
+   "valproic acid",
+   "divalproex sodium"
+  ],
+  "effect": "Reduces valproic-acid concentrations, potentially below the therapeutic range, increasing the risk of breakthrough seizures; increasing the valproate/divalproex dose may not be sufficient.",
+  "action": "Concomitant use is generally not recommended. Consider an antibacterial other than a carbapenem; if meropenem is necessary, consider supplemental anticonvulsant therapy.",
+  "severity": "major",
+  "source": "HIGHLIGHTS OF PRESCRIBING INFORMATION — MERREM IV (meropenem for injection), for intravenous use",
+  "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/050706s045lbl.pdf"
+ },
+ {
+  "abx": [
+   "imipenem-cilastatin"
+  ],
+  "drug": "Ganciclovir",
+  "examples": [],
+  "effect": "Generalized seizures have been reported with concomitant ganciclovir and PRIMAXIN.",
+  "action": "Do not use concomitantly unless potential benefits outweigh the risks.",
+  "severity": "major",
+  "source": "HIGHLIGHTS OF PRESCRIBING INFORMATION — PRIMAXIN (imipenem and cilastatin) for Injection, for intravenous use",
+  "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2016/050587s074lbl.pdf"
+ },
+ {
+  "abx": [
+   "imipenem-cilastatin"
+  ],
+  "drug": "Probenecid",
+  "examples": [],
+  "effect": "Increases imipenem plasma levels and half-life.",
+  "action": "Concomitant administration is not recommended.",
+  "severity": "major",
+  "source": "HIGHLIGHTS OF PRESCRIBING INFORMATION — PRIMAXIN (imipenem and cilastatin) for Injection, for intravenous use",
+  "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2016/050587s074lbl.pdf"
+ },
+ {
+  "abx": [
+   "imipenem-cilastatin"
+  ],
+  "drug": "Valproic acid or divalproex sodium",
+  "examples": [
+   "valproic acid",
+   "divalproex sodium"
+  ],
+  "effect": "Reduces valproic-acid concentrations, potentially below the therapeutic range, increasing the risk of breakthrough seizures.",
+  "action": "Concomitant use is generally not recommended. Consider an antibacterial other than a carbapenem for patients controlled on valproate/divalproex; if PRIMAXIN is necessary, consider supplemental anticonvulsant therapy.",
+  "severity": "major",
+  "source": "HIGHLIGHTS OF PRESCRIBING INFORMATION — PRIMAXIN (imipenem and cilastatin) for Injection, for intravenous use",
+  "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2016/050587s074lbl.pdf"
+ },
+ {
+  "abx": [
+   "ertapenem"
+  ],
+  "drug": "Probenecid",
+  "examples": [],
+  "effect": "Probenecid interferes with active tubular secretion of ertapenem, increasing ertapenem plasma concentrations.",
+  "action": "Co-administration is not recommended.",
+  "severity": "major",
+  "source": "Label: INVANZ—ertapenem sodium injection, powder, lyophilized, for solution",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=33f3b99b-fa82-42e0-26bf-f49891ae3d22"
+ },
+ {
+  "abx": [
+   "ertapenem"
+  ],
+  "drug": "Valproic acid or divalproex sodium",
+  "examples": [
+   "valproic acid",
+   "divalproex sodium"
+  ],
+  "effect": "Reduces valproic-acid concentrations, potentially below the therapeutic range, increasing the risk of breakthrough seizures; increasing the valproate/divalproex dose may not be sufficient.",
+  "action": "Concomitant use is generally not recommended. Consider an antibacterial other than a carbapenem for patients controlled on valproate/divalproex; if ertapenem is necessary, consider supplemental anticonvulsant therapy.",
+  "severity": "major",
+  "source": "Label: INVANZ—ertapenem sodium injection, powder, lyophilized, for solution",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=33f3b99b-fa82-42e0-26bf-f49891ae3d22"
+ },
+ {
+  "abx": [
+   "gentamicin"
+  ],
+  "drug": "Other potentially ototoxic or nephrotoxic drugs",
+  "examples": [
+   "amphotericin B",
+   "cisplatin",
+   "ciclosporin"
+  ],
+  "effect": "Additive ototoxicity and/or nephrotoxicity; the label says concurrent administration should be avoided.",
+  "action": "Avoid concurrent use unless essential; monitor vestibular, cochlear and renal function if used.",
+  "severity": "major",
+  "source": "Gentamicin 10mg/ml Solution for Injection or Infusion (SmPC)",
+  "url": "https://www.medicines.org.uk/emc/product/2407/smpc"
+ },
+ {
+  "abx": [
+   "gentamicin"
+  ],
+  "drug": "Potent loop diuretics",
+  "examples": [
+   "etacrynic acid",
+   "furosemide"
+  ],
+  "effect": "Enhanced risk of ototoxicity; the SmPC also identifies possible enhanced nephrotoxicity with nephrotoxic co-medications.",
+  "action": "Avoid concurrent use where possible; monitor hearing/vestibular function and renal function.",
+  "severity": "major",
+  "source": "Gentamicin 10mg/ml Solution for Injection or Infusion (SmPC)",
+  "url": "https://www.medicines.org.uk/emc/product/2407/smpc"
+ },
+ {
+  "abx": [
+   "gentamicin"
+  ],
+  "drug": "Cephalosporins",
+  "examples": [
+   "cephaloridine"
+  ],
+  "effect": "Potential nephrotoxicity of cephalosporins, particularly cephaloridine, may be increased in the presence of gentamicin.",
+  "action": "If combined, monitor kidney function.",
+  "severity": "moderate",
+  "source": "Gentamicin 10mg/ml Solution for Injection or Infusion (SmPC)",
+  "url": "https://www.medicines.org.uk/emc/product/2407/smpc"
+ },
+ {
+  "abx": [
+   "gentamicin"
+  ],
+  "drug": "Curare-type muscle relaxants and other neuromuscular-blocking drugs",
+  "examples": [
+   "curare-type muscle relaxants",
+   "botulinum toxin"
+  ],
+  "effect": "Enhanced neuromuscular block can cause neuromuscular blockade and respiratory paralysis.",
+  "action": "Avoid or use extreme caution during anaesthesia; provide respiratory support if blockade occurs.",
+  "severity": "major",
+  "source": "Gentamicin 10mg/ml Solution for Injection or Infusion (SmPC)",
+  "url": "https://www.medicines.org.uk/emc/product/2407/smpc"
+ },
+ {
+  "abx": [
+   "gentamicin"
+  ],
+  "drug": "Neostigmine or pyridostigmine",
+  "examples": [
+   "neostigmine",
+   "pyridostigmine"
+  ],
+  "effect": "Gentamicin may itself act as a neuromuscular blocker and antagonise the effects of these reversal agents.",
+  "action": "Use with caution and monitor neuromuscular function.",
+  "severity": "moderate",
+  "source": "Gentamicin 10mg/ml Solution for Injection or Infusion (SmPC)",
+  "url": "https://www.medicines.org.uk/emc/product/2407/smpc"
+ },
+ {
+  "abx": [
+   "gentamicin"
+  ],
+  "drug": "Indomethacin in neonates",
+  "examples": [
+   "indomethacin"
+  ],
+  "effect": "May increase gentamicin plasma concentrations.",
+  "action": "Consider dose adjustment and monitor gentamicin concentrations/toxicity.",
+  "severity": "moderate",
+  "source": "Gentamicin 10mg/ml Solution for Injection or Infusion (SmPC)",
+  "url": "https://www.medicines.org.uk/emc/product/2407/smpc"
+ },
+ {
+  "abx": [
+   "amikacin"
+  ],
+  "drug": "Other neurotoxic or nephrotoxic products",
+  "examples": [
+   "bacitracin",
+   "cisplatin",
+   "amphotericin B",
+   "cephaloridine",
+   "paromomycin",
+   "viomycin",
+   "polymyxin B",
+   "colistin",
+   "vancomycin",
+   "other aminoglycosides"
+  ],
+  "effect": "Additive neurotoxicity, nephrotoxicity and/or ototoxicity; concurrent or sequential use should be avoided.",
+  "action": "Avoid concurrent or sequential use where possible; if unavoidable, closely monitor renal and eighth-nerve function and serum concentrations, and discontinue or adjust dosage if toxicity occurs.",
+  "severity": "major",
+  "source": "AMIKACIN SULFATE injection (DailyMed prescribing information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=840ba25a-d60c-4f0d-a084-71b0c68237df"
+ },
+ {
+  "abx": [
+   "amikacin"
+  ],
+  "drug": "Potent diuretics",
+  "examples": [
+   "ethacrynic acid",
+   "furosemide"
+  ],
+  "effect": "Diuretics can cause ototoxicity themselves; intravenous diuretics can enhance aminoglycoside toxicity by altering antibiotic concentrations in serum and tissue.",
+  "action": "Avoid concurrent use.",
+  "severity": "major",
+  "source": "AMIKACIN SULFATE injection (DailyMed prescribing information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=840ba25a-d60c-4f0d-a084-71b0c68237df"
+ },
+ {
+  "abx": [
+   "amikacin"
+  ],
+  "drug": "Anaesthetics, neuromuscular-blocking agents and citrate-anticoagulated blood",
+  "examples": [
+   "tubocurarine",
+   "succinylcholine",
+   "decamethonium",
+   "massive transfusions of citrate-anticoagulated blood"
+  ],
+  "effect": "Aminoglycoside-associated neuromuscular blockade and respiratory paralysis may be precipitated or prolonged.",
+  "action": "Use caution; if blockade occurs, calcium salts may reverse it, but mechanical respiratory assistance may be necessary.",
+  "severity": "major",
+  "source": "AMIKACIN SULFATE injection (DailyMed prescribing information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=840ba25a-d60c-4f0d-a084-71b0c68237df"
+ },
+ {
+  "abx": [
+   "tobramycin"
+  ],
+  "drug": "Other neurotoxic and/or nephrotoxic antibiotics",
+  "examples": [
+   "amikacin",
+   "streptomycin",
+   "neomycin",
+   "kanamycin",
+   "gentamicin",
+   "paromomycin",
+   "cephaloridine",
+   "viomycin",
+   "polymyxin B",
+   "colistin",
+   "cisplatin",
+   "vancomycin"
+  ],
+  "effect": "Additive neurotoxicity, nephrotoxicity and/or ototoxicity; concurrent and sequential use should be avoided.",
+  "action": "Avoid concurrent or sequential use; monitor renal, vestibular and auditory function and discontinue or adjust dosage if impairment occurs.",
+  "severity": "major",
+  "source": "TOBRAMYCIN injection (DailyMed prescribing information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ac8134d9-a726-4508-b8b9-a536ef17243d"
+ },
+ {
+  "abx": [
+   "tobramycin"
+  ],
+  "drug": "Potent diuretics",
+  "examples": [
+   "ethacrynic acid",
+   "furosemide"
+  ],
+  "effect": "Diuretics may cause ototoxicity; intravenous diuretics enhance aminoglycoside toxicity by altering antibiotic concentrations in serum and tissue.",
+  "action": "Do not administer concurrently.",
+  "severity": "major",
+  "source": "TOBRAMYCIN injection (DailyMed prescribing information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ac8134d9-a726-4508-b8b9-a536ef17243d"
+ },
+ {
+  "abx": [
+   "tobramycin"
+  ],
+  "drug": "Anaesthetics, neuromuscular-blocking agents and citrate-anticoagulated blood",
+  "examples": [
+   "tubocurarine",
+   "succinylcholine",
+   "decamethonium",
+   "massive transfusions of citrate-anticoagulated blood"
+  ],
+  "effect": "Neuromuscular blockade and respiratory paralysis may occur or be prolonged.",
+  "action": "Use caution; calcium salts may reverse blockade, and mechanical respiratory assistance may be necessary.",
+  "severity": "major",
+  "source": "TOBRAMYCIN injection (DailyMed prescribing information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ac8134d9-a726-4508-b8b9-a536ef17243d"
+ },
+ {
+  "abx": [
+   "teicoplanin"
+  ],
+  "drug": "Medicinal products with nephrotoxic and/or neurotoxic/ototoxic potential",
+  "examples": [
+   "aminoglycosides",
+   "colistin",
+   "amphotericin B",
+   "ciclosporin",
+   "cisplatin",
+   "furosemide",
+   "ethacrynic acid"
+  ],
+  "effect": "Increased risk of nephrotoxicity/renal failure and ototoxicity; the SmPC advises care with concomitant or sequential use.",
+  "action": "Carefully monitor renal function, hearing and (where recommended) haematology/liver function; evaluate benefit if hearing deteriorates.",
+  "severity": "moderate",
+  "source": "Targocid 400mg powder for solution for injection/infusion (SmPC)",
+  "url": "https://www.medicines.org.uk/emc/product/2927/smpc"
+ },
+ {
+  "abx": [
+   "teicoplanin"
+  ],
+  "drug": "Aminoglycoside solutions (when mixed for injection)",
+  "examples": [
+   "aminoglycosides"
+  ],
+  "effect": "Teicoplanin and aminoglycoside solutions are incompatible when mixed for injection.",
+  "action": "Do not mix before injection; they may be used in dialysis fluid for CAPD-related peritonitis.",
+  "severity": "major",
+  "source": "Targocid 400mg powder for solution for injection/infusion (SmPC)",
+  "url": "https://www.medicines.org.uk/emc/product/2927/smpc"
+ },
+ {
+  "abx": [
+   "vancomycin"
+  ],
+  "drug": "Anaesthetic agents",
+  "examples": [
+   "intravenous anaesthetic agents"
+  ],
+  "effect": "Concomitant administration has been associated with erythema and histamine-like flushing; rapid infusion also increases infusion-reaction risk.",
+  "action": "Administer diluted vancomycin over 60 minutes or longer and before intravenous anaesthetic agents.",
+  "severity": "moderate",
+  "source": "VANCOMYCIN HYDROCHLORIDE for injection, for intravenous use (DailyMed prescribing information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=0543b2b5-b1c7-4ad6-b38c-3be0086f0e06&type=display"
+ },
+ {
+  "abx": [
+   "vancomycin"
+  ],
+  "drug": "Piperacillin/tazobactam",
+  "examples": [],
+  "effect": "Increased incidence of acute kidney injury compared with vancomycin alone; no pharmacokinetic interaction was noted.",
+  "action": "Monitor kidney function during concomitant treatment.",
+  "severity": "moderate",
+  "source": "VANCOMYCIN HYDROCHLORIDE for injection, for intravenous use (DailyMed prescribing information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=0543b2b5-b1c7-4ad6-b38c-3be0086f0e06&type=display"
+ },
+ {
+  "abx": [
+   "vancomycin"
+  ],
+  "drug": "Other potentially neurotoxic and/or nephrotoxic drugs",
+  "examples": [
+   "aminoglycosides"
+  ],
+  "effect": "Concomitant or sequential systemic/topical use increases concern for renal toxicity; concomitant ototoxic agents increase ototoxicity risk.",
+  "action": "Use more frequent renal-function monitoring; monitor for ototoxicity and serum vancomycin concentrations, and discontinue if ototoxicity occurs.",
+  "severity": "moderate",
+  "source": "VANCOMYCIN HYDROCHLORIDE for injection, for intravenous use (DailyMed prescribing information)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=0543b2b5-b1c7-4ad6-b38c-3be0086f0e06&type=display"
+ },
+ {
+  "abx": [
+   "linezolid"
+  ],
+  "drug": "Monoamine oxidase inhibitors (MAOIs; MAO-A or MAO-B inhibitors)",
+  "examples": [
+   "phenelzine",
+   "isocarboxazid"
+  ],
+  "effect": "Because linezolid is a reversible, nonselective MAO inhibitor, concomitant use is contraindicated and may produce clinically important MAOI-type interactions.",
+  "action": "Do not use in patients taking an MAOI or within 2 weeks after an MAOI.",
+  "severity": "major",
+  "source": "Label: LINEZOLID tablet",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=561abed1-c0f9-40ee-98a8-7c710bcde822"
+ },
+ {
+  "abx": [
+   "linezolid"
+  ],
+  "drug": "Serotonergic agents, including serotonergic antidepressants and opioids",
+  "examples": [
+   "selective serotonin reuptake inhibitors (SSRIs)",
+   "tricyclic antidepressants (TCAs)",
+   "bupropion",
+   "buspirone",
+   "serotonin 5-HT1 receptor agonists (triptans)",
+   "opioids including meperidine (pethidine)"
+  ],
+  "effect": "Serotonin syndrome, including reported fatal cases, and NMS-like reactions can occur.",
+  "action": "Use linezolid with serotonergic antidepressants only when no other therapies are available and with careful observation. If urgent linezolid treatment is necessary, stop the serotonergic antidepressant promptly and monitor for serotonin syndrome/NMS-like reactions for 2 weeks (5 weeks after fluoxetine) or until 24 hours after the last linezolid dose, whichever comes first; monitor for antidepressant-discontinuation symptoms. For other serotonergic agents, monitor closely and consider discontinuing linezolid and/or the concomitant agent if symptoms occur.",
+  "severity": "moderate",
+  "source": "Label: LINEZOLID tablet",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=561abed1-c0f9-40ee-98a8-7c710bcde822"
+ },
+ {
+  "abx": [
+   "linezolid"
+  ],
+  "drug": "Directly or indirectly acting sympathomimetics",
+  "examples": [
+   "pseudoephedrine",
+   "phenylpropanolamine"
+  ],
+  "effect": "Reversible enhancement of the pressor response and increased blood pressure may occur.",
+  "action": "Do not administer unless the patient is monitored for potential blood-pressure increases; use reduced initial doses of adrenergic agents and titrate to the desired response.",
+  "severity": "moderate",
+  "source": "Label: LINEZOLID tablet",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=561abed1-c0f9-40ee-98a8-7c710bcde822"
+ },
+ {
+  "abx": [
+   "linezolid"
+  ],
+  "drug": "Vasopressive and dopaminergic agents",
+  "examples": [
+   "epinephrine",
+   "norepinephrine",
+   "dopamine",
+   "dobutamine"
+  ],
+  "effect": "A reversible enhancement of the pressor response may occur, with potential blood-pressure elevation.",
+  "action": "Do not administer unless the patient is monitored for potential blood-pressure increases; reduce initial doses of agents such as dopamine or epinephrine and titrate to the desired response.",
+  "severity": "moderate",
+  "source": "Label: LINEZOLID tablet",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=561abed1-c0f9-40ee-98a8-7c710bcde822"
+ },
+ {
+  "abx": [
+   "linezolid"
+  ],
+  "drug": "Tyramine-rich foods and beverages",
+  "examples": [
+   "aged cheeses",
+   "fermented or air-dried meats",
+   "sauerkraut",
+   "soy sauce",
+   "tap beer",
+   "red wine"
+  ],
+  "effect": "A significant pressor response was observed with linezolid plus tyramine doses above 100 mg.",
+  "action": "Avoid large amounts of foods or beverages with high tyramine content during linezolid treatment.",
+  "severity": "moderate",
+  "source": "Label: LINEZOLID tablet",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=561abed1-c0f9-40ee-98a8-7c710bcde822"
+ },
+ {
+  "abx": [
+   "tedizolid"
+  ],
+  "drug": "Oral breast cancer resistance protein (BCRP) substrates",
+  "examples": [
+   "imatinib",
+   "lapatinib",
+   "methotrexate",
+   "pitavastatin",
+   "rosuvastatin",
+   "sulfasalazine",
+   "topotecan"
+  ],
+  "effect": "Oral tedizolid phosphate inhibits intestinal BCRP; rosuvastatin exposure increased (AUC approximately 70% and Cmax approximately 55%).",
+  "action": "If possible, consider interrupting the co-administered BCRP-substrate medicine during the 6 days of oral tedizolid-phosphate treatment.",
+  "severity": "moderate",
+  "source": "Sivextro 200 mg film-coated tablets (Summary of Product Characteristics)",
+  "url": "https://www.medicines.org.uk/emc/product/1922/smpc"
+ },
+ {
+  "abx": [
+   "tedizolid"
+  ],
+  "drug": "Serotonergic agents, including serotonergic antidepressants and opioids",
+  "examples": [
+   "selective serotonin reuptake inhibitors (SSRIs)",
+   "tricyclic antidepressants (TCAs)",
+   "serotonin 5-HT1 receptor agonists (triptans)",
+   "meperidine (pethidine)",
+   "buspirone",
+   "opioids"
+  ],
+  "effect": "Post-marketing reports describe serotonin syndrome with tedizolid and serotonergic agents; reported cases resolved after discontinuation of one or both medicines.",
+  "action": "Use caution and closely observe for serotonin-syndrome signs and symptoms; if they occur, consider discontinuing either one or both agents.",
+  "severity": "moderate",
+  "source": "Sivextro 200 mg film-coated tablets (Summary of Product Characteristics)",
+  "url": "https://www.medicines.org.uk/emc/product/1922/smpc"
+ },
+ {
+  "abx": [
+   "colistin"
+  ],
+  "drug": "Other potentially neurotoxic or nephrotoxic medicines, especially aminoglycoside antibiotics and other polymyxins",
+  "examples": [
+   "gentamicin",
+   "amikacin",
+   "netilmicin",
+   "tobramycin",
+   "polymyxin antibiotics"
+  ],
+  "effect": "Additive neurotoxicity (including interference with neuromuscular transmission) and/or nephrotoxicity; aminoglycosides and polymyxins have been reported to interfere with nerve transmission at the neuromuscular junction.",
+  "action": "Avoid concomitant use where possible; if used, do so only with the greatest caution and close clinical/renal monitoring.",
+  "severity": "major",
+  "source": "Colistimethate for Injection, USP (DailyMed label)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=8ec7dc90-825c-422e-9f4b-c8ace9d93af5"
+ },
+ {
+  "abx": [
+   "colistin"
+  ],
+  "drug": "Sodium cephalothin and cephalosporin antibiotics",
+  "examples": [
+   "sodium cephalothin"
+  ],
+  "effect": "Increased nephrotoxicity; the label specifically states that sodium cephalothin may enhance colistimethate nephrotoxicity.",
+  "action": "Avoid concomitant sodium cephalothin",
+  "severity": "major",
+  "source": "Colistimethate for Injection, USP (DailyMed label)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=8ec7dc90-825c-422e-9f4b-c8ace9d93af5"
+ },
+ {
+  "abx": [
+   "colistin"
+  ],
+  "drug": "Curariform/non-depolarising neuromuscular blocking drugs and other neuromuscular-blocking agents",
+  "examples": [
+   "tubocurarine",
+   "succinylcholine",
+   "gallamine",
+   "decamethonium",
+   "sodium citrate"
+  ],
+  "effect": "Potentiation or prolongation of neuromuscular block, potentially causing muscle weakness, apnea, or respiratory arrest.",
+  "action": "Use with extreme caution; UK SmPC specifically advises caution with non-depolarising muscle relaxants because their effects may be prolonged, and dosing/clinical respiratory monitoring should be attentive.",
+  "severity": "moderate",
+  "source": "Colistimethate for Injection, USP (DailyMed label)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=8ec7dc90-825c-422e-9f4b-c8ace9d93af5"
+ },
+ {
+  "abx": [
+   "colistin"
+  ],
+  "drug": "Macrolides or fluoroquinolones in patients with myasthenia gravis",
+  "examples": [
+   "azithromycin",
+   "clarithromycin",
+   "norfloxacin",
+   "ciprofloxacin"
+  ],
+  "effect": "Potentially worsened neuromuscular weakness in myasthenia gravis because colistin affects acetylcholine release; the SmPC identifies this combination as requiring caution.",
+  "action": "Use concomitantly only with caution in patients with myasthenia gravis and monitor for worsening weakness or respiratory compromise.",
+  "severity": "moderate",
+  "source": "Colomycin 1 million International Units (IU) Powder for Solution for Injection or Infusion - Summary of Product Characteristics (SmPC)",
+  "url": "https://www.medicines.org.uk/emc/product/1094/smpc"
+ },
+ {
+  "abx": [
+   "colistin"
+  ],
+  "drug": "Drugs that inhibit or induce drug-metabolising enzymes or are substrates for renal carrier mechanisms",
+  "examples": [],
+  "effect": "The SmPC warns of potential drug-drug interactions, although it states that no in-vivo interaction studies have been performed and the mechanisms of conversion/renal handling are not characterised.",
+  "action": "Bear the potential interaction in mind when co-administering; assess concomitant therapy and monitor as clinically appropriate.",
+  "severity": "moderate",
+  "source": "Colomycin 1 million International Units (IU) Powder for Solution for Injection or Infusion - Summary of Product Characteristics (SmPC)",
+  "url": "https://www.medicines.org.uk/emc/product/1094/smpc"
+ },
+ {
+  "abx": [
+   "polymyxin-b"
+  ],
+  "drug": "Other neurotoxic and/or nephrotoxic drugs",
+  "examples": [
+   "bacitracin",
+   "streptomycin",
+   "neomycin",
+   "kanamycin",
+   "gentamicin",
+   "tobramycin",
+   "amikacin",
+   "cephaloridine",
+   "paromomycin",
+   "viomycin",
+   "colistin"
+  ],
+  "effect": "Additive neurotoxicity and/or nephrotoxicity; the label warns that concurrent or sequential use should be avoided.",
+  "action": "Avoid concurrent or sequential use",
+  "severity": "major",
+  "source": "POLYMYXIN B- polymyxin b sulfate injection, powder (DailyMed label)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=18daf0d1-b6f5-46f4-ab2f-01a594f3959c"
+ },
+ {
+  "abx": [
+   "polymyxin-b"
+  ],
+  "drug": "Anesthesia and muscle relaxants / neuromuscular-blocking drugs",
+  "examples": [
+   "muscle relaxants",
+   "anesthetic agents"
+  ],
+  "effect": "Polymyxin B neurotoxicity can produce respiratory paralysis from neuromuscular blockade, especially when administered soon after anesthesia or muscle relaxants.",
+  "action": "Use extreme caution around anesthesia/muscle relaxants and be alert for respiratory paralysis from neuromuscular blockade.",
+  "severity": "major",
+  "source": "POLYMYXIN B- polymyxin b sulfate injection, powder (DailyMed label)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=18daf0d1-b6f5-46f4-ab2f-01a594f3959c"
+ },
+ {
+  "abx": [
+   "metronidazole"
+  ],
+  "drug": "Alcoholic beverages and propylene glycol",
+  "examples": [],
+  "effect": "Disulfiram-like reaction with abdominal cramps, nausea, vomiting, headache and flushing.",
+  "action": "Avoid during treatment and for at least 3 days afterward.",
+  "severity": "major",
+  "source": "Metronidazole Tablets USP",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=abc82bde-a38a-4fa2-a7be-89bb03ede066&type=display"
+ },
+ {
+  "abx": [
+   "metronidazole"
+  ],
+  "drug": "Disulfiram",
+  "examples": [],
+  "effect": "Psychotic reactions have been reported with concurrent use.",
+  "action": "Do not administer metronidazole to patients who took disulfiram within the preceding 2 weeks.",
+  "severity": "major",
+  "source": "Metronidazole Tablets USP",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=abc82bde-a38a-4fa2-a7be-89bb03ede066&type=display"
+ },
+ {
+  "abx": [
+   "metronidazole"
+  ],
+  "drug": "Warfarin and other oral coumarin anticoagulants",
+  "examples": [],
+  "effect": "Potentiates anticoagulant effect and prolongs prothrombin time.",
+  "action": "Carefully monitor prothrombin time and INR.",
+  "severity": "moderate",
+  "source": "Metronidazole Tablets USP",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=abc82bde-a38a-4fa2-a7be-89bb03ede066&type=display"
+ },
+ {
+  "abx": [
+   "metronidazole"
+  ],
+  "drug": "Lithium",
+  "examples": [],
+  "effect": "May elevate serum lithium and cause lithium toxicity.",
+  "action": "Measure serum lithium and creatinine several days after starting metronidazole.",
+  "severity": "moderate",
+  "source": "Metronidazole Tablets USP",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=abc82bde-a38a-4fa2-a7be-89bb03ede066&type=display"
+ },
+ {
+  "abx": [
+   "metronidazole"
+  ],
+  "drug": "Busulfan",
+  "examples": [],
+  "effect": "Raises busulfan plasma concentrations and risk of serious busulfan toxicity.",
+  "action": "Avoid concomitant use unless benefit outweighs risk; if unavoidable, frequently monitor busulfan concentration and adjust its dose.",
+  "severity": "major",
+  "source": "Metronidazole Tablets USP",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=abc82bde-a38a-4fa2-a7be-89bb03ede066&type=display"
+ },
+ {
+  "abx": [
+   "metronidazole"
+  ],
+  "drug": "CYP450 enzyme inhibitors (e.g., cimetidine)",
+  "examples": [],
+  "effect": "May prolong metronidazole half-life and reduce plasma clearance.",
+  "action": "Use concomitantly with attention to the potential for increased metronidazole exposure.",
+  "severity": "moderate",
+  "source": "Metronidazole Tablets USP",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=abc82bde-a38a-4fa2-a7be-89bb03ede066&type=display"
+ },
+ {
+  "abx": [
+   "metronidazole"
+  ],
+  "drug": "CYP450 enzyme inducers (e.g., phenytoin and phenobarbital)",
+  "examples": [],
+  "effect": "May accelerate metronidazole elimination and reduce its plasma levels; impaired phenytoin clearance has also been reported.",
+  "action": "Account for reduced metronidazole exposure and possible increased phenytoin exposure during coadministration.",
+  "severity": "moderate",
+  "source": "Metronidazole Tablets USP",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=abc82bde-a38a-4fa2-a7be-89bb03ede066&type=display"
+ },
+ {
+  "abx": [
+   "tinidazole"
+  ],
+  "drug": "Alcohol-containing beverages/preparations (ethanol or propylene glycol)",
+  "examples": [],
+  "effect": "May cause a disulfiram-like reaction (abdominal cramps, nausea, vomiting, headache and flushing).",
+  "action": "Avoid during treatment and for 3 days afterward.",
+  "severity": "major",
+  "source": "Tinidazole tablets for oral use",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=6f3ce597-64c1-4204-a67a-8b6f6e7e8bca&type=display"
+ },
+ {
+  "abx": [
+   "tinidazole"
+  ],
+  "drug": "Disulfiram",
+  "examples": [],
+  "effect": "Psychotic reactions were reported with metronidazole plus disulfiram; the label warns of this potential with tinidazole.",
+  "action": "Do not give tinidazole to patients who took disulfiram within the preceding 2 weeks.",
+  "severity": "major",
+  "source": "Tinidazole tablets for oral use",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=6f3ce597-64c1-4204-a67a-8b6f6e7e8bca&type=display"
+ },
+ {
+  "abx": [
+   "tinidazole"
+  ],
+  "drug": "Warfarin and other oral coumarin anticoagulants",
+  "examples": [],
+  "effect": "May enhance anticoagulant effect and prolong prothrombin time.",
+  "action": "Adjust anticoagulant dosage as needed during coadministration and for up to 8 days after discontinuation.",
+  "severity": "moderate",
+  "source": "Tinidazole tablets for oral use",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=6f3ce597-64c1-4204-a67a-8b6f6e7e8bca&type=display"
+ },
+ {
+  "abx": [
+   "tinidazole"
+  ],
+  "drug": "Lithium",
+  "examples": [],
+  "effect": "May elevate serum lithium and cause lithium intoxication.",
+  "action": "Consider measuring serum lithium and creatinine after several days of simultaneous treatment.",
+  "severity": "moderate",
+  "source": "Tinidazole tablets for oral use",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=6f3ce597-64c1-4204-a67a-8b6f6e7e8bca&type=display"
+ },
+ {
+  "abx": [
+   "tinidazole"
+  ],
+  "drug": "Phenytoin and fosphenytoin",
+  "examples": [],
+  "effect": "May alter anticonvulsant and/or tinidazole exposure; metronidazole data show prolonged phenytoin half-life and reduced clearance.",
+  "action": "Adjust the anticonvulsant and/or tinidazole dose as needed.",
+  "severity": "moderate",
+  "source": "Tinidazole tablets for oral use",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=6f3ce597-64c1-4204-a67a-8b6f6e7e8bca&type=display"
+ },
+ {
+  "abx": [
+   "tinidazole"
+  ],
+  "drug": "Cyclosporine or tacrolimus",
+  "examples": [],
+  "effect": "May increase calcineurin-inhibitor levels and associated toxicities.",
+  "action": "Monitor for cyclosporine- or tacrolimus-associated toxicities.",
+  "severity": "moderate",
+  "source": "Tinidazole tablets for oral use",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=6f3ce597-64c1-4204-a67a-8b6f6e7e8bca&type=display"
+ },
+ {
+  "abx": [
+   "tinidazole"
+  ],
+  "drug": "Fluorouracil",
+  "examples": [],
+  "effect": "May decrease fluorouracil clearance and increase toxicity without added therapeutic benefit.",
+  "action": "Avoid if possible; if unavoidable, monitor for fluorouracil-associated toxicity.",
+  "severity": "moderate",
+  "source": "Tinidazole tablets for oral use",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=6f3ce597-64c1-4204-a67a-8b6f6e7e8bca&type=display"
+ },
+ {
+  "abx": [
+   "tinidazole"
+  ],
+  "drug": "CYP3A4 inducers (phenobarbital, rifampin, phenytoin, fosphenytoin)",
+  "examples": [],
+  "effect": "May accelerate tinidazole elimination and decrease its plasma concentration/effect.",
+  "action": "Monitor for decreased tinidazole effect.",
+  "severity": "moderate",
+  "source": "Tinidazole tablets for oral use",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=6f3ce597-64c1-4204-a67a-8b6f6e7e8bca&type=display"
+ },
+ {
+  "abx": [
+   "tinidazole"
+  ],
+  "drug": "CYP3A4 inhibitors (cimetidine, ketoconazole)",
+  "examples": [],
+  "effect": "May prolong tinidazole half-life, reduce clearance and increase plasma concentration.",
+  "action": "Monitor for increased tinidazole adverse reactions.",
+  "severity": "moderate",
+  "source": "Tinidazole tablets for oral use",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=6f3ce597-64c1-4204-a67a-8b6f6e7e8bca&type=display"
+ },
+ {
+  "abx": [
+   "tinidazole"
+  ],
+  "drug": "Cholestyramine",
+  "examples": [],
+  "effect": "May reduce oral bioavailability (metronidazole data showed a 21% reduction).",
+  "action": "Separate cholestyramine and tinidazole dosing.",
+  "severity": "moderate",
+  "source": "Tinidazole tablets for oral use",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=6f3ce597-64c1-4204-a67a-8b6f6e7e8bca&type=display"
+ },
+ {
+  "abx": [
+   "benzylpenicillin"
+  ],
+  "drug": "Bacteriostatic antibiotics (tetracycline, erythromycin, chloramphenicol)",
+  "examples": [
+   "tetracycline",
+   "erythromycin",
+   "chloramphenicol"
+  ],
+  "effect": "May antagonize the bactericidal effect of benzylpenicillin by interfering with active bacterial multiplication.",
+  "action": "Avoid concomitant use when possible; select therapy based on the clinical situation and monitor response if combination is unavoidable.",
+  "severity": "moderate",
+  "source": "Label: LENTOCILIN- penicillin g benzathin injection, powder, for suspension",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1a4e5124-618b-ce44-e063-6394a90a43e3"
+ },
+ {
+  "abx": [
+   "cefoperazone-sulbactam"
+  ],
+  "drug": "Alcohol (ethanol-containing beverages)",
+  "examples": [
+   "beer",
+   "wine"
+  ],
+  "effect": "Disulfiram-like reaction (flushing, sweating, headache, tachycardia) has been reported when alcohol was ingested within 72 hours after cefoperazone.",
+  "action": "Avoid alcoholic beverages during treatment and for at least 72 hours after cefoperazone administration; counsel patients about the reaction.",
+  "severity": "major",
+  "source": "CEFOBID (sterile cefoperazone) For Intravenous or Intramuscular Use",
+  "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/050551s048lbl.pdf"
+ },
+ {
+  "abx": [
+   "cefoperazone-sulbactam"
+  ],
+  "drug": "Anticoagulant therapy (and factors increasing vitamin K deficiency)",
+  "examples": [
+   "warfarin",
+   "poor nutritional status",
+   "malabsorption",
+   "alcoholism"
+  ],
+  "effect": "Cefoperazone can cause vitamin-K-deficiency coagulopathy/hypoprothrombinemia, with or without bleeding; risk is relevant in patients receiving anticoagulants.",
+  "action": "Monitor prothrombin time (or INR) in patients receiving anticoagulant therapy and give vitamin K as indicated.",
+  "severity": "major",
+  "source": "CEFOBID (sterile cefoperazone) For Intravenous or Intramuscular Use",
+  "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/050551s048lbl.pdf"
+ },
+ {
+  "abx": [
+   "amoxicillin-clavulanate"
+  ],
+  "drug": "Methotrexate",
+  "examples": [],
+  "effect": "Penicillins may reduce methotrexate excretion, potentially increasing methotrexate toxicity.",
+  "action": "Avoid or use only with specialist oversight; monitor for methotrexate toxicity and consider methotrexate-level/haematologic, renal and clinical monitoring as appropriate.",
+  "severity": "major",
+  "source": "Co-amoxiclav 500mg /125 mg film-coated Tablets - Summary of Product Characteristics",
+  "url": "https://www.medicines.org.uk/emc/product/4347/smpc"
+ },
+ {
+  "abx": [
+   "cefuroxime"
+  ],
+  "drug": "Combined oral contraceptives",
+  "examples": [],
+  "effect": "May reduce gut-flora-mediated oestrogen reabsorption and thereby reduce combined oral-contraceptive efficacy.",
+  "action": "Use additional contraceptive precautions during treatment.",
+  "severity": "moderate",
+  "source": "Cefuroxime 750mg powder for solution for injection or infusion - Summary of Product Characteristics",
+  "url": "https://www.medicines.org.uk/emc/product/149/smpc"
+ },
+ {
+  "abx": [
+   "cefuroxime"
+  ],
+  "drug": "Oral anticoagulants",
+  "examples": [
+   "warfarin"
+  ],
+  "effect": "May give rise to increased INR.",
+  "action": "Monitor INR and adjust anticoagulant treatment as clinically necessary.",
+  "severity": "major",
+  "source": "Cefuroxime 750mg powder for solution for injection or infusion - Summary of Product Characteristics",
+  "url": "https://www.medicines.org.uk/emc/product/149/smpc"
+ },
+ {
+  "abx": [
+   "ceftriaxone"
+  ],
+  "drug": "Calcium-containing IV solutions",
+  "examples": [
+   "Ringer’s solution",
+   "Hartmann’s solution",
+   "calcium-containing parenteral nutrition"
+  ],
+  "effect": "Ceftriaxone-calcium precipitation can occur, including in the same IV line; potentially serious precipitates have been reported, especially in neonates.",
+  "action": "Do not reconstitute or dilute ceftriaxone with calcium-containing solutions and do not administer simultaneously through the same IV line; in non-neonates, sequential administration requires thorough line flushing.",
+  "severity": "major",
+  "source": "Label: CEFTRIAXONE SODIUM injection, powder, for solution - DailyMed",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1aa0a4ee-1b39-4c3d-a7a3-33dded6fe28c"
+ },
+ {
+  "abx": [
+   "ornidazole"
+  ],
+  "drug": "Alcohol (ethanol-containing beverages)",
+  "examples": [
+   "ethanol",
+   "alcohol-containing beverages"
+  ],
+  "effect": "A disulfiram-like reaction may occur.",
+  "action": "Avoid alcohol during treatment and for at least 3 days after the last dose.",
+  "severity": "major",
+  "source": "SUMMARY OF PRODUCT CHARACTERISTICS — ORNICARE – Ornidazole, 500 mg, film coated tablet",
+  "url": "https://products.pharmacyboardkenya.org/uploads/ORNICARE.pdf"
+ },
+ {
+  "abx": [
+   "ornidazole"
+  ],
+  "drug": "Coumarin-type oral anticoagulants",
+  "examples": [
+   "warfarin",
+   "acenocoumarol"
+  ],
+  "effect": "Potentiates anticoagulant effect.",
+  "action": "Adjust anticoagulant dose as needed and monitor anticoagulation.",
+  "severity": "moderate",
+  "source": "SUMMARY OF PRODUCT CHARACTERISTICS — ORNICARE – Ornidazole, 500 mg, film coated tablet",
+  "url": "https://products.pharmacyboardkenya.org/uploads/ORNICARE.pdf"
+ },
+ {
+  "abx": [
+   "ornidazole"
+  ],
+  "drug": "Lithium, cimetidine, and antiepileptic medicines",
+  "examples": [
+   "lithium",
+   "cimetidine",
+   "phenytoin",
+   "phenobarbital"
+  ],
+  "effect": "The SmPC advises caution with these medicines; exposure/effect may be altered.",
+  "action": "Use caution and monitor clinical response and toxicity.",
+  "severity": "moderate",
+  "source": "SUMMARY OF PRODUCT CHARACTERISTICS — ORNICARE – Ornidazole, 500 mg, film coated tablet",
+  "url": "https://products.pharmacyboardkenya.org/uploads/ORNICARE.pdf"
+ },
+ {
+  "abx": [
+   "ornidazole"
+  ],
+  "drug": "Vecuronium bromide",
+  "examples": [],
+  "effect": "Prolongs the muscle-relaxant effect.",
+  "action": "Use with great caution and monitor neuromuscular and respiratory function.",
+  "severity": "major",
+  "source": "SUMMARY OF PRODUCT CHARACTERISTICS — ORNICARE – Ornidazole, 500 mg, film coated tablet",
+  "url": "https://products.pharmacyboardkenya.org/uploads/ORNICARE.pdf"
+ }
+]

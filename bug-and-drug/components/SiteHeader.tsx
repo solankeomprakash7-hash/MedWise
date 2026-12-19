@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { BookOpen, CircleHelp, Download, FlaskConical, Grid3x3, Home, IdCard, Search, Stethoscope, UserRound } from 'lucide-react';
+import { Scissors, BookOpen, CircleHelp, Download, FlaskConical, Grid3x3, Home, IdCard, Search, Stethoscope, UserRound } from 'lucide-react';
 import PillNav, { type PillNavItem } from './reactbits/PillNav';
 import { InstallButton } from './help/InstallButton';
 import { cx } from './ui';
@@ -14,6 +14,7 @@ export const NAV = [
   { href: '/practice', label: 'Practice', icon: FlaskConical },
   { href: '/reference', label: 'Reference', icon: Grid3x3 },
   { href: '/ward', label: 'Ward', icon: Stethoscope },
+  { href: '/surgery', label: 'Surgery', icon: Scissors },
   { href: '/about', label: 'About me', icon: IdCard },
 ] as const;
 
@@ -86,7 +87,7 @@ export function SiteHeader({ showPricing = false }: { showPricing?: boolean }) {
       <div className="relative mx-auto flex h-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-8">
         <Wordmark />
         {/* Laptops: every tab in plain sight as a pill. */}
-        <div data-tour="tabs" className="hidden overflow-x-clip lg:block">
+        <div data-tour="tabs" className="hidden overflow-x-clip xl:block">
           <PillNav {...NAV_STYLE} items={tabs} activeHref={active} collapse="never" onItemClick={onItem} />
         </div>
         <div className="flex items-center gap-0.5 whitespace-nowrap">
@@ -114,10 +115,10 @@ export function SiteHeader({ showPricing = false }: { showPricing?: boolean }) {
             <span className="sm:hidden lg:max-xl:inline">{cta.short}</span><span className="hidden sm:inline lg:max-xl:hidden">{cta.label}</span>
           </Link>
           {/* room for the menu button that sits on top of this row on phones and tablets */}
-          <span aria-hidden className="w-12 lg:hidden" />
+          <span aria-hidden className="w-12 xl:hidden" />
         </div>
         {/* Phones and tablets: one menu button that opens every tab, search, help and account. */}
-        <div data-tour="tabs-phone" className="pointer-events-none absolute inset-x-3 z-10 top-1/2 -translate-y-1/2 sm:inset-x-6 bd-phone-nav lg:hidden">
+        <div data-tour="tabs-phone" className="pointer-events-none absolute inset-x-3 z-10 top-1/2 -translate-y-1/2 sm:inset-x-6 bd-phone-nav xl:hidden">
           <PillNav {...NAV_STYLE} items={phoneTabs} activeHref={active} collapse="always" onItemClick={onItem} className="!justify-end" />
         </div>
       </div>

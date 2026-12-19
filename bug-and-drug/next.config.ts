@@ -15,7 +15,10 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // On its own address (before it opens on the main MedWise site), the bare address opens Bug & Drug.
   async redirects() {
-    return [{ source: '/', destination: '/bug-and-drug', basePath: false, permanent: false }];
+    return [
+      { source: '/', destination: '/bug-and-drug', basePath: false, permanent: false },
+      { source: '/reference/surgical-prophylaxis', destination: '/surgery', permanent: true },
+    ];
   },
   async headers() {
     return [

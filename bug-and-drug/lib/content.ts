@@ -45,6 +45,11 @@ export const loadPaediatric = () => z.object({
   conditions: z.array(z.object({ condition: z.string(), neonate: z.boolean(), regimen: z.string(), duration: z.string(), ...PaedSrc })),
 }).parse(read('data/paediatric.json'));
 
+export const loadInteractions = () => z.array(z.object({
+  abx: z.array(z.string()).min(1), drug: z.string(), examples: z.array(z.string()), effect: z.string(), action: z.string(),
+  severity: z.enum(['major', 'moderate']), source: z.string(), url: z.string().url(),
+})).parse(read('data/interactions.json'));
+
 export const loadSurgicalProphylaxis = () => z.object({
   source: z.string(), chapter: z.string(), principles: z.array(z.string()), ortho: z.string(),
   wounds: z.array(z.object({ class: z.string(), criteria: z.string(), risk: z.string() })),

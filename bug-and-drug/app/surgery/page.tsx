@@ -8,8 +8,8 @@ import { Gradient } from '@/components/Gradient';
 import { loadDrugs, loadSources, loadSurgicalProphylaxis } from '@/lib/content';
 
 export const metadata: Metadata = {
-  title: 'Surgical antibiotic prophylaxis (India, NCDC–ICMR 2025)',
-  description: 'Antibiotic prophylaxis before surgery by operation, from India’s national treatment guideline: drug, adult dose, timing, repeat dose and when to stop.',
+  title: 'Surgical antibiotic prophylaxis by specialty',
+  description: 'Antibiotics before and after surgery for general surgery, obstetrics, gynaecology, orthopaedics, ENT and ophthalmology: drug, dose, timing, re-dosing, when to stop and when none is needed.',
 };
 
 export default function SurgicalProphylaxisPage() {
@@ -33,10 +33,10 @@ export default function SurgicalProphylaxisPage() {
           <nav aria-label="Breadcrumb" className="label !text-[0.75rem] text-bench-muted">
             <Link href="/reference" className="hover:text-bench-ink">Reference</Link> / <span className="text-bench-ink">Surgical prophylaxis</span>
           </nav>
-          <p className="label mt-5 !text-[0.8125rem]"><Gradient on="bench">India · NCDC–ICMR 2025</Gradient></p>
-          <h1 className="mt-2 font-title text-[2.75rem] font-extrabold leading-[1] tracking-[-0.015em] sm:text-[4.5rem]">Antibiotics before surgery</h1>
+          <p className="label mt-5 !text-[0.8125rem]"><Gradient on="bench">For surgeons · stewardship</Gradient></p>
+          <h1 className="mt-2 font-title text-[2.75rem] font-extrabold leading-[1] tracking-[-0.015em] sm:text-[4.5rem]">Antibiotics before and after surgery</h1>
           <p className="mt-5 max-w-2xl font-serif text-[1.25rem] leading-[1.45] text-bench-ink/85">
-            Which antibiotic to give before each operation, the adult dose, when to give it and when to stop, as the national guideline lists them.
+            Pick your specialty: what to give, when to give it, when to re-dose and when to stop. <strong className="text-bench-ink">Most operations need one dose only.</strong>
           </p>
           <ul className="mt-6 grid max-w-3xl gap-2.5 sm:grid-cols-3">
             {[['Within 60 min', 'before incision (vancomycin, fluoroquinolones: 2 h)'], ['Repeat', 'if surgery lasts over 4 hours'], ['Stop', 'at wound closure for most operations']].map(([k, v]) => (
@@ -50,7 +50,7 @@ export default function SurgicalProphylaxisPage() {
       </section>
 
       <Container className="pb-16 pt-6">
-        <ReferenceTabs active="/reference/surgical-prophylaxis" />
+        <ReferenceTabs active="/surgery" />
         <nav aria-label="Jump to specialty" className="mt-5 flex flex-wrap gap-2">
           {[['specialty', 'By specialty'], ...sp.groups.map((g) => [g.id, g.name]), ['ortho', 'Orthopaedics']].map(([id, name]) => (
             <a key={id} href={`#${id}`} className="label min-h-9 rounded-full border border-rule-strong px-3 py-2 !text-[0.75rem] text-ink-soft hover:border-red hover:text-red">{name}</a>

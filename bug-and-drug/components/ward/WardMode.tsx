@@ -119,7 +119,7 @@ export function WardMode({ pathways, doses, sources }: { pathways: WardPathway[]
               <p className="mt-1 text-[0.9375rem] text-muted">Fill what you know.</p>
 
               <fieldset className="mt-5">
-                <legend className="font-semibold">Kidney problem (renal failure or CKD)?</legend>
+                <legend className="font-semibold">Does the patient have suspected renal failure?</legend>
                 <div className="mt-2 grid grid-cols-2 gap-2">
                   <Toggle on={kidney === false} onClick={() => setKidney(false)} full>No</Toggle>
                   <Toggle on={kidney === true} onClick={() => setKidney(true)} full>Yes</Toggle>

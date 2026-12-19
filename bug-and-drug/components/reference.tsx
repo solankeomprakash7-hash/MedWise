@@ -9,7 +9,7 @@ const TABS = [
   { href: '/reference/drugs', label: 'Drugs' },
   { href: '/reference/organisms', label: 'Organisms' },
   { href: '/reference/tb', label: 'TB drugs' },
-  { href: '/reference/surgical-prophylaxis', label: 'Surgery' },
+  { href: '/surgery', label: 'Surgery' },
   { href: '/reference/paediatrics', label: 'Paediatrics' },
   { href: '/reference/interactions', label: 'Interactions' },
 ];

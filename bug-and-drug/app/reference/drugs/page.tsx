@@ -29,7 +29,7 @@ export default function DrugsIndex() {
         </span>
         <ArrowRight className="size-5 text-agar" aria-hidden />
       </Link>
-      <Link href="/reference/surgical-prophylaxis" className="lift mt-3 flex flex-wrap items-center justify-between gap-3 rounded-[14px] bg-bench px-5 py-4 text-bench-ink hover:ring-2 hover:ring-agar">
+      <Link href="/surgery" className="lift mt-3 flex flex-wrap items-center justify-between gap-3 rounded-[14px] bg-bench px-5 py-4 text-bench-ink hover:ring-2 hover:ring-agar">
         <span>
           <span className="label !text-[0.75rem] text-agar">New · NCDC–ICMR 2025</span>
           <span className="mt-1 block font-display text-[1.375rem] font-extrabold leading-tight">Antibiotics before surgery</span>
