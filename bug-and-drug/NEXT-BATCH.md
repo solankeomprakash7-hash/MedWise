@@ -15,3 +15,5 @@
 4. Main MedWise home page (public/index.html): next to the "Learn ECG" button in the top bar (and the phone menu), add a matching "Learn antibiotics" button that opens /bug-and-drug. Front and centre, same style.
 
 5. Bug & Drug header: beside "Unlock", add a visible "Sign in" button (phones too), so free users sign in, stay signed in and install the app; once signed in it shows their account instead. Free features keep working signed in without paying.
+
+6. About me lanyard: the MedWise logo on the back of the card is hard to see (navy half of the mark on dark violet). Redo `public/brand/founder-card-back.webp` on a white background with the logo in its original colours, so it reads clearly.
