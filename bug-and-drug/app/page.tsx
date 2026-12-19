@@ -62,8 +62,9 @@ export default function Landing() {
   const searchItems: SearchItem[] = [
     ...drugs.map((d) => ({ kind: 'drug' as const, id: d.id, name: d.name, sub: classNames.get(d.class) ?? d.class, aka: d.aka, brands: d.brands })),
     ...loadTb().filter((t) => !t.drug).map((t) => ({ kind: 'tb' as const, id: t.id, name: t.name, sub: `TB · ${t.group}`, aka: t.abbr, brands: t.brands })),
-    { kind: 'page', id: 'surgery', href: '/surgery', name: 'Surgery: antibiotic by operation', sub: 'General, obs & gynae, ortho, ENT, eye', aka: 'surgical prophylaxis pre op preop LSCS caesarean cesarean hernia cholecystectomy appendicectomy hysterectomy TKR THR arthroplasty cataract surgeon' },
-    { kind: 'page', id: 'paeds', href: '/reference/paediatrics', name: 'Paediatric and neonatal doses', sub: 'By condition or drug, mg/kg', aka: 'paediatric pediatric child children neonate newborn peds mg kg dose' },
+    { kind: 'page', id: 'surgery', href: '/specialties?s=Surgery', name: 'Surgery: antibiotic by operation', sub: 'General, obs & gynae, ortho, ENT, eye', aka: 'surgical prophylaxis pre op preop LSCS caesarean cesarean hernia cholecystectomy appendicectomy hysterectomy TKR THR arthroplasty cataract surgeon' },
+    { kind: 'page', id: 'obs', href: '/specialties?s=Obs%20%26%20Gynae', name: 'Obs & Gynae antibiotics', sub: 'Labour GBS, pregnancy infections, breastfeeding', aka: 'obstetrics gynaecology pregnancy pregnant breastfeeding lactation GBS labour' },
+    { kind: 'page', id: 'paeds', href: '/specialties?s=Paediatrics', name: 'Paediatric and neonatal doses', sub: 'By condition or drug, mg/kg', aka: 'paediatric pediatric child children neonate newborn peds mg kg dose' },
     { kind: 'page', id: 'ix', href: '/reference/interactions', name: 'Drug interaction checker', sub: 'Antibiotic + other medicines', aka: 'interaction interactions clash warfarin statin QT' },
     ...orgs.map((o) => ({ kind: 'org' as const, id: o.id, name: o.name, sub: groupNames.get(o.group) ?? o.group, aka: o.short !== o.name ? o.short : undefined })),
   ];
@@ -126,7 +127,7 @@ export default function Landing() {
             <nav aria-label="By specialty" className="mt-4">
               <p className="label !text-[0.6875rem] text-bench-muted">Jump to</p>
               <div className="mt-1.5 flex flex-wrap gap-2">
-                {[['Surgery', '/surgery'], ['Obs & Gynae', '/surgery?g=Obs%20%26%20Gynae'], ['Paediatrics', '/reference/paediatrics'], ['Ward (medicine)', '/ward'], ['Interactions', '/reference/interactions']].map(([l, h]) => (
+                {[['Surgery', '/specialties?s=Surgery'], ['Obs & Gynae', '/specialties?s=Obs%20%26%20Gynae'], ['Paediatrics', '/specialties?s=Paediatrics'], ['Ward (medicine)', '/ward'], ['Interactions', '/reference/interactions']].map(([l, h]) => (
                   <Link key={l} href={h} className="inline-flex min-h-10 items-center rounded-full border border-bench-rule bg-bench-raised px-3.5 text-[0.9375rem] font-semibold text-bench-ink hover:border-agar hover:text-agar">{l}</Link>
                 ))}
               </div>
@@ -150,7 +151,7 @@ export default function Landing() {
               [BookOpen, 'Lessons', `${stats.lessons} short lessons in ${stats.modules} modules, each with a ward scene and a quiz.`, '/learn'],
               [FlaskConical, 'Practice', `${cases} patient cases, quizzes, flashcards, a Gram stain lab and a daily question.`, '/practice'],
               [Stethoscope, 'Ward mode', `${wardCount} infections, from the syndrome to the empiric regimen, for the bedside.`, '/ward'],
-              [Scissors, 'Surgeons: before and after surgery', 'By specialty (general surgery, obs & gynae, ortho, ENT, eye): what to give, when to stop, and when no antibiotic is needed.', '/surgery'],
+              [Scissors, 'Specialties', 'Surgery by operation, obs & gynae (labour, pregnancy, breastfeeding) and paediatric doses with a weight calculator.', '/specialties'],
             ].map(([Icon, t, d, href]) => {
               const I = Icon as typeof Grid3x3;
               return (

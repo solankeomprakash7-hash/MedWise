@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Activity, AlertTriangle, ArrowLeft, Baby, BedDouble, Bone, BookOpen, Brain, Check, ClipboardCopy, Droplet, Ear, Eye, Hand, Info, PawPrint, RotateCcw, ShieldAlert, Smile, Stethoscope, Syringe, Thermometer, Wind } from 'lucide-react';
+import { Activity, AlertTriangle, ArrowLeft, Baby, BedDouble, Bone, BookOpen, Brain, Check, ClipboardCopy, Droplet, Ear, Eye, Hand, Info, PawPrint, RotateCcw, Search, ShieldAlert, Smile, Stethoscope, Syringe, Thermometer, Wind } from 'lucide-react';
 import { FLAG_TEXT, crcl, orderText, recommend, type DoseLine, type Patient, type WardDose, type WardPathway } from '@/lib/ward';
 
 const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(' ');
@@ -34,6 +34,9 @@ export function WardMode({ pathways, doses, sources }: { pathways: WardPathway[]
   const [p, setP] = useState<Patient>(EMPTY);
   const [raw, setRaw] = useState({ age: '', weight: '', creatinine: '' });
   const [kidney, setKidney] = useState<boolean | undefined>(undefined);
+  const [find, setFind] = useState('');
+  const fnorm = (x: string) => x.toLowerCase().replace(/[^a-z0-9]+/g, ' ');
+  const shownPw = pathways.filter((x) => fnorm(find).trim().split(' ').every((w) => fnorm(`${x.title} ${x.levels.map((l) => `${l.label} ${l.hint}`).join(' ')}`).includes(w)));
   const [copied, setCopied] = useState(false);
 
   const pw = pathways.find((x) => x.id === pwId);
@@ -80,8 +83,13 @@ export function WardMode({ pathways, doses, sources }: { pathways: WardPathway[]
           {step === 0 && (
             <section>
               <h2 className="text-[1.5rem]">What are you treating?</h2>
+              <label className="mt-3 flex min-h-14 items-center gap-2 rounded-[14px] border-2 border-ink bg-cream-raised px-3 focus-within:border-marker">
+                <Search className="size-5 shrink-0 text-muted" aria-hidden />
+                <input value={find} onChange={(e) => setFind(e.target.value)} placeholder="Type an infection: cellulitis, UTI, meningitis…" aria-label="Search infections" className="min-w-0 flex-1 bg-transparent text-[1.125rem] outline-none" />
+              </label>
+              {!shownPw.length && <p className="mt-3 text-ink-soft">No pathway matches. Try a shorter word.</p>}
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                {pathways.map((x) => {
+                {shownPw.map((x) => {
                   const Icon = ICONS[x.icon];
                   return (
                     <button key={x.id} type="button" onClick={() => setPw(x.id)}

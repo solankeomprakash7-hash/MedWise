@@ -1,0 +1,236 @@
+{
+  "gbs": [
+    {
+      "topic": "Who needs it",
+      "text": "Previous baby with invasive GBS disease; GBS in the urine at any time this pregnancy; positive late-pregnancy vaginal–rectal swab; or unknown status with delivery before 37 weeks, membranes ruptured 18 hours or more, or intrapartum fever of 38.0 °C or more.",
+      "source": "CDC GBS guideline (2010)",
+      "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/rr5910a1.htm"
+    },
+    {
+      "topic": "First choice",
+      "text": "Penicillin G 5 million units IV, then 2.5–3 million units IV every 4 hours until delivery. Ampicillin 2 g IV, then 1 g IV every 4 hours, is an acceptable alternative.",
+      "source": "CDC GBS guideline (2010)",
+      "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/rr5910a1.htm"
+    },
+    {
+      "topic": "Penicillin allergy, low risk",
+      "text": "No history of anaphylaxis, angioedema, breathing difficulty or urticaria: cefazolin 2 g IV, then 1 g IV every 8 hours until delivery.",
+      "source": "CDC GBS guideline (2010)",
+      "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/rr5910a1.htm"
+    },
+    {
+      "topic": "Penicillin allergy, high risk",
+      "text": "Clindamycin only if the isolate is susceptible to clindamycin and erythromycin (or negative for inducible resistance); otherwise vancomycin 1 g IV every 12 hours.",
+      "source": "CDC GBS guideline (2010)",
+      "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/rr5910a1.htm"
+    },
+    {
+      "topic": "Timing",
+      "text": "Give in labour. At least 4 hours of penicillin, ampicillin or cefazolin before delivery counts as adequate; do not delay needed obstetric procedures just to complete 4 hours.",
+      "source": "ACOG Committee Opinion 797 (2020)",
+      "url": "https://www.acog.org/clinical/guidance/committee-opinion/2020/02/prevention-of-group-b-streptococcal-early-onset-disease-in-newborns/"
+    },
+    {
+      "topic": "Not needed",
+      "text": "Planned caesarean before labour with intact membranes, whatever the GBS status; and a negative swab in the current pregnancy.",
+      "source": "CDC GBS guideline (2010)",
+      "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/rr5910a1.htm"
+    }
+  ],
+  "drugs": [
+    {
+      "drug": "Amoxicillin, amoxicillin-clavulanate",
+      "id": "amoxicillin",
+      "pregnancy": "No signal of major birth defects. Do not use amoxicillin-clavulanate for PPROM: linked to newborn NEC.",
+      "lactation": "Compatible: low milk levels; watch the baby for rash, diarrhoea or thrush.",
+      "source": "FDA label (DailyMed) + LactMed",
+      "url": "https://www.ncbi.nlm.nih.gov/books/n/lactmed/LM13/"
+    },
+    {
+      "drug": "Cephalosporins (e.g. cefalexin)",
+      "id": "cefalexin",
+      "pregnancy": "No established increase in birth defects or miscarriage; use when indicated.",
+      "lactation": "Compatible: low milk levels; watch for diarrhoea or thrush.",
+      "source": "FDA label (DailyMed) + LactMed",
+      "url": "https://www.ncbi.nlm.nih.gov/books/n/lactmed/LM60/"
+    },
+    {
+      "drug": "Azithromycin",
+      "id": "azithromycin",
+      "pregnancy": "No drug-related risk of major birth defects or miscarriage found in available data.",
+      "lactation": "Compatible: low milk levels; watch for vomiting, diarrhoea or thrush.",
+      "source": "FDA label (DailyMed) + LactMed",
+      "url": "https://www.ncbi.nlm.nih.gov/books/n/lactmed/LM336/"
+    },
+    {
+      "drug": "Erythromycin",
+      "id": "erythromycin",
+      "pregnancy": "Use when clinically indicated.",
+      "lactation": "Compatible; a small, uncertain pyloric stenosis signal with very early infant exposure.",
+      "source": "FDA label (DailyMed) + LactMed",
+      "url": "https://www.ncbi.nlm.nih.gov/books/n/lactmed/LM351/"
+    },
+    {
+      "drug": "Clarithromycin",
+      "id": "clarithromycin",
+      "pregnancy": "Avoid unless no suitable alternative (animal-study findings).",
+      "lactation": "Compatible: low milk levels; watch for diarrhoea or thrush.",
+      "source": "FDA label (DailyMed) + LactMed",
+      "url": "https://www.ncbi.nlm.nih.gov/books/n/lactmed/LM342/"
+    },
+    {
+      "drug": "Clindamycin",
+      "id": "clindamycin",
+      "pregnancy": "Use when indicated; no clear fetal risk in human experience.",
+      "lactation": "Not a reason to stop breastfeeding, though an alternative may be preferred; watch for diarrhoea or bloody stool.",
+      "source": "FDA label (DailyMed) + LactMed",
+      "url": "https://www.ncbi.nlm.nih.gov/books/n/lactmed/LM343/"
+    },
+    {
+      "drug": "Metronidazole",
+      "id": "metronidazole",
+      "pregnancy": "No link with major birth defects or miscarriage in available data.",
+      "lactation": "Usual doses compatible; after a single 2 g dose some advise pausing breastfeeding for 12–24 h.",
+      "source": "FDA label (DailyMed) + LactMed",
+      "url": "https://www.ncbi.nlm.nih.gov/books/n/lactmed/LM440/"
+    },
+    {
+      "drug": "Nitrofurantoin",
+      "id": "nitrofurantoin",
+      "pregnancy": "Fine for UTI earlier in pregnancy; avoid at 38–42 weeks, in labour or when labour is near (newborn haemolysis).",
+      "lactation": "Use an alternative for babies under 8 days old or with G6PD deficiency.",
+      "source": "FDA label (DailyMed) + LactMed",
+      "url": "https://www.ncbi.nlm.nih.gov/books/n/lactmed/LM202/"
+    },
+    {
+      "drug": "Co-trimoxazole, trimethoprim",
+      "id": "co-trimoxazole",
+      "pregnancy": "Folate antagonist: avoid in the first trimester where possible (give folate if used) and near term (bilirubin displacement).",
+      "lactation": "Fine for a healthy term baby after the newborn period; avoid in preterm, jaundiced, ill or G6PD-deficient babies.",
+      "source": "FDA label (DailyMed) + LactMed",
+      "url": "https://www.ncbi.nlm.nih.gov/books/n/lactmed/LM417/"
+    },
+    {
+      "drug": "Fluoroquinolones (e.g. ciprofloxacin)",
+      "id": "ciprofloxacin",
+      "pregnancy": "Only when other suitable antibiotics cannot be used.",
+      "lactation": "Acceptable with monitoring; waiting 3–4 h after a dose lowers the baby’s exposure.",
+      "source": "FDA label (DailyMed) + LactMed",
+      "url": "https://www.ncbi.nlm.nih.gov/books/n/lactmed/LM69/"
+    },
+    {
+      "drug": "Tetracyclines, doxycycline",
+      "id": "doxycycline",
+      "pregnancy": "Avoid long or repeated courses, especially in the second half of pregnancy (permanent tooth staining).",
+      "lactation": "Short courses fine; avoid courses over 3 weeks or repeated courses.",
+      "source": "FDA label (DailyMed) + LactMed",
+      "url": "https://www.ncbi.nlm.nih.gov/books/n/lactmed/LM100/"
+    },
+    {
+      "drug": "Aminoglycosides (e.g. gentamicin)",
+      "id": "gentamicin",
+      "pregnancy": "Only if benefit outweighs risk: fetal eighth-nerve (hearing) damage reported.",
+      "lactation": "Compatible: barely reaches the baby; watch for diarrhoea or thrush.",
+      "source": "FDA label (DailyMed) + LactMed",
+      "url": "https://www.ncbi.nlm.nih.gov/books/n/lactmed/LM125/"
+    },
+    {
+      "drug": "Vancomycin",
+      "id": "vancomycin",
+      "pregnancy": "Use when needed; IV data show no harm to mother or baby.",
+      "lactation": "Compatible: low milk levels, not absorbed by the baby’s gut.",
+      "source": "FDA label (DailyMed) + LactMed",
+      "url": "https://www.ncbi.nlm.nih.gov/books/n/lactmed/LM394/"
+    },
+    {
+      "drug": "Linezolid",
+      "id": "linezolid",
+      "pregnancy": "Limited data, no birth-defect signal; use when needed.",
+      "lactation": "Not a reason to stop breastfeeding; watch for diarrhoea or vomiting.",
+      "source": "FDA label (DailyMed) + LactMed",
+      "url": "https://www.ncbi.nlm.nih.gov/books/n/lactmed/LM797/"
+    },
+    {
+      "drug": "Carbapenems (meropenem, imipenem)",
+      "id": "meropenem",
+      "pregnancy": "Human data limited; use for a clear indication.",
+      "lactation": "Expected to be compatible: low milk levels; watch for diarrhoea or thrush.",
+      "source": "FDA label (DailyMed) + LactMed",
+      "url": "https://www.ncbi.nlm.nih.gov/books/n/lactmed/LM170/"
+    },
+    {
+      "drug": "Fosfomycin",
+      "id": "fosfomycin-oral",
+      "pregnancy": "Single-dose use for cystitis; limited pregnancy data.",
+      "lactation": "Compatible: low milk levels, poorly absorbed by the baby.",
+      "source": "FDA label (DailyMed) + LactMed",
+      "url": "https://www.ncbi.nlm.nih.gov/books/n/lactmed/LM478/"
+    },
+    {
+      "drug": "Chloramphenicol",
+      "id": "chloramphenicol",
+      "pregnancy": "Avoid near delivery (grey baby syndrome) unless nothing safer is available.",
+      "lactation": "Prefer an alternative, especially for newborn or preterm babies.",
+      "source": "FDA label (DailyMed) + LactMed",
+      "url": "https://www.ncbi.nlm.nih.gov/books/n/lactmed/LM606/"
+    },
+    {
+      "drug": "Rifampicin",
+      "id": "rifampicin",
+      "pregnancy": "Use when benefit outweighs risk; in the last weeks it can cause bleeding in mother and newborn (vitamin K may be needed).",
+      "lactation": "Compatible; milk may turn orange-red.",
+      "source": "FDA label (DailyMed) + LactMed",
+      "url": "https://www.ncbi.nlm.nih.gov/books/n/lactmed/LM473/"
+    }
+  ],
+  "infections": [
+    {
+      "condition": "Asymptomatic bacteriuria in pregnancy",
+      "regimen": "Based on culture: nitrofurantoin 100 mg modified-release twice daily, amoxicillin 500 mg three times daily (only if susceptible), or cefalexin 500 mg twice daily",
+      "duration": "7 days",
+      "note": "Treat in pregnancy: it raises the risk of pyelonephritis and preterm birth. Avoid nitrofurantoin near term.",
+      "source": "NICE NG109: lower UTI",
+      "url": "https://www.nice.org.uk/guidance/ng109/chapter/recommendations"
+    },
+    {
+      "condition": "Cystitis (lower UTI) in pregnancy",
+      "regimen": "Nitrofurantoin 100 mg modified-release twice daily; if unsuitable, amoxicillin 500 mg three times daily (if susceptible) or cefalexin 500 mg twice daily",
+      "duration": "7 days",
+      "note": "Avoid nitrofurantoin in the third trimester unless benefit outweighs risk, and around term, labour and delivery.",
+      "source": "NICE NG109: lower UTI",
+      "url": "https://www.nice.org.uk/guidance/ng109/chapter/recommendations"
+    },
+    {
+      "condition": "Pyelonephritis in pregnancy",
+      "regimen": "Refer or admit. Oral cefalexin 500 mg two or three times daily (up to 1–1.5 g three or four times daily if severe), or IV cefuroxime if vomiting or very unwell; review IV at 48 h",
+      "duration": "7–10 days",
+      "note": "Choose by culture and susceptibility.",
+      "source": "NICE NG111: pyelonephritis",
+      "url": "https://www.nice.org.uk/guidance/ng111/chapter/recommendations"
+    },
+    {
+      "condition": "Chorioamnionitis (intra-amniotic infection)",
+      "regimen": "IV ampicillin + gentamicin once daily",
+      "duration": "Until 24–48 h after fever and uterine tenderness settle",
+      "note": "This is treatment, not GBS prophylaxis.",
+      "source": "WHO peripartum infection recommendations (2015)",
+      "url": "https://www.who.int/publications/i/item/9789241549363"
+    },
+    {
+      "condition": "Preterm prelabour rupture of membranes (PPROM)",
+      "regimen": "IV ampicillin 2 g every 6 h + erythromycin 250 mg every 6 h for 48 h, then oral amoxicillin 250 mg every 8 h + erythromycin base 333 mg every 8 h for 5 days",
+      "duration": "7 days in total",
+      "note": "Avoid amoxicillin-clavulanate: linked to necrotising enterocolitis in the newborn (ORACLE). Latency antibiotics do not replace GBS prophylaxis in labour.",
+      "source": "ACOG Practice Bulletin 217 (2020)",
+      "url": "https://www.acog.org/clinical/guidance/practice-bulletin/2020/03/prelabor-rupture-of-membranes/"
+    },
+    {
+      "condition": "Postpartum endometritis",
+      "regimen": "IV clindamycin 600 mg every 6–8 h + gentamicin",
+      "duration": "Until 24–48 h after full clinical recovery",
+      "note": "If clindamycin is unavailable, a penicillin plus gentamicin is the alternative.",
+      "source": "WHO peripartum infection recommendations (2015)",
+      "url": "https://www.who.int/publications/i/item/9789241549363"
+    }
+  ]
+}

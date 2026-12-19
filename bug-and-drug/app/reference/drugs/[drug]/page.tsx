@@ -202,7 +202,7 @@ export default async function DrugPage({ params }: Props) {
                 ))}
                 <p className="text-[0.8125rem] text-muted">Source: <a href={paed.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{paed.source}</a></p>
               </dl>
-            ) : <p className="text-muted">Not yet added from a cited source. See <Link href="/reference/paediatrics" className="underline underline-offset-2">Paediatrics</Link>.</p>}
+            ) : <p className="text-muted">Not yet added from a cited source. See <Link href="/specialties?s=Paediatrics" className="underline underline-offset-2">Specialties: Paediatrics</Link>.</p>}
           </DSec>
 
           <DSec n={num('adjust')} title="Dose adjustment" sub="Kidney and liver." id="adjust" span={sp['adjust']}>

@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { Baby, Pill, Scissors, BookOpen, CircleHelp, Download, FlaskConical, Grid3x3, Home, IdCard, Search, Stethoscope, UserRound } from 'lucide-react';
+import { Pill, Scissors, BookOpen, CircleHelp, Download, FlaskConical, Grid3x3, Home, IdCard, Search, Stethoscope, UserRound } from 'lucide-react';
 import PillNav, { type PillNavItem } from './reactbits/PillNav';
 import { InstallButton } from './help/InstallButton';
 import { cx } from './ui';
@@ -14,7 +14,7 @@ export const NAV = [
   { href: '/practice', label: 'Practice', icon: FlaskConical },
   { href: '/reference', label: 'Reference', icon: Grid3x3 },
   { href: '/ward', label: 'Ward', icon: Stethoscope },
-  { href: '/surgery', label: 'Surgery', icon: Scissors },
+  { href: '/specialties', label: 'Specialties', icon: Scissors },
   { href: '/about', label: 'About me', icon: IdCard },
 ] as const;
 
@@ -80,7 +80,6 @@ export function SiteHeader({ showPricing = false }: { showPricing?: boolean }) {
     { label: 'Search a drug or bug', href: '/#find', icon: <Search className="size-4" strokeWidth={1.8} aria-hidden /> },
     { label: 'How to use', href: '/guide', icon: <CircleHelp className="size-4" strokeWidth={1.8} aria-hidden /> },
     { label: 'Install the app', href: '/guide#install', icon: <Download className="size-4" strokeWidth={1.8} aria-hidden /> },
-    { label: 'Paediatric doses', href: '/reference/paediatrics', icon: <Baby className="size-4" strokeWidth={1.8} aria-hidden /> },
     { label: 'Interaction checker', href: '/reference/interactions', icon: <Pill className="size-4" strokeWidth={1.8} aria-hidden /> },
     { label: 'Your account', href: '/account', icon: <UserRound className="size-4" strokeWidth={1.8} aria-hidden /> },
   ];

@@ -29,11 +29,11 @@ export default function DrugsIndex() {
         </span>
         <ArrowRight className="size-5 text-agar" aria-hidden />
       </Link>
-      <Link href="/surgery" className="lift mt-3 flex flex-wrap items-center justify-between gap-3 rounded-[14px] bg-bench px-5 py-4 text-bench-ink hover:ring-2 hover:ring-agar">
+      <Link href="/specialties" className="lift mt-3 flex flex-wrap items-center justify-between gap-3 rounded-[14px] bg-bench px-5 py-4 text-bench-ink hover:ring-2 hover:ring-agar">
         <span>
-          <span className="label !text-[0.75rem] text-agar">New · NCDC–ICMR 2025</span>
-          <span className="mt-1 block font-display text-[1.375rem] font-extrabold leading-tight">Antibiotics before surgery</span>
-          <span className="mt-0.5 block font-serif text-[1rem] text-bench-muted">Prophylaxis by operation: general surgery, OBGY, cardiothoracic, neuro, urology and transplant.</span>
+          <span className="label !text-[0.75rem] text-agar">Specialties</span>
+          <span className="mt-1 block font-display text-[1.375rem] font-extrabold leading-tight">Surgery, Obs &amp; Gynae, Paediatrics</span>
+          <span className="mt-0.5 block font-serif text-[1rem] text-bench-muted">Search by operation, pregnancy condition or child’s condition.</span>
         </span>
         <ArrowRight className="size-5 text-agar" aria-hidden />
       </Link>

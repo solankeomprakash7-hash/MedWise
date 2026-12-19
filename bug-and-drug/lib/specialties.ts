@@ -1,0 +1,49 @@
+/* Builds every card on the Specialties page from the cited data files. Server only. */
+import { loadDrugs, loadObstetrics, loadPaediatric, loadSources, loadSurgicalProphylaxis } from './content';
+import type { SpecItem } from '@/components/finder/SpecialtyFinder';
+
+// Search words only: the abbreviations people type on the ward.
+const ALIAS: [RegExp, string][] = [
+  [/caesarean/i, 'LSCS C-section cesarean CS'], [/cholecyst/i, 'lap chole gallbladder'], [/hernia/i, 'hernioplasty mesh'],
+  [/joint replacement/i, 'TKR THR arthroplasty knee hip'], [/hip fracture/i, 'DHS PFN ORIF fixation fracture'], [/spine/i, 'spinal laminectomy'],
+  [/hysterectomy/i, 'TAH VH TLH'], [/uterine evacuation/i, 'D&C MTP abortion miscarriage'], [/appendic|appendectomy/i, 'appendix appendectomy'],
+  [/colorectal|colon/i, 'bowel colectomy'], [/cataract/i, 'phaco SICS IOL'], [/vitreous/i, 'retina vitrectomy'], [/dacryo/i, 'DCR'],
+  [/sinus/i, 'FESS'], [/ear/i, 'tympanoplasty mastoid'], [/head and neck/i, 'thyroid parotid'], [/urinary|urolog/i, 'TURP cystoscopy'],
+  [/possible serious bacterial/i, 'PSBI neonatal sepsis'], [/sepsis in children/i, 'septicaemia'], [/pneumonia/i, 'CAP chest infection'],
+  [/otitis/i, 'AOM ear'], [/pharyngitis/i, 'sore throat tonsillitis'], [/uti|cystitis/i, 'urine urinary'], [/enteric/i, 'typhoid'],
+  [/diarrhoea/i, 'dysentery shigella'], [/pertussis/i, 'whooping cough'], [/streptococcus|gbs/i, 'GBS group B strep labour intrapartum'],
+];
+const alias = (t: string) => ALIAS.filter(([r]) => r.test(t)).map(([, a]) => a).join(' ');
+const SURG: Record<string, [string, string]> = {
+  general: ['Surgery', 'General & GI'], obgy: ['Obs & Gynae', 'Operations'], cardio: ['Surgery', 'Cardiothoracic'], neuro: ['Surgery', 'Neuro'],
+  uro: ['Surgery', 'Urology'], transplant: ['Surgery', 'Transplant'], 'sp-general': ['Surgery', 'General & GI'], 'sp-obs': ['Obs & Gynae', 'Operations'],
+  'sp-gyn': ['Obs & Gynae', 'Operations'], 'sp-ortho': ['Surgery', 'Orthopaedics'], 'sp-ent': ['Surgery', 'ENT'], 'sp-eye': ['Surgery', 'Eye'],
+};
+
+export function specialtyItems(): SpecItem[] {
+  const sp = loadSurgicalProphylaxis();
+  const ncdcUrl = loadSources().find((s) => s.id === sp.source)?.url ?? 'https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf';
+  const drugs = loadDrugs();
+  const names = new Map(drugs.map((d) => [d.id, d.name]));
+  const links = (text: string) => drugs.filter((d) => new RegExp(`\\b${d.name.replace(/[^a-z]/gi, '.')}\\b`, 'i').test(text)).map((d) => [d.id, d.name] as [string, string]);
+  const paed = loadPaediatric();
+  const obs = loadObstetrics();
+  return [
+    ...sp.groups.flatMap((g) => g.rows.map((r, i): SpecItem => ({
+      kind: 'op', key: `${g.id}-${i}`, section: SURG[g.id][0], group: SURG[g.id][1], title: r.op, text: `${r.drug} ${r.bugs ?? ''} ${alias(r.op)} ${g.name}`,
+      give: true, india: true, regimen: [r.drug, r.dose].filter(Boolean).join(' · '), covers: r.bugs, note: r.note,
+      timing: 'Within 60 min before incision (guideline rule)', redose: 'If surgery lasts over 4 hours', stop: 'At wound closure for most operations',
+      source: 'NCDC–ICMR 2025, ch. 10.7', url: ncdcUrl, drugLinks: links(r.drug),
+    }))),
+    ...sp.specialties.flatMap((g) => g.rows.map((r, i): SpecItem => ({
+      kind: 'op', key: `${g.id}-${i}`, section: SURG[g.id][0], group: SURG[g.id][1], title: r.op, text: `${r.regimen} ${alias(r.op)}`,
+      give: r.give, india: false, regimen: r.regimen, allergy: r.allergy, timing: r.timing, redose: r.redose, stop: r.duration,
+      source: r.source, url: r.url, drugLinks: links(r.regimen),
+    }))),
+    ...obs.gbs.map((x, i): SpecItem => ({ kind: 'obs-note', key: `gbs${i}`, section: 'Obs & Gynae', group: 'Labour: GBS', title: `GBS: ${x.topic}`, text: `${x.text} ${alias('gbs')}`, body: x.text, source: x.source, url: x.url })),
+    ...obs.infections.map((x, i): SpecItem => ({ kind: 'obs-inf', key: `oi${i}`, section: 'Obs & Gynae', group: 'Infections in pregnancy', title: x.condition, text: `${x.regimen} ${x.note ?? ''} pregnancy pregnant ${alias(x.condition)}`, regimen: x.regimen, duration: x.duration, note: x.note, source: x.source, url: x.url })),
+    ...obs.drugs.map((x, i): SpecItem => ({ kind: 'obs-drug', key: `od${i}`, section: 'Obs & Gynae', group: 'Pregnancy & breastfeeding', title: x.drug, text: `${x.pregnancy} ${x.lactation} pregnancy lactation breastfeeding`, pregnancy: x.pregnancy, lactation: x.lactation, drugId: x.id && names.has(x.id) ? x.id : undefined, source: x.source, url: x.url })),
+    ...paed.conditions.map((c, i): SpecItem => ({ kind: 'paed-cond', key: `pc${i}`, section: 'Paediatrics', group: c.neonate ? 'Neonates' : 'Children', title: c.condition, text: `${c.regimen} ${alias(c.condition)} child paediatric`, regimen: c.regimen, duration: c.duration, source: c.source, url: c.url })),
+    ...paed.drugs.map((d, i): SpecItem => ({ kind: 'paed-drug', key: `pd${i}`, section: 'Paediatrics', group: 'Dose by drug', title: names.get(d.drug) ?? d.drug, text: `${d.drug} child paediatric dose mg kg`, child: d.child, neonate: d.neonate, max: d.max, drugId: names.has(d.drug) ? d.drug : undefined, calc: d.calc, source: d.source, url: d.url })),
+  ];
+}

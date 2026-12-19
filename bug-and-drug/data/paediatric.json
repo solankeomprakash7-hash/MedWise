@@ -6,7 +6,14 @@
       "neonate": "",
       "max": "",
       "source": "WHO AWaRe antibiotic book (2022)",
-      "url": "https://www.who.int/publications/i/item/9789240062382"
+      "url": "https://www.who.int/publications/i/item/9789240062382",
+      "calc": {
+        "mgkg": [
+          40,
+          45
+        ],
+        "every": "every 12 h"
+      }
     },
     {
       "drug": "amoxicillin-clavulanate",
@@ -14,7 +21,14 @@
       "neonate": "",
       "max": "",
       "source": "WHO AWaRe antibiotic book (2022)",
-      "url": "https://www.who.int/publications/i/item/9789240062382"
+      "url": "https://www.who.int/publications/i/item/9789240062382",
+      "calc": {
+        "mgkg": [
+          40,
+          45
+        ],
+        "every": "every 12 h (amoxicillin part)"
+      }
     },
     {
       "drug": "ampicillin",
@@ -22,7 +36,14 @@
       "neonate": "≤34 wk GA: 50 mg/kg every 12 h in week 1, 75 mg/kg every 12 h from day 8–28; >34 wk GA: 50 mg/kg every 8 h",
       "max": "",
       "source": "ICMR 2025 (neonates); WHO AWaRe book (children)",
-      "url": "https://amrtg.icmr.org.in/section-info/19/1"
+      "url": "https://amrtg.icmr.org.in/section-info/19/1",
+      "calc": {
+        "mgkg": [
+          50,
+          50
+        ],
+        "every": "every 8 h"
+      }
     },
     {
       "drug": "gentamicin",
@@ -30,7 +51,14 @@
       "neonate": "<37 wk PMA: 5 mg/kg every 48 h; 37–<40 wk: every 36 h; ≥40 wk: every 24 h",
       "max": "",
       "source": "ICMR 2025 (neonates); WHO AWaRe book (children)",
-      "url": "https://amrtg.icmr.org.in/section-info/19/1"
+      "url": "https://amrtg.icmr.org.in/section-info/19/1",
+      "calc": {
+        "mgkg": [
+          7.5,
+          7.5
+        ],
+        "every": "once daily"
+      }
     },
     {
       "drug": "amikacin",
@@ -38,7 +66,14 @@
       "neonate": "IV 15 mg/kg once daily",
       "max": "",
       "source": "WHO AWaRe antibiotic book (2022)",
-      "url": "https://www.who.int/publications/i/item/9789240062382"
+      "url": "https://www.who.int/publications/i/item/9789240062382",
+      "calc": {
+        "mgkg": [
+          15,
+          15
+        ],
+        "every": "once daily"
+      }
     },
     {
       "drug": "ceftriaxone",
@@ -46,7 +81,15 @@
       "neonate": "50–80 mg/kg once daily (up to 100 mg/kg in meningitis)",
       "max": "4 g/day",
       "source": "MSF essential drugs: ceftriaxone",
-      "url": "https://medicalguidelines.msf.org/en/viewport/EssDr/english/ceftriaxone-injectable-16682532.html"
+      "url": "https://medicalguidelines.msf.org/en/viewport/EssDr/english/ceftriaxone-injectable-16682532.html",
+      "calc": {
+        "mgkg": [
+          50,
+          100
+        ],
+        "every": "once daily",
+        "maxDose": 4000
+      }
     },
     {
       "drug": "cefotaxime",
@@ -54,7 +97,15 @@
       "neonate": "0–7 days: 50 mg/kg every 12 h; 8 days to 1 month: every 8 h",
       "max": "2 g/dose",
       "source": "MSF essential drugs: cefotaxime",
-      "url": "https://medicalguidelines.msf.org/en/viewport/EssDr/english/cefotaxime-injectable-16682521.html"
+      "url": "https://medicalguidelines.msf.org/en/viewport/EssDr/english/cefotaxime-injectable-16682521.html",
+      "calc": {
+        "mgkg": [
+          50,
+          50
+        ],
+        "every": "every 8 h",
+        "maxDose": 2000
+      }
     },
     {
       "drug": "cefepime",
@@ -62,7 +113,14 @@
       "neonate": "<36 wk GA, <30 days: 30–50 mg/kg every 12 h; ≥36 wk GA: 50 mg/kg every 12 h",
       "max": "Adult dose",
       "source": "US FDA label (children); UCSF (neonates)",
-      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/050817s012lbl.pdf"
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/050817s012lbl.pdf",
+      "calc": {
+        "mgkg": [
+          50,
+          50
+        ],
+        "every": "every 12 h"
+      }
     },
     {
       "drug": "ceftazidime",
@@ -78,7 +136,14 @@
       "neonate": "IV 100 mg/kg every 8 h",
       "max": "",
       "source": "WHO AWaRe antibiotic book (2022)",
-      "url": "https://www.who.int/publications/i/item/9789240062382"
+      "url": "https://www.who.int/publications/i/item/9789240062382",
+      "calc": {
+        "mgkg": [
+          100,
+          100
+        ],
+        "every": "every 8 h (piperacillin part)"
+      }
     },
     {
       "drug": "meropenem",
@@ -86,7 +151,14 @@
       "neonate": "IV 40 mg/kg every 8 h",
       "max": "",
       "source": "WHO AWaRe antibiotic book (2022)",
-      "url": "https://www.who.int/publications/i/item/9789240062382"
+      "url": "https://www.who.int/publications/i/item/9789240062382",
+      "calc": {
+        "mgkg": [
+          20,
+          20
+        ],
+        "every": "every 8 h"
+      }
     },
     {
       "drug": "vancomycin",
@@ -94,7 +166,14 @@
       "neonate": "IV 15 mg/kg every 12 h",
       "max": "",
       "source": "WHO AWaRe antibiotic book (2022)",
-      "url": "https://www.who.int/publications/i/item/9789240062382"
+      "url": "https://www.who.int/publications/i/item/9789240062382",
+      "calc": {
+        "mgkg": [
+          15,
+          15
+        ],
+        "every": "every 8 h"
+      }
     },
     {
       "drug": "linezolid",
@@ -102,7 +181,14 @@
       "neonate": "Week 1: 10 mg/kg every 12 h; after: every 8 h",
       "max": "",
       "source": "WHO AWaRe antibiotic book (2022)",
-      "url": "https://www.who.int/publications/i/item/9789240062382"
+      "url": "https://www.who.int/publications/i/item/9789240062382",
+      "calc": {
+        "mgkg": [
+          10,
+          10
+        ],
+        "every": "every 8 h"
+      }
     },
     {
       "drug": "clindamycin",
@@ -110,7 +196,14 @@
       "neonate": "5 mg/kg every 8 h",
       "max": "",
       "source": "WHO AWaRe antibiotic book (2022)",
-      "url": "https://www.who.int/publications/i/item/9789240062382"
+      "url": "https://www.who.int/publications/i/item/9789240062382",
+      "calc": {
+        "mgkg": [
+          10,
+          10
+        ],
+        "every": "every 8 h"
+      }
     },
     {
       "drug": "metronidazole",
@@ -118,7 +211,14 @@
       "neonate": "7.5 mg/kg every 12 h",
       "max": "",
       "source": "WHO AWaRe antibiotic book (2022)",
-      "url": "https://www.who.int/publications/i/item/9789240062382"
+      "url": "https://www.who.int/publications/i/item/9789240062382",
+      "calc": {
+        "mgkg": [
+          10,
+          15
+        ],
+        "every": "every 8 h"
+      }
     },
     {
       "drug": "colistin",
@@ -134,7 +234,14 @@
       "neonate": "",
       "max": "",
       "source": "WHO AWaRe antibiotic book (2022)",
-      "url": "https://www.who.int/publications/i/item/9789240062382"
+      "url": "https://www.who.int/publications/i/item/9789240062382",
+      "calc": {
+        "mgkg": [
+          15,
+          15
+        ],
+        "every": "every 12 h"
+      }
     },
     {
       "drug": "azithromycin",
@@ -150,7 +257,14 @@
       "neonate": "",
       "max": "",
       "source": "WHO AWaRe antibiotic book (2022)",
-      "url": "https://www.who.int/publications/i/item/9789240062382"
+      "url": "https://www.who.int/publications/i/item/9789240062382",
+      "calc": {
+        "mgkg": [
+          10,
+          10
+        ],
+        "every": "once daily"
+      }
     },
     {
       "drug": "clarithromycin",
@@ -158,7 +272,15 @@
       "neonate": "",
       "max": "1 g/day",
       "source": "WHO AWaRe antibiotic book (2022)",
-      "url": "https://www.who.int/publications/i/item/9789240062382"
+      "url": "https://www.who.int/publications/i/item/9789240062382",
+      "calc": {
+        "mgkg": [
+          7.5,
+          7.5
+        ],
+        "every": "every 12 h",
+        "maxDose": 500
+      }
     },
     {
       "drug": "co-trimoxazole",

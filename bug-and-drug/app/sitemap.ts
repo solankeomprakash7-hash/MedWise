@@ -6,7 +6,7 @@ const site = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3100';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
-    '', '/learn', '/learn/paths', '/practice', '/reference', '/reference/drugs', '/reference/organisms', '/surgery', ...(loadSettings().showPricing ? ['/pricing'] : []), '/links', '/waitlist',
+    '', '/learn', '/learn/paths', '/practice', '/reference', '/reference/drugs', '/reference/organisms', '/specialties', ...(loadSettings().showPricing ? ['/pricing'] : []), '/links', '/waitlist',
     '/ward', '/practice/case-simulator', '/practice/quiz-bank', '/practice/flashcards', '/practice/daily-challenge',
     '/practice/gram-stain-lab', '/practice/mechanism-theatre', '/practice/build-a-regimen',
     '/guide', '/about', '/contact', '/terms', '/privacy', '/refunds', '/shipping',

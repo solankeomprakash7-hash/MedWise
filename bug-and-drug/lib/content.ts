@@ -41,7 +41,8 @@ export const loadIndiaDoses = () => z.array(z.object({ drug: z.string(), dose: z
 const ProphRow = z.object({ op: z.string(), bugs: z.string().optional(), drug: z.string(), dose: z.string().optional(), note: z.string().optional() });
 const PaedSrc = { source: z.string(), url: z.string().url() };
 export const loadPaediatric = () => z.object({
-  drugs: z.array(z.object({ drug: z.string(), child: z.string(), neonate: z.string(), max: z.string(), ...PaedSrc })),
+  drugs: z.array(z.object({ drug: z.string(), child: z.string(), neonate: z.string(), max: z.string(), ...PaedSrc,
+    calc: z.object({ mgkg: z.tuple([z.number(), z.number()]), every: z.string(), maxDose: z.number().optional() }).optional() })),
   conditions: z.array(z.object({ condition: z.string(), neonate: z.boolean(), regimen: z.string(), duration: z.string(), ...PaedSrc })),
 }).parse(read('data/paediatric.json'));
 
@@ -49,6 +50,12 @@ export const loadInteractions = () => z.array(z.object({
   abx: z.array(z.string()).min(1), drug: z.string(), examples: z.array(z.string()), effect: z.string(), action: z.string(),
   severity: z.enum(['major', 'moderate']), source: z.string(), url: z.string().url(),
 })).parse(read('data/interactions.json'));
+
+export const loadObstetrics = () => z.object({
+  gbs: z.array(z.object({ topic: z.string(), text: z.string(), ...PaedSrc })),
+  drugs: z.array(z.object({ drug: z.string(), id: z.string().optional(), pregnancy: z.string(), lactation: z.string(), ...PaedSrc })),
+  infections: z.array(z.object({ condition: z.string(), regimen: z.string(), duration: z.string().optional(), note: z.string().optional(), ...PaedSrc })),
+}).parse(read('data/obstetrics.json'));
 
 export const loadSurgicalProphylaxis = () => z.object({
   source: z.string(), chapter: z.string(), principles: z.array(z.string()), ortho: z.string(),
