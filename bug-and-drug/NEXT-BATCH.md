@@ -11,3 +11,7 @@
    - Ophthalmology: ESCRS guidance on intracameral antibiotics for cataract surgery; AAO preferred practice patterns.
 
 3. Research, then build a separate Paediatrics section: antibiotic choice and weight-based doses (mg/kg, maximums, frequency) by condition for children, with neonates separately (dose by gestational/postnatal age). Every dose cited from paediatric guidelines, nothing from memory. Sources to read: NCDC–ICMR 2025 paediatric rows (already uploaded guideline), IAP (Indian Academy of Pediatrics) guidelines, WHO Pocket Book of Hospital Care for Children and the WHO AWaRe antibiotic book (paediatric doses), NNF (National Neonatology Forum India) guidance for neonates, BNF for Children / Harriet Lane as reference checks.
+
+4. Main MedWise home page (public/index.html): next to the "Learn ECG" button in the top bar (and the phone menu), add a matching "Learn antibiotics" button that opens /bug-and-drug. Front and centre, same style.
+
+5. Bug & Drug header: beside "Unlock", add a visible "Sign in" button (phones too), so free users sign in, stay signed in and install the app; once signed in it shows their account instead. Free features keep working signed in without paying.
