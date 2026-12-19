@@ -1,0 +1,100 @@
+/* ICMR AMRTG 2025 extract (https://amrtg.icmr.org.in).
+   Reads the saved pages in data/amrtg-2025/raw/<chapter>-<entry>.html and writes data/amrtg-2025/entries.json.
+   With --fetch it first downloads every entry page again (the site must be reachable from this machine).
+   Deterministic only: raw cells are copied word for word; parsing is plain text rules, no AI.
+   Run: npx tsx scripts/amrtg/extract.ts [--fetch] */
+import fs from 'node:fs';
+import path from 'node:path';
+
+const SITE = 'https://amrtg.icmr.org.in';
+const ROOT = path.join(process.cwd(), 'data/amrtg-2025');
+const RAW = path.join(ROOT, 'raw');
+/** Entries per chapter, as listed on the AMRTG dashboard ("Syndromes at a Glance"). */
+const COUNTS = [4, 5, 4, 9, 2, 10, 6, 1, 7, 7, 4, 7, 4, 2, 2, 1, 4, 7, 1];
+
+const decode = (s: string) => s
+  .replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|li|div)>/gi, '\n').replace(/<[^>]+>/g, '')
+  .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'")
+  .split('\n').map((l) => l.replace(/[ \t]+/g, ' ').trim()).filter(Boolean).join('\n');
+
+import { findDrugs } from './drugs';
+
+/** Words that look like an antimicrobial name (…cillin, …mycin, …floxacin) but match no drug page. */
+const ABX_WORD = /\b(?:[a-z]+(?:cillin|cycline|mycin|micin|floxacin|penem|bactam|azole|planin|vancin|zolid|thromycin|fungin)|ce(?:f|ph)[a-z]+)\b/gi;
+/** Class names, not single drugs: never reported as missing pages. */
+const CLASS_WORD = /^(?:penicillins?|carbapenems?|cephalosporins?|aminoglycosides?|fluoroquinolones?|macrolides?|tetracyclines?|azoles?|echinocandins?|glycopeptides?)$/i;
+
+/** Split a cell into options at "Or" / line breaks, then into combination parts at "+". */
+function parse(raw: string) {
+  const parts = raw.split(/\n|\s+\bOR\b\s+|\s+\bOr\b\s+|\s+\bor\b\s+(?=[A-Z])/).map((s) => s.trim()).filter(Boolean);
+  const out: { text: string; drugs: string[] }[] = [];
+  // A part that names no drug (e.g. "Duration: 4-6 weeks") continues the option before it.
+  for (const p of parts) { const d = findDrugs(p); if (!d.length && out.length) out[out.length - 1].text += ` ${p}`; else out.push({ text: p, drugs: d }); }
+  return out;
+}
+
+type Entry = {
+  id: string; chapter_no: number; chapter: string; entry_no: number; syndrome: string; type_of_infection: string;
+  first_line_raw: string; alternative_raw: string; comments_raw: string;
+  first_line: { text: string; drugs: string[] }[]; alternatives: { text: string; drugs: string[] }[];
+  annexure_url: string | null; source_url: string; guideline: 'ICMR AMRTG 2025'; accessed_on: string;
+  population: 'adult' | 'paediatric'; unlinked_drugs: string[]; parse_confidence: 'high' | 'low'; low_reasons?: string[];
+};
+
+async function main() {
+  if (process.argv.includes('--fetch')) {
+    fs.mkdirSync(RAW, { recursive: true });
+    for (let c = 1; c <= COUNTS.length; c++) for (let e = 1; e <= COUNTS[c - 1]; e++) {
+      const r = await fetch(`${SITE}/section-info/${c}/${e}`);
+      if (!r.ok) throw new Error(`${c}/${e}: HTTP ${r.status}`);
+      fs.writeFileSync(path.join(RAW, `${c}-${e}.html`), await r.text());
+    }
+  }
+  const files = fs.readdirSync(RAW).filter((f) => /^\d+-\d+\.html$/.test(f))
+    .sort((a, b) => { const [x, y] = [a, b].map((f) => f.split(/[-.]/).map(Number)); return x[0] - y[0] || x[1] - y[1]; });
+  if (!files.length) throw new Error('No raw pages. Run with --fetch where amrtg.icmr.org.in is reachable.');
+  const accessed = new Date(fs.statSync(path.join(RAW, files[0])).mtime).toISOString().slice(0, 10);
+  const entries: Entry[] = [];
+  const unmatched = new Map<string, Set<string>>();
+
+  for (const f of files) {
+    const [c, e] = f.replace('.html', '').split('-').map(Number);
+    const html = fs.readFileSync(path.join(RAW, f), 'utf8');
+    const chapter = decode(html.match(/Chapter \d+\.\s*([^<]+)<\/span>/)?.[1] ?? '');
+    const syndrome = decode(html.match(/<h1>([\s\S]*?)<\/h1>/)?.[1] ?? '').replace(/^\d+\.\d+\s*/, '');
+    const annexure = html.match(/href="([^"]*annexure-info[^"]*)"/)?.[1].replace(/%23/g, '#') ?? null;
+    const body = html.match(/<table class="guideline-table">[\s\S]*?<tbody>([\s\S]*?)<\/tbody>/)?.[1] ?? '';
+    const rows = [...body.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((m) => [...m[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((x) => decode(x[1])));
+    if (!rows.length) entries.push({
+      id: `${c}.${e}.0`, chapter_no: c, chapter, entry_no: e, syndrome, type_of_infection: '', first_line_raw: '', alternative_raw: '', comments_raw: '',
+      first_line: [], alternatives: [], unlinked_drugs: [], annexure_url: annexure, source_url: `${SITE}/section-info/${c}/${e}`, guideline: 'ICMR AMRTG 2025',
+      accessed_on: accessed, population: c === 19 ? 'paediatric' : 'adult', parse_confidence: 'low', low_reasons: ['no treatment table on this page (it points to another guideline or gives text only)'],
+    });
+    rows.forEach((cells, i) => {
+      const [type = '', first = '', alt = '', comments = ''] = cells;
+      const reasons: string[] = [];
+      if (cells.length !== 4) reasons.push(`row has ${cells.length} cells`);
+      if ([first, alt].some((x) => /[a-z]{2}[A-Z][a-z]/.test(x))) reasons.push('words run together in the source (missing space or "Or")');
+      const fl = parse(first), al = parse(alt);
+      const rest = { t: '' };
+      findDrugs(`${first}\n${alt}`, rest);
+      const missing = [...new Set((rest.t.match(ABX_WORD) ?? []).map((w) => w.toLowerCase()).filter((w) => !CLASS_WORD.test(w)))];
+      for (const k of missing) { if (!unmatched.has(k)) unmatched.set(k, new Set()); unmatched.get(k)!.add(`${c}.${e}`); }
+      if (fl.some((o) => !o.drugs.length) && fl.some((o) => o.drugs.length)) reasons.push('a first-line option names no drug we have a page for');
+      const low = reasons.length > 0;
+      entries.push({
+        id: `${c}.${e}.${i + 1}`, chapter_no: c, chapter, entry_no: e, syndrome, type_of_infection: type,
+        first_line_raw: first, alternative_raw: alt, comments_raw: comments,
+        first_line: low ? [] : fl, alternatives: low ? [] : al, unlinked_drugs: missing,
+        annexure_url: annexure, source_url: `${SITE}/section-info/${c}/${e}`, guideline: 'ICMR AMRTG 2025', accessed_on: accessed,
+        population: c === 19 || /neonat|child|paediatric|pediatric|infant/i.test(`${syndrome} ${type}`) ? 'paediatric' : 'adult',
+        parse_confidence: low ? 'low' : 'high', ...(low ? { low_reasons: [...new Set(reasons)] } : {}),
+      });
+    });
+  }
+  fs.writeFileSync(path.join(ROOT, 'entries.json'), JSON.stringify(entries, null, 2) + '\n');
+  fs.writeFileSync(path.join(ROOT, 'unmatched-drugs.json'), JSON.stringify(Object.fromEntries([...unmatched].sort().map(([k, v]) => [k, [...v]])), null, 2) + '\n');
+  const lowN = entries.filter((x) => x.parse_confidence === 'low').length;
+  console.log(`${files.length} pages, ${entries.length} rows, ${lowN} low confidence, ${unmatched.size} drug words with no page`);
+}
+main().catch((e) => { console.error(e.message); process.exit(1); });
