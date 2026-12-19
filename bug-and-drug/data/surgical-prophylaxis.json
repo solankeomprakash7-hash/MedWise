@@ -59,7 +59,8 @@
           "op": "Appendicectomy for uncomplicated appendicitis",
           "bugs": "Enteric Gram-negative bacilli, anaerobes",
           "drug": "Cefuroxime",
-          "dose": "1–2 g IV"
+          "dose": "1–2 g IV",
+          "note": "India note: Cefuroxime has unreliable anaerobic (B. fragilis) cover. Add metronidazole 500 mg IV, as the ASHP row above does."
         },
         {
           "op": "Small intestine, not obstructed",
@@ -176,14 +177,15 @@
       "rows": [
         {
           "op": "Elective laparoscopic cholecystectomy (low risk)",
-          "give": true,
-          "regimen": "Cefazolin 2 g IV (3 g if ≥120 kg)",
+          "give": false,
+          "regimen": "No antibiotic",
           "allergy": "Clindamycin 900 mg IV + gentamicin 5 mg/kg IV, or aztreonam 2 g, or ciprofloxacin 400 mg IV",
           "timing": "Within 60 min before incision",
           "redose": "Cefazolin every 4 h; clindamycin every 6 h",
           "duration": "Single dose; not beyond 24 h",
           "source": "ASHP/IDSA/SIS/SHEA 2013",
-          "url": "https://eguideline.guidelinecentral.com/i/109326-ashp-surgical-prophylaxis-guidelines/12"
+          "url": "https://eguideline.guidelinecentral.com/i/109326-ashp-surgical-prophylaxis-guidelines/12",
+          "note": "Give cefazolin 2 g IV only if high risk: emergency, age over 70, conversion to open, acute cholecystitis, jaundice, pregnancy, immunosuppression or non-functioning gallbladder."
         },
         {
           "op": "Appendicectomy (not perforated)",
@@ -255,7 +257,7 @@
         {
           "op": "Hysterectomy (abdominal, vaginal, laparoscopic, robotic)",
           "give": true,
-          "regimen": "A single pre-incision dose of a suitable antibiotic",
+          "regimen": "Cefazolin 2 g IV (3 g if 120 kg or more)",
           "allergy": "Metronidazole or clindamycin + gentamicin or aztreonam",
           "timing": "Within 60 min before incision (quinolones, vancomycin: 2 h)",
           "redose": "At 2 half-lives from the first dose, or with heavy blood loss",
@@ -266,7 +268,7 @@
         {
           "op": "Uterine evacuation (induced abortion or early pregnancy loss)",
           "give": true,
-          "regimen": "Prophylaxis recommended",
+          "regimen": "Doxycycline 200 mg orally before the procedure",
           "allergy": "",
           "timing": "Before the procedure",
           "redose": "",
@@ -486,5 +488,6 @@
       "source": "SA Health surgical prophylaxis, ophthalmic appendix (2021)",
       "url": "https://www.sahealth.sa.gov.au/wps/wcm/connect/public+content/sa+health+internet/resources/appendix+9+ophthalmic+surgery"
     }
-  ]
+  ],
+  "last_reviewed": null
 }

@@ -4,7 +4,7 @@
 import { readUtm } from './utm';
 import { withBase } from './base';
 
-type Event = { e: 'visit'; src: string } | { e: 'lesson'; key: string } | { e: 'answer'; q: string; right: boolean };
+type Event = { e: 'audience_toggle'; v: 'student' | 'clinician' } | { e: 'visit'; src: string } | { e: 'lesson'; key: string } | { e: 'answer'; q: string; right: boolean };
 
 function send(ev: Event) {
   try {
@@ -28,3 +28,6 @@ export function trackVisit() {
 export const trackLesson = (key: string) => send({ e: 'lesson', key });
 /** `q` is a quiz-bank key (quizId:questionId) or, from a lesson page, `module/lesson#questionId`. */
 export const trackAnswer = (q: string, right: boolean) => send({ e: 'answer', q, right });
+
+/** Student / Clinician switch on the home page. */
+export const trackAudience = (v: 'student' | 'clinician') => send({ e: 'audience_toggle', v });

@@ -5,6 +5,7 @@ import { Gradient } from '@/components/Gradient';
 import { SpecialtyFinder } from '@/components/finder/SpecialtyFinder';
 import { loadSources, loadSurgicalProphylaxis } from '@/lib/content';
 import { specialtyItems } from '@/lib/specialties';
+import { lastReviewedLabel } from '@/lib/reviewed';
 
 export const metadata: Metadata = {
   title: 'Specialties: surgery, obs & gynae, paediatrics',
@@ -35,6 +36,8 @@ export default function SpecialtiesPage() {
       </section>
       <Container className="pb-16 pt-5">
         <SpecialtyFinder items={specialtyItems()} />
+        <p className="mt-6 rounded-[12px] border border-gold bg-gold-wash/60 p-4 text-[1rem] font-medium">Where this differs from the international rows above, follow NCDC–ICMR 2025 and your hospital policy in India.</p>
+        {lastReviewedLabel(sp.last_reviewed) && <p className="mt-3 text-[0.875rem] text-muted">{lastReviewedLabel(sp.last_reviewed)}</p>}
 
         <details className="mt-10 rounded-[14px] border border-rule bg-cream-raised p-5">
           <summary className="cursor-pointer font-title text-[1.25rem] font-extrabold">Surgery: rules for every operation</summary>

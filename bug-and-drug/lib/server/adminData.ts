@@ -47,8 +47,8 @@ export async function loadAdminReport(days = 30) {
     questions,
     foundingSold: (founding.get('sold') as number) ?? 0,
   });
-  return { ...report, leads: leads.docs.map((d) => ({ email: d.get('email') as string, college: (d.get('college') as string) || '', at: d.get('at') as string })),
+  return { ...report, leads: leads.docs.map((d) => ({ email: d.get('email') as string, college: [d.get('name'), d.get('college'), d.get('role')].filter(Boolean).join(' · '), at: d.get('at') as string })),
     waitlistTotal: waitlistCount.data().count,
-    waitlist: waitlist.docs.map((d) => ({ email: d.get('email') as string, name: (d.get('name') as string) || '', role: (d.get('role') as string) || '', source: ((d.get('utm') as Record<string, string> | undefined)?.utm_source) || '', at: d.get('at') as string })),
+    waitlist: waitlist.docs.map((d) => ({ email: d.get('email') as string, name: (d.get('name') as string) || '', role: [(d.get('role') as string) || '', (d.get('lists') as Record<string, string> | undefined)?.['clinician-pro'] ? 'Clinician Pro' : ''].filter(Boolean).join(' · '), source: ((d.get('utm') as Record<string, string> | undefined)?.utm_source) || '', at: d.get('at') as string })),
   };
 }

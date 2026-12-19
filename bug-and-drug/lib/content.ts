@@ -58,11 +58,12 @@ export const loadObstetrics = () => z.object({
 }).parse(read('data/obstetrics.json'));
 
 export const loadSurgicalProphylaxis = () => z.object({
+  last_reviewed: z.string().nullable().optional(),
   source: z.string(), chapter: z.string(), principles: z.array(z.string()), ortho: z.string(),
   wounds: z.array(z.object({ class: z.string(), criteria: z.string(), risk: z.string() })),
   groups: z.array(z.object({ id: z.string(), name: z.string(), rows: z.array(ProphRow) })),
   specialties: z.array(z.object({ id: z.string(), name: z.string(), rows: z.array(z.object({
-    op: z.string(), give: z.boolean(), regimen: z.string(), allergy: z.string(), timing: z.string(), redose: z.string(), duration: z.string(), source: z.string(), url: z.string().url(),
+    op: z.string(), give: z.boolean(), regimen: z.string(), allergy: z.string(), timing: z.string(), redose: z.string(), duration: z.string(), source: z.string(), url: z.string().url(), note: z.string().optional(),
   })) })),
   specialtyRules: z.array(z.object({ text: z.string(), source: z.string(), url: z.string().url() })),
 }).parse(read('data/surgical-prophylaxis.json'));

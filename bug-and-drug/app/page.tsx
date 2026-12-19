@@ -7,7 +7,13 @@ import { Checklist } from '@/components/landing/Checklist';
 import { IndiaMarquee } from '@/components/landing/Marquee';
 import { Gradient } from '@/components/Gradient';
 import { HeroTitle } from '@/components/HeroTitle';
-import { HeroField, MadeFor } from '@/components/landing/HeroFx';
+import { HeroField } from '@/components/landing/HeroFx';
+import { AudienceToggle, Aud } from '@/components/landing/AudienceToggle';
+import { ClinicianPro, ClinicianPricing, Reviewers } from '@/components/landing/AudienceBlocks';
+import { AUDIENCES, CLINICIAN_STEPS, COLLEGE } from '@/content/landing-audiences';
+import { AUDIENCE_BOOT } from '@/lib/audience';
+
+const AUD = ['student', 'clinician'] as const;
 import { StarButton } from '@/components/StarButton';
 import CountUp from '@/components/reactbits/CountUp';
 import { ToolBento } from '@/components/ToolBento';
@@ -107,23 +113,33 @@ export default function Landing() {
     v === true ? <Check aria-label="Included" className="mx-auto size-5 text-green" /> : v === false ? <Minus aria-label="Not included" className="mx-auto size-5 text-rule-strong" /> : <span className="text-[1rem]">{v}</span>;
 
   return (
-    <>
+    <div className="aud-fade">
+      <script dangerouslySetInnerHTML={{ __html: AUDIENCE_BOOT }} />
       {/* The bench: the question, and a plate that answers it */}
       <section className="relative overflow-hidden bg-bench text-bench-ink">
         <div aria-hidden className="pointer-events-none absolute inset-0" style={{ backgroundImage: 'radial-gradient(circle at 76% 34%, rgb(167 150 255 / 0.08), transparent 42%)' }} />
         <HeroField />
         <Container className="relative grid items-start gap-6 pb-14 pt-6 sm:pt-12 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-12 lg:pb-24 lg:pt-20">
           <div className="lg:sticky lg:top-28">
-            <MadeFor />
-            <div className="mt-3"><HeroTitle text="Which antibiotic covers this bug?" lines={['Which antibiotic', 'covers this bug?']} /></div>
-            <p className="mt-4 max-w-xl text-[1.0625rem] leading-relaxed text-bench-muted sm:mt-5 sm:text-xl">
-              The one-stop place for anyone learning antibiotics: what each drug covers, the right dose, what to watch for, and when it fails on Indian wards.<span className="hidden sm:inline"> {drugs.length} antibiotics, {orgs.length} organisms, all in one place.</span>
-            </p>
-            <div className="mt-5 sm:mt-7"><HomeSearch items={searchItems} /></div>
-            <div data-tour="matrix" className="mt-4 flex flex-wrap gap-2.5 sm:mt-5 sm:gap-3">
-              <StarButton href="/reference" tone="agar">Open the matrix</StarButton>
-              <StarButton href="/learn" tone="bench">Start free lessons</StarButton>
-            </div>
+            <AudienceToggle />
+            {AUD.map((a) => (
+              <Aud key={a} v={a}>
+                <p className="font-mono text-[0.8125rem] uppercase tracking-[0.06em] text-bench-muted sm:text-[0.875rem]">{AUDIENCES[a].eyebrow}</p>
+                <div className="mt-3"><HeroTitle text={AUDIENCES[a].h1.text} lines={[...AUDIENCES[a].h1.lines]} /></div>
+                <p className="mt-4 max-w-xl text-[1.0625rem] leading-relaxed text-bench-muted sm:mt-5 sm:text-xl">
+                  {AUDIENCES[a].sub}{a === 'student' && <span className="hidden sm:inline"> {drugs.length} antibiotics, {orgs.length} organisms, all in one place.</span>}
+                </p>
+              </Aud>
+            ))}
+            <div className="mt-5 sm:mt-7"><HomeSearch items={searchItems} hints={{ student: AUDIENCES.student.searchHint, clinician: AUDIENCES.clinician.searchHint }} /></div>
+            {AUD.map((a) => (
+              <Aud key={a} v={a}>
+                <div data-tour="matrix" className="mt-4 flex flex-wrap gap-2.5 sm:mt-5 sm:gap-3">
+                  <StarButton href={AUDIENCES[a].primary.href} tone="agar">{AUDIENCES[a].primary.label}</StarButton>
+                  <StarButton href={AUDIENCES[a].secondary.href} tone="bench">{AUDIENCES[a].secondary.label}</StarButton>
+                </div>
+              </Aud>
+            ))}
             <nav aria-label="By specialty" className="mt-4">
               <p className="label !text-[0.6875rem] text-bench-muted">Jump to</p>
               <div className="mt-1.5 flex flex-wrap gap-2">
@@ -144,15 +160,19 @@ export default function Landing() {
         <Container>
           <p className="label text-agar-deep">What is Bug &amp; Drug?</p>
           <h2 id="inside-h" className="mt-2 max-w-3xl text-[1.75rem] leading-[1.08] sm:text-[2.4rem]">An antibiotic app for medical students and doctors. Here is what is inside.</h2>
+          {AUD.map((a) => {
+            const tiles = new Map(([
+              ['matrix', Grid3x3, 'Spectrum Matrix', `${drugs.length} antibiotics × ${orgs.length} bugs. Pick a bug, see the first choice and what else works.`, '/reference'],
+              ['pages', Pill, 'Drug and bug pages', 'Dose from Indian guidelines, side effects, Indian brands and coverage. Every bug with its stain and drugs of choice.', '/reference/drugs'],
+              ['lessons', BookOpen, 'Lessons', `${stats.lessons} short lessons in ${stats.modules} modules, each with a ward scene and a quiz.`, '/learn'],
+              ['practice', FlaskConical, 'Practice', `${cases} patient cases, quizzes, flashcards, a Gram stain lab and a daily question.`, '/practice'],
+              ['ward', Stethoscope, 'Ward mode', `${wardCount} infections, from the syndrome to the empiric regimen, for the bedside.`, '/ward'],
+              ['specialties', Scissors, 'Specialties', 'Surgery by operation, obs & gynae (labour, pregnancy, breastfeeding) and paediatric doses with a weight calculator.', '/specialties'],
+            ] as const).map((x) => [x[0], x] as const));
+            return (
+              <Aud key={a} v={a}>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              [Grid3x3, 'Spectrum Matrix', `${drugs.length} antibiotics × ${orgs.length} bugs. Pick a bug, see the first choice and what else works.`, '/reference'],
-              [Pill, 'Drug and bug pages', 'Dose from Indian guidelines, side effects, Indian brands and coverage. Every bug with its stain and drugs of choice.', '/reference/drugs'],
-              [BookOpen, 'Lessons', `${stats.lessons} short lessons in ${stats.modules} modules, each with a ward scene and a quiz.`, '/learn'],
-              [FlaskConical, 'Practice', `${cases} patient cases, quizzes, flashcards, a Gram stain lab and a daily question.`, '/practice'],
-              [Stethoscope, 'Ward mode', `${wardCount} infections, from the syndrome to the empiric regimen, for the bedside.`, '/ward'],
-              [Scissors, 'Specialties', 'Surgery by operation, obs & gynae (labour, pregnancy, breastfeeding) and paediatric doses with a weight calculator.', '/specialties'],
-            ].map(([Icon, t, d, href]) => {
+            {AUDIENCES[a].inside.map((id) => tiles.get(id)!).map(([, Icon, t, d, href]) => {
               const I = Icon as typeof Grid3x3;
               return (
                 <li key={t as string}>
@@ -164,6 +184,9 @@ export default function Landing() {
               );
             })}
           </ul>
+              </Aud>
+            );
+          })}
         </Container>
       </section>
 
@@ -174,6 +197,7 @@ export default function Landing() {
             <h2 id="start-here" className="text-[1.9rem] leading-[1.05] sm:text-[2.6rem]">New here? Start in 30 seconds</h2>
             <Link href="/guide" className="inline-flex min-h-11 items-center font-semibold text-marker underline underline-offset-4">How to use Bug &amp; Drug →</Link>
           </div>
+          <Aud v="student">
           <ol className="mt-7 grid gap-3 sm:grid-cols-3 sm:gap-4">
             {[
               ['1', 'Pick the bug you are treating', 'Get the first-choice drug and what else works.', '/reference', 'Find a drug for a bug'],
@@ -192,6 +216,23 @@ export default function Landing() {
               </li>
             ))}
           </ol>
+          </Aud>
+          <Aud v="clinician">
+          <ol className="mt-7 grid gap-3 sm:grid-cols-3 sm:gap-4">
+            {CLINICIAN_STEPS.map((x, n) => (
+              <li key={x.href}>
+                <Link href={x.href} className="lift group flex h-full gap-4 rounded-[12px] border border-rule-strong bg-cream-raised p-5 transition-colors hover:border-ink">
+                  <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-agar font-mono text-[0.9375rem] font-semibold">{n + 1}</span>
+                  <span className="flex flex-col">
+                    <span className="text-[1.125rem] font-semibold leading-snug">{x.title}</span>
+                    <span className="mt-1 text-ink-soft">{x.text}</span>
+                    <span className="mt-auto pt-3 font-semibold text-marker">{x.cta} <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">→</span></span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+          </Aud>
           <Link href="/ward" className="lift group mt-3 flex items-center gap-4 rounded-[12px] bg-ink p-5 text-cream sm:mt-4">
             <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-gold font-mono text-[0.9375rem] font-semibold text-ink">+</span>
             <span className="flex flex-1 flex-col sm:flex-row sm:items-center sm:justify-between sm:gap-6">
@@ -206,6 +247,7 @@ export default function Landing() {
             </Link>
             <InstallButton variant="block" className="max-sm:w-full" />
           </div>
+          <Reviewers />
         </Container>
       </section>
 
@@ -306,8 +348,11 @@ export default function Landing() {
         </Container>
       </section>
 
+      <Aud v="clinician"><ClinicianPro fallbackUrl={settings.waitlistFormUrl || undefined} /></Aud>
+
       {settings.showPricing && (<>
       {/* The offer */}
+      <Aud v="student">
       <section id="offer" className="reveal scroll-mt-24 border-t border-rule bg-paper/60 py-16 sm:py-24">
         <Container>
           <div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
@@ -353,20 +398,31 @@ export default function Landing() {
           </div>
         </Container>
       </section>
+      </Aud>
+      <Aud v="clinician">
+      <section id="offer" className="reveal scroll-mt-24 border-t border-rule bg-paper/60 py-16 sm:py-24">
+        <Container>
+          <h2 className="text-[2.1rem] leading-[1.04] sm:text-5xl">What you get on the ward</h2>
+          <ClinicianPricing price={inr(offer.introPrice)} billing={offer.introBilling} fallbackUrl={settings.waitlistFormUrl || undefined} />
+          <p className="mt-6 text-[1rem] text-muted">Bug &amp; Drug is opening to its first learners. What they say will appear here, and only what they say.</p>
+        </Container>
+      </section>
+      </Aud>
       </>)}
 
       {/* College edition */}
       <section className="reveal py-16 sm:py-24">
         <Container narrow>
           <div>
-            <h2 className="text-[2rem] leading-[1.05] sm:text-4xl">For medical colleges and departments</h2>
-            <p className="mt-4 text-lg text-ink-soft">
-              Lessons, cases and cohort progress for teaching antibiotic stewardship to students and residents. Leave your email to hear when the college edition opens.
-            </p>
+            <h2 className="text-[2rem] leading-[1.05] sm:text-4xl">{COLLEGE.heading}</h2>
+            <p className="mt-4 text-lg text-ink-soft">{COLLEGE.intro}</p>
+            <ul className="mt-4 space-y-2 text-[1.0625rem]">
+              {COLLEGE.bullets.map((b) => <li key={b} className="flex gap-2"><span aria-hidden className="text-marker">•</span>{b}</li>)}
+            </ul>
           </div>
-          <CollegeSignup fallbackEmail={business().email} />
+          <CollegeSignup fallbackEmail={business().email} roles={COLLEGE.roles} />
         </Container>
       </section>
-    </>
+    </div>
   );
 }

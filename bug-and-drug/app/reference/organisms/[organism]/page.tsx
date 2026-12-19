@@ -1,3 +1,4 @@
+import { lastReviewedLabel } from '@/lib/reviewed';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -141,6 +142,7 @@ export default async function OrganismPage({ params }: Props) {
           )}
           <DSec n={num()} title="Sources" id="sources" span={sp['sources']}><SourceList sources={p.sources} /></DSec>
         </BentoGrid>
+        {lastReviewedLabel(p.org.last_reviewed) && <p className="mt-4 text-[0.875rem] text-muted">{lastReviewedLabel(p.org.last_reviewed)}</p>}
       </Container>
     </DrugMotion>
   );

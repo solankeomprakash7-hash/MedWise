@@ -36,11 +36,12 @@ export const validLesson = (key: string) => keys().lessonKeys.has(key);
 /** Visit sources become short, safe labels ("instagram", "ig", "direct"). */
 export const sourceLabel = (s: string) => s.toLowerCase().replace(/^www\./, '').replace(/[^a-z0-9_-]+/g, '-').slice(0, 40) || 'direct';
 
-export type TrackEvent = { e: 'visit'; src: string } | { e: 'lesson'; key: string } | { e: 'answer'; q: string; right: boolean };
+export type TrackEvent = { e: 'audience_toggle'; v: 'student' | 'clinician' } | { e: 'visit'; src: string } | { e: 'lesson'; key: string } | { e: 'answer'; q: string; right: boolean };
 
 export function parseEvent(raw: unknown): TrackEvent | null {
   if (!raw || typeof raw !== 'object') return null;
   const r = raw as Record<string, unknown>;
+  if (r.e === 'audience_toggle' && (r.v === 'student' || r.v === 'clinician')) return { e: 'audience_toggle', v: r.v };
   if (r.e === 'visit' && typeof r.src === 'string') return { e: 'visit', src: sourceLabel(r.src) };
   if (r.e === 'lesson' && typeof r.key === 'string' && validLesson(r.key)) return { e: 'lesson', key: r.key };
   if (r.e === 'answer' && typeof r.q === 'string' && typeof r.right === 'boolean') {
@@ -54,6 +55,7 @@ export async function recordEvent(ev: TrackEvent) {
   const { db } = admin();
   const inc = FieldValue.increment(1);
   const day = db.doc(`${DAILY}/${dayIST()}`);
+  if (ev.e === 'audience_toggle') return day.set({ audience: { [ev.v]: inc } }, { merge: true });
   if (ev.e === 'visit') return day.set({ visits: inc, src: { [ev.src]: inc } }, { merge: true });
   if (ev.e === 'lesson') {
     await day.set({ completions: inc }, { merge: true });

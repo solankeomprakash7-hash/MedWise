@@ -1,4 +1,6 @@
 'use client';
+import { useAudience } from '@/lib/audience';
+import type { Audience } from '@/content/landing-audiences';
 /* The homepage search: any antibiotic (generic, other name or Indian brand) or organism, straight to its page. */
 import Link from 'next/link';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
@@ -48,7 +50,8 @@ function rank(items: SearchItem[], raw: string): Hit[] {
   return hits.sort((a, b) => a.score - b.score || (a.item.kind === b.item.kind ? 0 : a.item.kind === 'org' ? 1 : b.item.kind === 'org' ? -1 : 0) || a.item.name.localeCompare(b.item.name)).slice(0, 8);
 }
 
-export function HomeSearch({ items }: { items: SearchItem[] }) {
+export function HomeSearch({ items, hints }: { items: SearchItem[]; hints?: Record<Audience, string> }) {
+  const audience = useAudience();
   const [q, setQ] = useState('');
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
@@ -100,7 +103,7 @@ export function HomeSearch({ items }: { items: SearchItem[] }) {
           autoComplete="off"
           spellCheck={false}
           value={q}
-          placeholder="Search any drug, brand or bug"
+          placeholder={hints?.[audience] ?? 'Search any drug, brand or bug'}
           onChange={(e) => { setQ(e.target.value); setActive(0); setOpen(true); setTyping(true); }}
           onFocus={() => { setOpen(true); setFocused(true); }}
           onBlur={() => setFocused(false)}

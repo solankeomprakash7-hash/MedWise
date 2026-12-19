@@ -1,3 +1,4 @@
+import { lastReviewedLabel } from '@/lib/reviewed';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -22,7 +23,10 @@ export const dynamicParams = false;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getDrugPage((await params).drug);
-  return p ? { title: `${p.drug.name}: dose, side effects, interactions and spectrum`, description: p.drug.summary } : {};
+  if (!p) return {};
+  const d = p.drug, dose = d.doses[0];
+  const description = [d.summary, dose ? `Adult dose (${dose.setting}): ${dose.dose}.` : '', d.brands?.length ? `Indian brands: ${d.brands.slice(0, 3).join(', ')}.` : ''].filter(Boolean).join(' ').slice(0, 300);
+  return { title: { absolute: `${d.name} dose, renal adjustment, coverage and Indian brands · MedWise Bug & Drug` }, description };
 }
 
 const COMBO = {
@@ -37,6 +41,16 @@ const VERDICT_MK = {
   no: { mark: '✕', label: 'No', cls: 'bg-red-wash text-red-deep', text: 'text-red' },
   unknown: { mark: '?', label: 'Not rated', cls: 'bg-paper text-muted', text: 'text-muted' },
 } as const;
+
+/** Drug class → its lesson in module 03 (Drug class deep dives). */
+const LESSON: Record<string, [string, string]> = {
+  penicillins: ['l01-penicillins', 'Penicillins'], cephalosporins: ['l02-cephalosporins', 'Cephalosporins'],
+  carbapenems: ['l03-carbapenems-and-monobactams', 'Carbapenems and monobactams'], monobactams: ['l03-carbapenems-and-monobactams', 'Carbapenems and monobactams'],
+  'newer-bl-bli': ['l04-newer-lactam-combinations', 'Newer β-lactam combinations'], aminoglycosides: ['l05-aminoglycosides', 'Aminoglycosides'],
+  fluoroquinolones: ['l06-fluoroquinolones', 'Fluoroquinolones'], macrolides: ['l07-macrolides-and-lincosamides', 'Macrolides and lincosamides'],
+  tetracyclines: ['l08-tetracyclines', 'Tetracyclines'], glycopeptides: ['l09-glycopeptides-and-lipoglycopeptides', 'Glycopeptides and lipoglycopeptides'],
+  oxazolidinones: ['l10-oxazolidinones', 'Oxazolidinones'], polymyxins: ['l11-polymyxins', 'Polymyxins'], others: ['l12-the-others', 'The others'],
+};
 
 const VERDICT: Record<string, string> = { redundant: 'Redundant', complementary: 'Complementary', synergy: 'Synergy', depends: 'It depends' };
 
@@ -361,6 +375,13 @@ export default async function DrugPage({ params }: Props) {
 
           <DSec n={num('sources')} title="Sources" id="sources" span={sp['sources']}><SourceList sources={p.sources} /></DSec>
         </BentoGrid>
+        {LESSON[drug.class] && (
+          <Link href={`/learn/drug-class-deep-dives/${LESSON[drug.class][0]}`} className="lift group mt-6 flex items-center justify-between gap-4 rounded-[12px] border border-rule-strong bg-cream-raised p-5 hover:border-ink">
+            <span><span className="label !text-[0.75rem] text-muted">Learn this drug properly</span><span className="mt-1 block text-[1.125rem] font-semibold">Lesson: {LESSON[drug.class][1]}</span></span>
+            <span aria-hidden className="font-semibold text-marker transition-transform group-hover:translate-x-1">→</span>
+          </Link>
+        )}
+        {lastReviewedLabel(drug.last_reviewed) && <p className="mt-4 text-[0.875rem] text-muted">{lastReviewedLabel(drug.last_reviewed)}</p>}
       </Container>
     </DrugMotion>
   );

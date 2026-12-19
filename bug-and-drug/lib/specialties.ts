@@ -38,7 +38,7 @@ export function specialtyItems(): SpecItem[] {
     ...sp.specialties.flatMap((g) => g.rows.map((r, i): SpecItem => ({
       kind: 'op', key: `${g.id}-${i}`, section: SURG[g.id][0], group: SURG[g.id][1], title: r.op, text: `${r.regimen} ${alias(r.op)}`,
       give: r.give, india: false, regimen: r.regimen, allergy: r.allergy, timing: r.timing, redose: r.redose, stop: r.duration,
-      source: r.source, url: r.url, drugLinks: links(r.regimen),
+      note: r.note, source: r.source, url: r.url, drugLinks: links(r.regimen),
     }))),
     ...obs.gbs.map((x, i): SpecItem => ({ kind: 'obs-note', key: `gbs${i}`, section: 'Obs & Gynae', group: 'Labour: GBS', title: `GBS: ${x.topic}`, text: `${x.text} ${alias('gbs')}`, body: x.text, source: x.source, url: x.url })),
     ...obs.infections.map((x, i): SpecItem => ({ kind: 'obs-inf', key: `oi${i}`, section: 'Obs & Gynae', group: 'Infections in pregnancy', title: x.condition, text: `${x.regimen} ${x.note ?? ''} pregnancy pregnant ${alias(x.condition)}`, regimen: x.regimen, duration: x.duration, note: x.note, source: x.source, url: x.url })),

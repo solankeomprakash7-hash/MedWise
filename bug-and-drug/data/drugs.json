@@ -77,7 +77,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "benzathine-penicillin",
@@ -142,7 +143,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "phenoxymethylpenicillin",
@@ -193,7 +195,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "ampicillin",
@@ -289,7 +292,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "amoxicillin",
@@ -370,7 +374,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "cloxacillin",
@@ -447,7 +452,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "amoxicillin-clavulanate",
@@ -521,7 +527,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "ampicillin-sulbactam",
@@ -588,7 +595,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "piperacillin-tazobactam",
@@ -670,7 +678,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "pivmecillinam",
@@ -721,7 +730,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "cefazolin",
@@ -793,7 +803,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "cefalexin",
@@ -850,7 +861,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "cefadroxil",
@@ -899,7 +911,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "cefuroxime",
@@ -973,7 +986,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "cefoxitin",
@@ -1037,7 +1051,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "cefaclor",
@@ -1085,7 +1100,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "cefprozil",
@@ -1132,7 +1148,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "cefotetan",
@@ -1187,7 +1204,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "cefdinir",
@@ -1236,7 +1254,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "ceftriaxone",
@@ -1349,7 +1368,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "cefotaxime",
@@ -1416,7 +1436,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "cefixime",
@@ -1483,7 +1504,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "cefpodoxime",
@@ -1539,7 +1561,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "ceftazidime",
@@ -1609,7 +1632,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "cefoperazone-sulbactam",
@@ -1668,7 +1692,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "cefepime",
@@ -1736,7 +1761,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "ceftaroline",
@@ -1795,7 +1821,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "ceftobiprole",
@@ -1842,7 +1869,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "cefiderocol",
@@ -1894,7 +1922,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "imipenem-cilastatin",
@@ -1954,7 +1983,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "meropenem",
@@ -2030,7 +2060,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "ertapenem",
@@ -2083,7 +2114,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "doripenem",
@@ -2129,7 +2161,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "faropenem",
@@ -2178,7 +2211,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "aztreonam",
@@ -2247,7 +2281,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "ceftazidime-avibactam",
@@ -2314,7 +2349,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "ceftolozane-tazobactam",
@@ -2372,7 +2408,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "meropenem-vaborbactam",
@@ -2420,7 +2457,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "imipenem-relebactam",
@@ -2468,7 +2506,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "aztreonam-avibactam",
@@ -2523,7 +2562,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "sulbactam-durlobactam",
@@ -2578,7 +2618,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "cefepime-enmetazobactam",
@@ -2625,7 +2666,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "gentamicin",
@@ -2717,7 +2759,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "amikacin",
@@ -2794,7 +2837,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "tobramycin",
@@ -2866,7 +2910,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "streptomycin",
@@ -2940,7 +2985,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "netilmicin",
@@ -2995,7 +3041,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "plazomicin",
@@ -3054,7 +3101,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "ciprofloxacin",
@@ -3156,7 +3204,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "levofloxacin",
@@ -3239,7 +3288,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "moxifloxacin",
@@ -3316,7 +3366,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "ofloxacin",
@@ -3383,7 +3434,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "norfloxacin",
@@ -3450,7 +3502,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "nalidixic-acid",
@@ -3500,7 +3553,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "prulifloxacin",
@@ -3558,7 +3612,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "gemifloxacin",
@@ -3617,7 +3672,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "levonadifloxacin",
@@ -3683,7 +3739,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "erythromycin",
@@ -3759,7 +3816,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "azithromycin",
@@ -3849,7 +3907,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "clarithromycin",
@@ -3932,7 +3991,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "roxithromycin",
@@ -3980,7 +4040,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "clindamycin",
@@ -4069,7 +4130,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "doxycycline",
@@ -4180,7 +4242,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "minocycline",
@@ -4236,7 +4299,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "tetracycline",
@@ -4291,7 +4355,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "tigecycline",
@@ -4357,7 +4422,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "eravacycline",
@@ -4404,7 +4470,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "omadacycline",
@@ -4456,7 +4523,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "vancomycin",
@@ -4561,7 +4629,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "teicoplanin",
@@ -4629,7 +4698,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "dalbavancin",
@@ -4681,7 +4751,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "oritavancin",
@@ -4729,7 +4800,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "telavancin",
@@ -4781,7 +4853,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "linezolid",
@@ -4868,7 +4941,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "tedizolid",
@@ -4916,7 +4990,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "colistin",
@@ -4997,7 +5072,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "polymyxin-b",
@@ -5069,7 +5145,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "metronidazole",
@@ -5167,7 +5244,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "ornidazole",
@@ -5241,7 +5319,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "tinidazole",
@@ -5299,7 +5378,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "secnidazole",
@@ -5347,7 +5427,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "methenamine",
@@ -5398,7 +5479,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "spectinomycin",
@@ -5443,7 +5525,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "quinupristin-dalfopristin",
@@ -5499,7 +5582,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "nitrofurantoin",
@@ -5570,7 +5654,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "fosfomycin-oral",
@@ -5624,7 +5709,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "fosfomycin-iv",
@@ -5681,7 +5767,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "co-trimoxazole",
@@ -5777,7 +5864,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "trimethoprim",
@@ -5838,7 +5926,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "chloramphenicol",
@@ -5914,7 +6003,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "rifampicin",
@@ -6018,7 +6108,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "rifaximin",
@@ -6077,7 +6168,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "fidaxomicin",
@@ -6124,7 +6216,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "fusidic-acid",
@@ -6192,7 +6285,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "daptomycin",
@@ -6265,7 +6359,8 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   },
   {
     "id": "lefamulin",
@@ -6321,6 +6416,7 @@
       "who-aware-2023",
       "product-label"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "last_reviewed": null
   }
 ]

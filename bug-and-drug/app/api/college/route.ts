@@ -15,7 +15,7 @@ export async function POST(req: Request) {
   if (text(body.website, 10)) return json({ ok: true }); // a hidden field only bots fill in
   const id = createHash('sha256').update(email).digest('hex').slice(0, 32);
   await admin().db.doc(`bdLeads/${id}`).set(
-    { email, college: text(body.college, 160), role: text(body.role, 60), at: new Date().toISOString(), utm: sanitizeUtm(body.utm) },
+    { email, name: text(body.name, 80), college: text(body.college, 160), role: text(body.role, 60), at: new Date().toISOString(), utm: sanitizeUtm(body.utm) },
     { merge: true },
   );
   return json({ ok: true });

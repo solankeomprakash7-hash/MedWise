@@ -1,5 +1,6 @@
 'use client';
 /* Ward mode: syndrome → severity → patient → a first antibiotic with dose, reason and review. Nothing is stored or sent. */
+import { lastReviewedLabel } from '@/lib/reviewed';
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -194,6 +195,7 @@ export function WardMode({ pathways, doses, sources }: { pathways: WardPathway[]
           {step === 3 && pw && lv && result && (
             <section aria-live="polite">
               <p className="label !text-[0.75rem] text-muted">{pw.title} · {lv.label}</p>
+              {lastReviewedLabel(pw.last_reviewed) && <p className="text-[0.8125rem] text-muted">{lastReviewedLabel(pw.last_reviewed)}</p>}
 
               {result.redFlags.map((r) => (
                 <p key={r} className="mt-3 flex gap-2 rounded-[8px] bg-red px-4 py-3 font-semibold leading-snug text-cream"><AlertTriangle className="mt-0.5 size-5 shrink-0" aria-hidden />{r}</p>

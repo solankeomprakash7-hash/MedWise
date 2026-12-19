@@ -60,6 +60,7 @@ const Plan = z.object({
 });
 
 export const WardPathwaySchema = z.object({
+  last_reviewed: z.string().nullable().optional(),
   id,
   title: z.string(),
   short: z.string(),

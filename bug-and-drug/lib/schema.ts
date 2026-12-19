@@ -33,6 +33,7 @@ export const DrugClassSchema = z.object({
 export const MECHANISMS = ['cell_wall', 'cell_membrane', 'ribosome_30s', 'ribosome_50s', 'dna', 'rna', 'folate', 'other'] as const;
 
 export const DrugSchema = z.object({
+  last_reviewed: z.string().nullable().optional(),
   id,
   name: z.string(),
   aka: z.string().optional(),
@@ -95,6 +96,7 @@ export const OrganismGroupSchema = z.object({
 });
 
 export const OrganismSchema = z.object({
+  last_reviewed: z.string().nullable().optional(),
   id,
   name: z.string(),
   short: z.string(),
@@ -327,3 +329,4 @@ export type Drug = z.infer<typeof DrugSchema>;
 export type Organism = z.infer<typeof OrganismSchema>;
 export type Source = z.infer<typeof SourceSchema>;
 export type Flashcard = z.infer<typeof FlashcardSchema>;
+

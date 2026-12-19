@@ -6,6 +6,7 @@ import { sanitizeUtm } from '@/lib/server/util';
 export const runtime = 'nodejs';
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,24}$/i;
 const ROLES = ['MBBS student', 'Intern', 'Resident', 'Consultant', 'Other'];
+const LISTS = ['clinician-pro'];
 const text = (v: unknown, n: number) => (typeof v === 'string' ? v.trim().slice(0, n) : '');
 
 /** Tells the page whether it can save sign-ups here, or should send people to the backup form. */
@@ -23,6 +24,7 @@ export async function POST(req: Request) {
   const id = createHash('sha256').update(email).digest('hex').slice(0, 32);
   const ref = admin().db.doc(`bdWaitlist/${id}`);
   const already = (await ref.get()).exists;
-  await ref.set({ email, name: text(body.name, 80), role, utm: sanitizeUtm(body.utm), ...(already ? {} : { at: new Date().toISOString() }) }, { merge: true });
+  const list = LISTS.includes(text(body.list, 30)) ? { lists: { [text(body.list, 30)]: new Date().toISOString() } } : {};
+  await ref.set({ email, name: text(body.name, 80), role, utm: sanitizeUtm(body.utm), ...list, ...(already ? {} : { at: new Date().toISOString() }) }, { merge: true });
   return json({ ok: true, already });
 }

@@ -258,3 +258,12 @@ main:has(.bench-page) + footer { margin-top: 0; }
 
 /* Bricolage Grotesque titles: tight, chunky and characterful at large sizes. */
 .font-title { font-optical-sizing: auto; letter-spacing: -0.025em; }
+
+/* Home page Student / Clinician views: both are in the HTML; <html data-audience> picks one before paint. */
+[data-aud] { display: contents; }
+html:not([data-audience='clinician']) [data-aud='clinician'],
+html[data-audience='clinician'] [data-aud='student'] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .aud-fade [data-aud] > * { animation: aud-fade 150ms ease-out; }
+}
+@keyframes aud-fade { from { opacity: 0.35; } to { opacity: 1; } }
