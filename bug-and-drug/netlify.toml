@@ -3,6 +3,9 @@
 [build]
   command = "npm run build"
   publish = ".next"
+  # Save build credits: skip the build when a push changes nothing inside bug-and-drug/ (runs from the base directory).
+  # A manual "Trigger deploy" (same commit, e.g. after changing a setting) always builds.
+  ignore = "[ \"$CACHED_COMMIT_REF\" = \"$COMMIT_REF\" ] && exit 1; git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- ."
 
 [build.environment]
   NODE_VERSION = "22"

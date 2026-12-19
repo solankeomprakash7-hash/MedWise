@@ -1,6 +1,9 @@
 [build]
   command = "npm run build"
   publish = "dist"
+  # Save build credits: skip this site's build when a push only changes Bug & Drug (which has its own Netlify project).
+  # A manual "Trigger deploy" (same commit, e.g. after changing a setting) always builds.
+  ignore = "[ \"$CACHED_COMMIT_REF\" = \"$COMMIT_REF\" ] && exit 1; git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)bug-and-drug'"
 
 # Netlify's secret scan flags the Firebase web API key as a "likely secret". It is public by design: every Firebase web
 # app sends it to the browser (firebase-applet-config.json, public/landing.js), and the data is protected by
