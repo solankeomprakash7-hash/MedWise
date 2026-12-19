@@ -17,3 +17,7 @@
 5. Bug & Drug header: beside "Unlock", add a visible "Sign in" button (phones too), so free users sign in, stay signed in and install the app; once signed in it shows their account instead. Free features keep working signed in without paying.
 
 6. About me lanyard: the MedWise logo on the back of the card is hard to see (navy half of the mark on dark violet). Redo `public/brand/founder-card-back.webp` on a white background with the logo in its original colours, so it reads clearly.
+
+7. Drug interaction checker: pick two or more drugs and see whether they interact (what happens, how serious, what to do). Needs a citable interaction source, nothing from memory: check the drug-label/guideline data we have, and candidates such as the NLM/RxNav or openFDA label "drug interactions" sections (owner to approve the source).
+
+8. Ward mode (components/ward/WardMode.tsx, e.g. enteric fever): stop asking age, weight and creatinine every time. First ask one question, "Kidney problem (renal failure / CKD)? Yes / No". Only on "Yes" show the age, weight and creatinine boxes for the dose adjustment; on "No" go straight to the regimen with standard doses.
