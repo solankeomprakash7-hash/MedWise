@@ -1,5 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { HomeSearch } from '@/components/HomeSearch';
+import { searchItems } from '@/lib/searchItems';
+
 import { ArrowRight } from 'lucide-react';
 import { AwareBadge, ReferenceTabs } from '@/components/reference';
 import { Container } from '@/components/ui';
@@ -19,6 +22,7 @@ export default function DrugsIndex() {
       <h1 className="mt-3 font-title text-[2.75rem] font-extrabold tracking-[-0.015em] sm:text-[3.75rem]">Drugs</h1>
       <p className="mt-3 max-w-2xl text-ink-soft">{total} antibiotics in {classes.length} classes. Each page shows the spectrum, how the drug works, the usual dose, toxicities and the traps.</p>
       <div className="mt-6"><ReferenceTabs active="/reference/drugs" /></div>
+      <div className="mt-5"><HomeSearch items={searchItems()} placeholder="Search a drug, brand or class" /></div>
       <nav aria-label="Jump to class" className="mt-5 flex flex-wrap gap-2">
         {[...classes, { id: 'other', name: 'Antivirals and antifungals' }].map((c) => <a key={c.id} href={`#${c.id}`} className="label min-h-9 rounded-full border border-rule-strong px-3 py-2 !text-[0.75rem] text-ink-soft hover:border-red hover:text-red">{c.name}</a>)}
       </nav>

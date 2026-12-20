@@ -1,5 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { HomeSearch } from '@/components/HomeSearch';
+import { searchItems } from '@/lib/searchItems';
+
 import { ArrowRight } from 'lucide-react';
 import { ReferenceTabs } from '@/components/reference';
 import { Container } from '@/components/ui';
@@ -49,6 +52,7 @@ export default function TbIndex() {
           <p data-gs="lead" className="mt-5 max-w-2xl font-serif text-[1.25rem] leading-[1.45] text-bench-ink/85 sm:text-[1.4375rem]">
             Every drug, fixed-dose combination and regimen used under India’s National TB Elimination Programme, with the dose, the strengths on the strip and what to watch.
           </p>
+          <div className="mt-6"><HomeSearch items={searchItems()} placeholder="Search a TB drug or regimen, e.g. BPaLM" /></div>
           <div data-gs="badges" className="mt-6 flex flex-wrap gap-2">
             {Object.values(TB_TONE).filter((t) => t.label !== 'Other').map((t) => (
               <span key={t.label} className={`label inline-flex h-7 items-center rounded-[6px] px-2.5 !text-[0.75rem] ${t.chip}`}>{t.label}</span>

@@ -18,10 +18,11 @@ import { StarButton } from '@/components/StarButton';
 import CountUp from '@/components/reactbits/CountUp';
 import { ToolBento } from '@/components/ToolBento';
 import { CollegeSignup } from '@/components/CollegeSignup';
-import { HomeSearch, type SearchItem } from '@/components/HomeSearch';
+import { HomeSearch } from '@/components/HomeSearch';
+import { searchItems } from '@/lib/searchItems';
 import { InstallButton } from '@/components/help/InstallButton';
 import { withBase } from '@/lib/base';
-import { loadCases, loadCoverage, loadDrugClasses, loadDrugs, loadModules, loadOrganismGroups, loadOrganisms, loadSettings, loadTools, loadTb, loadAmrtg } from '@/lib/content';
+import { loadCases, loadCoverage, loadDrugs, loadModules, loadOrganisms, loadSettings, loadTools, loadAmrtg } from '@/lib/content';
 import { getMatrixData } from '@/lib/matrixData';
 import { displayRating } from '@/lib/ratings';
 import { catalogueStats } from '@/lib/stats';
@@ -63,17 +64,7 @@ export default function Landing() {
   const wardCount = new Set(loadAmrtg().map((e) => `${e.chapter_no}.${e.entry_no}`)).size;
   const { offer } = settings;
   const inr = (n: number) => `₹${n.toLocaleString('en-IN')}`;
-  const classNames = new Map(loadDrugClasses().map((c) => [c.id, c.name]));
-  const groupNames = new Map(loadOrganismGroups().map((g) => [g.id, g.name]));
-  const searchItems: SearchItem[] = [
-    ...drugs.map((d) => ({ kind: 'drug' as const, id: d.id, name: d.name, sub: classNames.get(d.class) ?? d.class, aka: d.aka, brands: d.brands })),
-    ...loadTb().filter((t) => !t.drug).map((t) => ({ kind: 'tb' as const, id: t.id, name: t.name, sub: `TB · ${t.group}`, aka: t.abbr, brands: t.brands })),
-    { kind: 'page', id: 'surgery', href: '/specialties?s=Surgery', name: 'Surgery: antibiotic by operation', sub: 'General, obs & gynae, ortho, ENT, eye', aka: 'surgical prophylaxis pre op preop LSCS caesarean cesarean hernia cholecystectomy appendicectomy hysterectomy TKR THR arthroplasty cataract surgeon' },
-    { kind: 'page', id: 'obs', href: '/specialties?s=Obs%20%26%20Gynae', name: 'Obs & Gynae antibiotics', sub: 'Labour GBS, pregnancy infections, breastfeeding', aka: 'obstetrics gynaecology pregnancy pregnant breastfeeding lactation GBS labour' },
-    { kind: 'page', id: 'paeds', href: '/specialties?s=Paediatrics', name: 'Paediatric and neonatal doses', sub: 'By condition or drug, mg/kg', aka: 'paediatric pediatric child children neonate newborn peds mg kg dose' },
-    { kind: 'page', id: 'ix', href: '/reference/interactions', name: 'Drug interaction checker', sub: 'Antibiotic + other medicines', aka: 'interaction interactions clash warfarin statin QT' },
-    ...orgs.map((o) => ({ kind: 'org' as const, id: o.id, name: o.name, sub: groupNames.get(o.group) ?? o.group, aka: o.short !== o.name ? o.short : undefined })),
-  ];
+  const items = searchItems();
 
   // Only what the matrix itself would show: unreviewed cells never reach the plate.
   const plate: PlateData = {
@@ -131,7 +122,7 @@ export default function Landing() {
                 </p>
               </Aud>
             ))}
-            <div className="mt-5 sm:mt-7"><HomeSearch items={searchItems} hints={{ student: AUDIENCES.student.searchHint, clinician: AUDIENCES.clinician.searchHint }} /></div>
+            <div className="mt-5 sm:mt-7"><HomeSearch items={items} hints={{ student: AUDIENCES.student.searchHint, clinician: AUDIENCES.clinician.searchHint }} /></div>
             {AUD.map((a) => (
               <Aud key={a} v={a}>
                 <div data-tour="matrix" className="mt-4 flex flex-wrap gap-2.5 sm:mt-5 sm:gap-3">

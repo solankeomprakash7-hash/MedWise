@@ -301,6 +301,134 @@
   ],
   "conditions": [
     {
+      "condition": "Neonatal sepsis or pneumonia",
+      "neonate": true,
+      "regimen": "First line: ampicillin 50 mg/kg/dose IV (cloxacillin 50 mg/kg/dose instead if pustules or umbilical sepsis) + gentamicin 5 mg/kg/dose IV every 24 h. Ampicillin/cloxacillin every 12 h in the first 14 days (birth weight <2 kg) or first 7 days (≥2 kg), then every 8 h. Second line: piperacillin-tazobactam 50 mg/kg/dose (same intervals) + amikacin 15 mg/kg/dose every 24 h. Avoid cephalosporins as first line; base the unit policy on local culture data.",
+      "duration": "7–10 days; review at 48 h and day 5",
+      "source": "IAP Standard Treatment Guidelines 2022, ch 5: Neonatal Sepsis",
+      "url": "https://iapindia.org/pdf/STG-Neonatal-Sepsis-005.pdf"
+    },
+    {
+      "condition": "Neonatal meningitis (confirmed)",
+      "neonate": true,
+      "regimen": "Cefotaxime 50 mg/kg/dose IV + amikacin 15 mg/kg/dose IV every 24 h. Cefotaxime interval: birth weight <2 kg every 12 h (0–7 days) then every 8 h; ≥2 kg every 8 h (0–7 days) then every 6 h. Second line: meropenem 40 mg/kg/dose every 8 h + amikacin.",
+      "duration": "3 weeks",
+      "source": "IAP Standard Treatment Guidelines 2022, ch 5: Neonatal Sepsis",
+      "url": "https://iapindia.org/pdf/STG-Neonatal-Sepsis-005.pdf"
+    },
+    {
+      "condition": "Bacterial meningitis (1 month and older)",
+      "neonate": false,
+      "regimen": "1–24 months and 2–18 years: vancomycin 10–15 mg/kg/dose IV every 6 h + a third-generation cephalosporin (ceftriaxone 50 mg/kg/dose every 12 h, or cefotaxime 75 mg/kg/dose every 8–12 h). Head trauma, neurosurgery or shunt: vancomycin + cefepime or ceftazidime.",
+      "duration": "N. meningitidis 5–7 days; H. influenzae 7–10 days; pneumococcus or unknown 10–14 days; Gram-negative 21–28 days",
+      "source": "IAP Standard Treatment Guidelines 2022, ch 56: Acute Bacterial Meningitis",
+      "url": "https://iapindia.org/pdf/Ch-056-stg-acute-bacterial-meningitis.pdf"
+    },
+    {
+      "condition": "Community-acquired pneumonia, outpatient",
+      "neonate": false,
+      "regimen": "3 months–5 years: amoxicillin 80 mg/kg/day in 2 doses (IAP notes 40–50 mg/kg/day is enough in India, where penicillin-resistant pneumococci are <10%). Second line: co-amoxiclav, cefpodoxime 10 mg/kg/day or cefuroxime 30 mg/kg/day in 2 doses; over 5 years azithromycin 10 mg/kg once daily. Under 3 months: always admit.",
+      "duration": "5 days",
+      "source": "IAP Standard Treatment Guidelines 2022, ch 11: Community-Acquired Pneumonia",
+      "url": "https://iapindia.org/pdf/Ch-011-Community-Acquired-Pneumonia.pdf"
+    },
+    {
+      "condition": "Community-acquired pneumonia, admitted",
+      "neonate": false,
+      "regimen": "3 months and older: ampicillin 100 mg/kg/day IV in 3–4 doses (200 mg/kg/day if severe). Second line: co-amoxiclav IV 100 mg/kg/day in 3 doses, cefotaxime or ceftriaxone. S. aureus suspected: ceftriaxone + cloxacillin 50–100 mg/kg/day in 4 doses; MRSA: add vancomycin 40–60 mg/kg/day or clindamycin 20 mg/kg/day. Under 3 months: cefotaxime ± gentamicin, or ceftriaxone 75–100 mg/kg/day.",
+      "duration": "7–10 days in total (14 days for MRSA without complications)",
+      "source": "IAP Standard Treatment Guidelines 2022, ch 11: Community-Acquired Pneumonia",
+      "url": "https://iapindia.org/pdf/Ch-011-Community-Acquired-Pneumonia.pdf"
+    },
+    {
+      "condition": "Acute otitis media",
+      "neonate": false,
+      "regimen": "Amoxicillin 40–50 mg/kg/day in 2 doses. Amoxicillin in the last 30 days or purulent conjunctivitis: amoxicillin-clavulanate (amoxicillin 45 mg/kg/day). Failure at 48–72 h: ceftriaxone 50 mg/kg/day IM/IV (max 1 g) for 1–3 days. Severe beta-lactam allergy: azithromycin, clarithromycin or clindamycin. Over 2 years with non-severe disease: watchful waiting for 2–3 days is an option.",
+      "duration": "Under 2 years 10 days; over 2 years 5–7 days",
+      "source": "IAP Standard Treatment Guidelines 2022, ch 24: Acute Otitis Media",
+      "url": "https://iapindia.org/pdf/Ch-023-STG-Acute-Otitis-Media.pdf"
+    },
+    {
+      "condition": "Acute bacterial sinusitis",
+      "neonate": false,
+      "regimen": "Amoxicillin-clavulanate 45 mg/kg/day (amoxicillin part) in 2 doses for mild or moderate disease; 90 mg/kg/day if severe or at risk of resistance. Change drug group if no better at 48–72 h.",
+      "duration": "10 days, or 7 days after symptoms clear",
+      "source": "IAP Standard Treatment Guidelines 2022, ch 17: Sinusitis",
+      "url": "https://iapindia.org/pdf/Ch-017-stg-Sinusitis.pdf"
+    },
+    {
+      "condition": "Streptococcal pharyngitis",
+      "neonate": false,
+      "regimen": "Treat by McIsaac score and rapid antigen test. Amoxicillin 50 mg/kg/day in 2–3 doses (max 1 g/day), or penicillin V 250 mg 2–3 times daily, or benzathine penicillin IM once (<27 kg 600,000 U; ≥27 kg 1.2 million U). Penicillin allergy: cefalexin 20 mg/kg/dose twice daily, clindamycin 7 mg/kg/dose 3 times daily, or azithromycin 12 mg/kg once daily.",
+      "duration": "10 days (azithromycin 5 days; benzathine penicillin one dose)",
+      "source": "IAP Standard Treatment Guidelines 2022, ch 18: Acute Pharyngitis/Tonsillopharyngitis",
+      "url": "https://iapindia.org/pdf/Ch-018-Acute-Tonsillopharyngitis.pdf"
+    },
+    {
+      "condition": "Urinary tract infection, uncomplicated",
+      "neonate": false,
+      "regimen": "Over 3 months, not toxic, feeding: oral cefixime 10 mg/kg/day in 2 doses; or amoxicillin/co-amoxiclav 30–50 mg/kg/day in 2 doses, cefalexin 30–50 mg/kg/day in 3 doses, cefadroxil 30–40 mg/kg/day in 2 doses.",
+      "duration": "7–10 days",
+      "source": "IAP Standard Treatment Guidelines 2022, ch 6: Urinary Tract Infection in Children",
+      "url": "https://iapindia.org/pdf/STG-06-Urinary-Tract-Infection-in-Children.pdf"
+    },
+    {
+      "condition": "Urinary tract infection, complicated (pyelonephritis)",
+      "neonate": false,
+      "regimen": "Under 3 months, fever >39 °C, toxic, vomiting or dehydrated: admit; IV ceftriaxone 75–100 mg/kg/day or cefotaxime 100 mg/kg/day, or amikacin 10–15 mg/kg/day or gentamicin 5–6 mg/kg/day once daily. Switch to oral after 48 h once better, guided by culture.",
+      "duration": "10–14 days in total",
+      "source": "IAP Standard Treatment Guidelines 2022, ch 6: Urinary Tract Infection in Children",
+      "url": "https://iapindia.org/pdf/STG-06-Urinary-Tract-Infection-in-Children.pdf"
+    },
+    {
+      "condition": "Enteric fever (typhoid)",
+      "neonate": false,
+      "regimen": "Outpatient: cefixime 20 mg/kg/day (max 1.2 g/day). Severe, admitted or complicated: ceftriaxone 100 mg/kg/day (max 4 g/day). Penicillin allergy or ceftriaxone-resistant isolate: azithromycin 20 mg/kg/day (max 1 g/day). IAP says no quinolones and no aminoglycosides for enteric fever in children.",
+      "duration": "7 days after fever settles or 14 days in total, whichever is later; azithromycin 7 days",
+      "source": "IAP Standard Treatment Guidelines 2022, ch 8: Enteric Fever",
+      "url": "https://iapindia.org/pdf/Ch-008-Enteric-Fever.pdf"
+    },
+    {
+      "condition": "Dysentery (bloody diarrhoea)",
+      "neonate": false,
+      "regimen": "Ciprofloxacin 15 mg/kg twice daily. Alternatives: cefixime 8 mg/kg once daily, ceftriaxone 50–100 mg/kg/day IV, or azithromycin 12 mg/kg on day 1 then 6 mg/kg daily. Change drug if not better in 2 days. Amoebic (trophozoites seen): metronidazole 10 mg/kg/dose 3 times daily for 5 days. Plus ORS and zinc.",
+      "duration": "3 days (5 days if the drug was changed)",
+      "source": "IAP Standard Treatment Guidelines 2022, ch 118: Acute Dysentery",
+      "url": "https://iapindia.org/pdf/Ch-118-Acute-Dysentery.pdf"
+    },
+    {
+      "condition": "Pertussis",
+      "neonate": false,
+      "regimen": "Azithromycin 10 mg/kg once daily; or clarithromycin 15 mg/kg twice daily; or erythromycin 40–50 mg/kg in 4 doses. Erythromycin and clarithromycin not under 1 month. Co-trimoxazole if macrolides are not tolerated (not under 2 months). Treat household contacts.",
+      "duration": "Azithromycin 5 days; clarithromycin 7 days; erythromycin 14 days",
+      "source": "IAP Standard Treatment Guidelines 2022, ch 113: Pertussis in Children",
+      "url": "https://iapindia.org/pdf/Ch-113-Pertusis-in-Children.pdf"
+    },
+    {
+      "condition": "Scrub typhus and other rickettsial fever",
+      "neonate": false,
+      "regimen": "Doxycycline (drug of choice), oral or IV: under 40 kg 2.2 mg/kg/dose twice daily; 40 kg and over 100 mg twice daily. Start without waiting for tests. Alternatives: azithromycin 10 mg/kg once daily (max 500 mg) or chloramphenicol 50–100 mg/kg/day in 4 doses. No fluoroquinolones in children.",
+      "duration": "7 days, or 3 days after fever settles; 10 days if severe",
+      "source": "IAP Standard Treatment Guidelines 2022, ch 39: Rickettsial Disease",
+      "url": "https://iapindia.org/pdf/Ch-039-STG-rickettsial-disease.pdf"
+    },
+    {
+      "condition": "Leptospirosis",
+      "neonate": false,
+      "regimen": "Stable child (oral, any one): amoxicillin 50–100 mg/kg/day, azithromycin 10 mg/kg/day, cefixime 10 mg/kg/day or doxycycline. Sick (meningoencephalitis, myocarditis, kidney involvement): IV penicillin 50,000–100,000 U/kg/day or ceftriaxone 75–100 mg/kg/day.",
+      "duration": "Oral 7 days (azithromycin 3 days); IV 5–7 days",
+      "source": "IAP Standard Treatment Guidelines 2022, ch 21: Leptospirosis",
+      "url": "https://iapindia.org/pdf/Ch-021-STG-leptospirosis.pdf"
+    },
+    {
+      "condition": "Staphylococcal scalded skin syndrome",
+      "neonate": false,
+      "regimen": "Admit to ICU. Cefazolin 30 mg/kg/dose IV every 8 h (max 2 g/dose) or cefotaxime 150 mg/kg/day IV in 3 doses. Second line: flucloxacillin + clindamycin 10 mg/kg IV every 6 h. MRSA: vancomycin 20 mg/kg/dose every 8 h or linezolid 10 mg/kg/dose every 8 h. Avoid topical silver sulfadiazine.",
+      "duration": "7–10 days IV, then oral cefalexin for 1 week",
+      "source": "IAP Standard Treatment Guidelines 2022, ch 106: Staphylococcal Scalded Skin Syndrome",
+      "url": "https://iapindia.org/pdf/Ch-106-Staphylococcal-Scalded-Skin-Syndrome.pdf"
+    },
+    {
       "condition": "Possible serious bacterial infection (community acquired)",
       "neonate": true,
       "regimen": "Ampicillin (or oral amoxicillin 20–40 mg/kg every 8 h if well enough) + gentamicin, doses by gestational age",
@@ -329,22 +457,6 @@
       "neonate": false,
       "regimen": "Oral amoxicillin 80–90 mg/kg/day",
       "duration": "3 days; 5 days with chest indrawing",
-      "source": "WHO AWaRe antibiotic book (2022)",
-      "url": "https://www.who.int/publications/i/item/9789240062382"
-    },
-    {
-      "condition": "Acute otitis media",
-      "neonate": false,
-      "regimen": "Oral amoxicillin 80–90 mg/kg/day",
-      "duration": "5 days",
-      "source": "WHO AWaRe antibiotic book (2022)",
-      "url": "https://www.who.int/publications/i/item/9789240062382"
-    },
-    {
-      "condition": "Streptococcal pharyngitis",
-      "neonate": false,
-      "regimen": "Oral amoxicillin 80–90 mg/kg/day",
-      "duration": "5 or 10 days (by local rheumatic fever risk)",
       "source": "WHO AWaRe antibiotic book (2022)",
       "url": "https://www.who.int/publications/i/item/9789240062382"
     },
@@ -379,14 +491,6 @@
       "duration": "3 days",
       "source": "WHO AWaRe antibiotic book (2022)",
       "url": "https://www.who.int/publications/i/item/9789240062382"
-    },
-    {
-      "condition": "Pertussis",
-      "neonate": false,
-      "regimen": "Oral azithromycin 10 mg/kg on day 1 (max 500 mg), then 5 mg/kg daily (max 250 mg)",
-      "duration": "5 days in total",
-      "source": "WHO Pocket book of hospital care for children (2013)",
-      "url": "https://www.who.int/publications/i/item/978-92-4-154837-3"
     }
   ]
 }

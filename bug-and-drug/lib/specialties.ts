@@ -11,7 +11,9 @@ const ALIAS: [RegExp, string][] = [
   [/sinus/i, 'FESS'], [/ear/i, 'tympanoplasty mastoid'], [/head and neck/i, 'thyroid parotid'], [/urinary|urolog/i, 'TURP cystoscopy'],
   [/possible serious bacterial/i, 'PSBI neonatal sepsis'], [/sepsis in children/i, 'septicaemia'], [/pneumonia/i, 'CAP chest infection'],
   [/otitis/i, 'AOM ear'], [/pharyngitis/i, 'sore throat tonsillitis'], [/uti|cystitis/i, 'urine urinary'], [/enteric/i, 'typhoid'],
-  [/diarrhoea/i, 'dysentery shigella'], [/pertussis/i, 'whooping cough'], [/streptococcus|gbs/i, 'GBS group B strep labour intrapartum'],
+  [/diarrhoea|dysentery/i, 'dysentery shigella bloody diarrhoea'], [/pertussis/i, 'whooping cough'], [/urinary tract/i, 'UTI urine pyelonephritis'],
+  [/rickettsial/i, 'scrub typhus doxycycline eschar'], [/leptospir/i, 'lepto weil'], [/meningitis/i, 'CNS brain fever neck stiffness'], [/sinusitis/i, 'sinus'],
+  [/scalded skin/i, 'SSSS staph skin blister'], [/neonatal sepsis/i, 'PSBI newborn sepsis'], [/streptococcus|gbs/i, 'GBS group B strep labour intrapartum'],
 ];
 const alias = (t: string) => ALIAS.filter(([r]) => r.test(t)).map(([, a]) => a).join(' ');
 const SURG: Record<string, [string, string]> = {

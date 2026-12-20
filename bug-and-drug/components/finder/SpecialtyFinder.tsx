@@ -45,6 +45,7 @@ function Card({ it, weight }: { it: SpecItem; weight: number }) {
         {it.kind === 'op' && <Tag tone={it.give ? 'bg-green-wash text-green' : 'bg-gold-wash text-gold-ink'}>{it.give ? 'Give' : 'No antibiotic'}</Tag>}
         <Tag>{it.group}</Tag>
         {it.kind === 'op' && <Tag>{it.india ? 'India' : 'International'}</Tag>}
+        {it.kind === 'paed-cond' && <Tag>{/^(IAP|ICMR)/.test(it.source) ? 'India' : 'International'}</Tag>}
       </p>
       <h3 className="mt-2 text-[1.1875rem] font-semibold leading-snug">{it.title}</h3>
       {it.kind === 'op' && (<>

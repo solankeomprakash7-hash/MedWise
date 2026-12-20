@@ -1,5 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { HomeSearch } from '@/components/HomeSearch';
+import { searchItems } from '@/lib/searchItems';
+
 import { ReferenceTabs } from '@/components/reference';
 import { Container } from '@/components/ui';
 import { getReferenceIndex } from '@/lib/reference';
@@ -14,6 +17,7 @@ export default function OrganismsIndex() {
       <h1 className="mt-3 text-4xl sm:text-5xl">Organisms</h1>
       <p className="mt-3 max-w-2xl text-ink-soft">{total} organisms in {groups.length} groups, including the resistant forms (MRSA, ESBL, CRE, CRAB) as their own entries. Each page lists the drugs that cover it, narrowest first.</p>
       <div className="mt-6"><ReferenceTabs active="/reference/organisms" /></div>
+      <div className="mt-5"><HomeSearch items={searchItems()} placeholder="Search an organism, e.g. MRSA, ESBL" /></div>
       <nav aria-label="Jump to group" className="mt-5 flex flex-wrap gap-2">
         {groups.map((g) => <a key={g.id} href={`#${g.id}`} className="label min-h-9 rounded-full border border-rule-strong px-3 py-2 !text-[0.75rem] text-ink-soft hover:border-red hover:text-red">{g.name}</a>)}
       </nav>

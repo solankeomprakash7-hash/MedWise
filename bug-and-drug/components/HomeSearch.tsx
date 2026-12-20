@@ -50,7 +50,7 @@ function rank(items: SearchItem[], raw: string): Hit[] {
   return hits.sort((a, b) => a.score - b.score || (a.item.kind === b.item.kind ? 0 : a.item.kind === 'org' ? 1 : b.item.kind === 'org' ? -1 : 0) || a.item.name.localeCompare(b.item.name)).slice(0, 8);
 }
 
-export function HomeSearch({ items, hints }: { items: SearchItem[]; hints?: Record<Audience, string> }) {
+export function HomeSearch({ items, hints, placeholder }: { items: SearchItem[]; hints?: Record<Audience, string>; placeholder?: string }) {
   const audience = useAudience();
   const [q, setQ] = useState('');
   const [open, setOpen] = useState(false);
@@ -103,7 +103,7 @@ export function HomeSearch({ items, hints }: { items: SearchItem[]; hints?: Reco
           autoComplete="off"
           spellCheck={false}
           value={q}
-          placeholder={hints?.[audience] ?? 'Search any drug, brand or bug'}
+          placeholder={placeholder ?? hints?.[audience] ?? 'Search any drug, brand or bug'}
           onChange={(e) => { setQ(e.target.value); setActive(0); setOpen(true); setTyping(true); }}
           onFocus={() => { setOpen(true); setFocused(true); }}
           onBlur={() => setFocused(false)}
