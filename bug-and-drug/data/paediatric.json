@@ -317,6 +317,30 @@
       "url": "https://iapindia.org/pdf/STG-Neonatal-Sepsis-005.pdf"
     },
     {
+      "condition": "Ophthalmia neonatorum",
+      "neonate": true,
+      "regimen": "Gonococcal: ceftriaxone 50 mg/kg IM once (max 150 mg), or kanamycin or spectinomycin 25 mg/kg IM once (max 75 mg); saline eye washes every 1–2 h; consider treating chlamydia too. Chlamydial: azithromycin 20 mg/kg once daily for 3 days (preferred) or erythromycin 50 mg/kg/day in 4 doses for 2 weeks. Herpetic: IV acyclovir 20 mg/kg three times daily + topical ganciclovir 0.15% or trifluridine 1% five times daily. Other bacteria: tobramycin or gentamicin eye drops 3–4 times daily for 7 days.",
+      "duration": "Gonococcal single dose; chlamydial 3 days (azithromycin) or 14 days; herpetic 14 days (21 if disseminated or CNS)",
+      "source": "IAP Standard Treatment Guidelines 2022, ch 68: Ophthalmia Neonatorum",
+      "url": "https://iapindia.org/pdf/ch-068-ophthalmia-neonatorum.pdf"
+    },
+    {
+      "condition": "Neonatal herpes simplex",
+      "neonate": true,
+      "regimen": "Acyclovir 60 mg/kg/day IV in 3 doses.",
+      "duration": "Skin, eye and mouth disease 14 days; CNS or disseminated 21 days",
+      "source": "IAP Standard Treatment Guidelines 2022, ch 37: Herpes Simplex",
+      "url": "https://iapindia.org/pdf/Ch-037-STG-herpes-simplex.pdf"
+    },
+    {
+      "condition": "Congenital CMV and toxoplasmosis",
+      "neonate": true,
+      "regimen": "Symptomatic congenital CMV: IV ganciclovir 6 mg/kg/dose twice daily if not fed enterally, or oral valganciclovir 16 mg/kg/dose twice daily. Congenital toxoplasmosis: pyrimethamine 1 mg/kg/day for 6 months then 0.5 mg/kg/day for 6 months + sulfadiazine 100 mg/kg/day in 2 doses + folinic acid 10 mg three times a week.",
+      "duration": "Toxoplasmosis 1 year; CMV as per the chapter",
+      "source": "IAP Standard Treatment Guidelines 2022, ch 148: TORCH Infections",
+      "url": "https://iapindia.org/pdf/Ch-148-TORCH-Infections.pdf"
+    },
+    {
       "condition": "Bacterial meningitis (1 month and older)",
       "neonate": false,
       "regimen": "1–24 months and 2–18 years: vancomycin 10–15 mg/kg/dose IV every 6 h + a third-generation cephalosporin (ceftriaxone 50 mg/kg/dose every 12 h, or cefotaxime 75 mg/kg/dose every 8–12 h). Head trauma, neurosurgery or shunt: vancomycin + cefepime or ceftazidime.",
@@ -427,6 +451,174 @@
       "duration": "7–10 days IV, then oral cefalexin for 1 week",
       "source": "IAP Standard Treatment Guidelines 2022, ch 106: Staphylococcal Scalded Skin Syndrome",
       "url": "https://iapindia.org/pdf/Ch-106-Staphylococcal-Scalded-Skin-Syndrome.pdf"
+    },
+    {
+      "condition": "Herpes simplex (mouth or genital), children",
+      "neonate": false,
+      "regimen": "Orolabial, first episode: acyclovir 75 mg/kg/day orally in 5 doses (max 1 g/day) for 7 days, or 5 mg/kg/dose IV three times daily for 5–7 days; 12 years and over valacyclovir 1 g twice daily for 7 days. Genital, first episode: acyclovir 40–80 mg/kg/day orally in 3–4 doses (max 1 g/day) for 5–10 days. Immunocompromised: IV acyclovir 30 mg/kg/day in 3 doses (under 12 years) or 15 mg/kg/day (12 and over) for 7–14 days.",
+      "duration": "As in the regimen",
+      "source": "IAP Standard Treatment Guidelines 2022, ch 37: Herpes Simplex",
+      "url": "https://iapindia.org/pdf/Ch-037-STG-herpes-simplex.pdf"
+    },
+    {
+      "condition": "Encephalitis (acute encephalitis syndrome)",
+      "neonate": false,
+      "regimen": "Sporadic viral encephalitis: acyclovir 20 mg/kg/dose IV every 8 h. Give ceftriaxone or cefotaxime until bacterial meningitis is excluded. Herpes simplex encephalitis (IAP ch 37): acyclovir 45–60 mg/kg/day IV in 3 doses up to 12 years; 30 mg/kg/day over 12 years.",
+      "duration": "Acyclovir 14–21 days",
+      "source": "IAP Standard Treatment Guidelines 2022, ch 132: Encephalitis in Children",
+      "url": "https://iapindia.org/pdf/Ch-132-Encephalitis-in-Children.pdf"
+    },
+    {
+      "condition": "Varicella (chickenpox)",
+      "neonate": false,
+      "regimen": "Treatment: oral acyclovir 20 mg/kg/dose four times daily (famciclovir or valacyclovir are alternatives at 2–18 years). Exposed immunocompromised child when VZIG/IVIG is not available: acyclovir 10 mg/kg (max 800 mg) four times daily, or at 2–18 years valacyclovir 20 mg/kg (max 1 g) three times daily for 7 days. VZIG 1.25 units/10 kg IM. Monitor kidney function on acyclovir.",
+      "duration": "Treatment 5 days; post-exposure 7 days",
+      "source": "IAP Standard Treatment Guidelines 2022, ch 50: Varicella",
+      "url": "https://iapindia.org/pdf/Ch-050-stg-varicella.pdf"
+    },
+    {
+      "condition": "Influenza",
+      "neonate": false,
+      "regimen": "Oseltamivir twice daily for treatment: under 3 months 12 mg; 3–5 months 20 mg; 6–11 months 25 mg; <15 kg 30 mg; 15–23 kg 45 mg; 24–40 kg 60 mg; >40 kg 75 mg. Prophylaxis: same weight-band dose once daily (3–11 months 3 mg/kg once daily); not under 3 months unless critical.",
+      "duration": "Treatment 5 days; prophylaxis 7 days",
+      "source": "IAP Standard Treatment Guidelines 2022, ch 134: Influenza in Children",
+      "url": "https://iapindia.org/pdf/Ch-134-Influenza-in-Children.pdf"
+    },
+    {
+      "condition": "Atypical pneumonia (Mycoplasma, Chlamydia)",
+      "neonate": false,
+      "regimen": "Mycoplasma or C. pneumoniae: azithromycin 10 mg/kg on day 1, then 5 mg/kg once daily on days 2–5. C. trachomatis (infants): azithromycin 20 mg/kg once daily for 3 days. Macrolide-resistant Mycoplasma: levofloxacin (under 5 years 8–10 mg/kg twice daily; 5 years and over 10 mg/kg once daily) or doxycycline 2.2 mg/kg every 12 h.",
+      "duration": "Azithromycin 5 days (3 days for C. trachomatis)",
+      "source": "IAP Standard Treatment Guidelines 2022, ch 49: Atypical Bacterial Pneumonia",
+      "url": "https://iapindia.org/pdf/Ch-049-atypical-bacterial-pneumonia.pdf"
+    },
+    {
+      "condition": "Empyema",
+      "neonate": false,
+      "regimen": "Ceftriaxone + cloxacillin. Add vancomycin or linezolid if MRSA is grown or suspected; clindamycin may be added. Drain the pleural fluid (chest drain; urokinase or surgery as the chapter describes).",
+      "duration": "Guided by clinical course and falling inflammatory markers",
+      "source": "IAP Standard Treatment Guidelines 2022, ch 29: Empyema",
+      "url": "https://iapindia.org/pdf/Ch-029-STG-Empyema.pdf"
+    },
+    {
+      "condition": "Protracted bacterial bronchitis",
+      "neonate": false,
+      "regimen": "Amoxicillin-clavulanate in the usual dose.",
+      "duration": "As per the chapter",
+      "source": "IAP Standard Treatment Guidelines 2022, ch 41: Protracted Bacterial Bronchitis",
+      "url": "https://iapindia.org/pdf/Ch-041-protracted-bacterial-bronchitis.pdf"
+    },
+    {
+      "condition": "Acute epiglottitis",
+      "neonate": false,
+      "regimen": "Secure the airway first. Ceftriaxone 50 mg/kg/day IM or IV once daily, or cefotaxime 50 mg/kg/dose; add vancomycin if Staphylococcus is suspected. Hib contacts: rifampicin 20 mg/kg once daily (max 600 mg; under 3 months 10 mg/kg) for 4 days; or ceftriaxone 50 mg/kg (max 1 g) once daily for 2 days, or azithromycin 10 mg/kg (max 500 mg) once daily for 3 days.",
+      "duration": "As per the chapter",
+      "source": "IAP Standard Treatment Guidelines 2022, ch 58: Acute Epiglottitis",
+      "url": "https://iapindia.org/pdf/Ch-058-stg-acute-epiglottitis.pdf"
+    },
+    {
+      "condition": "Diphtheria",
+      "neonate": false,
+      "regimen": "Diphtheria antitoxin, plus erythromycin 40–50 mg/kg/day (max 2 g/day), or aqueous penicillin G 100,000–150,000 U/kg/day IV in 4 doses, or procaine penicillin 25,000–50,000 U/kg/day IM in 2 doses. Close contacts: erythromycin for 10 days or one dose of benzathine penicillin (<30 kg 600,000 U; ≥30 kg 1.2 million U), and vaccinate.",
+      "duration": "14 days",
+      "source": "IAP Standard Treatment Guidelines 2022, ch 129: Diphtheria",
+      "url": "https://iapindia.org/pdf/Ch-129-Diphtheria.pdf"
+    },
+    {
+      "condition": "Acute rheumatic fever",
+      "neonate": false,
+      "regimen": "Eradicate streptococcus: oral penicillin for 10 days or one IM dose of benzathine penicillin (allergy: erythromycin 10 days, azithromycin 5 days or clindamycin 10 days). Secondary prophylaxis: benzathine penicillin every 4 weeks (≤27 kg 600,000 U; >27 kg 1.2 million U) or penicillin V 250 mg twice daily.",
+      "duration": "Prophylaxis: no carditis 5 years or to age 21; carditis without residual disease 10 years or to 21; residual heart disease 10 years or to 40, often lifelong (whichever is longer)",
+      "source": "IAP Standard Treatment Guidelines 2022, ch 25: Acute Rheumatic Fever",
+      "url": "https://iapindia.org/pdf/Ch-025-Acute-Rheumatic-Fever.pdf"
+    },
+    {
+      "condition": "Febrile neutropenia",
+      "neonate": false,
+      "regimen": "Start at once: piperacillin-tazobactam 100 mg/kg/dose three times daily, or cefepime 50 mg/kg/dose, or meropenem 40 mg/kg/dose three times daily. Add vancomycin 15–20 mg/kg/dose three times daily for suspected line infection, high MRSA prevalence or hospital-acquired pneumonia. Low-risk oral option: levofloxacin or ciprofloxacin 10–15 mg/kg/day ± amoxicillin-clavulanate 50–80 mg/kg/day in 2 doses. Antifungal: liposomal amphotericin B 3–5 mg/kg/day, or caspofungin 70 mg/m² on day 1 then 50 mg/m²/day; conventional amphotericin B \"1–1.5 mg/kg/day\" as printed.",
+      "duration": "As per the chapter",
+      "source": "IAP Standard Treatment Guidelines 2022, ch 28: Febrile Neutropenia",
+      "url": "https://iapindia.org/pdf/Ch-028-STG-febrile-neutropenia.pdf"
+    },
+    {
+      "condition": "Acute watery diarrhoea and cholera",
+      "neonate": false,
+      "regimen": "Antibiotics only for specific causes. Cholera: doxycycline 2–4 mg/kg once (over 2 years), or azithromycin or ciprofloxacin 20 mg/kg once. Shigella: ceftriaxone 50 mg/kg for 2–5 days, or cefixime 8 mg/kg/day or ciprofloxacin 20–30 mg/kg/day. ETEC: azithromycin 10 mg/kg/day for 3 days or cefixime 8 mg/kg/day for 5 days. Non-typhoidal Salmonella, high-risk children only: ceftriaxone 50–100 mg/kg/day. All: ORS and zinc (2–6 months 10 mg/day; 6 months–5 years 20 mg/day, 14 days).",
+      "duration": "As in the regimen",
+      "source": "IAP Standard Treatment Guidelines 2022, ch 20: Acute Watery Diarrhea",
+      "url": "https://iapindia.org/pdf/Ch-020-STG-Acute-Watery-Diarrhea.pdf"
+    },
+    {
+      "condition": "Persistent diarrhoea",
+      "neonate": false,
+      "regimen": "Antibiotics only if there is blood in the stool (treat as dysentery), sepsis or age under 3 months (parenteral ampicillin + an aminoglycoside). Fluconazole 6 mg/kg/dose if there is oral thrush or perineal candidiasis. Plus nutrition, zinc and micronutrients.",
+      "duration": "As per the chapter",
+      "source": "IAP Standard Treatment Guidelines 2022, ch 30: Persistent Diarrhea",
+      "url": "https://iapindia.org/pdf/Ch-030-STG-persistent-diarrhea.pdf"
+    },
+    {
+      "condition": "Oral thrush",
+      "neonate": false,
+      "regimen": "Nystatin oral suspension 100,000 units four times daily (drug of choice); clotrimazole or miconazole mouth paint as alternatives. Not responding: systemic fluconazole.",
+      "duration": "As per the chapter",
+      "source": "IAP Standard Treatment Guidelines 2022, ch 84: Oral Thrush",
+      "url": "https://iapindia.org/pdf/Ch-084-Oral-Thrush.pdf"
+    },
+    {
+      "condition": "Tinea (ringworm)",
+      "neonate": false,
+      "regimen": "Body, groin, feet, mild: topical imidazole, terbinafine or tolnaftate for 2–4 weeks. Scalp: griseofulvin microcrystalline 20–25 mg/kg/day (max 1 g) or ultramicrosize 10–15 mg/kg/day (max 750 mg) for 6 weeks, or terbinafine 3–6 mg/kg/day for 4–6 weeks. Nails: itraconazole 5 mg/kg/day for 1 week each month for 3–4 months, or terbinafine 62.5 mg (<20 kg), 125 mg (20–40 kg), 250 mg (>40 kg) daily, or griseofulvin 10–20 mg/kg/day for 6 months (fingernails).",
+      "duration": "As in the regimen",
+      "source": "IAP Standard Treatment Guidelines 2022, ch 119: Tinea Infections",
+      "url": "https://iapindia.org/pdf/Ch-119-Tinea-Infections.pdf"
+    },
+    {
+      "condition": "Malaria",
+      "neonate": false,
+      "regimen": "Vivax: chloroquine 25 mg/kg base over 3 days + primaquine 0.25 mg/kg daily for 14 days (G6PD deficiency: 0.6–0.8 mg/kg once a week for 6 weeks). Falciparum, uncomplicated: artesunate 4 mg/kg once daily for 3 days + sulfadoxine-pyrimethamine on day 1 (rest of India), or artemether-lumefantrine (North-East states), + primaquine 0.75 mg/kg once on day 2. Severe: IV artesunate 2.4 mg/kg at 0, 12 and 24 h then daily (or IM artemether 3.2 mg/kg then 1.6 mg/kg daily), then complete oral ACT.",
+      "duration": "Severe: complete 7 days in total",
+      "source": "IAP Standard Treatment Guidelines 2022, ch 95: Malaria",
+      "url": "https://iapindia.org/pdf/Ch-095-Malaria.pdf"
+    },
+    {
+      "condition": "Worm infestations",
+      "neonate": false,
+      "regimen": "Roundworm, hookworm, whipworm: albendazole 400 mg once (200 mg under 2 years), or mebendazole 100 mg twice daily for 3 days or 500 mg once, or ivermectin 150–200 µg/kg once. Pinworm: also pyrantel pamoate 11 mg/kg (max 1 g). Tapeworm: praziquantel 25 mg/kg once or niclosamide 50 mg/kg once.",
+      "duration": "As in the regimen",
+      "source": "IAP Standard Treatment Guidelines 2022, ch 125: Common Worm Infestations",
+      "url": "https://iapindia.org/pdf/Ch-125-Common-Worm-Infestations.pdf"
+    },
+    {
+      "condition": "Neurocysticercosis",
+      "neonate": false,
+      "regimen": "Steroids first: dexamethasone 0.15 mg/kg/dose four times daily or prednisolone 2 mg/kg/day. Active lesions: albendazole 15 mg/kg/day (max 1,200 mg/day) from day 3 of steroids, for 7–14 days; may be combined with praziquantel 50 mg/kg/day.",
+      "duration": "7–14 days",
+      "source": "IAP Standard Treatment Guidelines 2022, ch 99: Neurocysticercosis",
+      "url": "https://iapindia.org/pdf/Ch-099-Neurocysticercosis.pdf"
+    },
+    {
+      "condition": "Tropical pulmonary eosinophilia",
+      "neonate": false,
+      "regimen": "Diethylcarbamazine (DEC) 6 mg/kg/day. Ivermectin and albendazole are other options.",
+      "duration": "21 days",
+      "source": "IAP Standard Treatment Guidelines 2022, ch 120: Tropical Pulmonary Eosinophilia",
+      "url": "https://iapindia.org/pdf/Ch-120-Tropical-Pulmonary-Eosinophilia.pdf"
+    },
+    {
+      "condition": "Rabies post-exposure prophylaxis",
+      "neonate": false,
+      "regimen": "Category II (minor scratches): wash the wound and give rabies vaccine. Category III (bites or scratches through skin, licks on broken skin or mucosa): wound care, rabies immunoglobulin into and around the wound (equine RIG 40 IU/kg; human RIG 20 IU/kg; monoclonal Rabishield 3.33 IU/kg; Twinrab 40 IU/kg) and vaccine. Give RIG not later than day 7 after the first vaccine dose.",
+      "duration": "Vaccine schedule as per the chapter",
+      "source": "IAP Standard Treatment Guidelines 2022, ch 83: Rabies Prophylaxis in Children",
+      "url": "https://iapindia.org/pdf/Ch-083-Rabies-Prophylaxis-in-Children.pdf"
+    },
+    {
+      "condition": "Measles",
+      "neonate": false,
+      "regimen": "No antibiotic for measles itself. Vitamin A: under 6 months 50,000 IU; 6–11 months 100,000 IU; 12 months and over 200,000 IU.",
+      "duration": "As per the chapter",
+      "source": "IAP Standard Treatment Guidelines 2022, ch 147: Measles",
+      "url": "https://iapindia.org/pdf/Ch-147-Measles.pdf"
     },
     {
       "condition": "Possible serious bacterial infection (community acquired)",

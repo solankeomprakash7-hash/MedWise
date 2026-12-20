@@ -13,7 +13,8 @@ const ALIAS: [RegExp, string][] = [
   [/otitis/i, 'AOM ear'], [/pharyngitis/i, 'sore throat tonsillitis'], [/uti|cystitis/i, 'urine urinary'], [/enteric/i, 'typhoid'],
   [/diarrhoea|dysentery/i, 'dysentery shigella bloody diarrhoea'], [/pertussis/i, 'whooping cough'], [/urinary tract/i, 'UTI urine pyelonephritis'],
   [/rickettsial/i, 'scrub typhus doxycycline eschar'], [/leptospir/i, 'lepto weil'], [/meningitis/i, 'CNS brain fever neck stiffness'], [/sinusitis/i, 'sinus'],
-  [/scalded skin/i, 'SSSS staph skin blister'], [/neonatal sepsis/i, 'PSBI newborn sepsis'], [/streptococcus|gbs/i, 'GBS group B strep labour intrapartum'],
+  [/scalded skin/i, 'SSSS staph skin blister'], [/neonatal sepsis/i, 'PSBI newborn sepsis'],
+  [/varicella/i, 'chickenpox VZV'], [/influenza/i, 'flu H1N1 tamiflu'], [/tinea/i, 'ringworm fungal skin scalp nail'], [/worm/i, 'deworming ascaris helminth'], [/malaria/i, 'vivax falciparum artesunate'], [/rabies/i, 'dog bite animal bite'], [/thrush/i, 'candida oral'], [/ophthalmia/i, 'sticky eye conjunctivitis newborn'], [/rheumatic/i, 'RHD penicillin prophylaxis'], [/neutropenia/i, 'FN cancer chemotherapy'], [/encephalitis/i, 'AES'], [/epiglottitis/i, 'stridor'], [/streptococcus|gbs/i, 'GBS group B strep labour intrapartum'],
 ];
 const alias = (t: string) => ALIAS.filter(([r]) => r.test(t)).map(([, a]) => a).join(' ');
 const SURG: Record<string, [string, string]> = {

@@ -22,7 +22,7 @@ export const AUDIENCES = {
     sub: 'Pick an empiric regimen in three taps, dose it for the kidneys, check surgical prophylaxis by specialty, and know when to stop. Built on NCDC–ICMR 2025, WHO AWaRe, IDSA and Sanford, with India notes on every rating.',
     searchHint: 'Try piperacillin-tazobactam, Meropenem renal dose or CRAB',
     primary: { label: 'Open Ward mode', href: '/ward' },
-    secondary: { label: 'Surgical prophylaxis', href: '/specialties?s=Surgery' },
+    secondary: { label: 'Paediatric doses', href: '/specialties' },
     inside: ['ward', 'specialties', 'pages', 'matrix', 'practice', 'lessons'],
   },
 } as const;
@@ -32,7 +32,7 @@ export const TOGGLE_HELP = 'Student: learn antibiotics. Clinician: use them on t
 /** "Start in 30 seconds", Clinician view (the Student view keeps its built-in three steps). */
 export const CLINICIAN_STEPS = [
   { title: 'Open Ward mode', text: 'Pick the syndrome and see the ICMR AMRTG 2025 regimen, with allergy and kidney flags.', href: '/ward', cta: 'Open Ward mode' },
-  { title: 'Going to OT?', text: 'Check prophylaxis by specialty: what to give, when to re-dose, when to stop.', href: '/specialties?s=Surgery', cta: 'Surgical prophylaxis' },
+  { title: 'Treating a child?', text: 'Dose by condition from IAP, ICMR and WHO, with a weight calculator.', href: '/specialties', cta: 'Paediatric doses' },
   { title: 'Look up any drug', text: 'Dose by condition, kidney and liver changes, interactions, Indian brands.', href: '/reference/drugs', cta: 'Drug guide' },
 ];
 

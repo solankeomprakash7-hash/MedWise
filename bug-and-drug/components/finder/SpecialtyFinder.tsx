@@ -77,8 +77,8 @@ export function SpecialtyFinder({ items }: { items: SpecItem[] }) {
   const [weight, setWeight] = useState('');
   const w = Math.min(Number(weight) || 0, 150);
   return (
-    <Finder items={items} sections={SECTIONS} placeholder="Type an operation, condition or drug…"
-      examples={['LSCS', 'hernia', 'TKR', 'cataract', 'GBS', 'pyelonephritis', 'neonatal sepsis', 'gentamicin']}
+    <Finder items={items} sections={SECTIONS.filter((s) => items.some((i) => i.section === s.name))} placeholder="Type a child’s condition or a drug…"
+      examples={['neonatal sepsis', 'pneumonia', 'typhoid', 'UTI', 'scrub typhus', 'meningitis', 'amoxicillin', 'gentamicin']}
       render={(it) => <Card it={it} weight={w} />}
       extra={(section) => section === 'Paediatrics' && (
         <label className="mt-2 flex items-center gap-2 text-[0.9375rem]">
