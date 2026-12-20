@@ -6,7 +6,7 @@ import { loadAmrtg, loadAmrtgMeta, loadDrugs, loadSources } from '@/lib/content'
 import { BETA_LACTAM_CLASSES, type WardDrug } from '@/lib/amrtg';
 
 export const metadata: Metadata = {
-  title: 'Ward: start an antibiotic (ICMR AMRTG 2025)',
+  title: 'Ward mode: what the guidelines recommend (ICMR AMRTG 2025)',
   description: 'Every ICMR AMRTG 2025 syndrome at the bedside: first line, alternatives and comments exactly as ICMR gives them, linked to the source.',
 };
 

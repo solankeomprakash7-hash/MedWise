@@ -45,12 +45,12 @@ export function WardMode({ entries, drugs, checkedOn }: Props) {
     <div>
       <header>
         <p className="label !text-[0.8125rem] text-muted">Ward mode</p>
-        <h1 className="text-[2rem] leading-tight sm:text-[2.5rem]">Start an antibiotic</h1>
-        <p className="mt-2 text-lg text-ink-soft">Every regimen here is from ICMR AMRTG 2025, linked to its page.</p>
+        <h1 className="text-[2rem] leading-tight sm:text-[2.5rem]">What the guidelines recommend</h1>
+        <p className="mt-2 text-lg text-ink-soft">Recommendations from ICMR AMRTG 2025, each linked to its page.</p>
       </header>
       <p className="mt-4 flex gap-2 rounded-[8px] border border-rule bg-paper p-3 text-[0.9375rem] text-ink-soft">
         <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
-        <span>Decision support for learning. Nothing you enter is saved or sent. Regimens reproduced from ICMR AMRTG 2025 for learning. Confirm with your local antibiogram, hospital policy and consultant.</span>
+        <span>For learning. Nothing you enter is saved or sent. Recommendations reproduced from ICMR AMRTG 2025. Confirm with your local antibiogram, hospital policy and consultant.</span>
       </p>
 
       {!sel ? (
@@ -236,8 +236,43 @@ function RowCard({ r, drugs, allergy, renal }: { r: AmrtgEntry; drugs: Record<st
         </div>
       )}
 
-      {r.annexure_url && <p className="mt-4"><a href={r.annexure_url} target="_blank" rel="noopener" className="font-semibold text-marker underline underline-offset-4">Likely organisms (ICMR annexure)</a></p>}
+      <LearnMore r={r} drugs={drugs} />
       {source}
     </article>
+  );
+}
+
+const AWARE_MEANING: Record<string, string> = {
+  Access: 'first choice for common infections, lower resistance potential',
+  Watch: 'higher resistance potential, use only when needed',
+  Reserve: 'last resort for multidrug-resistant infections',
+};
+
+/** Learn more: links to each drug page, WHO AWaRe meaning and ICMR's likely-organisms annexure. No reasoning of our own. */
+function LearnMore({ r, drugs }: { r: AmrtgEntry; drugs: Record<string, WardDrug> }) {
+  const ids = r.drugs_mentioned.filter((id) => drugs[id]);
+  if (!ids.length && !r.annexure_url) return null;
+  const groups = [...new Set(ids.map((id) => drugs[id].aware).filter((a): a is string => !!a && a in AWARE_MEANING))];
+  return (
+    <details className="mt-4 rounded-[8px] border border-rule-strong bg-paper p-3">
+      <summary className="min-h-8 cursor-pointer font-semibold">Learn more about this recommendation</summary>
+      <div className="mt-2 space-y-3 text-[0.9375rem]">
+        {r.annexure_url && <p><a href={r.annexure_url} target="_blank" rel="noopener" className="font-semibold text-marker underline underline-offset-4">Likely organisms (ICMR annexure)</a></p>}
+        {ids.length > 0 && (
+          <div>
+            <p className="text-ink-soft">Read the drug pages for spectrum, dosing, kidney adjustment and interactions:</p>
+            <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
+              {ids.map((id) => <li key={id}><Link href={`/reference/drugs/${id}`} className="font-semibold text-marker underline underline-offset-4">{drugs[id].name}</Link></li>)}
+            </ul>
+          </div>
+        )}
+        {groups.length > 0 && (
+          <ul className="space-y-1 text-ink-soft">
+            {groups.map((g) => <li key={g}><span className={cx('rounded-full px-1.5 text-[0.75rem] font-semibold', AWARE[g])}>{g}</span> WHO AWaRe: {AWARE_MEANING[g]}.</li>)}
+          </ul>
+        )}
+        <p className="text-muted">This app does not add reasons of its own. The treating clinician decides.</p>
+      </div>
+    </details>
   );
 }
