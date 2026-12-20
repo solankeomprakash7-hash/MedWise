@@ -2,6 +2,8 @@
 
 For the Paediatrics section of Bug & Drug. Made 20 Dec 2026.
 
+**Live copy for ticking:** Claude Sheet "Paediatric sources to verify" (https://claude.ai/artifact/CQBxyniN6rJLG6EVJ8sXZt). That sheet is the master; this file is a snapshot.
+
 **How to use this list:** in the **Use?** column write **Y** (we use it on the ward), **N** (skip) or **?** (not sure). Add anything missing at the bottom.
 
 **Check** column:
@@ -17,7 +19,7 @@ Already used on the site today: ICMR AMRTG 2025, WHO AWaRe book 2022, WHO Pocket
 | # | Source | Latest edition found | Good for | Check | Use? |
 |---|---|---|---|---|---|
 | A1 | Nelson Textbook of Pediatrics (Kliegman) | 22nd ed, 2024 | Disease chapters, background | ✅ | |
-| A2 | Nelson's Pediatric Antimicrobial Therapy (AAP, Palazzi, Bradley) | 2026, 32nd ed (new edition every year) | Antibiotic choice and per-kg doses, by infection and by drug | ✅ | |
+| A2 | Nelson's Pediatric Antimicrobial Therapy (AAP, Palazzi, Bradley) | 2026, 32nd ed (new edition every year) | Antibiotic choice and per-kg doses, by infection and by drug | ✅ | **Y** (owner) |
 | A3 | The Harriet Lane Handbook (Johns Hopkins) | 24th ed, 2026 | Drug doses (formulary chapter) | ✅ | |
 | A4 | AAP Red Book: Report of the Committee on Infectious Diseases | 2024–2027, 33rd ed | Infection-by-infection treatment, vaccines | ✅ | |
 | A5 | Ghai Essential Pediatrics | ⚠️ check (10th ed?) | Indian textbook, MBBS level | ⚠️ | |
@@ -29,7 +31,7 @@ Already used on the site today: ICMR AMRTG 2025, WHO AWaRe book 2022, WHO Pocket
 | # | Source | Latest edition found | Good for | Check | Use? |
 |---|---|---|---|---|---|
 | B1 | IAP Standard Treatment Guidelines 2022 (Remesh Kumar R, Jaypee) | Published 2023, about 1,076 pages | The compilation you mentioned, I think. Condition-wise treatment | ✅ | |
-| B2 | IAP National Treatment Guidelines (Basavaraja GV, Khalatkar VM, Jaypee) | 2025 (IAP President's Action Plan 2024–25), 50+ topics | Newer IAP compendium. May replace B1 | ✅ | |
+| B2 | IAP National Treatment Guidelines (Basavaraja GV, Khalatkar VM, Jaypee) | 2025 (IAP President's Action Plan 2024–25), 50+ topics | Newer IAP compendium. May replace B1 | ✅ | **Y** (owner) |
 | B3 | IAP Drug Formulary (iapdrugformulary.com) | 6th print ed, 2024; web update 2025 (1) | Indian paediatric doses, Indian brands | ✅ | |
 | B4 | IAP ACVIP immunisation schedule | ⚠️ check year | Vaccines only | ⚠️ | |
 | B5 | NNF Clinical Practice Guidelines (nnfi.org, also on MAGICapp) | Being revised with GRADE; "Antibiotic Stewardship in Neonatal Care" Dec 2021 | Neonatal sepsis, stewardship in NICU | ✅ site seen | |
