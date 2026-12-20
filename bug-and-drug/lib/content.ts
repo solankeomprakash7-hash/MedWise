@@ -21,6 +21,9 @@ export const loadSources = () => z.array(SourceSchema).parse(read('data/sources.
 export const loadDrugClasses = () => z.array(DrugClassSchema).parse(read('data/drug-classes.json')).sort((a, b) => a.order - b.order);
 export const loadOrganismGroups = () => z.array(OrganismGroupSchema).parse(read('data/organism-groups.json')).sort((a, b) => a.order - b.order);
 export const loadDrugs = () => z.array(DrugSchema).parse(read('data/drugs.json'));
+/** Antivirals, antifungals and eye drops named in ICMR AMRTG: drug pages only, not on the Spectrum Matrix. */
+export const loadOtherDrugs = () => z.array(DrugSchema).parse(read('data/other-drugs.json'));
+export const loadAllDrugs = () => [...loadDrugs(), ...loadOtherDrugs()];
 export const loadOrganisms = () => z.array(OrganismSchema).parse(read('data/organisms.json'));
 export const loadPearls = () => z.array(PearlSchema).parse(read('data/redundancy-pearls.json'));
 export const loadCoverage = () => z.array(CoverageSchema).parse(read('data/coverage.json'));

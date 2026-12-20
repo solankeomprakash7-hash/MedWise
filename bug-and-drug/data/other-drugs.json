@@ -1,0 +1,1088 @@
+[
+  {
+    "id": "acyclovir",
+    "name": "Acyclovir",
+    "aka": "Aciclovir",
+    "class": "antivirals",
+    "aware": "Not classified",
+    "aware_note": "WHO AWaRe groups antibiotics only; this drug is not in it.",
+    "routes": [
+      "IV",
+      "Oral"
+    ],
+    "mechanism": "other",
+    "mechanism_note": "Inhibits viral DNA polymerase after activation inside infected cells.",
+    "summary": "Herpes simplex and varicella-zoster antiviral; IV for encephalitis and severe or immunocompromised infection.",
+    "doses": [
+      {
+        "setting": "Herpes simplex encephalitis (adult)",
+        "dose": "10 mg/kg IV every 8 h, each over 1 h, for 10 days"
+      },
+      {
+        "setting": "Mucocutaneous HSV, immunocompromised (adult)",
+        "dose": "5 mg/kg IV every 8 h for 7 days"
+      },
+      {
+        "setting": "Zoster, immunocompromised (adult)",
+        "dose": "10 mg/kg IV every 8 h for 7 days"
+      }
+    ],
+    "dose_source": "fda-acyclovir",
+    "renal_adjustment": "IV: CrCl 25–50 mL/min same dose every 12 h; 10–25 every 24 h; 0–10 half dose every 24 h. Give the dose after haemodialysis.",
+    "pregnancy": "Decades of data with acyclovir and valacyclovir in pregnancy have not shown a rise in major birth defects (valacyclovir label).",
+    "administration": [
+      "Infuse over at least 1 hour; never as a bolus, IM or subcutaneous.",
+      "Obese patients: dose on ideal body weight.",
+      "Do not exceed 20 mg/kg every 8 h."
+    ],
+    "toxicities": [
+      "Phlebitis at the drip site (about 9%)",
+      "Rise in creatinine or urea (5–10%, more with fast infusion)",
+      "Nausea and vomiting (about 7%)",
+      "Acute kidney injury; TTP/HUS in immunocompromised patients"
+    ],
+    "monitoring": [
+      "Kidney function and urine output; keep the patient well hydrated."
+    ],
+    "interactions": [
+      "Other nephrotoxic drugs: higher risk of kidney injury."
+    ],
+    "quirks": [
+      "Crystal nephropathy is the classic trap: slow infusion and good hydration prevent it."
+    ],
+    "india_notes": [],
+    "brands": [],
+    "brands_note": "Brand examples not added yet.",
+    "sources": [
+      "fda-acyclovir",
+      "fda-valacyclovir"
+    ],
+    "reviewed": false,
+    "last_reviewed": null
+  },
+  {
+    "id": "valacyclovir",
+    "name": "Valacyclovir",
+    "aka": "Valaciclovir",
+    "class": "antivirals",
+    "aware": "Not classified",
+    "aware_note": "WHO AWaRe groups antibiotics only; this drug is not in it.",
+    "routes": [
+      "Oral"
+    ],
+    "mechanism": "other",
+    "mechanism_note": "Converted to acyclovir, which inhibits viral DNA polymerase after activation inside infected cells.",
+    "summary": "Oral prodrug of acyclovir for zoster and genital herpes.",
+    "doses": [
+      {
+        "setting": "Herpes zoster",
+        "dose": "1 g orally 3 times daily for 7 days"
+      },
+      {
+        "setting": "Genital herpes, first episode",
+        "dose": "1 g orally twice daily for 10 days"
+      },
+      {
+        "setting": "Genital herpes, recurrence",
+        "dose": "500 mg orally twice daily for 3 days"
+      }
+    ],
+    "dose_source": "fda-valacyclovir",
+    "renal_adjustment": "Zoster: CrCl 30–49 mL/min 1 g every 12 h; 10–29 1 g every 24 h; under 10 500 mg every 24 h. Give after haemodialysis.",
+    "pregnancy": "Decades of data with valacyclovir and acyclovir have not shown a rise in major birth defects.",
+    "administration": [
+      "With or without food."
+    ],
+    "toxicities": [
+      "Headache, nausea, abdominal pain",
+      "Acute kidney injury (elderly, dehydrated, nephrotoxic drugs, unadjusted dose)",
+      "Confusion, agitation, hallucinations (elderly, kidney impairment)",
+      "TTP/HUS at 8 g/day in advanced HIV and transplant patients"
+    ],
+    "monitoring": [
+      "Kidney function in the elderly."
+    ],
+    "interactions": [
+      "No clinically significant drug interactions known (label)."
+    ],
+    "quirks": [
+      "Reduce the dose in kidney impairment: CNS toxicity is the usual sign of excess."
+    ],
+    "india_notes": [],
+    "brands": [],
+    "brands_note": "Brand examples not added yet.",
+    "sources": [
+      "fda-valacyclovir"
+    ],
+    "reviewed": false,
+    "last_reviewed": null
+  },
+  {
+    "id": "famciclovir",
+    "name": "Famciclovir",
+    "class": "antivirals",
+    "aware": "Not classified",
+    "aware_note": "WHO AWaRe groups antibiotics only; this drug is not in it.",
+    "routes": [
+      "Oral"
+    ],
+    "mechanism": "other",
+    "mechanism_note": "Converted to penciclovir, which inhibits viral DNA polymerase after activation inside infected cells.",
+    "summary": "Oral prodrug of penciclovir for zoster and herpes simplex.",
+    "doses": [
+      {
+        "setting": "Herpes zoster",
+        "dose": "500 mg orally every 8 h for 7 days"
+      },
+      {
+        "setting": "Recurrent genital herpes",
+        "dose": "1000 mg orally twice daily for 1 day"
+      },
+      {
+        "setting": "Cold sores",
+        "dose": "1500 mg orally once"
+      }
+    ],
+    "dose_source": "fda-famciclovir",
+    "renal_adjustment": "Reduce by creatinine clearance (label table). Kidney failure has followed doses too high for kidney function.",
+    "pregnancy": "Pharmacovigilance data have not shown a drug-associated risk of birth defects.",
+    "administration": [
+      "With or without food."
+    ],
+    "toxicities": [
+      "Headache, nausea",
+      "Acute kidney injury with unadjusted doses"
+    ],
+    "monitoring": [],
+    "interactions": [
+      "Probenecid: may raise penciclovir levels."
+    ],
+    "quirks": [],
+    "india_notes": [],
+    "brands": [],
+    "brands_note": "Brand examples not added yet.",
+    "sources": [
+      "fda-famciclovir"
+    ],
+    "reviewed": false,
+    "last_reviewed": null
+  },
+  {
+    "id": "ganciclovir",
+    "name": "Ganciclovir",
+    "class": "antivirals",
+    "aware": "Not classified",
+    "aware_note": "WHO AWaRe groups antibiotics only; this drug is not in it.",
+    "routes": [
+      "IV"
+    ],
+    "mechanism": "other",
+    "mechanism_note": "Inhibits viral DNA polymerase after activation inside infected cells.",
+    "summary": "IV anti-CMV drug; marrow toxicity limits it.",
+    "doses": [
+      {
+        "setting": "CMV retinitis, induction",
+        "dose": "5 mg/kg IV every 12 h, each over 1 h, for 14–21 days"
+      },
+      {
+        "setting": "CMV retinitis, maintenance",
+        "dose": "5 mg/kg IV once daily"
+      },
+      {
+        "setting": "CMV prevention in transplant, induction",
+        "dose": "5 mg/kg IV every 12 h for 7–14 days"
+      }
+    ],
+    "dose_source": "fda-ganciclovir",
+    "renal_adjustment": "Reduce by creatinine clearance (label table).",
+    "pregnancy": "Fetal toxicity and teratogenicity in animals; pregnancy test before starting. Breastfeeding not recommended.",
+    "administration": [
+      "IV infusion over 1 hour only, into a vein with good flow; never bolus, IM or subcutaneous (high pH).",
+      "Keep the patient well hydrated."
+    ],
+    "toxicities": [
+      "Neutropenia, anaemia, thrombocytopenia (boxed warning)",
+      "Fever, diarrhoea, nausea",
+      "Rise in creatinine",
+      "Impaired fertility; mutagenic and carcinogenic in animals (boxed warning)"
+    ],
+    "monitoring": [
+      "Full blood count often; do not start if neutrophils <500/µL, platelets <25,000/µL or haemoglobin <8 g/dL.",
+      "Kidney function."
+    ],
+    "interactions": [
+      "Drugs cleared by the same kidney route: levels of both rise in kidney impairment."
+    ],
+    "quirks": [
+      "Handle as a cytotoxic drug."
+    ],
+    "india_notes": [],
+    "brands": [],
+    "brands_note": "Brand examples not added yet.",
+    "sources": [
+      "fda-ganciclovir"
+    ],
+    "reviewed": false,
+    "last_reviewed": null
+  },
+  {
+    "id": "valganciclovir",
+    "name": "Valganciclovir",
+    "class": "antivirals",
+    "aware": "Not classified",
+    "aware_note": "WHO AWaRe groups antibiotics only; this drug is not in it.",
+    "routes": [
+      "Oral"
+    ],
+    "mechanism": "other",
+    "mechanism_note": "Converted to ganciclovir, which inhibits viral DNA polymerase after activation inside infected cells.",
+    "summary": "Oral prodrug of ganciclovir for CMV treatment and prevention.",
+    "doses": [
+      {
+        "setting": "CMV retinitis, induction",
+        "dose": "900 mg orally twice daily for 21 days"
+      },
+      {
+        "setting": "CMV retinitis, maintenance",
+        "dose": "900 mg orally once daily"
+      },
+      {
+        "setting": "CMV prevention, kidney transplant",
+        "dose": "900 mg orally once daily, from within 10 days until day 200"
+      }
+    ],
+    "dose_source": "fda-valganciclovir",
+    "renal_adjustment": "CrCl 40–59 mL/min: 450 mg twice daily (induction), 450 mg once daily (maintenance); 25–39: 450 mg once daily, 450 mg every 2 days. Lower clearances: see label; no tablet dose on haemodialysis.",
+    "pregnancy": "Expected to share ganciclovir's fetal toxicity. Breastfeeding not recommended.",
+    "administration": [
+      "Take with food; do not break or crush tablets."
+    ],
+    "toxicities": [
+      "Neutropenia, anaemia, thrombocytopenia, marrow failure (boxed warning)",
+      "Acute kidney injury",
+      "Impaired fertility; fetal toxicity (boxed warning)"
+    ],
+    "monitoring": [
+      "Full blood count and creatinine regularly."
+    ],
+    "interactions": [
+      "Interactions as for ganciclovir."
+    ],
+    "quirks": [],
+    "india_notes": [],
+    "brands": [],
+    "brands_note": "Brand examples not added yet.",
+    "sources": [
+      "fda-valganciclovir"
+    ],
+    "reviewed": false,
+    "last_reviewed": null
+  },
+  {
+    "id": "oseltamivir",
+    "name": "Oseltamivir",
+    "class": "antivirals",
+    "aware": "Not classified",
+    "aware_note": "WHO AWaRe groups antibiotics only; this drug is not in it.",
+    "routes": [
+      "Oral"
+    ],
+    "mechanism": "other",
+    "mechanism_note": "Blocks influenza neuraminidase so new virus cannot be released from infected cells.",
+    "summary": "Neuraminidase inhibitor for influenza treatment and prophylaxis.",
+    "doses": [
+      {
+        "setting": "Influenza treatment (13 years and over)",
+        "dose": "75 mg orally twice daily for 5 days"
+      },
+      {
+        "setting": "Influenza prophylaxis (13 years and over)",
+        "dose": "75 mg orally once daily for at least 10 days"
+      }
+    ],
+    "dose_source": "fda-oseltamivir",
+    "renal_adjustment": "Treatment: CrCl >30–60 mL/min 30 mg twice daily; >10–30 30 mg once daily; haemodialysis 30 mg, then 30 mg after every session.",
+    "pregnancy": "Published epidemiological data do not suggest a rise in birth defects in any trimester.",
+    "administration": [
+      "With or without food; food may improve tolerance."
+    ],
+    "toxicities": [
+      "Nausea, vomiting, headache",
+      "Serious skin reactions (SJS, TEN)",
+      "Confusion or abnormal behaviour, mainly in children"
+    ],
+    "monitoring": [],
+    "interactions": [
+      "Live attenuated (nasal) influenza vaccine: avoid from 2 weeks before to 48 h after oseltamivir."
+    ],
+    "quirks": [],
+    "india_notes": [],
+    "brands": [],
+    "brands_note": "Brand examples not added yet.",
+    "sources": [
+      "fda-oseltamivir"
+    ],
+    "reviewed": false,
+    "last_reviewed": null
+  },
+  {
+    "id": "trifluridine",
+    "name": "Trifluridine",
+    "aka": "Trifluorothymidine",
+    "class": "antivirals",
+    "aware": "Not classified",
+    "aware_note": "WHO AWaRe groups antibiotics only; this drug is not in it.",
+    "routes": [
+      "Topical"
+    ],
+    "mechanism": "other",
+    "mechanism_note": "Nucleoside analogue that disrupts viral DNA synthesis.",
+    "summary": "Topical antiviral for herpes simplex keratitis (eye drops, 1%).",
+    "doses": [
+      {
+        "setting": "Herpes simplex epithelial keratitis",
+        "dose": "1 drop every 2 h while awake (max 9 drops/day) until healed, then 1 drop every 4 h (min 5/day) for 7 more days"
+      }
+    ],
+    "dose_source": "fda-trifluridine",
+    "pregnancy": "Negligible systemic absorption; use in pregnancy only if clearly needed.",
+    "administration": [
+      "Do not use continuously for more than 21 days (corneal toxicity).",
+      "Consider other treatment if no improvement in 7 days or not healed by 14 days."
+    ],
+    "toxicities": [
+      "Burning or stinging on instillation (4.6%)",
+      "Eyelid oedema (2.8%)",
+      "Punctate keratopathy, raised eye pressure"
+    ],
+    "monitoring": [],
+    "interactions": [],
+    "quirks": [],
+    "india_notes": [],
+    "brands": [],
+    "brands_note": "Brand examples not added yet.",
+    "sources": [
+      "fda-trifluridine"
+    ],
+    "reviewed": false,
+    "last_reviewed": null
+  },
+  {
+    "id": "fluconazole",
+    "name": "Fluconazole",
+    "class": "azoles",
+    "aware": "Not classified",
+    "aware_note": "WHO AWaRe groups antibiotics only; this drug is not in it.",
+    "routes": [
+      "Oral",
+      "IV"
+    ],
+    "mechanism": "other",
+    "mechanism_note": "Blocks ergosterol synthesis (lanosterol 14α-demethylase) in the fungal cell membrane.",
+    "summary": "Triazole for Candida (not C. krusei) and Cryptococcus; same dose orally and IV.",
+    "doses": [
+      {
+        "setting": "Oral thrush",
+        "dose": "200 mg on day 1, then 100 mg once daily for at least 2 weeks"
+      },
+      {
+        "setting": "Oesophageal candidiasis",
+        "dose": "200 mg on day 1, then 100–400 mg once daily for at least 3 weeks"
+      },
+      {
+        "setting": "Vaginal candidiasis",
+        "dose": "150 mg orally once"
+      },
+      {
+        "setting": "Cryptococcal meningitis",
+        "dose": "400 mg on day 1, then 200–400 mg once daily"
+      }
+    ],
+    "dose_source": "fda-fluconazole",
+    "renal_adjustment": "After the loading dose: CrCl ≤50 mL/min (not on dialysis) half dose; haemodialysis full dose after each session.",
+    "pregnancy": "Avoid in pregnancy except severe or life-threatening fungal infection.",
+    "administration": [
+      "Oral absorption is almost complete: oral dose equals IV dose.",
+      "A loading dose of twice the daily dose on day 1."
+    ],
+    "toxicities": [
+      "Headache, nausea, abdominal pain",
+      "Liver test abnormalities",
+      "QT prolongation"
+    ],
+    "monitoring": [
+      "Liver tests in long courses."
+    ],
+    "interactions": [
+      "QT-prolonging drugs metabolised by CYP3A4 (e.g. erythromycin, pimozide, quinidine): contraindicated."
+    ],
+    "quirks": [],
+    "india_notes": [],
+    "brands": [],
+    "brands_note": "Brand examples not added yet.",
+    "sources": [
+      "fda-fluconazole",
+      "harrison-22"
+    ],
+    "reviewed": false,
+    "last_reviewed": null
+  },
+  {
+    "id": "itraconazole",
+    "name": "Itraconazole",
+    "class": "azoles",
+    "aware": "Not classified",
+    "aware_note": "WHO AWaRe groups antibiotics only; this drug is not in it.",
+    "routes": [
+      "Oral"
+    ],
+    "mechanism": "other",
+    "mechanism_note": "Blocks ergosterol synthesis in the fungal cell membrane.",
+    "summary": "Triazole for histoplasmosis, blastomycosis, aspergillosis and nail infection; absorption depends on the form.",
+    "doses": [
+      {
+        "setting": "Histoplasmosis, blastomycosis",
+        "dose": "200 mg once daily, up to 400 mg/day in 2 doses"
+      },
+      {
+        "setting": "Aspergillosis",
+        "dose": "200–400 mg daily"
+      },
+      {
+        "setting": "Life-threatening infection, loading",
+        "dose": "200 mg 3 times daily for the first 3 days"
+      }
+    ],
+    "dose_source": "fda-itraconazole",
+    "renal_adjustment": "Limited data; use with caution.",
+    "hepatic_adjustment": "Limited data; use with caution. Rare serious hepatotoxicity.",
+    "pregnancy": "Teratogenic in animals at high doses.",
+    "administration": [
+      "Capsules with a full meal, swallowed whole.",
+      "Capsules and oral solution are not interchangeable.",
+      "Treat systemic infection for at least 3 months."
+    ],
+    "toxicities": [
+      "Rare serious liver injury, including liver failure",
+      "Heart failure (boxed warning)"
+    ],
+    "monitoring": [
+      "Liver tests if symptoms of liver disease."
+    ],
+    "interactions": [
+      "Potent CYP3A4 inhibitor: raises levels of many drugs, some to dangerous levels (boxed warning)."
+    ],
+    "quirks": [
+      "Do not use for nail infection if the patient has heart failure."
+    ],
+    "india_notes": [],
+    "brands": [],
+    "brands_note": "Brand examples not added yet.",
+    "sources": [
+      "fda-itraconazole",
+      "harrison-22"
+    ],
+    "reviewed": false,
+    "last_reviewed": null
+  },
+  {
+    "id": "voriconazole",
+    "name": "Voriconazole",
+    "class": "azoles",
+    "aware": "Not classified",
+    "aware_note": "WHO AWaRe groups antibiotics only; this drug is not in it.",
+    "routes": [
+      "IV",
+      "Oral"
+    ],
+    "mechanism": "other",
+    "mechanism_note": "Blocks ergosterol synthesis in the fungal cell membrane.",
+    "summary": "Triazole for invasive aspergillosis and serious Candida, Scedosporium and Fusarium infection; many interactions and visual side effects.",
+    "doses": [
+      {
+        "setting": "Invasive aspergillosis, IV loading",
+        "dose": "6 mg/kg IV every 12 h for the first 24 h"
+      },
+      {
+        "setting": "Invasive aspergillosis, IV maintenance",
+        "dose": "4 mg/kg IV every 12 h"
+      },
+      {
+        "setting": "Oral maintenance",
+        "dose": "200 mg every 12 h (100–150 mg if under 40 kg)"
+      },
+      {
+        "setting": "Candidaemia, non-neutropenic",
+        "dose": "3–4 mg/kg IV every 12 h, or 200 mg orally every 12 h"
+      }
+    ],
+    "dose_source": "fda-voriconazole",
+    "renal_adjustment": "Avoid IV voriconazole if CrCl <50 mL/min (the IV vehicle accumulates); oral needs no change.",
+    "hepatic_adjustment": "Child-Pugh A or B: half the maintenance dose.",
+    "pregnancy": "Can cause fetal harm.",
+    "administration": [
+      "IV: dilute to 5 mg/mL or less; infuse no faster than 3 mg/kg per hour."
+    ],
+    "toxicities": [
+      "Visual disturbances, hallucinations",
+      "Liver injury",
+      "QT prolongation",
+      "Rash, photosensitivity; severe skin reactions",
+      "Adrenal suppression with corticosteroids"
+    ],
+    "monitoring": [
+      "Liver tests at start and during treatment.",
+      "Potassium, magnesium and calcium before starting.",
+      "Vision if treatment goes beyond 28 days."
+    ],
+    "interactions": [
+      "Strong CYP3A4 inhibitor; also a CYP2C19/2C9 substrate: check every co-prescribed drug."
+    ],
+    "quirks": [
+      "Advise sun protection."
+    ],
+    "india_notes": [],
+    "brands": [],
+    "brands_note": "Brand examples not added yet.",
+    "sources": [
+      "fda-voriconazole"
+    ],
+    "reviewed": false,
+    "last_reviewed": null
+  },
+  {
+    "id": "posaconazole",
+    "name": "Posaconazole",
+    "class": "azoles",
+    "aware": "Not classified",
+    "aware_note": "WHO AWaRe groups antibiotics only; this drug is not in it.",
+    "routes": [
+      "Oral",
+      "IV"
+    ],
+    "mechanism": "other",
+    "mechanism_note": "Blocks ergosterol synthesis in the fungal cell membrane.",
+    "summary": "Broad triazole for prophylaxis of invasive Aspergillus and Candida infection and for invasive aspergillosis.",
+    "doses": [
+      {
+        "setting": "All indications",
+        "dose": "Dose depends on the form: delayed-release tablet, oral suspension and IV are not interchangeable. Follow the label for each form."
+      }
+    ],
+    "dose_source": "fda-posaconazole",
+    "renal_adjustment": "Severe kidney impairment: watch for breakthrough fungal infection.",
+    "pregnancy": "Can cause fetal harm (animal data).",
+    "administration": [
+      "IV: through an in-line filter, over about 90 minutes via a central line; never as a bolus.",
+      "Oral suspension with a full meal."
+    ],
+    "toxicities": [
+      "QT prolongation and torsades",
+      "Liver injury",
+      "Hypokalaemia; pseudoaldosteronism (hypertension)"
+    ],
+    "monitoring": [
+      "Potassium, magnesium and calcium before and during treatment.",
+      "Blood pressure; liver tests."
+    ],
+    "interactions": [
+      "Contraindicated with sirolimus, pimozide, quinidine and CYP3A4-metabolised statins.",
+      "Raises ciclosporin and tacrolimus levels: reduce dose and monitor levels."
+    ],
+    "quirks": [],
+    "india_notes": [],
+    "brands": [],
+    "brands_note": "Brand examples not added yet.",
+    "sources": [
+      "fda-posaconazole"
+    ],
+    "reviewed": false,
+    "last_reviewed": null
+  },
+  {
+    "id": "isavuconazole",
+    "name": "Isavuconazole",
+    "aka": "Isavuconazonium",
+    "class": "azoles",
+    "aware": "Not classified",
+    "aware_note": "WHO AWaRe groups antibiotics only; this drug is not in it.",
+    "routes": [
+      "IV",
+      "Oral"
+    ],
+    "mechanism": "other",
+    "mechanism_note": "Blocks ergosterol synthesis in the fungal cell membrane.",
+    "summary": "Triazole for invasive aspergillosis and mucormycosis, given as the prodrug isavuconazonium.",
+    "doses": [
+      {
+        "setting": "Loading (IV or oral)",
+        "dose": "372 mg isavuconazonium sulfate every 8 h for 6 doses (48 h)"
+      },
+      {
+        "setting": "Maintenance (IV or oral)",
+        "dose": "372 mg once daily, starting 12–24 h after the last loading dose"
+      }
+    ],
+    "dose_source": "fda-isavuconazole",
+    "hepatic_adjustment": "Severe impairment: only if benefit outweighs risk; monitor.",
+    "pregnancy": "Can cause fetal harm (animal data). Stop breastfeeding during treatment.",
+    "administration": [
+      "IV through an in-line filter over at least 1 hour.",
+      "Capsules with or without food.",
+      "372 mg isavuconazonium sulfate = 200 mg isavuconazole."
+    ],
+    "toxicities": [
+      "Nausea, vomiting, diarrhoea, headache",
+      "Raised liver tests; serious liver injury",
+      "Hypokalaemia",
+      "Infusion reactions; anaphylaxis"
+    ],
+    "monitoring": [
+      "Liver tests at start and during treatment."
+    ],
+    "interactions": [
+      "Strong CYP3A4 inhibitors (e.g. ketoconazole) and strong inducers: contraindicated."
+    ],
+    "quirks": [],
+    "india_notes": [],
+    "brands": [],
+    "brands_note": "Brand examples not added yet.",
+    "sources": [
+      "fda-isavuconazole"
+    ],
+    "reviewed": false,
+    "last_reviewed": null
+  },
+  {
+    "id": "amphotericin-b",
+    "name": "Amphotericin B",
+    "aka": "Liposomal amphotericin B; Amphotericin B deoxycholate; AmBisome",
+    "class": "polyenes",
+    "aware": "Not classified",
+    "aware_note": "WHO AWaRe groups antibiotics only; this drug is not in it.",
+    "routes": [
+      "IV",
+      "Topical"
+    ],
+    "mechanism": "other",
+    "mechanism_note": "Binds ergosterol and punches pores in the fungal cell membrane.",
+    "summary": "Broad polyene antifungal. Conventional and liposomal forms have very different doses.",
+    "doses": [
+      {
+        "setting": "Conventional (deoxycholate)",
+        "dose": "0.5–0.7 mg/kg IV once daily, up to 1 mg/kg/day; never above 1.5 mg/kg/day"
+      },
+      {
+        "setting": "Liposomal (AmBisome)",
+        "dose": "3–5 mg/kg IV once daily for systemic Aspergillus, Candida, Cryptococcus; 6 mg/kg/day for cryptococcal meningitis in HIV"
+      },
+      {
+        "setting": "Liposomal, empirical (febrile neutropenia)",
+        "dose": "3 mg/kg IV once daily"
+      }
+    ],
+    "dose_source": "fda-amphotericin-b",
+    "pregnancy": "Systemic fungal infections have been treated in pregnancy without obvious effect on the fetus (conventional label).",
+    "administration": [
+      "The forms are not interchangeable mg for mg: confirm the product before every dose.",
+      "Conventional: infuse over 2–6 hours at 0.1 mg/mL in 5% dextrose; a 1 mg test dose may be given.",
+      "Liposomal: infuse over about 2 hours; reconstitute with sterile water, not saline; flush lines with 5% dextrose."
+    ],
+    "toxicities": [
+      "Fever, chills, rigors during infusion",
+      "Kidney injury",
+      "Hypokalaemia, hypomagnesaemia",
+      "Anaemia; phlebitis"
+    ],
+    "monitoring": [
+      "Creatinine, potassium and magnesium often."
+    ],
+    "interactions": [
+      "Corticosteroids: worsen hypokalaemia.",
+      "Digoxin: toxicity rises with amphotericin-induced hypokalaemia.",
+      "Other nephrotoxic drugs and antineoplastics: added kidney toxicity."
+    ],
+    "quirks": [
+      "Overdose of conventional amphotericin can stop the heart: a liposomal dose given as conventional is fatal."
+    ],
+    "india_notes": [],
+    "brands": [],
+    "brands_note": "Brand examples not added yet.",
+    "sources": [
+      "fda-amphotericin-b",
+      "fda-amphotericin-b-liposomal"
+    ],
+    "reviewed": false,
+    "last_reviewed": null
+  },
+  {
+    "id": "caspofungin",
+    "name": "Caspofungin",
+    "class": "echinocandins",
+    "aware": "Not classified",
+    "aware_note": "WHO AWaRe groups antibiotics only; this drug is not in it.",
+    "routes": [
+      "IV"
+    ],
+    "mechanism": "other",
+    "mechanism_note": "Blocks β-(1,3)-D-glucan synthesis in the fungal cell wall.",
+    "summary": "Echinocandin for candidaemia and invasive candidiasis; also aspergillosis salvage.",
+    "doses": [
+      {
+        "setting": "Most indications",
+        "dose": "70 mg IV on day 1, then 50 mg once daily"
+      },
+      {
+        "setting": "Oesophageal candidiasis",
+        "dose": "50 mg IV once daily, no loading dose"
+      }
+    ],
+    "dose_source": "fda-caspofungin",
+    "renal_adjustment": "No adjustment.",
+    "hepatic_adjustment": "Moderate impairment: 35 mg once daily after the 70 mg loading dose.",
+    "pregnancy": "Can cause fetal harm (animal data).",
+    "administration": [
+      "Slow IV infusion over about 1 hour; never a bolus.",
+      "Do not dilute in dextrose-containing fluids."
+    ],
+    "toxicities": [
+      "Diarrhoea, fever",
+      "Raised liver enzymes",
+      "Hypokalaemia",
+      "Histamine-type infusion reactions; anaphylaxis"
+    ],
+    "monitoring": [
+      "Liver tests if abnormal at start or rising."
+    ],
+    "interactions": [
+      "Rifampicin: use 70 mg daily.",
+      "Ciclosporin: raised liver enzymes.",
+      "Tacrolimus: monitor levels."
+    ],
+    "quirks": [],
+    "india_notes": [],
+    "brands": [],
+    "brands_note": "Brand examples not added yet.",
+    "sources": [
+      "fda-caspofungin"
+    ],
+    "reviewed": false,
+    "last_reviewed": null
+  },
+  {
+    "id": "micafungin",
+    "name": "Micafungin",
+    "class": "echinocandins",
+    "aware": "Not classified",
+    "aware_note": "WHO AWaRe groups antibiotics only; this drug is not in it.",
+    "routes": [
+      "IV"
+    ],
+    "mechanism": "other",
+    "mechanism_note": "Blocks β-(1,3)-D-glucan synthesis in the fungal cell wall.",
+    "summary": "Echinocandin for candidaemia, Candida peritonitis and oesophageal candidiasis.",
+    "doses": [
+      {
+        "setting": "Candidaemia, invasive candidiasis",
+        "dose": "100 mg IV once daily"
+      },
+      {
+        "setting": "Oesophageal candidiasis",
+        "dose": "150 mg IV once daily"
+      },
+      {
+        "setting": "Prophylaxis in stem cell transplant",
+        "dose": "50 mg IV once daily"
+      }
+    ],
+    "dose_source": "fda-micafungin",
+    "renal_adjustment": "No adjustment.",
+    "pregnancy": "Can cause fetal harm (animal data).",
+    "administration": [
+      "Infuse over 1 hour."
+    ],
+    "toxicities": [
+      "Diarrhoea, nausea, vomiting, fever",
+      "Liver injury",
+      "Haemolysis",
+      "Kidney impairment"
+    ],
+    "monitoring": [
+      "Liver and kidney function."
+    ],
+    "interactions": [
+      "Sirolimus, nifedipine, itraconazole: levels may rise; reduce their dose if needed."
+    ],
+    "quirks": [],
+    "india_notes": [],
+    "brands": [],
+    "brands_note": "Brand examples not added yet.",
+    "sources": [
+      "fda-micafungin"
+    ],
+    "reviewed": false,
+    "last_reviewed": null
+  },
+  {
+    "id": "anidulafungin",
+    "name": "Anidulafungin",
+    "class": "echinocandins",
+    "aware": "Not classified",
+    "aware_note": "WHO AWaRe groups antibiotics only; this drug is not in it.",
+    "routes": [
+      "IV"
+    ],
+    "mechanism": "other",
+    "mechanism_note": "Blocks β-(1,3)-D-glucan synthesis in the fungal cell wall.",
+    "summary": "Echinocandin for candidaemia and oesophageal candidiasis.",
+    "doses": [
+      {
+        "setting": "Candidaemia, other Candida infections",
+        "dose": "200 mg IV on day 1, then 100 mg once daily, for at least 14 days after the last positive culture"
+      },
+      {
+        "setting": "Oesophageal candidiasis",
+        "dose": "100 mg IV on day 1, then 50 mg once daily"
+      }
+    ],
+    "dose_source": "fda-anidulafungin",
+    "renal_adjustment": "No adjustment.",
+    "pregnancy": "Can cause fetal harm (animal data).",
+    "administration": [
+      "Infuse no faster than 1.1 mg/min (about 84 mL/h when made up per label)."
+    ],
+    "toxicities": [
+      "Hypokalaemia, nausea, diarrhoea, vomiting, fever",
+      "Liver injury",
+      "Infusion reactions; anaphylaxis"
+    ],
+    "monitoring": [
+      "Liver tests."
+    ],
+    "interactions": [
+      "No dose change with ciclosporin, voriconazole or tacrolimus (label)."
+    ],
+    "quirks": [
+      "Contraindicated in hereditary fructose intolerance; contains polysorbate 80 (not approved under 1 month of age)."
+    ],
+    "india_notes": [],
+    "brands": [],
+    "brands_note": "Brand examples not added yet.",
+    "sources": [
+      "fda-anidulafungin"
+    ],
+    "reviewed": false,
+    "last_reviewed": null
+  },
+  {
+    "id": "clotrimazole",
+    "name": "Clotrimazole",
+    "class": "azoles",
+    "aware": "Not classified",
+    "aware_note": "WHO AWaRe groups antibiotics only; this drug is not in it.",
+    "routes": [
+      "Topical"
+    ],
+    "mechanism": "other",
+    "mechanism_note": "Blocks ergosterol synthesis in the fungal cell membrane.",
+    "summary": "Topical azole for skin and mucosal Candida and tinea.",
+    "doses": [
+      {
+        "setting": "Skin candidiasis, tinea versicolor (1% solution)",
+        "dose": "Apply to affected skin twice daily"
+      }
+    ],
+    "dose_source": "fda-clotrimazole",
+    "pregnancy": "Very poorly absorbed through skin or vagina; vaginal use in the 2nd and 3rd trimester has not been linked to harm.",
+    "administration": [
+      "Review the diagnosis if no improvement after 4 weeks.",
+      "Not for the eye."
+    ],
+    "toxicities": [
+      "Redness, stinging, burning, itching, peeling at the site"
+    ],
+    "monitoring": [],
+    "interactions": [],
+    "quirks": [],
+    "india_notes": [],
+    "brands": [],
+    "brands_note": "Brand examples not added yet.",
+    "sources": [
+      "fda-clotrimazole"
+    ],
+    "reviewed": false,
+    "last_reviewed": null
+  },
+  {
+    "id": "natamycin",
+    "name": "Natamycin",
+    "aka": "Pimaricin",
+    "class": "polyenes",
+    "aware": "Not classified",
+    "aware_note": "WHO AWaRe groups antibiotics only; this drug is not in it.",
+    "routes": [
+      "Topical"
+    ],
+    "mechanism": "other",
+    "mechanism_note": "Binds ergosterol in the fungal cell membrane.",
+    "summary": "Topical polyene for fungal keratitis, including Fusarium (5% eye suspension).",
+    "doses": [
+      {
+        "setting": "Fungal keratitis",
+        "dose": "1 drop every 1–2 h, reduced to 6–8 times daily after 3–4 days; usually 14–21 days"
+      }
+    ],
+    "dose_source": "fda-natamycin",
+    "pregnancy": "No animal or human data; use only if clearly needed.",
+    "administration": [
+      "Shake well.",
+      "Lack of improvement after 7–10 days suggests an organism not sensitive to natamycin: re-evaluate.",
+      "Does not reach intraocular fluid; not proven alone for endophthalmitis."
+    ],
+    "toxicities": [
+      "Eye irritation, redness, pain, corneal opacity",
+      "Allergic reaction"
+    ],
+    "monitoring": [],
+    "interactions": [],
+    "quirks": [],
+    "india_notes": [],
+    "brands": [],
+    "brands_note": "Brand examples not added yet.",
+    "sources": [
+      "fda-natamycin"
+    ],
+    "reviewed": false,
+    "last_reviewed": null
+  },
+  {
+    "id": "gatifloxacin",
+    "name": "Gatifloxacin",
+    "class": "fluoroquinolones",
+    "aware": "Not classified",
+    "aware_note": "WHO AWaRe groups systemic antibiotics; eye-drop use is not classified here.",
+    "routes": [
+      "Topical"
+    ],
+    "mechanism": "dna",
+    "summary": "Fluoroquinolone eye drops (0.5%) for bacterial conjunctivitis.",
+    "doses": [
+      {
+        "setting": "Bacterial conjunctivitis",
+        "dose": "Day 1: 1 drop every 2 h while awake (up to 8 times). Days 2–7: 1 drop 2–4 times daily"
+      }
+    ],
+    "dose_source": "fda-gatifloxacin",
+    "pregnancy": "No human data; oral gatifloxacin did not harm the fetus at clinical doses in animals.",
+    "administration": [
+      "Topical eye use only."
+    ],
+    "toxicities": [
+      "Worsening conjunctivitis, eye irritation, eye pain, altered taste",
+      "Hypersensitivity, rarely severe"
+    ],
+    "monitoring": [],
+    "interactions": [],
+    "quirks": [
+      "Prolonged use can lead to fungal or resistant overgrowth."
+    ],
+    "india_notes": [],
+    "brands": [],
+    "brands_note": "Brand examples not added yet.",
+    "sources": [
+      "fda-gatifloxacin"
+    ],
+    "reviewed": false,
+    "last_reviewed": null
+  },
+  {
+    "id": "besifloxacin",
+    "name": "Besifloxacin",
+    "class": "fluoroquinolones",
+    "aware": "Not classified",
+    "aware_note": "WHO AWaRe groups systemic antibiotics; eye-drop use is not classified here.",
+    "routes": [
+      "Topical"
+    ],
+    "mechanism": "dna",
+    "summary": "Fluoroquinolone eye suspension (0.6%) for bacterial conjunctivitis.",
+    "doses": [
+      {
+        "setting": "Bacterial conjunctivitis",
+        "dose": "1 drop 3 times daily, 4–12 h apart, for 7 days"
+      }
+    ],
+    "dose_source": "fda-besifloxacin",
+    "pregnancy": "No human data; systemic exposure from eye drops is low.",
+    "administration": [
+      "Shake once before use.",
+      "No contact lenses during treatment."
+    ],
+    "toxicities": [
+      "Conjunctival redness (about 2%)",
+      "Blurred vision, eye pain, irritation, itching, headache"
+    ],
+    "monitoring": [],
+    "interactions": [],
+    "quirks": [
+      "Prolonged use can lead to fungal or resistant overgrowth."
+    ],
+    "india_notes": [],
+    "brands": [],
+    "brands_note": "Brand examples not added yet.",
+    "sources": [
+      "fda-besifloxacin"
+    ],
+    "reviewed": false,
+    "last_reviewed": null
+  },
+  {
+    "id": "sulfadiazine",
+    "name": "Sulfadiazine",
+    "class": "others",
+    "aware": "Not classified",
+    "aware_note": "AWaRe group not confirmed here.",
+    "routes": [
+      "Oral"
+    ],
+    "mechanism": "folate",
+    "summary": "Oral sulfonamide; used with pyrimethamine for toxoplasmosis.",
+    "doses": [
+      {
+        "setting": "Usual adult dose",
+        "dose": "2–4 g first dose, then 2–4 g a day in 3–6 divided doses"
+      }
+    ],
+    "dose_source": "fda-sulfadiazine",
+    "renal_adjustment": "Use with caution; keep fluid intake high to avoid crystals.",
+    "hepatic_adjustment": "Use with caution.",
+    "pregnancy": "Contraindicated at term and while breastfeeding (risk of kernicterus); not under 2 months of age except congenital toxoplasmosis with pyrimethamine.",
+    "administration": [
+      "Drink plenty of water with each dose to prevent crystalluria and stones."
+    ],
+    "toxicities": [
+      "Rash up to SJS/TEN",
+      "Agranulocytosis, aplastic anaemia and other blood disorders",
+      "Crystalluria, stones, kidney injury",
+      "Haemolysis in G6PD deficiency"
+    ],
+    "monitoring": [
+      "Full blood count and urinalysis often.",
+      "Report sore throat, fever, pallor, purpura or jaundice at once."
+    ],
+    "interactions": [
+      "Warfarin, methotrexate, sulfonylureas: effects may increase."
+    ],
+    "quirks": [
+      "Not for group A streptococcal pharyngitis: does not prevent rheumatic fever."
+    ],
+    "india_notes": [],
+    "brands": [],
+    "brands_note": "Brand examples not added yet.",
+    "sources": [
+      "fda-sulfadiazine"
+    ],
+    "reviewed": false,
+    "last_reviewed": null
+  }
+]

@@ -6,7 +6,7 @@ import { ArrowRight, GitCompareArrows } from 'lucide-react';
 import { MechanismDiagram } from '@/components/MechanismDiagram';
 import { AwareBadge, DraftBadge, SourceList } from '@/components/reference';
 import { Container } from '@/components/ui';
-import { loadDrugs, loadPaediatric, loadTb } from '@/lib/content';
+import { loadAllDrugs, loadPaediatric, loadTb } from '@/lib/content';
 import { RATING_META } from '@/lib/ratings';
 import { getDrugPage } from '@/lib/reference';
 import { DoseText, DrugMotion } from '@/components/DrugMotion';
@@ -18,7 +18,7 @@ import { StarButton } from '@/components/StarButton';
 
 type Props = { params: Promise<{ drug: string }> };
 
-export const generateStaticParams = () => loadDrugs().map((d) => ({ drug: d.id }));
+export const generateStaticParams = () => loadAllDrugs().map((d) => ({ drug: d.id }));
 export const dynamicParams = false;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -60,6 +60,7 @@ export default async function DrugPage({ params }: Props) {
   const { drug } = p;
   const tb = loadTb().find((t) => t.drug === drug.id);
   const lead = drug.doses[0];
+  const bact = p.groups.length > 0; // false for antivirals, antifungals and eye drops: no matrix coverage
   const navItems = ([
     ['dose', 'Adult dose', true],
     ['paeds', 'Paediatric dose', true],
@@ -75,8 +76,8 @@ export default async function DrugPage({ params }: Props) {
     ['india', 'India', drug.india_notes.length > 0],
     ['brands', 'Brands', drug.brands.length > 0 || !!drug.brands_note],
     ['watch', 'Monitoring', drug.monitoring.length > 0],
-    ['spectrum', 'Coverage', true],
-    ['intrinsic', 'Intrinsic resistance', true],
+    ['spectrum', 'Coverage', bact],
+    ['intrinsic', 'Intrinsic resistance', bact],
     ['pairings', 'Pairings', p.pearls.length > 0],
     ['sources', 'Sources', true],
   ] as const).filter(([, , show]) => show).map(([id, label]) => ({ id, label }));
@@ -97,8 +98,8 @@ export default async function DrugPage({ params }: Props) {
     ['india', 1, drug.india_notes.length > 0],
     ['brands', 1, drug.brands.length > 0 || !!drug.brands_note],
     ['watch', 1, drug.monitoring.length > 0],
-    ['spectrum', 4, true],
-    ['intrinsic', 2, true],
+    ['spectrum', 4, bact],
+    ['intrinsic', 2, bact],
     ['also', 2, p.sameClass.length > 0],
     ['pairings', 4, p.pearls.length > 0],
     ['sources', 4, true],
@@ -129,12 +130,12 @@ export default async function DrugPage({ params }: Props) {
             </div>
             <p data-gs="lead" className="mt-6 max-w-2xl font-serif text-[1.25rem] leading-[1.45] text-bench-ink/85 sm:text-[1.4375rem]">{drug.summary}</p>
             {drug.aware_note && <p className="label mt-3 !text-[0.75rem] text-bench-muted">* {drug.aware_note}</p>}
-            <div data-gs="actions" className="mt-7 flex flex-wrap items-center gap-3">
+            {bact && <div data-gs="actions" className="mt-7 flex flex-wrap items-center gap-3">
               <StarButton href={`/reference?drug=${drug.id}`} tone="agar">Show in the matrix <ArrowRight className="size-4" aria-hidden /></StarButton>
               <Link href={`/reference?compare=${drug.id}`} className="inline-flex min-h-12 items-center gap-2 rounded-[10px] border border-bench-rule px-5 text-[1.0625rem] font-semibold text-bench-ink hover:border-agar hover:text-agar">
                 <GitCompareArrows className="size-4" aria-hidden /> Compare
               </Link>
-            </div>
+            </div>}
           </div>
           <div data-gs="aside">
             <Glow>
@@ -149,7 +150,7 @@ export default async function DrugPage({ params }: Props) {
                     <span className="font-display text-[1.625rem] font-black leading-[1.1] tracking-[-0.01em] [font-stretch:92%]"><DoseText text={lead.dose} /></span>
                   </GlanceRow>
                 )}
-                <GlanceRow k="Covers">{covers.length ? covers.join(', ') : 'None of the must-know groups reliably'} <a href="#spectrum" className="text-agar hover:underline">see coverage</a></GlanceRow>
+                {bact && <GlanceRow k="Covers">{covers.length ? covers.join(', ') : 'None of the must-know groups reliably'} <a href="#spectrum" className="text-agar hover:underline">see coverage</a></GlanceRow>}
                 {(drug.renal_adjustment || drug.hepatic_adjustment) && <GlanceRow k="Adjust for">{drug.renal_adjustment ? (drug.hepatic_adjustment ? 'Kidney and liver' : 'Kidney') : 'Liver'} impairment <a href="#dose" className="text-agar hover:underline">see doses</a></GlanceRow>}
                 {p.intrinsic.length > 0 && <GlanceRow k="Never covers">{p.intrinsic.flatMap((g) => g.orgs).slice(0, 4).map((o) => o.short).join(', ')}{p.intrinsic.flatMap((g) => g.orgs).length > 4 && '…'} <a href="#intrinsic" className="text-agar hover:underline">why</a></GlanceRow>}
               </div>
@@ -255,7 +256,8 @@ export default async function DrugPage({ params }: Props) {
 
           <section data-gs="rise" aria-label="Mechanism of action" id="how" className={`bento flex min-w-0 flex-col p-5 sm:p-6 ${sp.how}`}>
             <h2 className="border-b border-rule pb-3 font-title text-[1.375rem] font-extrabold leading-[1.1] sm:text-[1.5rem]">Mechanism of action</h2>
-            <div className="mt-4 flex-1"><MechanismDiagram mechanism={drug.mechanism} /></div>
+            {drug.mechanism_note && <p className="mt-4 font-serif text-[1.0625rem] leading-[1.5]">{drug.mechanism_note}</p>}
+            {drug.mechanism !== 'other' && <div className="mt-4 flex-1"><MechanismDiagram mechanism={drug.mechanism} /></div>}
           </section>
 
           <DSec n={num('side-effects')} title="Adverse drug reactions" id="side-effects" span={sp['side-effects']}><Lines items={drug.toxicities} /></DSec>
@@ -306,6 +308,7 @@ export default async function DrugPage({ params }: Props) {
 
           {drug.monitoring.length > 0 && <DSec n={num('watch')} title="Monitoring" id="watch" span={sp['watch']}><Lines items={drug.monitoring} /></DSec>}
 
+          {bact && <>
           <DSec n={num('spectrum')} title="Coverage" id="spectrum" span={sp['spectrum']}>
             <div className="grid gap-4 md:grid-cols-3">
               {sides.map((side) => (
@@ -348,6 +351,7 @@ export default async function DrugPage({ params }: Props) {
               <p className="font-serif text-[1rem] leading-snug text-ink-soft">No organism in the matrix is intrinsically resistant to {drug.name}. Where it fails, the cause is acquired resistance, which varies by hospital: see Coverage and your local antibiogram.</p>
             )}
           </DSec>
+          </>}
 
           {p.sameClass.length > 0 && (
             <section data-gs="rise" aria-label={`Also in ${p.className}`} className={`bento flex min-w-0 flex-col p-5 sm:p-6 ${sp.also}`}>

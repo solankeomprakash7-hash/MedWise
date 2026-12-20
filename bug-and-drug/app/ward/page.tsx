@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Container } from '@/components/ui';
 import { WardMode } from '@/components/ward/WardMode';
 import { WardGate } from '@/components/ward/WardGate';
-import { loadAmrtg, loadAmrtgMeta, loadDrugs, loadSources } from '@/lib/content';
+import { loadAllDrugs, loadAmrtg, loadAmrtgMeta, loadSources } from '@/lib/content';
 import { BETA_LACTAM_CLASSES, type WardDrug } from '@/lib/amrtg';
 
 export const metadata: Metadata = {
@@ -15,7 +15,7 @@ export default function WardPage() {
   const used = new Set(entries.flatMap((e) => e.drugs_mentioned));
   const src = Object.fromEntries(loadSources().map((s) => [s.id, s.short]));
   // Only what Ward mode shows from each drug page: name, AWaRe, β-lactam class and the sourced renal note.
-  const drugs: Record<string, WardDrug> = Object.fromEntries(loadDrugs().filter((d) => used.has(d.id)).map((d) => [d.id, {
+  const drugs: Record<string, WardDrug> = Object.fromEntries(loadAllDrugs().filter((d) => used.has(d.id)).map((d) => [d.id, {
     name: d.name, aware: d.aware, betaLactam: BETA_LACTAM_CLASSES.includes(d.class),
     renal: d.renal_adjustment || undefined, renalSource: src[d.dose_source ?? d.sources[0]] ?? undefined,
   }]));

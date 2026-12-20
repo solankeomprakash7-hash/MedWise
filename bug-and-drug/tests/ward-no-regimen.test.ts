@@ -2,14 +2,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { loadAmrtg, loadDrugs } from '@/lib/content';
+import { loadAllDrugs, loadAmrtg } from '@/lib/content';
 
 const FILES = ['components/ward/WardMode.tsx', 'app/ward/page.tsx'];
 const strip = (src: string) => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
 
 describe('Ward mode', () => {
   it('has no hardcoded drug name or dose', () => {
-    const names = loadDrugs().flatMap((d) => [d.name, ...(d.aka ? d.aka.split(/[,;/]/) : [])]).map((n) => n.trim().toLowerCase()).filter((n) => n.length > 4);
+    const names = loadAllDrugs().flatMap((d) => [d.name, ...(d.aka ? d.aka.split(/[,;/]/) : [])]).map((n) => n.trim().toLowerCase()).filter((n) => n.length > 4);
     for (const f of FILES) {
       const code = strip(fs.readFileSync(path.join(process.cwd(), f), 'utf8')).toLowerCase();
       for (const n of names) expect(code.includes(n), `${f} mentions "${n}"`).toBe(false);

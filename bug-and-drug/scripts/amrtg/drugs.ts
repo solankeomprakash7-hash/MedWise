@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 type Drug = { id: string; name: string; aka?: string };
-const drugs: Drug[] = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data/drugs.json'), 'utf8'));
+const drugs: Drug[] = ['data/drugs.json', 'data/other-drugs.json'].flatMap((f) => JSON.parse(fs.readFileSync(path.join(process.cwd(), f), 'utf8')));
 /** Name → slug, longest names first so "piperacillin-tazobactam" wins over "piperacillin". */
 const NAMES = drugs.flatMap((d) => [d.name, d.name.replace(/\s*\(.*\)/, ''), ...(d.aka ? d.aka.split(/[,;/]/) : [])].map((n) => [n.trim().toLowerCase(), d.id] as const))
   .filter(([n]) => n.length > 3).sort((a, b) => b[0].length - a[0].length);
@@ -11,7 +11,8 @@ const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 export function findDrugs(text: string, rest?: { t: string }): string[] {
   let t = ` ${text.toLowerCase().replace(/[‐-–—]/g, '-')} `
     // Same combination, written differently in the guideline.
-    .replace(/amoxicillin\s*(?:-|\+|\/|with|and)?\s*clavulan(?:ic\s*acid|ate)/g, 'amoxicillin-clavulanate');
+    .replace(/amoxicillin\s*(?:-|\+|\/|with|and)?\s*clavulan(?:ic\s*acid|ate)/g, 'amoxicillin-clavulanate')
+    .replace(/sulfamethoxazole\s*\/\s*trim\s*ethoprim/g, 'co-trimoxazole');
   const out: string[] = [];
   for (const [n, id] of NAMES) {
     const re = new RegExp(`(^|[^a-z])${esc(n).replace(/-|\s/g, '\\s*[-/+]?\\s*')}([^a-z]|$)`);

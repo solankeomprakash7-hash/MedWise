@@ -1,18 +1,19 @@
 /* Server-side data for the drug and organism pages. */
 import { cellIndex, drugsForOrganism, shownAt } from './compact';
-import { loadDrugs, loadIndiaDoses, loadOrganisms, loadPearls, loadSettings, loadSources } from './content';
+import { loadAllDrugs, loadIndiaDoses, loadOrganisms, loadPearls, loadSettings, loadSources } from './content';
 import { getCompactMatrix } from './matrixData';
 import type { DisplayRating } from './ratings';
 
 const sourceMap = () => new Map(loadSources().map((s) => [s.id, s]));
 
 export function getDrugPage(id: string) {
-  const drug = loadDrugs().find((d) => d.id === id);
+  const drug = loadAllDrugs().find((d) => d.id === id);
   if (!drug) return null;
   const m = getCompactMatrix();
   const { showDraftRatings } = loadSettings();
   const di = m.drugs.findIndex((d) => d.id === id);
-  const groups = m.groups.map((g) => ({
+  // Drugs off the matrix (antivirals, antifungals, eye drops) have no coverage cells.
+  const groups = di < 0 ? [] : m.groups.map((g) => ({
     id: g.id,
     name: g.name,
     items: m.orgs
@@ -34,7 +35,7 @@ export function getDrugPage(id: string) {
     pearls: loadPearls().filter((p) => p.drugs.includes(id)).map((p) => ({ ...p, names: p.drugs.map((d) => m.drugs.find((x) => x.id === d)?.name ?? d) })),
     sources: drug.sources.map((s) => sources.get(s)).filter((s) => !!s),
     doseSource: drug.dose_source ? sources.get(drug.dose_source) : undefined,
-    sameClass: loadDrugs().filter((d) => d.class === drug.class && d.id !== id).map((d) => ({ id: d.id, name: d.name, aware: d.aware, routes: d.routes, sub: d.routes.join(' · ') })),
+    sameClass: loadAllDrugs().filter((d) => d.class === drug.class && d.id !== id).map((d) => ({ id: d.id, name: d.name, aware: d.aware, routes: d.routes, sub: d.routes.join(' · ') })),
     showDrafts: showDraftRatings,
     intrinsic: intrinsicGaps(groups),
     comboNames: Object.fromEntries(m.drugs.map((d) => [d.id, d.name])),

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { loadCases, loadDrugs, loadModules, loadOrganisms, loadPaths, loadSettings } from '@/lib/content';
+import { loadAllDrugs, loadCases, loadModules, loadOrganisms, loadPaths, loadSettings } from '@/lib/content';
 import { withBase } from '@/lib/base';
 
 const site = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3100';
@@ -13,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...loadModules().flatMap((m) => [`/learn/${m.id}`, ...m.lessons.map((l) => `/learn/${m.id}/${l.slug}`)]),
     ...loadPaths().map((p) => `/learn/paths/${p.id}`),
     ...loadCases().map((c) => `/practice/case-simulator/${c.id}`),
-    ...loadDrugs().map((d) => `/reference/drugs/${d.id}`),
+    ...loadAllDrugs().map((d) => `/reference/drugs/${d.id}`),
     ...loadOrganisms().map((o) => `/reference/organisms/${o.id}`),
   ];
   return pages.map((p) => ({ url: `${site}${withBase(p)}` }));

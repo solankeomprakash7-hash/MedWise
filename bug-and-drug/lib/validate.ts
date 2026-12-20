@@ -15,6 +15,7 @@ export function validateContent(): { problems: string[]; summary: Record<string,
   const classes = attempt('data/drug-classes.json', C.loadDrugClasses) ?? [];
   const groups = attempt('data/organism-groups.json', C.loadOrganismGroups) ?? [];
   const drugs = attempt('data/drugs.json', C.loadDrugs) ?? [];
+  const otherDrugs = attempt('data/other-drugs.json', C.loadOtherDrugs) ?? [];
   const orgs = attempt('data/organisms.json', C.loadOrganisms) ?? [];
   const coverage = attempt('data/coverage.json', C.loadCoverage) ?? [];
   const pearls = attempt('data/redundancy-pearls.json', C.loadPearls) ?? [];
@@ -34,7 +35,7 @@ export function validateContent(): { problems: string[]; summary: Record<string,
   attempt('content/settings.json', C.loadSettings);
 
   const sourceIds = new Set(sources.map((s) => s.id));
-  const drugIds = new Set(drugs.map((d) => d.id));
+  const drugIds = new Set([...drugs, ...otherDrugs].map((d) => d.id)) // every drug with a page;
   const orgIds = new Set(orgs.map((o) => o.id));
   const moduleIds = new Set(modules.map((m) => m.id));
   const quizIds = new Set(quizzes.map((q) => q.id));
@@ -45,7 +46,7 @@ export function validateContent(): { problems: string[]; summary: Record<string,
     for (const i of ids) { if (seen.has(i)) problems.push(`${label}: "${i}" appears twice`); seen.add(i); }
   };
   dupes('sources', sources.map((s) => s.id));
-  dupes('drugs', drugs.map((d) => d.id));
+  dupes('drugs', [...drugs, ...otherDrugs].map((d) => d.id));
   dupes('organisms', orgs.map((o) => o.id));
   dupes('modules', modules.map((m) => m.id));
   dupes('coverage', coverage.map((c) => `${c.drug} × ${c.organism}`));
@@ -81,7 +82,8 @@ export function validateContent(): { problems: string[]; summary: Record<string,
   const drug = (where: string, id: string) => { if (!drugIds.has(id)) problems.push(`${where}: unknown drug "${id}"`); };
   const org = (where: string, id: string) => { if (!orgIds.has(id)) problems.push(`${where}: unknown organism "${id}"`); };
 
-  for (const d of drugs) {
+  for (const d of [...drugs, ...otherDrugs]) {
+    if (d.dose_source) src(`drug ${d.id}`, d.dose_source);
     if (!classes.some((c) => c.id === d.class)) problems.push(`drug ${d.id}: unknown class "${d.class}"`);
     d.sources.forEach((s) => src(`drug ${d.id}`, s));
   }

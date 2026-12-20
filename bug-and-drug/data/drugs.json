@@ -2,7 +2,7 @@
   {
     "id": "benzylpenicillin",
     "name": "Benzylpenicillin",
-    "aka": "Penicillin G",
+    "aka": "Penicillin G; Crystalline penicillin",
     "class": "penicillins",
     "aware": "Access",
     "routes": [
@@ -1984,7 +1984,8 @@
       "product-label"
     ],
     "reviewed": false,
-    "last_reviewed": null
+    "last_reviewed": null,
+    "aka": "Imipenem"
   },
   {
     "id": "meropenem",
@@ -5773,7 +5774,7 @@
   {
     "id": "co-trimoxazole",
     "name": "Co-trimoxazole",
-    "aka": "Trimethoprim-sulfamethoxazole",
+    "aka": "Trimethoprim-sulfamethoxazole; Sulfamethoxazole-trimethoprim; Cotrimoxazole",
     "class": "others",
     "aware": "Access",
     "routes": [

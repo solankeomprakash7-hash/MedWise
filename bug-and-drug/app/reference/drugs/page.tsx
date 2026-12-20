@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { AwareBadge, ReferenceTabs } from '@/components/reference';
 import { Container } from '@/components/ui';
 import { getReferenceIndex } from '@/lib/reference';
-import { loadDrugs } from '@/lib/content';
+import { loadDrugs, loadOtherDrugs } from '@/lib/content';
 import { DrugAnimatedList } from '@/components/DrugAnimatedList';
 
 export const metadata: Metadata = { title: 'Drugs', description: 'Every antibiotic in the Spectrum Matrix, by class: spectrum, mechanism, dose and traps.' };
@@ -13,13 +13,14 @@ export default function DrugsIndex() {
   const { classes } = getReferenceIndex();
   const full = new Map(loadDrugs().map((d) => [d.id, d]));
   const total = classes.reduce((n, c) => n + c.drugs.length, 0);
+  const others = loadOtherDrugs().sort((a, b) => a.name.localeCompare(b.name));
   return (
     <Container className="py-8 sm:py-12">
       <h1 className="mt-3 font-title text-[2.75rem] font-extrabold tracking-[-0.015em] sm:text-[3.75rem]">Drugs</h1>
       <p className="mt-3 max-w-2xl text-ink-soft">{total} antibiotics in {classes.length} classes. Each page shows the spectrum, how the drug works, the usual dose, toxicities and the traps.</p>
       <div className="mt-6"><ReferenceTabs active="/reference/drugs" /></div>
       <nav aria-label="Jump to class" className="mt-5 flex flex-wrap gap-2">
-        {classes.map((c) => <a key={c.id} href={`#${c.id}`} className="label min-h-9 rounded-full border border-rule-strong px-3 py-2 !text-[0.75rem] text-ink-soft hover:border-red hover:text-red">{c.name}</a>)}
+        {[...classes, { id: 'other', name: 'Antivirals and antifungals' }].map((c) => <a key={c.id} href={`#${c.id}`} className="label min-h-9 rounded-full border border-rule-strong px-3 py-2 !text-[0.75rem] text-ink-soft hover:border-red hover:text-red">{c.name}</a>)}
       </nav>
       <Link href="/reference/tb" className="lift mt-6 flex flex-wrap items-center justify-between gap-3 rounded-[14px] bg-bench px-5 py-4 text-bench-ink hover:ring-2 hover:ring-agar">
         <span>
@@ -44,6 +45,11 @@ export default function DrugsIndex() {
             <div className="mt-3"><DrugAnimatedList items={c.drugs.map((d) => ({ id: d.id, name: d.name, aware: d.aware, routes: full.get(d.id)?.routes ?? [], sub: full.get(d.id)?.summary }))} label={`${c.name}: drugs`} /></div>
           </section>
         ))}
+        <section id="other" className="min-w-0 scroll-mt-24">
+          <h2 className="border-b border-ink pb-2 font-title text-[1.75rem] font-bold">Antivirals, antifungals and eye drops <span className="label align-middle !text-[0.75rem] text-muted">{others.length}</span></h2>
+          <p className="mt-2 text-[0.9375rem] text-ink-soft">Named in ICMR AMRTG 2025. Dose pages from the US FDA label; not on the Spectrum Matrix.</p>
+          <div className="mt-3"><DrugAnimatedList items={others.map((d) => ({ id: d.id, name: d.name, aware: d.aware, routes: d.routes, sub: d.summary }))} label="Antivirals, antifungals and eye drops: drugs" /></div>
+        </section>
       </div>
     </Container>
   );

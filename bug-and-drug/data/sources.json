@@ -152,5 +152,137 @@
     "short": "ICMR AMRSN 2025",
     "full": "Antimicrobial Resistance Research and Surveillance Network, Annual Report 2025. Indian Council of Medical Research.",
     "note": "Susceptibility % from Indian tertiary-care labs, by OPD, ward and ICU, and by region for S. Typhi."
+  },
+  {
+    "id": "fda-acyclovir",
+    "short": "FDA label: Acyclovir sodium injection",
+    "full": "US FDA prescribing information: Acyclovir sodium injection. DailyMed set ID 23a7cf9e-f21b-06c2-e063-6394a90aa623.",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=23a7cf9e-f21b-06c2-e063-6394a90aa623"
+  },
+  {
+    "id": "fda-valacyclovir",
+    "short": "FDA label: Valacyclovir tablets",
+    "full": "US FDA prescribing information: Valacyclovir tablets. DailyMed set ID 021ab9d0-7b75-40cf-afde-446942d64388.",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=021ab9d0-7b75-40cf-afde-446942d64388"
+  },
+  {
+    "id": "fda-famciclovir",
+    "short": "FDA label: Famciclovir tablets",
+    "full": "US FDA prescribing information: Famciclovir tablets. DailyMed set ID 08c58224-5920-4853-8c59-ec5fbb66c2f6.",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=08c58224-5920-4853-8c59-ec5fbb66c2f6"
+  },
+  {
+    "id": "fda-ganciclovir",
+    "short": "FDA label: Ganciclovir injection",
+    "full": "US FDA prescribing information: Ganciclovir injection. DailyMed set ID 3059c2da-d4a7-4aea-828c-20e671cb875c.",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3059c2da-d4a7-4aea-828c-20e671cb875c"
+  },
+  {
+    "id": "fda-valganciclovir",
+    "short": "FDA label: Valcyte",
+    "full": "US FDA prescribing information: Valcyte (valganciclovir). DailyMed set ID 4c517a39-2ded-4c5a-8d56-276853414b31.",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4c517a39-2ded-4c5a-8d56-276853414b31"
+  },
+  {
+    "id": "fda-oseltamivir",
+    "short": "FDA label: Oseltamivir phosphate",
+    "full": "US FDA prescribing information: Oseltamivir phosphate. DailyMed set ID 005b2784-e410-a50c-e063-6394a90a881c.",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=005b2784-e410-a50c-e063-6394a90a881c"
+  },
+  {
+    "id": "fda-trifluridine",
+    "short": "FDA label: Trifluridine ophthalmic solution 1%",
+    "full": "US FDA prescribing information: Trifluridine ophthalmic solution 1%. DailyMed set ID abc1d07f-91ee-4421-bc9b-457d0ed41f4c.",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=abc1d07f-91ee-4421-bc9b-457d0ed41f4c"
+  },
+  {
+    "id": "fda-fluconazole",
+    "short": "FDA label: Fluconazole tablets",
+    "full": "US FDA prescribing information: Fluconazole tablets. DailyMed set ID 01df20c4-7b94-044e-e063-6394a90a406a.",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01df20c4-7b94-044e-e063-6394a90a406a"
+  },
+  {
+    "id": "fda-itraconazole",
+    "short": "FDA label: Itraconazole capsules",
+    "full": "US FDA prescribing information: Itraconazole capsules. DailyMed set ID 23126370-8d6a-4027-bd8f-860e2776ba3a.",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=23126370-8d6a-4027-bd8f-860e2776ba3a"
+  },
+  {
+    "id": "fda-voriconazole",
+    "short": "FDA label: Vfend",
+    "full": "US FDA prescribing information: Vfend (voriconazole). DailyMed set ID 08d08721-1f4c-478a-8abf-d9c402d50553.",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=08d08721-1f4c-478a-8abf-d9c402d50553"
+  },
+  {
+    "id": "fda-posaconazole",
+    "short": "FDA label: Noxafil",
+    "full": "US FDA prescribing information: Noxafil (posaconazole). DailyMed set ID b073b082-7b57-4423-8c06-4fd4263d6f84.",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b073b082-7b57-4423-8c06-4fd4263d6f84"
+  },
+  {
+    "id": "fda-isavuconazole",
+    "short": "FDA label: Cresemba",
+    "full": "US FDA prescribing information: Cresemba (isavuconazonium sulfate). DailyMed set ID 8f7f73b8-586a-4df0-935f-fecd4696c16c.",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8f7f73b8-586a-4df0-935f-fecd4696c16c"
+  },
+  {
+    "id": "fda-amphotericin-b",
+    "short": "FDA label: Amphotericin B for injection",
+    "full": "US FDA prescribing information: Amphotericin B for injection (conventional). DailyMed set ID a0a54943-9ce4-4f3e-b681-a1a9144c16ce.",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a0a54943-9ce4-4f3e-b681-a1a9144c16ce"
+  },
+  {
+    "id": "fda-amphotericin-b-liposomal",
+    "short": "FDA label: AmBisome",
+    "full": "US FDA prescribing information: AmBisome (liposomal amphotericin B). DailyMed set ID f7be6506-4d20-401e-a0ff-02ad7c33158a.",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f7be6506-4d20-401e-a0ff-02ad7c33158a"
+  },
+  {
+    "id": "fda-caspofungin",
+    "short": "FDA label: Caspofungin acetate for injection",
+    "full": "US FDA prescribing information: Caspofungin acetate for injection. DailyMed set ID 08fb61ee-a05a-4ce1-934c-8cd26c5733db.",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=08fb61ee-a05a-4ce1-934c-8cd26c5733db"
+  },
+  {
+    "id": "fda-micafungin",
+    "short": "FDA label: Micafungin for injection",
+    "full": "US FDA prescribing information: Micafungin for injection. DailyMed set ID 230fcff4-ad4b-ea25-e063-6394a90a1fab.",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=230fcff4-ad4b-ea25-e063-6394a90a1fab"
+  },
+  {
+    "id": "fda-anidulafungin",
+    "short": "FDA label: Eraxis",
+    "full": "US FDA prescribing information: Eraxis (anidulafungin). DailyMed set ID a88d9010-55fb-4a02-baff-042cd27688ea.",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a88d9010-55fb-4a02-baff-042cd27688ea"
+  },
+  {
+    "id": "fda-clotrimazole",
+    "short": "FDA label: Clotrimazole topical solution 1%",
+    "full": "US FDA prescribing information: Clotrimazole topical solution 1%. DailyMed set ID 02df90b9-4879-4e73-b03a-0e96f3d099ea.",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=02df90b9-4879-4e73-b03a-0e96f3d099ea"
+  },
+  {
+    "id": "fda-natamycin",
+    "short": "FDA label: Natacyn",
+    "full": "US FDA prescribing information: Natacyn (natamycin ophthalmic suspension 5%). DailyMed set ID 20ede08c-0d39-dc65-e063-6394a90aa3e0.",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=20ede08c-0d39-dc65-e063-6394a90aa3e0"
+  },
+  {
+    "id": "fda-gatifloxacin",
+    "short": "FDA label: Zymaxid",
+    "full": "US FDA prescribing information: Zymaxid (gatifloxacin ophthalmic solution 0.5%). DailyMed set ID 1160b16c-929a-4e85-9c0b-1d8c96a7678b.",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1160b16c-929a-4e85-9c0b-1d8c96a7678b"
+  },
+  {
+    "id": "fda-besifloxacin",
+    "short": "FDA label: Besivance",
+    "full": "US FDA prescribing information: Besivance (besifloxacin ophthalmic suspension 0.6%). DailyMed set ID 80bf4981-4f86-4d25-83a5-7d5dfe0b22e0.",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=80bf4981-4f86-4d25-83a5-7d5dfe0b22e0"
+  },
+  {
+    "id": "fda-sulfadiazine",
+    "short": "FDA label: Sulfadiazine tablets",
+    "full": "US FDA prescribing information: Sulfadiazine tablets. DailyMed set ID 6032d6f7-cbce-4e5d-841c-a1e24b616f91.",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6032d6f7-cbce-4e5d-841c-a1e24b616f91"
   }
 ]

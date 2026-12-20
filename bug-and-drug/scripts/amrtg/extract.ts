@@ -43,6 +43,8 @@ function parse(raw: string) {
     }
     pendingOr = false;
   }
+  // Names split over two lines ("Piperacillin-" / "tazobactam") only match on the whole option.
+  for (const o of out) o.drugs = findDrugs(o.text);
   return { options: out, ambiguous };
 }
 

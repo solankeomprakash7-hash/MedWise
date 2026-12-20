@@ -112,8 +112,17 @@ export function WardMode({ entries, drugs, checkedOn }: Props) {
             </fieldset>
           </div>
 
+          {rows.length > 1 && (
+            <nav aria-label="Jump to type of infection" className="mt-5">
+              <p className="label !text-[0.75rem] text-muted">Jump to</p>
+              <ul className="mt-2 flex flex-wrap gap-2">
+                {rows.map((r, i) => <li key={r.id}><a href={`#${r.id}`} className="inline-flex min-h-10 items-center rounded-full border border-rule-strong bg-paper px-3 text-[0.9375rem] font-semibold hover:border-marker hover:text-marker">{r.type_of_infection.split('\n')[0] || `Option ${i + 1}`}</a></li>)}
+              </ul>
+            </nav>
+          )}
+
           <ul className="mt-5 space-y-4">
-            {rows.map((r) => <li key={r.id}><RowCard r={r} drugs={drugs} allergy={allergy} renal={renal === true} /></li>)}
+            {rows.map((r) => <li key={r.id} id={r.id} className="scroll-mt-24"><RowCard r={r} drugs={drugs} allergy={allergy} renal={renal === true} /></li>)}
           </ul>
         </div>
       )}
@@ -154,7 +163,7 @@ function Chips({ ids, drugs, allergy }: { ids: string[]; drugs: Record<string, W
           <Link key={id} href={`/reference/drugs/${id}`} className={cx('inline-flex min-h-8 items-center gap-1.5 rounded-full border px-2.5 text-[0.8125rem] font-semibold', warn ? 'border-red bg-red-wash text-red-deep' : 'border-rule-strong bg-paper hover:border-ink')}>
             {warn && <AlertTriangle className="size-3.5" aria-label="Beta-lactam" />}
             {d.name}
-            {d.aware && <span className={cx('rounded-full px-1.5 text-[0.6875rem]', AWARE[d.aware] ?? 'bg-paper')}>{d.aware}</span>}
+            {d.aware && AWARE[d.aware] && <span className={cx('rounded-full px-1.5 text-[0.6875rem]', AWARE[d.aware])}>{d.aware}</span>}
           </Link>
         );
       })}
@@ -167,19 +176,22 @@ function Regimen({ title, raw, opts, high, drugs, allergy }: { title: string; ra
   if (!raw.trim()) return null;
   return (
     <div>
-      <p className="label !text-[0.75rem] text-muted">{title}</p>
+      <p className={cx('label inline-block rounded-[4px] px-2 py-0.5 !text-[0.75rem]', title === 'First line' ? 'bg-marker text-cream' : 'bg-paper text-ink-soft')}>{title}</p>
       {high && opts.length ? (
-        <ol className="mt-1 space-y-2">
+        <ol className="mt-2 space-y-3">
           {opts.map((o, i) => (
             <li key={i}>
-              {i > 0 && <p className="label mb-1 !text-[0.6875rem] text-muted">or</p>}
+              {i > 0 && <p className="label mb-2 flex items-center gap-2 !text-[0.6875rem] text-muted"><span className="h-px flex-1 bg-rule" aria-hidden />or<span className="h-px flex-1 bg-rule" aria-hidden /></p>}
               <p className="whitespace-pre-line text-[1.0625rem] font-medium leading-snug">{o.text}</p>
               <Chips ids={o.drugs} drugs={drugs} allergy={allergy} />
             </li>
           ))}
         </ol>
       ) : (
-        <p className="mt-1 whitespace-pre-line text-[1.0625rem] font-medium leading-snug">{raw}</p>
+        <>
+          <p className="mt-2 whitespace-pre-line text-[1.0625rem] font-medium leading-snug">{raw}</p>
+          <p className="mt-1 text-[0.8125rem] text-muted">Shown exactly as written by ICMR.</p>
+        </>
       )}
     </div>
   );
@@ -206,13 +218,13 @@ function RowCard({ r, drugs, allergy, renal }: { r: AmrtgEntry; drugs: Record<st
   );
   return (
     <article className="rounded-[12px] border border-rule-strong bg-cream-raised p-5">
-      {r.type_of_infection && <h3 className="whitespace-pre-line text-[1.125rem] font-semibold leading-snug">{r.type_of_infection}</h3>}
+      {r.type_of_infection && <h3 className="-mx-5 -mt-5 mb-1 whitespace-pre-line rounded-t-[12px] border-b border-rule-strong bg-paper px-5 py-3 text-[1.1875rem] font-bold leading-snug">{r.type_of_infection}</h3>}
       {r.population === 'paediatric' && <p className="label mt-1 !text-[0.6875rem] text-marker">Neonates and children</p>}
       <div className="mt-3 space-y-4">
         <Regimen title="First line" raw={r.first_line_raw} opts={r.first_line} high={high} drugs={drugs} allergy={allergy} />
         <Regimen title="Alternative first line" raw={r.alternative_raw} opts={r.alternatives} high={high} drugs={drugs} allergy={allergy} />
         {!high && r.drugs_mentioned.length > 0 && <div><p className="label !text-[0.75rem] text-muted">Drugs named in this row</p><Chips ids={r.drugs_mentioned} drugs={drugs} allergy={allergy} /></div>}
-        {r.comments_raw && <div><p className="label !text-[0.75rem] text-muted">Comments</p><p className="mt-1 whitespace-pre-line text-ink-soft">{r.comments_raw}</p></div>}
+        {r.comments_raw && <div className="rounded-[8px] border-l-4 border-gold bg-gold-wash/40 p-3"><p className="label !text-[0.75rem] text-gold-ink">ICMR comments</p><p className="mt-1 whitespace-pre-line text-ink">{r.comments_raw}</p></div>}
       </div>
 
       {betaInFirst && (

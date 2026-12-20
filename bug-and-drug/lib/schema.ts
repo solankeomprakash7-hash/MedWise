@@ -27,7 +27,7 @@ export const DrugClassSchema = z.object({
   name: z.string(),
   order: z.number(),
   /** Antifungals and antituberculous drugs come in phase 2 of the content. */
-  domain: z.enum(['antibacterial', 'antifungal', 'antituberculous']),
+  domain: z.enum(['antibacterial', 'antifungal', 'antituberculous', 'antiviral']),
 });
 
 export const MECHANISMS = ['cell_wall', 'cell_membrane', 'ribosome_30s', 'ribosome_50s', 'dna', 'rna', 'folate', 'other'] as const;
@@ -43,6 +43,8 @@ export const DrugSchema = z.object({
   aware_note: z.string().optional(),
   routes: z.array(z.enum(['IV', 'IM', 'Oral', 'Inhaled', 'Topical'])).min(1),
   mechanism: z.enum(MECHANISMS),
+  /** Mechanism in words, for drugs whose target is not drawn on the bacterial cell diagram (antivirals, antifungals) */
+  mechanism_note: z.string().optional(),
   summary: z.string(),
   /** Usual adult doses with normal kidney function */
   doses: z.array(z.object({ setting: z.string(), dose: z.string() })).default([]),
