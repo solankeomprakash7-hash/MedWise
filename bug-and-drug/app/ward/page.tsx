@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Container } from '@/components/ui';
 import { WardMode } from '@/components/ward/WardMode';
+import { WardGate } from '@/components/ward/WardGate';
 import { loadAmrtg, loadAmrtgMeta, loadDrugs, loadSources } from '@/lib/content';
 import { BETA_LACTAM_CLASSES, type WardDrug } from '@/lib/amrtg';
 
@@ -20,7 +21,9 @@ export default function WardPage() {
   }]));
   return (
     <Container className="py-8 sm:py-12">
-      <WardMode entries={entries} drugs={drugs} checkedOn={loadAmrtgMeta().checked_on} />
+      <WardGate>
+        <WardMode entries={entries} drugs={drugs} checkedOn={loadAmrtgMeta().checked_on} />
+      </WardGate>
     </Container>
   );
 }
