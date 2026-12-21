@@ -86,6 +86,16 @@ export function InstallCard({ always = false }: { always?: boolean }) {
   );
 }
 
+/** The header's Install button: one tap installs where the browser allows it, otherwise it opens the steps page.
+ *  Hidden once the app runs installed, and on computers. */
+export function InstallButton() {
+  const { how, install } = useInstall();
+  if (how === 'installed' || how === 'desktop') return null;
+  const go = () => { if (how === 'prompt') install(); else { track('install_header', { how }); location.hash = '#/install'; } };
+  return <button onClick={go} className="btn-secondary !h-9 !px-2.5 min-[400px]:!px-3 !text-sm !gap-1.5" aria-label="Install the app on your phone" title="Install the app on your phone">
+    <Download size={16} /><span>Install</span></button>;
+}
+
 /** #/install: the page the main website's "Install the app" button opens. */
 export function InstallPage() {
   const { how, install } = useInstall();

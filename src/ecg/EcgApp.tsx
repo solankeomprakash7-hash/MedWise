@@ -13,7 +13,7 @@ import Upgrade from './pages/Upgrade';
 import Emergency from './pages/Emergency';
 import Exam from './pages/Exam';
 import Mcq from './pages/Mcq';
-import { OfflineNote, InstallPage } from './components/AppInstall';
+import { OfflineNote, InstallPage, InstallButton } from './components/AppInstall';
 import Legal, { LEGAL_LINKS } from './pages/Legal';
 import About from './pages/About';
 import Lab from './pages/Lab';
@@ -100,14 +100,15 @@ export default function EcgApp() {
                 <img src="/brand/logo-mark.png" alt="" width={252} height={272} className="h-8 w-auto" />
                 <img src="/brand/logo-word.png" alt="" width={593} height={150} className="h-6 w-auto hidden sm:block" />
               </a>
-              <a href="#/home" className="chip-accent">ECG</a>
+              <a href="#/home" className="chip-accent max-[379px]:hidden">ECG</a>
             </div>
             <nav className="hidden md:flex items-center gap-1" aria-label="Main">
               {nav.map(([h, l]) => <a key={h} href={`#/${h}`} aria-current={active(h) ? 'page' : undefined}
                 className={`h-9 px-3 inline-flex items-center rounded-sm text-[15px] font-medium transition-colors ${active(h) ? 'bg-ink/[.06] text-ink' : 'text-muted hover:text-ink hover:bg-ink/[.04]'}`}>{l}</a>)}
             </nav>
-            <div className="flex items-center gap-2">
-              <a href="#/library" className="btn-secondary !h-9 !px-3" aria-label="Search the ECG Library" title="Search the ECG Library"><Search size={16} /></a>
+            <div className="flex items-center gap-1.5 min-[400px]:gap-2">
+              <InstallButton />
+              <a href="#/library" className="btn-secondary !h-9 !px-3 max-[459px]:hidden" aria-label="Search the ECG Library" title="Search the ECG Library"><Search size={16} /></a>
               <a href="#/upgrade" className={plan === 'free' ? 'chip-gold' : 'chip'}>{plan === 'free' ? 'Upgrade' : plan === 'pro' ? 'Full access' : 'Student'}</a>
               {user ? <>
                 <span className="hidden lg:inline text-sm text-muted max-w-40 truncate">{user.displayName || user.email}</span>
@@ -125,7 +126,7 @@ export default function EcgApp() {
               return <a key={h} href={`#/${h}`} aria-current={on ? 'page' : undefined} className={`h-9 px-4 shrink-0 inline-flex items-center rounded-full text-sm font-medium border transition-colors ${on ? 'bg-ink text-white border-ink' : 'bg-card border-line-strong text-ink hover:border-ink/40'}`}>{l}</a>; })}
           </nav>}
           {page === 'placement' ? <Placement /> : page === 'learn' ? <Learn /> : page === 'unit' ? <UnitPage id={arg} />
-            : page === 'practice' ? <Practice mode={arg === 'daily' ? 'daily' : 'practice'} topic={arg && arg.startsWith('u-') ? arg.slice(2) : undefined} key={arg || 'p'} />
+            : page === 'practice' ? <Practice mode={arg === 'daily' ? 'daily' : 'practice'} topic={arg && arg.startsWith('u-') ? arg.slice(2) : undefined} ecgId={arg && arg.startsWith('e-') ? arg.slice(2) : undefined} key={arg || 'p'} />
             : page === 'emergency' ? <Emergency /> : page === 'exam' ? <Exam /> : page === 'mcq' ? <Mcq /> : page === 'install' ? <InstallPage /> : page === 'legal' ? <Legal doc={arg} /> : page === 'upgrade' ? <Upgrade code={arg} /> : page === 'library' ? (arg ? <LibraryTopic slug={arg} /> : <Library />) : page === 'me' ? <Me /> : page === 'about' ? <About /> : page === 'lab' ? (arg ? <LabModule id={arg} /> : <Lab />) : <Home />}
         </main>
         <footer className="max-w-6xl mx-auto px-4 mt-20 pt-6 border-t border-line text-[13px] text-muted leading-relaxed">
