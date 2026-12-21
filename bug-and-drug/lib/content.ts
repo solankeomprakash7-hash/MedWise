@@ -52,7 +52,10 @@ const PaedSrc = { source: z.string(), url: z.string().url() };
 export const loadPaediatric = () => z.object({
   drugs: z.array(z.object({ drug: z.string(), child: z.string(), neonate: z.string(), max: z.string(), ...PaedSrc,
     calc: z.object({ mgkg: z.tuple([z.number(), z.number()]), every: z.string(), maxDose: z.number().optional() }).optional() })),
-  conditions: z.array(z.object({ condition: z.string(), neonate: z.boolean(), regimen: z.string(), duration: z.string(), ...PaedSrc })),
+  conditions: z.array(z.object({ condition: z.string(), neonate: z.boolean(), regimen: z.string(), duration: z.string(), source: z.string(), url: z.string().url().optional() })),
+  /** IAP STG 2022 recommendations, one row per drug, from the owner's review workbook. */
+  regimens: z.array(z.object({ chapter: z.string(), condition: z.string(), neonate: z.boolean(), ...PaedSrc,
+    rows: z.array(z.object({ setting: z.string(), drug: z.string(), drugIds: z.array(z.string()).default([]), role: z.string(), dose: z.string(), duration: z.string().optional(), notes: z.string().optional() })) })).default([]),
 }).parse(read('data/paediatric.json'));
 
 export const loadInteractions = () => z.array(z.object({

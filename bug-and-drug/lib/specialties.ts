@@ -1,5 +1,5 @@
 /* Builds every card on the Specialties page from the cited data files. Server only. */
-import { loadDrugs, loadObstetrics, loadPaediatric, loadSources, loadSurgicalProphylaxis } from './content';
+import { loadAllDrugs, loadObstetrics, loadPaediatric, loadSources, loadSurgicalProphylaxis } from './content';
 import type { SpecItem } from '@/components/finder/SpecialtyFinder';
 
 // Search words only: the abbreviations people type on the ward.
@@ -26,7 +26,7 @@ const SURG: Record<string, [string, string]> = {
 export function specialtyItems(): SpecItem[] {
   const sp = loadSurgicalProphylaxis();
   const ncdcUrl = loadSources().find((s) => s.id === sp.source)?.url ?? 'https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf';
-  const drugs = loadDrugs();
+  const drugs = loadAllDrugs();
   const names = new Map(drugs.map((d) => [d.id, d.name]));
   const links = (text: string) => drugs.filter((d) => new RegExp(`\\b${d.name.replace(/[^a-z]/gi, '.')}\\b`, 'i').test(text)).map((d) => [d.id, d.name] as [string, string]);
   const paed = loadPaediatric();
@@ -46,6 +46,7 @@ export function specialtyItems(): SpecItem[] {
     ...obs.gbs.map((x, i): SpecItem => ({ kind: 'obs-note', key: `gbs${i}`, section: 'Obs & Gynae', group: 'Labour: GBS', title: `GBS: ${x.topic}`, text: `${x.text} ${alias('gbs')}`, body: x.text, source: x.source, url: x.url })),
     ...obs.infections.map((x, i): SpecItem => ({ kind: 'obs-inf', key: `oi${i}`, section: 'Obs & Gynae', group: 'Infections in pregnancy', title: x.condition, text: `${x.regimen} ${x.note ?? ''} pregnancy pregnant ${alias(x.condition)}`, regimen: x.regimen, duration: x.duration, note: x.note, source: x.source, url: x.url })),
     ...obs.drugs.map((x, i): SpecItem => ({ kind: 'obs-drug', key: `od${i}`, section: 'Obs & Gynae', group: 'Pregnancy & breastfeeding', title: x.drug, text: `${x.pregnancy} ${x.lactation} pregnancy lactation breastfeeding`, pregnancy: x.pregnancy, lactation: x.lactation, drugId: x.id && names.has(x.id) ? x.id : undefined, source: x.source, url: x.url })),
+    ...paed.regimens.map((r, i): SpecItem => ({ kind: 'paed-reg', key: `pr${i}`, section: 'Paediatrics', group: r.neonate ? 'Neonates' : 'Children', title: r.condition, text: `${r.chapter} ${r.rows.map((x) => `${x.drug} ${x.setting}`).join(' ')} ${alias(`${r.chapter} ${r.condition}`)} child paediatric IAP`, rows: r.rows.map((x) => ({ ...x, drugLinks: x.drugIds.filter((d) => names.has(d)).map((d) => [d, names.get(d)!] as [string, string]) })), source: r.source, url: r.url })),
     ...paed.conditions.map((c, i): SpecItem => ({ kind: 'paed-cond', key: `pc${i}`, section: 'Paediatrics', group: c.neonate ? 'Neonates' : 'Children', title: c.condition, text: `${c.regimen} ${alias(c.condition)} child paediatric`, regimen: c.regimen, duration: c.duration, source: c.source, url: c.url })),
     ...paed.drugs.map((d, i): SpecItem => ({ kind: 'paed-drug', key: `pd${i}`, section: 'Paediatrics', group: 'Dose by drug', title: names.get(d.drug) ?? d.drug, text: `${d.drug} child paediatric dose mg kg`, child: d.child, neonate: d.neonate, max: d.max, drugId: names.has(d.drug) ? d.drug : undefined, calc: d.calc, source: d.source, url: d.url })),
   ];

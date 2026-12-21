@@ -1,12 +1,15 @@
 'use client';
 import Link from 'next/link';
+import { doseNotes } from '@/lib/paedCalc';
 import { useState } from 'react';
 import { Finder, type FinderItem, type Section } from './Finder';
 
-type Src = { source: string; url: string };
+type Src = { source: string; url?: string };
+type RegRow = { setting: string; drug: string; role: string; dose: string; duration?: string; notes?: string; drugLinks: [string, string][] };
 export type SpecItem = FinderItem & Src & (
   | { kind: 'op'; give: boolean; india: boolean; regimen: string; covers?: string; allergy?: string; timing?: string; redose?: string; stop?: string; note?: string; drugLinks: [string, string][] }
   | { kind: 'paed-cond'; regimen: string; duration: string }
+  | { kind: 'paed-reg'; rows: RegRow[] }
   | { kind: 'paed-drug'; child: string; neonate: string; max: string; drugId?: string; calc?: { mgkg: [number, number]; every: string; maxDose?: number } }
   | { kind: 'obs-note'; body: string }
   | { kind: 'obs-drug'; pregnancy: string; lactation: string; drugId?: string }
@@ -45,7 +48,7 @@ function Card({ it, weight }: { it: SpecItem; weight: number }) {
         {it.kind === 'op' && <Tag tone={it.give ? 'bg-green-wash text-green' : 'bg-gold-wash text-gold-ink'}>{it.give ? 'Give' : 'No antibiotic'}</Tag>}
         <Tag>{it.group}</Tag>
         {it.kind === 'op' && <Tag>{it.india ? 'India' : 'International'}</Tag>}
-        {it.kind === 'paed-cond' && <Tag>{/^(IAP|ICMR)/.test(it.source) ? 'India' : 'International'}</Tag>}
+        {(it.kind === 'paed-cond' || it.kind === 'paed-reg') && <Tag>{/^(IAP|ICMR)/.test(it.source) ? 'India' : 'International'}</Tag>}
       </p>
       <h3 className="mt-2 text-[1.1875rem] font-semibold leading-snug">{it.title}</h3>
       {it.kind === 'op' && (<>
@@ -55,9 +58,10 @@ function Card({ it, weight }: { it: SpecItem; weight: number }) {
         {it.drugLinks.length > 0 && <p className="mt-2 flex flex-wrap gap-1.5">{it.drugLinks.map(([id, n]) => <Link key={id} href={`/reference/drugs/${id}`} className="label rounded-full border border-rule-strong px-2 py-1 !text-[0.625rem] hover:border-red hover:text-red">{n} page →</Link>)}</p>}
       </>)}
       {(it.kind === 'paed-cond' || it.kind === 'obs-inf') && (<>
-        <p className="mt-1 font-display text-[1.0625rem] font-bold leading-snug text-red-deep">{it.regimen}</p>
+        <p className="mt-1 whitespace-pre-line font-display text-[1.0625rem] font-bold leading-snug text-red-deep">{it.kind === 'paed-cond' ? <Dosed text={it.regimen} kg={weight} /> : it.regimen}</p>
         <Rows rows={[['Duration', it.duration], ['Note', it.kind === 'obs-inf' ? it.note : undefined]]} />
       </>)}
+      {it.kind === 'paed-reg' && <Regimen rows={it.rows} kg={weight} />}
       {it.kind === 'paed-drug' && (<>
         <Rows rows={[['Children', it.child], ['Neonates', it.neonate], ['Maximum', it.max]]} />
         {it.calc && weight > 0 && <Calc calc={it.calc} weight={weight} />}
@@ -68,7 +72,7 @@ function Card({ it, weight }: { it: SpecItem; weight: number }) {
         <Rows rows={[['Pregnancy', it.pregnancy], ['Breastfeeding', it.lactation]]} />
         {it.drugId && <Link href={`/reference/drugs/${it.drugId}`} className="label mt-2 inline-block !text-[0.6875rem] text-red underline underline-offset-2">Full drug page →</Link>}
       </>)}
-      <p className="mt-2 text-[0.8125rem] text-muted">Source: <a href={it.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{it.source}</a></p>
+      <p className="mt-2 text-[0.8125rem] text-muted">Source: {it.url ? <a href={it.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{it.source}</a> : it.source}</p>
     </article>
   );
 }
@@ -85,8 +89,49 @@ export function SpecialtyFinder({ items }: { items: SpecItem[] }) {
           <span className="font-semibold">Child’s weight</span>
           <input inputMode="decimal" value={weight} onChange={(e) => setWeight(e.target.value.replace(/[^0-9.]/g, ''))} placeholder="kg"
             className="min-h-11 w-24 rounded-[10px] border border-rule-strong bg-cream-raised px-3 text-[1.0625rem] outline-none focus:border-ink" aria-label="Child’s weight in kg" />
-          <span className="text-muted">kg: doses are worked out on each drug card</span>
+          <span className="text-muted">kg: every mg/kg dose below is worked out for this weight. Never above the adult dose; check your formulary.</span>
         </label>
       )} />
+  );
+}
+
+/** Guideline text with the dose for the entered weight written after each per-kg dose. */
+function Dosed({ text, kg }: { text: string; kg: number }) {
+  const notes = doseNotes(text, kg);
+  if (!notes.length) return <>{text}</>;
+  const parts: React.ReactNode[] = [];
+  let at = 0;
+  notes.forEach((n, i) => {
+    parts.push(text.slice(at, n.end), <span key={i} className="mx-0.5 rounded-[4px] bg-marker/10 px-1 font-sans text-[0.875rem] font-semibold text-marker">{n.label}</span>);
+    at = n.end;
+  });
+  parts.push(text.slice(at));
+  return <>{parts}</>;
+}
+
+/** IAP rows laid out like Ward mode: setting, then each drug with its role, dose and duration. */
+function Regimen({ rows, kg }: { rows: RegRow[]; kg: number }) {
+  const settings = [...new Set(rows.map((r) => r.setting))];
+  return (
+    <div className="mt-2 space-y-3">
+      {settings.map((s) => (
+        <div key={s}>
+          {s && s !== '(all)' && <p className="label !text-[0.6875rem] text-muted">{s}</p>}
+          <ul className="mt-1 divide-y divide-rule">
+            {rows.filter((r) => r.setting === s).map((r, i) => (
+              <li key={i} className="py-2">
+                <p className="flex flex-wrap items-center gap-1.5">
+                  <span className={`label rounded-[4px] px-1.5 py-0.5 !text-[0.625rem] ${/first|choice/i.test(r.role) ? 'bg-marker text-cream' : 'bg-paper text-ink-soft'}`}>{r.role}</span>
+                  <span className="font-semibold">{r.drug.startsWith('(') ? '' : r.drug}</span>
+                </p>
+                <p className="mt-0.5 font-display text-[1.0625rem] font-bold leading-snug text-red-deep"><Dosed text={r.dose} kg={kg} /></p>
+                {(r.duration || r.notes) && <p className="mt-0.5 text-[0.875rem] text-ink-soft">{[r.duration && `Duration: ${r.duration}`, r.notes].filter(Boolean).join(' · ')}</p>}
+                {r.drugLinks.length > 0 && <p className="mt-1 flex flex-wrap gap-1.5">{r.drugLinks.map(([id, n]) => <Link key={id} href={`/reference/drugs/${id}`} className="label rounded-full border border-rule-strong px-2 py-0.5 !text-[0.625rem] hover:border-red hover:text-red">{n} →</Link>)}</p>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
   );
 }
