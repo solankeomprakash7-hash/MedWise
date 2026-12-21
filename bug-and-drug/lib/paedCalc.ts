@@ -2,7 +2,7 @@
    "100 mg/kg/day in 2 divided doses (max 4 g/day)". Only per-kg doses are calculated; mg/m², weight bands
    and anything it cannot read are left alone. Educational arithmetic, never a prescription. */
 
-export type DoseNote = { end: number; label: string };
+export type DoseNote = { start: number; end: number; label: string };
 
 const NUM = String.raw`(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)`;
 const DOSE = new RegExp(String.raw`${NUM}(?:\s*[–-]\s*${NUM})?\s*(mg|µg|mcg|units?|U|IU)\s*\/\s*kg(?:\s*\/\s*(dose|day|d)\b|\s+per\s+(dose|day))?`, 'gi');
@@ -47,15 +47,15 @@ export function doseNotes(text: string, kg: number): DoseNote[] {
     if (capM && /^g$|^mg$/i.test(capM[2]) !== (unit === 'mg')) cap = NaN;
     const clip = (x: number, isDay: boolean) => (!Number.isNaN(cap) && capPerDay === isDay ? Math.min(x, cap) : x);
     const capped = (x: number, isDay: boolean) => !Number.isNaN(cap) && capPerDay === isDay && x > cap;
-    if (/^\s*(?:\(|,)?\s*total\b/i.test(ctx)) { out.push({ end, label: `= ${range(lo * kg, hi * kg, unit)} in total` }); continue; }
+    if (/^\s*(?:\(|,)?\s*total\b/i.test(ctx)) { out.push({ start: m.index ?? 0, end, label: `= ${range(lo * kg, hi * kg, unit)} in total` }); continue; }
     if (per === 'dose') {
       const a = clip(lo * kg, false), b = clip(hi * kg, false);
-      out.push({ end, label: `= ${range(a, b, unit)} per dose${capped(hi * kg, false) ? ' (max)' : ''}` });
+      out.push({ start: m.index ?? 0, end, label: `= ${range(a, b, unit)} per dose${capped(hi * kg, false) ? ' (max)' : ''}` });
     } else {
       const a = clip(lo * kg, true), b = clip(hi * kg, true);
       const n = perDay(ctx);
       const each = n ? ` (${range(a / n[1], b / n[0], unit)} per dose)` : '';
-      out.push({ end, label: `= ${range(a, b, unit)} a day${capped(hi * kg, true) ? ' (max)' : ''}${each}` });
+      out.push({ start: m.index ?? 0, end, label: `= ${range(a, b, unit)} a day${capped(hi * kg, true) ? ' (max)' : ''}${each}` });
     }
   }
   return out;

@@ -58,7 +58,7 @@ function Card({ it, weight }: { it: SpecItem; weight: number }) {
         {it.drugLinks.length > 0 && <p className="mt-2 flex flex-wrap gap-1.5">{it.drugLinks.map(([id, n]) => <Link key={id} href={`/reference/drugs/${id}`} className="label rounded-full border border-rule-strong px-2 py-1 !text-[0.625rem] hover:border-red hover:text-red">{n} page →</Link>)}</p>}
       </>)}
       {(it.kind === 'paed-cond' || it.kind === 'obs-inf') && (<>
-        <p className="mt-1 whitespace-pre-line font-display text-[1.0625rem] font-bold leading-snug text-red-deep">{it.kind === 'paed-cond' ? <Dosed text={it.regimen} kg={weight} /> : it.regimen}</p>
+        {it.kind === 'paed-cond' ? <Points text={it.regimen} kg={weight} /> : <p className="mt-1 font-display text-[1.0625rem] font-bold leading-snug text-red-deep">{it.regimen}</p>}
         <Rows rows={[['Duration', it.duration], ['Note', it.kind === 'obs-inf' ? it.note : undefined]]} />
       </>)}
       {it.kind === 'paed-reg' && <Regimen rows={it.rows} kg={weight} />}
@@ -95,37 +95,61 @@ export function SpecialtyFinder({ items }: { items: SpecItem[] }) {
   );
 }
 
-/** Guideline text with the dose for the entered weight written after each per-kg dose. */
-function Dosed({ text, kg }: { text: string; kg: number }) {
+/** Splits a guideline paragraph into short points: one per sentence or clause, keeping "Label:" lead-ins. */
+function points(text: string): string[] {
+  return text.split(/\n+|;\s+|\.\s+(?=[A-Z(])/).map((x) => x.trim().replace(/\.$/, '')).filter(Boolean);
+}
+
+/** One point: bold lead-in ("Outpatient:"), then the text, then what each per-kg dose comes to for the weight. */
+function Point({ text, kg }: { text: string; kg: number }) {
+  const m = text.match(/^([A-Z][^:]{2,48}):\s+(.*)$/);
   const notes = doseNotes(text, kg);
-  if (!notes.length) return <>{text}</>;
-  const parts: React.ReactNode[] = [];
-  let at = 0;
-  notes.forEach((n, i) => {
-    parts.push(text.slice(at, n.end), <span key={i} className="mx-0.5 rounded-[4px] bg-marker/10 px-1 font-sans text-[0.875rem] font-semibold text-marker">{n.label}</span>);
-    at = n.end;
-  });
-  parts.push(text.slice(at));
-  return <>{parts}</>;
+  return (
+    <>
+      {m ? <><strong className="font-semibold text-ink">{m[1]}:</strong> {m[2]}</> : text}
+      {notes.length > 0 && (
+        <span className="mt-1 block space-y-0.5">
+          {notes.map((n, i) => (
+            <span key={i} className="flex gap-1.5 text-[0.875rem] leading-snug text-marker">
+              <span aria-hidden>↳</span><span><span className="text-ink-soft">{text.slice(n.start, n.end)}</span> <strong className="font-semibold">{n.label}</strong></span>
+            </span>
+          ))}
+        </span>
+      )}
+    </>
+  );
+}
+
+function Points({ text, kg }: { text: string; kg: number }) {
+  const ps = points(text);
+  if (ps.length === 1) return <p className="mt-1.5 text-[1rem] leading-relaxed text-ink"><Point text={ps[0]} kg={kg} /></p>;
+  return (
+    <ul className="mt-1.5 space-y-2 text-[1rem] leading-relaxed text-ink">
+      {ps.map((p, i) => (
+        <li key={i} className="flex gap-2.5"><span aria-hidden className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-marker" /><span className="min-w-0"><Point text={p} kg={kg} /></span></li>
+      ))}
+    </ul>
+  );
 }
 
 /** IAP rows laid out like Ward mode: setting, then each drug with its role, dose and duration. */
 function Regimen({ rows, kg }: { rows: RegRow[]; kg: number }) {
   const settings = [...new Set(rows.map((r) => r.setting))];
   return (
-    <div className="mt-2 space-y-3">
+    <div className="mt-3 space-y-4">
       {settings.map((s) => (
         <div key={s}>
-          {s && s !== '(all)' && <p className="label !text-[0.6875rem] text-muted">{s}</p>}
-          <ul className="mt-1 divide-y divide-rule">
+          {s && s !== '(all)' && <p className="label border-b border-rule pb-1 !text-[0.6875rem] text-ink-soft">{s}</p>}
+          <ul className="mt-1.5 divide-y divide-rule">
             {rows.filter((r) => r.setting === s).map((r, i) => (
-              <li key={i} className="py-2">
+              <li key={i} className="py-3 first:pt-1">
                 <p className="flex flex-wrap items-center gap-1.5">
                   <span className={`label rounded-[4px] px-1.5 py-0.5 !text-[0.625rem] ${/first|choice/i.test(r.role) ? 'bg-marker text-cream' : 'bg-paper text-ink-soft'}`}>{r.role}</span>
                   <span className="font-semibold">{r.drug.startsWith('(') ? '' : r.drug}</span>
                 </p>
-                <p className="mt-0.5 font-display text-[1.0625rem] font-bold leading-snug text-red-deep"><Dosed text={r.dose} kg={kg} /></p>
-                {(r.duration || r.notes) && <p className="mt-0.5 text-[0.875rem] text-ink-soft">{[r.duration && `Duration: ${r.duration}`, r.notes].filter(Boolean).join(' · ')}</p>}
+                {r.dose.trim() !== '—' && <Points text={r.dose} kg={kg} />}
+                {r.duration && r.duration.trim() !== '—' && <p className="mt-1.5 text-[0.9375rem] text-ink-soft"><strong className="font-semibold text-ink">Duration:</strong> {r.duration}</p>}
+                {r.notes && <p className="mt-1 text-[0.875rem] leading-relaxed text-muted"><Point text={r.notes} kg={kg} /></p>}
                 {r.drugLinks.length > 0 && <p className="mt-1 flex flex-wrap gap-1.5">{r.drugLinks.map(([id, n]) => <Link key={id} href={`/reference/drugs/${id}`} className="label rounded-full border border-rule-strong px-2 py-0.5 !text-[0.625rem] hover:border-red hover:text-red">{n} →</Link>)}</p>}
               </li>
             ))}
