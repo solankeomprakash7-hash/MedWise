@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en" data-om-signature="off" data-composition-variables='[
+  {"id":"tagline","type":"string","label":"End line","default":"Learn antibiotics the way you will use them."},
+  {"id":"cta","type":"string","label":"Button","default":"Start free lessons"},
+  {"id":"url","type":"string","label":"Address","default":"medwisee.in/bug-and-drug"},
+  {"id":"accent","type":"color","label":"Crystal violet","default":"#a796ff"},
+  {"id":"endHold","type":"number","label":"End hold (s)","default":2.0,"min":0,"max":6,"step":0.1}
+]'>
+<head>
+<meta charset="utf-8">
+<title>MedWise Bug &amp; Drug: The Plate</title>
+<script type="application/json" id="om-beats">{"version":1,"src":"assets/music/plate-cut.wav","name":"Forward Motion (cut for this film)","start":0,"bpm":120.02,"confidence":0.405,"usable":true,"looped":false,"duration":29.5,"beats":[0.508,1.008,1.508,2.008,2.508,3.008,3.507,4.007,4.507,5.007,5.507,6.007,6.507,7.007,7.507,8.007,8.506,9.006,9.506,10.006,10.506,11.006,11.506,12.006,12.506,13.006,13.506,14.005,14.505,15.005,15.505,16.005,16.505,17.005,17.505,18.005,18.505,19.004,19.504,20.004,20.504,21.004,21.504,22.004,22.504,23.004,23.504,24.003,24.503,25.003,25.503,26.003,26.503,27.003,27.503,28.003,28.503,29.003,29.502,30.002,30.502],"downbeats":[2.008,4.007,6.007,8.007,10.006,12.006,14.005,16.005,18.005,20.004,22.004,24.003,26.003,28.003,30.002],"sections":[{"start":0,"end":4.007,"energy":0.336},{"start":4.007,"end":8.007,"energy":0.435},{"start":8.007,"end":14.005,"energy":1},{"start":14.005,"end":18.005,"energy":0.304},{"start":18.005,"end":31,"energy":0.904}],"drops":[{"t":18.005,"score":0.671},{"t":8.007,"score":0.555},{"t":4.007,"score":0.12}]}</script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/om.js"></script>
+<script src="assets/matrix.js"></script>
+<style id="om-fonts">
+@font-face{font-family:Bricolage;src:url(assets/fonts/bricolage-grotesque-latin-wght-normal.woff2) format("woff2");font-weight:200 800}
+@font-face{font-family:Archivo;src:url(assets/fonts/archivo-latin-standard-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:Martian;src:url(assets/fonts/martian-mono-latin-wght-normal.woff2) format("woff2");font-weight:100 800}
+@font-face{font-family:Kalam;src:url(assets/fonts/kalam-latin-400-normal.woff2) format("woff2");font-weight:400}
+</style>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#121315}
+#film{position:relative;width:1080px;height:1920px;overflow:hidden;background:#121315;color:#ece8de;font-family:Archivo,sans-serif}
+#film>*{position:absolute}
+.full{left:0;top:0;width:1080px;height:1920px}
+.m{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .06em .2em 0;margin-bottom:-.2em}
+.m>span{display:inline-block}
+h1,h2,p{margin:0}
+.big{font-family:Bricolage;font-weight:800;letter-spacing:-.045em;line-height:.93}
+.mono{font-family:Martian;font-weight:500;letter-spacing:.02em}
+#hook{left:64px;top:400px;width:980px;font-size:196px;color:#16181b}
+#hook .v{color:#5b47d6}
+#hook div{white-space:nowrap}
+#tag{left:64px;top:150px;display:flex;align-items:center;gap:22px;background:#efe6cf;color:#16181b;border-radius:18px;padding:18px 34px 14px 28px}
+#tag .mono{font-size:24px;color:#5a6068;text-transform:uppercase;letter-spacing:.06em}
+#tag i{font-family:Kalam;font-size:62px;line-height:1;color:#2347c5;font-style:normal}
+#note{left:64px;top:262px;font-size:28px;color:#a9a59b}
+.read{left:64px;top:1330px;width:920px}
+.read .chip{display:inline-flex;align-items:center;gap:16px;font-weight:700;font-size:38px;padding:12px 26px;border-radius:999px;margin-bottom:22px}
+.read h2{font-family:Bricolage;font-weight:800;font-size:104px;letter-spacing:-.04em;line-height:.98}
+.read p{font-size:40px;line-height:1.28;color:#c9c5ba;margin-top:18px}
+.count{font-family:Bricolage;font-weight:800;font-size:250px;letter-spacing:-.06em;line-height:.9;font-variant-numeric:tabular-nums}
+#burst{background:#121315}
+.shot{position:absolute;inset:0;overflow:hidden}
+.shot .art{position:absolute}
+.slide{left:20px;top:210px;width:1040px;height:1040px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 14px #2a2c30,0 60px 120px #000}
+.slide img{position:absolute;left:-77px;top:-77px;width:1194px}
+.wash{position:absolute;left:540px;top:730px;width:200px;height:200px;margin:-100px;border-radius:50%}
+.card{left:50px;border-radius:44px;overflow:hidden;width:980px;box-shadow:0 60px 120px rgb(0 0 0/.6)}
+.card img{display:block;width:100%}
+#stage3{overflow:hidden}
+.phone{position:absolute;width:640px;height:1385px;transform-style:preserve-3d}
+.phone .slab{position:absolute;inset:0;border-radius:92px;background:#26282d}
+.phone .body{position:absolute;inset:0;border-radius:92px;background:#07080a;box-shadow:inset 0 0 0 3px #565a63,inset 0 0 0 7px #17181b}
+.phone .scr{position:absolute;left:18px;top:18px;width:604px;height:1349px;border-radius:76px;overflow:hidden;background:#121315}
+.scr img{position:absolute;left:0;width:604px;display:block}
+.scr .bar{position:absolute;left:0;top:0;width:100%;height:42px;background:#0f1012}
+.scr .isl{position:absolute;left:222px;top:12px;width:160px;height:36px;border-radius:20px;background:#000}
+.head{left:64px;top:150px;width:950px}
+.head h2{font-family:Bricolage;font-weight:800;font-size:230px;letter-spacing:-.055em;line-height:.86}
+.head p{font-size:46px;line-height:1.2;color:#c9c5ba;margin-top:24px;font-weight:500}
+#india{background:var(--accent);color:#16181b;overflow:hidden}
+#india .row{position:absolute;left:0;white-space:nowrap;font-family:Archivo;font-weight:800;font-stretch:76%;font-size:200px;letter-spacing:-.03em;line-height:1}
+#band{position:absolute;left:-60px;top:770px;width:1200px;height:330px;background:#121315;color:#ece8de;display:flex;align-items:center;justify-content:center;font-size:98px;white-space:nowrap}
+#clear{left:179px;top:445px;width:400px;height:400px;margin:-200px;border-radius:50%;background:#121315;box-shadow:0 0 0 5px rgb(22 24 27/.5)}
+#end{text-align:left}
+#end>*{position:absolute}
+#tile{left:64px;top:330px;width:230px;height:230px;border-radius:52px;background:#fff;display:grid;place-items:center;box-shadow:0 0 120px rgb(167 150 255/.45)}
+#tile img{width:166px}
+#word{left:330px;top:342px;width:470px;height:119px;object-fit:contain;filter:brightness(0) invert(1)}
+#bd{left:334px;top:482px;font-size:54px;font-weight:600;color:var(--accent);letter-spacing:.1em}
+#line{left:64px;top:690px;width:950px;font-size:132px}
+#pill{left:64px;top:1230px;height:130px;padding:0 56px;border-radius:28px;background:var(--accent);color:#16181b;font-weight:700;font-size:54px;display:flex;align-items:center;gap:20px}
+#url{left:64px;top:1400px;font-size:46px;font-weight:600;color:#ece8de}
+#edu{left:64px;top:1500px;width:860px;font-size:29px;line-height:1.35;color:#a9a59b}
+</style>
+</head>
+<body>
+<div id="film" data-composition-id="film" data-width="1080" data-height="1920" data-fps="30">
+  <audio id="om-sound" src="assets/sound.wav" data-start="0" data-duration="29.5" data-track-index="8" data-volume="1"></audio>
+  <canvas id="cv" class="full" width="1080" height="1920" data-om-id="plate"></canvas>
+
+  <h1 id="hook" class="big" data-om-id="hook" data-layout-allow-occlusion><div>Which</div><div>antibiotic</div><div>covers</div><div class="v">this bug?</div></h1>
+
+  <div id="tag" data-om-id="tag"><span class="mono">Lawn</span><i>ESBL E. coli</i></div>
+  <p id="note" data-om-id="note">Zone size shows the matrix rating, not CLSI millimetres</p>
+
+  <div class="read" id="r0" data-om-id="r-cro"><span class="chip" style="background:#e9e1d1;color:#16181b">✕ Not active</span><h2>Ceftriaxone</h2><p>ESBLs hydrolyse third-generation cephalosporins.</p></div>
+  <div class="read" id="r1" data-om-id="r-tzp"><span class="chip" style="background:#e69f00;color:#16181b">? Variable</span><h2>Pip-taz</h2><p>Maybe: depends on your local resistance.</p></div>
+  <div class="read" id="r2" data-om-id="r-mem"><span class="chip" style="background:#0072b2;color:#fff">★ Preferred</span><h2>Meropenem</h2><p>The drug of choice for serious ESBL infection.</p></div>
+  <div class="read" id="r3" data-om-id="r-count"><div class="count" id="cnt">6,816</div><p style="font-size:50px;color:#ece8de">coverage ratings, each with its source</p></div>
+
+  <div id="burst" class="full">
+    <div class="shot" id="b0"><div class="wash" id="w1" style="background:#4b2a86"></div><div class="wash" id="w2" style="background:#23262b"></div><div class="wash" id="w3" style="background:#c13a6b"></div>
+      <div class="art slide" id="sl"><img src="assets/img/g0.png"><img id="g1" src="assets/img/g1.png"><img id="g3" src="assets/img/g3.png"><img id="g4" src="assets/img/g4.png"></div></div>
+    <div class="shot" id="b1" style="background:#fbf8f0"><div class="art" id="th" style="left:-70px;top:150px;width:1700px;clip-path:inset(0 0 8px 0)"><img src="assets/img/t2.png" style="width:100%"></div></div>
+    <div class="shot" id="b2" style="background:#5b47d6"><div class="art card" id="ca" style="top:150px"><img src="assets/img/case.jpg"></div></div>
+    <div class="shot" id="b3"><div class="art card" id="da" style="top:270px;left:70px;width:940px"><img src="assets/img/daily.jpg"></div></div>
+  </div>
+  <div class="read" id="q0" data-om-id="b-gram"><h2>Stain the slide</h2><p class="mono" id="rg" style="font-size:36px;position:relative;height:50px"><span id="rg1" style="position:absolute">Crystal violet</span><span id="rg3" style="position:absolute">Decolouriser</span><span id="rg4" style="position:absolute">Safranin: pink, so Gram-negative</span></p></div>
+  <div class="read" id="q1" style="color:#16181b" data-om-id="b-theatre"><h2>Attack and counter-attack</h2></div>
+  <div class="read" id="q2" data-om-id="b-case"><h2>Treat the patient</h2></div>
+  <div class="read" id="q3" data-om-id="b-daily"><h2>Answer today’s question</h2></div>
+
+  <div class="read" id="d0" data-om-id="two"><h2>Meropenem<br>+ amikacin</h2></div>
+  <div class="read" id="d1" data-om-id="both"><h2>Both cover ESBL&nbsp;E.&nbsp;coli.</h2></div>
+  <div class="read" id="d2" data-om-id="second"><h2 style="color:var(--accent)">What does the second drug add?</h2></div>
+
+  <div id="stage3" class="full"><div id="world">
+    <div class="phone" id="p0" style="left:-600px;top:300px"></div>
+    <div class="phone" id="p1" style="left:220px;top:300px"></div>
+    <div class="phone" id="p2" style="left:1040px;top:300px"></div>
+  </div></div>
+  <div class="head" id="h0" data-om-id="learn"><h2>Learn</h2><p>84 short lessons. 6 patient cases.</p></div>
+  <div class="head" id="h1" data-om-id="lookup"><h2>Look up</h2><p>96 antibiotics. 71 bugs.</p></div>
+  <div class="head" id="h2" data-om-id="ward"><h2>Ward</h2><p>Bedside cards. 87 ICMR syndromes.</p></div>
+
+  <div id="india" class="full" data-om-id="india"><div id="band" class="big"><div id="bt">Built for Indian wards</div></div></div>
+  <div id="clear"></div>
+  <div id="end" class="full">
+    <div id="tile" data-om-id="logo"><img src="assets/img/logo-mark.png"></div>
+    <img id="word" src="assets/img/logo-word.png">
+    <div id="bd" class="mono">BUG &amp; DRUG</div>
+    <h2 id="line" class="big" data-om-id="tagline" data-om-var="tagline"></h2>
+    <div id="pill" data-om-id="cta"><span data-var-text="cta">Start free lessons</span><span>→</span></div>
+    <div id="url" class="mono" data-om-id="url" data-var-text="url">medwisee.in/bug-and-drug</div>
+    <p id="edu" data-om-id="edu">For education only. Follow your local antibiogram, hospital policy and treating consultant.</p>
+  </div>
+</div>
+
+<script>
+const V = OM.vars(), $ = (s) => document.querySelector(s);
+OM.music({ name: 'Forward Motion (cut for this film)', src: 'assets/music/plate-cut.wav', start: 0, bpm: 120 });
+const tl = gsap.timeline({ paused: true });
+const H = 1 / 60; // cuts sit half a frame in, so motion blur never mixes two shots
+const show = (s, a, b) => { gsap.set(s, { opacity: 0 }); tl.set(s, { opacity: 1 }, a + H); if (b != null) tl.set(s, { opacity: 0 }, b + H); };
+const ft = (s, a, b, at, d, ease) => tl.fromTo(s, a, { ...b, duration: d, ease: ease || 'expo.out', immediateRender: false }, at);
+// Headline words rise out of a line
+const mask = (el) => { if (!el) return; const br = '\u0001'; el.innerHTML = el.innerHTML.replace(/<br>/g, ' ' + br + ' ').replace(/&nbsp;/g, '\u00a0').split(/ +/).filter(Boolean).map((w) => w === br ? '<br>' : `<span class="m"><span>${w}</span></span>`).join(' '); };
+document.querySelectorAll('.read h2,.head h2,#bt').forEach(mask);
+$('#line').textContent = V.tagline; mask($('#line'));
+const rise = (s, at, st = .05, d = .55) => { gsap.set(s + ' .m>span', { yPercent: 140 }); ft(s + ' .m>span', { yPercent: 140 }, { yPercent: 0, stagger: st }, at, d); };
+const label = (id, a, b) => { show(id, a, b); rise(id, a, .045, .45); if ($(id + ' .chip')) ft(id + ' .chip', { scale: 0, transformOrigin: '0 50%' }, { scale: 1 }, a, .4, OM.spring(.12)); if ($(id + ' p')) ft(id + ' p', { opacity: 0, y: 26 }, { opacity: 1, y: 0 }, a + .12, .4); };
+
+/* ---------- hook ---------- */
+tl.addLabel('scene:hook', 0);
+ft('#hook', { scale: 1, rotation: -1.5, transformOrigin: '30% 60%' }, { scale: 1.07, rotation: 0 }, 0, 1.92, 'none');
+[...document.querySelectorAll('#hook div')].forEach((d, i) => ft(d, { x: 0, scale: 1, transformOrigin: '0 50%' }, { x: 14, scale: i === 3 ? 1.13 : 1.09, yoyo: true, repeat: 1 }, i * .5 + (i ? 0 : .02), .14, 'power3.out'));
+ft('#hook', { scale: 1.07, opacity: 1 }, { scale: 3.4, opacity: 0 }, 1.92, .26, 'power3.in');
+[0.5, 1, 1.5].forEach((t, i) => OM.sfx('tick', t, { gain: .5 }));
+OM.sfx('whoosh', 2.05);
+
+/* ---------- plate ---------- */
+tl.addLabel('scene:plate', 2);
+show('#tag', 2.25, 8); ft('#tag', { x: -700, rotation: -8 }, { x: 0, rotation: -2 }, 2.25, .5);
+show('#note', 2.5, 8);
+OM.sfx('paper', 2.35, { gain: .6 });
+label('#r0', 3.05, 5); label('#r1', 5.05, 7); label('#r2', 7.05, 8.05);
+[3, 5, 7].forEach((t) => OM.sfx('thud', t));
+OM.sfx('riser', 8, { dur: 1 }); OM.sfx('impact', 8); OM.sfx('subdrop', 8, { gain: .7 });
+
+/* ---------- matrix ---------- */
+tl.addLabel('scene:matrix', 8);
+label('#r3', 8.6, 11);
+OM.sfx('count', 8.6, { dur: 1 }); OM.sfx('whip', 10.05, { gain: .7 });
+
+/* ---------- burst ---------- */
+tl.addLabel('scene:burst', 11);
+show('#burst', 11, 14);
+[['#b0', 11, 12.5], ['#b1', 12.5, 13], ['#b2', 13, 13.5], ['#b3', 13.5, 14]].forEach(([s, a, b]) => show(s, a, b));
+ft('#sl', { scale: .3, rotation: -40 }, { scale: 1, rotation: 0 }, 11, .45);
+ft('#sl', { scale: 1, rotation: 0 }, { scale: 1.05, rotation: 5 }, 11.45, 1.05, 'none');
+[['#g1', '#w1', '#rg1', 11.25, 11.75], ['#g3', '#w2', '#rg3', 11.75, 12], ['#g4', '#w3', '#rg4', 12, 12.5]].forEach(([g, w, r, t, e]) => {
+  gsap.set(g, { clipPath: 'circle(0% at 50% 50%)' }); ft(g, { clipPath: 'circle(0% at 50% 50%)' }, { clipPath: 'circle(75% at 50% 50%)' }, t, .24, 'power3.out');
+  gsap.set(w, { scale: 0 }); ft(w, { scale: 0 }, { scale: 13 }, t, .34, 'power3.out');
+  show(r, t, e); OM.sfx('pop', t, { gain: .8 });
+});
+ft('#th', { x: 1100, scale: 1.25 }, { x: 0, scale: 1.05 }, 12.5, .2, 'power4.out'); ft('#th', { x: 0, scale: 1.05 }, { x: -40, scale: 1 }, 12.7, .3, 'none');
+ft('#ca', { y: 1700, rotation: 14 }, { y: 0, rotation: -3 }, 13, .22, 'power4.out'); ft('#ca', { y: 0, rotation: -3 }, { y: -24, rotation: -1.5 }, 13.22, .28, 'none');
+ft('#da', { scale: 2.4, rotation: -9 }, { scale: 1.02, rotation: 2 }, 13.5, .22, 'power4.out'); ft('#da', { scale: 1.02, rotation: 2 }, { scale: 1.05, rotation: 1 }, 13.72, .28, 'none');
+[['#q0', 11.05, 12.5], ['#q1', 12.5, 13], ['#q2', 13, 13.5], ['#q3', 13.5, 14]].forEach(([s, a, b]) => { show(s, a, b); rise(s, a, .02, .22); });
+[11, 12.5, 13, 13.5].forEach((t, i) => OM.sfx('hit', t, { gain: .6, pitch: 1 + i * .05 }));
+
+/* ---------- two drugs ---------- */
+tl.addLabel('scene:overlap', 14);
+label('#d0', 14.5, 15.9); label('#d1', 15.9, 16.5); label('#d2', 16.5, 17.5);
+OM.sfx('thud', 14.1); OM.sfx('thud', 14.35, { pitch: 1.15 }); OM.sfx('stamp', 15.9); OM.sfx('reverse', 18, { dur: 1 });
+
+/* ---------- three phones in space ---------- */
+tl.addLabel('scene:phones', 18);
+['learn', 'drug', 'wdrug'].forEach((n, i) => {
+  $('#p' + i).innerHTML = Array.from({ length: 9 }, (_, k) => `<div class="slab" style="transform:translateZ(${-54 + k * 6}px)"></div>`).join('') +
+    `<div class="body"></div><div class="scr" style="transform:translateZ(1px)"><img class="pg" id="pg${i}" src="assets/img/${n}.jpg" style="top:42px"><img src="assets/img/${n}-top.jpg" style="top:42px"><div class="bar"></div><div class="isl"></div><img src="assets/img/${n}-tab.jpg" style="bottom:0"></div>`;
+});
+gsap.set('#p0', { z: -140, rotationY: 14 }); gsap.set('#p2', { z: -140, rotationY: -14 });
+show('#stage3', 18, 22.3);
+const sp = OM.space('#world', { fov: 35 }), Y = 750;
+sp.set({ target: [540, 700, 0], distance: 900, yaw: -62, pitch: 26, roll: -14 });
+sp.to(tl, 18, { target: [-280, Y, -140], distance: 2800, yaw: 24, pitch: 5, roll: 2, duration: .75, ease: 'expo.out' });
+sp.to(tl, 18.75, { yaw: 12, pitch: 3, duration: .45, ease: 'none' });
+sp.to(tl, 19.2, { target: [540, Y, 0], distance: 2800, yaw: -20, pitch: 6, roll: -2, duration: .42, ease: 'expo.inOut' });
+sp.to(tl, 19.62, { yaw: -8, pitch: 3, duration: .78, ease: 'none' });
+sp.to(tl, 20.4, { target: [1360, Y, -140], distance: 2800, yaw: 8, pitch: 6, roll: 2, duration: .42, ease: 'expo.inOut' });
+sp.to(tl, 20.82, { yaw: -4, pitch: 2, distance: 2700, duration: .98, ease: 'none' });
+sp.to(tl, 21.8, { target: [1360, 1000, 0], distance: 300, yaw: 0, pitch: 0, roll: 0, duration: .4, ease: 'expo.in' });
+ft('#pg0', { y: 0 }, { y: -560 }, 18.35, 1.1, 'power2.inOut'); ft('#pg1', { y: 0 }, { y: -430 }, 19.6, .9, 'power2.inOut'); ft('#pg2', { y: 0 }, { y: -900 }, 20.8, 1.1, 'power2.inOut');
+label('#h0', 18.1, 19.35); label('#h1', 19.45, 20.55); label('#h2', 20.65, 21.95);
+OM.sfx('impact', 18); OM.sfx('subdrop', 18); [19.42, 20.62].forEach((t) => OM.sfx('whip', t, { gain: .8 }));
+
+/* ---------- India ---------- */
+tl.addLabel('scene:india', 22);
+const A = ['Scrub typhus', 'Enteric fever', 'Leptospirosis', 'Melioidosis', 'XDR typhoid', 'Rickettsial fevers'], R = ['ESBL', 'NDM', 'OXA-48', 'CRAB', 'DTR Pseudomonas', 'MRSA', 'AWaRe'];
+const rot = (a, n) => [...a.slice(n), ...a.slice(0, n)].join(' · ') + ' · ';
+[rot(A, 0), rot(R, 0), rot(A, 2), rot(R, 2), rot(A, 4), rot(R, 4), rot(A, 1), rot(R, 5), rot(A, 3)].forEach((s, i) => {
+  const d = document.createElement('div'); d.className = 'row'; d.textContent = s + s; d.style.top = (i * 220 - 20) + 'px'; d.id = 'row' + i; d.dataset.layoutAllowOverflow = '';
+  if (i % 2) d.style.color = '#4333a8'; $('#india').insertBefore(d, $('#band'));
+  const sgn = i % 2 ? 1 : -1, x0 = sgn < 0 ? 900 : -3300;
+  ft(d, { x: x0 }, { x: sgn < 0 ? -500 : -1900 }, 22 + i * .02, .5, 'expo.out'); ft(d, { x: sgn < 0 ? -500 : -1900 }, { x: (sgn < 0 ? -500 : -1900) + sgn * 620 }, 22.5 + i * .02, 1.9, 'none');
+});
+gsap.set('#india', { clipPath: 'circle(0px at 540px 960px)' }); gsap.set('#band', { scaleX: 0 }); ft('#india', { clipPath: 'circle(0px at 540px 960px)' }, { clipPath: 'circle(1150px at 540px 960px)' }, 22, .3, 'power3.out');
+show('#india', 22, 24.75);
+ft('#band', { scaleX: 0, rotation: -14 }, { scaleX: 1, rotation: -6 }, 22.5, .35); rise('#bt', 22.55, .06, .4);
+ft('#band', { scale: 1 }, { scale: 1.06 }, 22.9, 1.2, 'none');
+OM.sfx('hit', 22); OM.sfx('thud', 22.5);
+
+/* ---------- end: the zone clears, the name is left ---------- */
+tl.addLabel('scene:end', 24);
+show('#clear', 24, 24.75); ft('#clear', { scale: 0 }, { scale: 10 }, 24, .75, 'power3.inOut');
+show('#end', 24.25);
+ft('#tile', { scale: 0, rotation: -30 }, { scale: 1, rotation: 0 }, 24.25, .6, OM.spring(.14));
+ft('#word', { x: -60, opacity: 0 }, { x: 0, opacity: 1 }, 24.5, .5); ft('#bd', { x: -60, opacity: 0 }, { x: 0, opacity: 1 }, 24.6, .5);
+rise('#line', 25, .06, .7);
+ft('#pill', { scale: 0, transformOrigin: '0 50%' }, { scale: 1 }, 26, .55, OM.spring(.12));
+ft('#url', { opacity: 0, y: 30 }, { opacity: 1, y: 0 }, 26.25, .5); ft('#edu', { opacity: 0 }, { opacity: 1 }, 26.4, .5);
+gsap.set(['#pill'], { scale: 0 }); gsap.set(['#url', '#edu', '#word', '#bd'], { opacity: 0 }); gsap.set('#tile', { scale: 0 });
+ft('#pill', { scale: 1 }, { scale: 1.05, yoyo: true, repeat: 1 }, 27.5, .22, 'sine.inOut');
+OM.sfx('whoosh', 24.3); OM.sfx('chime', 24.5); OM.sfx('pop', 26.05);
+tl.to({}, { duration: V.endHold }, 27.5);
+
+/* ============ canvas: plate and matrix, a pure function of t ============ */
+const cv = $('#cv'), g = cv.getContext('2d');
+const lawn = new Image(); lawn.src = 'assets/img/lawn.jpg';
+const cl = (x) => x < 0 ? 0 : x > 1 ? 1 : x, lp = (a, b, u) => a + (b - a) * u;
+const e = { out: (u) => u >= 1 ? 1 : 1 - Math.pow(2, -10 * u), io: (u) => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2, in4: (u) => u * u * u * u, lin: (u) => u, o3: (u) => 1 - (1 - u) ** 3, in3: (u) => u ** 3 };
+const seg = (t, a, b, f = e.lin) => f(cl((t - a) / (b - a)));
+const mixc = (a, b, u) => { const p = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); const x = p(a), y = p(b); return `rgb(${x.map((v, i) => Math.round(lp(v, y[i], u))).join()})`; };
+const track = (keys) => (t) => { let i = 0; while (i < keys.length - 1 && t >= keys[i + 1].t) i++; const k = keys[i], p = i ? keys[i - 1].v : k.v; const u = k.d ? (k.f || e.out)(cl((t - k.t) / k.d)) : 1; return k.v.map((v, j) => j === 2 ? Math.exp(lp(Math.log(p[j]), Math.log(v), u)) : lp(p[j], v, u)); };
+// slots in dish units (the app's own positions)
+const SL = [[-.34, -.30], [.34, -.24], [-.02, .36]];
+const at = (s, R, x = 540, y = 740) => [x - SL[s][0] * R, y - SL[s][1] * R, R];
+const cam1 = track([{ t: 0, v: [250, 1120, 1700] }, { t: .001, v: [330, 1000, 1830], d: 2, f: e.lin }, { t: 2, v: [540, 830, 490], d: .75 }, { t: 2.85, v: at(0, 900), d: .6, f: e.io }, { t: 3.5, v: at(0, 980), d: 1.2, f: e.lin }, { t: 4.65, v: at(1, 900), d: .45, f: e.io }, { t: 5.1, v: at(1, 980), d: 1.5, f: e.lin }, { t: 6.6, v: at(2, 900), d: .45, f: e.io }, { t: 7.05, v: at(2, 940), d: .95, f: e.lin }, { t: 8, v: at(2, 1500), d: .45 }]);
+const cam2 = track([{ t: 14, v: [540, 760, 1500] }, { t: 14.001, v: [540, 690, 500], d: .6 }, { t: 14.6, v: [540, 690, 535], d: 1.3, f: e.lin }, { t: 15.9, v: [540, 690, 560], d: .3 }, { t: 16.2, v: [540, 690, 580], d: 1.2, f: e.lin }, { t: 17.45, v: [540, 860, 12], d: .4, f: e.in4 }]);
+const rnd = OM.random(11);
+const rods = Array.from({ length: 460 }, () => { const r = Math.sqrt(rnd()) * .95, a = rnd() * 6.283; return { x: r * Math.cos(a), y: r * Math.sin(a), a: rnd() * 6.283, p: rnd() * 6.283, l: .038 + rnd() * .022, c: rnd() }; });
+const field = Array.from({ length: 90 }, () => ({ x: rnd(), y: rnd(), z: rnd(), a: rnd() * 3, s: rnd() - .5 }));
+const cap = (x, y, l, w, a) => { g.save(); g.translate(x, y); g.rotate(a); g.beginPath(); g.roundRect(-l / 2, -w / 2, l, w, w / 2); g.fill(); g.restore(); };
+
+function dish(t, [cx, cy, R], discs, o = {}) {
+  g.save(); g.beginPath(); g.arc(cx, cy, R * 1.05, 0, 7); g.fillStyle = '#2a2c30'; g.shadowColor = '#000'; g.shadowBlur = 90; g.shadowOffsetY = 40; g.fill(); g.restore();
+  g.save(); g.beginPath(); g.arc(cx, cy, R, 0, 7); g.clip();
+  g.save(); g.translate(cx, cy); g.rotate(t * .012); g.drawImage(lawn, -R * 1.03, -R * 1.03, R * 2.06, R * 2.06); g.restore();
+  // colonies: rods creep, crowd a disc that does nothing, and vanish where a zone clears
+  for (const r of rods) {
+    const am = .008 + .045 * (1 - seg(t, 1.2, 2.4)); let x = r.x + am * Math.sin(t * 1.7 + r.p), y = r.y + am * Math.cos(t * 1.3 + r.p * 2), al = .82, sc = 1;
+    for (const d of discs) {
+      if (t < d.t) continue;
+      const dx = x - SL[d.s][0], dy = y - SL[d.s][1], ds = Math.hypot(dx, dy) || .001;
+      if (!d.z && ds < .55) { const k = seg(t, d.t + .15, d.t + 1.1, e.io) * .72, tg = .13 + ds * .28; const n = lp(ds, tg, k); x = SL[d.s][0] + dx / ds * n; y = SL[d.s][1] + dy / ds * n; }
+      const zr = zone(t, d); if (zr > 0) { const k = cl((zr + .03 - ds) / .05); al *= (1 - k) * (d.v && ds < zr + .12 ? .75 : 1); sc *= 1 + k * .7; }
+    }
+    if (al < .02) continue;
+    g.globalAlpha = al; g.fillStyle = r.c > .5 ? '#a92a66' : '#c2407c';
+    cap(cx + x * R, cy + y * R, r.l * R * sc, r.l * R * .34 * sc, r.a + (.25 + 8 * am) * Math.sin(t * 2 + r.p));
+  }
+  g.globalAlpha = 1;
+  for (const d of discs) { // zones: agar showing through
+    const zr = zone(t, d) * R; if (zr <= 1) continue; const x = cx + SL[d.s][0] * R, y = cy + SL[d.s][1] * R;
+    const gr = g.createRadialGradient(x, y, 0, x, y, zr * 1.06), ed = d.v ? .55 : .93;
+    gr.addColorStop(0, '#8f6c38'); gr.addColorStop(ed * .7, '#7a5a2c'); gr.addColorStop(ed, '#7a5a2c'); gr.addColorStop(1, 'rgba(122,90,44,0)');
+    g.fillStyle = gr; g.beginPath(); g.arc(x, y, zr * 1.06, 0, 7); g.fill();
+    g.lineWidth = R * .006; g.strokeStyle = 'rgba(80,50,10,.5)'; if (d.v) g.setLineDash([R * .02, R * .02]); g.beginPath(); g.arc(x, y, zr, 0, 7); g.stroke(); g.setLineDash([]);
+  }
+  if (o.red) { // two zones covering the same lawn
+    const [a, b] = discs, za = zone(t, a) * R, zb = zone(t, b) * R, ax = cx + SL[a.s][0] * R, ay = cy + SL[a.s][1] * R, bx = cx + SL[b.s][0] * R, by = cy + SL[b.s][1] * R;
+    g.save(); g.beginPath(); g.arc(ax, ay, za, 0, 7); g.clip(); g.beginPath(); g.arc(bx, by, zb, 0, 7); g.fillStyle = `rgba(214,38,56,${.95 * o.red})`; g.fill(); g.restore();
+    const pu = 1 + .012 * Math.sin((t - 15.9) * 12.566); g.lineWidth = R * .018; g.strokeStyle = `rgba(214,38,56,${o.red})`; g.beginPath(); g.arc(ax, ay, za * pu, 0, 7); g.stroke(); g.beginPath(); g.arc(bx, by, zb * pu, 0, 7); g.stroke();
+  }
+  for (const d of discs) {
+    if (t < d.t - .24) continue; const h = 1 - seg(t, d.t - .24, d.t, e.in3), x = cx + SL[d.s][0] * R, y = cy + SL[d.s][1] * R, r = R * .1 * (1 + h * 5);
+    const sh = t - d.t; if (sh > 0 && sh < .6) { g.lineWidth = R * .02 * (1 - sh / .6); g.strokeStyle = 'rgba(255,255,255,.9)'; g.beginPath(); g.arc(x, y, R * (.1 + .5 * e.out(sh / .6)), 0, 7); g.stroke(); }
+    if (d.hide && t >= d.hide) continue;
+    g.save(); g.globalAlpha = cl(1.3 - h); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 14 + h * 120; g.shadowOffsetY = 8 + h * 200; g.fillStyle = '#fbfaf5'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.restore();
+    g.globalAlpha = cl(1.3 - h); g.fillStyle = '#16181b'; g.font = `700 ${r * .56}px Martian`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(d.c, x, y + r * .04); g.globalAlpha = 1;
+  }
+  const gl = g.createLinearGradient(cx - R, cy - R, cx + R, cy + R); gl.addColorStop(.05, 'rgba(255,255,255,.28)'); gl.addColorStop(.36, 'rgba(255,255,255,0)'); g.fillStyle = gl; if (R < 1200) g.fillRect(cx - R, cy - R, 2 * R, 2 * R);
+  g.restore();
+  g.lineWidth = Math.max(1, R * .005); g.strokeStyle = 'rgba(236,232,222,.4)';
+  for (let k = 0; k < 72; k++) { const a = k / 72 * 6.2832 + t * .05, l = k % 6 ? .02 : .036; g.beginPath(); g.moveTo(cx + Math.cos(a) * R * 1.04, cy + Math.sin(a) * R * 1.04); g.lineTo(cx + Math.cos(a) * R * (1.04 - l), cy + Math.sin(a) * R * (1.04 - l)); g.stroke(); }
+}
+const zone = (t, d) => d.z ? d.z * (d.slow ? seg(t, d.t + .1, d.t + d.slow, (u) => 1 - (1 - u) ** 1.6) : seg(t, d.t + .12, d.t + .95, e.o3)) : 0;
+const D1 = [{ s: 0, c: 'CRO', t: 3, z: 0 }, { s: 1, c: 'TZP', t: 5, z: .22, v: 1 }, { s: 2, c: 'MEM', t: 7, z: .42, hide: 8 }];
+const D2 = [{ s: 0, c: 'MEM', t: 14.1, z: .42, slow: 1.85 }, { s: 1, c: 'AK', t: 14.35, z: .34, slow: 1.6 }];
+
+/* the Spectrum Matrix: all 6,816 cells from data/coverage.json */
+const COL = ['#282b31', '#e69f00', '#009e73', '#cc79a7', '#56b4e9', '#0072b2'], SYM = ['✕', '?', '+', 'U', '✓', '★'], HT = [0, 1.4, 1.2, 1.2, 2.6, 6];
+const dark = COL.map((c) => mixc(c, '#000000', .45)), light = COL.map((c) => mixc(c, '#000000', .22));
+const M = window.MATRIX, NR = M.grid.length, NC = M.grid[0].length, [SR, SC] = M.star;
+const cells = []; M.grid.forEach((row, r) => [...row].forEach((v, c) => cells.push({ r, c, v: +v, d: Math.hypot(r - SR, c - SC), k: rnd() })));
+function matrix(t) {
+  const z = seg(t, 8.2, 9.75, e.io), push = seg(t, 10.55, 11.05, e.in3);
+  const up = seg(t, 9.95, 10.55, e.io), S = Math.exp(lp(Math.log(180), Math.log(11.6), z)) * (1 + .35 * up + 5 * push);
+  const reach = 1.5 * seg(t, 8.06, 8.3) + 95 * seg(t, 8.3, 9.7, (u) => u * u), P = up * 1.02, Q = -up * .5 + push * .45;
+  const w = 1 - (1 - z) ** 1.0; // the star cell slides from the disc's place to its own place in the grid
+  const gx = lp(540 - (SC - (NC - 1) / 2) * S, 540, w), gy = lp(740 - (SR - (NR - 1) / 2) * S, 730 + 40 * up + 200 * push, w);
+  const cP = Math.cos(P), sP = Math.sin(P), cQ = Math.cos(Q), sQ = Math.sin(Q), F = 1700;
+  const pr = (x, y, h) => { const X = x * cQ - y * sQ, Yy = x * sQ + y * cQ, dz = Yy * sP + h * cP, s = F / Math.max(120, F - dz); return [gx + X * s, gy + (Yy * cP - h * sP) * s]; };
+  const quad = (a, b, c, d, f) => { g.fillStyle = f; g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.lineTo(...c); g.lineTo(...d); g.closePath(); g.fill(); };
+  if (up > 0) cells.sort((a, b) => (a.c * sQ + a.r * cQ) - (b.c * sQ + b.r * cQ));
+  for (const q of cells) {
+    let a = cl((reach - q.d) / 2.2); if (q.d === 0) a = 1; if (a <= 0) continue;
+    const n = S * .44 * (q.d === 0 ? 1 : e.out(a)), x = (q.c - (NC - 1) / 2) * S, y = (q.r - (NR - 1) / 2) * S;
+    if (!up) {
+      const X = gx + x, Yy = gy + y; if (X < -S || X > 1080 + S || Yy < -S || Yy > 1920 + S) continue;
+      const hot = q.d ? cl(1 - Math.abs(reach - q.d - 3) / 4) * .5 * (1 - seg(t, 9.6, 9.8)) : 0, m = q.d ? 1 : seg(t, 8, 8.2, e.o3);
+      g.fillStyle = q.d ? (hot ? mixc(COL[q.v], '#ffffff', hot) : COL[q.v]) : mixc('#fbfaf5', COL[q.v], m);
+      if (S > 20) { g.beginPath(); g.roundRect(X - n, Yy - n, 2 * n, 2 * n, q.d ? n * .25 : lp(n, n * .25, m)); g.fill(); g.fillStyle = q.v === 0 ? '#7d8088' : (q.v === 5 ? '#fff' : '#16181b'); g.globalAlpha = q.d ? a : m; g.font = `700 ${n * 1.05}px Archivo`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(SYM[q.v], X, Yy + n * .08); g.globalAlpha = 1; }
+      else g.fillRect(X - n, Yy - n, 2 * n, 2 * n);
+    } else {
+      const h = HT[q.v] * S * up * (.75 + .25 * Math.sin(t * 7 + q.d * .35)), A = pr(x - n, y - n, h), B = pr(x + n, y - n, h), C = pr(x + n, y + n, h), D = pr(x - n, y + n, h);
+      if (Math.max(A[0], B[0], C[0], D[0]) < 0 || Math.min(A[0], B[0], C[0], D[0]) > 1080 || Math.min(A[1], B[1]) > 1920) continue;
+      if (h > 1) { const C0 = pr(x + n, y + n, 0), D0 = pr(x - n, y + n, 0); quad(D, C, C0, D0, light[q.v]); if (sQ < 0) quad(C, B, pr(x + n, y - n, 0), C0, dark[q.v]); else quad(D, A, pr(x - n, y - n, 0), D0, dark[q.v]); }
+      quad(A, B, C, D, COL[q.v]);
+    }
+  }
+}
+function bokeh(t, al) {
+  const gr = g.createRadialGradient(540, 1000, 0, 540, 1000, 1100); gr.addColorStop(0, `rgba(91,71,214,${.42 * al})`); gr.addColorStop(1, 'rgba(91,71,214,0)'); g.fillStyle = gr; g.fillRect(0, 0, 1080, 1920);
+  for (const f of field) { const s = .35 + f.z * 1.5, y = ((f.y + (t - 18) * .05 * s) % 1.2 + 1.2) % 1.2 * 1920 - 190; g.globalAlpha = al * (.18 + f.z * .4); g.fillStyle = f.s > 0 ? '#c2407c' : '#7a5fe0'; cap(f.x * 1200 - 60, y, 58 * s, 17 * s, f.a + t * f.s); } g.globalAlpha = 1;
+}
+const cnt = $('#cnt');
+function draw(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#121315'; g.fillRect(0, 0, 1080, 1920);
+  if (t < 8.6) {
+    const c = cam1(t), q = [3, 5, 7].reduce((a, b) => { const s = t - b; return s > 0 && s < .3 ? (1 - s / .3) * 16 * Math.sin(s * 70) : a; }, 0); c[1] += q;
+    dish(t, c, D1);
+    if (t < 2) { const u = seg(t, .4, 2); g.save(); g.globalAlpha = .2 * u; g.fillStyle = '#2a1a05'; g.beginPath(); g.arc(lp(1500, 840, u), lp(300, 1420, u), lp(200, 420, u), 0, 7); g.filter = 'blur(40px)'; g.fill(); g.restore(); }
+    const s = seg(t, 2.6, 3.1) * (1 - seg(t, 8, 8.2)); if (s > 0) { const k = g.createLinearGradient(0, 1130, 0, 1330); k.addColorStop(0, 'rgba(18,19,21,0)'); k.addColorStop(1, `rgba(18,19,21,${.97 * s})`); g.fillStyle = k; g.fillRect(0, 1130, 1080, 790); const k2 = g.createLinearGradient(0, 0, 0, 380); k2.addColorStop(0, `rgba(18,19,21,${.95 * s})`); k2.addColorStop(.75, `rgba(18,19,21,${.8 * s})`); k2.addColorStop(1, 'rgba(18,19,21,0)'); g.fillStyle = k2; g.fillRect(0, 0, 1080, 380); }
+    if (t >= 8) { g.fillStyle = mixc('#7a5a2c', '#121315', seg(t, 8, 8.25)); g.beginPath(); g.arc(540, 740, lp(400, 1500, seg(t, 8, 8.35, e.o3)), 0, 7); g.fill(); g.lineWidth = 10; g.strokeStyle = 'rgba(255,255,255,.6)'; g.stroke(); }
+  }
+  if (t >= 8 && t < 11.05) { matrix(t); const s = seg(t, 8.45, 8.7), k = g.createLinearGradient(0, 1180, 0, 1330); k.addColorStop(0, 'rgba(18,19,21,0)'); k.addColorStop(1, `rgba(18,19,21,${.96 * s})`); g.fillStyle = k; g.fillRect(0, 1180, 1080, 740); }
+  if (t >= 14 && t < 18.05) { if (t < 17.86) dish(t, cam2(t), D2, { red: seg(t, 15.85, 15.95) }); g.fillStyle = V.accent; const r = t < 17.75 ? 0 : 16 + 5 * Math.sin((t - 17.75) * 25); if (r) { g.beginPath(); g.arc(540, 860, r, 0, 7); g.fill(); } }
+  if (t >= 18 && t < 22.4) bokeh(t, 1);
+  if (t >= 18 && t < 18.5) { g.lineWidth = 60 * (1 - (t - 18) / .5); g.strokeStyle = V.accent; g.beginPath(); g.arc(540, 860, 1400 * e.out((t - 18) / .5), 0, 7); g.stroke(); }
+  if (t >= 24.3) bokeh(t, seg(t, 24.5, 25.2) * .55);
+  const n = Math.round(6816 * seg(Math.floor(t * 30) / 30, 8.55, 9.75, e.o3)); cnt.textContent = n.toLocaleString('en-IN');
+}
+OM.clock(tl, draw, tl.duration());
+window.__timelines['film'] = tl;
+</script>
+</body>
+</html>
