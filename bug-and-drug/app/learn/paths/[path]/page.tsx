@@ -27,7 +27,7 @@ export default async function PathPage({ params }: Props) {
   const st = pathStats(p.modules);
   return (
     <Container narrow className="py-10 sm:py-14">
-      <Link href="/learn/paths" className="label !text-[0.75rem] text-muted hover:text-red">← All paths</Link>
+      <Link href="/learn/paths" className="label inline-flex min-h-11 items-center gap-1.5 !text-[0.75rem] text-muted hover:text-red">← All paths</Link>
       <Kicker className="mt-6">{p.audience}</Kicker>
       <h1 className="mt-3 text-4xl sm:text-5xl">{p.title}</h1>
       <p className="mt-3 text-[1.125rem] text-ink-soft">{p.summary}</p>

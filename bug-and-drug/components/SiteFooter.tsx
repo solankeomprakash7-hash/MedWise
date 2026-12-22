@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-const MAIN = [['/learn', 'Learn'], ['/practice', 'Practice'], ['/reference', 'Reference'], ['/guide', 'How to use'], ['/waitlist', 'Join the waitlist'], ['/about', 'About me'], ['/contact', 'Contact']];
+const MAIN = [['/learn', 'Learn'], ['/reference', 'Look up'], ['/ward', 'Ward'], ['/me', 'Me'], ['/guide', 'How to use'], ['/pricing', 'Get full access'], ['/about', 'About me'], ['/contact', 'Contact']];
 const LEGAL = [['/terms', 'Terms'], ['/privacy', 'Privacy'], ['/refunds', 'Refunds'], ['/shipping', 'Delivery']];
 
 export function SiteFooter({ disclaimer }: { disclaimer: string }) {

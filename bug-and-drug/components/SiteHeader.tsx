@@ -2,23 +2,25 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { Pill, Scissors, BookOpen, CircleHelp, Download, FlaskConical, Grid3x3, Home, IdCard, Search, Stethoscope, UserRound } from 'lucide-react';
+import { BookOpen, CircleHelp, Grid3x3, Home, Stethoscope, UserRound } from 'lucide-react';
 import PillNav, { type PillNavItem } from './reactbits/PillNav';
 import { InstallButton } from './help/InstallButton';
+import { SearchSheet } from './SearchSheet';
 import { cx } from './ui';
 import { withBase } from '@/lib/base';
 
+/** The five places in the app, the same names and order on every screen. `also`: other paths that light the same tab. */
 export const NAV = [
-  { href: '/', label: 'Home', icon: Home },
-  { href: '/learn', label: 'Learn', icon: BookOpen },
-  { href: '/practice', label: 'Practice', icon: FlaskConical },
-  { href: '/reference', label: 'Reference', icon: Grid3x3 },
-  { href: '/ward', label: 'Ward', icon: Stethoscope },
-  { href: '/specialties', label: 'Specialties', icon: Scissors },
-  { href: '/about', label: 'About me', icon: IdCard },
+  { href: '/', label: 'Home', icon: Home, also: [] as string[] },
+  { href: '/learn', label: 'Learn', icon: BookOpen, also: ['/practice'] },
+  { href: '/reference', label: 'Look up', icon: Grid3x3, also: [] as string[] },
+  { href: '/ward', label: 'Ward', icon: Stethoscope, also: ['/specialties'] },
+  { href: '/me', label: 'Me', icon: UserRound, also: ['/account', '/about', '/guide', '/pricing', '/login', '/contact', '/waitlist'] },
 ] as const;
 
 export const isActive = (path: string, href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`));
+/** The tab a page belongs to. */
+export const activeTab = (path: string) => NAV.find((n) => isActive(path, n.href) || n.also.some((a) => isActive(path, a)))?.href ?? '';
 
 export function Wordmark() {
   return (
@@ -68,33 +70,17 @@ export function SiteHeader({ showPricing = false }: { showPricing?: boolean }) {
   const cta = showPricing ? { label: 'Get full access', short: 'Unlock', href: '/pricing' } : { label: 'Join the waitlist', short: 'Waitlist', href: '/waitlist' };
   const icon = (href: string) => cx('inline-flex size-11 items-center justify-center rounded-[8px] transition-colors hover:text-bench-ink', isActive(path, href) ? 'text-agar' : 'text-bench-muted');
   const tabs: PillNavItem[] = NAV.map((n) => ({ label: n.label, href: n.href }));
-  const active = NAV.find((n) => isActive(path, n.href))?.href ?? '';
-  // On the home page, "Search" puts the cursor straight into the search box.
-  const onItem = (item: PillNavItem, _i: number, e: React.MouseEvent<HTMLElement>) => {
-    if (item.href === '/#find' && path === '/') { e.preventDefault(); history.replaceState(null, '', '#find'); window.dispatchEvent(new Event('bd:find')); }
-    // Install opens the phone's own install prompt (or the how-to card); the guide page is only the fallback link.
-    if (item.href === '/guide#install') { e.preventDefault(); window.dispatchEvent(new Event('bd:install')); }
-  };
-  const phoneTabs: PillNavItem[] = [
-    ...NAV.map((n) => ({ label: n.label, href: n.href, icon: <n.icon className="size-4" strokeWidth={1.8} aria-hidden /> })),
-    { label: 'Search a drug or bug', href: '/#find', icon: <Search className="size-4" strokeWidth={1.8} aria-hidden /> },
-    { label: 'How to use', href: '/guide', icon: <CircleHelp className="size-4" strokeWidth={1.8} aria-hidden /> },
-    { label: 'Install the app', href: '/guide#install', icon: <Download className="size-4" strokeWidth={1.8} aria-hidden /> },
-    { label: 'Interaction checker', href: '/reference/interactions', icon: <Pill className="size-4" strokeWidth={1.8} aria-hidden /> },
-    { label: 'Your account', href: '/account', icon: <UserRound className="size-4" strokeWidth={1.8} aria-hidden /> },
-  ];
+  const active = activeTab(path);
   return (
     <header className="sticky top-0 z-40 h-[var(--header-h)] border-b border-bench-rule bg-bench/[0.995] text-bench-ink">
       <div className="relative mx-auto flex h-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-8">
         <Wordmark />
         {/* Laptops: every tab in plain sight as a pill. */}
         <div data-tour="tabs" className="hidden overflow-x-clip lg:block">
-          <PillNav {...NAV_STYLE} items={tabs} activeHref={active} collapse="never" onItemClick={onItem} />
+          <PillNav {...NAV_STYLE} items={tabs} activeHref={active} collapse="never" />
         </div>
         <div className="flex items-center gap-0.5 whitespace-nowrap">
-          <Link href="/#find" onClick={(e) => onItem({ label: 'Search', href: '/#find' }, 0, e)} aria-label="Search a drug or bug" title="Search" className={cx(icon('/#find'), 'max-sm:hidden')}>
-            <Search className="size-5" strokeWidth={1.6} />
-          </Link>
+          <SearchSheet />
           <span data-tour="install" className="hidden sm:inline-flex lg:max-xl:hidden"><InstallButton /></span>
           <InstallButton variant="silent" />
           <Link href="/guide" data-tour="help" aria-label="How to use Bug & Drug" title="How to use" className={cx(icon('/guide'), 'max-sm:hidden lg:max-xl:hidden')}>
@@ -115,12 +101,6 @@ export function SiteHeader({ showPricing = false }: { showPricing?: boolean }) {
           >
             <span className="sm:hidden lg:max-xl:inline">{cta.short}</span><span className="hidden sm:inline lg:max-xl:hidden">{cta.label}</span>
           </Link>
-          {/* room for the menu button that sits on top of this row on phones and tablets */}
-          <span aria-hidden className="w-12 lg:hidden" />
-        </div>
-        {/* Phones and tablets: one menu button that opens every tab, search, help and account. */}
-        <div data-tour="tabs-phone" className="pointer-events-none absolute inset-x-3 z-10 top-1/2 -translate-y-1/2 sm:inset-x-6 bd-phone-nav lg:hidden">
-          <PillNav {...NAV_STYLE} items={phoneTabs} activeHref={active} collapse="always" onItemClick={onItem} className="!justify-end" />
         </div>
       </div>
     </header>

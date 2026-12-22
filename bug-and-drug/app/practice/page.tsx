@@ -1,3 +1,4 @@
+import { LearnTabs } from '@/components/learn/LearnTabs';
 import type { Metadata } from 'next';
 import { ToolBento, type BentoTile } from '@/components/ToolBento';
 import { Container } from '@/components/ui';
@@ -31,8 +32,9 @@ export default function PracticePage() {
   ].filter((x) => byId.has(x.href.split('/').pop()!)) as BentoTile[];
   return (
     <div className="bench-page border-b border-bench-rule bg-bench pb-16 text-bench-ink">
-      <Container className="py-10 sm:py-14">
-        <h1 className="mt-3 text-4xl sm:text-5xl">Learn by doing</h1>
+      <Container className="py-8 sm:py-14">
+        <LearnTabs on="practice" />
+        <h1 className="mt-6 text-4xl sm:text-5xl">Learn by doing</h1>
         <p className="mt-3 max-w-2xl text-bench-muted">Treat patients, test yourself and drill what you have learned. Your scores, streak and flashcard boxes are saved on this device.</p>
         <div className="mt-10">
           <ToolBento tiles={tiles} skin="bench" rowHeight={200} />

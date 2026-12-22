@@ -2,6 +2,8 @@
    "at a glance" card (a React Bits SpotlightCard, whose light follows the finger or mouse). */
 import type { ReactNode } from 'react';
 import { Glow } from './GlanceCard';
+import { ChevronDown } from 'lucide-react';
+import { FOLD_BOOT, FoldSync } from './FoldSync';
 
 /* ---------- Drug-page typography ----------
    Order of the eye: drug name (widest, heaviest) → numbered section titles → the doses and drug names
@@ -12,22 +14,36 @@ import { Glow } from './GlanceCard';
     - span: how many grid columns the tile takes (e.g. 'md:col-span-2 xl:col-span-2').
     - dark: the tile for the key facts (doses, TB use).
     - tone: tints the glow and the dot (gold for India notes, red for resistance). */
-export function DSec({ n, title, sub, id, children, span = '', dark, tone }: { n: string; title: string; sub?: string; id: string; children: ReactNode; span?: string; dark?: boolean; tone?: 'gold' | 'red' | 'green' | 'marker' }) {
-  return (
-    <section id={id} data-gs-section data-tone={tone} className={`bento flex min-w-0 flex-col p-5 sm:p-6 ${dark ? 'bento-dark' : ''} ${span}`}>
-      <h2 className={`flex items-baseline gap-2.5 border-b pb-3 ${dark ? 'border-bench-rule' : 'border-rule'}`}>
-        <span className={`font-mono text-[0.75rem] font-medium tabular-nums ${dark ? 'text-agar' : 'text-red'}`}>{n}</span>
-        <span className="font-title text-[1.375rem] font-extrabold leading-[1.1] sm:text-[1.5rem]">{title}</span>
-      </h2>
+export function DSec({ n, title, sub, id, children, span = '', dark, tone, fold }: { n: string; title: string; sub?: string; id: string; children: ReactNode; span?: string; dark?: boolean; tone?: 'gold' | 'red' | 'green' | 'marker'; fold?: boolean }) {
+  const head = (
+    <h2 className={`flex items-baseline gap-2.5 border-b pb-3 ${dark ? 'border-bench-rule' : 'border-rule'}`}>
+      <span className={`font-mono text-[0.75rem] font-medium tabular-nums ${dark ? 'text-agar' : 'text-red'}`}>{n}</span>
+      <span className="font-title text-[1.375rem] font-extrabold leading-[1.1] sm:text-[1.5rem]">{title}</span>
+      {fold && <ChevronDown aria-hidden className={`ml-auto size-5 shrink-0 self-center transition-transform group-open:rotate-180 md:hidden ${dark ? 'text-agar' : 'text-muted'}`} />}
+    </h2>
+  );
+  const body = (
+    <>
       {sub && <p className={`mt-2 font-serif text-[0.9375rem] italic leading-snug ${dark ? 'text-bench-muted' : 'text-muted'}`}>{sub}</p>}
       <div className="mt-4 flex-1">{children}</div>
+    </>
+  );
+  return (
+    <section id={id} data-gs-section data-tone={tone} className={`bento flex min-w-0 flex-col p-5 sm:p-6 ${dark ? 'bento-dark' : ''} ${span}`}>
+      {fold ? (
+        // Folded on phones (tap the title); FoldSync opens it on wider screens.
+        <details data-fold suppressHydrationWarning className="group flex flex-1 flex-col">
+          <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">{head}</summary>
+          {body}
+        </details>
+      ) : <>{head}{body}</>}
     </section>
   );
 }
 
 /** The grid that holds the tiles: 1 column on phones, 2 on tablets, 4 on laptops. Spans come from tileSpans. */
 export function BentoGrid({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <div className={`grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2 xl:grid-cols-4 ${className}`}>{children}</div>;
+  return <div className={`grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2 xl:grid-cols-4 ${className}`}>{children}<script dangerouslySetInnerHTML={{ __html: FOLD_BOOT }} /><FoldSync /></div>;
 }
 
 /** Splits a line into a bold lead (the thing to spot) and a softer explanation. */

@@ -14,6 +14,8 @@ export function Finder<T extends FinderItem>({ items, sections, placeholder, ren
   const [q, setQ] = useState('');
   const [section, setSection] = useState<string | null>(sections.length === 1 ? sections[0].name : null);
   const [group, setGroup] = useState<string | null>(null);
+  const [limit, setLimit] = useState(10);
+  useEffect(() => setLimit(10), [q, section, group]);
   // Deep links: ?s=Paediatrics opens a section, ?g=Obs%20%26%20Gynae a chip, ?q=LSCS fills the search.
   useEffect(() => {
     const u = new URLSearchParams(location.search);
@@ -30,7 +32,7 @@ export function Finder<T extends FinderItem>({ items, sections, placeholder, ren
     return items.filter((it) => (!section || it.section === section) && (!group || it.group === group)
       && words.every((w) => norm(`${it.title} ${it.group} ${it.section} ${it.text}`).includes(w)));
   }, [items, q, section, group]);
-  const chip = (on: boolean) => `label min-h-9 shrink-0 rounded-full border px-3 !text-[0.75rem] ${on ? 'border-ink bg-ink text-cream' : 'border-rule-strong bg-cream-raised text-ink-soft hover:border-ink'}`;
+  const chip = (on: boolean) => `label min-h-11 shrink-0 rounded-full border px-3 !text-[0.75rem] ${on ? 'border-ink bg-ink text-cream' : 'border-rule-strong bg-cream-raised text-ink-soft hover:border-ink'}`;
   return (
     <div>
       {sections.length > 1 && (
@@ -57,16 +59,43 @@ export function Finder<T extends FinderItem>({ items, sections, placeholder, ren
         )}
         {extra?.(section)}
       </div>
-      {!q && !group && examples.length > 0 && (
-        <p className="mt-3 text-[0.9375rem] text-muted">Try: {examples.map((e, i) => (
-          <button key={e} type="button" onClick={() => setQ(e)} className="mr-1 underline underline-offset-2 hover:text-ink">{e}{i < examples.length - 1 ? ',' : ''}</button>
-        ))}</p>
+      {!q && !group ? (
+        <>
+          {examples.length > 0 && (
+            <div className="mt-4">
+              <p className="label !text-[0.75rem] text-muted">Common searches</p>
+              <div className="mt-2 flex flex-wrap gap-2">{examples.map((e) => (
+                <button key={e} type="button" onClick={() => setQ(e)} className="inline-flex min-h-11 items-center rounded-full border border-ink bg-cream-raised px-4 font-semibold hover:bg-ink hover:text-cream">{e}</button>
+              ))}</div>
+            </div>
+          )}
+          {/* Nothing is listed until you search or tap a group: an index of names instead of 100 open cards. */}
+          {[...new Set(shown.map((it) => it.group))].map((g) => {
+            const titles = [...new Set(shown.filter((it) => it.group === g).map((it) => it.title))];
+            return (
+              <details key={g} className="group mt-3 rounded-[12px] border border-rule-strong bg-cream-raised">
+                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between px-4 font-semibold">{g} <span className="label !text-[0.75rem] text-muted">{titles.length} · show</span></summary>
+                <ul className="flex flex-wrap gap-1.5 px-4 pb-4">{titles.map((t) => (
+                  <li key={t}><button type="button" onClick={() => setQ(t)} className="inline-flex min-h-10 items-center rounded-full border border-rule-strong px-3 text-[0.9375rem] hover:border-ink">{t}</button></li>
+                ))}</ul>
+              </details>
+            );
+          })}
+        </>
+      ) : (
+        <>
+          <p className="label mt-4 !text-[0.75rem] text-muted" aria-live="polite">{shown.length} {shown.length === 1 ? 'result' : 'results'}</p>
+          <ul className="mt-2 grid gap-3 md:grid-cols-2">
+            {shown.slice(0, limit).map((it) => <li key={it.key}>{render(it)}</li>)}
+          </ul>
+          {shown.length > limit && (
+            <button type="button" onClick={() => setLimit((n) => n + 20)} className="mt-4 inline-flex min-h-12 w-full items-center justify-center rounded-full border-2 border-ink font-semibold hover:bg-ink hover:text-cream">
+              Show {Math.min(20, shown.length - limit)} more of {shown.length - limit}
+            </button>
+          )}
+          {!shown.length && <p className="mt-2 rounded-[14px] border border-dashed border-rule-strong p-5 text-ink-soft">Nothing matches. Try a shorter word, or clear the search.</p>}
+        </>
       )}
-      <p className="label mt-4 !text-[0.75rem] text-muted" aria-live="polite">{shown.length} {shown.length === 1 ? 'result' : 'results'}</p>
-      <ul className="mt-2 grid gap-3 md:grid-cols-2">
-        {shown.map((it) => <li key={it.key}>{render(it)}</li>)}
-      </ul>
-      {!shown.length && <p className="mt-2 rounded-[14px] border border-dashed border-rule-strong p-5 text-ink-soft">Nothing matches. Try a shorter word, or tap “Everything”.</p>}
     </div>
   );
 }

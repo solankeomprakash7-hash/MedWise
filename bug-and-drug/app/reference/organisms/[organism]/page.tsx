@@ -14,6 +14,7 @@ import { StainSlide } from '@/components/StainSlide';
 import { loadDrugs, loadOrganisms } from '@/lib/content';
 import { RATING_META } from '@/lib/ratings';
 import { getOrganismPage } from '@/lib/reference';
+import { SaveButton, TrackVisit } from '@/components/ShelfBits';
 
 type Props = { params: Promise<{ organism: string }> };
 
@@ -70,12 +71,14 @@ export default async function OrganismPage({ params }: Props) {
         <Container className="grid grid-cols-1 items-start gap-8 py-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_23rem] lg:gap-12">
           <div className="min-w-0">
             <nav aria-label="Breadcrumb" className="label !text-[0.75rem] text-bench-muted">
-              <Link href="/reference" className="hover:text-bench-ink">Reference</Link> /{' '}
-              <Link href="/reference/organisms" className="hover:text-bench-ink">Organisms</Link> / <span className="text-bench-ink">{p.groupName}</span>
+              <Link href="/reference" className="inline-flex min-h-11 items-center hover:text-bench-ink">Look up</Link> /{' '}
+              <Link href="/reference/organisms" className="inline-flex min-h-11 items-center hover:text-bench-ink">Bugs</Link> / <span className="text-bench-ink">{p.groupName}</span>
             </nav>
             <p className="label mt-5 !text-[0.8125rem]"><Gradient on="bench">{p.groupName}</Gradient></p>
             <h1 className="mt-2 font-title text-[2.75rem] font-extrabold italic leading-[1] tracking-[-0.015em] sm:text-[4.5rem]">{org.name}</h1>
             {org.short !== org.name && <p className="mt-3 font-serif text-lg italic text-bench-muted">“{org.short}” in the matrix</p>}
+            <div className="mt-4"><SaveButton dark item={{ href: `/reference/organisms/${org.id}`, name: org.short, kind: 'bug' }} /></div>
+            <TrackVisit href={`/reference/organisms/${org.id}`} name={org.short} kind="bug" />
             <div className="mt-4 flex flex-wrap items-center gap-2">
               <span className={`label inline-flex h-6 items-center rounded-[4px] px-2 !text-[0.75rem] ${org.gram === 'positive' ? 'bg-gram-pos text-cream' : org.gram === 'negative' ? 'bg-gram-neg text-cream' : 'border border-bench-rule text-bench-ink'}`}>{GRAM[org.gram] ?? org.gram}</span>
               <span className="label inline-flex h-6 items-center rounded-[4px] border border-bench-rule px-2 !text-[0.75rem]">{org.shape}</span>
@@ -113,25 +116,25 @@ export default async function OrganismPage({ params }: Props) {
           <DSec n={num()} title="What it causes" id="does" span={sp['does']}><Lines items={org.infections} /></DSec>
           <DSec n={num()} title="Where it lives" id="lives" span={sp['lives']}><Lines items={org.habitat} /></DSec>
           {org.india_resistance && (
-            <DSec n={num()} title="Resistance in India" id="india" tone="gold" span={sp['india']}>
+            <DSec n={num()} title="Resistance in India" id="india" fold tone="gold" span={sp['india']}>
               <p className="font-serif text-[1.0625rem] leading-[1.5]">{org.india_resistance}</p>
             </DSec>
           )}
-          <DSec n={num()} title="Intrinsic resistance" sub="Drugs it always resists, whatever the report says." id="intrinsic" tone="red" span={sp['intrinsic']}>
+          <DSec n={num()} title="Intrinsic resistance" sub="Drugs it always resists, whatever the report says." id="intrinsic" fold tone="red" span={sp['intrinsic']}>
             <Lines items={org.intrinsic_resistance} empty="No class-wide intrinsic resistance in the matrix." />
           </DSec>
           {reliable.length > 0 && (
-            <DSec n={num()} title={`Also reliably active (${reliable.length})`} sub="Access drugs first, then the narrowest." id="reliable" span={sp['reliable']}>
+            <DSec n={num()} title={`Also reliably active (${reliable.length})`} sub="Access drugs first, then the narrowest." id="reliable" fold span={sp['reliable']}>
               <ul className="grid gap-x-8 divide-y divide-rule md:grid-cols-2 md:divide-y-0">{reliable.map((x) => <DrugRow key={x.id} x={x} />)}</ul>
             </DSec>
           )}
           {conditional.length > 0 && (
-            <DSec n={num()} title={`With conditions (${conditional.length})`} sub={`${RATING_META.urinary_only.label}, ${RATING_META.combination_only.label.toLowerCase()}, or ${RATING_META.variable.label.toLowerCase()}.`} id="conditional" span={sp['conditional']}>
+            <DSec n={num()} title={`With conditions (${conditional.length})`} sub={`${RATING_META.urinary_only.label}, ${RATING_META.combination_only.label.toLowerCase()}, or ${RATING_META.variable.label.toLowerCase()}.`} id="conditional" fold span={sp['conditional']}>
               <ul className="grid gap-x-8 divide-y divide-rule md:grid-cols-2 md:divide-y-0">{conditional.map((x) => <DrugRow key={x.id} x={x} />)}</ul>
             </DSec>
           )}
           {p.notActive.length > 0 && (
-            <DSec n={num()} title={`Not active or not reliable (${p.notActive.length})`} id="not" tone="red" span={sp['not']}>
+            <DSec n={num()} title={`Not active or not reliable (${p.notActive.length})`} id="not" fold tone="red" span={sp['not']}>
               <ul className="flex flex-wrap gap-1.5">
                 {p.notActive.map((d) => (
                   <li key={d.id}><Link href={`/reference/drugs/${d.id}`} className="inline-flex min-h-9 items-center gap-1.5 overflow-hidden rounded-[8px] border border-rule pr-2.5 text-[1rem] text-ink-soft hover:border-ink"><RatingSwatch rating="not_active" className="!size-9 !rounded-none" />{d.name}</Link></li>
@@ -140,7 +143,7 @@ export default async function OrganismPage({ params }: Props) {
               {p.unreviewedCount > 0 && <p className="mt-3 text-[1rem] text-muted">{p.unreviewedCount} drug ratings for this organism are awaiting review.</p>}
             </DSec>
           )}
-          <DSec n={num()} title="Sources" id="sources" span={sp['sources']}><SourceList sources={p.sources} /></DSec>
+          <DSec n={num()} title="Sources" id="sources" fold span={sp['sources']}><SourceList sources={p.sources} /></DSec>
         </BentoGrid>
         {lastReviewedLabel(p.org.last_reviewed) && <p className="mt-4 text-[0.875rem] text-muted">{lastReviewedLabel(p.org.last_reviewed)}</p>}
       </Container>

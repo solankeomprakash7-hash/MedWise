@@ -23,8 +23,8 @@ export default function DrugsIndex() {
       <p className="mt-3 max-w-2xl text-ink-soft">{total} antibiotics in {classes.length} classes. Each page shows the spectrum, how the drug works, the usual dose, toxicities and the traps.</p>
       <div className="mt-6"><ReferenceTabs active="/reference/drugs" /></div>
       <div className="mt-5"><HomeSearch items={searchItems()} placeholder="Search a drug, brand or class" /></div>
-      <nav aria-label="Jump to class" className="mt-5 flex flex-wrap gap-2">
-        {[...classes, { id: 'other', name: 'Antivirals and antifungals' }].map((c) => <a key={c.id} href={`#${c.id}`} className="label min-h-9 rounded-full border border-rule-strong px-3 py-2 !text-[0.75rem] text-ink-soft hover:border-red hover:text-red">{c.name}</a>)}
+      <nav aria-label="Jump to class" className="no-scrollbar -mx-5 mt-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
+        {[...classes, { id: 'other', name: 'Antivirals and antifungals' }].map((c) => <a key={c.id} href={`#${c.id}`} className="label inline-flex min-h-11 shrink-0 items-center rounded-full border border-rule-strong px-3 !text-[0.75rem] text-ink-soft hover:border-red hover:text-red">{c.name}</a>)}
       </nav>
       <Link href="/reference/tb" className="lift mt-6 flex flex-wrap items-center justify-between gap-3 rounded-[14px] bg-bench px-5 py-4 text-bench-ink hover:ring-2 hover:ring-agar">
         <span>
@@ -37,8 +37,8 @@ export default function DrugsIndex() {
       <Link href="/specialties" className="lift mt-3 flex flex-wrap items-center justify-between gap-3 rounded-[14px] bg-bench px-5 py-4 text-bench-ink hover:ring-2 hover:ring-agar">
         <span>
           <span className="label !text-[0.75rem] text-agar">Specialties</span>
-          <span className="mt-1 block font-display text-[1.375rem] font-extrabold leading-tight">Surgery, Obs &amp; Gynae, Paediatrics</span>
-          <span className="mt-0.5 block font-serif text-[1rem] text-bench-muted">Search by operation, pregnancy condition or child’s condition.</span>
+          <span className="mt-1 block font-display text-[1.375rem] font-extrabold leading-tight">Children’s antibiotic doses</span>
+          <span className="mt-0.5 block font-serif text-[1rem] text-bench-muted">Search by a child’s condition or a drug. Surgery and obs &amp; gynae coming soon.</span>
         </span>
         <ArrowRight className="size-5 text-agar" aria-hidden />
       </Link>

@@ -12,6 +12,7 @@ import { getDrugPage } from '@/lib/reference';
 import { DoseText, DrugMotion } from '@/components/DrugMotion';
 import { DrugSectionNav } from '@/components/DrugSectionNav';
 import { SectionRail } from '@/components/SectionRail';
+import { SaveButton, TrackVisit } from '@/components/ShelfBits';
 import { DrugAnimatedList } from '@/components/DrugAnimatedList';
 import { BentoGrid, DSec, GlanceRow, Glow, Lines, tileSpans } from '@/components/drugPage';
 import { Gradient } from '@/components/Gradient';
@@ -117,12 +118,17 @@ export default async function DrugPage({ params }: Props) {
         <Container className="grid grid-cols-1 items-start gap-8 py-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_23rem] lg:gap-12">
           <div className="min-w-0">
             <nav aria-label="Breadcrumb" className="label !text-[0.75rem] text-bench-muted">
-              <Link href="/reference" className="hover:text-bench-ink">Reference</Link> /{' '}
-              <Link href="/reference/drugs" className="hover:text-bench-ink">Drugs</Link> / <span className="text-bench-ink">{p.className}</span>
+              <Link href="/reference" className="inline-flex min-h-11 items-center hover:text-bench-ink">Look up</Link> /{' '}
+              <Link href="/reference/drugs" className="inline-flex min-h-11 items-center hover:text-bench-ink">Drugs</Link> / <span className="text-bench-ink">{p.className}</span>
             </nav>
             <p data-gs="kicker" className="label mt-5 !text-[0.8125rem]"><Gradient on="bench">{p.className}</Gradient></p>
             <h1 data-gs="title" className="mt-2 font-title text-[3rem] font-extrabold leading-[1] tracking-[-0.015em] sm:text-[5rem]">{drug.name}</h1>
             {drug.aka && <p className="mt-3 font-serif text-lg italic text-bench-muted">Also: {drug.aka}</p>}
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Link href={`/ward/drugs/${drug.id}`} className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-agar px-4 font-semibold text-ink">Bedside card: one screen →</Link>
+              <SaveButton dark item={{ href: `/reference/drugs/${drug.id}`, name: drug.name, kind: 'drug' }} />
+            </div>
+            <TrackVisit href={`/reference/drugs/${drug.id}`} name={drug.name} kind="drug" />
             <div data-gs="badges" className="mt-4 flex flex-wrap items-center gap-2">
               <span className="rounded-[5px] bg-cream-raised"><AwareBadge group={drug.aware} note={drug.aware_note} /></span>
               {drug.routes.map((r) => <span key={r} className="label inline-flex h-6 items-center rounded-[4px] border border-bench-rule px-2 !text-[0.75rem] text-bench-ink">{r}</span>)}
@@ -238,7 +244,7 @@ export default async function DrugPage({ params }: Props) {
           </DSec>
 
           {tb && (
-            <DSec n={num('tb')} title="In TB (NTEP)" sub={tb.group} id="tb" dark span={sp['tb']}>
+            <DSec n={num('tb')} title="In TB (NTEP)" sub={tb.group} id="tb" fold dark span={sp['tb']}>
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <p className="font-title text-[1.375rem] font-bold">{tb.abbr} <span className="font-serif text-[1rem] font-normal italic text-bench-muted">{tb.use}</span></p>
                 <span className="label rounded-full bg-agar px-2 py-0.5 !text-[0.6875rem] text-ink">{tb.supply}</span>
@@ -253,7 +259,7 @@ export default async function DrugPage({ params }: Props) {
           )}
 
           {drug.pregnancy && (
-            <DSec n={num('pregnancy')} title="Pregnancy and lactation" id="pregnancy" span={sp['pregnancy']}>
+            <DSec n={num('pregnancy')} title="Pregnancy and lactation" id="pregnancy" fold span={sp['pregnancy']}>
               <p className="font-serif text-[1.0625rem] leading-[1.5]">{drug.pregnancy}</p>
             </DSec>
           )}
@@ -266,14 +272,14 @@ export default async function DrugPage({ params }: Props) {
 
           <DSec n={num('side-effects')} title="Adverse drug reactions" id="side-effects" span={sp['side-effects']}><Lines items={drug.toxicities} /></DSec>
 
-          <DSec n={num('interactions')} title="Major interactions" id="interactions" span={sp['interactions']}><Lines items={drug.interactions} empty="No major interactions of note." /></DSec>
+          <DSec n={num('interactions')} title="Major interactions" id="interactions" fold span={sp['interactions']}><Lines items={drug.interactions} empty="No major interactions of note." /></DSec>
 
           <DSec n={num('quirks')} title="Warnings and traps" sub="What catches people out." id="quirks" span={sp['quirks']}><Lines items={drug.quirks} /></DSec>
 
-          {drug.administration.length > 0 && <DSec n={num('give')} title="How to give it" sub="General considerations" id="give" span={sp['give']}><Lines items={drug.administration} /></DSec>}
+          {drug.administration.length > 0 && <DSec n={num('give')} title="How to give it" sub="General considerations" id="give" fold span={sp['give']}><Lines items={drug.administration} /></DSec>}
 
           {drug.combos.length > 0 && (
-            <DSec n={num('combos')} title="Synergy and combinations" sub="What works better together, and what to keep apart." id="combos" span={sp['combos']}>
+            <DSec n={num('combos')} title="Synergy and combinations" sub="What works better together, and what to keep apart." id="combos" fold span={sp['combos']}>
               <ul data-gs="combos" className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
                 {drug.combos.map((c) => {
                   const k = COMBO[c.kind];
@@ -293,13 +299,13 @@ export default async function DrugPage({ params }: Props) {
           )}
 
           {drug.india_notes.length > 0 && (
-            <DSec n={num('india')} title="India note" id="india" tone="gold" span={sp['india']}>
+            <DSec n={num('india')} title="India note" id="india" fold tone="gold" span={sp['india']}>
               <div className="space-y-2 font-serif text-[1.0625rem] leading-[1.5]">{drug.india_notes.map((n) => <p key={n}>{n}</p>)}</div>
             </DSec>
           )}
 
           {(drug.brands.length > 0 || drug.brands_note) && (
-            <DSec n={num('brands')} title="Brands in India" id="brands" span={sp['brands']}>
+            <DSec n={num('brands')} title="Brands in India" id="brands" fold span={sp['brands']}>
               {drug.brands.length > 0 && (
                 <ul className="flex flex-wrap gap-1.5">
                   {drug.brands.map((b) => <li key={b} className="inline-flex min-h-9 items-center rounded-full border-2 border-ink bg-cream-raised px-3 font-display text-[1rem] font-bold">{b}</li>)}
@@ -310,7 +316,7 @@ export default async function DrugPage({ params }: Props) {
             </DSec>
           )}
 
-          {drug.monitoring.length > 0 && <DSec n={num('watch')} title="Monitoring" id="watch" span={sp['watch']}><Lines items={drug.monitoring} /></DSec>}
+          {drug.monitoring.length > 0 && <DSec n={num('watch')} title="Monitoring" id="watch" fold span={sp['watch']}><Lines items={drug.monitoring} /></DSec>}
 
           {bact && <>
           <DSec n={num('spectrum')} title="Coverage" id="spectrum" span={sp['spectrum']}>
@@ -337,7 +343,7 @@ export default async function DrugPage({ params }: Props) {
             <Link href={`/reference?drug=${drug.id}`} className="mt-3 inline-flex min-h-10 items-center text-[0.9375rem] font-semibold text-red underline underline-offset-4">Every organism: open {drug.name} in the Spectrum Matrix</Link>
           </DSec>
 
-          <DSec n={num('intrinsic')} title="Intrinsic resistance" sub="Bugs it never covers, whatever the report says." id="intrinsic" tone="red" span={sp['intrinsic']}>
+          <DSec n={num('intrinsic')} title="Intrinsic resistance" sub="Bugs it never covers, whatever the report says." id="intrinsic" fold tone="red" span={sp['intrinsic']}>
             {p.intrinsic.length > 0 ? (
               <ul data-gs="intrinsic" className="divide-y divide-rule">
                 {p.intrinsic.map((g) => (
@@ -365,7 +371,7 @@ export default async function DrugPage({ params }: Props) {
           )}
 
           {p.pearls.length > 0 && (
-            <DSec n={num('pairings')} title="Common pairings" sub="Overlap or real gain?" id="pairings" span={sp['pairings']}>
+            <DSec n={num('pairings')} title="Common pairings" sub="Overlap or real gain?" id="pairings" fold span={sp['pairings']}>
               <ul data-gs="combos" className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
                 {p.pearls.map((pl) => (
                   <li key={pl.id} data-gs-item className="flex flex-col">
@@ -381,7 +387,7 @@ export default async function DrugPage({ params }: Props) {
             </DSec>
           )}
 
-          <DSec n={num('sources')} title="Sources" id="sources" span={sp['sources']}><SourceList sources={p.sources} /></DSec>
+          <DSec n={num('sources')} title="Sources" id="sources" fold span={sp['sources']}><SourceList sources={p.sources} /></DSec>
         </BentoGrid>
         </div>
         </div>

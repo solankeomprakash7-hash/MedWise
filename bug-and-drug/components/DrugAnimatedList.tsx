@@ -52,7 +52,7 @@ export function DrugAnimatedList({ items, maxHeight = 'none', label }: { items: 
               </span>
               <span className="flex min-w-0 flex-1 flex-col">
                 <span className="font-display text-[1.0625rem] font-bold leading-tight tracking-[-0.01em] text-ink [overflow-wrap:anywhere]">{d.name}</span>
-                {d.sub && <span className="truncate font-serif text-[0.875rem] leading-snug text-muted">{d.sub}</span>}
+                {d.sub && <span className="truncate max-sm:hidden font-serif text-[0.875rem] leading-snug text-muted">{d.sub}</span>}
               </span>
               {d.badge
                 ? <span className="label inline-flex h-6 shrink-0 items-center rounded-[4px] border border-ink/25 bg-cream-raised px-1.5 !text-[0.6875rem] text-ink">{d.badge}</span>

@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { SaveButton, TrackVisit } from '@/components/ShelfBits';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ArrowRight, Flag } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronDown, Flag } from 'lucide-react';
 import { AwareBadge } from '@/components/reference';
 import { Container } from '@/components/ui';
 import { DoseText } from '@/components/DrugMotion';
@@ -62,7 +63,7 @@ export default async function BedsidePage({ params }: Props) {
   return (
     <Container className="py-6 sm:py-10">
       <WardGate>
-        <Link href="/ward" className="label inline-flex items-center gap-1.5 !text-[0.8125rem] text-muted hover:text-ink"><ArrowLeft className="size-4" aria-hidden />Ward mode</Link>
+        <Link href="/ward" className="label inline-flex min-h-11 items-center gap-1.5 !text-[0.8125rem] text-muted hover:text-ink"><ArrowLeft className="size-4" aria-hidden />Ward mode</Link>
         <article className="mt-3 rounded-[18px] border border-bench-rule bg-bench p-5 text-bench-ink sm:p-7">
           <header>
             <p className="label !text-[0.75rem] text-bench-muted">Bedside card · {p.className}</p>
@@ -73,6 +74,8 @@ export default async function BedsidePage({ params }: Props) {
               {drug.brands.length > 0 && <span className="text-bench-muted">Brands: {drug.brands.slice(0, 3).join(', ')}</span>}
             </div>
             <p className="mt-3 font-serif text-[1.0625rem] leading-snug text-bench-ink/85">{drug.summary}</p>
+            <div className="mt-3"><SaveButton dark item={{ href: `/ward/drugs/${drug.id}`, name: drug.name, kind: 'card' }} /></div>
+            <TrackVisit href={`/ward/drugs/${drug.id}`} name={drug.name} kind="card" />
           </header>
 
           <dl className="mt-4">
@@ -88,7 +91,6 @@ export default async function BedsidePage({ params }: Props) {
               </Row>
             )}
             {!p.groups.length && <Row label="Coverage"><span className="text-bench-muted">Not an antibacterial on the Spectrum Matrix.</span></Row>}
-            {drug.quirks.length > 0 && <Row label="Watch out" tone="red">{drug.quirks.slice(0, 2).map((q) => <span key={q} className="block">{q}</span>)}</Row>}
 
             <Row label="Adult dose">
               {doses.length ? doses.map((d) => (
@@ -100,6 +102,14 @@ export default async function BedsidePage({ params }: Props) {
               {doses[0]?.src && <span className="mt-1 block font-sans text-[0.75rem] text-bench-muted">Source: {doses[0].src}. Normal kidney function.</span>}
             </Row>
             <Row label="Kidney">{drug.renal_adjustment || <span className="text-bench-muted">Not listed yet.</span>}</Row>
+          </dl>
+          <details className="group mt-1 border-t border-bench-rule">
+            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between py-3 font-semibold text-agar">
+              <span>Watch out, liver, how to give, side effects, interactions, pregnancy</span>
+              <ChevronDown className="size-5 shrink-0 transition-transform group-open:rotate-180" aria-hidden />
+            </summary>
+            <dl>
+            {drug.quirks.length > 0 && <Row label="Watch out" tone="red">{drug.quirks.slice(0, 2).map((q) => <span key={q} className="block">{q}</span>)}</Row>}
             <Row label="Liver">{drug.hepatic_adjustment || <span className="text-bench-muted">Not listed yet.</span>}</Row>
             {drug.administration.length > 0 && <Row label="How to give">{drug.administration.slice(0, 3).map((a) => <span key={a} className="block">{a}</span>)}</Row>}
             <Row label="Side effects">{drug.toxicities.slice(0, 5).join(' · ')}</Row>
@@ -110,7 +120,8 @@ export default async function BedsidePage({ params }: Props) {
             </Row>
             {drug.pregnancy && <Row label="Pregnancy">{firstSentence(drug.pregnancy)}</Row>}
             {usedFor.length > 0 && <Row label="Used for">{usedFor.join(' · ')}</Row>}
-          </dl>
+            </dl>
+          </details>
 
           <div className="mt-5 flex flex-wrap gap-2 border-t border-bench-rule pt-4">
             <Link href={`/reference/drugs/${drug.id}`} className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-marker px-4 font-semibold text-cream">Full drug page <ArrowRight className="size-4" aria-hidden /></Link>

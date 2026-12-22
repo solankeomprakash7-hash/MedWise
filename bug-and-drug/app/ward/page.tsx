@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import { Baby } from 'lucide-react';
 import { Container } from '@/components/ui';
 import { WardMode } from '@/components/ward/WardMode';
 import { WardGate } from '@/components/ward/WardGate';
@@ -25,7 +27,14 @@ export default function WardPage() {
   return (
     <Container className="py-8 sm:py-12">
       <WardGate>
-        <WardMode finder={<DrugFinder drugs={finder} />} entries={entries} drugs={drugs} checkedOn={loadAmrtgMeta().checked_on} />
+        <WardMode finder={<>
+          <DrugFinder drugs={finder} />
+          <Link href="/specialties" className="group mt-4 flex min-h-16 items-center gap-4 rounded-[12px] border border-rule-strong bg-cream-raised px-4 py-3 hover:border-ink">
+            <Baby className="size-6 shrink-0 text-marker" aria-hidden />
+            <span className="flex-1"><span className="block font-semibold">Children: dose by condition or drug</span><span className="block text-[0.9375rem] text-ink-soft">IAP, ICMR and WHO, with a weight calculator. Surgery and obs &amp; gynae coming soon.</span></span>
+            <span aria-hidden className="text-marker transition-transform group-hover:translate-x-1">→</span>
+          </Link>
+        </>} entries={entries} drugs={drugs} checkedOn={loadAmrtgMeta().checked_on} />
       </WardGate>
     </Container>
   );

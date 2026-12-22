@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { LearnTabs } from '@/components/learn/LearnTabs';
 import { ModuleCatalogue } from '@/components/ModuleCatalogue';
 import { PathCarousel } from '@/components/learn/Paths';
 import { ContinueCard } from '@/components/learn/ProgressBits';
@@ -18,16 +19,10 @@ export default function LearnPage() {
     lessons: m.lessons.length, minutes: moduleMinutes(m), free: settings.previewAllLessons ? 0 : Math.min(settings.freeLessonsPerModule, m.lessons.length), slugs: m.lessons.map((l) => l.slug),
   }));
   return (
-    <Container className="py-10 sm:py-14">
-      <h1 className="mt-3 text-4xl sm:text-5xl">Antibiotics, one module at a time</h1>
+    <Container className="py-8 sm:py-14">
+      <LearnTabs on="lessons" />
+      <h1 className="mt-6 text-4xl sm:text-5xl">Antibiotics, one module at a time</h1>
       <p className="mt-3 max-w-2xl text-ink-soft">Short lessons with a clinical hook, an interactive piece and a quiz. Start anywhere: every module opens with free lessons.</p>
-
-      <div className="mt-8 grid grid-cols-2 gap-6 sm:grid-cols-4">
-        <StatTile value={stats.modules} label="Modules" />
-        <StatTile value={stats.lessons} label="Lessons" />
-        <StatTile value={stats.hours} label="Hours" />
-        <StatTile value={stats.tools} label="Interactive tools" />
-      </div>
 
       <ContinueCard titles={Object.fromEntries(modules.map((m) => [m.id, m.title]))} />
 
@@ -48,6 +43,14 @@ export default function LearnPage() {
         <p className="mt-2 max-w-2xl text-ink-soft">Pick the path for your stage: the right modules, in the right order.</p>
         <PathCarousel />
       </section>
+
+      <div className="mt-16 grid grid-cols-2 gap-6 sm:grid-cols-4">
+        <StatTile value={stats.modules} label="Modules" />
+        <StatTile value={stats.lessons} label="Lessons" />
+        <StatTile value={stats.hours} label="Hours" />
+        <StatTile value={stats.tools} label="Interactive tools" />
+      </div>
+
     </Container>
   );
 }

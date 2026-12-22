@@ -5,18 +5,17 @@ import { RatingSwatch } from './Legend';
 import { cx } from './ui';
 
 const TABS = [
-  { href: '/reference', label: 'Spectrum Matrix' },
+  { href: '/reference', label: 'Matrix' },
   { href: '/reference/drugs', label: 'Drugs' },
-  { href: '/reference/organisms', label: 'Organisms' },
-  { href: '/reference/tb', label: 'TB drugs' },
-  { href: '/specialties', label: 'Specialties' },
+  { href: '/reference/organisms', label: 'Bugs' },
+  { href: '/reference/tb', label: 'TB' },
   { href: '/reference/interactions', label: 'Interactions' },
 ];
 
 export function ReferenceTabs({ active }: { active: string }) {
   return (
     <nav aria-label="Reference sections" className="border-b border-rule">
-      <ul className="flex gap-6 overflow-x-auto whitespace-nowrap [scrollbar-width:none]">
+      <ul className="flex gap-5 overflow-x-auto whitespace-nowrap [scrollbar-width:none] sm:gap-7">
         {TABS.map((t) => (
           <li key={t.href}>
             <Link

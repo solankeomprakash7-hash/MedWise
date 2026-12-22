@@ -38,7 +38,7 @@ export default async function LessonPage({ params }: Props) {
 
   const nav = (
     <nav aria-label="Lessons" className="mt-10 flex justify-between gap-4 border-t border-rule pt-6">
-      {prev ? <Link href={`/learn/${m.id}/${prev.slug}`} className="label text-muted hover:text-ink">← {prev.title}</Link> : <span />}
+      {prev ? <Link href={`/learn/${m.id}/${prev.slug}`} className="label inline-flex min-h-11 items-center gap-1.5 text-muted hover:text-ink">← {prev.title}</Link> : <span />}
       {next ? <Link href={`/learn/${m.id}/${next.slug}`} className="label text-right text-muted hover:text-ink">{next.title} →</Link> : <span />}
     </nav>
   );
@@ -46,7 +46,7 @@ export default async function LessonPage({ params }: Props) {
   const header = (minutes: number) => {
     return (
       <>
-        <Link href={`/learn/${m.id}`} className="label text-muted hover:text-ink">← {m.title}</Link>
+        <Link href={`/learn/${m.id}`} className="label inline-flex min-h-11 items-center gap-1.5 text-muted hover:text-ink">← {m.title}</Link>
         <div className="mt-6 flex flex-wrap items-center gap-2">
           <span className="label !text-[0.75rem] text-muted">Lesson {idx + 1} of {m.lessons.length} · {minutes} min read</span>
         </div>
