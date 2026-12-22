@@ -98,3 +98,13 @@ export const loadModule = (id: string) => loadModules().find((m) => m.id === id)
 
 export const lessonFilePath = (moduleId: string, lessonSlug: string) =>
   path.join(/*turbopackIgnore: true*/ ROOT, 'content/lessons', moduleId, `${lessonSlug}.mdx`);
+
+// Where each drug reaches (Ward mode "Reaches" row and /ward/reaches). Every cell cites one source.
+const PenCell = z.object({ level: z.enum(['good', 'limited', 'poor']), note: z.string(), src: z.string() });
+export const PenetrationSchema = z.object({
+  sites: z.record(z.string(), z.string()),
+  sources: z.record(z.string(), z.object({ title: z.string(), url: z.string().url() })),
+  drugs: z.record(z.string(), z.record(z.string(), PenCell)),
+});
+export type Penetration = z.infer<typeof PenetrationSchema>;
+export const loadPenetration = () => PenetrationSchema.parse(read('data/penetration.json'));
