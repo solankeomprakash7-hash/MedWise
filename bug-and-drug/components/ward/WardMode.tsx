@@ -1,7 +1,7 @@
 'use client';
 /* Ward mode: chapter → syndrome → type of infection, every regimen read from ICMR AMRTG 2025 (data/amrtg-2025/entries.json).
    This file holds no drug, dose or regimen text. Nothing the user enters is saved or sent. */
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { AlertTriangle, ArrowLeft, ExternalLink, Info, Search } from 'lucide-react';
 import type { AmrtgEntry, AmrtgOption, WardDrug } from '@/lib/amrtg';
@@ -13,9 +13,9 @@ const QUICK = ['12.5', '5.2', '5.1', '3.4', '9.3', '2.3', '3.2', '4.7', '17.1', 
 const fmtDate = (d: string) => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
 const AWARE: Record<string, string> = { Access: 'bg-green-wash text-green', Watch: 'bg-gold-wash text-gold-ink', Reserve: 'bg-red-wash text-red-deep' };
 
-type Props = { entries: AmrtgEntry[]; drugs: Record<string, WardDrug>; checkedOn: string };
+type Props = { entries: AmrtgEntry[]; drugs: Record<string, WardDrug>; checkedOn: string; finder?: ReactNode };
 
-export function WardMode({ entries, drugs, checkedOn }: Props) {
+export function WardMode({ entries, drugs, checkedOn, finder }: Props) {
   const [q, setQ] = useState('');
   const [sel, setSel] = useState<string | null>(null);
   const [openCh, setOpenCh] = useState<number | null>(null);
@@ -45,16 +45,19 @@ export function WardMode({ entries, drugs, checkedOn }: Props) {
     <div>
       <header>
         <p className="label !text-[0.8125rem] text-muted">Ward mode</p>
-        <h1 className="text-[2rem] leading-tight sm:text-[2.5rem]">What the guidelines recommend</h1>
-        <p className="mt-2 text-lg text-ink-soft">Recommendations from ICMR AMRTG 2025, each linked to its page.</p>
+        <h1 className="text-[2rem] leading-tight sm:text-[2.5rem]">Your bedside reference</h1>
+        <p className="mt-2 text-lg text-ink-soft">Any doubt about an antibiotic, answered on one screen, plus the ICMR AMRTG 2025 recommendations for each condition.</p>
       </header>
       <p className="mt-4 flex gap-2 rounded-[8px] border border-rule bg-paper p-3 text-[0.9375rem] text-ink-soft">
         <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
-        <span>For learning. Nothing you enter is saved or sent. Recommendations reproduced from ICMR AMRTG 2025. Confirm with your local antibiogram, hospital policy and consultant.</span>
+        <span>For learning. Nothing you enter is saved or sent. Condition recommendations are reproduced from ICMR AMRTG 2025; drug cards from each drug’s cited sources. Confirm with your local antibiogram, hospital policy and consultant.</span>
       </p>
 
       {!sel ? (
         <div className="mt-6">
+          {finder}
+          <h2 className="mt-8 text-[1.25rem] font-bold">What do the guidelines recommend?</h2>
+          <p className="mb-3 mt-1 text-[0.9375rem] text-ink-soft">Search a condition, or pick one below.</p>
           <label className="relative block">
             <span className="sr-only">Search syndromes</span>
             <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted" aria-hidden />
@@ -160,7 +163,7 @@ function Chips({ ids, drugs, allergy }: { ids: string[]; drugs: Record<string, W
         const d = drugs[id]; if (!d) return null;
         const warn = allergy && d.betaLactam;
         return (
-          <Link key={id} href={`/reference/drugs/${id}`} className={cx('inline-flex min-h-8 items-center gap-1.5 rounded-full border px-2.5 text-[0.8125rem] font-semibold', warn ? 'border-red bg-red-wash text-red-deep' : 'border-rule-strong bg-paper hover:border-ink')}>
+          <Link key={id} href={`/ward/drugs/${id}`} className={cx('inline-flex min-h-8 items-center gap-1.5 rounded-full border px-2.5 text-[0.8125rem] font-semibold', warn ? 'border-red bg-red-wash text-red-deep' : 'border-rule-strong bg-paper hover:border-ink')}>
             {warn && <AlertTriangle className="size-3.5" aria-label="Beta-lactam" />}
             {d.name}
             {d.aware && AWARE[d.aware] && <span className={cx('rounded-full px-1.5 text-[0.6875rem]', AWARE[d.aware])}>{d.aware}</span>}
@@ -241,7 +244,7 @@ function RowCard({ r, drugs, allergy, renal }: { r: AmrtgEntry; drugs: Record<st
               <li key={id}>
                 <span className="font-semibold">{d.name}: </span>
                 {d.renal ? <>{d.renal} <span className="text-muted">Dose adjustment for kidney function (source: {d.renalSource ?? 'drug page'}), not part of the ICMR table.</span></>
-                  : <Link href={`/reference/drugs/${id}`} className="font-semibold text-marker underline underline-offset-4">Check renal dosing</Link>}
+                  : <Link href={`/ward/drugs/${id}`} className="font-semibold text-marker underline underline-offset-4">Check renal dosing</Link>}
               </li>
             ); })}
           </ul>
@@ -274,7 +277,7 @@ function LearnMore({ r, drugs }: { r: AmrtgEntry; drugs: Record<string, WardDrug
           <div>
             <p className="text-ink-soft">Read the drug pages for spectrum, dosing, kidney adjustment and interactions:</p>
             <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
-              {ids.map((id) => <li key={id}><Link href={`/reference/drugs/${id}`} className="font-semibold text-marker underline underline-offset-4">{drugs[id].name}</Link></li>)}
+              {ids.map((id) => <li key={id}><Link href={`/ward/drugs/${id}`} className="font-semibold text-marker underline underline-offset-4">{drugs[id].name}</Link></li>)}
             </ul>
           </div>
         )}
