@@ -56,7 +56,7 @@ export default function GuidePage() {
                 “Does this drug cover this bug?” Answered on the Spectrum Matrix, with a drug page and an organism page behind every name.
               </Card>
               <Card n={2} title="Learn: understand why" href="/learn" cta="See the modules">
-                {modules.length} modules and {lessons} short lessons, each ending in a quiz. The first {free} lessons of every module are free.
+                {modules.length} modules and {lessons} short lessons, each ending in a quiz. Module 0 and the first {free === 1 ? 'lesson' : `${free} lessons`} of every other module are free.
               </Card>
               <Card n={3} title="Practice: use it on a patient" href="/practice" cta="Go to Practice">
                 Case simulations, a quiz bank, flashcards, a daily question and three hands-on labs.

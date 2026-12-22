@@ -20,6 +20,7 @@ export function AccessCode({ signedIn }: { signedIn: boolean }) {
       const d = await r.json().catch(() => ({}));
       if (r.ok) {
         setMsg({ ok: true, text: 'Unlocked. Every lesson and case is now open.' });
+        window.dispatchEvent(new Event('bd:plan'));
         setTimeout(() => { router.push('/account?welcome=1'); router.refresh(); }, 900);
       } else setMsg({ ok: false, text: d.error || (r.status === 404 ? 'Access codes work once the site is live.' : 'Could not check the code. Please try again.') });
     } catch {

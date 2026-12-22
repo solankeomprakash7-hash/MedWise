@@ -15,6 +15,7 @@ import { loadDrugs, loadOrganisms } from '@/lib/content';
 import { RATING_META } from '@/lib/ratings';
 import { getOrganismPage } from '@/lib/reference';
 import { SaveButton, TrackVisit } from '@/components/ShelfBits';
+import { ProGate } from '@/components/ProGate';
 
 type Props = { params: Promise<{ organism: string }> };
 
@@ -113,6 +114,9 @@ export default async function OrganismPage({ params }: Props) {
             </ul>
             {!choice.length && <p className="text-bench-muted">No single first-line drug: choose from the reliable options, guided by susceptibility.</p>}
           </DSec>
+        </BentoGrid>
+        <ProGate body={`What ${org.short} causes, where it lives, its resistance in India, every drug that works or fails, and the sources are part of the full plan. The stain and the drugs of choice above are free.`}>
+        <BentoGrid className="mt-3 sm:mt-4">
           <DSec n={num()} title="What it causes" id="does" span={sp['does']}><Lines items={org.infections} /></DSec>
           <DSec n={num()} title="Where it lives" id="lives" span={sp['lives']}><Lines items={org.habitat} /></DSec>
           {org.india_resistance && (
@@ -145,6 +149,7 @@ export default async function OrganismPage({ params }: Props) {
           )}
           <DSec n={num()} title="Sources" id="sources" fold span={sp['sources']}><SourceList sources={p.sources} /></DSec>
         </BentoGrid>
+        </ProGate>
         {lastReviewedLabel(p.org.last_reviewed) && <p className="mt-4 text-[0.875rem] text-muted">{lastReviewedLabel(p.org.last_reviewed)}</p>}
       </Container>
     </DrugMotion>

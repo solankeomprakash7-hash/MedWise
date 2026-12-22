@@ -21,9 +21,13 @@ export default async function PricingPage() {
   const lessons = modules.reduce((n, m) => n + m.lessons.length, 0);
   const cases = loadCases().length;
   const rows: [string, string | boolean, string | boolean][] = [
-    ['Drug and organism pages, Pick a bug, grid preview (10 drugs × 8 bugs)', true, true],
+    ['Pick a bug, grid preview (10 drugs × 8 bugs)', true, true],
+    ['Drug and organism pages', 'Summary, stain and drugs of choice', 'The full page'],
+    ['Ward bedside cards', '10 common drugs', 'Every drug'],
+    ['Ward mode ICMR syndromes', '3 common ones', 'Every syndrome'],
+    ["Children's doses and interaction checker", '3 searches a day', 'Unlimited'],
     ['Full Spectrum Matrix grid and compare mode', false, true],
-    ['Lessons', `First ${s.freeLessonsPerModule} in every module`, `All ${lessons}`],
+    ['Lessons', 'Module 0 + 1 in every module', `All ${lessons}`],
     ['Case Simulator', '1 case', `All ${cases} cases`],
     ['Quiz Bank', 'Questions from the free lessons', 'Every question'],
     ['Flashcards', 'Spectrum deck', 'All five decks'],
@@ -32,7 +36,7 @@ export default async function PricingPage() {
     ['Progress saved to your account', true, true],
   ];
   const perDay = (price.rupees / 365).toFixed(2);
-  const freeList = ['Pick a bug, a grid preview, and every drug and organism page', `The first ${s.freeLessonsPerModule} lessons of every module`, '1 patient case and the Daily Bug Challenge', 'Gram Stain Lab and Mechanism Theatre'];
+  const freeList = ['Pick a bug, a grid preview, and the summary of every drug and organism page', 'All of Module 0, and the first lesson of every other module', '1 patient case and the Daily Bug Challenge', 'Gram Stain Lab and Mechanism Theatre'];
   const fullList = [`All ${lessons} lessons in ${modules.length} modules`, `All ${cases} patient cases, admission to stop date`, 'Every quiz question and all five flashcard decks', 'Build-a-Regimen for every syndrome', 'Progress saved to your account on every device', 'Every new lesson and case added this year'];
   return (
     <div className="bench-page bg-bench text-bench-ink">

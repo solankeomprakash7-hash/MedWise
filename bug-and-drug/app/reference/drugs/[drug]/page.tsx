@@ -13,6 +13,7 @@ import { DoseText, DrugMotion } from '@/components/DrugMotion';
 import { DrugSectionNav } from '@/components/DrugSectionNav';
 import { SectionRail } from '@/components/SectionRail';
 import { SaveButton, TrackVisit } from '@/components/ShelfBits';
+import { ProGate } from '@/components/ProGate';
 import { DrugAnimatedList } from '@/components/DrugAnimatedList';
 import { BentoGrid, DSec, GlanceRow, Glow, Lines, tileSpans } from '@/components/drugPage';
 import { Gradient } from '@/components/Gradient';
@@ -172,6 +173,7 @@ export default async function DrugPage({ params }: Props) {
         <div className="lg:grid lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-8">
         <aside className="hidden lg:block"><div className="sticky top-[calc(var(--header-h)+1.5rem)]"><SectionRail items={navItems} /></div></aside>
         <div>
+        <ProGate body={`The full ${drug.name} page is part of the full plan: dose by condition, children's dose, kidney and liver changes, side effects, interactions, warnings, how to give it, monitoring, brands, coverage and sources. The summary above is free.`}>
         <BentoGrid>
           <DSec n={num('dose')} title="Adult dose" sub="By condition, Indian national guideline first." id="dose" dark span={sp['dose']}>
             {p.india.length > 0 && (
@@ -389,6 +391,7 @@ export default async function DrugPage({ params }: Props) {
 
           <DSec n={num('sources')} title="Sources" id="sources" fold span={sp['sources']}><SourceList sources={p.sources} /></DSec>
         </BentoGrid>
+        </ProGate>
         </div>
         </div>
         {LESSON[drug.class] && (

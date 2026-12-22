@@ -10,6 +10,7 @@ import { compileLesson } from '@/lib/lesson';
 import { lessonOpen } from '@/lib/access';
 import { getViewer } from '@/lib/server/viewer';
 import { Paywall } from '@/components/account/Paywall';
+import { FREE_MODULES } from '@/lib/access';
 
 type Props = { params: Promise<{ module: string; lesson: string }> };
 
@@ -31,8 +32,8 @@ export default async function LessonPage({ params }: Props) {
   const ref = m.lessons[idx];
   const settings = loadSettings();
   const viewer = await getViewer();
-  const free = idx < settings.freeLessonsPerModule;
-  const open = lessonOpen(idx, settings, viewer);
+  const free = idx < settings.freeLessonsPerModule || FREE_MODULES.includes(m.id);
+  const open = lessonOpen(idx, settings, viewer, m.id);
   const prev = m.lessons[idx - 1];
   const next = m.lessons[idx + 1];
 
@@ -61,7 +62,7 @@ export default async function LessonPage({ params }: Props) {
         <h1 className="mt-4 text-4xl">{ref.title}</h1>
         <p className="mt-2 text-xl text-ink-soft">{ref.subtitle}</p>
         {!open ? (
-          <Paywall title="Premium lesson" body={`The first ${settings.freeLessonsPerModule} lessons of every module are free. This one, and every other lesson, case and quiz, unlocks with the Founding Member plan.`} signedIn={!!viewer} />
+          <Paywall title="Premium lesson" body={`Module 0 and the first lesson of every module are free. This one, and every other lesson, case and quiz, unlocks with the Founding Member plan.`} signedIn={!!viewer} />
         ) : (
           <div className="mt-10 rounded-[12px] border border-rule bg-cream-raised p-6"><p className="text-ink-soft">This lesson is being written.</p></div>
         )}

@@ -22,7 +22,7 @@ export default async function LinksPage() {
     { href: '/practice/daily-challenge', icon: Flame, title: 'Today’s Bug Challenge', note: 'One question a day · keep your streak' },
     s.previewAllLessons
       ? { href: '/learn', icon: BookOpen, title: 'Start the lessons', note: `${loadModules().length} modules, every lesson open` }
-      : { href: '/learn', icon: BookOpen, title: 'Start the free lessons', note: `${s.freeLessonsPerModule} free in each of ${loadModules().length} modules` },
+      : { href: '/learn', icon: BookOpen, title: 'Start the free lessons', note: `Module 0 free, and the first lesson of each of ${loadModules().length} modules` },
     { href: '/pricing', icon: Sparkles, title: `${s.offer.name} offer`, note: `Everything for ₹${price.rupees} ${price.billing}` },
   ].filter((l) => s.showPricing || l.href !== '/pricing');
   return (

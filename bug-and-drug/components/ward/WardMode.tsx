@@ -5,6 +5,9 @@ import { useMemo, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { AlertTriangle, ArrowLeft, ExternalLink, Info, Search } from 'lucide-react';
 import type { AmrtgEntry, AmrtgOption, WardDrug } from '@/lib/amrtg';
+import { usePlan } from '@/lib/plan';
+import { FREE_WARD_SYNDROMES } from '@/lib/access';
+import { Paywall } from '../account/Paywall';
 
 const cx = (...c: (string | false | undefined | null)[]) => c.filter(Boolean).join(' ');
 const NOT_COVERED = 'Not covered in ICMR AMRTG 2025. Follow your hospital policy, local antibiogram and consultant.';
@@ -17,6 +20,7 @@ type Props = { entries: AmrtgEntry[]; drugs: Record<string, WardDrug>; checkedOn
 
 export function WardMode({ entries, drugs, checkedOn, finder }: Props) {
   const [q, setQ] = useState('');
+  const plan = usePlan();
   const [sel, setSel] = useState<string | null>(null);
   const [openCh, setOpenCh] = useState<number | null>(null);
   const [allergy, setAllergy] = useState(false);
@@ -103,6 +107,9 @@ export function WardMode({ entries, drugs, checkedOn, finder }: Props) {
           </button>
           <p className="label mt-2 !text-[0.75rem] text-muted">Chapter {head.chapter_no}. {head.chapter}</p>
           <h2 className="text-[1.75rem] leading-tight">{sel} {head.syndrome}</h2>
+          {!plan.pro && !FREE_WARD_SYNDROMES.includes(sel) ? (
+            plan.ready ? <Paywall title="ICMR recommendation" body="Three common syndromes are free in Ward mode (community-acquired pneumonia, pyelonephritis and cystitis). This one, and every other ICMR AMRTG 2025 syndrome, is part of the full plan." signedIn={plan.signedIn} next="/ward" /> : <div className="mt-6 h-40 animate-pulse rounded-[14px] bg-paper" />
+          ) : (<>
 
           <div className="mt-4 grid gap-3 rounded-[12px] border border-rule-strong bg-cream-raised p-4 sm:grid-cols-2">
             <fieldset>
@@ -127,6 +134,7 @@ export function WardMode({ entries, drugs, checkedOn, finder }: Props) {
           <ul className="mt-5 space-y-4">
             {rows.map((r) => <li key={r.id} id={r.id} className="scroll-mt-24"><RowCard r={r} drugs={drugs} allergy={allergy} renal={renal === true} /></li>)}
           </ul>
+          </>)}
         </div>
       )}
 

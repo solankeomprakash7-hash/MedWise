@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SaveButton, TrackVisit } from '@/components/ShelfBits';
+import { ProGate } from '@/components/ProGate';
+import { FREE_BEDSIDE } from '@/lib/access';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, ChevronDown, Flag } from 'lucide-react';
 import { AwareBadge } from '@/components/reference';
@@ -78,6 +80,7 @@ export default async function BedsidePage({ params }: Props) {
             <TrackVisit href={`/ward/drugs/${drug.id}`} name={drug.name} kind="card" />
           </header>
 
+          <ProGate free={FREE_BEDSIDE.includes(drug.id)} title="Bedside card" body={`Ten common drugs have free bedside cards (ceftriaxone, pip-taz, meropenem, vancomycin and more). The ${drug.name} card is part of the full plan.`}>
           <dl className="mt-4">
             {misses.length > 0 && (
               <Row label="Doesn't cover" tone="red">
@@ -122,6 +125,7 @@ export default async function BedsidePage({ params }: Props) {
             {usedFor.length > 0 && <Row label="Used for">{usedFor.join(' · ')}</Row>}
             </dl>
           </details>
+          </ProGate>
 
           <div className="mt-5 flex flex-wrap gap-2 border-t border-bench-rule pt-4">
             <Link href={`/reference/drugs/${drug.id}`} className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-marker px-4 font-semibold text-cream">Full drug page <ArrowRight className="size-4" aria-hidden /></Link>

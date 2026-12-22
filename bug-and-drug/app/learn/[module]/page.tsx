@@ -1,3 +1,4 @@
+import { FREE_MODULES } from '@/lib/access';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -26,7 +27,7 @@ export default async function ModulePage({ params }: Props) {
   const settings = loadSettings();
   const { freeLessonsPerModule } = settings;
   const viewer = await getViewer();
-  const canOpen = (i: number) => lessonOpen(i, settings, viewer);
+  const canOpen = (i: number) => lessonOpen(i, settings, viewer, m.id);
   const quizCounts = new Map(loadQuizzes().map((q) => [q.id, q.questions.length]));
   const firstOpen = m.lessons.find((l, i) => l.status === 'written' && canOpen(i));
 
@@ -74,7 +75,7 @@ export default async function ModulePage({ params }: Props) {
           <Ruler className="mt-4" />
           <ol className="mt-2">
             {m.lessons.map((l, i) => {
-              const free = isLessonFree(i, freeLessonsPerModule);
+              const free = isLessonFree(i, freeLessonsPerModule) || FREE_MODULES.includes(m.id);
               const open = canOpen(i) && l.status === 'written';
               const quizN = l.quiz ? quizCounts.get(l.quiz) : undefined;
               const body = (

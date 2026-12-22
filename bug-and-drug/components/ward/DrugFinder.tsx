@@ -2,7 +2,9 @@
 /* Ward mode: find a drug by generic name, short form or Indian brand, and open its bedside card. */
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { Pill, Search } from 'lucide-react';
+import { Lock, Pill, Search } from 'lucide-react';
+import { usePlan } from '@/lib/plan';
+import { FREE_BEDSIDE } from '@/lib/access';
 
 export type FinderDrug = { id: string; name: string; aka?: string; brands: string[]; cls: string };
 // Ward short forms, mapped to the drug id they mean.
@@ -15,6 +17,7 @@ const SHORT: Record<string, string> = {
 };
 
 export function DrugFinder({ drugs }: { drugs: FinderDrug[] }) {
+  const { pro } = usePlan();
   const [q, setQ] = useState('');
   const hits = useMemo(() => {
     const w = q.trim().toLowerCase();
@@ -46,7 +49,7 @@ export function DrugFinder({ drugs }: { drugs: FinderDrug[] }) {
               <li key={d.id}>
                 <Link href={`/ward/drugs/${d.id}`} className="flex min-h-12 items-center justify-between gap-3 bg-cream-raised px-4 py-2 hover:bg-paper">
                   <span><span className="font-semibold">{d.name}</span><span className="block text-[0.8125rem] text-muted">{d.cls}{d.brands.length > 0 && ` · ${d.brands.slice(0, 2).join(', ')}`}</span></span>
-                  <span aria-hidden className="text-marker">→</span>
+                  {!pro && !FREE_BEDSIDE.includes(d.id) ? <Lock className="size-4 shrink-0 text-gold-ink" aria-label="Full plan" /> : <span aria-hidden className="text-marker">→</span>}
                 </Link>
               </li>
             ))}

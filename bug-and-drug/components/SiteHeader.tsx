@@ -1,13 +1,13 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
 import { BookOpen, CircleHelp, Grid3x3, Home, Stethoscope, UserRound } from 'lucide-react';
 import PillNav, { type PillNavItem } from './reactbits/PillNav';
 import { InstallButton } from './help/InstallButton';
 import { SearchSheet } from './SearchSheet';
 import { cx } from './ui';
 import { withBase } from '@/lib/base';
+import { usePlan } from '@/lib/plan';
 
 /** The five places in the app, the same names and order on every screen. `also`: other paths that light the same tab. */
 export const NAV = [
@@ -65,8 +65,7 @@ const NAV_STYLE = {
 export function SiteHeader({ showPricing = false }: { showPricing?: boolean }) {
   const path = usePathname();
   // mw_si=1 is set by the server at sign-in, so the header knows without loading Firebase.
-  const [signedIn, setSignedIn] = useState(false);
-  useEffect(() => { setSignedIn(document.cookie.split('; ').includes('mw_si=1')); }, []);
+  const { signedIn, pro } = usePlan();
   const cta = showPricing ? { label: 'Get full access', short: 'Unlock', href: '/pricing' } : { label: 'Join the waitlist', short: 'Waitlist', href: '/waitlist' };
   const icon = (href: string) => cx('inline-flex size-11 items-center justify-center rounded-[8px] transition-colors hover:text-bench-ink', isActive(path, href) ? 'text-agar' : 'text-bench-muted');
   const tabs: PillNavItem[] = NAV.map((n) => ({ label: n.label, href: n.href }));
@@ -95,12 +94,16 @@ export function SiteHeader({ showPricing = false }: { showPricing?: boolean }) {
               Sign in
             </Link>
           )}
+          {pro ? (
+            <span className="ml-1 inline-flex min-h-10 items-center gap-1 rounded-full border border-agar/60 px-3 text-[0.8125rem] font-semibold text-agar" title="You have full access">✓ Full access</span>
+          ) : (
           <Link
-            href={cta.href}
-            className="ml-1 inline-flex min-h-10 items-center rounded-full bg-agar px-3 sm:ml-1.5 sm:px-4 text-[0.875rem] font-semibold text-ink shadow-[0_6px_18px_-8px_var(--color-agar)] transition-transform active:scale-[0.97]"
-          >
-            <span className="sm:hidden lg:max-xl:inline">{cta.short}</span><span className="hidden sm:inline lg:max-xl:hidden">{cta.label}</span>
-          </Link>
+              href={cta.href}
+              className="ml-1 inline-flex min-h-10 items-center rounded-full bg-agar px-3 sm:ml-1.5 sm:px-4 text-[0.875rem] font-semibold text-ink shadow-[0_6px_18px_-8px_var(--color-agar)] transition-transform active:scale-[0.97]"
+            >
+              <span className="sm:hidden lg:max-xl:inline">{cta.short}</span><span className="hidden sm:inline lg:max-xl:hidden">{cta.label}</span>
+            </Link>
+          )}
         </div>
       </div>
     </header>

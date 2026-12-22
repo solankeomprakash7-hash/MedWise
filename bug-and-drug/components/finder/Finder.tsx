@@ -2,14 +2,18 @@
 /* Search-first list: type a name, or pick a section and a chip, and every matching card opens below. */
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Search, X } from 'lucide-react';
+import { useQuota } from '@/lib/quota';
+import { FREE_SEARCHES_PER_DAY } from '@/lib/access';
+import { Paywall } from '../account/Paywall';
 
 export type FinderItem = { key: string; section: string; group: string; title: string; text: string };
 export type Section = { name: string; groups: string[] };
 
 const norm = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, ' ').trim();
 
-export function Finder<T extends FinderItem>({ items, sections, placeholder, render, examples = [], extra }: {
+export function Finder<T extends FinderItem>({ items, sections, placeholder, render, examples = [], extra, quota }: {
   items: T[]; sections: Section[]; placeholder: string; render: (item: T) => ReactNode; examples?: string[]; extra?: (section: string | null) => ReactNode;
+  /** Free daily searches for this finder (members unlimited). */ quota?: string;
 }) {
   const [q, setQ] = useState('');
   const [section, setSection] = useState<string | null>(sections.length === 1 ? sections[0].name : null);
@@ -26,6 +30,8 @@ export function Finder<T extends FinderItem>({ items, sections, placeholder, ren
     if (qq) setQ(qq);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  const searchKey = q.trim() || group ? `${norm(q)}|${group ?? ''}` : null;
+  const qa = useQuota(quota ?? 'none', quota ? searchKey : null);
   const chips = sections.find((x) => x.name === section)?.groups ?? [];
   const shown = useMemo(() => {
     const words = norm(q).split(' ').filter(Boolean);
@@ -84,6 +90,8 @@ export function Finder<T extends FinderItem>({ items, sections, placeholder, ren
         </>
       ) : (
         <>
+          {quota && !qa.pro && <p className="mt-3 text-[0.875rem] text-muted">{qa.left} of {FREE_SEARCHES_PER_DAY} free searches left today. Unlimited with the full plan.</p>}
+          {!qa.allowed ? <Paywall title="Free searches used for today" body={`You have used today's ${FREE_SEARCHES_PER_DAY} free searches. They come back tomorrow, or get unlimited searches with the full plan.`} signedIn={qa.signedIn} /> : <>
           <p className="label mt-4 !text-[0.75rem] text-muted" aria-live="polite">{shown.length} {shown.length === 1 ? 'result' : 'results'}</p>
           <ul className="mt-2 grid gap-3 md:grid-cols-2">
             {shown.slice(0, limit).map((it) => <li key={it.key}>{render(it)}</li>)}
@@ -94,6 +102,7 @@ export function Finder<T extends FinderItem>({ items, sections, placeholder, ren
             </button>
           )}
           {!shown.length && <p className="mt-2 rounded-[14px] border border-dashed border-rule-strong p-5 text-ink-soft">Nothing matches. Try a shorter word, or clear the search.</p>}
+          </>}
         </>
       )}
     </div>

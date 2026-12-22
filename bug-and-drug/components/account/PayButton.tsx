@@ -39,7 +39,7 @@ export function PayButton({ label, signedIn }: { label: string; signedIn: boolea
         handler: async (resp: Record<string, string>) => {
           setMsg('Confirming your payment…');
           const v = await fetch(withBase('/api/pay/verify'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(resp) });
-          if (v.ok) { router.push('/account?welcome=1'); router.refresh(); }
+          if (v.ok) { window.dispatchEvent(new Event('bd:plan')); router.push('/account?welcome=1'); router.refresh(); }
           else setMsg('Payment received; unlocking can take a minute. Refresh this page shortly, or write to us if it does not unlock.');
         },
         modal: { ondismiss: () => setBusy(false) },

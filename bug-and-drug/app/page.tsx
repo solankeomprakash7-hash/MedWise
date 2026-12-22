@@ -3,6 +3,7 @@ import { BookOpen, Check, Grid3x3, Minus, Stethoscope } from 'lucide-react';
 import { AgarPlate, type PlateData } from '@/components/plate/AgarPlate';
 import { ButtonLink, Container } from '@/components/ui';
 import { IndiaMarquee } from '@/components/landing/Marquee';
+import { Checklist } from '@/components/landing/Checklist';
 import { Gradient } from '@/components/Gradient';
 import { HeroTitle } from '@/components/HeroTitle';
 import { HeroField } from '@/components/landing/HeroFx';
@@ -28,6 +29,17 @@ const PLATE_DISCS: [string, string, string][] = [
   ['ampicillin', 'AMP', 'Ampicillin'], ['amoxicillin-clavulanate', 'AMC', 'Amox-clav'], ['ceftriaxone', 'CRO', 'Ceftriaxone'], ['piperacillin-tazobactam', 'TZP', 'Pip-taz'],
   ['meropenem', 'MEM', 'Meropenem'], ['amikacin', 'AK', 'Amikacin'], ['ciprofloxacin', 'CIP', 'Ciprofloxacin'], ['nitrofurantoin', 'NIT', 'Nitrofurantoin'],
   ['vancomycin', 'VA', 'Vancomycin'], ['linezolid', 'LZD', 'Linezolid'], ['doxycycline', 'DO', 'Doxycycline'], ['colistin', 'CL', 'Colistin'],
+];
+
+const CHECKLIST = [
+  { q: 'Is it really an infection?', line: 'Fever, a raised count and a positive culture are not a diagnosis on their own.' },
+  { q: 'Where is it?', line: 'The site decides the likely bugs, the drug that reaches them and the duration.' },
+  { q: 'Which bugs are likely?', line: 'Name them before you name a drug.' },
+  { q: 'How sick is the patient?', line: 'Sepsis and shock change how broad you start and how fast.' },
+  { q: 'What does local resistance say?', line: 'Your ward’s antibiogram, ESBL and carbapenemase rates, and this patient’s past cultures.' },
+  { q: 'Which is the narrowest drug that works?', line: 'Access before Watch, Watch before Reserve.' },
+  { q: 'What dose, by which route?', line: 'Loading doses, kidney function and whether the gut works.' },
+  { q: 'When will you review and stop?', line: 'Write the 48–72 hour review and the stop date on day one.' },
 ];
 
 const INDIA = [
@@ -64,7 +76,10 @@ export default function Landing() {
 
   const plans: { feature: string; free: string | boolean; paid: string | boolean }[] = [
     { feature: 'Spectrum Matrix', free: 'Pick a bug, and a 10 × 8 grid preview', paid: 'Full grid, with compare mode' },
-    { feature: 'Lessons', free: `${settings.freeLessonsPerModule} in every module`, paid: 'All' },
+    { feature: 'Drug and bug pages', free: 'Summary and drugs of choice', paid: 'The full page' },
+    { feature: 'Ward bedside cards', free: '10 common drugs', paid: 'Every drug' },
+    { feature: "Children's doses and interactions", free: '3 searches a day', paid: 'Unlimited' },
+    { feature: 'Lessons', free: 'Module 0 + 1 per module', paid: 'All' },
     { feature: 'Case Simulator', free: '1 case', paid: 'All cases' },
     { feature: 'Daily Bug Challenge and share cards', free: true, paid: true },
     { feature: 'Quiz Bank and flashcards', free: 'Free-lesson questions, Spectrum deck', paid: 'Everything' },
@@ -82,8 +97,8 @@ export default function Landing() {
       <section className="relative overflow-hidden bg-bench text-bench-ink">
         <div aria-hidden className="pointer-events-none absolute inset-0" style={{ backgroundImage: 'radial-gradient(circle at 76% 34%, rgb(167 150 255 / 0.08), transparent 42%)' }} />
         <HeroField />
-        <Container className="relative grid items-start gap-6 pb-14 pt-6 sm:pt-12 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-12 lg:pb-24 lg:pt-20">
-          <div className="lg:sticky lg:top-28">
+        <Container className="relative grid grid-cols-[minmax(0,1fr)] items-start gap-6 pb-14 pt-6 sm:pt-12 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-12 lg:pb-24 lg:pt-20">
+          <div className="min-w-0 lg:sticky lg:top-28">
             <AudienceToggle />
             {AUD.map((a) => (
               <Aud key={a} v={a}>
@@ -103,6 +118,10 @@ export default function Landing() {
                 </div>
               </Aud>
             ))}
+            <Link href="/about" className="group mt-5 flex max-w-md items-center gap-3 rounded-full border border-bench-rule bg-bench-raised/70 py-1.5 pl-1.5 pr-4 hover:border-agar">
+              <img src={withBase('/brand/founder.webp')} alt="" width={44} height={44} className="size-11 rounded-full object-cover ring-2 ring-agar/60" />
+              <span className="min-w-0 text-[0.9375rem] leading-snug text-bench-muted">Built by <span className="font-semibold text-bench-ink group-hover:text-agar">Dr Omprakash Solanke</span><span className="block truncate">MBBS, DNB Medicine resident · About me →</span></span>
+            </Link>
             <HomeShelf titles={Object.fromEntries(modules.map((m) => [m.id, m.title]))} />
             <p className="mt-4 hidden text-[0.9375rem] text-bench-muted sm:block">No sign-in needed.</p>
             <a href="#inside" className="mt-4 inline-flex min-h-11 items-center gap-1 font-semibold text-agar underline underline-offset-4 lg:hidden">New here? See the three ways in ↓</a>
@@ -134,13 +153,32 @@ export default function Landing() {
               </li>
             ))}
           </ul>
-          <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <Link href="/about" className="flex min-h-11 items-center gap-3 text-ink-soft hover:text-ink">
-              <img src={withBase('/brand/founder.webp')} alt="" width={44} height={44} className="size-11 rounded-full object-cover ring-2 ring-agar/60" />
-              <span>Written by <span className="font-semibold text-ink underline underline-offset-4">Dr Omprakash Solanke</span>, an MBBS, DNB Medicine resident</span>
-            </Link>
+          <div className="mt-6 flex">
             <InstallButton variant="block" className="max-sm:w-full" />
           </div>
+        </Container>
+      </section>
+
+      {/* The routine: eight questions before every prescription */}
+      <section className="border-y border-rule bg-paper/60 py-16 sm:py-24">
+        <Container>
+          <Checklist steps={CHECKLIST} />
+        </Container>
+      </section>
+
+      {/* The author */}
+      <section aria-labelledby="author-h" className="py-12 sm:py-16">
+        <Container narrow>
+          <Link href="/about" className="lift group flex flex-col items-center gap-5 rounded-[18px] border border-rule-strong bg-cream-raised p-6 text-center sm:flex-row sm:p-8 sm:text-left">
+            <img src={withBase('/brand/founder.webp')} alt="Dr Omprakash Solanke" width={112} height={112} className="size-28 shrink-0 rounded-full object-cover ring-4 ring-agar/50" />
+            <span>
+              <span className="label block !text-[0.75rem] text-agar-deep">Who built this</span>
+              <span id="author-h" className="mt-1 block font-display text-[1.75rem] leading-tight">Dr Omprakash Solanke</span>
+              <span className="block text-ink-soft">MBBS, DNB Medicine resident · Founder of MedWise</span>
+              <span className="mt-3 block text-[1.0625rem] leading-snug"><strong>Stethoscope in one hand, AI in the other.</strong> I believe doctors using AI will bring the next revolutionary change in healthcare and patient outcomes.</span>
+              <span className="mt-3 inline-block font-semibold text-marker">About me <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">→</span></span>
+            </span>
+          </Link>
         </Container>
       </section>
 
