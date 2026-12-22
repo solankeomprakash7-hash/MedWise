@@ -11,6 +11,7 @@ import { RATING_META } from '@/lib/ratings';
 import { getDrugPage } from '@/lib/reference';
 import { DoseText, DrugMotion } from '@/components/DrugMotion';
 import { DrugSectionNav } from '@/components/DrugSectionNav';
+import { SectionRail } from '@/components/SectionRail';
 import { DrugAnimatedList } from '@/components/DrugAnimatedList';
 import { BentoGrid, DSec, GlanceRow, Glow, Lines, tileSpans } from '@/components/drugPage';
 import { Gradient } from '@/components/Gradient';
@@ -161,7 +162,10 @@ export default async function DrugPage({ params }: Props) {
 
       <DrugSectionNav name={drug.name} items={navItems} />
 
-      <Container className="pb-16 pt-6">
+      <Container className="pb-16 pt-6 lg:max-w-7xl">
+        <div className="lg:grid lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-8">
+        <aside className="hidden lg:block"><div className="sticky top-[calc(var(--header-h)+1.5rem)]"><SectionRail items={navItems} /></div></aside>
+        <div>
         <BentoGrid>
           <DSec n={num('dose')} title="Adult dose" sub="By condition, Indian national guideline first." id="dose" dark span={sp['dose']}>
             {p.india.length > 0 && (
@@ -379,6 +383,8 @@ export default async function DrugPage({ params }: Props) {
 
           <DSec n={num('sources')} title="Sources" id="sources" span={sp['sources']}><SourceList sources={p.sources} /></DSec>
         </BentoGrid>
+        </div>
+        </div>
         {LESSON[drug.class] && (
           <Link href={`/learn/drug-class-deep-dives/${LESSON[drug.class][0]}`} className="lift group mt-6 flex items-center justify-between gap-4 rounded-[12px] border border-rule-strong bg-cream-raised p-5 hover:border-ink">
             <span><span className="label !text-[0.75rem] text-muted">Learn this drug properly</span><span className="mt-1 block text-[1.125rem] font-semibold">Lesson: {LESSON[drug.class][1]}</span></span>

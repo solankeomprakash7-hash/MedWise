@@ -11,6 +11,7 @@ import { StarButton } from '@/components/StarButton';
 import { TbFormula } from '@/components/TbFormula';
 import { DoseText, DrugMotion } from '@/components/DrugMotion';
 import { DrugSectionNav } from '@/components/DrugSectionNav';
+import { SectionRail } from '@/components/SectionRail';
 
 type Props = { params: Promise<{ entry: string }> };
 
@@ -90,7 +91,10 @@ export default async function TbEntryPage({ params }: Props) {
 
       <DrugSectionNav name={e.abbr} items={navItems} />
 
-      <Container className="pb-16 pt-6">
+      <Container className="pb-16 pt-6 lg:max-w-7xl">
+        <div className="lg:grid lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-8">
+        <aside className="hidden lg:block"><div className="sticky top-[calc(var(--header-h)+1.5rem)]"><SectionRail items={navItems} /></div></aside>
+        <div>
         <BentoGrid>
           <DSec n={num('dose')} title="Dose" sub="Usual adult dose under NTEP, for learning." id="dose" dark span={sp['dose']}>
             <ul data-gs="doses" className="divide-y divide-bench-rule">
@@ -155,6 +159,8 @@ export default async function TbEntryPage({ params }: Props) {
             </DSec>
           )}
         </BentoGrid>
+        </div>
+        </div>
       </Container>
     </DrugMotion>
   );

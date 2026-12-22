@@ -87,7 +87,7 @@ export function DrugSectionNav({ name, items }: { name: string; items: Item[] })
         <div className="flex items-center">
           {/* Larger screens: the name sits at the start of the bar */}
           {nameLink(`hidden shrink-0 text-[1.0625rem] sm:block ${showName ? 'mr-4 max-w-[22rem] opacity-100' : 'mr-0 max-w-0 opacity-0'}`)}
-          <div ref={bar} className="no-scrollbar flex min-w-0 flex-1 gap-1.5 overflow-x-auto py-2.5 [mask-image:linear-gradient(to_right,transparent,#000_12px,#000_calc(100%-24px),transparent)]">
+          <div ref={bar} className="no-scrollbar flex min-w-0 flex-1 lg:hidden gap-1.5 overflow-x-auto py-2.5 [mask-image:linear-gradient(to_right,transparent,#000_12px,#000_calc(100%-24px),transparent)]">
             {items.map((i) => {
               const on = i.id === active;
               return (
