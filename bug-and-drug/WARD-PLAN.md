@@ -1,279 +1,183 @@
-# Ward mode: the full plan
+# Ward mode: the bedside reference plan
 
-Ward mode is the main reason to pay for Bug & Drug. Today it answers one question: *what does the guideline say for this condition?*
-The goal is for it to follow the patient from the first dose to the stop date, for every condition a ward sees, with no gaps where a doctor is left without an answer.
+**What Ward mode is (owner, 22 Dec 2026):** an educational reference a doctor opens at the bedside when they have a doubt about an antibiotic. It is **not** a prescribing tool. It does not ask about the patient and does not decide for them. Patient-specific tools (dose calculators for a patient, culture-based de-escalation, plan cards) are for **Clinician Pro, later** (section 9).
 
-Agreed by the owner (22 Dec 2026): more sources with India first (section 2), built for real wards (section 9), trust and safety (sections 10 to 12). Sections 3 to 8 are proposals for the owner to confirm.
-
----
-
-## 1. Rules that never change
-
-1. **Ward mode never invents a regimen.** Every drug, dose and duration shown comes from a named guideline, with a link and the date it was checked. The app may sort, filter, flag and calculate doses, but it never writes treatment advice of its own.
-2. **India first.** Indian national guidelines come first; international ones are shown alongside, labelled, never hidden.
-3. **Never a blank screen.** If nothing matches, say so plainly: "Not covered. Follow your hospital policy, local antibiogram and consultant."
-4. **The consultant decides.** Every screen keeps the line: "For education only. Follow your local antibiogram, hospital policy and treating consultant."
-5. **No patient identifiers.** No names, numbers, dates of birth or photos are ever entered, stored or sent. Everything typed stays on the phone.
-6. **Works offline**, and always shows which data version the phone holds.
+The doubts it must answer in seconds:
+1. Does this drug cover this organism?
+2. What's the dose?
+3. Does it reach the site of infection?
+4. Kidney or liver adjustment?
+5. How do I give it?
+6. Common side effects?
+7. What is it used for (indications)?
+8. Interactions?
+9. What do the guidelines recommend for this condition?
 
 ---
 
-## 2. Sources (agreed)
+## 1. Rules
 
-Each card carries a badge: **India guideline**, **India specialty society** or **International**. Where India and international advice differ, a "Guidelines differ" box shows both, side by side (owner chose this: show both).
+- Every fact cites its source, with a link and a "checked on" date. Nothing is invented.
+- India first (ICMR, NCDC, national programmes, Indian societies), international shown alongside with a badge; where they differ, a "Guidelines differ" box shows both (agreed).
+- Never a blank screen: if something isn't covered, say so and point to hospital policy.
+- Footer on every screen: "For education only. Follow your local antibiogram, hospital policy and treating consultant."
+- No patient details anywhere.
+- Works offline.
 
-| Order | Source | Covers |
+---
+
+## 2. What we already have, and what's missing
+
+Each of the 96 drug pages already has coverage (via the Spectrum Matrix), doses, kidney and liver adjustments, pregnancy, administration, side effects, monitoring, interactions, Indian notes and brands. The 71 organism pages have the drugs of choice. Ward mode has the ICMR AMRTG 2025 regimens.
+
+| Bedside doubt | Have it? | Gap |
 |---|---|---|
-| 1 | ICMR Antimicrobial Treatment Guidelines (AMRTG) 2025 | Main source, already in (179 regimens, 19 chapters) |
-| 1 | NCDC National Treatment Guidelines for Antimicrobial Use; NCDC AMSP documents | Gaps in ICMR, stewardship rules |
-| 1 | National programmes: NACO (STI/RTI, HIV, post-exposure prophylaxis), NCVBDC (malaria, kala-azar, filariasis), NTEP (TB), National Rabies Control Programme, Leprosy programme | Conditions run by programmes. Ward mode points to the programme guideline; TB and HIV regimens stay a pointer, not a full module |
-| 2 | Indian societies: IAP (children, already in for paediatrics), NNF (newborns), FOGSI (obs and gynae), ISCCM (ICU sepsis), INASL (liver: SBP, cirrhosis), ISN (kidney, dialysis infections), API | Specialty detail |
-| 3 | International: WHO AWaRe Antibiotic Book, Surviving Sepsis Campaign 2021, IDSA guidelines (many), ATS/IDSA CAP, ESC/AHA endocarditis, ASCO/IDSA febrile neutropenia, Tokyo Guidelines (cholangitis), AASLD (SBP), CDC STI 2021, NICE, ESCMID, ASHP (surgical prophylaxis, already in) | Where India is silent or older |
-
-**Licence check before use.** Sanford and UpToDate are licensed: never copy them. WHO material is often "non-commercial", and the app is paid, so each source's licence is checked and recorded in `data/sources.json` before its content is used. Where a licence blocks copying, the card summarises in our own words and links out.
-
----
-
-## 3. Every condition, nothing left out
-
-A full catalogue, by body system. **ICMR** = already in Ward mode. **Gap** = to be added from the next source in section 2. **No-antibiotic card** = the right answer is usually *no antibiotic*, and the card says why (this is stewardship and a selling point).
-
-### Fever and sepsis
-- ICMR: sepsis (community and hospital), acute undifferentiated fever, enteric fever, PUO, fever in ICU.
-- Gap: **sepsis with unknown source** as its own one-tap entry; **scrub typhus and other rickettsial fevers**; **leptospirosis**; **malaria** (NCVBDC: falciparum, vivax, severe); **melioidosis**; **brucellosis**; **dengue and chikungunya** (no-antibiotic card, with warning signs); **typhus vs typhoid vs malaria vs dengue "tropical fever" picker**; kala-azar (pointer); amoebic liver abscess.
-
-### Brain and nerves
-- ICMR: meningitis, encephalitis, brain abscess, CSF shunt infection, ventriculitis.
-- Gap: **cryptococcal meningitis**; **TB meningitis** (pointer to NTEP); **neurocysticercosis**; **cerebral toxoplasmosis**; **neurosyphilis**; **HSV encephalitis dose detail**; spinal epidural abscess; **meningococcal contact prophylaxis**.
-
-### Eye
-- ICMR: conjunctivitis and keratitis, endophthalmitis, eyelid and orbital cellulitis, retinitis.
-- Gap: **fungal keratitis** (common in Indian farmers); trachoma; dacryocystitis; post-operative endophthalmitis prophylaxis.
-
-### Ear, nose, throat, mouth
-- ICMR: common cold, URTI, sinusitis, otitis media, otitis externa, deep neck abscess, oral thrush, dental infection.
-- Gap: **streptococcal pharyngitis** (adult card); **acute epiglottitis**; **mastoiditis**; **malignant otitis externa**; **Ludwig's angina**; **acute parotitis**; **mucormycosis (rhino-orbital-cerebral)**, an India priority; diphtheria contacts.
-
-### Lungs
-- ICMR: bronchitis, bronchiolitis, asthma/COPD exacerbation, bronchiectasis exacerbation, CAP, lung abscess, empyema, HAP/VAP.
-- Gap: **CAP by severity** (CURB-65 / ICU), **aspiration pneumonia vs aspiration pneumonitis** (often no antibiotic), **influenza** (oseltamivir, who needs it), **COVID-19** (pointer), **PJP**, **invasive aspergillosis**, **TB** (pointer to NTEP), **pertussis** (adult), ventilator-associated tracheobronchitis, **nocardia**.
-
-### Heart and blood vessels
-- ICMR: endocarditis (empiric), myocarditis, pericarditis, rheumatic fever.
-- Gap: **endocarditis by organism and valve** (native vs prosthetic, from ESC/AHA); **pacemaker/ICD infection**; **vascular graft infection**; septic thrombophlebitis; **infected IV cannula / phlebitis**; **rheumatic fever secondary prophylaxis schedule**; **endocarditis prophylaxis before dental work**.
-
-### Gut, liver, gall bladder
-- ICMR: oesophagitis, gastroenteritis, hepatitis, liver/gall bladder/biliary infection, appendicitis, diverticulitis, peritonitis, splenic abscess, pancreatitis, antibiotic-associated diarrhoea, intra-abdominal infection.
-- Gap: **cholangitis graded by Tokyo severity**; **SBP treatment and SBP prophylaxis** (with INASL); **variceal bleed antibiotic prophylaxis**; **C. difficile** first episode, severe, recurrent; **H. pylori** (India resistance pattern); **cholera**; **dysentery (shigella)**; **amoebiasis and giardiasis**; **liver abscess (pyogenic vs amoebic)**; **acute pancreatitis: when NOT to give antibiotics** (no-antibiotic card); **infected necrosis**; peritoneal dialysis peritonitis.
-
-### Kidney and urine
-- ICMR: cystitis, pyelonephritis, CAUTI.
-- Gap: **asymptomatic bacteriuria** (no-antibiotic card, except pregnancy and before urological surgery); **urine candida** (usually no treatment); **emphysematous pyelonephritis**; **renal / perinephric abscess**; **UTI in men**; **recurrent UTI prophylaxis**; **UTI in pregnancy** (link to Obs).
-
-### Genital and sexually transmitted
-- ICMR: genital ulcer, warts, vaginal discharge, urethral discharge, PID, epididymo-orchitis, prostatitis, septic abortion, puerperal sepsis, chorioamnionitis.
-- Gap: **syphilis by stage**, **partner treatment** (NACO), **Fournier's gangrene**, **mastitis and breast abscess**, **post-caesarean wound infection**, **HIV post-exposure prophylaxis after needlestick** (NACO pointer), **sexual assault prophylaxis** (pointer).
-
-### Skin and soft tissue
-- ICMR: paronychia, impetigo, cellulitis, necrotising fasciitis, pyomyositis, folliculitis, diabetic foot.
-- Gap: **abscess: drain first, antibiotic only if...** (no-antibiotic card for small drained abscess); **MRSA skin infection**; **infected pressure sore**; **surgical site infection treatment**; **erysipelas**; **infected eczema**; **leprosy reactions** (pointer); **scabies with secondary infection**; **cutaneous fungal infections** (tinea, a big Indian problem with steroid misuse; pointer).
-
-### Bones and joints
-- ICMR: acute and chronic osteomyelitis, gas gangrene, septic arthritis, soft tissue injuries, implant infection, surgical prophylaxis.
-- Gap: **open fractures by Gustilo grade**; **vertebral osteomyelitis / spondylodiscitis**; **TB spine** (pointer); **diabetic foot osteomyelitis**; **prosthetic joint infection** (with ortho).
-
-### Bites, burns, toxins
-- ICMR: animal and human bites, insect bites, minor and major burns, botulism, diphtheria, tetanus, toxic shock.
-- Gap: **rabies post-exposure: wound category and vaccine schedule** (National Rabies Programme); **snake bite** (no routine antibiotic card); **tetanus-prone wound: vaccine and immunoglobulin table**.
-
-### Weak immunity
-- ICMR: febrile neutropenia, solid organ transplant, asplenia, invasive fungal infection, invasive candidiasis.
-- Gap: **febrile neutropenia risk score (MASCC) and outpatient option**; **HIV opportunistic infections** (PJP, toxo, crypto, CMV) and **OI prophylaxis by CD4**; **patients on steroids or biologics**; **post-splenectomy vaccines and standby antibiotics**; **mucormycosis** (see ENT).
-
-### Hospital and device infections
-- ICMR: fever in ICU, HAP/VAP, CLABSI, CAUTI, AAD, intra-abdominal.
-- Gap: **dialysis catheter infection**; **peritoneal dialysis peritonitis** (ISN); **ventriculostomy (EVD) infection**; **MDR organism playbook** (see section 6).
-
-### Medical prophylaxis (not surgery)
-- Gap: rheumatic fever secondary prophylaxis, SBP prophylaxis, variceal bleed, PJP prophylaxis, meningococcal contacts, splenectomy, endocarditis (dental), HIV and hepatitis B post-exposure (pointers), malaria chemoprophylaxis for travel (pointer), recurrent cellulitis, recurrent UTI.
-
-### Already elsewhere in the app (link, don't copy)
-Surgical prophylaxis, Obs & Gynae, Paediatrics (IAP, WHO, Nelson's), neonatal infections (ICMR 19.1), TB page.
-
-**How we make sure nothing is missed:** the catalogue above becomes `data/ward-catalogue.json`, one row per condition with its status (ICMR / gap / pointer / no-antibiotic). A test fails if any row has no card and no "not covered" text, so a condition can never silently disappear. Searches that find nothing are counted (anonymously) and reviewed monthly to add new rows.
+| Covers this organism? | Yes (matrix, drug and organism pages) | Not on one screen with the rest; "does NOT cover" list is not always prominent |
+| Dose | Yes | Several doses come from Sanford, which is licensed: re-source from Indian guidelines, product labels and WHO; show the source on each dose line |
+| Reaches the site? | **No** | New: tissue penetration for every drug (section 4) |
+| Kidney / liver | Yes | Add dialysis (HD, PD, CRRT) lines where the label or guideline gives them |
+| How to give | Partly | Make complete: reconstitution, dilution, infusion time, IV push allowed or not, IM, oral with or without food, stability once made up |
+| Side effects | Yes | Split into "common" and "serious, stop the drug" |
+| Indications | Partly (dose settings) | New: a clear indications list, each with its source |
+| Interactions | Yes | Show the 3 most important on the card, full list behind a tap |
+| Guideline regimens | Yes (ICMR) | Add the missing conditions (section 6) |
 
 ---
 
-## 4. The patient (proposal)
+## 3. The bedside card (the core feature)
 
-Questions appear one at a time, and only when they change the answer for the chosen condition. Skipped questions are shown as "not checked" on the result, never assumed normal.
+One screen per drug, readable in 10 seconds on a phone, with nothing to scroll for the essentials (layout example; real cards take every line from the cited data):
 
-**Who**
-- Age band: newborn, child (hands over to Paediatrics), adult, over 65. An age gate stops a child being dosed on the adult screen.
-- Weight, height: actual, ideal and adjusted body weight worked out for obesity; kg only (no pounds) with a sanity range.
-- Pregnancy (trimester) and breastfeeding.
+```
+MEROPENEM · Carbapenem · WHO Watch                  IV only
+Covers      ESBL Enterobacterales, Pseudomonas, anaerobes, most Gram-positives
+Doesn't     MRSA · E. faecium · atypicals · Stenotrophomonas · CRE (NDM)
+Dose        1 g IV 8-hourly · 2 g 8-hourly for meningitis
+Reaches     CSF ✓ (with inflamed meninges) · lung ✓ · urine ✓ · bone ~ · abscess ~
+Kidney      CrCl 26–50: 12-hourly · 10–25: half dose 12-hourly · <10: half dose daily
+Liver       No change
+Give        Bolus 5 min, or 30 min, or 3-hour extended infusion
+Watch for   C. difficile · seizures (rare) · drops valproate levels
+Used for    Serious ESBL infection · HAP/VAP · febrile neutropenia · meningitis
+[ Full page ]  [ Interactions ]  [ Sources ]
+```
 
-**Organs**
-- Kidneys: creatinine in mg/dL or µmol/L (unit chosen, never guessed), Cockcroft-Gault clearance; **warning when creatinine is rising (AKI): the number is not reliable**; options for haemodialysis, peritoneal dialysis and CRRT.
-- Liver: Child-Pugh class.
-
-**Safety flags**
-- Allergy: none, unknown, mild rash, hives, anaphylaxis, severe skin reaction (SJS/TEN/DRESS). Severe skin reactions block the whole drug class. Cross-reactivity follows the source the owner chooses (decision 2, section 14).
-- QT prolongation risk, G6PD deficiency, myasthenia gravis, seizures or epilepsy, pregnancy.
-- Current medicines: run through the interaction checker automatically (for example warfarin, valproate with carbapenems, linezolid with SSRIs, rifampicin, statins with macrolides, QT stacking).
-
-**Infection setting**
-- Where: outpatient, ward, ICU.
-- How sick: qSOFA / NEWS2, septic shock yes or no, CURB-65 for pneumonia, MASCC for neutropenia.
-- Community vs hospital-acquired (48 hours after admission), nursing home.
-- MDR risk: hospital stay or antibiotics in the last 90 days, known ESBL / MRSA / CRE / CRAB carriage, dialysis, recent ICU, travel.
-- Source control: abscess drained? Line removed? Shown as a reminder, because antibiotics fail without it.
-- Can take tablets? Vomiting, nil by mouth, poor absorption.
-- Devices and implants: prosthetic valve, joint, shunt, central line, catheter.
-- Immune status: neutropenia, transplant, HIV (CD4), steroids, biologics, chemotherapy.
-
-**Result:** the same cited regimens, labelled "fits", "needs dose change", "caution" or "avoid", each with the reason. Doses worked out for kidney function and weight, with maximum-dose caps and rounding to real vial and tablet sizes.
+- Top of every card: what it **doesn't** cover, in red, because that is where mistakes happen.
+- Each line links to its source.
+- Swipe between drugs of the same class; "compare two drugs" shows two cards side by side (paid, as the matrix compare is today).
+- The full drug page stays for learning; the bedside card is the quick look.
 
 ---
 
-## 5. The admission timeline (proposal)
+## 4. Does it reach the site? (new)
 
-| Stage | What Ward mode shows |
-|---|---|
-| **Does this patient need an antibiotic?** | No-antibiotic cards (viral URTI, asymptomatic bacteriuria, colonised catheter tip, candida in sputum, mild pancreatitis, dengue). Stewardship starts here. |
-| **Before the first dose** | Cultures checklist: blood cultures (2 sets, before antibiotics if it doesn't delay), urine, sputum, pus; don't culture catheter tips routinely. |
-| **First dose** | Timing (within 1 hour in septic shock), **loading doses** (vancomycin, colistin, amikacin, teicoplanin), extended or continuous infusion (meropenem, piperacillin-tazobactam), dilution, infusion time, compatibility. |
-| **Monitoring** | Vancomycin and aminoglycoside levels (when, what to do), creatinine, LFT, QT, CBC for linezolid, drug fever. |
-| **48–72 hour review** | Checklist: better or worse? Culture back? Source controlled? Can we narrow, switch to tablets, or stop? |
-| **Culture report** | Section 6. |
-| **Switch to tablets** | Criteria (afebrile 24–48 h, eating, stable, gut working) and the oral equivalent with bioavailability. |
-| **Duration and stop date** | Duration by condition from the source, set on day 1; short-course evidence where the source gives it. |
-| **Not improving at 72 hours** | Checklist: wrong bug, resistant bug, undrained collection, line infection, wrong dose, drug fever, C. difficile, not an infection (DVT, drug reaction, malignancy, vasculitis). |
-| **Discharge** | Oral step-down, outpatient IV (OPAT) notes, follow-up cultures where needed (S. aureus bacteraemia). |
-| **Plan card** | A summary with no identifiers, to share with the consultant. |
+A penetration table for every drug, by site: **CSF / brain, eye, lung (epithelial lining fluid), pleura, heart valve (endocarditis), bile, urine (bladder), kidney tissue, prostate, bone, joint, abscess, skin and soft tissue, intracellular (atypicals), placenta, breast milk.**
 
----
-
-## 6. The culture report helper (proposal)
-
-- Enter the organism and the sensitivity report (S / I / R per drug), or pick from a list.
-- **Is it real?** Contaminant help: coagulase-negative staph in one of two bottles, candida in urine or sputum, Acinetobacter in sputum without pneumonia, enterococcus in a mixed urine.
-- **Intrinsic resistance warnings** (from the matrix): e.g. cephalosporins never cover enterococcus; Klebsiella is resistant to ampicillin; Pseudomonas is not covered by ceftriaxone.
-- **Hidden-resistance warnings**: AmpC organisms (Enterobacter, Citrobacter, Serratia) and ceftriaxone; ESBL and piperacillin-tazobactam for serious infection; "I" (intermediate) results; don't trust colistin disc testing.
-- **MDR playbook** for India's common problems: MRSA, ESBL, CRE (NDM vs OXA-48 if the lab reports it), CRAB, carbapenem-resistant Pseudomonas, VRE, Candida auris. From ICMR and IDSA AMR guidance, cited.
-- **Narrowest working drug**: sorted by WHO AWaRe (Access before Watch before Reserve), then by the source's preference.
-- **Stop double cover**: flags two anti-anaerobic drugs (piperacillin-tazobactam with metronidazole), two beta-lactams, vancomycin with piperacillin-tazobactam (kidney injury risk).
+- Each cell: ✓ good, ~ partial or only at high dose / inflamed tissue, ✗ poor, ? no data.
+- Classic teaching points called out on the card, for example:
+  - Daptomycin is inactivated in the lung: not for pneumonia.
+  - Nitrofurantoin and fosfomycin reach the bladder only: not for pyelonephritis or bacteraemia.
+  - Tigecycline gives low blood and urine levels.
+  - Moxifloxacin gives low urine levels.
+  - First-generation cephalosporins don't reach the CSF.
+  - Aminoglycosides work poorly in abscesses and acidic pus.
+- Two ways in:
+  - On each drug's bedside card ("Reaches").
+  - **Site first:** "Which drugs reach the CSF?" or "…the prostate?" lists them, sorted by how well they reach it.
+- Sources: product labels (FDA and Indian, which describe distribution), the WHO AWaRe book, ICMR and IDSA guideline text, and open-access review articles, cited per cell. The licensed Sanford penetration tables are not copied.
 
 ---
 
-## 7. Ways in (proposal)
+## 5. Ways in (all educational, no patient questions)
 
-Not everyone starts from a diagnosis:
-1. **Condition first**: search with ward language and short forms ("urosepsis", "fever with low platelets", "DFU with smell", "LRTI", "AGE").
-2. **Sepsis, source unknown**: one tap from the Ward home.
-3. **Culture first**: "I have a report" opens section 6.
-4. **Drug first**: "My patient is already on meropenem: is that right?" Shows what the drug covers, the dose for this kidney, and the narrower options.
-5. **Department picks**: Medicine, ICU, Surgery, Obs & Gynae, Paediatrics, Ortho, ENT, Eye, Dental.
+1. **Drug first:** type a generic or Indian brand name (Monocef, Meronem) and get the bedside card.
+2. **Bug first:** "What covers Klebsiella?" lists drugs from the matrix, with the Indian resistance note.
+3. **Site first:** "What reaches the CSF?" (section 4).
+4. **Condition first:** what the guidelines recommend (ICMR first, then others), with links to each drug's bedside card.
+5. **Doubt shortcuts** on the Ward home: "Does it cover…?", "Kidney dose", "How to give", "Reaches the site?", "Interactions".
 
----
-
-## 8. Hospital edition (proposal)
-
-- A hospital uploads its own antibiogram (percent susceptible per organism and drug, per year). Ward mode then marks options that local resistance makes unreliable (for example "Local E. coli: 40% susceptible").
-- The hospital's formulary: drugs not stocked are greyed out.
-- The hospital's own policy can be loaded as a top-priority source, labelled "Your hospital".
-- AMS committee view: anonymous usage counts (most-searched conditions, how often de-escalation is used), no patient data.
+Search understands ward language and short forms (urosepsis, DFU, LRTI, AGE, pip-taz, mero, vanco).
 
 ---
 
-## 9. Built for real wards (agreed)
+## 6. Conditions: what the guidelines recommend
 
-- Works offline; shows the data version and the date last updated.
-- One-hand use, large tap targets, night (dark) theme.
-- Favourites and recent searches; two taps from opening to a dose.
-- Practical drug details on every card: Indian brands, a rough cost level, how to make up and give the injection, infusion time.
-- Share or print the plan card; QR posters for wards and duty rooms.
-- Hindi and other languages later, starting with the search words.
+This part stays a reference: the regimen as the guideline writes it, linked to bedside cards. No patient builder.
 
----
+**Already in (ICMR AMRTG 2025, 19 chapters):** fever and sepsis, CNS, eye, ENT and dental, lungs, heart, gut and liver, urine, genital and STI, skin, bone and joint, bites, burns, toxins, immunocompromised, hospital-acquired, neonatal.
 
-## 10. Trust (agreed)
+**Gaps to add, from the next source in the order above:**
+- **Fevers:** sepsis with unknown source, scrub typhus, leptospirosis, malaria, melioidosis, brucellosis, dengue (no-antibiotic card).
+- **CNS:** cryptococcal meningitis, TB meningitis (pointer), neurocysticercosis, toxoplasmosis, meningococcal contacts.
+- **Eye:** fungal keratitis.
+- **ENT:** mucormycosis, epiglottitis, mastoiditis, malignant otitis externa, Ludwig's angina.
+- **Lungs:** influenza, PJP, aspergillosis, aspiration, TB (pointer).
+- **Heart:** pacemaker/ICD infection, rheumatic fever secondary prophylaxis, dental endocarditis prophylaxis.
+- **Gut:** cholangitis by severity, SBP treatment and prophylaxis, variceal bleed prophylaxis, *C. difficile*, *H. pylori*, cholera, amoebic liver abscess.
+- **Urine:** asymptomatic bacteriuria (no-antibiotic card), urine candida, emphysematous pyelonephritis.
+- **Genital:** syphilis by stage, Fournier's gangrene, mastitis.
+- **Skin:** drained abscess (often no antibiotic), MRSA skin infection, infected pressure sore.
+- **Bone:** open fractures by grade, spondylodiscitis.
+- **Bites:** rabies post-exposure, tetanus-prone wounds, snake bite (no routine antibiotic).
+- **Immunocompromised:** HIV opportunistic infections and prophylaxis.
+- **Dialysis:** PD peritonitis, dialysis catheter infection.
+- **Medical prophylaxis** (non-surgical).
 
-- Every line cites its source, with "checked on" date and a link to the exact page.
-- A visible changelog: "What changed in Ward mode this month".
-- **Report an error** button on every card; reports go to the admin page.
-- Monthly source checks: the existing `npm run amrtg:check` for ICMR, plus a checker for each new source.
-- A behind-the-scenes reviewer (physician or microbiologist) checks every new condition before it goes live (agreed). Their names are not shown on the site.
+**"Usually no antibiotic" cards** (stewardship, and educational): viral URTI, asymptomatic bacteriuria, dengue, mild pancreatitis, candida in urine or sputum, colonised catheter tips, small drained abscess.
 
----
-
-## 11. Closing the loopholes
-
-Every way Ward mode could mislead, and the fix:
-
-| Risk | Fix |
-|---|---|
-| Wrong creatinine unit | Unit picker; values outside a plausible range rejected |
-| Weight typo (e.g. 700 kg) or pounds | kg only, plausible range, confirm if extreme |
-| Clearance used in AKI | Warning when creatinine is changing; suggest dosing for lowest function and review daily |
-| Child dosed on adult screen | Age gate sends under-18s to Paediatrics |
-| Pregnancy not considered | Asked for every woman 12–50 on drugs where it matters |
-| Allergy unknown | Shown as "unknown", never treated as "none" |
-| Dose above maximum | Hard cap with the source's maximum; vial and tablet rounding |
-| Duplicate cover | Double anti-anaerobe, double beta-lactam, double MRSA cover flagged |
-| Kidney-toxic combinations | Vancomycin + piperacillin-tazobactam, aminoglycoside + colistin flagged |
-| QT stacking | Macrolide, fluoroquinolone, azole with other QT drugs from the interaction checker |
-| Drug not available in India | Marked; alternative shown from the same source |
-| Look-alike brand names | Generic name always shown first, brand second |
-| Out-of-date guideline | "Checked on" date; cards older than 12 months get a "due for review" badge |
-| Old data on an offline phone | Data version on screen; prompt to update when online |
-| Sources disagree | "Guidelines differ" box, both shown |
-| No match | Never blank: "Not covered" message with hospital-policy advice |
-| Antibiotic for a viral illness | No-antibiotic cards come first when the condition is usually viral |
-| Forgetting source control | Reminder on every abscess, line and device condition |
-| Misreading a long card | First line and alternatives in fixed places, dose in bold, warnings in red |
-| Parsing errors in guideline text | Low-confidence rows shown word for word (already done); golden tests (section 12) |
-| Patient data typed in | No free-text patient fields; nothing leaves the phone |
-
-### Legal and regulatory (needs a lawyer before Phase B)
-- **Medical device rules.** In India, software meant to help diagnose or treat a patient can count as a medical device under the Medical Devices Rules 2017 (CDSCO). Ward mode as an education and reference tool is lower risk; a patient-specific dose calculator moves closer to a device. Get a written legal opinion before the patient builder (section 4) goes live in the paid plan.
-- **Data protection.** The Digital Personal Data Protection Act 2023 covers user accounts. Keep patient details out entirely, and update the privacy policy for anything new that is stored.
-- **Terms.** The Ward mode terms popup (already live) is updated for each new feature.
+**Guard against gaps:** the condition list lives in `data/ward-catalogue.json`; a test fails if any condition has neither a card nor a "not covered" message. Searches that find nothing are counted anonymously and reviewed monthly.
 
 ---
 
-## 12. Testing
+## 7. Built for the bedside (agreed)
 
-- **Golden cases:** 100 short clinical cases (e.g. "65-year-old, CrCl 25, penicillin anaphylaxis, hospital-acquired pneumonia") with the expected cited regimen and flags. They run on every change; any difference fails the build.
-- The existing test that stops drug names or doses being typed into Ward mode code stays.
-- The catalogue test from section 3 (every condition has a card or a "not covered" message).
-- A dose-calculation test for every drug with a kidney or weight adjustment.
+- Opens fast and works offline; shows the data version.
+- One-hand use, big tap targets, night theme.
+- Favourites and recent drugs.
+- Generic name first, Indian brands second (avoids look-alike brand mistakes).
+- Share a drug's bedside card as an image (no patient details).
 
 ---
 
-## 13. Order to build
+## 8. Trust (agreed)
 
-| Phase | What | Rough size |
+- Source and "checked on" date on every line; cards older than 12 months get a "due for review" badge.
+- **Report an error** button on every card.
+- Monthly source checks (existing `npm run amrtg:check`, plus one per new source).
+- Behind-the-scenes reviewer (physician or microbiologist) checks new content; not named on the site.
+- Tests:
+  - Every drug has all nine bedside fields filled, or an explicit "no data".
+  - Every penetration cell has a source.
+  - The existing test that stops regimens being typed into the code.
+  - The catalogue test.
+- Legal: as a reference that does not calculate for a patient, Ward mode stays an educational tool; the terms popup stays. A lawyer's opinion is needed only when Clinician Pro adds patient-specific calculations.
+
+---
+
+## 9. Later: Clinician Pro (not now)
+
+Kept here so nothing is lost, but **not** part of Ward mode:
+- Patient questions (age, weight, CrCl from creatinine, allergy type, pregnancy, MDR risk) and doses worked out for that patient.
+- Culture report → narrowest drug; MDR playbook.
+- Admission timeline: 48-hour review, IV-to-oral switch, stop date, not-improving checklist.
+- Plan card to share with the consultant.
+- Hospital antibiogram and formulary (college edition).
+- Needs a legal opinion first (Medical Devices Rules 2017, DPDP Act 2023).
+
+---
+
+## 10. Order to build
+
+| Phase | What | Size |
 |---|---|---|
-| A | Condition catalogue file and test · sepsis (unknown source) entry · tropical fevers (scrub typhus, leptospirosis, malaria, melioidosis, dengue no-antibiotic) · no-antibiotic cards · ward search words · offline · Report-an-error button | 2–3 weeks |
-| B | Kidney clearance calculator and dose changes · patient questions (allergy type, pregnancy, MDR risk, severity) · loophole checks from section 11 · legal opinion first | 3–4 weeks |
-| C | Admission timeline (first dose, monitoring, 48-hour review, switch to tablets, stop date, not-improving checklist) · plan card | 3 weeks |
-| D | Culture report helper and MDR playbook | 3 weeks |
-| E | Remaining catalogue gaps, system by system, each through the reviewer | ongoing |
-| F | Hospital edition: antibiogram, formulary, hospital policy, AMS view | after college interest |
+| A | Bedside card for all 96 drugs from existing data · "doesn't cover" line · Ward home with the doubt shortcuts and drug/bug/condition search · Report-an-error | 1–2 weeks |
+| B | Penetration table (sites × 96 drugs, sourced) · "site first" search · penetration line on cards | 2–3 weeks |
+| C | Complete administration and dialysis lines · indications lists · common vs serious side effects · re-source Sanford doses | 2–3 weeks |
+| D | Condition gaps from section 6, system by system, and the no-antibiotic cards | ongoing |
 
-### Free and paid
-- **Free:** ICMR lookup, no-antibiotic cards, allergy and kidney flags, drug pages.
-- **Clinician (paid):** patient builder with worked doses, all extra sources, timeline, culture helper, plan card, offline.
-- **Hospital:** section 8.
-
----
-
-## 14. Decisions for the owner
-
-1. Sources: India first, international shown with a "differs" box. **Agreed.**
-2. Allergy rule: follow the current allergy guidance that most patients with a mild, non-severe penicillin reaction can receive a cephalosporin, or keep flagging every beta-lactam. *Open.*
-3. Confirm sections 3 to 8 (patient builder, timeline, culture helper, ways in, hospital edition). *Open.*
-4. Behind-the-scenes reviewer. **Agreed.**
-5. Built for real wards and trust (sections 9 and 10). **Agreed.**
-6. Legal opinion before the patient-specific dose calculator is sold. *Open.*
+## 11. Decisions for the owner
+1. Sources India first, with a "differs" box. **Agreed.**
+2. Reviewer behind the scenes. **Agreed.**
+3. Bedside and trust features (sections 7 and 8). **Agreed.**
+4. Bedside card layout (section 3): fine as drafted? *Open.*
+5. Free or paid: suggested free = bedside card for every drug and guideline regimens; paid = site-first search, compare two cards, the full matrix (as today). *Open.*
