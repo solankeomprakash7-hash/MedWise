@@ -118,10 +118,6 @@ export default function Landing() {
                 </div>
               </Aud>
             ))}
-            <Link href="/about" className="group mt-5 flex max-w-md items-center gap-3 rounded-full border border-bench-rule bg-bench-raised/70 py-1.5 pl-1.5 pr-4 hover:border-agar">
-              <img src={withBase('/brand/founder.webp')} alt="" width={44} height={44} className="size-11 rounded-full object-cover ring-2 ring-agar/60" />
-              <span className="min-w-0 text-[0.9375rem] leading-snug text-bench-muted">Built by <span className="font-semibold text-bench-ink group-hover:text-agar">Dr Omprakash Solanke</span><span className="block truncate">MBBS, DNB Medicine resident · About me →</span></span>
-            </Link>
             <HomeShelf titles={Object.fromEntries(modules.map((m) => [m.id, m.title]))} />
             <p className="mt-4 hidden text-[0.9375rem] text-bench-muted sm:block">No sign-in needed.</p>
             <a href="#inside" className="mt-4 inline-flex min-h-11 items-center gap-1 font-semibold text-agar underline underline-offset-4 lg:hidden">New here? See the three ways in ↓</a>
@@ -153,7 +149,11 @@ export default function Landing() {
               </li>
             ))}
           </ul>
-          <div className="mt-6 flex">
+          <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <Link href="/about" className="flex min-h-11 items-center gap-3 text-ink-soft hover:text-ink">
+              <img src={withBase('/brand/founder.webp')} alt="" width={44} height={44} className="size-11 rounded-full object-cover ring-2 ring-agar/60" />
+              <span>Written by <span className="font-semibold text-ink underline underline-offset-4">Dr Omprakash Solanke</span>, an MBBS, DNB Medicine resident</span>
+            </Link>
             <InstallButton variant="block" className="max-sm:w-full" />
           </div>
         </Container>
@@ -163,22 +163,6 @@ export default function Landing() {
       <section className="border-y border-rule bg-paper/60 py-16 sm:py-24">
         <Container>
           <Checklist steps={CHECKLIST} />
-        </Container>
-      </section>
-
-      {/* The author */}
-      <section aria-labelledby="author-h" className="py-12 sm:py-16">
-        <Container narrow>
-          <Link href="/about" className="lift group flex flex-col items-center gap-5 rounded-[18px] border border-rule-strong bg-cream-raised p-6 text-center sm:flex-row sm:p-8 sm:text-left">
-            <img src={withBase('/brand/founder.webp')} alt="Dr Omprakash Solanke" width={112} height={112} className="size-28 shrink-0 rounded-full object-cover ring-4 ring-agar/50" />
-            <span>
-              <span className="label block !text-[0.75rem] text-agar-deep">Who built this</span>
-              <span id="author-h" className="mt-1 block font-display text-[1.75rem] leading-tight">Dr Omprakash Solanke</span>
-              <span className="block text-ink-soft">MBBS, DNB Medicine resident · Founder of MedWise</span>
-              <span className="mt-3 block text-[1.0625rem] leading-snug"><strong>Stethoscope in one hand, AI in the other.</strong> I believe doctors using AI will bring the next revolutionary change in healthcare and patient outcomes.</span>
-              <span className="mt-3 inline-block font-semibold text-marker">About me <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">→</span></span>
-            </span>
-          </Link>
         </Container>
       </section>
 
