@@ -6,8 +6,7 @@
 ]'>
 <head>
 <meta charset="utf-8">
-<title>MedWise Bug &amp; Drug: Why I built this</title>
-<script type="application/json" id="om-beats">{"version":1,"src":"assets/music/why-cut.wav","name":"Warm Luminance (cut for this film)","start":0,"bpm":121.01,"confidence":0.718,"usable":true,"looped":false,"duration":34.3,"beats":[0.499,0.995,1.49,1.986,2.482,2.978,3.474,3.97,4.466,4.961,5.457,5.953,6.449,6.945,7.441,7.936,8.432,8.928,9.424,9.92,10.416,10.912,11.407,11.903,12.399,12.895,13.391,13.887,14.382,14.878,15.374,15.87,16.366,16.862,17.358,17.853,18.349,18.845,19.341,19.837,20.333,20.828,21.324,21.82,22.316,22.812,23.308,23.804,24.299,24.795,25.291,25.787,26.283,26.779,27.274,27.77,28.266,28.762,29.258,29.754,30.25,30.745,31.241,31.737,32.233,32.729,33.225,33.72,34.216],"downbeats":[1.986,3.97,5.953,7.936,9.92,11.903,13.887,15.87,17.853,19.837,21.82,23.804,25.787,27.77,29.754,31.737,33.72],"sections":[{"start":0,"end":3.97,"energy":0.756},{"start":3.97,"end":7.936,"energy":1},{"start":7.936,"end":13.887,"energy":0.349},{"start":13.887,"end":17.853,"energy":0.562},{"start":17.853,"end":33.72,"energy":0.929},{"start":33.72,"end":34.31,"energy":0.197}],"drops":[{"t":1.986,"score":0.501},{"t":17.853,"score":0.369},{"t":13.887,"score":0.212}]}</script>
+<title>MedWise Bug &amp; Drug: Before the report comes</title>
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/om.js"></script>
 <script src="assets/matrix.js"></script>
@@ -29,23 +28,24 @@ h1,h2,p{margin:0}
 .mono{font-family:Martian;font-weight:500;letter-spacing:.02em}
 .hand{font-family:Kalam;line-height:1.15}
 .hl{position:relative;display:inline-block;white-space:nowrap;padding:0 .12em;margin-left:-.12em}
+
 .hl>i{position:absolute;inset:0;padding:0 .12em;font-style:normal;color:#16181b}
 .hl>i:before{content:"";position:absolute;left:0;right:0;top:.06em;bottom:-.04em;background:#ffe26b;border-radius:.14em .3em .18em .26em}
 .hl u{position:relative;text-decoration:none}
 .hl>b{position:relative;font-weight:inherit}
 .wl{display:block;white-space:nowrap}
-#clock{left:30px;top:560px;width:1020px;font-family:Bricolage;font-weight:800;font-size:640px;letter-spacing:-.075em;line-height:.8;white-space:nowrap}
+#clock{left:34px;top:160px;width:1020px;font-family:Bricolage;font-weight:800;font-size:540px;letter-spacing:-.07em;line-height:.8;white-space:nowrap}
 #clock small{font-size:200px;letter-spacing:-.04em;margin-left:30px;color:var(--accent)}
-#band0{left:-40px;top:1010px;width:1160px;height:300px;transform-origin:0 50%}
+#band0{left:-40px;top:1080px;width:1160px;height:300px;transform-origin:0 50%}
 #band0 .strap{position:absolute;inset:0;background:#f4f1e8;border-radius:40px;box-shadow:0 50px 100px rgb(0 0 0/.6)}
 #band0 .slot{position:absolute;left:150px;top:44px;width:720px;height:212px;border-radius:22px;background:#fff;border:3px solid #cfc8b6}
 #band0 .slot div{position:absolute;background:#c9c5ba;border-radius:8px;height:22px}
 #band0 .hole{position:absolute;right:50px;width:26px;height:26px;border-radius:50%;background:#121315}
-#rep{left:110px;top:640px;width:860px;height:980px;background:#fbf8f0;border-radius:26px;color:#16181b;box-shadow:0 60px 120px rgb(0 0 0/.6)}
+#rep{left:110px;top:1000px;width:860px;height:980px;background:#fbf8f0;border-radius:26px;color:#16181b;box-shadow:0 60px 120px rgb(0 0 0/.6)}
 #rep h3{margin:0;position:absolute;left:56px;top:52px;font-size:50px;font-weight:700}
 #rep .ln{position:absolute;left:56px;right:56px;height:3px;background:#d9d2c0}
 #rep .ln:before{content:"";position:absolute;left:0;top:-50px;height:24px;width:var(--w);border-radius:8px;background:#ddd6c5}
-#stamp{position:absolute;left:90px;top:470px;border:12px solid #c8322b;color:#c8322b;border-radius:22px;font:800 124px Archivo;font-stretch:80%;letter-spacing:.03em;padding:4px 40px}
+#stamp{position:absolute;left:90px;top:210px;border:12px solid #c8322b;color:#c8322b;border-radius:22px;font:800 124px Archivo;font-stretch:80%;letter-spacing:.03em;padding:4px 40px}
 #list{overflow:hidden}
 #list div{position:absolute;white-space:nowrap;font:700 60px Archivo;letter-spacing:-.02em}
 #dot{left:540px;top:740px;width:34px;height:34px;margin:-17px;border-radius:50%;background:#ffe26b}
@@ -77,14 +77,13 @@ h1,h2,p{margin:0}
   <audio id="om-sound" src="assets/sound.wav" data-start="0" data-duration="34.3" data-track-index="8" data-volume="1"></audio>
   <canvas id="cv" class="full" width="1080" height="1920" data-om-id="scene"></canvas>
 
-  <div id="clock" data-om-id="clock">3<small>AM</small></div>
-  <h2 id="t0" class="t" style="top:1130px;font-size:200px" data-om-id="casualty">Casualty.</h2>
+  <div id="clock" data-om-id="hours">48</div>
+  <h2 id="t0" class="t" style="top:610px;font-size:142px" data-om-id="culture">hours for a <br>culture report.</h2>
 
-  <h2 id="t1" class="t" style="top:430px;font-size:200px" data-om-id="patient">A sick patient.</h2>
+  <h2 id="t1" class="t" style="top:430px;font-size:172px" data-om-id="patient">The patient <br>is here <span class="x">now.</span></h2>
   <div id="band0"><div class="strap"></div><div class="slot"><div style="left:36px;top:38px;width:380px"></div><div style="left:36px;top:92px;width:250px"></div><div style="left:36px;top:146px;width:320px"></div><div style="right:36px;top:38px;width:140px;height:132px;background:#e4dfd0"></div></div><div class="hole" style="top:70px"></div><div class="hole" style="top:137px"></div><div class="hole" style="top:204px"></div></div>
-  <h2 id="t2" class="t" style="top:190px;font-size:190px" data-om-id="report">No culture report.</h2>
   <div id="rep"><h3>Culture report</h3><div class="ln" style="--w:300px;top:230px"></div><div class="ln" style="--w:420px;top:340px"></div><div class="ln" style="--w:260px;top:450px"></div><div class="ln" style="--w:380px;top:560px"></div><div class="ln" style="--w:320px;top:670px"></div><div class="ln" style="--w:400px;top:780px"></div><div class="ln" style="--w:240px;top:890px"></div><div id="stamp">PENDING</div></div>
-  <h2 id="t3" class="t" style="top:180px;font-size:158px" data-om-id="waiting">A full <br>waiting area.</h2>
+  <h2 id="t3" class="t" style="top:180px;font-size:158px" data-om-id="waiting">So is a full <br>waiting area.</h2>
   <h2 id="t4" class="t" style="top:520px;font-size:176px;color:#16181b" data-om-id="broad">Broad cover often feels like the safest choice.</h2>
   <p id="t5" class="hand full" style="left:64px;top:760px;width:960px;height:auto;font-size:124px;color:#16181b" data-om-id="myself"><span class="wl">I’ve been in</span><span class="wl">that spot many</span><span class="wl">times myself.</span></p>
 
@@ -95,7 +94,7 @@ h1,h2,p{margin:0}
   <div id="list" class="full"></div>
   <h2 id="t9" class="t" style="top:560px;font-size:164px" data-om-id="lists">We learnt antibiotics as long lists.</h2>
   <h2 id="t10" class="t" style="top:1190px;font-size:120px;color:var(--accent)" data-om-id="faded">Most of it faded.</h2>
-  <p id="t11" class="hand" style="left:64px;top:560px;width:1000px;font-size:150px" data-om-id="so"><span class="wl">So I started</span><span class="wl">building this.</span></p>
+  <p id="t11" class="hand" style="left:64px;top:860px;width:1000px;font-size:150px" data-om-id="so"><span class="wl">This is my</span><span class="wl">small step.</span></p>
   <div id="dot"></div>
 
   <h2 id="t12" class="t" style="top:1215px;font-size:124px" data-om-id="which">Which antibiotic covers which organism.</h2>
@@ -146,18 +145,17 @@ const say = (id, a, e, st = .05, d = .5) => { show(id, a, e); rise(id, a, st, d)
 const write = (id, at, per) => document.querySelectorAll(id + ' .wl').forEach((el, i) => { gsap.set(el, { clipPath: 'inset(-20% 100% -20% 0%)' }); ft(el, { clipPath: 'inset(-20% 100% -20% 0%)' }, { clipPath: 'inset(-20% -4% -20% 0%)' }, at + i * per, per * .95, 'sine.inOut'); });
 const drift = (s, a, e, z = 1.045) => ft(s, { scale: 1, transformOrigin: '0 50%' }, { scale: z }, a, e - a, 'none');
 
-/* ---------- 3 AM ---------- */
-tl.addLabel('scene:night', 0);
-tl.set('#clock', { opacity: 0 }, b(4) + H); drift('#clock', 0, b(4), 1.05);
-ft('#clock', { x: 0 }, { x: -1300 }, b(4) - .16, .18, 'power3.in');
-say('#t0', b(1), b(4)); ft('#t0', { x: 0 }, { x: -1300 }, b(4) - .14, .16, 'power3.in');
-OM.sfx('tick', .02, { gain: .7 }); OM.sfx('tick', b(1), { gain: .5 }); OM.sfx('tick', b(2), { gain: .5 }); OM.sfx('tick', b(3), { gain: .5 });
-say('#t1', b(4), b(6), .04, .4); show('#band0', b(4), b(6));
-ft('#band0', { x: 1300, rotation: 16 }, { x: 0, rotation: -7 }, b(4), .42); ft('#band0', { x: 0, rotation: -7 }, { x: -26, rotation: -5 }, b(4) + .42, b(2) - .42, 'none');
-say('#t2', b(6), b(8), .04, .4); show('#rep', b(6), b(8));
-ft('#rep', { y: 1500, rotation: -12 }, { y: 0, rotation: 2 }, b(6), .4); ft('#rep', { y: 0, rotation: 2 }, { y: -20, rotation: 1 }, b(6) + .4, b(2) - .4, 'none');
-gsap.set('#stamp', { opacity: 0 }); tl.set('#stamp', { opacity: 1 }, b(6.75)); ft('#stamp', { scale: 2.6, rotation: -20 }, { scale: 1, rotation: -9 }, b(6.75), .16, 'power4.in');
-OM.sfx('whip', b(4), { gain: .7 }); OM.sfx('paper', b(6)); OM.sfx('stamp', b(6.75) + .14);
+/* ---------- 48 hours, and a patient now ---------- */
+tl.addLabel('scene:wait', 0);
+// frame 0 is already the picture: the number, the words, the blank report
+drift('#clock', 0, b(4), 1.05); tl.set(['#clock', '#t0', '#rep'], { opacity: 0 }, b(4) + H);
+gsap.set('#rep', { y: 60, rotation: 3 }); ft('#rep', { y: 60, rotation: 3 }, { y: -20, rotation: 1 }, 0, b(4) - .18, 'none');
+gsap.set('#stamp', { opacity: 0 }); tl.set('#stamp', { opacity: 1 }, b(1.7)); ft('#stamp', { scale: 2.6, rotation: -20 }, { scale: 1, rotation: -9 }, b(1.7), .15, 'power4.in');
+['#clock', '#t0', '#rep'].forEach((s, i) => ft(s, { x: 0 }, { x: -1400 }, b(4) - .18 + i * .015, .16, 'power3.in'));
+[0.02, b(1), b(2), b(3)].forEach((t, i) => OM.sfx('tick', t, { gain: i ? .5 : .7 })); OM.sfx('stamp', b(1.7) + .13);
+say('#t1', b(4), b(8), .06, .45); show('#band0', b(4), b(8)); mark('#t1', b(5.6), .3);
+ft('#band0', { x: 1300, rotation: 16 }, { x: 0, rotation: -7 }, b(4), .45); ft('#band0', { x: 0, rotation: -7 }, { x: -40, rotation: -4 }, b(4) + .45, b(4) - .45, 'none');
+OM.sfx('whip', b(4), { gain: .7 });
 say('#t3', b(8), b(11), .04, .4); OM.sfx('impact', b(8), { gain: .8 });
 say('#t4', b(11.25), b(13.6), .035, .45); drift('#t4', b(11.25), b(13.6)); OM.sfx('whoosh', b(11));
 show('#t5', b(13.6), b(16)); write('#t5', b(13.6), .32); OM.sfx('draw', b(13.6), { gain: .5 });
@@ -268,14 +266,6 @@ function bokeh(t, al) {
   for (const f of field) { const s = .35 + f.z * 1.5, y = ((f.y + (t - 15) * .05 * s) % 1.2 + 1.2) % 1.2 * 1920 - 190; g.globalAlpha = al * (.18 + f.z * .4); g.fillStyle = f.s > 0 ? '#c2407c' : '#7a5fe0'; cap(f.x * 1200 - 60, y, 58 * s, 17 * s, f.a + t * f.s); } g.globalAlpha = 1;
 }
 
-// the hospital at 3 AM: one window is lit
-function night(t) {
-  const z = 1 + .05 * t, on = seg(t, 0, .2);
-  g.save(); g.translate(540, 1500); g.scale(z, z); g.translate(-540, -1500);
-  g.fillStyle = '#1a1c21'; g.fillRect(90, 380, 900, 1700); 
-  for (let r = 0; r < 12; r++) for (let c = 0; c < 7; c++) { const x = 140 + c * 118, y = 430 + r * 128, lit = r === 9 && c === 4; g.fillStyle = lit ? '#ffe26b' : '#22252b'; if (lit) { g.shadowColor = '#ffe26b'; g.shadowBlur = 90 * on; } g.fillRect(x, y, 84, 84); g.shadowBlur = 0; }
-  g.restore();
-}
 // the waiting area: every seat fills, from the front
 const seats = []; for (let r = 0; r < 9; r++) for (let c = 0; c < 7; c++) seats.push({ r, c, k: rnd(), h: rnd() });
 function crowd(t) {
@@ -290,7 +280,6 @@ function crowd(t) {
 }
 function draw(t) {
   g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#121315'; g.fillRect(0, 0, 1080, 1920);
-  if (t < b(4)) night(t);
   if (t >= b(8) && t < b(11.6)) crowd(t);
   if (t >= b(11) && t < b(16.4)) { // broad cover: one zone over everyone, then it lets go
     const r = lp(0, 1500, seg(t, b(11), b(11.7), e.io)) * (1 - seg(t, b(15.7), b(16.2), e.in3)); g.fillStyle = V.accent; g.beginPath(); g.arc(540, 1100, r, 0, 7); g.fill();
