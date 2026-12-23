@@ -103,7 +103,7 @@ export const loadSurgeryWhy = () => z.object({
 }).parse(read('data/surgery-why.json'));
 export const loadSurgeryInfections = () => z.object({
   intro: z.string(), gaps: z.string(), rules: z.array(z.string()),
-  items: z.array(z.object({ id: z.string(), title: z.string(), ward: z.string(), icmr: z.string(), first: z.string(), days: z.string(), escalate: z.string(), stop: z.string() })),
+  items: z.array(z.object({ id: z.string(), title: z.string(), ward: z.string(), icmr: z.string(), days: z.string(), escalate: z.string(), stop: z.string() })),
 }).parse(read('data/surgery-infections.json'));
 export const AmrsnEntrySchema = z.object({
   orgs: z.array(z.string()), table: z.string(), sample: z.string(), axis: z.enum(['setting', 'region', 'total']),

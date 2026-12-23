@@ -59,7 +59,7 @@
    "risk": "about 20%",
    "example": "Gross spillage from the gut, infected bile or urine, major break in technique, fresh penetrating trauma under 4 hours old.",
    "action": "Treatment course, not prophylaxis",
-   "detail": "ICMR 2019 lists cefuroxime + metronidazole, or metronidazole + an aminoglycoside or fluoroquinolone. The duration depends on source control (see How long).",
+   "detail": "ICMR 2019 lists cefuroxime + metronidazole, or metronidazole + an aminoglycoside or fluoroquinolone. Duration: see How long.",
    "src": "icmr19"
   },
   {
@@ -67,7 +67,7 @@
    "risk": "about 40%",
    "example": "Pus (abscess), perforation before surgery, penetrating trauma over 4 hours old.",
    "action": "Treatment course, not prophylaxis",
-   "detail": "The infection was there before the knife. Treat it: choose by the likely organisms and culture, and drain it. Antibiotics do not replace source control.",
+   "detail": "The infection was there before the operation, so this is treatment. Choose by the likely organisms and the culture; ICMR 2019 lists cefazolin + metronidazole, cefoxitin, ampicillin-sulbactam, ceftriaxone + metronidazole or ertapenem for this class.",
    "src": "icmr19"
   }
  ],
@@ -329,9 +329,9 @@
   "intro": "A surgical site infection is superficial (skin and subcutaneous tissue), deep incisional (fascia and muscle) or organ/space (any part opened or handled during the operation), within 30 days, or within 1 year if an implant is in place.",
   "steps": [
    {
-    "t": "Open and drain first",
-    "d": "Open the suture line, drain, and send pus for culture (aerobic, anaerobic) before antibiotics where you can.",
-    "src": "idsa"
+    "t": "Send pus for culture",
+    "d": "Send pus or a swab from the wound for aerobic and anaerobic culture before the first dose where you can.",
+    "src": "icmr19"
    },
    {
     "t": "Are antibiotics needed?",
@@ -350,7 +350,7 @@
    },
    {
     "t": "Organ/space infection or sepsis",
-    "d": "Treat as a complicated infection: drain or re-operate, and give antibiotics by culture. See Ward mode for intra-abdominal infection, sepsis and necrotising infection."
+    "d": "Treat as a complicated infection and give antibiotics by the culture. See Ward mode for intra-abdominal infection, sepsis and necrotising infection."
    }
   ]
  },

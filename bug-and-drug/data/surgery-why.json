@@ -66,7 +66,7 @@
   },
   {
    "step": "If infection appears",
-   "do": "Examine the wound, open and drain it, and send pus for culture. Add antibiotics only if redness spreads beyond 5 cm, temperature is above 38.5 °C, pulse above 110 or white cells above 12,000. Pick by the site operated, then narrow to the culture. Deep or organ/space infection needs drainage or re-operation. See section 6 below."
+   "do": "Send pus for culture. Add antibiotics only if redness spreads beyond 5 cm, temperature is above 38.5 °C, pulse above 110 or white cells above 12,000, for 24–48 hours. Pick by the site operated, then narrow to the culture. See section 6 below."
   }
  ],
  "stewardship": "Use the narrowest drug that is proven to work. There is little evidence that broad-spectrum drugs prevent more infection than older, narrower ones (ASHP 2013).",
@@ -103,7 +103,7 @@
   },
   {
    "trap": "Treating a wound swab or redness alone",
-   "why": "A mild superficial infection usually needs opening and drainage, not antibiotics. Add them only for a systemic response (see section 6).",
+   "why": "Antibiotics are not routinely needed for a surgical site infection. Add them only for a systemic response (redness beyond 5 cm, temperature above 38.5 °C, pulse above 110, white cells above 12,000), for 24–48 hours (see section 6).",
    "src": "idsa"
   },
   {

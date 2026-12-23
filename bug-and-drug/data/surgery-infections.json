@@ -1,5 +1,5 @@
 {
- "intro": "Prophylaxis prevents. This part is for an infection that is already there. In every one of these, removing or draining the source comes first; the antibiotic supports it. Each card is from the ICMR 2025 syndrome entry named on it; the full drug list and doses are in Ward mode.",
+ "intro": "Prophylaxis prevents; this part is for an infection that is already there. Each card gives the ICMR 2025 first-line and alternative antibiotics with dose and duration, then when to escalate and when to de-escalate or stop.",
  "gaps": "Not in ICMR 2025, so not written here: prosthetic joint infection, open fracture antibiotics, and infected surgical implants. Follow your orthopaedic and infectious disease protocol for these.",
  "items": [
   {
@@ -7,39 +7,35 @@
    "title": "Appendicitis",
    "ward": "4.5",
    "icmr": "4.5.1, 4.5.2",
-   "first": "Surgery is the preferred treatment. Complicated appendicitis (high severity or abscess): surgery is the primary treatment.",
-   "days": "Uncomplicated: 5 days if managed without surgery. Complicated: 7–10 days (ICMR). The STOP-IT trial used about 4 days after source control in complicated abdominal infection, so do not run past ICMR’s range without a reason.",
+   "days": "Uncomplicated, managed without surgery: 5 days. Complicated: 7–10 days (ICMR). The STOP-IT trial used about 4 days in complicated abdominal infection, so do not run past ICMR’s range without a reason.",
    "escalate": "Complicated disease moves from amoxicillin-clavulanate to piperacillin-tazobactam or cefoperazone-sulbactam.",
-   "stop": "Count days from source control. Stop at the end of the course if the abscess is drained and the patient is well."
+   "stop": "Stop at the end of the course if the patient is well."
   },
   {
    "id": "biliary",
    "title": "Cholecystitis and cholangitis",
    "ward": "4.4",
    "icmr": "4.4.3, 4.4.4",
-   "first": "Drain the biliary tract or relieve any obstruction: ICMR calls this “of utmost importance”.",
-   "days": "5–7 days, if drainage is done and there is no complication such as a liver abscess.",
+   "days": "5–7 days (ICMR, when drainage is done and there is no complication such as a liver abscess).",
    "escalate": "With sepsis, step up from amoxicillin-clavulanate to piperacillin-tazobactam or cefoperazone-sulbactam.",
-   "stop": "Stop at 5–7 days after drainage. A persisting fever means look for a collection or a liver abscess, not a longer course."
+   "stop": "Stop at 5–7 days. A persisting fever calls for a reassessment, not a longer course."
   },
   {
    "id": "peritonitis",
    "title": "Secondary peritonitis",
    "ward": "4.7",
    "icmr": "4.7.2",
-   "first": "Surgical drainage is required.",
-   "days": "5–7 days, when drainage is done and no abscess or collection persists.",
+   "days": "5–7 days (ICMR, when no abscess or collection persists).",
    "escalate": "Piperacillin-tazobactam, cefoperazone-sulbactam or ertapenem are the first-line choices; a hospital-acquired (tertiary) peritonitis goes to a carbapenem and follows your antibiogram.",
-   "stop": "Stop at 5–7 days with source control. For tertiary peritonitis (ICMR 18.7.1) the same 5–7 days applies if the source is reduced; add Candida cover only if risk factors are present."
+   "stop": "Stop at 5–7 days. For tertiary peritonitis (ICMR 18.7.1) the same 5–7 days applies; add Candida cover only if risk factors are present."
   },
   {
    "id": "pancreas",
    "title": "Infected pancreatic necrosis or pseudocyst",
    "ward": "4.9",
    "icmr": "4.9.2",
-   "first": "Take a surgical opinion. Send pancreatic aspirate or necrosectomy material for culture.",
    "days": "Stop 5–7 days after source control starts.",
-   "escalate": "Adjust to the culture from the aspirate or necrosectomy. Add fluconazole or an echinocandin (caspofungin, micafungin) if risk factors for disseminated candidiasis are present.",
+   "escalate": "Adjust to the culture of the aspirate or necrosectomy material. Add fluconazole or an echinocandin (caspofungin, micafungin) if risk factors for disseminated candidiasis are present.",
    "stop": "Narrow to the culture result and stop 5–7 days after source control."
   },
   {
@@ -47,8 +43,7 @@
    "title": "Liver abscess",
    "ward": "4.4",
    "icmr": "4.4.1",
-   "first": "Most liver abscesses with no bile-duct abnormality are amoebic and need no antibacterial. Aspirate if there is no sign of resolution after 72 hours of anti-amoebic treatment, more than 2 abscesses, or a single abscess over 5 cm, and look for pathogens.",
-   "days": "Metronidazole for 10 days in the amoebic case.",
+   "days": "Metronidazole for 10 days in the amoebic case. Most amoebic liver abscesses need no antibacterial. If there is no sign of resolution after 72 hours of anti-amoebic treatment, ICMR advises aspirating to look for a pathogen.",
    "escalate": "With a bile-duct abnormality it is a different entry (ICMR 4.4.2): see Ward mode.",
    "stop": "Reassess at 72 hours; do not add antibacterials for a typical amoebic abscess that is improving."
   },
@@ -57,7 +52,6 @@
    "title": "Necrotising fasciitis",
    "ward": "9.4",
    "icmr": "9.4.1",
-   "first": "The treatment is surgery. Take the patient to the operating theatre and ICU without waiting; earlier surgery gives a better outcome.",
    "days": "Until 48–72 hours after clinical improvement and fever resolution, or until no further surgery is needed.",
    "escalate": "Piperacillin-tazobactam with clindamycin from the start.",
    "stop": "De-escalate promptly on the Gram stain and culture result."
@@ -67,9 +61,8 @@
    "title": "Gas gangrene (traumatic)",
    "ward": "10.3",
    "icmr": "10.3.1",
-   "first": "Start antibiotics at once, with early surgical consultation and extensive debridement, intravenous fluids and ICU monitoring. Send samples for anaerobic culture.",
-   "days": "Not stated; follow the clinical course and culture.",
-   "escalate": "Penicillin G with clindamycin, plus aggressive debridement.",
+   "days": "Not stated by ICMR; follow the clinical course and the anaerobic culture.",
+   "escalate": "Penicillin G with clindamycin from the start.",
    "stop": "Follow the clinical course and the anaerobic culture."
   },
   {
@@ -77,7 +70,6 @@
    "title": "Diabetic foot infection",
    "ward": "9.7",
    "icmr": "9.7.1, 9.7.2, 9.7.3",
-   "first": "Start antibiotics as soon as possible, after taking samples for culture before or as close to the first dose as you can. Surgery is the cornerstone for deep infection: from incision and drainage to repeated debridement and amputation. Cover S. aureus (MRSA if needed) and streptococci.",
    "days": "Moderate: 1–2 weeks by clinical response.",
    "escalate": "Moderate with recent antibiotics or Pseudomonas colonisation: piperacillin-tazobactam. Severe: cefoperazone-sulbactam or piperacillin-tazobactam; in septic shock add meropenem or imipenem; with MRSA risk factors add vancomycin.",
    "stop": "Stop by clinical response. Bone involvement follows the osteomyelitis card."
@@ -87,7 +79,6 @@
    "title": "Osteomyelitis after trauma or surgery",
    "ward": "10.1",
    "icmr": "10.1.1, 10.2.1",
-   "first": "Surgical debridement and drainage of pus, guided by ultrasound or MRI if possible. Take blood cultures first. Chronic disease needs all diseased bone removed, because antibiotics enter dead bone and pus poorly.",
    "days": "4–6 weeks in total. Stay on IV until fever, CRP and ESR fall, then consider oral.",
    "escalate": "Start narrow (cloxacillin in non-haematogenous disease); widen only on the culture.",
    "stop": "Narrow to the susceptible organism as soon as the culture is back."
@@ -97,7 +88,6 @@
    "title": "Contaminated or lacerated wound (trauma)",
    "ward": "10.5",
    "icmr": "10.5.2",
-   "first": "Wash thoroughly with sterile saline and debride as needed. Give a tetanus toxoid booster if the last dose was more than 5 years ago.",
    "days": "3–7 days of amoxicillin-clavulanate by clinical response.",
    "escalate": "No extra metronidazole is needed.",
    "stop": "Stop at 3–7 days by clinical response."
@@ -107,16 +97,15 @@
    "title": "Surgical site infection after transplant",
    "ward": "17.2",
    "icmr": "17.2.2",
-   "first": "Choose by the type of surgery and your hospital antibiogram.",
    "days": "Not stated.",
    "escalate": "Modify as the culture results return.",
    "stop": "Follow the culture and the transplant team."
   }
  ],
  "rules": [
-  "Antibiotics support source control; they do not replace it. Drain, debride or re-operate first.",
   "Culture before you change drugs, and change to the narrowest drug the culture supports (ICMR 2019, 2025).",
   "Hospital-onset infection follows your own antibiogram; ICMR itself says to build one.",
-  "Count days from source control, not from admission. After adequate control, 4 days gave the same result as 8 in the STOP-IT trial."
+  "Count antibiotic days from the day the infection source was dealt with, not from admission. In the STOP-IT trial 4 days gave the same result as 8.",
+  "Review at 48–72 hours: stop, narrow or switch to oral by the culture and the clinical response."
  ]
 }

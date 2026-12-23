@@ -4,7 +4,7 @@ import { Container } from '@/components/ui';
 import { Gradient } from '@/components/Gradient';
 import { SpecialtyFinder } from '@/components/finder/SpecialtyFinder';
 import { specialtyItems } from '@/lib/specialties';
-import { loadSurgeryGuide, loadSurgeryInfections, loadSurgeryWhy, loadSurgicalProphylaxis } from '@/lib/content';
+import { loadAmrtg, loadSurgeryGuide, loadSurgeryInfections, loadSurgeryWhy, loadSurgicalProphylaxis } from '@/lib/content';
 
 type G = ReturnType<typeof loadSurgeryGuide>;
 const Src = ({ g, id }: { g: G; id?: string }) => (id && g.sources[id] ? <a href={g.sources[id].url} target="_blank" rel="noopener noreferrer" className="label ml-1 whitespace-nowrap !text-[0.625rem] text-muted underline decoration-rule-strong underline-offset-2 hover:text-red">{g.sources[id].short}</a> : null);
@@ -37,6 +37,8 @@ export default function SurgeryPage() {
   const g = loadSurgeryGuide();
   const w = loadSurgeryWhy();
   const inf = loadSurgeryInfections();
+  const amrtg = loadAmrtg().filter((e) => e.population === 'adult');
+  const tidy = (t: string) => t.replace(/\s+/g, ' ').trim();
   const items = specialtyItems().filter((it) => it.section === 'Surgery' || (it.section === 'Obs & Gynae' && it.group === 'Operations'));
   return (
     <>
@@ -127,13 +129,20 @@ export default function SurgeryPage() {
               <li key={x.id} className="rounded-[12px] border border-rule p-3.5">
                 <p className="flex flex-wrap items-center gap-2"><span className="font-semibold">{x.title}</span><span className="label text-muted !text-[0.625rem]">ICMR 2025 {x.icmr}</span></p>
                 <dl className="mt-2 space-y-1.5 text-[0.9375rem] leading-snug">
-                  {([['Do first', x.first], ['How long', x.days], ['Escalate', x.escalate], ['De-escalate or stop', x.stop]] as const).map(([k, v]) => <div key={k}><dt className="inline font-semibold">{k}: </dt><dd className="inline text-ink-soft">{v}</dd></div>)}
+                  {x.icmr.split(', ').map((id) => amrtg.find((e) => e.id === id)).filter((e) => e && tidy(e.first_line_raw)).map((e) => (
+                    <div key={e!.id} className="rounded-[10px] bg-paper p-2.5">
+                      <dt className="text-[0.8125rem] font-semibold text-muted">{tidy(e!.type_of_infection)}</dt>
+                      <dd><strong>First line:</strong> {tidy(e!.first_line_raw)}</dd>
+                      {tidy(e!.alternative_raw) && <dd className="mt-1 text-ink-soft"><strong className="text-ink">Alternative:</strong> {tidy(e!.alternative_raw)}</dd>}
+                    </div>
+                  ))}
+                  {([['How long', x.days], ['Escalate', x.escalate], ['De-escalate or stop', x.stop]] as const).map(([k, v]) => <div key={k}><dt className="inline font-semibold">{k}: </dt><dd className="inline text-ink-soft">{v}</dd></div>)}
                 </dl>
-                <Link href={`/ward?s=${x.ward}`} className="label mt-2 inline-flex min-h-11 items-center !text-[0.75rem] underline decoration-rule-strong underline-offset-2 hover:text-red">Full drug list and doses in Ward mode →</Link>
+                <Link href={`/ward?s=${x.ward}`} className="label mt-2 inline-flex min-h-11 items-center !text-[0.75rem] underline decoration-rule-strong underline-offset-2 hover:text-red">Allergy and kidney checks in Ward mode →</Link>
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-[0.875rem] text-muted">{inf.gaps}</p>
+          <p className="mt-3 text-[0.875rem] text-muted">Doses are reproduced as ICMR AMRTG 2025 prints them. {inf.gaps}</p>
         </Fold>
 
         <section aria-labelledby="india" className="mt-10 rounded-[14px] border border-rule bg-cream-raised p-5">
