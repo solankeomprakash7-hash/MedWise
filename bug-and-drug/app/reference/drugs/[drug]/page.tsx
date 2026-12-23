@@ -123,6 +123,7 @@ export default async function DrugPage({ params }: Props) {
             {drug.aka && <p className="mt-3 font-serif text-lg italic text-bench-muted">Also: {drug.aka}</p>}
             <div className="mt-4 flex flex-wrap gap-2">
               <Link href={`/ward/drugs/${drug.id}`} className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-agar px-4 font-semibold text-ink">Bedside card: one screen →</Link>
+              {bact && <Link href={`/reference/compare?a=${drug.id}&b=${p.sameClass[0]?.id ?? (drug.id === 'meropenem' ? 'piperacillin-tazobactam' : 'meropenem')}`} className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-bench-rule px-4 font-semibold text-bench-ink hover:border-agar">Compare with another</Link>}
               <SaveButton dark item={{ href: `/reference/drugs/${drug.id}`, name: drug.name, kind: 'drug' }} />
             </div>
             <TrackVisit href={`/reference/drugs/${drug.id}`} name={drug.name} kind="drug" />
@@ -209,7 +210,6 @@ export default async function DrugPage({ params }: Props) {
                 </ul>
               </>
             )}
-            {!p.india.length && !drug.doses.length && <p className="text-bench-muted">Dose to be added.</p>}
             <p className="mt-3 border-t border-bench-rule pt-3 font-serif text-[0.875rem] italic leading-snug text-bench-muted">
               Usual adult doses with normal kidney function, for learning. Check your formulary, the patient’s weight and kidney function, and drug levels where relevant.
               {p.india.length > 0 && <> Indian doses: {p.indiaSource?.short ?? 'NCDC–ICMR 2025'}, chapter in brackets; where the guideline gives a range, so does this page.</>}
@@ -238,7 +238,7 @@ export default async function DrugPage({ params }: Props) {
                   </li>
                 ))}
               </ul>
-            ) : <p className="text-muted">No kidney or liver adjustment listed yet.</p>}
+            ) : null}
           </DSec>
 
           {tb && (
@@ -270,7 +270,7 @@ export default async function DrugPage({ params }: Props) {
 
           <DSec n={num('side-effects')} title="Adverse drug reactions" id="side-effects" span={sp['side-effects']}><Lines items={drug.toxicities} /></DSec>
 
-          <DSec n={num('interactions')} title="Major interactions" id="interactions" fold span={sp['interactions']}><Lines items={drug.interactions} empty="No major interactions of note." /></DSec>
+          <DSec n={num('interactions')} title="Major interactions" id="interactions" fold span={sp['interactions']}><Lines items={drug.interactions} empty="Check the interaction checker before combining it with other medicines." /></DSec>
 
           <DSec n={num('quirks')} title="Warnings and traps" sub="What catches people out." id="quirks" span={sp['quirks']}><Lines items={drug.quirks} /></DSec>
 

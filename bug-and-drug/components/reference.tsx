@@ -7,6 +7,7 @@ import { cx } from './ui';
 const TABS = [
   { href: '/reference', label: 'Matrix' },
   { href: '/reference/drugs', label: 'Drugs' },
+  { href: '/reference/compare', label: 'Compare' },
   { href: '/reference/organisms', label: 'Bugs' },
   { href: '/reference/tb', label: 'TB' },
   { href: '/reference/interactions', label: 'Interactions' },

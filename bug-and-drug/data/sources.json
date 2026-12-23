@@ -284,5 +284,15 @@
     "short": "FDA label: Sulfadiazine tablets",
     "full": "US FDA prescribing information: Sulfadiazine tablets. DailyMed set ID 6032d6f7-cbce-4e5d-841c-a1e24b616f91.",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6032d6f7-cbce-4e5d-841c-a1e24b616f91"
+  },
+  {
+    "id": "emc-smpc",
+    "short": "UK SmPC (emc)",
+    "full": "Summary of Product Characteristics, section 4.5 Interactions, on the UK electronic medicines compendium (medicines.org.uk/emc), read December 2026."
+  },
+  {
+    "id": "medsafe-datasheet",
+    "short": "Medsafe data sheet",
+    "full": "New Zealand Medicines and Medical Devices Safety Authority (Medsafe) product data sheet, section 4.5, read December 2026."
   }
 ]

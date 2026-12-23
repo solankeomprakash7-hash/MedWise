@@ -9,7 +9,7 @@ import { ArrowLeft, ChevronRight } from 'lucide-react';
 const ROOTS = new Set(['/', '/learn', '/reference', '/ward', '/me']);
 const LABEL: Record<string, string> = {
   '/learn': 'Learn', '/practice': 'Practice', '/reference': 'Look up', '/ward': 'Ward', '/me': 'Me',
-  '/reference/drugs': 'Drugs', '/reference/organisms': 'Bugs', '/reference/tb': 'TB', '/reference/interactions': 'Interactions',
+  '/reference/drugs': 'Drugs', '/reference/compare': 'Compare', '/reference/organisms': 'Bugs', '/reference/tb': 'TB', '/reference/interactions': 'Interactions',
   '/ward/reaches': 'Does it reach?', '/specialties': 'Specialties', '/learn/paths': 'Paths',
   '/practice/build-a-regimen': 'Build-a-Regimen', '/practice/case-simulator': 'Case Simulator', '/practice/daily-challenge': 'Daily Challenge',
   '/practice/flashcards': 'Flashcards', '/practice/gram-stain-lab': 'Gram Stain Lab', '/practice/mechanism-theatre': 'Mechanism Theatre',
