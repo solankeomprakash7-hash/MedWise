@@ -80,7 +80,7 @@ export const loadSurgicalProphylaxis = () => z.object({
   specialtyRules: z.array(z.object({ text: z.string(), source: z.string(), url: z.string().url() })),
 }).parse(read('data/surgical-prophylaxis.json'));
 
-const GSrc = z.enum(['icmr25', 'icmr19', 'ncdc16', 'ashp', 'cdc', 'who', 'idsa', 'stopit']);
+const GSrc = z.enum(['icmr25', 'icmr19', 'ncdc16', 'ashp', 'cdc', 'who', 'idsa', 'stopit', 'audit']);
 export const loadSurgeryGuide = () => z.object({
   sources: z.record(z.string(), z.object({ short: z.string(), url: z.string().url() })),
   woundSteps: z.array(z.object({ class: z.string(), risk: z.string(), example: z.string(), action: z.string(), detail: z.string(), src: GSrc })),
@@ -94,6 +94,13 @@ export const loadSurgeryGuide = () => z.object({
   nonAntibiotic: z.array(z.string()),
   indiaCompare: z.object({ intro: z.string(), rows: z.array(z.object({ op: z.string(), y25: z.string(), y19: z.string(), y16: z.string() })) }),
 }).parse(read('data/surgery-guide.json'));
+export const loadSurgeryWhy = () => z.object({
+  groups: z.record(z.string(), z.object({ organisms: z.string(), why: z.string(), src: GSrc })),
+  flow: z.array(z.object({ step: z.string(), do: z.string() })),
+  stewardship: z.string(),
+  traps: z.array(z.object({ trap: z.string(), why: z.string(), src: GSrc })),
+  timeout: z.array(z.string()),
+}).parse(read('data/surgery-why.json'));
 export const AmrsnEntrySchema = z.object({
   orgs: z.array(z.string()), table: z.string(), sample: z.string(), axis: z.enum(['setting', 'region', 'total']),
   n: z.array(z.number()).nullable(), notes: z.array(z.string()),

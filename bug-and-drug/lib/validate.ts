@@ -63,6 +63,7 @@ export function validateContent(): { problems: string[]; summary: Record<string,
   // Indian-guideline doses and surgical prophylaxis: every drug id must have a page.
   for (const r of attempt('data/india-doses.json', C.loadIndiaDoses) ?? []) if (!drugIds.has(r.drug)) problems.push(`india-doses: unknown drug "${r.drug}"`);
   attempt('data/surgery-guide.json', C.loadSurgeryGuide);
+  attempt('data/surgery-why.json', C.loadSurgeryWhy);
   const proph = attempt('data/surgical-prophylaxis.json', C.loadSurgicalProphylaxis);
   if (proph && !sourceIds.has(proph.source)) problems.push(`surgical-prophylaxis: unknown source "${proph.source}"`);
 

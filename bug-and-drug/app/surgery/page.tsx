@@ -4,7 +4,7 @@ import { Container } from '@/components/ui';
 import { Gradient } from '@/components/Gradient';
 import { SpecialtyFinder } from '@/components/finder/SpecialtyFinder';
 import { specialtyItems } from '@/lib/specialties';
-import { loadSurgeryGuide, loadSurgicalProphylaxis } from '@/lib/content';
+import { loadSurgeryGuide, loadSurgeryWhy, loadSurgicalProphylaxis } from '@/lib/content';
 
 type G = ReturnType<typeof loadSurgeryGuide>;
 const Src = ({ g, id }: { g: G; id?: string }) => (id && g.sources[id] ? <a href={g.sources[id].url} target="_blank" rel="noopener noreferrer" className="label ml-1 whitespace-nowrap !text-[0.625rem] text-muted underline decoration-rule-strong underline-offset-2 hover:text-red">{g.sources[id].short}</a> : null);
@@ -35,6 +35,7 @@ const ORDER: { n: string; what: string; why: string; url: string }[] = [
 export default function SurgeryPage() {
   const sp = loadSurgicalProphylaxis();
   const g = loadSurgeryGuide();
+  const w = loadSurgeryWhy();
   const items = specialtyItems().filter((it) => it.section === 'Surgery' || (it.section === 'Obs & Gynae' && it.group === 'Operations'));
   return (
     <>
@@ -50,8 +51,13 @@ export default function SurgeryPage() {
       <Container className="pb-16 pt-5">
         <SpecialtyFinder items={items} />
 
+        <section aria-labelledby="flow" className="mt-6 rounded-[14px] border border-rule bg-cream-raised p-5">
+          <h2 id="flow" className="font-title text-[1.25rem] font-extrabold">The whole pathway in four steps</h2>
+          <ol className="mt-3 space-y-2.5">{w.flow.map((f, i) => <li key={f.step} className="flex gap-3"><span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-marker text-[0.8125rem] font-bold text-cream">{i + 1}</span><p className="text-[0.9375rem] leading-snug"><strong>{f.step}.</strong> {f.do}</p></li>)}</ol>
+        </section>
+
         <nav aria-label="On this page" className="mt-6 flex flex-wrap gap-2">
-          {[['need', 'Need an antibiotic?'], ['none', 'No antibiotic'], ['dose', 'Doses'], ['long', 'How long'], ['esc', 'Escalate / de-escalate'], ['ssi', 'Treating an SSI'], ['compare', 'Indian guidelines compared']].map(([id, t]) => <a key={id} href={`#${id}`} className="label inline-flex min-h-11 items-center rounded-full border border-rule-strong px-3.5 !text-[0.75rem] hover:border-red hover:text-red">{t}</a>)}
+          {[['need', 'Need an antibiotic?'], ['none', 'No antibiotic'], ['dose', 'Doses'], ['long', 'How long'], ['esc', 'Escalate / de-escalate'], ['ssi', 'Treating an SSI'], ['compare', 'Indian guidelines compared'], ['wise', 'Avoid these mistakes']].map(([id, t]) => <a key={id} href={`#${id}`} className="label inline-flex min-h-11 items-center rounded-full border border-rule-strong px-3.5 !text-[0.75rem] hover:border-red hover:text-red">{t}</a>)}
         </nav>
 
         <Fold id="need" title="1. Does this operation need an antibiotic? Start with the wound class" open>
@@ -103,6 +109,13 @@ export default function SurgeryPage() {
             <thead><tr className="border-b border-rule-strong text-muted">{['Operation', 'NCDC–ICMR 2025', 'ICMR 2019', 'NCDC 2016'].map((h) => <th key={h} className="label py-2 pr-3 !text-[0.6875rem]">{h}</th>)}</tr></thead>
             <tbody>{g.indiaCompare.rows.map((r) => <tr key={r.op} className="border-b border-rule align-top"><td className="py-2 pr-3 font-semibold">{r.op}</td><td className="py-2 pr-3">{r.y25}</td><td className="py-2 pr-3">{r.y19}</td><td className="py-2">{r.y16}</td></tr>)}</tbody>
           </table></div>
+        </Fold>
+
+        <Fold id="wise" title="8. Wise prescribing: mistakes to avoid, and the rationale">
+          <p className="text-[0.9375rem] text-ink-soft">{w.stewardship}</p>
+          <Pairs g={g} rows={w.traps.map((t) => ({ ...t, a: t.trap, b: t.why }))} a="a" b="b" />
+          <h3 className="mt-4 font-semibold">Before the knife: a seven-question time-out</h3>
+          <ol className="mt-1 list-decimal space-y-1 pl-5 text-[0.9375rem]">{w.timeout.map((q) => <li key={q}>{q}</li>)}</ol>
         </Fold>
 
         <section aria-labelledby="india" className="mt-10 rounded-[14px] border border-rule bg-cream-raised p-5">

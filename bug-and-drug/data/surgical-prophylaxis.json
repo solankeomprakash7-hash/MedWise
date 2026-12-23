@@ -760,6 +760,24 @@
      "note": "Avoid aminoglycosides with other nephrotoxic drugs."
     }
    ]
+  },
+  {
+   "id": "sp-trauma",
+   "name": "Trauma",
+   "rows": [
+    {
+     "op": "Trauma (open wounds, Indian national guidance)",
+     "give": true,
+     "regimen": "Cefuroxime 1.5 g IV, then every 12 h for 24 h; or ceftriaxone 2 g IV once daily",
+     "allergy": "Not given in the Indian table",
+     "timing": "Not specified in the Indian table",
+     "redose": "Every 12 h for 24 h",
+     "duration": "24 h",
+     "source": "NCDC 2016, section R",
+     "url": "https://clinicalestablishments.mohfw.gov.in/sites/default/files/standard-treatment-guidelines/86111.pdf",
+     "note": "This is the 2016 Indian table; the 2025 guideline has no trauma row, and the table does not mention open fractures. Follow your orthopaedic trauma protocol and tetanus status."
+    }
+   ]
   }
  ],
  "specialtyRules": [

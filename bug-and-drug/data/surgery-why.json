@@ -1,0 +1,129 @@
+{
+ "groups": {
+  "General & GI": {
+   "organisms": "Stomach and bile ducts: skin-type cocci and gut Gram-negatives. Appendix, small bowel and colon: gut Gram-negatives and anaerobes.",
+   "why": "Pick the drug for what lives at the site you open. Upper gut and bile ducts: cefazolin. Appendix, blocked small bowel and colon: add anaerobic cover (metronidazole, or cefoxitin or cefotetan, which already cover anaerobes). In colon surgery, infectious complications run 30–60% without prophylaxis and under 10% with it, the clearest benefit in the whole table.",
+   "src": "ashp"
+  },
+  "Orthopaedics": {
+   "organisms": "Skin flora (S. aureus, coagulase-negative staphylococci); sometimes Gram-negatives.",
+   "why": "Skin flora cause most infections, so cefazolin. Prophylaxis is given when an implant goes in because an infected implant means long stays and repeat operations, even though infection after hip or knee replacement is usually under 2%. Clean surgery with no implant (hand, knee, foot, arthroscopy) gets none. Nasal mupirocin for S. aureus carriers.",
+   "src": "ashp"
+  },
+  "ENT": {
+   "organisms": "S. aureus, streptococci and mouth anaerobes.",
+   "why": "Clean neck surgery (thyroid, parotid) opens no mucosa, so no antibiotic. When the operation goes through the mouth or throat, anaerobic cover is added (cefazolin or cefuroxime + metronidazole, or ampicillin-sulbactam). Tonsillectomy and sinus surgery have not been shown to benefit.",
+   "src": "ashp"
+  },
+  "Eye": {
+   "organisms": "S. aureus, coagulase-negative staphylococci, streptococci, Gram-negative bacilli.",
+   "why": "ASHP recommends topical drops (neomycin-polymyxin B-gramicidin or a fourth-generation fluoroquinolone), with optional intracameral cefazolin or cefuroxime at the end, instead of intravenous prophylaxis.",
+   "src": "ashp"
+  },
+  "Cardiothoracic": {
+   "organisms": "S. aureus and coagulase-negative staphylococci; some Gram-negatives (vascular).",
+   "why": "Cefazolin or cefuroxime for skin flora, as one dose before incision, re-dosed during a long operation. There is no evidence for continuing until drains and lines are out. Vancomycin is added only for a known MRSA carrier, or where your unit has an MRSA cluster; it does not replace cefazolin, which works better against sensitive S. aureus.",
+   "src": "ashp"
+  },
+  "Neuro": {
+   "organisms": "S. aureus and coagulase-negative staphylococci.",
+   "why": "Skin flora again, so cefazolin once. Vancomycin only for MRSA carriers or documented beta-lactam allergy.",
+   "src": "ashp"
+  },
+  "Urology": {
+   "organisms": "Gram-negative bacilli from the urine and gut.",
+   "why": "The drug follows the urine. Treat bacteriuria before the operation when you can. Clean surgery with no entry into the urinary tract and no risk factors needs nothing. Lower tract instrumentation with risk factors: fluoroquinolone, co-trimoxazole or cefazolin. The benefit of preventing bacteriuria itself is not clearly known, so antibiotics are not continued until the catheter is out.",
+   "src": "ashp"
+  },
+  "Plastic & breast": {
+   "organisms": "Skin flora.",
+   "why": "No study shows benefit in clean plastic surgery, so most get none. One dose of cefazolin or ampicillin-sulbactam for breast cancer surgery, clean-contaminated cases, or clean cases with extra risk. Never more than 24 hours, even with drains.",
+   "src": "ashp"
+  },
+  "Transplant": {
+   "organisms": "Gram-negative rods and enterococci as well as skin flora; donor or recipient organisms.",
+   "why": "Transplant patients are at high risk because the operations are long and complex, the graft can carry infection and they are immunosuppressed, so the drug may be widened to cover organisms cultured from the donor or recipient. Even so, keep prophylaxis to 24 hours or less.",
+   "src": "ashp"
+  },
+  "Operations": {
+   "organisms": "Gram-negative bacilli, enterococci, group B streptococci and anaerobes.",
+   "why": "Cefazolin covers the usual vaginal and skin flora. For caesarean section, CDC gives the antibiotic before the skin incision in every case (strong recommendation, high-quality evidence).",
+   "src": "cdc"
+  }
+ },
+ "flow": [
+  {
+   "step": "Before",
+   "do": "Clean case, no implant or mesh, no extra risk? Stop: no antibiotic. Otherwise take the drug on the card, check the allergy, the weight and whether the patient is an MRSA carrier, and ask what your unit’s own infection data show."
+  },
+  {
+   "step": "During",
+   "do": "Start within 60 minutes before the incision (120 for vancomycin or a fluoroquinolone). Re-dose if the operation outlasts the re-dose interval or blood loss passes 1500 mL."
+  },
+  {
+   "step": "After",
+   "do": "Stop at wound closure. Write “no post-operative antibiotic” on the chart. Drains and catheters are not a reason to continue."
+  },
+  {
+   "step": "If infection appears",
+   "do": "Examine the wound, open and drain it, and send pus for culture. Add antibiotics only if redness spreads beyond 5 cm, temperature is above 38.5 °C, pulse above 110 or white cells above 12,000. Pick by the site operated, then narrow to the culture. Deep or organ/space infection needs drainage or re-operation. See section 6 below."
+  }
+ ],
+ "stewardship": "Use the narrowest drug that is proven to work. There is little evidence that broad-spectrum drugs prevent more infection than older, narrower ones (ASHP 2013).",
+ "traps": [
+  {
+   "trap": "Continuing antibiotics for 3–5 days “to be safe”",
+   "why": "No extra protection after closure; longer courses add resistance and C. difficile. CDC: no further doses after closure in clean and clean-contaminated surgery, even with a drain.",
+   "src": "cdc"
+  },
+  {
+   "trap": "Giving the dose after the incision, or at the end",
+   "why": "The aim is a bactericidal level in tissue at the moment of incision. Start within 60 minutes before.",
+   "src": "icmr25"
+  },
+  {
+   "trap": "Ceftriaxone, piperacillin-tazobactam or a carbapenem for every case",
+   "why": "Broader drugs do not lower SSI more than cefazolin where cefazolin fits, and each broad dose adds resistance pressure. Keep them for treating established infection. Where cephalosporin resistance is rising in colorectal surgery, ASHP prefers one dose of ceftriaxone + metronidazole to routine carbapenems.",
+   "src": "ashp"
+  },
+  {
+   "trap": "Vancomycin for everyone",
+   "why": "Not recommended for routine prophylaxis in any procedure. It works less well than cefazolin against sensitive S. aureus, so it is added to the usual drug for a known MRSA carrier, not used instead of it.",
+   "src": "ashp"
+  },
+  {
+   "trap": "Skipping the re-dose in a long operation",
+   "why": "Short half-life drugs wear off. Cefazolin needs a second dose at 4 hours, and again after blood loss over 1500 mL.",
+   "src": "ashp"
+  },
+  {
+   "trap": "Giving an antibiotic for a clean operation that needs none",
+   "why": "Clean, non-prosthetic surgery carries under 2% risk, and a dose adds adverse effects and resistance for little gain (NCDC–ICMR 2025 advises against it).",
+   "src": "icmr25"
+  },
+  {
+   "trap": "Treating a wound swab or redness alone",
+   "why": "A mild superficial infection usually needs opening and drainage, not antibiotics. Add them only for a systemic response (see section 6).",
+   "src": "idsa"
+  },
+  {
+   "trap": "Copying a hospital-wide antibiogram",
+   "why": "ASHP says SSI-specific resistance patterns for the procedure should take precedence over the hospital-wide antibiogram. Indian surveillance (ICMR 2019) found 76% of surgical-site isolates Gram-negative, so cefazolin alone may not cover abdominal sites in your unit.",
+   "src": "ashp"
+  },
+  {
+   "trap": "Not knowing how your own unit performs",
+   "why": "An audit in one Indian tertiary private hospital found the right drug in 68%, timing in 89%, dose in 75% and duration in 63% of operations. Measure yours.",
+   "src": "audit"
+  }
+ ],
+ "timeout": [
+  "Is an antibiotic indicated for this wound class and operation (card says Give)?",
+  "Right drug for the site, and any allergy checked?",
+  "Dose for the weight (cefazolin 3 g if 120 kg or more)?",
+  "Given within 60 minutes before incision (120 for vancomycin or a fluoroquinolone)?",
+  "MRSA carrier, or does your unit’s infection data call for a second drug?",
+  "Re-dose time written down (cefazolin 4 h; blood loss over 1500 mL)?",
+  "“Stop at closure” written on the chart?"
+ ]
+}

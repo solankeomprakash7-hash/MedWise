@@ -1,5 +1,5 @@
 /* Builds every card on the Specialties page from the cited data files. Server only. */
-import { loadAllDrugs, loadObstetrics, loadPaediatric, loadSources, loadSurgicalProphylaxis } from './content';
+import { loadAllDrugs, loadObstetrics, loadPaediatric, loadSources, loadSurgeryGuide, loadSurgeryWhy, loadSurgicalProphylaxis } from './content';
 import type { SpecItem } from '@/components/finder/SpecialtyFinder';
 
 // Search words only: the abbreviations people type on the ward.
@@ -21,10 +21,13 @@ const SURG: Record<string, [string, string]> = {
   general: ['Surgery', 'General & GI'], obgy: ['Obs & Gynae', 'Operations'], cardio: ['Surgery', 'Cardiothoracic'], neuro: ['Surgery', 'Neuro'],
   uro: ['Surgery', 'Urology'], transplant: ['Surgery', 'Transplant'], 'sp-general': ['Surgery', 'General & GI'], 'sp-obs': ['Obs & Gynae', 'Operations'],
   'sp-gyn': ['Obs & Gynae', 'Operations'], 'sp-ortho': ['Surgery', 'Orthopaedics'], 'sp-ent': ['Surgery', 'ENT'], 'sp-eye': ['Surgery', 'Eye'],
-  'sp-cardio': ['Surgery', 'Cardiothoracic'], 'sp-neuro': ['Surgery', 'Neuro'], 'sp-uro': ['Surgery', 'Urology'], 'sp-plastic': ['Surgery', 'Plastic & breast'], 'sp-transplant': ['Surgery', 'Transplant'],
+  'sp-cardio': ['Surgery', 'Cardiothoracic'], 'sp-neuro': ['Surgery', 'Neuro'], 'sp-uro': ['Surgery', 'Urology'], 'sp-plastic': ['Surgery', 'Plastic & breast'], 'sp-transplant': ['Surgery', 'Transplant'], 'sp-trauma': ['Surgery', 'Trauma'],
 };
 
 export function specialtyItems(): SpecItem[] {
+  const wy = loadSurgeryWhy();
+  const gs = loadSurgeryGuide().sources;
+  const whyOf = (group: string) => { const w = wy.groups[group]; return w ? { organisms: w.organisms, why: w.why, srcName: gs[w.src].short, srcUrl: gs[w.src].url } : undefined; };
   const sp = loadSurgicalProphylaxis();
   const ncdcUrl = loadSources().find((s) => s.id === sp.source)?.url ?? 'https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf';
   const drugs = loadAllDrugs();
@@ -37,12 +40,12 @@ export function specialtyItems(): SpecItem[] {
       kind: 'op', key: `${g.id}-${i}`, section: SURG[g.id][0], group: SURG[g.id][1], title: r.op, text: `${r.drug} ${r.bugs ?? ''} ${alias(r.op)} ${g.name}`,
       give: true, india: true, regimen: [r.drug, r.dose].filter(Boolean).join(' · '), covers: r.bugs, note: r.note,
       timing: 'Within 60 min before incision (guideline rule)', redose: 'If surgery lasts over 4 hours', stop: 'At wound closure for most operations',
-      source: 'NCDC–ICMR 2025, ch. 10.7', url: ncdcUrl, drugLinks: links(r.drug),
+      source: 'NCDC–ICMR 2025, ch. 10.7', url: ncdcUrl, drugLinks: links(r.drug), why: whyOf(SURG[g.id][1]),
     }))),
     ...sp.specialties.flatMap((g) => g.rows.map((r, i): SpecItem => ({
       kind: 'op', key: `${g.id}-${i}`, section: SURG[g.id][0], group: SURG[g.id][1], title: r.op, text: `${r.regimen} ${alias(r.op)}`,
       give: r.give, india: false, regimen: r.regimen, allergy: r.allergy, timing: r.timing, redose: r.redose, stop: r.duration,
-      note: r.note, source: r.source, url: r.url, drugLinks: links(r.regimen),
+      note: r.note, source: r.source, url: r.url, drugLinks: links(r.regimen), why: whyOf(SURG[g.id][1]),
     }))),
     ...obs.gbs.map((x, i): SpecItem => ({ kind: 'obs-note', key: `gbs${i}`, section: 'Obs & Gynae', group: 'Labour: GBS', title: `GBS: ${x.topic}`, text: `${x.text} ${alias('gbs')}`, body: x.text, source: x.source, url: x.url })),
     ...obs.infections.map((x, i): SpecItem => ({ kind: 'obs-inf', key: `oi${i}`, section: 'Obs & Gynae', group: 'Infections in pregnancy', title: x.condition, text: `${x.regimen} ${x.note ?? ''} pregnancy pregnant ${alias(x.condition)}`, regimen: x.regimen, duration: x.duration, note: x.note, source: x.source, url: x.url })),
