@@ -10,3 +10,6 @@ coverage/
 shots/
 __pycache__/
 .netlify
+
+# Manuscript drafts — keep unpublished research out of this public repo
+*.docx
