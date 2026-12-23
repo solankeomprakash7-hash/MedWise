@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { loadSurgeryGuide, loadSurgeryWhy, loadSurgicalProphylaxis } from '../lib/content';
+import { loadSurgeryGuide, loadSurgeryInfections, loadSurgeryWhy, loadSurgicalProphylaxis } from '../lib/content';
 
 describe('surgery guide', () => {
   const g = loadSurgeryGuide();
@@ -16,5 +16,10 @@ describe('surgery guide', () => {
   it('every surgical chip has a rationale (Trauma is Indian-table only)', () => {
     const w = loadSurgeryWhy();
     for (const c of ['General & GI', 'Orthopaedics', 'ENT', 'Eye', 'Cardiothoracic', 'Neuro', 'Urology', 'Plastic & breast', 'Transplant', 'Operations']) expect(w.groups[c], c).toBeTruthy();
+  });
+  it('every infection card points to a real Ward mode syndrome', async () => {
+    const { loadAmrtg } = await import('../lib/content');
+    const keys = new Set(loadAmrtg().map((e) => `${e.chapter_no}.${e.entry_no}`));
+    for (const x of loadSurgeryInfections().items) expect(keys.has(x.ward), x.id).toBe(true);
   });
 });

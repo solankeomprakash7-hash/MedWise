@@ -1,7 +1,7 @@
 'use client';
 /* Ward mode: chapter → syndrome → type of infection, every regimen read from ICMR AMRTG 2025 (data/amrtg-2025/entries.json).
    This file holds no drug, dose or regimen text. Nothing the user enters is saved or sent. */
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { AlertTriangle, ArrowLeft, ExternalLink, Info, Search } from 'lucide-react';
 import type { AmrtgEntry, AmrtgOption, WardDrug } from '@/lib/amrtg';
@@ -42,6 +42,8 @@ export function WardMode({ entries, drugs, checkedOn, finder }: Props) {
     });
   }, [q, syndromes]);
 
+  // Deep link from the Surgery page: /ward?s=4.5 opens that syndrome.
+  useEffect(() => { const k = new URLSearchParams(location.search).get('s'); if (k && syndromes.has(k)) setSel(k); }, [syndromes]);
   const rows = sel ? syndromes.get(sel) ?? [] : [];
   const head = rows[0];
 
