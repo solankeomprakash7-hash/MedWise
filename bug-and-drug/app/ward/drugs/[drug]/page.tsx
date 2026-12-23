@@ -4,7 +4,7 @@ import { SaveButton, TrackVisit } from '@/components/ShelfBits';
 import { ProGate } from '@/components/ProGate';
 import { FREE_BEDSIDE } from '@/lib/access';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ArrowRight, ChevronDown, Flag } from 'lucide-react';
+import { ArrowRight, ChevronDown, Flag } from 'lucide-react';
 import { AwareBadge } from '@/components/reference';
 import { Container } from '@/components/ui';
 import { DoseText } from '@/components/DrugMotion';
@@ -68,7 +68,6 @@ export default async function BedsidePage({ params }: Props) {
   return (
     <Container className="py-6 sm:py-10">
       <WardGate>
-        <Link href="/ward" className="label inline-flex min-h-11 items-center gap-1.5 !text-[0.8125rem] text-muted hover:text-ink"><ArrowLeft className="size-4" aria-hidden />Ward mode</Link>
         <article className="mt-3 rounded-[18px] border border-bench-rule bg-bench p-5 text-bench-ink sm:p-7">
           <header>
             <p className="label !text-[0.75rem] text-bench-muted">Bedside card · {p.className}</p>

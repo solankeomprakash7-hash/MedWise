@@ -35,7 +35,6 @@ export default async function ModulePage({ params }: Props) {
     <>
       <section className="border-b border-rule bg-paper/50">
         <Container className="py-10 sm:py-14">
-          <Link href="/learn" className="label inline-flex min-h-11 items-center gap-1.5 text-muted hover:text-ink">← All modules</Link>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <ModuleIcon name={m.icon} className="size-7 text-red" />
             <LevelBadge level={m.level} />

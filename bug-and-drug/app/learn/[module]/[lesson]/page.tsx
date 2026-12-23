@@ -47,7 +47,7 @@ export default async function LessonPage({ params }: Props) {
   const header = (minutes: number) => {
     return (
       <>
-        <Link href={`/learn/${m.id}`} className="label inline-flex min-h-11 items-center gap-1.5 text-muted hover:text-ink">← {m.title}</Link>
+        <i hidden data-crumb={`/learn/${m.id}`}>{m.title}</i>
         <div className="mt-6 flex flex-wrap items-center gap-2">
           <span className="label !text-[0.75rem] text-muted">Lesson {idx + 1} of {m.lessons.length} · {minutes} min read</span>
         </div>

@@ -185,11 +185,16 @@
 @keyframes page-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes reveal-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @keyframes bar-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes field-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes fade-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 @media (prefers-reduced-motion: no-preference) {
   /* Each page's content rises in once when you arrive. */
   .page-enter { animation: page-enter 0.5s var(--ease-calm) both; }
+  /* Home opens calmly: no whole-page fade (it flashed grey over the dark bench); its parts rise in one after another instead. */
+  .page-enter:has(.home-calm) { animation: none; }
+  .hero-in { animation: reveal-up 0.6s var(--ease-calm) both; animation-delay: var(--d, 0ms); }
+  .field-in { animation: field-in 1.6s ease-out 0.6s both; }
   /* Sections and cards rise in as they scroll into view. Browsers without scroll-linked animation
      simply show them, so nothing is ever hidden. */
   @supports (animation-timeline: view()) {

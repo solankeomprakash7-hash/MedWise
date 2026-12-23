@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowLeft, ChevronDown } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { Container } from '@/components/ui';
 import { ProGate } from '@/components/ProGate';
 import { LEVEL } from '@/components/ward/Reaches';
@@ -49,7 +49,6 @@ export default function ReachesPage() {
   };
   return (
     <Container className="max-w-3xl py-8 sm:py-12">
-      <Link href="/ward" className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-marker"><ArrowLeft className="size-4" aria-hidden />Ward</Link>
       <h1 className="mt-2 font-display text-[2rem] font-bold leading-tight">Does it reach the site?</h1>
       <p className="mt-2 text-ink-soft">A drug that kills the bug in the lab still fails if it can't get to the infection. Levels are shown as a share of the blood level, from published human studies. A drug not listed for a site means no data here yet, not that it fails.</p>
       <div className="mt-6">

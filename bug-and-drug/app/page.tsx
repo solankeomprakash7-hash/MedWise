@@ -15,6 +15,7 @@ import { AUDIENCE_BOOT } from '@/lib/audience';
 const AUD = ['student', 'clinician'] as const;
 import { StarButton } from '@/components/StarButton';
 import { HomeSearch } from '@/components/HomeSearch';
+import { Welcome } from '@/components/landing/Welcome';
 import { HomeShelf } from '@/components/ShelfBits';
 import { searchItems } from '@/lib/searchItems';
 import { InstallButton } from '@/components/help/InstallButton';
@@ -91,33 +92,34 @@ export default function Landing() {
     v === true ? <Check aria-label="Included" className="mx-auto size-5 text-green" /> : v === false ? <Minus aria-label="Not included" className="mx-auto size-5 text-rule-strong" /> : <span className="text-[1rem]">{v}</span>;
 
   return (
-    <div className="aud-fade">
+    <div className="aud-fade home-calm">
       <script dangerouslySetInnerHTML={{ __html: AUDIENCE_BOOT }} />
+      <Welcome />
       {/* The bench: the question, and a plate that answers it */}
       <section className="relative overflow-hidden bg-bench text-bench-ink">
         <div aria-hidden className="pointer-events-none absolute inset-0" style={{ backgroundImage: 'radial-gradient(circle at 76% 34%, rgb(167 150 255 / 0.08), transparent 42%)' }} />
         <HeroField />
         <Container className="relative grid grid-cols-[minmax(0,1fr)] items-start gap-6 pb-14 pt-6 sm:pt-12 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-12 lg:pb-24 lg:pt-20">
           <div className="min-w-0 lg:sticky lg:top-28">
-            <AudienceToggle />
             {AUD.map((a) => (
               <Aud key={a} v={a}>
-                <p className="font-mono text-[0.8125rem] uppercase tracking-[0.06em] text-bench-muted sm:text-[0.875rem]">{AUDIENCES[a].eyebrow}</p>
+                <p className="hero-in font-mono text-[0.8125rem] uppercase tracking-[0.06em] text-bench-muted sm:text-[0.875rem]" style={{ ['--d' as string]: '0ms' }}>{AUDIENCES[a].eyebrow}</p>
                 <div className="mt-3"><HeroTitle text={AUDIENCES[a].h1.text} lines={[...AUDIENCES[a].h1.lines]} /></div>
-                <p className="mt-4 max-w-xl text-[1.0625rem] leading-relaxed text-bench-muted sm:mt-5 sm:text-xl">
+                <p style={{ ['--d' as string]: '420ms' }} className="hero-in mt-4 max-w-xl text-[1.0625rem] leading-relaxed text-bench-muted sm:mt-5 sm:text-xl">
                   {AUDIENCES[a].sub}{a === 'student' && <span className="hidden sm:inline"> {drugs.length} antibiotics, {orgs.length} organisms, all in one place.</span>}
                 </p>
               </Aud>
             ))}
-            <div className="mt-5 sm:mt-7"><HomeSearch items={items} hints={{ student: AUDIENCES.student.searchHint, clinician: AUDIENCES.clinician.searchHint }} /></div>
+            <div className="hero-in mt-5 sm:mt-7" style={{ ['--d' as string]: '540ms' }}><HomeSearch items={items} hints={{ student: AUDIENCES.student.searchHint, clinician: AUDIENCES.clinician.searchHint }} /></div>
             {AUD.map((a) => (
               <Aud key={a} v={a}>
-                <div data-tour="matrix" className="mt-4 flex flex-wrap gap-2.5 sm:mt-5 sm:gap-3">
+                <div data-tour="matrix" style={{ ['--d' as string]: '660ms' }} className="hero-in mt-4 flex flex-wrap gap-2.5 sm:mt-5 sm:gap-3">
                   <StarButton href={AUDIENCES[a].primary.href} tone="agar">{AUDIENCES[a].primary.label}</StarButton>
                   <StarButton href={AUDIENCES[a].secondary.href} tone="bench">{AUDIENCES[a].secondary.label}</StarButton>
                 </div>
               </Aud>
             ))}
+            <div className="hero-in mt-6" style={{ ['--d' as string]: '780ms' }}><AudienceToggle /></div>
             <HomeShelf titles={Object.fromEntries(modules.map((m) => [m.id, m.title]))} />
             <p className="mt-4 hidden text-[0.9375rem] text-bench-muted sm:block">No sign-in needed.</p>
             <a href="#inside" className="mt-4 inline-flex min-h-11 items-center gap-1 font-semibold text-agar underline underline-offset-4 lg:hidden">New here? See the three ways in ↓</a>

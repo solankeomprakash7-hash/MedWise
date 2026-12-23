@@ -56,10 +56,6 @@ export default async function TbEntryPage({ params }: Props) {
       <section className="border-b border-bench-rule bg-bench text-bench-ink">
         <Container className="grid grid-cols-1 items-start gap-8 py-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_23rem] lg:gap-12">
           <div className="min-w-0">
-            <nav aria-label="Breadcrumb" className="label !text-[0.75rem] text-bench-muted">
-              <Link href="/reference" className="hover:text-bench-ink">Reference</Link> /{' '}
-              <Link href="/reference/tb" className="hover:text-bench-ink">TB drugs</Link> / <span className="text-bench-ink">{TB_KIND[e.kind].label}</span>
-            </nav>
             <p data-gs="kicker" className="label mt-5 !text-[0.8125rem]"><Gradient on="bench">{e.group}</Gradient></p>
             <h1 data-gs="title" className="mt-2 font-title text-[2.75rem] font-extrabold leading-[1.02] tracking-[-0.015em] sm:text-[4.5rem]">{e.name}</h1>
             <div data-gs="badges" className="mt-4 flex flex-wrap items-center gap-2">

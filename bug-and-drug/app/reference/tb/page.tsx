@@ -44,9 +44,6 @@ export default function TbIndex() {
     <DrugMotion>
       <section className="border-b border-bench-rule bg-bench text-bench-ink">
         <Container className="py-8 sm:py-12">
-          <nav aria-label="Breadcrumb" className="label !text-[0.75rem] text-bench-muted">
-            <Link href="/reference" className="hover:text-bench-ink">Reference</Link> / <span className="text-bench-ink">TB drugs</span>
-          </nav>
           <p data-gs="kicker" className="label mt-5 !text-[0.8125rem]"><Gradient on="bench">India · NTEP</Gradient></p>
           <h1 data-gs="title" className="mt-2 font-title text-[3rem] font-extrabold leading-[1] tracking-[-0.015em] sm:text-[5rem]">TB drugs</h1>
           <p data-gs="lead" className="mt-5 max-w-2xl font-serif text-[1.25rem] leading-[1.45] text-bench-ink/85 sm:text-[1.4375rem]">
