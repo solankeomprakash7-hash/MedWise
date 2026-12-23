@@ -17,7 +17,7 @@ export type SpecItem = FinderItem & Src & (
 );
 
 export const SECTIONS: Section[] = [
-  { name: 'Surgery', groups: ['General & GI', 'Orthopaedics', 'ENT', 'Eye', 'Cardiothoracic', 'Neuro', 'Urology', 'Transplant'] },
+  { name: 'Surgery', groups: ['General & GI', 'Orthopaedics', 'ENT', 'Eye', 'Cardiothoracic', 'Neuro', 'Urology', 'Plastic & breast', 'Transplant'] },
   { name: 'Obs & Gynae', groups: ['Operations', 'Labour: GBS', 'Infections in pregnancy', 'Pregnancy & breastfeeding'] },
   { name: 'Paediatrics', groups: ['Neonates', 'Children', 'Dose by drug'] },
 ];

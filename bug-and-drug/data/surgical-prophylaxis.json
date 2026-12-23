@@ -1,493 +1,793 @@
 {
-  "source": "ncdc-icmr-2025",
-  "chapter": "10.7 Surgical Prophylaxis",
-  "principles": [
-    "Routine antibiotic prophylaxis is not recommended for clean, non-prosthetic, uncomplicated surgery.",
-    "Give the dose within 60 minutes before incision; vancomycin and fluoroquinolones within 2 hours before incision.",
-    "A single dose is adequate for most procedures.",
-    "Repeat the dose if surgery lasts more than 4 hours.",
-    "Stop at wound closure, except in implant-based breast reconstruction, joint arthroplasty and cardiac procedures, where the best duration is unknown.",
-    "If cefazolin is not available, use cefuroxime 1.5 g IV instead.",
-    "Chlorhexidine gluconate (2–4%) bath or body wipes, preferably the day before and on the day of surgery, and hair clipping instead of shaving, reduce surgical site infection."
-  ],
-  "wounds": [
+ "source": "ncdc-icmr-2025",
+ "chapter": "10.7 Surgical Prophylaxis",
+ "principles": [
+  "Routine antibiotic prophylaxis is not recommended for clean, non-prosthetic, uncomplicated surgery.",
+  "Give the dose within 60 minutes before incision; vancomycin and fluoroquinolones within 2 hours before incision.",
+  "A single dose is adequate for most procedures.",
+  "Repeat the dose if surgery lasts more than 4 hours.",
+  "Stop at wound closure, except in implant-based breast reconstruction, joint arthroplasty and cardiac procedures, where the best duration is unknown.",
+  "If cefazolin is not available, use cefuroxime 1.5 g IV instead.",
+  "Chlorhexidine gluconate (2–4%) bath or body wipes, preferably the day before and on the day of surgery, and hair clipping instead of shaving, reduce surgical site infection."
+ ],
+ "wounds": [
+  {
+   "class": "Clean",
+   "criteria": "Elective, not emergency, non-traumatic, primarily closed; no acute inflammation; no break in technique; respiratory, gastrointestinal, biliary and genitourinary tracts not entered.",
+   "risk": "under 2%"
+  },
+  {
+   "class": "Clean-contaminated",
+   "criteria": "Urgent or emergency case that is otherwise clean; elective opening of the respiratory, gastrointestinal, biliary or genitourinary tract with minimal spillage (e.g. appendicectomy), not meeting infected urine or bile; minor break in technique.",
+   "risk": "under 10%"
+  },
+  {
+   "class": "Contaminated",
+   "criteria": "Non-purulent inflammation; gross spillage from the gastrointestinal tract; entry into the biliary or genitourinary tract with infected bile or urine; major break in technique; penetrating trauma under 4 hours old; chronic open wounds to be grafted or covered.",
+   "risk": "about 20%"
+  },
+  {
+   "class": "Dirty",
+   "criteria": "Purulent inflammation (e.g. abscess); perforation of the respiratory, gastrointestinal, biliary or genitourinary tract before surgery; penetrating trauma over 4 hours old.",
+   "risk": "about 40%"
+  }
+ ],
+ "groups": [
+  {
+   "id": "general",
+   "name": "General and GI surgery",
+   "rows": [
     {
-      "class": "Clean",
-      "criteria": "Elective, not emergency, non-traumatic, primarily closed; no acute inflammation; no break in technique; respiratory, gastrointestinal, biliary and genitourinary tracts not entered.",
-      "risk": "under 2%"
+     "op": "Oesophagus",
+     "bugs": "S. aureus, streptococci",
+     "drug": "Cefazolin",
+     "dose": "1–2 g IV"
     },
     {
-      "class": "Clean-contaminated",
-      "criteria": "Urgent or emergency case that is otherwise clean; elective opening of the respiratory, gastrointestinal, biliary or genitourinary tract with minimal spillage (e.g. appendicectomy), not meeting infected urine or bile; minor break in technique.",
-      "risk": "under 10%"
+     "op": "Gastroduodenal",
+     "bugs": "Gram-positive cocci, enteric Gram-negative bacilli",
+     "drug": "Cefazolin",
+     "dose": "1–2 g IV"
     },
     {
-      "class": "Contaminated",
-      "criteria": "Non-purulent inflammation; gross spillage from the gastrointestinal tract; entry into the biliary or genitourinary tract with infected bile or urine; major break in technique; penetrating trauma under 4 hours old; chronic open wounds to be grafted or covered.",
-      "risk": "about 20%"
+     "op": "Biliary",
+     "bugs": "Enteric Gram-negative bacilli",
+     "drug": "Cefazolin",
+     "dose": "1–2 g IV"
     },
     {
-      "class": "Dirty",
-      "criteria": "Purulent inflammation (e.g. abscess); perforation of the respiratory, gastrointestinal, biliary or genitourinary tract before surgery; penetrating trauma over 4 hours old.",
-      "risk": "about 40%"
+     "op": "Appendicectomy for uncomplicated appendicitis",
+     "bugs": "Enteric Gram-negative bacilli, anaerobes",
+     "drug": "Cefuroxime",
+     "dose": "1–2 g IV",
+     "note": "India note: Cefuroxime has unreliable anaerobic (B. fragilis) cover. Add metronidazole 500 mg IV, as the ASHP row above does."
+    },
+    {
+     "op": "Small intestine, not obstructed",
+     "drug": "Cefazolin",
+     "dose": "1–2 g IV",
+     "note": "The dose column also lists “+500 mg”; only cefazolin is named for this row."
+    },
+    {
+     "op": "Small intestine, obstructed",
+     "drug": "Cefazolin + metronidazole",
+     "dose": "1–2 g IV + 500 mg"
+    },
+    {
+     "op": "Colorectal",
+     "bugs": "Enteric Gram-negative bacilli, anaerobes",
+     "drug": "Cefazolin + metronidazole",
+     "dose": "1–2 g IV + 500 mg"
+    },
+    {
+     "op": "Breast and hernia",
+     "bugs": "S. aureus, S. epidermidis",
+     "drug": "Cefazolin",
+     "dose": "1–2 g IV"
     }
-  ],
-  "groups": [
+   ]
+  },
+  {
+   "id": "obgy",
+   "name": "Obstetrics and gynaecology",
+   "rows": [
     {
-      "id": "general",
-      "name": "General and GI surgery",
-      "rows": [
-        {
-          "op": "Oesophagus",
-          "bugs": "S. aureus, streptococci",
-          "drug": "Cefazolin",
-          "dose": "1–2 g IV"
-        },
-        {
-          "op": "Gastroduodenal",
-          "bugs": "Gram-positive cocci, enteric Gram-negative bacilli",
-          "drug": "Cefazolin",
-          "dose": "1–2 g IV"
-        },
-        {
-          "op": "Biliary",
-          "bugs": "Enteric Gram-negative bacilli",
-          "drug": "Cefazolin",
-          "dose": "1–2 g IV"
-        },
-        {
-          "op": "Appendicectomy for uncomplicated appendicitis",
-          "bugs": "Enteric Gram-negative bacilli, anaerobes",
-          "drug": "Cefuroxime",
-          "dose": "1–2 g IV",
-          "note": "India note: Cefuroxime has unreliable anaerobic (B. fragilis) cover. Add metronidazole 500 mg IV, as the ASHP row above does."
-        },
-        {
-          "op": "Small intestine, not obstructed",
-          "drug": "Cefazolin",
-          "dose": "1–2 g IV",
-          "note": "The dose column also lists “+500 mg”; only cefazolin is named for this row."
-        },
-        {
-          "op": "Small intestine, obstructed",
-          "drug": "Cefazolin + metronidazole",
-          "dose": "1–2 g IV + 500 mg"
-        },
-        {
-          "op": "Colorectal",
-          "bugs": "Enteric Gram-negative bacilli, anaerobes",
-          "drug": "Cefazolin + metronidazole",
-          "dose": "1–2 g IV + 500 mg"
-        },
-        {
-          "op": "Breast and hernia",
-          "bugs": "S. aureus, S. epidermidis",
-          "drug": "Cefazolin",
-          "dose": "1–2 g IV"
-        }
-      ]
+     "op": "Caesarean section",
+     "drug": "Cefazolin",
+     "dose": "1–2 g IV"
     },
     {
-      "id": "obgy",
-      "name": "Obstetrics and gynaecology",
-      "rows": [
-        {
-          "op": "Caesarean section",
-          "drug": "Cefazolin",
-          "dose": "1–2 g IV"
-        },
-        {
-          "op": "Hysterectomy",
-          "drug": "Cefazolin",
-          "dose": "1–2 g IV"
-        }
-      ]
-    },
-    {
-      "id": "cardio",
-      "name": "Thoracic, cardiac and vascular",
-      "rows": [
-        {
-          "op": "Thoracic",
-          "bugs": "S. aureus, S. epidermidis",
-          "drug": "Cefazolin",
-          "dose": "1–2 g IV"
-        },
-        {
-          "op": "Vascular",
-          "bugs": "S. aureus, S. epidermidis, enteric Gram-negative bacilli",
-          "drug": "Cefazolin",
-          "dose": "1–2 g IV"
-        },
-        {
-          "op": "Heart or lung transplant",
-          "drug": "Cefazolin",
-          "dose": "1–2 g IV"
-        }
-      ]
-    },
-    {
-      "id": "neuro",
-      "name": "Neurosurgery",
-      "rows": [
-        {
-          "op": "Neurosurgery",
-          "drug": "Cefazolin",
-          "dose": "1–2 g IV"
-        }
-      ]
-    },
-    {
-      "id": "uro",
-      "name": "Urology",
-      "rows": [
-        {
-          "op": "Clean, with entry into the urinary tract",
-          "drug": "Cefazolin",
-          "note": "A single dose of an aminoglycoside may be added when prosthetic material is placed (e.g. penile prosthesis)."
-        },
-        {
-          "op": "Clean, without entry into the urinary tract",
-          "drug": "Cefazolin",
-          "note": "A single dose of an aminoglycoside may be added when prosthetic material is placed (e.g. penile prosthesis)."
-        },
-        {
-          "op": "Lower tract instrumentation with risk factors for infection, including transrectal prostate biopsy",
-          "drug": "Fluoroquinolone or cefazolin"
-        }
-      ]
-    },
-    {
-      "id": "transplant",
-      "name": "Transplant",
-      "rows": [
-        {
-          "op": "Liver transplant",
-          "drug": "Piperacillin-tazobactam",
-          "dose": "4.5 g"
-        }
-      ]
+     "op": "Hysterectomy",
+     "drug": "Cefazolin",
+     "dose": "1–2 g IV"
     }
-  ],
-  "ortho": "The guideline has no separate orthopaedic row. For joint arthroplasty it says only that the best duration beyond wound closure is unknown; follow your hospital policy.",
-  "specialties": [
+   ]
+  },
+  {
+   "id": "cardio",
+   "name": "Thoracic, cardiac and vascular",
+   "rows": [
     {
-      "id": "sp-general",
-      "name": "General surgery",
-      "rows": [
-        {
-          "op": "Elective laparoscopic cholecystectomy (low risk)",
-          "give": false,
-          "regimen": "No antibiotic",
-          "allergy": "Clindamycin 900 mg IV + gentamicin 5 mg/kg IV, or aztreonam 2 g, or ciprofloxacin 400 mg IV",
-          "timing": "Within 60 min before incision",
-          "redose": "Cefazolin every 4 h; clindamycin every 6 h",
-          "duration": "Single dose; not beyond 24 h",
-          "source": "ASHP/IDSA/SIS/SHEA 2013",
-          "url": "https://eguideline.guidelinecentral.com/i/109326-ashp-surgical-prophylaxis-guidelines/12",
-          "note": "Give cefazolin 2 g IV only if high risk: emergency, age over 70, conversion to open, acute cholecystitis, jaundice, pregnancy, immunosuppression or non-functioning gallbladder."
-        },
-        {
-          "op": "Appendicectomy (not perforated)",
-          "give": true,
-          "regimen": "Cefazolin 2 g IV + metronidazole 500 mg IV (or cefoxitin 2 g IV)",
-          "allergy": "Clindamycin 900 mg + gentamicin 5 mg/kg, or metronidazole 500 mg + gentamicin 5 mg/kg",
-          "timing": "Within 60 min before incision",
-          "redose": "Cefoxitin every 2 h; metronidazole every 6–8 h",
-          "duration": "Single dose; no doses after closure if uncomplicated",
-          "source": "ASHP/IDSA/SIS/SHEA 2013",
-          "url": "https://eguideline.guidelinecentral.com/i/109326-ashp-surgical-prophylaxis-guidelines/12"
-        },
-        {
-          "op": "Colorectal surgery",
-          "give": true,
-          "regimen": "Cefazolin 2 g IV + metronidazole 500 mg IV, with oral neomycin 1 g + erythromycin base 1 g at 1, 2 and 3 h before surgery when a bowel prep is used",
-          "allergy": "Clindamycin + gentamicin, or metronidazole + gentamicin",
-          "timing": "IV dose within 60 min before incision",
-          "redose": "Cefazolin every 4 h; metronidazole every 6–8 h",
-          "duration": "Stop within 24 h",
-          "source": "ASHP/IDSA/SIS/SHEA 2013",
-          "url": "https://eguideline.guidelinecentral.com/i/109326-ashp-surgical-prophylaxis-guidelines/12"
-        },
-        {
-          "op": "Hernia repair with mesh",
-          "give": true,
-          "regimen": "Cefazolin 2 g IV (3 g if ≥120 kg)",
-          "allergy": "Clindamycin 900 mg IV or vancomycin 15 mg/kg IV",
-          "timing": "Within 60 min (vancomycin within 120 min)",
-          "redose": "Cefazolin every 4 h",
-          "duration": "Single dose",
-          "source": "ASHP/IDSA/SIS/SHEA 2013",
-          "url": "https://eguideline.guidelinecentral.com/i/109326-ashp-surgical-prophylaxis-guidelines/12"
-        },
-        {
-          "op": "Breast surgery",
-          "give": true,
-          "regimen": "Cefazolin 2 g IV (3 g if ≥120 kg)",
-          "allergy": "Clindamycin 900 mg IV or vancomycin 15 mg/kg IV",
-          "timing": "Within 60 min (vancomycin within 120 min)",
-          "redose": "Cefazolin every 4 h",
-          "duration": "Single dose",
-          "source": "ASHP/IDSA/SIS/SHEA 2013",
-          "url": "https://eguideline.guidelinecentral.com/i/109326-ashp-surgical-prophylaxis-guidelines/12"
-        }
-      ]
+     "op": "Thoracic",
+     "bugs": "S. aureus, S. epidermidis",
+     "drug": "Cefazolin",
+     "dose": "1–2 g IV"
     },
     {
-      "id": "sp-obs",
-      "name": "Obstetrics",
-      "rows": [
-        {
-          "op": "Caesarean section (all, planned or emergency)",
-          "give": true,
-          "regimen": "Cefazolin 1 g IV if 80 kg or less; 2 g above 80 kg",
-          "allergy": "Severe penicillin/cephalosporin allergy: clindamycin 900 mg IV + gentamicin 5 mg/kg IV, single dose",
-          "timing": "Within 60 min before skin incision; if emergency, as soon as possible after incision",
-          "redose": "Extra dose if over 4 h or blood loss over 1500 mL",
-          "duration": "Single dose",
-          "source": "ACOG Practice Bulletin 199 (2018)",
-          "url": "https://www.acog.org/clinical/clinical-guidance/practice-bulletin/articles/2018/09/use-of-prophylactic-antibiotics-in-labor-and-delivery"
-        }
-      ]
+     "op": "Vascular",
+     "bugs": "S. aureus, S. epidermidis, enteric Gram-negative bacilli",
+     "drug": "Cefazolin",
+     "dose": "1–2 g IV"
     },
     {
-      "id": "sp-gyn",
-      "name": "Gynaecology",
-      "rows": [
-        {
-          "op": "Hysterectomy (abdominal, vaginal, laparoscopic, robotic)",
-          "give": true,
-          "regimen": "Cefazolin 2 g IV (3 g if 120 kg or more)",
-          "allergy": "Metronidazole or clindamycin + gentamicin or aztreonam",
-          "timing": "Within 60 min before incision (quinolones, vancomycin: 2 h)",
-          "redose": "At 2 half-lives from the first dose, or with heavy blood loss",
-          "duration": "Single dose",
-          "source": "ACOG Practice Bulletin 195 (2018)",
-          "url": "https://www.guidelinecentral.com/guideline/308434/"
-        },
-        {
-          "op": "Uterine evacuation (induced abortion or early pregnancy loss)",
-          "give": true,
-          "regimen": "Doxycycline 200 mg orally before the procedure",
-          "allergy": "",
-          "timing": "Before the procedure",
-          "redose": "",
-          "duration": "",
-          "source": "ACOG Practice Bulletin 195 (2018)",
-          "url": "https://www.guidelinecentral.com/guideline/308434/"
-        },
-        {
-          "op": "Hysteroscopy (routine)",
-          "give": false,
-          "regimen": "",
-          "allergy": "",
-          "timing": "",
-          "redose": "",
-          "duration": "",
-          "source": "ACOG Practice Bulletin 195 (2018)",
-          "url": "https://www.guidelinecentral.com/guideline/308434/"
-        },
-        {
-          "op": "Sonohysterography",
-          "give": false,
-          "regimen": "",
-          "allergy": "",
-          "timing": "",
-          "redose": "",
-          "duration": "",
-          "source": "ACOG Practice Bulletin 195 (2018)",
-          "url": "https://www.guidelinecentral.com/guideline/308434/"
-        },
-        {
-          "op": "IUD insertion",
-          "give": false,
-          "regimen": "",
-          "allergy": "",
-          "timing": "",
-          "redose": "",
-          "duration": "",
-          "source": "ACOG Practice Bulletin 195 (2018)",
-          "url": "https://www.guidelinecentral.com/guideline/308434/"
-        }
-      ]
-    },
-    {
-      "id": "sp-ortho",
-      "name": "Orthopaedics",
-      "rows": [
-        {
-          "op": "Joint replacement",
-          "give": true,
-          "regimen": "Cefazolin (first-generation cephalosporin)",
-          "allergy": "Clindamycin or vancomycin",
-          "timing": "Within 60 min (vancomycin within 120 min)",
-          "redose": "Cefazolin every 4 h",
-          "duration": "Under 24 h",
-          "source": "ASHP/IDSA/SIS/SHEA 2013",
-          "url": "https://eguideline.guidelinecentral.com/i/109326-ashp-surgical-prophylaxis-guidelines/12"
-        },
-        {
-          "op": "Hip fracture or other internal fixation",
-          "give": true,
-          "regimen": "Cefazolin",
-          "allergy": "Clindamycin or vancomycin",
-          "timing": "Within 60 min (vancomycin within 120 min)",
-          "redose": "Cefazolin every 4 h",
-          "duration": "Under 24 h",
-          "source": "ASHP/IDSA/SIS/SHEA 2013",
-          "url": "https://eguideline.guidelinecentral.com/i/109326-ashp-surgical-prophylaxis-guidelines/12"
-        },
-        {
-          "op": "Spine surgery, with or without implants",
-          "give": true,
-          "regimen": "Cefazolin",
-          "allergy": "Clindamycin or vancomycin",
-          "timing": "Within 60 min (vancomycin within 120 min)",
-          "redose": "Cefazolin every 4 h",
-          "duration": "Single dose or under 24 h",
-          "source": "ASHP/IDSA/SIS/SHEA 2013",
-          "url": "https://eguideline.guidelinecentral.com/i/109326-ashp-surgical-prophylaxis-guidelines/12"
-        }
-      ]
-    },
-    {
-      "id": "sp-ent",
-      "name": "ENT, head and neck",
-      "rows": [
-        {
-          "op": "Clean head and neck surgery (e.g. thyroid, parotid)",
-          "give": false,
-          "regimen": "",
-          "allergy": "",
-          "timing": "",
-          "redose": "",
-          "duration": "",
-          "source": "ASHP/IDSA/SIS/SHEA 2013",
-          "url": "https://eguideline.guidelinecentral.com/i/109326-ashp-surgical-prophylaxis-guidelines/12"
-        },
-        {
-          "op": "Clean-contaminated head and neck (through mouth or throat, cancer surgery)",
-          "give": true,
-          "regimen": "Cefazolin + metronidazole, or cefuroxime + metronidazole, or ampicillin-sulbactam",
-          "allergy": "Clindamycin",
-          "timing": "Within 60 min before incision",
-          "redose": "Cefazolin every 4 h",
-          "duration": "Under 24 h",
-          "source": "ASHP/IDSA/SIS/SHEA 2013",
-          "url": "https://eguideline.guidelinecentral.com/i/109326-ashp-surgical-prophylaxis-guidelines/12"
-        },
-        {
-          "op": "Ear surgery",
-          "give": true,
-          "regimen": "Cefazolin",
-          "allergy": "Clindamycin",
-          "timing": "Within 60 min before incision",
-          "redose": "Cefazolin every 4 h; clindamycin every 6 h",
-          "duration": "Most need no post-op dose; under 24 h if used",
-          "source": "Stanford Health Care surgical prophylaxis guideline (2024)",
-          "url": "https://med.stanford.edu/content/dam/sm/bugsanddrugs/documents/clinicalpathways/SHC-Surgical-Prophylaxis-ABX-Guideline.pdf"
-        },
-        {
-          "op": "Sinus surgery",
-          "give": true,
-          "regimen": "Cefazolin (add metronidazole if the oral mucosa is breached)",
-          "allergy": "Clindamycin",
-          "timing": "Within 60 min before incision",
-          "redose": "Cefazolin every 4 h",
-          "duration": "Most need no post-op dose; under 24 h if used",
-          "source": "Stanford Health Care surgical prophylaxis guideline (2024)",
-          "url": "https://med.stanford.edu/content/dam/sm/bugsanddrugs/documents/clinicalpathways/SHC-Surgical-Prophylaxis-ABX-Guideline.pdf"
-        }
-      ]
-    },
-    {
-      "id": "sp-eye",
-      "name": "Ophthalmology",
-      "rows": [
-        {
-          "op": "Cataract surgery",
-          "give": true,
-          "regimen": "Intracameral cefuroxime 1 mg in 0.1 mL at the end of surgery",
-          "allergy": "Moxifloxacin 0.15% intracameral (SA Health)",
-          "timing": "End of surgery",
-          "redose": "",
-          "duration": "Single dose",
-          "source": "ESCRS endophthalmitis guideline (2018)",
-          "url": "https://www.escrs.org/media/uljgvpn1/english_2018_updated.pdf"
-        },
-        {
-          "op": "External vitreous procedures",
-          "give": true,
-          "regimen": "Cefazolin subconjunctival injection at the end of surgery",
-          "allergy": "Moxifloxacin 0.15% intracameral",
-          "timing": "End of surgery",
-          "redose": "",
-          "duration": "Single dose",
-          "source": "SA Health surgical prophylaxis, ophthalmic appendix (2021)",
-          "url": "https://www.sahealth.sa.gov.au/wps/wcm/connect/public+content/sa+health+internet/resources/appendix+9+ophthalmic+surgery"
-        },
-        {
-          "op": "Internal vitreous procedures",
-          "give": false,
-          "regimen": "",
-          "allergy": "",
-          "timing": "",
-          "redose": "",
-          "duration": "",
-          "source": "SA Health surgical prophylaxis, ophthalmic appendix (2021)",
-          "url": "https://www.sahealth.sa.gov.au/wps/wcm/connect/public+content/sa+health+internet/resources/appendix+9+ophthalmic+surgery"
-        },
-        {
-          "op": "Clean extra-ocular surgery (squint, lids, conjunctiva)",
-          "give": false,
-          "regimen": "",
-          "allergy": "",
-          "timing": "",
-          "redose": "",
-          "duration": "",
-          "source": "SA Health surgical prophylaxis, ophthalmic appendix (2021)",
-          "url": "https://www.sahealth.sa.gov.au/wps/wcm/connect/public+content/sa+health+internet/resources/appendix+9+ophthalmic+surgery"
-        },
-        {
-          "op": "Dacryocystorhinostomy and other possibly infected sites",
-          "give": false,
-          "regimen": "Treat any infection found; no routine IV prophylaxis",
-          "allergy": "",
-          "timing": "",
-          "redose": "",
-          "duration": "",
-          "source": "SA Health surgical prophylaxis, ophthalmic appendix (2021)",
-          "url": "https://www.sahealth.sa.gov.au/wps/wcm/connect/public+content/sa+health+internet/resources/appendix+9+ophthalmic+surgery"
-        }
-      ]
+     "op": "Heart or lung transplant",
+     "drug": "Cefazolin",
+     "dose": "1–2 g IV"
     }
-  ],
-  "specialtyRules": [
+   ]
+  },
+  {
+   "id": "neuro",
+   "name": "Neurosurgery",
+   "rows": [
     {
-      "text": "Give the dose within 60 minutes before incision; vancomycin and fluoroquinolones need 120 minutes because of the long infusion.",
-      "source": "ASHP/IDSA/SIS/SHEA 2013",
-      "url": "https://eguideline.guidelinecentral.com/i/109326-ashp-surgical-prophylaxis-guidelines/12"
-    },
-    {
-      "text": "Re-dose when surgery outlasts two half-lives of the drug (cefazolin 4 h, clindamycin 6 h) or blood loss exceeds 1500 mL.",
-      "source": "ASHP/IDSA/SIS/SHEA 2013",
-      "url": "https://eguideline.guidelinecentral.com/i/109326-ashp-surgical-prophylaxis-guidelines/12"
-    },
-    {
-      "text": "Do not continue prophylaxis after the operation ends.",
-      "source": "WHO Global guidelines for the prevention of SSI (2018)",
-      "url": "https://www.who.int/publications/i/item/9789241550475"
-    },
-    {
-      "text": "Vancomycin is not for routine prophylaxis in any procedure; keep it for proven or high-risk MRSA.",
-      "source": "ASHP/IDSA/SIS/SHEA 2013",
-      "url": "https://eguideline.guidelinecentral.com/i/109326-ashp-surgical-prophylaxis-guidelines/12"
-    },
-    {
-      "text": "Intracameral vancomycin should not be used in eye surgery (risk of haemorrhagic occlusive retinal vasculitis).",
-      "source": "SA Health surgical prophylaxis, ophthalmic appendix (2021)",
-      "url": "https://www.sahealth.sa.gov.au/wps/wcm/connect/public+content/sa+health+internet/resources/appendix+9+ophthalmic+surgery"
+     "op": "Neurosurgery",
+     "drug": "Cefazolin",
+     "dose": "1–2 g IV"
     }
-  ],
-  "last_reviewed": null
+   ]
+  },
+  {
+   "id": "uro",
+   "name": "Urology",
+   "rows": [
+    {
+     "op": "Clean, with entry into the urinary tract",
+     "drug": "Cefazolin",
+     "note": "A single dose of an aminoglycoside may be added when prosthetic material is placed (e.g. penile prosthesis)."
+    },
+    {
+     "op": "Clean, without entry into the urinary tract",
+     "drug": "Cefazolin",
+     "note": "A single dose of an aminoglycoside may be added when prosthetic material is placed (e.g. penile prosthesis)."
+    },
+    {
+     "op": "Lower tract instrumentation with risk factors for infection, including transrectal prostate biopsy",
+     "drug": "Fluoroquinolone or cefazolin"
+    }
+   ]
+  },
+  {
+   "id": "transplant",
+   "name": "Transplant",
+   "rows": [
+    {
+     "op": "Liver transplant",
+     "drug": "Piperacillin-tazobactam",
+     "dose": "4.5 g"
+    }
+   ]
+  }
+ ],
+ "ortho": "The guideline has no separate orthopaedic row. For joint arthroplasty it says only that the best duration beyond wound closure is unknown; follow your hospital policy.",
+ "specialties": [
+  {
+   "id": "sp-general",
+   "name": "General surgery",
+   "rows": [
+    {
+     "op": "Elective laparoscopic cholecystectomy (low risk)",
+     "give": false,
+     "regimen": "No antibiotic",
+     "allergy": "Clindamycin 900 mg IV + gentamicin 5 mg/kg IV, or aztreonam 2 g, or ciprofloxacin 400 mg IV",
+     "timing": "Within 60 min before incision",
+     "redose": "Cefazolin every 4 h; clindamycin every 6 h",
+     "duration": "Single dose; not beyond 24 h",
+     "source": "ASHP/IDSA/SIS/SHEA 2013",
+     "url": "https://eguideline.guidelinecentral.com/i/109326-ashp-surgical-prophylaxis-guidelines/12",
+     "note": "Give cefazolin 2 g IV only if high risk: emergency, age over 70, conversion to open, acute cholecystitis, jaundice, pregnancy, immunosuppression or non-functioning gallbladder."
+    },
+    {
+     "op": "Appendicectomy (not perforated)",
+     "give": true,
+     "regimen": "Cefazolin 2 g IV + metronidazole 500 mg IV (or cefoxitin 2 g IV)",
+     "allergy": "Clindamycin 900 mg + gentamicin 5 mg/kg, or metronidazole 500 mg + gentamicin 5 mg/kg",
+     "timing": "Within 60 min before incision",
+     "redose": "Cefoxitin every 2 h; metronidazole every 6–8 h",
+     "duration": "Single dose; no doses after closure if uncomplicated",
+     "source": "ASHP/IDSA/SIS/SHEA 2013",
+     "url": "https://eguideline.guidelinecentral.com/i/109326-ashp-surgical-prophylaxis-guidelines/12"
+    },
+    {
+     "op": "Colorectal surgery",
+     "give": true,
+     "regimen": "Cefazolin 2 g IV + metronidazole 500 mg IV, with oral neomycin 1 g + erythromycin base 1 g at 1, 2 and 3 h before surgery when a bowel prep is used",
+     "allergy": "Clindamycin + gentamicin, or metronidazole + gentamicin",
+     "timing": "IV dose within 60 min before incision",
+     "redose": "Cefazolin every 4 h; metronidazole every 6–8 h",
+     "duration": "Stop within 24 h",
+     "source": "ASHP/IDSA/SIS/SHEA 2013",
+     "url": "https://eguideline.guidelinecentral.com/i/109326-ashp-surgical-prophylaxis-guidelines/12"
+    },
+    {
+     "op": "Hernia repair with mesh",
+     "give": true,
+     "regimen": "Cefazolin 2 g IV (3 g if ≥120 kg)",
+     "allergy": "Clindamycin 900 mg IV or vancomycin 15 mg/kg IV",
+     "timing": "Within 60 min (vancomycin within 120 min)",
+     "redose": "Cefazolin every 4 h",
+     "duration": "Single dose",
+     "source": "ASHP/IDSA/SIS/SHEA 2013",
+     "url": "https://eguideline.guidelinecentral.com/i/109326-ashp-surgical-prophylaxis-guidelines/12"
+    },
+    {
+     "op": "Breast surgery",
+     "give": true,
+     "regimen": "Cefazolin 2 g IV (3 g if ≥120 kg)",
+     "allergy": "Clindamycin 900 mg IV or vancomycin 15 mg/kg IV",
+     "timing": "Within 60 min (vancomycin within 120 min)",
+     "redose": "Cefazolin every 4 h",
+     "duration": "Single dose",
+     "source": "ASHP/IDSA/SIS/SHEA 2013",
+     "url": "https://eguideline.guidelinecentral.com/i/109326-ashp-surgical-prophylaxis-guidelines/12"
+    },
+    {
+     "op": "Open biliary tract surgery",
+     "give": true,
+     "regimen": "Cefazolin 2 g IV (alternatives: cefotetan, cefoxitin, ceftriaxone, ampicillin-sulbactam)",
+     "allergy": "Clindamycin or vancomycin + gentamicin, aztreonam or a fluoroquinolone; or metronidazole + gentamicin or a fluoroquinolone",
+     "timing": "Within 60 min before incision (vancomycin or a fluoroquinolone: within 120 min)",
+     "redose": "Cefazolin every 4 h if surgery is longer",
+     "duration": "Single dose; under 24 h",
+     "source": "ASHP/IDSA/SIS/SHEA 2013",
+     "url": "https://www.ashp.org/surgical-guidelines",
+     "note": "Ceftriaxone only when acute cholecystitis or biliary infection needs treatment anyway, not for biliary colic."
+    },
+    {
+     "op": "Laparoscopic cholecystectomy, high risk",
+     "give": true,
+     "regimen": "Cefazolin 2 g IV",
+     "allergy": "Clindamycin or vancomycin + gentamicin, aztreonam or a fluoroquinolone",
+     "timing": "Within 60 min before incision (vancomycin or a fluoroquinolone: within 120 min)",
+     "redose": "Cefazolin every 4 h if surgery is longer",
+     "duration": "Single dose; under 24 h",
+     "source": "ASHP/IDSA/SIS/SHEA 2013",
+     "url": "https://www.ashp.org/surgical-guidelines",
+     "note": "High risk = emergency, diabetes, over 120 min, gallbladder rupture, age over 70, conversion to open, ASA 3 or more, colic in the last 30 days, acute cholecystitis, bile spillage, jaundice, pregnancy, non-functioning gallbladder, immunosuppression. Many risks are only known during surgery, so one dose for every laparoscopic cholecystectomy is reasonable."
+    },
+    {
+     "op": "Gastroduodenal surgery, bariatric, pancreaticoduodenectomy (lumen entered)",
+     "give": true,
+     "regimen": "Cefazolin 2 g IV (higher dose in morbid obesity)",
+     "allergy": "Clindamycin or vancomycin + gentamicin, aztreonam or a fluoroquinolone",
+     "timing": "Within 60 min before incision (vancomycin or a fluoroquinolone: within 120 min)",
+     "redose": "Cefazolin every 4 h if surgery is longer",
+     "duration": "Single dose; under 24 h",
+     "source": "ASHP/IDSA/SIS/SHEA 2013",
+     "url": "https://www.ashp.org/surgical-guidelines",
+     "note": "Antireflux surgery and vagotomy (lumen not entered): give only if high risk: acid suppression, perforation, obstruction, bleeding, morbid obesity, ASA 3 or more, cancer."
+    },
+    {
+     "op": "Small bowel surgery, not obstructed",
+     "give": true,
+     "regimen": "Cefazolin 2 g IV",
+     "allergy": "Clindamycin + gentamicin, aztreonam or a fluoroquinolone",
+     "timing": "Within 60 min before incision (vancomycin or a fluoroquinolone: within 120 min)",
+     "redose": "Cefazolin every 4 h if surgery is longer",
+     "duration": "Single dose; under 24 h",
+     "source": "ASHP/IDSA/SIS/SHEA 2013",
+     "url": "https://www.ashp.org/surgical-guidelines"
+    },
+    {
+     "op": "Small bowel surgery, obstructed",
+     "give": true,
+     "regimen": "Cefazolin 2 g IV + metronidazole 500 mg IV, or cefoxitin, or cefotetan",
+     "allergy": "Metronidazole + gentamicin or a fluoroquinolone",
+     "timing": "Within 60 min before incision (vancomycin or a fluoroquinolone: within 120 min)",
+     "redose": "Cefazolin every 4 h; metronidazole every 6–8 h",
+     "duration": "Single dose; under 24 h",
+     "source": "ASHP/IDSA/SIS/SHEA 2013",
+     "url": "https://www.ashp.org/surgical-guidelines"
+    },
+    {
+     "op": "Hernia repair without mesh",
+     "give": true,
+     "regimen": "Cefazolin 2 g IV (3 g if 120 kg or more)",
+     "allergy": "Clindamycin or vancomycin",
+     "timing": "Within 60 min before incision (vancomycin or a fluoroquinolone: within 120 min)",
+     "redose": "Cefazolin every 4 h if surgery is longer",
+     "duration": "Single dose; under 24 h",
+     "source": "ASHP/IDSA/SIS/SHEA 2013",
+     "url": "https://www.ashp.org/surgical-guidelines",
+     "note": "ASHP advises prophylaxis for all hernia repairs; the risk is higher with mesh, and an infected mesh often has to come out."
+    }
+   ]
+  },
+  {
+   "id": "sp-obs",
+   "name": "Obstetrics",
+   "rows": [
+    {
+     "op": "Caesarean section (all, planned or emergency)",
+     "give": true,
+     "regimen": "Cefazolin 1 g IV if 80 kg or less; 2 g above 80 kg",
+     "allergy": "Severe penicillin/cephalosporin allergy: clindamycin 900 mg IV + gentamicin 5 mg/kg IV, single dose",
+     "timing": "Within 60 min before skin incision; if emergency, as soon as possible after incision",
+     "redose": "Extra dose if over 4 h or blood loss over 1500 mL",
+     "duration": "Single dose",
+     "source": "ACOG Practice Bulletin 199 (2018)",
+     "url": "https://www.acog.org/clinical/clinical-guidance/practice-bulletin/articles/2018/09/use-of-prophylactic-antibiotics-in-labor-and-delivery"
+    }
+   ]
+  },
+  {
+   "id": "sp-gyn",
+   "name": "Gynaecology",
+   "rows": [
+    {
+     "op": "Hysterectomy (abdominal, vaginal, laparoscopic, robotic)",
+     "give": true,
+     "regimen": "Cefazolin 2 g IV (3 g if 120 kg or more)",
+     "allergy": "Metronidazole or clindamycin + gentamicin or aztreonam",
+     "timing": "Within 60 min before incision (quinolones, vancomycin: 2 h)",
+     "redose": "At 2 half-lives from the first dose, or with heavy blood loss",
+     "duration": "Single dose",
+     "source": "ACOG Practice Bulletin 195 (2018)",
+     "url": "https://www.guidelinecentral.com/guideline/308434/"
+    },
+    {
+     "op": "Uterine evacuation (induced abortion or early pregnancy loss)",
+     "give": true,
+     "regimen": "Doxycycline 200 mg orally before the procedure",
+     "allergy": "",
+     "timing": "Before the procedure",
+     "redose": "",
+     "duration": "",
+     "source": "ACOG Practice Bulletin 195 (2018)",
+     "url": "https://www.guidelinecentral.com/guideline/308434/"
+    },
+    {
+     "op": "Hysteroscopy (routine)",
+     "give": false,
+     "regimen": "",
+     "allergy": "",
+     "timing": "",
+     "redose": "",
+     "duration": "",
+     "source": "ACOG Practice Bulletin 195 (2018)",
+     "url": "https://www.guidelinecentral.com/guideline/308434/"
+    },
+    {
+     "op": "Sonohysterography",
+     "give": false,
+     "regimen": "",
+     "allergy": "",
+     "timing": "",
+     "redose": "",
+     "duration": "",
+     "source": "ACOG Practice Bulletin 195 (2018)",
+     "url": "https://www.guidelinecentral.com/guideline/308434/"
+    },
+    {
+     "op": "IUD insertion",
+     "give": false,
+     "regimen": "",
+     "allergy": "",
+     "timing": "",
+     "redose": "",
+     "duration": "",
+     "source": "ACOG Practice Bulletin 195 (2018)",
+     "url": "https://www.guidelinecentral.com/guideline/308434/"
+    }
+   ]
+  },
+  {
+   "id": "sp-ortho",
+   "name": "Orthopaedics",
+   "rows": [
+    {
+     "op": "Joint replacement",
+     "give": true,
+     "regimen": "Cefazolin (first-generation cephalosporin)",
+     "allergy": "Clindamycin or vancomycin",
+     "timing": "Within 60 min (vancomycin within 120 min)",
+     "redose": "Cefazolin every 4 h",
+     "duration": "Under 24 h",
+     "source": "ASHP/IDSA/SIS/SHEA 2013",
+     "url": "https://eguideline.guidelinecentral.com/i/109326-ashp-surgical-prophylaxis-guidelines/12"
+    },
+    {
+     "op": "Hip fracture or other internal fixation",
+     "give": true,
+     "regimen": "Cefazolin",
+     "allergy": "Clindamycin or vancomycin",
+     "timing": "Within 60 min (vancomycin within 120 min)",
+     "redose": "Cefazolin every 4 h",
+     "duration": "Under 24 h",
+     "source": "ASHP/IDSA/SIS/SHEA 2013",
+     "url": "https://eguideline.guidelinecentral.com/i/109326-ashp-surgical-prophylaxis-guidelines/12"
+    },
+    {
+     "op": "Spine surgery, with or without implants",
+     "give": true,
+     "regimen": "Cefazolin",
+     "allergy": "Clindamycin or vancomycin",
+     "timing": "Within 60 min (vancomycin within 120 min)",
+     "redose": "Cefazolin every 4 h",
+     "duration": "Single dose or under 24 h",
+     "source": "ASHP/IDSA/SIS/SHEA 2013",
+     "url": "https://eguideline.guidelinecentral.com/i/109326-ashp-surgical-prophylaxis-guidelines/12"
+    },
+    {
+     "op": "Clean orthopaedic surgery without an implant (hand, knee, foot, arthroscopy)",
+     "give": false,
+     "regimen": "No antibiotic",
+     "allergy": "Not needed",
+     "timing": "Not applicable",
+     "redose": "Not applicable",
+     "duration": "No antibiotic",
+     "source": "ASHP/IDSA/SIS/SHEA 2013",
+     "url": "https://www.ashp.org/surgical-guidelines",
+     "note": "If it is not certain whether an implant will go in, treat it as an implant operation."
+    }
+   ]
+  },
+  {
+   "id": "sp-ent",
+   "name": "ENT, head and neck",
+   "rows": [
+    {
+     "op": "Clean head and neck surgery (e.g. thyroid, parotid)",
+     "give": false,
+     "regimen": "",
+     "allergy": "",
+     "timing": "",
+     "redose": "",
+     "duration": "",
+     "source": "ASHP/IDSA/SIS/SHEA 2013",
+     "url": "https://eguideline.guidelinecentral.com/i/109326-ashp-surgical-prophylaxis-guidelines/12"
+    },
+    {
+     "op": "Clean-contaminated head and neck (through mouth or throat, cancer surgery)",
+     "give": true,
+     "regimen": "Cefazolin + metronidazole, or cefuroxime + metronidazole, or ampicillin-sulbactam",
+     "allergy": "Clindamycin",
+     "timing": "Within 60 min before incision",
+     "redose": "Cefazolin every 4 h",
+     "duration": "Under 24 h",
+     "source": "ASHP/IDSA/SIS/SHEA 2013",
+     "url": "https://eguideline.guidelinecentral.com/i/109326-ashp-surgical-prophylaxis-guidelines/12"
+    },
+    {
+     "op": "Ear surgery",
+     "give": true,
+     "regimen": "Cefazolin",
+     "allergy": "Clindamycin",
+     "timing": "Within 60 min before incision",
+     "redose": "Cefazolin every 4 h; clindamycin every 6 h",
+     "duration": "Most need no post-op dose; under 24 h if used",
+     "source": "Stanford Health Care surgical prophylaxis guideline (2024)",
+     "url": "https://med.stanford.edu/content/dam/sm/bugsanddrugs/documents/clinicalpathways/SHC-Surgical-Prophylaxis-ABX-Guideline.pdf"
+    },
+    {
+     "op": "Sinus surgery",
+     "give": true,
+     "regimen": "Cefazolin (add metronidazole if the oral mucosa is breached)",
+     "allergy": "Clindamycin",
+     "timing": "Within 60 min before incision",
+     "redose": "Cefazolin every 4 h",
+     "duration": "Most need no post-op dose; under 24 h if used",
+     "source": "Stanford Health Care surgical prophylaxis guideline (2024)",
+     "url": "https://med.stanford.edu/content/dam/sm/bugsanddrugs/documents/clinicalpathways/SHC-Surgical-Prophylaxis-ABX-Guideline.pdf"
+    }
+   ]
+  },
+  {
+   "id": "sp-eye",
+   "name": "Ophthalmology",
+   "rows": [
+    {
+     "op": "Cataract surgery",
+     "give": true,
+     "regimen": "Intracameral cefuroxime 1 mg in 0.1 mL at the end of surgery",
+     "allergy": "Moxifloxacin 0.15% intracameral (SA Health)",
+     "timing": "End of surgery",
+     "redose": "",
+     "duration": "Single dose",
+     "source": "ESCRS endophthalmitis guideline (2018)",
+     "url": "https://www.escrs.org/media/uljgvpn1/english_2018_updated.pdf"
+    },
+    {
+     "op": "External vitreous procedures",
+     "give": true,
+     "regimen": "Cefazolin subconjunctival injection at the end of surgery",
+     "allergy": "Moxifloxacin 0.15% intracameral",
+     "timing": "End of surgery",
+     "redose": "",
+     "duration": "Single dose",
+     "source": "SA Health surgical prophylaxis, ophthalmic appendix (2021)",
+     "url": "https://www.sahealth.sa.gov.au/wps/wcm/connect/public+content/sa+health+internet/resources/appendix+9+ophthalmic+surgery"
+    },
+    {
+     "op": "Internal vitreous procedures",
+     "give": false,
+     "regimen": "",
+     "allergy": "",
+     "timing": "",
+     "redose": "",
+     "duration": "",
+     "source": "SA Health surgical prophylaxis, ophthalmic appendix (2021)",
+     "url": "https://www.sahealth.sa.gov.au/wps/wcm/connect/public+content/sa+health+internet/resources/appendix+9+ophthalmic+surgery"
+    },
+    {
+     "op": "Clean extra-ocular surgery (squint, lids, conjunctiva)",
+     "give": false,
+     "regimen": "",
+     "allergy": "",
+     "timing": "",
+     "redose": "",
+     "duration": "",
+     "source": "SA Health surgical prophylaxis, ophthalmic appendix (2021)",
+     "url": "https://www.sahealth.sa.gov.au/wps/wcm/connect/public+content/sa+health+internet/resources/appendix+9+ophthalmic+surgery"
+    },
+    {
+     "op": "Dacryocystorhinostomy and other possibly infected sites",
+     "give": false,
+     "regimen": "Treat any infection found; no routine IV prophylaxis",
+     "allergy": "",
+     "timing": "",
+     "redose": "",
+     "duration": "",
+     "source": "SA Health surgical prophylaxis, ophthalmic appendix (2021)",
+     "url": "https://www.sahealth.sa.gov.au/wps/wcm/connect/public+content/sa+health+internet/resources/appendix+9+ophthalmic+surgery"
+    }
+   ]
+  },
+  {
+   "id": "sp-cardio",
+   "name": "Cardiac, thoracic and vascular",
+   "rows": [
+    {
+     "op": "Cardiac surgery (e.g. coronary bypass)",
+     "give": true,
+     "regimen": "Cefazolin 2 g IV or cefuroxime 1.5 g IV",
+     "allergy": "Clindamycin or vancomycin",
+     "timing": "Within 60 min before incision (vancomycin or a fluoroquinolone: within 120 min)",
+     "redose": "Cefazolin every 4 h if surgery is longer",
+     "duration": "Single dose before incision, re-dosed during surgery. No evidence for continuing until drains or lines are out",
+     "source": "ASHP/IDSA/SIS/SHEA 2013",
+     "url": "https://www.ashp.org/surgical-guidelines",
+     "note": "Known MRSA carrier: use vancomycin. Give nasal mupirocin to every patient with S. aureus colonisation. If your unit’s infection data show Gram-negative SSIs, add a Gram-negative drug."
+    },
+    {
+     "op": "Pacemaker or other cardiac device insertion",
+     "give": true,
+     "regimen": "Cefazolin 2 g IV or cefuroxime 1.5 g IV",
+     "allergy": "Clindamycin or vancomycin",
+     "timing": "Within 60 min before incision (vancomycin or a fluoroquinolone: within 120 min)",
+     "redose": "Cefazolin every 4 h if surgery is longer",
+     "duration": "Single dose; under 24 h",
+     "source": "ASHP/IDSA/SIS/SHEA 2013",
+     "url": "https://www.ashp.org/surgical-guidelines",
+     "note": "Not routine for cardiac catheterisation or transoesophageal echo."
+    },
+    {
+     "op": "Thoracic surgery (lobectomy, pneumonectomy, lung resection, thoracotomy, VATS)",
+     "give": true,
+     "regimen": "Cefazolin 2 g IV or ampicillin-sulbactam 3 g IV",
+     "allergy": "Clindamycin or vancomycin",
+     "timing": "Within 60 min before incision (vancomycin or a fluoroquinolone: within 120 min)",
+     "redose": "Cefazolin every 4 h if surgery is longer",
+     "duration": "Single dose; under 24 h",
+     "source": "ASHP/IDSA/SIS/SHEA 2013",
+     "url": "https://www.ashp.org/surgical-guidelines",
+     "note": "Known MRSA carrier: vancomycin. Gram-negative contamination risk: add a Gram-negative drug."
+    },
+    {
+     "op": "Vascular surgery with a prosthesis, graft or higher infection risk (aneurysm repair, lower limb, groin incision)",
+     "give": true,
+     "regimen": "Cefazolin 2 g IV",
+     "allergy": "Clindamycin or vancomycin",
+     "timing": "Within 60 min before incision (vancomycin or a fluoroquinolone: within 120 min)",
+     "redose": "Cefazolin every 4 h if surgery is longer",
+     "duration": "Single dose; under 24 h",
+     "source": "ASHP/IDSA/SIS/SHEA 2013",
+     "url": "https://www.ashp.org/surgical-guidelines",
+     "note": "Brachiocephalic operations without a graft (e.g. carotid endarterectomy, brachial artery repair): not routinely indicated; a patch or prosthesis may justify one dose."
+    }
+   ]
+  },
+  {
+   "id": "sp-neuro",
+   "name": "Neurosurgery",
+   "rows": [
+    {
+     "op": "Elective craniotomy, CSF shunt, intrathecal pump",
+     "give": true,
+     "regimen": "Cefazolin 2 g IV",
+     "allergy": "Clindamycin or vancomycin",
+     "timing": "Within 60 min before incision (vancomycin or a fluoroquinolone: within 120 min)",
+     "redose": "Cefazolin every 4 h if surgery is longer",
+     "duration": "Single dose; under 24 h",
+     "source": "ASHP/IDSA/SIS/SHEA 2013",
+     "url": "https://www.ashp.org/surgical-guidelines",
+     "note": "Vancomycin for MRSA carriers."
+    }
+   ]
+  },
+  {
+   "id": "sp-uro",
+   "name": "Urology",
+   "rows": [
+    {
+     "op": "Urology, clean, no entry into the urinary tract and no risk factors",
+     "give": false,
+     "regimen": "No antibiotic",
+     "allergy": "Not needed",
+     "timing": "Not applicable",
+     "redose": "Not applicable",
+     "duration": "No antibiotic",
+     "source": "ASHP/IDSA/SIS/SHEA 2013",
+     "url": "https://www.ashp.org/surgical-guidelines"
+    },
+    {
+     "op": "Urology, clean, without entry into the urinary tract but with prosthetic material or risk factors",
+     "give": true,
+     "regimen": "Cefazolin 2 g IV (add one dose of gentamicin for a penile prosthesis)",
+     "allergy": "Clindamycin or vancomycin",
+     "timing": "Within 60 min before incision (vancomycin or a fluoroquinolone: within 120 min)",
+     "redose": "Cefazolin every 4 h if surgery is longer",
+     "duration": "Single dose; under 24 h",
+     "source": "ASHP/IDSA/SIS/SHEA 2013",
+     "url": "https://www.ashp.org/surgical-guidelines"
+    },
+    {
+     "op": "Urology, clean, with entry into the urinary tract",
+     "give": true,
+     "regimen": "Cefazolin 2 g IV",
+     "allergy": "Fluoroquinolone, or gentamicin ± clindamycin",
+     "timing": "Within 60 min before incision (vancomycin or a fluoroquinolone: within 120 min)",
+     "redose": "Cefazolin every 4 h if surgery is longer",
+     "duration": "Single dose; under 24 h",
+     "source": "ASHP/IDSA/SIS/SHEA 2013",
+     "url": "https://www.ashp.org/surgical-guidelines"
+    },
+    {
+     "op": "Lower tract instrumentation with risk factors (including transrectal prostate biopsy)",
+     "give": true,
+     "regimen": "Fluoroquinolone, or trimethoprim-sulfamethoxazole, or cefazolin",
+     "allergy": "Gentamicin ± clindamycin",
+     "timing": "Within 60 min before incision (vancomycin or a fluoroquinolone: within 120 min)",
+     "redose": "Single dose",
+     "duration": "Single dose; under 24 h",
+     "source": "ASHP/IDSA/SIS/SHEA 2013",
+     "url": "https://www.ashp.org/surgical-guidelines",
+     "note": "Treat bacteriuria or UTI before the procedure when you can. Do not continue antibiotics until the catheter is out."
+    },
+    {
+     "op": "Urology, clean-contaminated (bowel segment used)",
+     "give": true,
+     "regimen": "Cefazolin 2 g IV ± metronidazole, or cefoxitin",
+     "allergy": "Fluoroquinolone or gentamicin + metronidazole or clindamycin",
+     "timing": "Within 60 min before incision (vancomycin or a fluoroquinolone: within 120 min)",
+     "redose": "Cefazolin every 4 h if surgery is longer",
+     "duration": "Single dose; under 24 h",
+     "source": "ASHP/IDSA/SIS/SHEA 2013",
+     "url": "https://www.ashp.org/surgical-guidelines",
+     "note": "Same as elective colorectal surgery."
+    }
+   ]
+  },
+  {
+   "id": "sp-plastic",
+   "name": "Plastic surgery and breast",
+   "rows": [
+    {
+     "op": "Clean plastic surgery with no risk factors",
+     "give": false,
+     "regimen": "No antibiotic",
+     "allergy": "Not needed",
+     "timing": "Not applicable",
+     "redose": "Not applicable",
+     "duration": "No antibiotic",
+     "source": "ASHP/IDSA/SIS/SHEA 2013",
+     "url": "https://www.ashp.org/surgical-guidelines",
+     "note": "No study shows benefit; expert opinion gives one dose to patients with extra risk factors."
+    },
+    {
+     "op": "Breast cancer surgery, clean-contaminated plastic surgery, or clean with risk factors",
+     "give": true,
+     "regimen": "Cefazolin 2 g IV or ampicillin-sulbactam 3 g IV",
+     "allergy": "Clindamycin or vancomycin",
+     "timing": "Within 60 min before incision (vancomycin or a fluoroquinolone: within 120 min)",
+     "redose": "Cefazolin every 4 h if surgery is longer",
+     "duration": "Single dose; under 24 h even with drains or catheters",
+     "source": "ASHP/IDSA/SIS/SHEA 2013",
+     "url": "https://www.ashp.org/surgical-guidelines"
+    }
+   ]
+  },
+  {
+   "id": "sp-transplant",
+   "name": "Transplant",
+   "rows": [
+    {
+     "op": "Heart or lung transplant",
+     "give": true,
+     "regimen": "Cefazolin 2 g IV",
+     "allergy": "Clindamycin or vancomycin",
+     "timing": "Within 60 min before incision (vancomycin or a fluoroquinolone: within 120 min)",
+     "redose": "Cefazolin every 4 h if surgery is longer",
+     "duration": "Single dose; under 24 h",
+     "source": "ASHP/IDSA/SIS/SHEA 2013",
+     "url": "https://www.ashp.org/surgical-guidelines",
+     "note": "Change it to cover organisms grown from the donor lung or the recipient (e.g. Pseudomonas, fungi). Cystic fibrosis lung transplant: treat for 7–14 days by pre-transplant culture."
+    },
+    {
+     "op": "Liver transplant",
+     "give": true,
+     "regimen": "Piperacillin-tazobactam 3.375 g IV, or cefotaxime 1 g + ampicillin 2 g",
+     "allergy": "Clindamycin or vancomycin + gentamicin, aztreonam or a fluoroquinolone",
+     "timing": "Within 60 min before incision (vancomycin or a fluoroquinolone: within 120 min)",
+     "redose": "Pip-taz every 2 h",
+     "duration": "24 h or less",
+     "source": "ASHP/IDSA/SIS/SHEA 2013",
+     "url": "https://www.ashp.org/surgical-guidelines",
+     "note": "Adjust for recipient organisms such as VRE. Fluconazole 400 mg if the risk of Candida is high."
+    },
+    {
+     "op": "Pancreas or pancreas-kidney transplant",
+     "give": true,
+     "regimen": "Cefazolin 2 g IV (+ fluconazole if high fungal risk, e.g. enteric drainage)",
+     "allergy": "Clindamycin or vancomycin + gentamicin, aztreonam or a fluoroquinolone",
+     "timing": "Within 60 min before incision (vancomycin or a fluoroquinolone: within 120 min)",
+     "redose": "Cefazolin every 4 h if surgery is longer",
+     "duration": "24 h or less",
+     "source": "ASHP/IDSA/SIS/SHEA 2013",
+     "url": "https://www.ashp.org/surgical-guidelines",
+     "note": "Avoid aminoglycosides with other nephrotoxic drugs."
+    },
+    {
+     "op": "Kidney transplant",
+     "give": true,
+     "regimen": "Cefazolin 2 g IV",
+     "allergy": "Clindamycin or vancomycin + gentamicin, aztreonam or a fluoroquinolone",
+     "timing": "Within 60 min before incision (vancomycin or a fluoroquinolone: within 120 min)",
+     "redose": "Cefazolin every 4 h if surgery is longer",
+     "duration": "24 h or less",
+     "source": "ASHP/IDSA/SIS/SHEA 2013",
+     "url": "https://www.ashp.org/surgical-guidelines",
+     "note": "Avoid aminoglycosides with other nephrotoxic drugs."
+    }
+   ]
+  }
+ ],
+ "specialtyRules": [
+  {
+   "text": "Give the dose within 60 minutes before incision; vancomycin and fluoroquinolones need 120 minutes because of the long infusion.",
+   "source": "ASHP/IDSA/SIS/SHEA 2013",
+   "url": "https://eguideline.guidelinecentral.com/i/109326-ashp-surgical-prophylaxis-guidelines/12"
+  },
+  {
+   "text": "Re-dose when surgery outlasts two half-lives of the drug (cefazolin 4 h, clindamycin 6 h) or blood loss exceeds 1500 mL.",
+   "source": "ASHP/IDSA/SIS/SHEA 2013",
+   "url": "https://eguideline.guidelinecentral.com/i/109326-ashp-surgical-prophylaxis-guidelines/12"
+  },
+  {
+   "text": "Do not continue prophylaxis after the operation ends.",
+   "source": "WHO Global guidelines for the prevention of SSI (2018)",
+   "url": "https://www.who.int/publications/i/item/9789241550475"
+  },
+  {
+   "text": "Vancomycin is not for routine prophylaxis in any procedure; keep it for proven or high-risk MRSA.",
+   "source": "ASHP/IDSA/SIS/SHEA 2013",
+   "url": "https://eguideline.guidelinecentral.com/i/109326-ashp-surgical-prophylaxis-guidelines/12"
+  },
+  {
+   "text": "Intracameral vancomycin should not be used in eye surgery (risk of haemorrhagic occlusive retinal vasculitis).",
+   "source": "SA Health surgical prophylaxis, ophthalmic appendix (2021)",
+   "url": "https://www.sahealth.sa.gov.au/wps/wcm/connect/public+content/sa+health+internet/resources/appendix+9+ophthalmic+surgery"
+  }
+ ],
+ "last_reviewed": null
 }

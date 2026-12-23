@@ -4,7 +4,19 @@ import { Container } from '@/components/ui';
 import { Gradient } from '@/components/Gradient';
 import { SpecialtyFinder } from '@/components/finder/SpecialtyFinder';
 import { specialtyItems } from '@/lib/specialties';
-import { loadSurgicalProphylaxis } from '@/lib/content';
+import { loadSurgeryGuide, loadSurgicalProphylaxis } from '@/lib/content';
+
+type G = ReturnType<typeof loadSurgeryGuide>;
+const Src = ({ g, id }: { g: G; id?: string }) => (id && g.sources[id] ? <a href={g.sources[id].url} target="_blank" rel="noopener noreferrer" className="label ml-1 whitespace-nowrap !text-[0.625rem] text-muted underline decoration-rule-strong underline-offset-2 hover:text-red">{g.sources[id].short}</a> : null);
+const Fold = ({ id, title, open, children }: { id: string; title: string; open?: boolean; children: React.ReactNode }) => (
+  <details id={id} open={open} className="mt-4 scroll-mt-20 rounded-[14px] border border-rule bg-cream-raised p-5">
+    <summary className="min-h-11 cursor-pointer font-title text-[1.1875rem] font-extrabold leading-snug">{title}</summary>
+    <div className="mt-3">{children}</div>
+  </details>
+);
+const Pairs = ({ g, rows, a, b }: { g: G; rows: { src: string; [k: string]: string }[]; a: string; b: string }) => (
+  <ul className="divide-y divide-rule">{rows.map((r) => <li key={r[a]} className="py-2.5"><p className="font-semibold">{r[a]}</p><p className="text-[0.9375rem] leading-snug text-ink-soft">{r[b]}<Src g={g} id={r.src} /></p></li>)}</ul>
+);
 
 export const metadata: Metadata = {
   title: 'Surgical prophylaxis: which antibiotic before which operation (India)',
@@ -22,6 +34,7 @@ const ORDER: { n: string; what: string; why: string; url: string }[] = [
 
 export default function SurgeryPage() {
   const sp = loadSurgicalProphylaxis();
+  const g = loadSurgeryGuide();
   const items = specialtyItems().filter((it) => it.section === 'Surgery' || (it.section === 'Obs & Gynae' && it.group === 'Operations'));
   return (
     <>
@@ -36,6 +49,61 @@ export default function SurgeryPage() {
       </section>
       <Container className="pb-16 pt-5">
         <SpecialtyFinder items={items} />
+
+        <nav aria-label="On this page" className="mt-6 flex flex-wrap gap-2">
+          {[['need', 'Need an antibiotic?'], ['none', 'No antibiotic'], ['dose', 'Doses'], ['long', 'How long'], ['esc', 'Escalate / de-escalate'], ['ssi', 'Treating an SSI'], ['compare', 'Indian guidelines compared']].map(([id, t]) => <a key={id} href={`#${id}`} className="label inline-flex min-h-11 items-center rounded-full border border-rule-strong px-3.5 !text-[0.75rem] hover:border-red hover:text-red">{t}</a>)}
+        </nav>
+
+        <Fold id="need" title="1. Does this operation need an antibiotic? Start with the wound class" open>
+          <ul className="space-y-3">
+            {g.woundSteps.map((w) => (
+              <li key={w.class} className="rounded-[12px] border border-rule p-3.5">
+                <p className="flex flex-wrap items-center gap-2"><span className="font-semibold">{w.class}</span><span className="label text-muted !text-[0.6875rem]">infection risk {w.risk}</span><span className={`label rounded-full px-2 py-0.5 !text-[0.625rem] ${w.action.startsWith('No') ? 'bg-gold-wash text-gold-ink' : 'bg-green-wash text-green'}`}>{w.action}</span></p>
+                <p className="mt-1 text-[0.9375rem] text-ink-soft">{w.example}</p>
+                <p className="mt-1 text-[0.9375rem]">{w.detail}<Src g={g} id={w.src} /></p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 text-[0.875rem] text-muted">Wound class definitions: {sp.wounds.map((w) => `${w.class}: ${w.criteria}`).join(' ')}</p>
+        </Fold>
+
+        <Fold id="none" title="2. When there is no role for prophylaxis">
+          <ul className="list-disc space-y-1.5 pl-5 text-[0.9375rem]">{g.noAntibiotic.map((x) => <li key={x.op}>{x.op}<Src g={g} id={x.src} /></li>)}</ul>
+          <h3 className="mt-4 font-semibold">What prevents infection instead</h3>
+          <ul className="mt-1 list-disc space-y-1 pl-5 text-[0.9375rem] text-ink-soft">{g.nonAntibiotic.map((x) => <li key={x}>{x}</li>)}</ul>
+        </Fold>
+
+        <Fold id="dose" title="3. Doses, timing and re-dosing">
+          <div className="overflow-x-auto"><table className="w-full min-w-[560px] border-collapse text-left text-[0.875rem]">
+            <thead><tr className="border-b border-rule-strong text-muted">{['Drug', 'Adult dose', 'Child', 'Half-life (h)', 'Re-dose after'].map((h) => <th key={h} className="label py-2 pr-3 !text-[0.6875rem]">{h}</th>)}</tr></thead>
+            <tbody>{g.doses.map((d) => <tr key={d.drug} className="border-b border-rule align-top"><td className="py-2 pr-3 font-semibold">{d.drug}</td><td className="py-2 pr-3">{d.adult}</td><td className="py-2 pr-3">{d.child}</td><td className="py-2 pr-3">{d.t12}</td><td className="py-2">{d.redose}</td></tr>)}</tbody>
+          </table></div>
+          <ul className="mt-3 list-disc space-y-1 pl-5 text-[0.875rem] text-ink-soft">{g.doseNotes.map((n) => <li key={n}>{n}</li>)}</ul>
+          <p className="mt-2 text-[0.8125rem] text-muted">Dose table: ASHP/IDSA/SIS/SHEA 2013, Table 1 (Indian ranges from NCDC–ICMR 2025 where they differ).</p>
+        </Fold>
+
+        <Fold id="long" title="4. For how long? When to stop"><div className="divide-y divide-rule">{g.duration.map((x) => <div key={x.q} className="py-2.5"><p className="font-semibold">{x.q}</p><p className="text-[0.9375rem] text-ink-soft">{x.a}<Src g={g} id={x.src} /></p></div>)}</div></Fold>
+
+        <Fold id="esc" title="5. When to escalate, when to de-escalate">
+          <h3 className="font-semibold">Escalate or change the drug</h3>
+          <Pairs g={g} rows={g.escalate.map((x) => ({ ...x, a: x.when, b: x.do }))} a="a" b="b" />
+          <h3 className="mt-4 font-semibold">De-escalate or stop</h3>
+          <Pairs g={g} rows={g.deescalate.map((x) => ({ ...x, a: x.when, b: x.do }))} a="a" b="b" />
+        </Fold>
+
+        <Fold id="ssi" title="6. After surgery: treating a surgical site infection">
+          <p className="text-[0.9375rem] text-ink-soft">{g.ssi.intro}</p>
+          <ol className="mt-3 space-y-2.5">{g.ssi.steps.map((s, i) => <li key={s.t} className="flex gap-3"><span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-marker text-[0.8125rem] font-bold text-cream">{i + 1}</span><p className="text-[0.9375rem] leading-snug"><strong>{s.t}.</strong> {s.d}<Src g={g} id={s.src} /></p></li>)}</ol>
+          <p className="mt-3 text-[0.875rem]"><Link href="/ward" className="font-semibold underline">Open Ward mode</Link> for peritonitis, sepsis and other syndromes.</p>
+        </Fold>
+
+        <Fold id="compare" title="7. The Indian guidelines compared (they disagree)">
+          <p className="text-[0.9375rem] text-ink-soft">{g.indiaCompare.intro}</p>
+          <div className="mt-3 overflow-x-auto"><table className="w-full min-w-[680px] border-collapse text-left text-[0.8125rem]">
+            <thead><tr className="border-b border-rule-strong text-muted">{['Operation', 'NCDC–ICMR 2025', 'ICMR 2019', 'NCDC 2016'].map((h) => <th key={h} className="label py-2 pr-3 !text-[0.6875rem]">{h}</th>)}</tr></thead>
+            <tbody>{g.indiaCompare.rows.map((r) => <tr key={r.op} className="border-b border-rule align-top"><td className="py-2 pr-3 font-semibold">{r.op}</td><td className="py-2 pr-3">{r.y25}</td><td className="py-2 pr-3">{r.y19}</td><td className="py-2">{r.y16}</td></tr>)}</tbody>
+          </table></div>
+        </Fold>
 
         <section aria-labelledby="india" className="mt-10 rounded-[14px] border border-rule bg-cream-raised p-5">
           <h2 id="india" className="font-title text-[1.375rem] font-extrabold">Which guideline to follow in India</h2>
@@ -53,8 +121,6 @@ export default function SurgeryPage() {
         <details className="mt-6 rounded-[14px] border border-rule bg-cream-raised p-5">
           <summary className="min-h-11 cursor-pointer font-title text-[1.125rem] font-extrabold">Rules that apply to every operation</summary>
           <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[0.9375rem] text-ink-soft">{sp.principles.map((p) => <li key={p}>{p}</li>)}</ul>
-          <h3 className="mt-5 font-semibold">Wound classes</h3>
-          <dl className="mt-2 space-y-2 text-[0.9375rem]">{sp.wounds.map((w) => <div key={w.class}><dt className="font-semibold">{w.class} <span className="font-normal text-muted">· infection risk {w.risk}</span></dt><dd className="text-ink-soft">{w.criteria}</dd></div>)}</dl>
         </details>
 
         <p className="mt-6 text-[0.875rem] text-muted">For education only. Follow your local antibiogram, hospital policy and treating consultant. <Link href="/specialties" className="underline">Paediatric doses</Link></p>

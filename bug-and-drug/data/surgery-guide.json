@@ -1,0 +1,430 @@
+{
+ "sources": {
+  "icmr25": {
+   "short": "NCDC–ICMR 2025, ch. 10.7",
+   "url": "https://amrtg.icmr.org.in/section-info/10/7"
+  },
+  "icmr19": {
+   "short": "ICMR 2019, ch. 10.3",
+   "url": "https://www.icmr.gov.in/icmrobject/custom_data/pdf/resource-guidelines/Treatment_Guidelines_2019_Final.pdf"
+  },
+  "ncdc16": {
+   "short": "NCDC 2016, section R",
+   "url": "https://clinicalestablishments.mohfw.gov.in/sites/default/files/standard-treatment-guidelines/86111.pdf"
+  },
+  "ashp": {
+   "short": "ASHP/IDSA/SIS/SHEA 2013",
+   "url": "https://www.ashp.org/surgical-guidelines"
+  },
+  "cdc": {
+   "short": "CDC 2017",
+   "url": "https://www.cdc.gov/infection-control/hcp/surgical-site-infection/index.html"
+  },
+  "who": {
+   "short": "WHO 2018",
+   "url": "https://www.who.int/publications/i/item/9789241550475"
+  },
+  "idsa": {
+   "short": "IDSA 2014 skin and soft tissue",
+   "url": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
+  },
+  "stopit": {
+   "short": "STOP-IT trial, NEJM 2015",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/25992746/"
+  }
+ },
+ "woundSteps": [
+  {
+   "class": "Clean",
+   "risk": "under 2%",
+   "example": "Elective, no tract entered, closed primarily (hernia without mesh, thyroid, breast lump, hand, knee and foot surgery).",
+   "action": "No antibiotic",
+   "detail": "Routine prophylaxis is not recommended for clean, non-prosthetic, uncomplicated surgery. Give one dose if an implant, mesh or graft goes in, or if the patient has extra risk (diabetes, immunosuppression, long operation, ASA 3 or more).",
+   "src": "icmr25"
+  },
+  {
+   "class": "Clean-contaminated",
+   "risk": "under 10%",
+   "example": "Elective opening of the gut, bile ducts, urinary or respiratory tract with minimal spillage (appendicectomy, cholecystectomy, colorectal, hysterectomy, caesarean).",
+   "action": "One dose before incision",
+   "detail": "Prophylaxis. Single dose, stop at closure. The drug must cover the gut or vaginal flora of that site, so see the operation card.",
+   "src": "icmr25"
+  },
+  {
+   "class": "Contaminated",
+   "risk": "about 20%",
+   "example": "Gross spillage from the gut, infected bile or urine, major break in technique, fresh penetrating trauma under 4 hours old.",
+   "action": "Treatment course, not prophylaxis",
+   "detail": "ICMR 2019 lists cefuroxime + metronidazole, or metronidazole + an aminoglycoside or fluoroquinolone. The duration depends on source control (see How long).",
+   "src": "icmr19"
+  },
+  {
+   "class": "Dirty",
+   "risk": "about 40%",
+   "example": "Pus (abscess), perforation before surgery, penetrating trauma over 4 hours old.",
+   "action": "Treatment course, not prophylaxis",
+   "detail": "The infection was there before the knife. Treat it: choose by the likely organisms and culture, and drain it. Antibiotics do not replace source control.",
+   "src": "icmr19"
+  }
+ ],
+ "noAntibiotic": [
+  {
+   "op": "Clean, non-prosthetic, uncomplicated surgery",
+   "src": "icmr25"
+  },
+  {
+   "op": "Elective laparoscopic cholecystectomy in a low-risk patient",
+   "src": "ashp"
+  },
+  {
+   "op": "Clean orthopaedic surgery without an implant: hand, knee, foot, arthroscopy (if an implant is possible, treat as an implant operation)",
+   "src": "ashp"
+  },
+  {
+   "op": "Clean head and neck surgery without a prosthesis; tonsillectomy; functional endoscopic sinus surgery",
+   "src": "ashp"
+  },
+  {
+   "op": "Clean urology without entry into the urinary tract and without risk factors",
+   "src": "ashp"
+  },
+  {
+   "op": "Clean plastic surgery without risk factors",
+   "src": "ashp"
+  },
+  {
+   "op": "Cardiac catheterisation and transoesophageal echo",
+   "src": "ashp"
+  },
+  {
+   "op": "Brachiocephalic vascular surgery (e.g. carotid endarterectomy) without a graft",
+   "src": "ashp"
+  }
+ ],
+ "doses": [
+  {
+   "drug": "Cefazolin",
+   "adult": "2 g (3 g if 120 kg or more). India: 1–2 g",
+   "child": "30 mg/kg",
+   "t12": "1.2–2.2",
+   "redose": "4 h"
+  },
+  {
+   "drug": "Cefuroxime",
+   "adult": "1.5 g",
+   "child": "50 mg/kg",
+   "t12": "1–2",
+   "redose": "4 h"
+  },
+  {
+   "drug": "Cefoxitin",
+   "adult": "2 g",
+   "child": "40 mg/kg",
+   "t12": "0.7–1.1",
+   "redose": "2 h"
+  },
+  {
+   "drug": "Cefotetan",
+   "adult": "2 g",
+   "child": "40 mg/kg",
+   "t12": "2.8–4.6",
+   "redose": "6 h"
+  },
+  {
+   "drug": "Cefotaxime",
+   "adult": "1 g (2 g if obese)",
+   "child": "50 mg/kg",
+   "t12": "0.9–1.7",
+   "redose": "3 h"
+  },
+  {
+   "drug": "Ceftriaxone",
+   "adult": "2 g",
+   "child": "50–75 mg/kg",
+   "t12": "5.4–10.9",
+   "redose": "Not needed"
+  },
+  {
+   "drug": "Ampicillin-sulbactam",
+   "adult": "3 g (2 g + 1 g)",
+   "child": "50 mg/kg of the ampicillin",
+   "t12": "0.8–1.3",
+   "redose": "2 h"
+  },
+  {
+   "drug": "Piperacillin-tazobactam",
+   "adult": "3.375 g (India: 4.5 g for liver transplant)",
+   "child": "80–100 mg/kg of the piperacillin",
+   "t12": "0.7–1.2",
+   "redose": "2 h"
+  },
+  {
+   "drug": "Ertapenem",
+   "adult": "1 g",
+   "child": "15 mg/kg",
+   "t12": "3–5",
+   "redose": "Not needed"
+  },
+  {
+   "drug": "Metronidazole",
+   "adult": "500 mg",
+   "child": "15 mg/kg",
+   "t12": "6–8",
+   "redose": "Not needed"
+  },
+  {
+   "drug": "Clindamycin",
+   "adult": "900 mg",
+   "child": "10 mg/kg",
+   "t12": "2–4",
+   "redose": "6 h"
+  },
+  {
+   "drug": "Vancomycin",
+   "adult": "15 mg/kg, start within 120 min",
+   "child": "15 mg/kg",
+   "t12": "4–8",
+   "redose": "Not needed"
+  },
+  {
+   "drug": "Gentamicin",
+   "adult": "5 mg/kg once (dosing weight if obese)",
+   "child": "2.5 mg/kg",
+   "t12": "2–3",
+   "redose": "Single dose only"
+  },
+  {
+   "drug": "Aztreonam",
+   "adult": "2 g",
+   "child": "30 mg/kg",
+   "t12": "1.3–2.4",
+   "redose": "4 h"
+  },
+  {
+   "drug": "Ciprofloxacin",
+   "adult": "400 mg, start within 120 min",
+   "child": "10 mg/kg",
+   "t12": "3–7",
+   "redose": "Not needed"
+  },
+  {
+   "drug": "Levofloxacin",
+   "adult": "500 mg, start within 120 min",
+   "child": "10 mg/kg",
+   "t12": "6–8",
+   "redose": "Not needed"
+  },
+  {
+   "drug": "Fluconazole",
+   "adult": "400 mg",
+   "child": "6 mg/kg",
+   "t12": "30",
+   "redose": "Not needed"
+  }
+ ],
+ "doseNotes": [
+  "The redose interval is counted from the start of the first dose, not from the end of the infusion. Re-dose also if blood loss passes 1500 mL or after major burns. Do not re-dose in kidney failure, where the half-life is longer. (ASHP 2013)",
+  "A child’s dose never goes above the adult dose. (ASHP 2013)",
+  "Gentamicin dosing weight if the patient is over 20% above ideal body weight: ideal weight + 0.4 × (actual − ideal). (ASHP 2013)",
+  "Give the full treatment dose, using the upper end for large patients or long operations. (ICMR 2019)",
+  "If cefazolin is not available, use cefuroxime 1.5 g IV. (NCDC–ICMR 2025)",
+  "Fluoroquinolones and vancomycin need a longer infusion: start within 2 hours before incision, all others within 1 hour. (NCDC–ICMR 2025)"
+ ],
+ "duration": [
+  {
+   "q": "How many doses?",
+   "a": "One dose before incision is enough for most operations. Re-dose when the operation outlasts two half-lives of the drug (cefazolin 4 h) or when blood loss passes 1500 mL. India: repeat if surgery is over 4 hours.",
+   "src": "icmr25"
+  },
+  {
+   "q": "When to stop?",
+   "a": "At wound closure, for clean and clean-contaminated operations, even with a drain or catheter in place. Never beyond 24 hours. WHO also advises against prolonging prophylaxis after the operation.",
+   "src": "cdc"
+  },
+  {
+   "q": "Where the Indian guideline says the best duration is unknown",
+   "a": "Implant-based breast reconstruction, joint arthroplasty and cardiac surgery. ASHP still says under 24 hours for all of them. The older NCDC 2016 book allowed up to 48 hours after cardiothoracic surgery.",
+   "src": "icmr25"
+  },
+  {
+   "q": "Why not give a few extra days “to be safe”?",
+   "a": "Courses longer than 48 hours do not lower infection and add resistance and C. difficile (ICMR 2019). WHO advises against prolonging prophylaxis after the operation is finished.",
+   "src": "icmr19"
+  },
+  {
+   "q": "Contaminated or dirty case (perforation, abscess, peritonitis)",
+   "a": "This is treatment. After adequate source control, about 4 days of antibiotics gave the same outcome as about 8 days in the STOP-IT trial (median 4 vs 8 days, 518 patients with complicated intra-abdominal infection). Continue longer only if the source is not controlled.",
+   "src": "stopit"
+  },
+  {
+   "q": "Transplant",
+   "a": "Keep to 24 hours or less. Lung transplant for cystic fibrosis: 7–14 days by pre-transplant culture.",
+   "src": "ashp"
+  }
+ ],
+ "escalate": [
+  {
+   "when": "The patient is a known MRSA carrier",
+   "do": "Add one preoperative dose of vancomycin to the usual drug (cardiac, thoracic, neurosurgery, hernia mesh, orthopaedic). Nasal mupirocin for S. aureus carriers in cardiac and orthopaedic surgery; NCDC 2016 gives it into the nose twice a day for 5 days to clear carriage.",
+   "src": "ashp"
+  },
+  {
+   "when": "Your unit’s surgical site infections are Gram-negative",
+   "do": "Add a Gram-negative drug to clindamycin or vancomycin (cefazolin if not beta-lactam allergic; aztreonam, gentamicin or one dose of a fluoroquinolone if allergic). Indian surveillance: 76% of surgical site isolates were Gram-negative and the overall MRSA rate was 32% (ICMR 2017 surveillance), so check your own antibiogram.",
+   "src": "icmr19"
+  },
+  {
+   "when": "Colorectal surgery where first and second generation cephalosporin resistance is rising",
+   "do": "One dose of ceftriaxone + metronidazole is preferred over routine carbapenems. Add oral neomycin + erythromycin (or metronidazole) with a bowel preparation.",
+   "src": "ashp"
+  },
+  {
+   "when": "Beta-lactam allergy (immediate reaction, anaphylaxis, urticaria)",
+   "do": "Use clindamycin or vancomycin, with a Gram-negative drug where the site needs it. A history of immediate reaction means no beta-lactam.",
+   "src": "icmr19"
+  },
+  {
+   "when": "Obesity, long surgery or heavy bleeding",
+   "do": "Cefazolin 3 g if 120 kg or more; re-dose at the interval in the dose table; re-dose after blood loss over 1500 mL.",
+   "src": "ashp"
+  },
+  {
+   "when": "Transplant with donor or recipient cultures",
+   "do": "Cover what was grown (Pseudomonas, VRE, fungi) instead of the standard drug.",
+   "src": "ashp"
+  },
+  {
+   "when": "Urology",
+   "do": "Culture the urine first; treat bacteriuria before the operation when you can, and choose by the culture.",
+   "src": "ashp"
+  }
+ ],
+ "deescalate": [
+  {
+   "when": "Operation finished and wound closed",
+   "do": "Stop. No further prophylactic doses in clean and clean-contaminated surgery, even with a drain in.",
+   "src": "cdc"
+  },
+  {
+   "when": "Antibiotics were started for a real infection and a culture result returns",
+   "do": "Switch to the narrowest drug that covers it; in culture-confirmed infection choose by the sensitivity report.",
+   "src": "icmr19"
+  },
+  {
+   "when": "Abdominal infection, source controlled",
+   "do": "Stop at about 4 days; no need to wait for the white count and fever to settle.",
+   "src": "stopit"
+  },
+  {
+   "when": "A glycopeptide (vancomycin) was added for MRSA",
+   "do": "It was a one-dose addition. Do not continue it unless MRSA infection is proven.",
+   "src": "ashp"
+  }
+ ],
+ "ssi": {
+  "intro": "A surgical site infection is superficial (skin and subcutaneous tissue), deep incisional (fascia and muscle) or organ/space (any part opened or handled during the operation), within 30 days, or within 1 year if an implant is in place.",
+  "steps": [
+   {
+    "t": "Open and drain first",
+    "d": "Open the suture line, drain, and send pus for culture (aerobic, anaerobic) before antibiotics where you can.",
+    "src": "idsa"
+   },
+   {
+    "t": "Are antibiotics needed?",
+    "d": "Not routinely. Add a short course (24–48 h) when there is a systemic response: redness and hardness beyond 5 cm of the wound edge, temperature above 38.5 °C, pulse above 110, or white cells above 12,000.",
+    "src": "idsa"
+   },
+   {
+    "t": "Choose by the site operated",
+    "d": "Gut or genitourinary surgery: piperacillin-tazobactam 3.375 g 6-hourly or 4.5 g 8-hourly, or imipenem 500 mg 6-hourly or meropenem 1 g 8-hourly, or ceftriaxone 1 g daily + metronidazole 500 mg 8-hourly, or ciprofloxacin 400 mg IV 12-hourly + metronidazole. Trunk or limb away from axilla or perineum: cloxacillin or flucloxacillin, or cefazolin 0.5–1 g 8-hourly. Axilla or perineum: metronidazole 500 mg 8-hourly + ciprofloxacin 400 mg IV 12-hourly.",
+    "src": "icmr19"
+   },
+   {
+    "t": "De-escalate on the culture",
+    "d": "In culture-confirmed infection use the sensitivity report. Indian data: S. aureus in pus often stays sensitive to clindamycin, tetracycline and co-trimoxazole; Gram-negatives to amikacin, levofloxacin and piperacillin-tazobactam.",
+    "src": "icmr19"
+   },
+   {
+    "t": "Organ/space infection or sepsis",
+    "d": "Treat as a complicated infection: drain or re-operate, and give antibiotics by culture. See Ward mode for intra-abdominal infection, sepsis and necrotising infection."
+   }
+  ]
+ },
+ "nonAntibiotic": [
+  "Chlorhexidine (2–4%) bath or wipes the day before and on the day of surgery; clip hair, do not shave. (NCDC–ICMR 2025)",
+  "A full-body shower or bath with soap or antiseptic at least the night before. (CDC 2017)",
+  "Do not put antimicrobial ointment, solution or powder on the incision. (CDC 2017)",
+  "Treat a urinary infection before urological surgery. (ASHP 2013)"
+ ],
+ "indiaCompare": {
+  "intro": "India has three official documents. They disagree. Follow the 2025 guideline; where it is silent, ASHP; and your own antibiogram over all of them.",
+  "rows": [
+   {
+    "op": "Colorectal",
+    "y25": "Cefazolin 1–2 g + metronidazole 500 mg",
+    "y19": "Piperacillin-tazobactam or cefoperazone-sulbactam",
+    "y16": "Cefoperazone-sulbactam 2 g, then 12-hourly up to 24 h"
+   },
+   {
+    "op": "Appendicectomy (uncomplicated)",
+    "y25": "Cefuroxime 1–2 g",
+    "y19": "Piperacillin-tazobactam or cefoperazone-sulbactam",
+    "y16": "Not listed"
+   },
+   {
+    "op": "Biliary, gastroduodenal",
+    "y25": "Cefazolin 1–2 g",
+    "y19": "Piperacillin-tazobactam or cefoperazone-sulbactam",
+    "y16": "Cefoperazone-sulbactam 2 g, then 12-hourly up to 24 h"
+   },
+   {
+    "op": "Hernia, breast",
+    "y25": "Cefazolin 1–2 g",
+    "y19": "Cefazolin or cefuroxime",
+    "y16": "Cefazolin 2 g or cefuroxime 1.5 g, one dose"
+   },
+   {
+    "op": "Cardiac",
+    "y25": "Duration beyond closure unknown; thoracic: cefazolin 1–2 g",
+    "y19": "Cefazolin or cefuroxime",
+    "y16": "Cefuroxime 1.5 g, then 12-hourly for 48 h"
+   },
+   {
+    "op": "Neurosurgery",
+    "y25": "Cefazolin 1–2 g",
+    "y19": "Cefazolin or cefuroxime",
+    "y16": "Cefazolin 2 g or cefuroxime 1.5 g, one dose"
+   },
+   {
+    "op": "Orthopaedic",
+    "y25": "No row (arthroplasty: duration unknown)",
+    "y19": "Cefazolin; piperacillin-tazobactam + clindamycin for “below the belt”",
+    "y16": "Cefuroxime 1.5 g or cefazolin 2 g; fixation of a closed fracture 12-hourly for 24 h"
+   },
+   {
+    "op": "Obstetrics and gynaecology",
+    "y25": "Cefazolin 1–2 g (caesarean, hysterectomy)",
+    "y19": "Cefazolin or ampicillin-sulbactam",
+    "y16": "Cefuroxime 1.5 g"
+   },
+   {
+    "op": "Urology",
+    "y25": "Cefazolin; fluoroquinolone for lower tract instrumentation",
+    "y19": "By urine culture, or cefazolin or co-trimoxazole",
+    "y16": "Only with documented bacteriuria; transrectal prostate: cefoperazone-sulbactam 2 g"
+   },
+   {
+    "op": "Head and neck",
+    "y25": "No row",
+    "y19": "Major, through mucosa: amoxicillin-clavulanate, ampicillin-sulbactam or cefazolin + metronidazole",
+    "y16": "Cefazolin 2 g"
+   },
+   {
+    "op": "Duration",
+    "y25": "Stop at closure; repeat if over 4 h",
+    "y19": "Single dose; no longer than 24 h",
+    "y16": "Single dose; 48 h allowed after cardiothoracic"
+   }
+  ]
+ }
+}

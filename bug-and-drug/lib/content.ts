@@ -79,6 +79,21 @@ export const loadSurgicalProphylaxis = () => z.object({
   })) })),
   specialtyRules: z.array(z.object({ text: z.string(), source: z.string(), url: z.string().url() })),
 }).parse(read('data/surgical-prophylaxis.json'));
+
+const GSrc = z.enum(['icmr25', 'icmr19', 'ncdc16', 'ashp', 'cdc', 'who', 'idsa', 'stopit']);
+export const loadSurgeryGuide = () => z.object({
+  sources: z.record(z.string(), z.object({ short: z.string(), url: z.string().url() })),
+  woundSteps: z.array(z.object({ class: z.string(), risk: z.string(), example: z.string(), action: z.string(), detail: z.string(), src: GSrc })),
+  noAntibiotic: z.array(z.object({ op: z.string(), src: GSrc })),
+  doses: z.array(z.object({ drug: z.string(), adult: z.string(), child: z.string(), t12: z.string(), redose: z.string() })),
+  doseNotes: z.array(z.string()),
+  duration: z.array(z.object({ q: z.string(), a: z.string(), src: GSrc })),
+  escalate: z.array(z.object({ when: z.string(), do: z.string(), src: GSrc })),
+  deescalate: z.array(z.object({ when: z.string(), do: z.string(), src: GSrc })),
+  ssi: z.object({ intro: z.string(), steps: z.array(z.object({ t: z.string(), d: z.string(), src: GSrc.optional() })) }),
+  nonAntibiotic: z.array(z.string()),
+  indiaCompare: z.object({ intro: z.string(), rows: z.array(z.object({ op: z.string(), y25: z.string(), y19: z.string(), y16: z.string() })) }),
+}).parse(read('data/surgery-guide.json'));
 export const AmrsnEntrySchema = z.object({
   orgs: z.array(z.string()), table: z.string(), sample: z.string(), axis: z.enum(['setting', 'region', 'total']),
   n: z.array(z.number()).nullable(), notes: z.array(z.string()),
