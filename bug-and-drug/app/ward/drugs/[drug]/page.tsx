@@ -9,8 +9,7 @@ import { AwareBadge } from '@/components/reference';
 import { Container } from '@/components/ui';
 import { DoseText } from '@/components/DrugMotion';
 import { WardGate } from '@/components/ward/WardGate';
-import { loadAllDrugs, loadInteractions, loadPenetration } from '@/lib/content';
-import { Reaches } from '@/components/ward/Reaches';
+import { loadAllDrugs, loadInteractions } from '@/lib/content';
 import { getDrugPage, type Verdict } from '@/lib/reference';
 import { business } from '@/lib/business';
 
@@ -54,8 +53,6 @@ export default async function BedsidePage({ params }: Props) {
   const doses = p.india.length
     ? p.india.slice(0, 3).map((g) => ({ head: g.uses[0] + (g.uses.length > 1 ? ` (+${g.uses.length - 1} more)` : ''), dose: g.dose, src: p.indiaSource?.short ?? 'NCDC–ICMR 2025' }))
     : drug.doses.slice(0, 3).map((d) => ({ head: d.setting, dose: d.dose, src: p.doseSource?.short }));
-  const penAll = loadPenetration();
-  const pen = penAll.drugs[drug.id];
   const usedFor = [...new Set(p.india.length
     ? p.india.flatMap((g) => g.uses).map((u) => u.replace(/\s*\([\d.]+\)\s*$/, ''))
     : drug.doses.map((d) => d.setting).filter((s) => !/^(usual|adult|standard|oral, usual|iv, usual)/i.test(s)))].slice(0, 6);
@@ -107,7 +104,7 @@ export default async function BedsidePage({ params }: Props) {
               {doses[0]?.src && <span className="mt-1 block font-sans text-[0.75rem] text-bench-muted">Source: {doses[0].src}. Normal kidney function.</span>}
             </Row>
             {drug.renal_adjustment && <Row label="Kidney">{drug.renal_adjustment}</Row>}
-            {pen && <Row label="Reaches"><Reaches cells={pen} pen={penAll} /></Row>}
+            {/* Reaches row hidden until the owner asks for it (PROGRESS 143). */}
           </dl>
           <details className="group mt-1 border-t border-bench-rule">
             <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between py-3 font-semibold text-agar">
