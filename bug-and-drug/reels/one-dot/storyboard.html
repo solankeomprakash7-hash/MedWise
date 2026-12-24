@@ -1,0 +1,46 @@
+<meta charset=utf8><style>@font-face{font-family:B;src:url(bricolage.woff2);font-weight:200 800}
+body{margin:0;background:#1c1e21;color:#ece8de;font-family:B;width:1500px;padding:44px;box-sizing:border-box}
+h1{margin:0;font-size:50px}p.s{color:#a9a59b;font-size:25px;margin:8px 0 34px}
+#g{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 26px}svg{width:100%;border-radius:14px;display:block;font-family:B}
+.t{color:#a796ff;font-weight:700;font-size:23px;margin-top:12px}.d{font-size:21px;line-height:1.3;margin-top:3px}.a{font-size:18px;color:#a9a59b;margin-top:5px}</style>
+<h1>One dot: Bug &amp; Drug reel</h1><p class=s>32 seconds, vertical, 120 beats a minute, loops. One violet coccus travels through every scene.</p><div id=g></div><script src=d.js></script><script>
+const L='#f3f1ec',K='#16181b',D='#121315',W='#ece8de',V='#5b47d6',A='#a796ff',P='#d23a7e',G='#8b877e';
+const T=(x,y,s,t,f,w=800,e='')=>`<text x=${x} y=${y} font-size=${s} fill="${f}" font-weight=${w} ${e}>${t}</text>`;
+const C=(x,y,r,f,e='')=>`<circle cx=${x} cy=${y} r=${r} fill="${f}" ${e}></circle>`;
+const R=(x,y,w,h,r,f,e='')=>`<rect x=${x} y=${y} width=${w} height=${h} rx=${r} fill="${f}" ${e}></rect>`;
+const ring=(x,y,r,c)=>C(x,y,r,'none',`stroke="${c}" stroke-width=3 opacity=.45`);
+const head=(a,b,s,c)=>T(160,320,42,a,G,600)+T(156,435,126,b,c)+T(160,500,38,s,G,500);
+let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+const mid='text-anchor=middle';
+function hook(){let s=T(150,860,800,'7',K);let b='';for(let i=0;i<110;i++){const y=640+rnd()*180,h=Math.sqrt(Math.max(0,46*46-Math.max(0,y-776)**2));b+=C(690+(rnd()*2-1)*h,y,10,V)}
+return s+R(616,302,148,546,74,'none',`stroke="${K}" stroke-width=30`)+`<path d="M616 575V376A74 74 0 0 1 764 376V575Z" fill="${K}"/>`+`<path d="M596 580H784" stroke="${L}" stroke-width=10 />`+b+T(156,985,104,'bugs. 96 drugs.',K)+T(160,1065,52,'Which drug covers which bug?',G,600)}
+function dive(){let b='';for(let i=0;i<120;i++){const a=rnd()*6.28,r=230+rnd()*900;b+=C(540+Math.cos(a)*r,900+Math.sin(a)*r,38,V,'opacity=.8')}
+return b+`<path d="M130 -50V60A410 330 0 0 0 950 60V-50" fill="none" stroke="${K}" stroke-width=190 /><path d="M130 1970V1760A410 330 0 0 1 950 1760V1970" fill="none" stroke="${K}" stroke-width=190 />`+C(540,900,62,V)+ring(540,900,150,V)}
+const cl=[[0,0],[86,10],[-84,16],[42,-76],[-44,-72],[44,84],[-40,88],[128,-66],[-126,-60],[126,92],[4,-150],[-124,100]];
+const field=ring(540,860,310,G)+`<path d="M540 520V1200M200 860H880" stroke="${G}" stroke-width=2 opacity=.35 />`;
+const cap=(n,s,g,c)=>T(160,1330,74,n,K,800,n=='MRSA'?'':'font-style=italic')+T(160,1395,42,s,G,600)+C(174,1455,14,c)+T(202,1470,40,g,c,700);
+function card(){let s=R(160,590,760,880,44,'#1c1e21','stroke="#2e3136" stroke-width=3')+R(196,626,688,96,48,'#2a2d31')+T(236,690,46,'cef',W,600)+C(330,674,16,A)+T(200,820,72,'Ceftriaxone',W)+T(200,868,34,'What does it cover?',G,500);
+[['S. pneumoniae','Preferred',A],['E. coli','Active',A],['MRSA','Not active',G],['P. aeruginosa','Not active',G],['E. faecalis','Not active',G]].forEach((r,i)=>{const y=940+i*76;s+=`<path d="M200 ${y-46}H880" stroke="#2e3136" stroke-width=2 />`+T(200,y,40,r[0],W,600,r[0]=='MRSA'?'':'font-style=italic')+T(880,y,38,(r[2]==A?'✓ ':'✕ ')+r[1],r[2],700,'text-anchor=end')});
+return s+R(200,1350,680,84,42,A)+T(540,1407,40,'See the drug page',D,700,mid)}
+function wall(){let s='';for(let i=0;i<96;i++){const c=i%8,r=i>>3,x=8+c*134,y=560+r*112;s+=R(x,y,124,102,12,'#1c1e21','stroke="#2e3136" stroke-width=2')+T(x+10,y+26,14,N[i].slice(0,14),W,600);for(let k=0;k<12;k++){const v=M[i][k*5];s+=C(x+17+(k%6)*18,y+52+(k/6|0)*24,6,v=='2'?A:'#45484e')}}
+return s+R(0,1120,1080,112,0,D)+T(540,1205,100,'96 drugs',W,800,mid)}
+function wallw(){return T(140,930,300,'wa',W)+`<g transform="rotate(14 640 930)">${T(610,930,300,'l',W)}</g><g transform="rotate(38 760 930)">${T(740,930,300,'l',W)}</g>`+C(585,690,40,A)+ring(585,690,120,A)+T(160,1070,46,'Penicillins stop the bug building it',G,600)}
+function dbl(){let s='';for(let r=0;r<8;r++)for(let c=0;c<8;c++){const x=67+c*135,y=120+r*240;if(Math.abs(x-540)<330&&Math.abs(y-930)<200)continue;s+=C(x,y,24,(c==5&&r==5)?A:W)}return s+T(540,950,220,'64',W,800,mid)+T(540,1020,52,'answers',G,600,mid)}
+function mat(){let s='';for(let r=0;r<96;r++)for(let c=0;c<71;c++){const x=7.6+c*15.2,y=10+r*20;if(Math.abs(x-540)<370&&Math.abs(y-930)<180)continue;const v=M[r][c];s+=C(x,y,v=='2'?7:v=='1'?5:3.5,v=='2'?A:v=='1'?'#6d62a8':'#55585e')}return s+T(540,960,210,'6,816',W,800,mid)+T(540,1030,50,'answers',G,600,mid)}
+function brand(){let s='';const a=-.6,ca=Math.cos(a),sa=Math.sin(a);for(let r=0;r<64;r++)for(let c=0;c<71;c++){const x=7.6+c*15.2,y=10+r*18,dx=x-540,dy=y-660,u=dx*ca+dy*sa,v=-dx*sa+dy*ca,q=Math.max(0,Math.abs(u)-220),d=Math.hypot(q,v)/205;if(d>1){s+=C(x,y,1.5,'#44474c');continue}const n=Math.sqrt(1-d*d),l=Math.max(0,.75*n-.62*v/205);s+=C(x,y,1.5+6.6*Math.min(1,l),Math.abs(u)<9?D:u<0?A:W)}
+return s+T(156,1350,136,'Bug &amp; Drug',W)+T(160,1415,46,'by MedWise',G,600)+T(160,1490,46,'medwisee.in/bug-and-drug',A,700)+T(160,1545,25,'For education only. Follow your local antibiogram, hospital policy',G,500)+T(160,1577,25,'and treating consultant.',G,500)}
+const S=[
+[L,hook(),'1 · 0–2 s · Hook','The “1” in 71 is a capsule full of cocci. It flips and they pour.','Rattle, soft ticks'],
+[L,dive(),'2 · 2 s · Dive in','The capsule pops open. We fly in until one coccus is left.','Whoosh, boom'],
+[L,T(156,820,210,'Hı, I’m',K)+T(156,1030,210,'a bug',K)+C(349,664,28,V)+C(788,1000,28,V)+ring(788,1000,110,V),'3 · 2–6 s · “Hi, I’m a bug.”','The dot lands on the i, then hops along to become the full stop.','Beat starts, pop on each hop'],
+[L,head('Know the','bug','Gram stain and shape',K)+field+cl.map(p=>C(540+p[0]*1.05,860+p[1]*1.05,44,V)).join('')+cap('MRSA','Cocci in clusters','Gram-positive',V),'4 · 6–11 s · Know the bug','The dot multiplies into 8 bugs, one after another.','Click per bug'],
+[L,head('Know the','bug','Gram stain and shape',K)+field+[[430,760,30],[640,740,-40],[560,880,10],[400,930,-60],[690,900,70],[520,1020,-20]].map(p=>`<g transform="rotate(${p[2]} ${p[0]} ${p[1]})">${R(p[0]-78,p[1]-30,156,60,30,P)}</g>`).join('')+cap('E. coli','Bacilli','Gram-negative',P),'5 · same scene','Violet = positive, pink = negative. Also strep, pneumococcus, cholera, H. pylori, Leptospira, C. difficile.','Click per bug'],
+[L,head('Pick the','drug','Coverage and safety',K)+C(610,860,420,D)+R(410,780,280,160,80,'#3a3d42')+C(610,860,62,A),'6 · 11–12 s · Lights off','The dot becomes a switch. It flicks and dark floods the screen.','Music stops, click, drop'],
+[D,head('Pick the','drug','Coverage and safety',W)+card(),'7 · 12–16 s · Pick the drug','Types “cef”, taps ceftriaxone, and coverage pops in row by row.','Key taps, pop per row'],
+[D,head('Pick the','drug','Coverage and safety',W)+wall(),'8 · 16–18 s · 96 drugs','Tap the button and pull back: every drug has its own card.','Click, whoosh'],
+[D,head('Learn the','tricks','Short visual lessons',W)+wallw(),'9 · 18–22 s · Learn the tricks','The dot plays inside three words: cocci, wall, resist. Here it knocks down the wall.','Bounce, crack, clang'],
+[D,dbl(),'10 · 22–24 s · It doubles','2, 4, 8, 16… the dot divides like bacteria do.','Bass drops out, ticks speed up'],
+[D,mat(),'11 · 24–26 s · 6,816 answers','71 bugs × 96 drugs: the app’s real matrix. Violet = covers it.','Biggest drop, full beat'],
+[D,brand(),'12 · 26–32 s · Ending','The dots form a capsule, then name and link. Zooms back out to scene 1.','Beat, then whoosh into the loop']];
+g.innerHTML=S.map(s=>`<div><svg viewBox="0 0 1080 1920"><rect width=1080 height=1920 fill="${s[0]}"/>${s[1]}</svg><div class=t>${s[2]}</div><div class=d>${s[3]}</div><div class=a>♪ ${s[4]}</div></div>`).join('');
+</script>
