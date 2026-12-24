@@ -385,7 +385,7 @@ Read this first in any new session. It records what is done, what is next, and e
 - Pushed to main with 142 (compare, interactions, why-I-built card, search).
 
 ## 144. Homepage put back, new share image (24 Dec 2026)
-- Owner: "revert everything about the animation of title", then "revert all the changes related to homepage". `app/page.tsx`, `HeroTitle.tsx` and `HeroFx.tsx` restored to 66228da (21 Dec, before entries 136–142): particle title, switch above the title, Jump to chips, plate, long page. The "Why I built this" card and Home's Continue/Saved shelf go with it. Not reverted: five tabs, header search, Me page, Compare, back bar, Ward cards.
+- Owner: "revert everything about the animation of title", then "revert all the changes related to homepage". `app/page.tsx`, `HeroTitle.tsx` and `HeroFx.tsx` restored to 66228da (21 Dec, before entries 136–142): particle title, switch above the title, Jump to chips, plate, long page. Home's Continue/Saved shelf goes with it; the "Why I built this" card stays (owner), in place of the small "Written by" line. The back bar stays (owner). Not reverted: five tabs, header search, Me page, Compare, back bar, Ward cards.
 - Kept from the newer page: only the free/paid table and the free-lesson wording (Module 0 plus the first lesson of each module), because the old text promised more than is free now.
 - This also removes a phone bug from the calm opening: search results opened behind the two hero buttons.
 - Link preview (`assets/og-home.jpg`): same left side, the matrix replaced by a drawn phone showing a real capture of the "cef" search.

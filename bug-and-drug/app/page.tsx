@@ -235,9 +235,15 @@ export default function Landing() {
             </span>
           </Link>
           <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <Link href="/about" className="flex items-center gap-3 text-ink-soft hover:text-ink">
-              <img src={withBase('/brand/founder.webp')} alt="" width={44} height={44} className="size-11 rounded-full object-cover ring-2 ring-agar/60" />
-              <span>Written by <span className="font-semibold text-ink underline underline-offset-4">Dr Omprakash Solanke</span>, an MBBS, DNB Medicine resident</span>
+            <Link href="/about" className="group flex max-w-2xl items-start gap-4 rounded-[14px] border border-rule bg-paper/60 p-4 hover:border-ink">
+              <img src={withBase('/brand/founder.webp')} alt="" width={52} height={52} className="size-13 shrink-0 rounded-full object-cover ring-2 ring-agar/60" />
+              <span>
+                <span className="label !text-[0.75rem] text-agar-deep">Why I built this</span>
+                <span className="mt-1 block text-[1rem] leading-snug text-ink">
+                  We all agree antimicrobial stewardship is the answer, yet at 3 AM it is still ceftriaxone for everything. Stewardship starts with a young doctor who understands <b>why</b> they are choosing a drug.
+                </span>
+                <span className="mt-1.5 block text-[0.9375rem] text-ink-soft">Dr Omprakash Solanke, MBBS, DNB Medicine resident · <span className="font-semibold text-marker underline underline-offset-4">Read more</span></span>
+              </span>
             </Link>
             <InstallButton variant="block" className="max-sm:w-full" />
           </div>
