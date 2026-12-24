@@ -393,3 +393,6 @@ Read this first in any new session. It records what is done, what is next, and e
 ## 145. "48 hours" reel (24 Dec 2026)
 - Owner chose the third storyboard, ending on the MedWise logo. 32 s motion-graphics reel built in code in `reels/48-hours/` (see its README). Structure follows an Instagram reference by Tohid Golkar; words, drawings and music are original. The video file itself is not in the repo.
 - Facts come from the app: culture result at about 48 h and first dose within 1 h in septic shock, up to 3 h if stable (bedside lessons 4 and 7), 8 bug-drug pairs rated "preferred" in `coverage.json`, no antibiotic for uncomplicated cold or hoarse voice and for diarrhoea without danger signs (ICMR AMRTG 2025), 71 x 96 = 6,816 ratings.
+
+## 146. "48 hours" reel: new soundtrack (24 Dec 2026)
+- Owner wanted better audio. The reference reel's own track is not embedded (it belongs to its creator). Rewrote `sound.py` as an original score played by free sampled instruments (FluidR3 GM, MIT licence); picture unchanged. ElevenLabs was not used: the saved key does not work.
