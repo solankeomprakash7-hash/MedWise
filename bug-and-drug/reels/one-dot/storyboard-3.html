@@ -1,0 +1,66 @@
+<meta charset=utf8><style>@font-face{font-family:B;src:url(bricolage.woff2);font-weight:200 800}
+body{margin:0;background:#1c1e21;color:#ece8de;font-family:B;width:1500px;padding:44px;box-sizing:border-box}
+h1{margin:0;font-size:50px}p.s{color:#a9a59b;font-size:25px;margin:8px 0 34px}
+#g{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 26px}svg{width:100%;border-radius:14px;display:block;font-family:B}
+.t{color:#a796ff;font-weight:700;font-size:23px;margin-top:12px}.d{font-size:21px;line-height:1.3;margin-top:3px}.a{font-size:18px;color:#a9a59b;margin-top:5px}</style>
+<h1>48 hours</h1><p class=s>32 seconds, no cuts, one continuous camera move. Follows the reference shot by shot; the grey line shows its matching moment.</p><div id=g></div><script src=d.js></script><script>
+const L='#f3f1ec',K='#16181b',D='#121315',W='#ece8de',V='#5b47d6',A='#a796ff',P='#d23a7e',G='#8b877e';
+const T=(x,y,s,t,f,w=800,e='')=>`<text x=${x} y=${y} font-size=${s} fill="${f}" font-weight=${w} ${e}>${t}</text>`;
+const C=(x,y,r,f,e='')=>`<circle cx=${x} cy=${y} r=${r} fill="${f}" ${e}></circle>`;
+const R=(x,y,w,h,r,f,e='')=>`<rect x=${x} y=${y} width=${w} height=${h} rx=${r} fill="${f}" ${e}></rect>`;
+const ring=(x,y,r,c)=>C(x,y,r,'none',`stroke="${c}" stroke-width=3 opacity=.45`);
+const head=(a,b,s,c)=>T(160,320,42,a,G,600)+T(156,435,126,b,c)+T(160,500,38,s,G,500);
+let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+const mid='text-anchor=middle';
+function hook(){let s=T(150,860,800,'7',K);let b='';for(let i=0;i<110;i++){const y=640+rnd()*180,h=Math.sqrt(Math.max(0,46*46-Math.max(0,y-776)**2));b+=C(690+(rnd()*2-1)*h,y,10,V)}
+return s+R(616,302,148,546,74,'none',`stroke="${K}" stroke-width=30`)+`<path d="M616 575V376A74 74 0 0 1 764 376V575Z" fill="${K}"/>`+`<path d="M596 580H784" stroke="${L}" stroke-width=10 />`+b+T(156,985,104,'bugs. 96 drugs.',K)+T(160,1065,52,'Which drug covers which bug?',G,600)}
+function dive(){let b='';for(let i=0;i<120;i++){const a=rnd()*6.28,r=230+rnd()*900;b+=C(540+Math.cos(a)*r,900+Math.sin(a)*r,38,V,'opacity=.8')}
+return b+`<path d="M130 -50V60A410 330 0 0 0 950 60V-50" fill="none" stroke="${K}" stroke-width=190 /><path d="M130 1970V1760A410 330 0 0 1 950 1760V1970" fill="none" stroke="${K}" stroke-width=190 />`+C(540,900,62,V)+ring(540,900,150,V)}
+const cl=[[0,0],[86,10],[-84,16],[42,-76],[-44,-72],[44,84],[-40,88],[128,-66],[-126,-60],[126,92],[4,-150],[-124,100]];
+const field=ring(540,860,310,G)+`<path d="M540 520V1200M200 860H880" stroke="${G}" stroke-width=2 opacity=.35 />`;
+const cap=(n,s,g,c)=>T(160,1330,74,n,K,800,n=='MRSA'?'':'font-style=italic')+T(160,1395,42,s,G,600)+C(174,1455,14,c)+T(202,1470,40,g,c,700);
+function card(){let s=R(160,590,760,880,44,'#1c1e21','stroke="#2e3136" stroke-width=3')+R(196,626,688,96,48,'#2a2d31')+T(236,690,46,'cef',W,600)+C(330,674,16,A)+T(200,820,72,'Ceftriaxone',W)+T(200,868,34,'What does it cover?',G,500);
+[['S. pneumoniae','Preferred',A],['E. coli','Active',A],['MRSA','Not active',G],['P. aeruginosa','Not active',G],['E. faecalis','Not active',G]].forEach((r,i)=>{const y=940+i*76;s+=`<path d="M200 ${y-46}H880" stroke="#2e3136" stroke-width=2 />`+T(200,y,40,r[0],W,600,r[0]=='MRSA'?'':'font-style=italic')+T(880,y,38,(r[2]==A?'✓ ':'✕ ')+r[1],r[2],700,'text-anchor=end')});
+return s+R(200,1350,680,84,42,A)+T(540,1407,40,'See the drug page',D,700,mid)}
+function wall(){let s='';for(let i=0;i<96;i++){const c=i%8,r=i>>3,x=8+c*134,y=560+r*112;s+=R(x,y,124,102,12,'#1c1e21','stroke="#2e3136" stroke-width=2')+T(x+10,y+26,14,N[i].slice(0,14),W,600);for(let k=0;k<12;k++){const v=M[i][k*5];s+=C(x+17+(k%6)*18,y+52+(k/6|0)*24,6,v=='2'?A:'#45484e')}}
+return s+R(0,1120,1080,112,0,D)+T(540,1205,100,'96 drugs',W,800,mid)}
+function wallw(){return T(140,930,300,'wa',W)+`<g transform="rotate(14 640 930)">${T(610,930,300,'l',W)}</g><g transform="rotate(38 760 930)">${T(740,930,300,'l',W)}</g>`+C(585,690,40,A)+ring(585,690,120,A)+T(160,1070,46,'Penicillins stop the bug building it',G,600)}
+function dbl(){let s='';for(let r=0;r<8;r++)for(let c=0;c<8;c++){const x=67+c*135,y=120+r*240;if(Math.abs(x-540)<330&&Math.abs(y-930)<200)continue;s+=C(x,y,24,(c==5&&r==5)?A:W)}return s+T(540,950,220,'64',W,800,mid)+T(540,1020,52,'answers',G,600,mid)}
+function mat(){let s='';for(let r=0;r<96;r++)for(let c=0;c<71;c++){const x=7.6+c*15.2,y=10+r*20;if(Math.abs(x-540)<370&&Math.abs(y-930)<180)continue;const v=M[r][c];s+=C(x,y,v=='2'?7:v=='1'?5:3.5,v=='2'?A:v=='1'?'#6d62a8':'#55585e')}return s+T(540,960,210,'6,816',W,800,mid)+T(540,1030,50,'answers',G,600,mid)}
+function brand(){let s='';const a=-.6,ca=Math.cos(a),sa=Math.sin(a);for(let r=0;r<64;r++)for(let c=0;c<71;c++){const x=7.6+c*15.2,y=10+r*18,dx=x-540,dy=y-660,u=dx*ca+dy*sa,v=-dx*sa+dy*ca,q=Math.max(0,Math.abs(u)-220),d=Math.hypot(q,v)/205;if(d>1){s+=C(x,y,1.5,'#44474c');continue}const n=Math.sqrt(1-d*d),l=Math.max(0,.75*n-.62*v/205);s+=C(x,y,1.5+6.6*Math.min(1,l),Math.abs(u)<9?D:u<0?A:W)}
+return s+T(156,1350,136,'Bug &amp; Drug',W)+T(160,1415,46,'by MedWise',G,600)+T(160,1490,46,'medwisee.in/bug-and-drug',A,700)+T(160,1545,25,'For education only. Follow your local antibiogram, hospital policy',G,500)+T(160,1577,25,'and treating consultant.',G,500)}
+const rod=(x,y,a,k=1,c=P)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${k})">${R(-75,-30,150,60,30,c)}</g>`;
+const HG='M760 548C715 505 622 470 622 392A138 138 0 0 1 898 392C898 470 805 505 760 548C808 592 908 625 908 712A148 148 0 0 1 612 712C612 625 712 592 760 548Z';
+const sand=(id,y0,y1)=>{let b='';for(let i=0;i<520;i++)b+=C(620+rnd()*280,y0+rnd()*(y1-y0),7.5,i%3?V:'#7a68e6');return `<clipPath id=${id}><path d="${HG}"/></clipPath><g clip-path="url(#${id})">${b}</g>`};
+const hr=(s,ang=0,extra='')=>T(70,858,800,'4',K)+`<g transform="translate(38 0)">${s}<path d="${HG}" fill=none stroke="${K}" stroke-width=54 stroke-linejoin=round /></g>`+`<g transform="translate(38 0)">${extra}</g>`+T(128,985,88,'hours to the culture.',K)+T(132,1065,56,'What do you give now?',G,600);
+const cross=(x,y,r,c=V)=>`<path d="M0 ${y}H1080M${x} 540V1210" stroke="${c}" stroke-width=2 opacity=.35 />`+ring(x,y,r,c);
+const foot=(d,b,c=K)=>T(158,1345,74,d,c)+T(160,1408,44,b,G,600);
+const word=(w,sub,c=W)=>T(540,930,280,w,c,800,mid)+T(540,1080,50,sub,G,600,mid)+R(330,1140,420,84,42,'none',`stroke="${A}" stroke-width=4`)+T(540,1197,42,'No antibiotic',A,700,mid);
+function dive3(){let b='';for(let i=0;i<620;i++){const a=-Math.PI/2+(rnd()*2-1)*.86,r=120+Math.pow(rnd(),.8)*1100;b+=C(540+Math.cos(a)*r,880+Math.sin(a)*r,8+r*.024,i%3?V:'#7a68e6')}for(let i=0;i<14;i++)b+=C(540+(rnd()*2-1)*50,980+i*68,20,V);return b+`<path d="M0 300L470 850Q500 880 470 910L0 1460ZM1080 300L610 850Q580 880 610 910L1080 1460Z" fill="${K}"/>`+C(540,880,30,V)}
+function mon(){let s=R(160,570,760,900,44,'#1c1e21','stroke="#2e3136" stroke-width=3')+T(205,660,46,'Septic shock',W,700)+R(765,614,112,62,31,A)+C(846,645,24,W)+`<path d="M205 715H877" stroke="#2e3136" stroke-width=3 />`+T(205,785,42,'Blood pressure',W,700)+T(877,785,42,'78/40',A,700,'text-anchor=end')+`<path d="M205 835H877" stroke="#3a3d42" stroke-width=10 stroke-linecap=round /><path d="M205 835H330" stroke="${W}" stroke-width=10 stroke-linecap=round />`+C(330,835,26,A)+R(205,900,672,370,26,'#26292d')+T(240,965,36,'First dose within',G,600)+T(236,1085,128,'1 hour',W)+`<path d="M240 1200H400l25 -70 30 110 28 -60 18 20H620l25 -50 26 80 22 -40 14 10H845" fill=none stroke="${W}" stroke-width=7 stroke-linejoin=round />`+C(845,1200,13,A)+R(205,1330,672,96,48,W)+T(541,1394,46,'Give now',D,800,mid);return s+C(541,1378,0,A)}
+function eye(){let s='';const cx=540,cy=640;for(let r=0;r<80;r++)for(let c=0;c<71;c++){const x=7.6+c*15.2,y=8+r*15.2,dx=x-cx,dy=y-cy,q=1-(dx/480)**2,up=-250*q,dn=205*q,d=Math.hypot(dx,dy+10);let b=.05,col=W;
+if(q>0&&dy>up&&dy<dn){const e=Math.min(dy-up,(dn-dy)*1.4);b=.95*Math.min(1,.25+e/120)*(1-.35*Math.abs(dx/480));if(d<205){const th=Math.atan2(dy+10,dx);b=(.42+.3*Math.sin(th*23)*Math.sin(th*7+1))*(d>180?.25:1)*Math.min(1,.4+e/110);col=A;if(d<88)b=0}if(Math.hypot(dx+75,dy+75)<38){b=1;col=W}}
+else if(q>-.3){const o=dy<0?up-dy:dy-dn;if(o<26)b=0;else if(dy<0)b=o<75?.5*(1-o/140):.42*Math.exp(-(o-75)/120)*(1-.4*Math.abs(dx/600));else b=.4*Math.exp(-o/110)}
+s+=C(x,y,((1+6.6*Math.max(0,b))*Math.min(1,(1240-y)/260)).toFixed(1),col)}return s+C(540,630,34,A)}
+const g8=[[0,0],[86,10],[-84,16],[42,-76],[-44,-72],[44,84],[-40,88],[128,-66],[-126,-60],[126,92],[4,-150],[-124,100]];
+function dbl8(){let s='';for(let r=0;r<16;r++)for(let c=0;c<8;c++){const x=67+c*135,y=60+r*120;if(Math.abs(x-540)<330&&Math.abs(y-930)<200)continue;s+=C(x,y,17,(c==5&&r==11)?A:W)}return s+T(540,950,220,'128',W,800,mid)+T(540,1020,52,'answers',G,600,mid)}
+const spiro=(x,y,a)=>{let p='M-190 -22';for(let x=-182;x<=190;x+=4)p+=`L${x} ${(15*Math.sin((x+190)/10.5)-(Math.abs(x)>165?(Math.abs(x)-165)*.6:0)).toFixed(1)}`;return `<path d="${p}" transform="translate(${x} ${y}) rotate(${a})" fill=none stroke="${P}" stroke-width=13 stroke-linecap=round stroke-linejoin=round />`};
+const S=[
+[L,hr(sand('a',650,870)),'1 · 0 s','<b>48 hours.</b> The 8 is an hourglass, and the sand is cocci.','28, with an hourglass 8'],
+[L,hr(sand('b',400,520),0,Array.from({length:9},(_,i)=>C(757+(i*7%9),590+i*26,8,V)).join('')+Array.from({length:40},()=>C(700+rnd()*120,815+rnd()*22,7.5,V)).join('')),'2 · 0.4 s','It <b>tips over</b>, the whole number wobbles, and time starts running.','The 8 flips'],
+[L,dive3(),'3 · 2 s','The camera <b>falls through the neck</b>. Cocci stream past your face until one is left.','Zoom through the sand'],
+[L,T(156,820,200,'Hı, I’m',K)+T(156,1020,200,'the bug',K)+C(342,672,26,V)+C(925,995,26,V)+ring(925,995,110,V),'4 · 2.5 s','It lands as the dot of <b>“Hi”</b>, then hops to the full stop. It has a personality.','“Hi, I’m …”'],
+[L,head('Know','what to give','The right drug for the bug',K)+cross(540,860,300)+g8.map((p,i)=>C(540+p[0]*1.05,860+p[1]*1.05,44,V)).join('')+foot('Cloxacillin','MSSA'),'5 · 7 s','The dot <b>rebuilds itself</b> as a new bug every half second, with its drug below.','Logos, year by year'],
+[L,head('Know','what to give','The right drug for the bug',K)+cross(540,860,300,P)+spiro(520,740,-25)+spiro(570,870,20)+spiro(500,1000,-50)+foot('Benzathine penicillin','T. pallidum (syphilis)'),'6 · 7–11 s','8 pairs: MSSA, strep, enterococcus, typhoid, ESBL, cholera, syphilis, <b>MRSA</b>.','Logos speed up'],
+[L,T(160,320,42,'Know',G,600)+C(610,860,430,D)+R(400,770,300,180,90,'#3a3d42')+C(610,860,70,A)+T(550,1050,46,'Septic shock',W,700,mid),'7 · 11.5 s','The last bug shrinks to a <b>switch</b>. Click: septic shock. Darkness floods out.','Dark mode switch'],
+[D,head('Know','when to give','Severity sets the clock',W)+mon(),'8 · 12–15 s','The dot <b>drags the blood pressure down</b>. The clock drops from 3 hours to 1.','Slider, counter, line'],
+[D,head('Know','when to give','Severity sets the clock',W)+wall(),'9 · 15–17 s','“Give now” is pressed. We <b>fly backwards</b> out of the card into a wall of 96 drugs.','Wall of templates'],
+[D,`<g>${Array.from({length:90},(_,i)=>{const a=rnd()*6.28,r=60+rnd()*620,x=540+Math.cos(a)*r,y=930+Math.sin(a)*r*1.1;return `<path d="M${x} ${y}L${540+Math.cos(a)*(r+20+r*.12)} ${930+Math.sin(a)*(r+20+r*.12)*1.1}" stroke="${A}" stroke-width=15 stroke-linecap=round opacity=.8 />`}).join('')}</g>`+C(540,930,40,A),'10 · 17 s','Every card <b>collapses into sparks</b> that rush back into one dot.','Cards implode to the dot'],
+[D,head('Know','when not to','Some need no antibiotic',W)+word('C&#8199;ld','Runny nose, uncomplicated').replace('C&#8199;ld','C<tspan fill="#121315">o</tspan>ld')+C(473,838,66,A),'11 · 18–19 s','The dot becomes the o of <b>cold</b> and shivers.','“Tokyo”'],
+[D,head('Know','when not to','Some need no antibiotic',W)+word('Loose','Loose motions, no danger signs').replace('Loose','L<tspan fill="#121315">oo</tspan>se')+C(388,838,68,'none',`stroke="${W}" stroke-width=44`)+C(540,925,66,A)+ring(540,925,130,A),'12 · 19–21 s','Then <b>viral, loose, hoarse</b>. Each word acts itself out. Here an o drops off.','“Spy”, “Pill”, “mafia”'],
+[D,dbl8(),'13 · 21–23 s','2, 4, 8, 16… the dot <b>divides like bacteria</b>, faster and faster.','2, 4, 8 … projects'],
+[D,mat(),'14 · 23–25 s','<b>6,816 answers.</b> Your real matrix fills the screen and ripples to the beat.','2,000+ projects, ripples'],
+[D,eye()+T(156,1330,62,'6,816 answers.',G,700)+T(156,1420,72,'The next patient is yours.',W),'15 · 25–28 s','The answers swirl into a <b>giant eye that opens and looks at you</b>. The dot is its pupil.','Portrait, “The next one is yours”'],
+[D,eye()+T(156,1310,130,'Bug &amp; Drug',W)+T(160,1378,46,'What to give. When to. When not to.',G,600)+T(160,1455,46,'medwisee.in/bug-and-drug',A,700)+T(160,1510,25,'For education only. Follow your local antibiogram, hospital policy',G,500)+T(160,1542,25,'and treating consultant.',G,500),'16 · 28–32 s','Name and link. The eye blinks shut, and we fall out through the pupil to <b>48</b>.','Name, link, loop to 28']];
+g.innerHTML=S.map(s=>`<div><svg viewBox="0 0 1080 1920"><rect width=1080 height=1920 fill="${s[0]}"/>${s[1]}</svg><div class=t>${s[2]}</div><div class=d>${s[3]}</div><div class=a>Reference: ${s[4]}</div></div>`).join('');
+</script>
