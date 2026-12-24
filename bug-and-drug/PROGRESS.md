@@ -383,3 +383,9 @@ Read this first in any new session. It records what is done, what is next, and e
 ## 143. Live push without "Does it reach the site?" (23 Dec 2026)
 - Owner asked to leave penetration aside: the Ward link card and the bedside "Reaches" row are removed and /ward/reaches is parked as `app/ward/reaches/_page.hidden.tsx` (rename back to page.tsx to restore). Data (`data/penetration.json`) and the Reaches component stay.
 - Pushed to main with 142 (compare, interactions, why-I-built card, search).
+
+## 144. Homepage put back, new share image (24 Dec 2026)
+- Owner: "revert everything about the animation of title", then "revert all the changes related to homepage". `app/page.tsx`, `HeroTitle.tsx` and `HeroFx.tsx` restored to 66228da (21 Dec, before entries 136–142): particle title, switch above the title, Jump to chips, plate, long page. The "Why I built this" card and Home's Continue/Saved shelf go with it. Not reverted: five tabs, header search, Me page, Compare, back bar, Ward cards.
+- Kept from the newer page: only the free/paid table and the free-lesson wording (Module 0 plus the first lesson of each module), because the old text promised more than is free now.
+- This also removes a phone bug from the calm opening: search results opened behind the two hero buttons.
+- Link preview (`assets/og-home.jpg`): same left side, the matrix replaced by a drawn phone showing a real capture of the "cef" search.
