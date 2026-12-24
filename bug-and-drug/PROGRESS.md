@@ -389,3 +389,7 @@ Read this first in any new session. It records what is done, what is next, and e
 - Kept from the newer page: only the free/paid table and the free-lesson wording (Module 0 plus the first lesson of each module), because the old text promised more than is free now.
 - This also removes a phone bug from the calm opening: search results opened behind the two hero buttons.
 - Link preview (`assets/og-home.jpg`): same left side, the matrix replaced by a drawn phone showing a real capture of the "cef" search.
+
+## 145. "48 hours" reel (24 Dec 2026)
+- Owner chose the third storyboard, ending on the MedWise logo. 32 s motion-graphics reel built in code in `reels/48-hours/` (see its README). Structure follows an Instagram reference by Tohid Golkar; words, drawings and music are original. The video file itself is not in the repo.
+- Facts come from the app: culture result at about 48 h and first dose within 1 h in septic shock, up to 3 h if stable (bedside lessons 4 and 7), 8 bug-drug pairs rated "preferred" in `coverage.json`, no antibiotic for uncomplicated cold or hoarse voice and for diarrhoea without danger signs (ICMR AMRTG 2025), 71 x 96 = 6,816 ratings.
