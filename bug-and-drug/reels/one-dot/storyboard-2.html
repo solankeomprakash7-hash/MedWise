@@ -1,0 +1,60 @@
+<meta charset=utf8><style>@font-face{font-family:B;src:url(bricolage.woff2);font-weight:200 800}
+body{margin:0;background:#1c1e21;color:#ece8de;font-family:B;width:1500px;padding:44px;box-sizing:border-box}
+h1{margin:0;font-size:50px}p.s{color:#a9a59b;font-size:25px;margin:8px 0 34px}
+#g{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 26px}svg{width:100%;border-radius:14px;display:block;font-family:B}
+.t{color:#a796ff;font-weight:700;font-size:23px;margin-top:12px}.d{font-size:21px;line-height:1.3;margin-top:3px}.a{font-size:18px;color:#a9a59b;margin-top:5px}</style>
+<h1>Same bug. Three answers.</h1><p class=s>30 seconds. What to give, when to go stronger, when not to. The violet dot is the answer; pink rods are the bug.</p><div id=g></div><script src=d.js></script><script>
+const L='#f3f1ec',K='#16181b',D='#121315',W='#ece8de',V='#5b47d6',A='#a796ff',P='#d23a7e',G='#8b877e';
+const T=(x,y,s,t,f,w=800,e='')=>`<text x=${x} y=${y} font-size=${s} fill="${f}" font-weight=${w} ${e}>${t}</text>`;
+const C=(x,y,r,f,e='')=>`<circle cx=${x} cy=${y} r=${r} fill="${f}" ${e}></circle>`;
+const R=(x,y,w,h,r,f,e='')=>`<rect x=${x} y=${y} width=${w} height=${h} rx=${r} fill="${f}" ${e}></rect>`;
+const ring=(x,y,r,c)=>C(x,y,r,'none',`stroke="${c}" stroke-width=3 opacity=.45`);
+const head=(a,b,s,c)=>T(160,320,42,a,G,600)+T(156,435,126,b,c)+T(160,500,38,s,G,500);
+let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+const mid='text-anchor=middle';
+function hook(){let s=T(150,860,800,'7',K);let b='';for(let i=0;i<110;i++){const y=640+rnd()*180,h=Math.sqrt(Math.max(0,46*46-Math.max(0,y-776)**2));b+=C(690+(rnd()*2-1)*h,y,10,V)}
+return s+R(616,302,148,546,74,'none',`stroke="${K}" stroke-width=30`)+`<path d="M616 575V376A74 74 0 0 1 764 376V575Z" fill="${K}"/>`+`<path d="M596 580H784" stroke="${L}" stroke-width=10 />`+b+T(156,985,104,'bugs. 96 drugs.',K)+T(160,1065,52,'Which drug covers which bug?',G,600)}
+function dive(){let b='';for(let i=0;i<120;i++){const a=rnd()*6.28,r=230+rnd()*900;b+=C(540+Math.cos(a)*r,900+Math.sin(a)*r,38,V,'opacity=.8')}
+return b+`<path d="M130 -50V60A410 330 0 0 0 950 60V-50" fill="none" stroke="${K}" stroke-width=190 /><path d="M130 1970V1760A410 330 0 0 1 950 1760V1970" fill="none" stroke="${K}" stroke-width=190 />`+C(540,900,62,V)+ring(540,900,150,V)}
+const cl=[[0,0],[86,10],[-84,16],[42,-76],[-44,-72],[44,84],[-40,88],[128,-66],[-126,-60],[126,92],[4,-150],[-124,100]];
+const field=ring(540,860,310,G)+`<path d="M540 520V1200M200 860H880" stroke="${G}" stroke-width=2 opacity=.35 />`;
+const cap=(n,s,g,c)=>T(160,1330,74,n,K,800,n=='MRSA'?'':'font-style=italic')+T(160,1395,42,s,G,600)+C(174,1455,14,c)+T(202,1470,40,g,c,700);
+function card(){let s=R(160,590,760,880,44,'#1c1e21','stroke="#2e3136" stroke-width=3')+R(196,626,688,96,48,'#2a2d31')+T(236,690,46,'cef',W,600)+C(330,674,16,A)+T(200,820,72,'Ceftriaxone',W)+T(200,868,34,'What does it cover?',G,500);
+[['S. pneumoniae','Preferred',A],['E. coli','Active',A],['MRSA','Not active',G],['P. aeruginosa','Not active',G],['E. faecalis','Not active',G]].forEach((r,i)=>{const y=940+i*76;s+=`<path d="M200 ${y-46}H880" stroke="#2e3136" stroke-width=2 />`+T(200,y,40,r[0],W,600,r[0]=='MRSA'?'':'font-style=italic')+T(880,y,38,(r[2]==A?'✓ ':'✕ ')+r[1],r[2],700,'text-anchor=end')});
+return s+R(200,1350,680,84,42,A)+T(540,1407,40,'See the drug page',D,700,mid)}
+function wall(){let s='';for(let i=0;i<96;i++){const c=i%8,r=i>>3,x=8+c*134,y=560+r*112;s+=R(x,y,124,102,12,'#1c1e21','stroke="#2e3136" stroke-width=2')+T(x+10,y+26,14,N[i].slice(0,14),W,600);for(let k=0;k<12;k++){const v=M[i][k*5];s+=C(x+17+(k%6)*18,y+52+(k/6|0)*24,6,v=='2'?A:'#45484e')}}
+return s+R(0,1120,1080,112,0,D)+T(540,1205,100,'96 drugs',W,800,mid)}
+function wallw(){return T(140,930,300,'wa',W)+`<g transform="rotate(14 640 930)">${T(610,930,300,'l',W)}</g><g transform="rotate(38 760 930)">${T(740,930,300,'l',W)}</g>`+C(585,690,40,A)+ring(585,690,120,A)+T(160,1070,46,'Penicillins stop the bug building it',G,600)}
+function dbl(){let s='';for(let r=0;r<8;r++)for(let c=0;c<8;c++){const x=67+c*135,y=120+r*240;if(Math.abs(x-540)<330&&Math.abs(y-930)<200)continue;s+=C(x,y,24,(c==5&&r==5)?A:W)}return s+T(540,950,220,'64',W,800,mid)+T(540,1020,52,'answers',G,600,mid)}
+function mat(){let s='';for(let r=0;r<96;r++)for(let c=0;c<71;c++){const x=7.6+c*15.2,y=10+r*20;if(Math.abs(x-540)<370&&Math.abs(y-930)<180)continue;const v=M[r][c];s+=C(x,y,v=='2'?7:v=='1'?5:3.5,v=='2'?A:v=='1'?'#6d62a8':'#55585e')}return s+T(540,960,210,'6,816',W,800,mid)+T(540,1030,50,'answers',G,600,mid)}
+function brand(){let s='';const a=-.6,ca=Math.cos(a),sa=Math.sin(a);for(let r=0;r<64;r++)for(let c=0;c<71;c++){const x=7.6+c*15.2,y=10+r*18,dx=x-540,dy=y-660,u=dx*ca+dy*sa,v=-dx*sa+dy*ca,q=Math.max(0,Math.abs(u)-220),d=Math.hypot(q,v)/205;if(d>1){s+=C(x,y,1.5,'#44474c');continue}const n=Math.sqrt(1-d*d),l=Math.max(0,.75*n-.62*v/205);s+=C(x,y,1.5+6.6*Math.min(1,l),Math.abs(u)<9?D:u<0?A:W)}
+return s+T(156,1350,136,'Bug &amp; Drug',W)+T(160,1415,46,'by MedWise',G,600)+T(160,1490,46,'medwisee.in/bug-and-drug',A,700)+T(160,1545,25,'For education only. Follow your local antibiogram, hospital policy',G,500)+T(160,1577,25,'and treating consultant.',G,500)}
+const rod=(x,y,a,k=1)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${k})">${R(-60,-23,120,46,23,P)}</g>`;
+const kid=(x,f,m)=>`<g transform="translate(${x} 700) scale(${m} 1)"><path d="M-20 -120C70 -130 105 -50 100 10C95 85 40 130 -15 118C-60 105 -55 60 -30 35C-10 12 -12 -10 -32 -32C-60 -62 -65 -112 -20 -120Z" fill="${f||'none'}" stroke="${K}" stroke-width=20 stroke-linejoin=round /></g>`;
+const tract=(where)=>kid(330,where=='k'?'#f0c3d6':'',-1)+kid(750,where=='k'?'#f0c3d6':'',1)+`<path d="M362 705C450 720 455 850 480 965M718 705C630 720 625 850 600 965" fill=none stroke="${K}" stroke-width=20 stroke-linecap=round />`+`<path d="M515 1250V1205C470 1190 390 1130 400 1010C400 950 680 950 680 1010C690 1130 610 1190 565 1205V1250" fill="${where=='b'?'#f0c3d6':'none'}" stroke="${K}" stroke-width=20 stroke-linecap=round />`;
+const inB=rod(480,1050,20,.7)+rod(600,1040,-35,.7)+rod(535,1120,70,.7);
+const inK=rod(270,650,60,.6)+rod(275,750,-40,.6)+rod(810,650,-60,.6)+rod(805,755,35,.6);
+const pc=(a,b,c=K)=>T(156,1380,92,a,c)+T(160,1450,46,b,G,600);
+const pill=(y,n,sub,c,tc,o='')=>R(130,y,820,190,95,c,o)+T(540,y+118,66,n,tc,800,mid)+T(540,y+280,48,sub,G,600,mid);
+function h1(){return T(150,560,270,'E. coli',K,800,'font-style=italic')+T(158,670,92,'grew in the urine.',K)+rod(250,850,20,1.3)+rod(470,810,-30,1.3)+rod(690,880,12,1.3)+rod(860,790,65,1.3)+rod(380,980,-50,1.3)+rod(620,1030,30,1.3)+T(158,1260,104,'What do',K)+T(158,1370,104,'you give?',K)+R(590,1332,62,50,0,L)+C(618,1356,19,V)+ring(618,1356,80,V)}
+function h2(){return T(156,900,170,'It',K)+T(156,1070,170,'depends',K)+C(905,1048,26,V)+ring(905,1048,100,V)}
+function app(){let s=R(170,560,740,930,56,'#1c1e21','stroke="#2e3136" stroke-width=4');s+=T(215,665,62,'Nitrofurantoin',W);
+[['WHAT IT COVERS','E. coli: urine only',A],['WHEN TO USE IT','Bladder infection',A],['WHEN NOT TO','Kidney or blood infection',P],['','eGFR below 30',P],['','Pregnant, 36 weeks on',P]].forEach((r,i)=>{const y=[770,935,1100,1190,1280][i];if(r[0])s+=T(215,y,30,r[0],G,700,'letter-spacing=2');s+=T(215,y+62,46,(r[2]==A?'✓  ':'✕  ')+r[1],r[2]==A?W:'#f19cc0',700)});
+return T(156,330,42,'It’s all on',G,600)+T(156,445,126,'one page',W)+s+C(840,1420,30,A)+ring(840,1420,90,A)}
+function recap(){let s=T(156,430,108,'Same bug.',W)+T(156,550,108,'Three answers.',W);[['Burning, no fever','Nitrofurantoin',A],['Fever, flank pain','Pip-taz, IV',A],['No symptoms','Nothing',W]].forEach((r,i)=>{const y=760+i*220;s+=`<path d="M160 ${y-70}H920" stroke="#2e3136" stroke-width=3 />`+T(160,y,46,r[0],G,600)+T(156,y+88,84,r[1],r[2]);s+=i<2?C(890,y+55,30,A):C(890,y+55,28,'none',`stroke="${W}" stroke-width=6`)});return s}
+const end=()=>brand().replace('by MedWise</text>','What to give. When to. When not to.</text>');
+const S=[
+[L,h1(),'1 · 0–3 s · Hook','A urine report, and the question every doctor gets asked.','Heartbeat tick, pop on the “?”'],
+[L,h2(),'2 · 3–5 s · It depends','We dive into the dot of the question mark. It lands as the full stop.','Whoosh, beat starts'],
+[L,head('What to','give','Patient 1: woman, not pregnant',K)+tract('b')+inB+pc('Burning. No fever.','The bug is in the bladder'),'3 · 5–7 s · Patient 1','Bugs gather in the bladder and it glows pink.','Click per symptom'],
+[L,head('What to','give','Patient 1: woman, not pregnant',K)+R(130,760,820,190,95,V)+T(540,878,80,'Nitrofurantoin',L,800,mid)+T(540,1040,50,'100 mg every 12 hours, 5 days',G,600,mid)+C(540,1220,74,V)+`<path d="M506 1222l24 26 46-54" fill=none stroke="${L}" stroke-width=14 stroke-linecap=round stroke-linejoin=round />`,'4 · 7–9 s · What to give','The dot stretches into the tablet. Bugs clear, tick.','Pop, bright chord'],
+[L,head('When to go','stronger','Patient 2',K)+tract('k')+inK+pc('Fever. Flank pain.','Now it is in the kidney'),'5 · 9–12 s · Patient 2','Same bugs climb the ureters into the kidneys.','Rising notes'],
+[L,head('When to go','stronger','Patient 2',K)+tract('k')+inK+`<g transform="rotate(-14 560 1080)">${R(330,1035,420,96,48,V)}${T(540,1100,48,'Nitrofurantoin',L,800,mid)}</g><path d="M480 930Q540 880 600 930" fill=none stroke="${P}" stroke-width=12 stroke-linecap=round />`+pc('Won’t reach it.','Works in the bladder only',P),'6 · 12–14 s · The trap','The same tablet tries to climb, and bounces back.','Thud, music dips'],
+[L,head('When to go','stronger','Patient 2',K)+R(130,720,820,260,130,V)+T(540,835,76,'Piperacillin-',L,800,mid)+T(540,922,76,'tazobactam',L,800,mid)+T(540,1070,50,'IV, in hospital',G,600,mid)+C(540,1240,74,V)+`<path d="M506 1242l24 26 46-54" fill=none stroke="${L}" stroke-width=14 stroke-linecap=round stroke-linejoin=round />`,'7 · 14–16 s · Go stronger','The dot grows into the bigger drug. Kidneys clear.','Drop, full beat'],
+[L,head('When','not to','Patient 3',K)+tract('')+inB+pc('No symptoms.','Same report. Feels fine.'),'8 · 16–18 s · Patient 3','Same bugs, but nothing glows. The dot starts to move in…','Beat thins to a tick'],
+[D,T(540,900,170,'Give',W,800,mid)+T(540,1070,170,'nothing.',W,800,mid)+C(540,640,60,'none',`stroke="${A}" stroke-width=8`)+T(540,1240,44,'Treat if pregnant, or before',G,600,mid)+T(540,1298,44,'urology procedures that cut the lining',G,600,mid),'9 · 18–21 s · When not to','…and stops. Lights off. The dot empties to a ring.','Full silence, then one low boom'],
+[D,recap(),'10 · 21–24 s · The recap','Three lines land on three beats. The frame to screenshot.','Beat returns, three hits'],
+[D,app(),'11 · 24–27 s · The app','The dot taps through one drug page: covers, use it, don’t use it.','Taps, full beat'],
+[D,end(),'12 · 27–30 s · Ending','Dots form a capsule, then name and link. Loops to the hook.','Final hit, whoosh']];
+g.innerHTML=S.map(s=>`<div><svg viewBox="0 0 1080 1920"><rect width=1080 height=1920 fill="${s[0]}"/>${s[1]}</svg><div class=t>${s[2]}</div><div class=d>${s[3]}</div><div class=a>♪ ${s[4]}</div></div>`).join('');
+</script>
