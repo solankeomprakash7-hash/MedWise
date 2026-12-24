@@ -396,3 +396,9 @@ Read this first in any new session. It records what is done, what is next, and e
 
 ## 146. "48 hours" reel: new soundtrack (24 Dec 2026)
 - Owner wanted better audio. The reference reel's own track is not embedded (it belongs to its creator). Rewrote `sound.py` as an original score played by free sampled instruments (FluidR3 GM, MIT licence); picture unchanged. ElevenLabs was not used: the saved key does not work.
+
+## 147. Feature-tour reel (24 Dec 2026)
+- Owner changed the concept to a tour of the app, feature by feature: search, look up any drug, learn, how to give it, Spectrum Matrix, quick-fire tools, Ward mode last, MedWise logo. Built in `reels/feature-tour/` from real app screens (see its README). It replaces the "48 hours" reel as the one to post; that one stays in `reels/48-hours/`.
+- Search types "ceft", not "cef": the app lists eight matches at most, and ceftriaxone is not among the first eight for "cef".
+- Medical text on screen is the app's own, uncropped where it matters: ceftriaxone dose labelled for complicated enteric fever, the "How to give" card, ICMR first line for community-acquired pneumonia without comorbidities (OPD).
+- Seen, not fixed: Ward chapter 6 shows "&amp;" instead of "&".
