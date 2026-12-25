@@ -383,3 +383,6 @@ Read this first in any new session. It records what is done, what is next, and e
 ## 143. Live push without "Does it reach the site?" (23 Dec 2026)
 - Owner asked to leave penetration aside: the Ward link card and the bedside "Reaches" row are removed and /ward/reaches is parked as `app/ward/reaches/_page.hidden.tsx` (rename back to page.tsx to restore). Data (`data/penetration.json`) and the Reaches component stay.
 - Pushed to main with 142 (compare, interactions, why-I-built card, search).
+
+## 144. Admin: confirm a user's email by hand (25 Dec 2026)
+- A user's phone would not open the Firebase confirmation link. /admin now has "Confirm a user's email": type their email, it sets emailVerified via the Admin SDK (`app/api/admin/verify`, admins only).
