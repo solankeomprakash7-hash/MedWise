@@ -31,12 +31,11 @@ export function HeroField() {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     setPhone(window.innerWidth < 640);
-    setCount(window.innerWidth < 640 ? 220 : 900);
+    setCount(window.innerWidth < 640 ? 500 : 1300);
   }, []);
   if (!count) return null;
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 opacity-40 sm:opacity-60 [mask-image:linear-gradient(to_bottom,black_45%,transparent_80%)]">
-      <div className="field-in absolute inset-0">
+    <div aria-hidden className="pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,black_70%,transparent)]">
       <Antigravity
         count={count}
         colors={['#a796ff', '#d9d0ff', '#ef6b74']}
@@ -53,7 +52,6 @@ export function HeroField() {
         intro
         maxDevicePixelRatio={1.75}
       />
-      </div>
     </div>
   );
 }

@@ -4,7 +4,7 @@
    highlights are drawn with a generated stylesheet, so tapping a cell never re-renders the grid. */
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ChevronDown, GitCompareArrows, Minus, Plus, RotateCw, Search, X } from 'lucide-react';
+import { ChevronDown, GitCompareArrows, Minus, Plus, RotateCw, SlidersHorizontal, X } from 'lucide-react';
 import Link from 'next/link';
 import { RATING_META, type DisplayRating } from '@/lib/ratings';
 import { cellIndex, drugBreadth, drugsForOrganism, organismsForDrug, shownAt, visibleIndices, type CompactMatrix } from '@/lib/compact';
@@ -39,13 +39,15 @@ const Row = memo(function Row({ m, oi, drugs, showDrafts }: { m: CompactMatrix; 
   );
 });
 
-export function SpectrumMatrix({ m, showDrafts, pearls = [] }: { m: CompactMatrix; showDrafts: boolean; pearls?: PearlLite[] }) {
-  const [query, setQuery] = useState('');
+export function SpectrumMatrix({ m, showDrafts, pearls = [], only, mark }: { m: CompactMatrix; showDrafts: boolean; pearls?: PearlLite[];
+  /** Search hits from the box above: show just these when any are in this grid. */ only?: { drugs: string[]; orgs: string[] };
+  /** The bug picked above: its row is scrolled to and marked. */ mark?: string | null }) {
   const [cls, setCls] = useState('');
   const [accessOnly, setAccessOnly] = useState(false);
   const [zoom, setZoom] = useState(1);
   const [sel, setSel] = useState<Sel>(null);
   const [compare, setCompare] = useState(false);
+  const [tools, setTools] = useState(false); // phones: filters stay folded so the grid is in view
   const [picked, setPicked] = useState<number[]>([]);
   const [onlyPicked, setOnlyPicked] = useState(false);
   const [notice, setNotice] = useState('');
@@ -53,10 +55,12 @@ export function SpectrumMatrix({ m, showDrafts, pearls = [] }: { m: CompactMatri
   const theadRef = useRef<HTMLTableSectionElement>(null);
 
   const vis = useMemo(() => {
-    const v = visibleIndices(m, { query, cls, accessOnly });
+    const all = visibleIndices(m, { query: '', cls, accessOnly });
+    const drugs = all.drugs.filter((i) => only?.drugs.includes(m.drugs[i].id)), orgs = all.orgs.filter((i) => only?.orgs.includes(m.orgs[i].id));
+    const v = { drugs: drugs.length ? drugs : all.drugs, orgs: orgs.length ? orgs : all.orgs };
     if (compare && onlyPicked && picked.length) return { ...v, drugs: m.drugs.map((_, i) => i).filter((i) => picked.includes(i)) };
     return v;
-  }, [m, query, cls, accessOnly, compare, onlyPicked, picked]);
+  }, [m, only, cls, accessOnly, compare, onlyPicked, picked]);
   const cmp = useMemo(() => (picked.length >= 2 ? compareDrugs(m, picked, showDrafts) : null), [m, picked, showDrafts]);
 
   const togglePick = useCallback((di: number) => {
@@ -106,7 +110,7 @@ export function SpectrumMatrix({ m, showDrafts, pearls = [] }: { m: CompactMatri
     const focusDrug = d >= 0 ? d : cmpIds?.[0];
     requestAnimationFrame(() => {
       if (!box) return;
-      if (q.size) box.scrollIntoView({ block: 'start' });
+      if (d >= 0 || o >= 0 || cmpIds?.length) box.scrollIntoView({ block: 'start' });
       if (focusDrug !== undefined && focusDrug >= 0) {
         const th = box.querySelector<HTMLElement>(`th[data-dh="${focusDrug}"]`);
         if (th) box.scrollLeft = th.offsetLeft - box.clientWidth / 2;
@@ -117,6 +121,14 @@ export function SpectrumMatrix({ m, showDrafts, pearls = [] }: { m: CompactMatri
       }
     });
   }, [m]);
+
+  const markOi = mark ? m.orgs.findIndex((o) => o.id === mark) : -1;
+  useEffect(() => {
+    const box = scrollRef.current;
+    const tr = markOi >= 0 ? box?.querySelector<HTMLElement>(`tr[data-o="${markOi}"]`) : null;
+    if (box && tr) box.scrollTo({ top: tr.offsetTop - (theadRef.current?.offsetHeight ?? 0) - 40 });
+  }, [markOi]);
+  const markCss = markOi < 0 ? '' : `.mx tr[data-o="${markOi}"]>td{background-color:rgb(167 150 255 / 0.28)} .mx tr[data-o="${markOi}"] th button{color:var(--color-agar-deep);font-weight:700}`;
 
   // Selection highlight as a tiny stylesheet: no grid re-render on tap.
   const hl = 'background-color: rgb(176 32 46 / 0.12)';
@@ -137,22 +149,11 @@ export function SpectrumMatrix({ m, showDrafts, pearls = [] }: { m: CompactMatri
   return (
     <div>
       {/* Controls */}
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <label className="relative block lg:w-80">
-          <span className="sr-only">Search drugs and organisms</span>
-          <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search a drug or organism"
-            className="min-h-11 w-full rounded-[8px] border border-rule-strong bg-cream-raised pl-9 pr-9 font-mono text-[0.8125rem] placeholder:text-muted focus:border-ink"
-          />
-          {query && (
-            <button type="button" onClick={() => setQuery('')} aria-label="Clear search" className="absolute right-1 top-1/2 flex size-9 -translate-y-1/2 items-center justify-center text-muted">
-              <X className="size-4" />
-            </button>
-          )}
-        </label>
+      <button type="button" aria-expanded={tools} onClick={() => setTools((v) => !v)} className="label inline-flex min-h-11 items-center gap-2 rounded-[8px] border border-rule-strong bg-cream-raised px-3 !text-[0.75rem] lg:hidden">
+        <SlidersHorizontal className="size-4" aria-hidden /> Filter, compare, zoom
+      </button>
+      <div className={cx('max-lg:mt-3 lg:block', !tools && 'hidden')}>
+      <div>
         <div className="flex flex-wrap items-center gap-2">
           <label className="sr-only" htmlFor="mx-class">Drug class</label>
           <select id="mx-class" value={cls} onChange={(e) => setCls(e.target.value)} className="label min-h-11 rounded-[8px] border border-rule-strong bg-cream-raised px-3 !text-[0.75rem]">
@@ -194,12 +195,8 @@ export function SpectrumMatrix({ m, showDrafts, pearls = [] }: { m: CompactMatri
         </div>
       </div>
 
-      <div className="mt-4"><Legend compact /></div>
-      <p className="label mt-3 hidden items-center gap-2 !text-[0.6875rem] text-muted max-md:portrait:flex">
-        <RotateCw className="size-3.5" aria-hidden /> Turn your phone sideways to see more drugs at once
-      </p>
+      </div>
 
-      {vis.noMatch && <p className="mt-4 text-ink-soft">Nothing matches “{query}”.</p>}
       {compare && (
         <p className="mt-3 border-l-2 border-red bg-red-wash/60 px-3 py-2 text-[1rem]">
           <strong>Compare mode.</strong> Tap 2 or 3 drug names at the top of the grid. Rows that both drugs cover will pulse red.
@@ -211,10 +208,10 @@ export function SpectrumMatrix({ m, showDrafts, pearls = [] }: { m: CompactMatri
         ref={scrollRef}
         onClick={onClick}
         data-zoom={zoom}
-        data-lenis-prevent className="mx relative mt-3 overflow-auto overscroll-contain rounded-[8px] border border-ink bg-cream-raised"
-        style={{ '--cell': ZOOM[zoom], height: 'clamp(420px, calc(100dvh - 9rem), 920px)' } as CSSProperties}
+        data-lenis-prevent className="mx relative mt-3 scroll-mt-24 overflow-auto overscroll-contain rounded-[8px] border border-ink bg-cream-raised"
+        style={{ '--cell': ZOOM[zoom], maxHeight: 'clamp(420px, calc(100dvh - 9rem), 920px)' } as CSSProperties}
       >
-        <style>{css + cmpCss}</style>
+        <style>{markCss + css + cmpCss}</style>
         <table className="border-separate border-spacing-0">
           <thead ref={theadRef}>
             <tr>
@@ -258,6 +255,10 @@ export function SpectrumMatrix({ m, showDrafts, pearls = [] }: { m: CompactMatri
           </tbody>
         </table>
       </div>
+      <div className="mt-3"><Legend compact /></div>
+      <p className="label mt-3 hidden items-center gap-2 !text-[0.6875rem] text-muted max-md:portrait:flex">
+        <RotateCw className="size-3.5" aria-hidden /> Turn your phone sideways to see more drugs at once
+      </p>
 
       {compare && (
         <CompareTray

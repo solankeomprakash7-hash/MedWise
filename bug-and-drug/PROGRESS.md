@@ -384,5 +384,21 @@ Read this first in any new session. It records what is done, what is next, and e
 - Owner asked to leave penetration aside: the Ward link card and the bedside "Reaches" row are removed and /ward/reaches is parked as `app/ward/reaches/_page.hidden.tsx` (rename back to page.tsx to restore). Data (`data/penetration.json`) and the Reaches component stay.
 - Pushed to main with 142 (compare, interactions, why-I-built card, search).
 
-## 144. Admin: confirm a user's email by hand (25 Dec 2026)
+## 144. Homepage put back, new share image (24 Dec 2026)
+- Owner: "revert everything about the animation of title", then "revert all the changes related to homepage". `app/page.tsx`, `HeroTitle.tsx` and `HeroFx.tsx` restored to 66228da (21 Dec, before entries 136–142): particle title, switch above the title, Jump to chips, plate, long page. Home's Continue/Saved shelf goes with it; the "Why I built this" card stays (owner), in place of the small "Written by" line. The back bar stays (owner). Not reverted: five tabs, header search, Me page, Compare, back bar, Ward cards.
+- Kept from the newer page: only the free/paid table and the free-lesson wording (Module 0 plus the first lesson of each module), because the old text promised more than is free now.
+- This also removes a phone bug from the calm opening: search results opened behind the two hero buttons.
+- Link preview (`assets/og-home.jpg`): same left side, the matrix replaced by a drawn phone showing a real capture of the "cef" search.
+
+## 145. Look up in one view, Paediatrics on its own (25 Dec 2026)
+- /reference: the "Pick a bug / Grid" switch is gone (MatrixModes removed). One page: drug search, bug chips, then the grid already open (`components/MatrixLookup.tsx`, `lib/lookup.ts`, tests/lookup.test.ts). Search takes generic, other name, Indian brand or bug; it narrows the grid and offers the drug pages. A picked bug shows its drugs (`BugAnswer`) and its row is marked and scrolled to. On phones the filters fold behind "Filter, compare, zoom" and the key sits under the grid. Free users still get the 10 × 8 preview; a drug outside it says so.
+- /paediatrics replaces /specialties: own tab in Look up, children's doses with the weight box, linked from Home, Ward, Drugs and drug pages. Old addresses (/specialties, /reference/paediatrics, /surgery) forward there, temporarily (307), so browsers holding the old permanent redirect cannot loop. Surgery and obs & gynae stay "coming soon" at the bottom of it.
+
+## 146. Dose calculator on every drug page (25 Dec 2026)
+- New "Dose calculator" tile after Dose adjustment (`components/DoseCalculator.tsx`, `lib/adultCalc.ts`), on every drug that is not only topical, inside the full plan. Inputs: age, sex, weight, creatinine (mg/dL), optional height, dialysis. Output: Cockcroft–Gault clearance (adjusted weight when height gives BMI 30+), the kidney range it falls in, and mg for each mg/kg dose, held to stated maximums.
+- Kidney ranges are in `data/renal-bands.json`: `text` is the drug's own cited `renal_adjustment` wording; tests/adult-calc.test.ts fails if a wording or limit is not in it, ranges overlap or leave holes, or a drug with ranges is missed. No range is guessed: above the ranges = usual dose, below or unlisted = "source lists no dose", vague text ("reduce as per label") is quoted. Under 18 goes to Paediatrics; dialysis is not calculated. Nothing typed is saved or sent.
+- Ceftazidime kidney text: "16–30: every 24 h" now reads "16–30: 1 g every 24 h" (the dose was only implied). For the owner to confirm.
+- `lib/paedCalc.ts` now also reads "mg/kg a day" and "maximum 1 g a day/a dose".
+
+## 147. Admin: confirm a user's email by hand (25 Dec 2026)
 - A user's phone would not open the Firebase confirmation link. /admin now has "Confirm a user's email": type their email, it sets emailVerified via the Admin SDK (`app/api/admin/verify`, admins only).
