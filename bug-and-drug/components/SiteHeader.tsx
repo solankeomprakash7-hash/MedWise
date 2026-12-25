@@ -13,8 +13,8 @@ import { usePlan } from '@/lib/plan';
 export const NAV = [
   { href: '/', label: 'Home', icon: Home, also: [] as string[] },
   { href: '/learn', label: 'Learn', icon: BookOpen, also: ['/practice'] },
-  { href: '/reference', label: 'Look up', icon: Grid3x3, also: [] as string[] },
-  { href: '/ward', label: 'Ward', icon: Stethoscope, also: ['/specialties'] },
+  { href: '/reference', label: 'Look up', icon: Grid3x3, also: ['/paediatrics'] },
+  { href: '/ward', label: 'Ward', icon: Stethoscope, also: [] as string[] },
   { href: '/me', label: 'Me', icon: UserRound, also: ['/account', '/about', '/guide', '/pricing', '/login', '/contact', '/waitlist'] },
 ] as const;
 

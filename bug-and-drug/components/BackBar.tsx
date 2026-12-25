@@ -10,7 +10,7 @@ const ROOTS = new Set(['/', '/learn', '/reference', '/ward', '/me']);
 const LABEL: Record<string, string> = {
   '/learn': 'Learn', '/practice': 'Practice', '/reference': 'Look up', '/ward': 'Ward', '/me': 'Me',
   '/reference/drugs': 'Drugs', '/reference/compare': 'Compare', '/reference/organisms': 'Bugs', '/reference/tb': 'TB', '/reference/interactions': 'Interactions',
-  '/ward/reaches': 'Does it reach?', '/specialties': 'Specialties', '/learn/paths': 'Paths',
+  '/ward/reaches': 'Does it reach?', '/paediatrics': 'Paediatrics', '/learn/paths': 'Paths',
   '/practice/build-a-regimen': 'Build-a-Regimen', '/practice/case-simulator': 'Case Simulator', '/practice/daily-challenge': 'Daily Challenge',
   '/practice/flashcards': 'Flashcards', '/practice/gram-stain-lab': 'Gram Stain Lab', '/practice/mechanism-theatre': 'Mechanism Theatre',
   '/practice/quiz-bank': 'Quiz Bank', '/about': 'About me', '/guide': 'How to use', '/pricing': 'Full access', '/contact': 'Contact',
@@ -18,7 +18,7 @@ const LABEL: Record<string, string> = {
   '/waitlist': 'Waitlist', '/links': 'Links', '/admin': 'Admin', '/design': 'Design',
 };
 // Screens that live under a tab without sharing its address.
-const PARENT: Record<string, string> = { practice: '/learn', specialties: '/ward' };
+const PARENT: Record<string, string> = { practice: '/learn', paediatrics: '/reference' };
 const NO_PAGE = new Set(['/ward/drugs', '/account/finish']);
 const NAV_KEY = 'bd_nav_depth';
 const nice = (slug: string) => decodeURIComponent(slug).replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());

@@ -389,3 +389,7 @@ Read this first in any new session. It records what is done, what is next, and e
 - Kept from the newer page: only the free/paid table and the free-lesson wording (Module 0 plus the first lesson of each module), because the old text promised more than is free now.
 - This also removes a phone bug from the calm opening: search results opened behind the two hero buttons.
 - Link preview (`assets/og-home.jpg`): same left side, the matrix replaced by a drawn phone showing a real capture of the "cef" search.
+
+## 145. Look up in one view, Paediatrics on its own (25 Dec 2026)
+- /reference: the "Pick a bug / Grid" switch is gone (MatrixModes removed). One page: drug search, bug chips, then the grid already open (`components/MatrixLookup.tsx`, `lib/lookup.ts`, tests/lookup.test.ts). Search takes generic, other name, Indian brand or bug; it narrows the grid and offers the drug pages. A picked bug shows its drugs (`BugAnswer`) and its row is marked and scrolled to. On phones the filters fold behind "Filter, compare, zoom" and the key sits under the grid. Free users still get the 10 × 8 preview; a drug outside it says so.
+- /paediatrics replaces /specialties: own tab in Look up, children's doses with the weight box, linked from Home, Ward, Drugs and drug pages. Old addresses (/specialties, /reference/paediatrics, /surgery) forward there, temporarily (307), so browsers holding the old permanent redirect cannot loop. Surgery and obs & gynae stay "coming soon" at the bottom of it.

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { BookOpen, Check, FlaskConical, Grid3x3, Minus, Pill, Scissors, Stethoscope } from 'lucide-react';
+import { Baby, BookOpen, Check, FlaskConical, Grid3x3, Minus, Pill, Stethoscope } from 'lucide-react';
 import { AgarPlate, type PlateData } from '@/components/plate/AgarPlate';
 import { MatrixPreview } from '@/components/MatrixPreview';
 import { ButtonLink, Container } from '@/components/ui';
@@ -137,7 +137,7 @@ export default function Landing() {
             <nav aria-label="By specialty" className="mt-4">
               <p className="label !text-[0.6875rem] text-bench-muted">Jump to</p>
               <div className="mt-1.5 flex flex-wrap gap-2">
-                {[['Paediatrics', '/specialties?s=Paediatrics'], ['Ward (medicine)', '/ward'], ['Interactions', '/reference/interactions']].map(([l, h]) => (
+                {[['Paediatrics', '/paediatrics'], ['Ward (medicine)', '/ward'], ['Interactions', '/reference/interactions']].map(([l, h]) => (
                   <Link key={l} href={h} className="inline-flex min-h-10 items-center rounded-full border border-bench-rule bg-bench-raised px-3.5 text-[0.9375rem] font-semibold text-bench-ink hover:border-agar hover:text-agar">{l}</Link>
                 ))}
               </div>
@@ -161,7 +161,7 @@ export default function Landing() {
               ['lessons', BookOpen, 'Lessons', `${stats.lessons} short lessons in ${stats.modules} modules, each with a ward scene and a quiz.`, '/learn'],
               ['practice', FlaskConical, 'Practice', `${cases} patient cases, quizzes, flashcards, a Gram stain lab and a daily question.`, '/practice'],
               ['ward', Stethoscope, 'Ward mode', `${wardCount} ICMR AMRTG 2025 syndromes, first line to comments, for the bedside.`, '/ward'],
-              ['specialties', Scissors, 'Specialties', 'Paediatric doses by condition, IAP first, with a weight calculator. Surgery and obs & gynae coming soon.', '/specialties'],
+              ['specialties', Baby, 'Paediatrics', 'Children’s doses by condition or drug, IAP first, with a weight calculator.', '/paediatrics'],
             ] as const).map((x) => [x[0], x] as const));
             return (
               <Aud key={a} v={a}>
