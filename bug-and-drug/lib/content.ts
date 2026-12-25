@@ -108,3 +108,6 @@ export const PenetrationSchema = z.object({
 });
 export type Penetration = z.infer<typeof PenetrationSchema>;
 export const loadPenetration = () => PenetrationSchema.parse(read('data/penetration.json'));
+
+/** Kidney ranges for the drug-page calculator: each `text` is the drug's own renal_adjustment wording (tests/adult-calc.test.ts). */
+export const loadRenalBands = () => z.record(z.string(), z.array(z.object({ min: z.number(), max: z.number(), text: z.string(), share: z.number().optional(), for: z.string().optional() }))).parse(read('data/renal-bands.json'));

@@ -6,7 +6,7 @@ import { ArrowRight, GitCompareArrows } from 'lucide-react';
 import { MechanismDiagram } from '@/components/MechanismDiagram';
 import { AwareBadge, DraftBadge, SourceList } from '@/components/reference';
 import { Container } from '@/components/ui';
-import { loadAllDrugs, loadPaediatric, loadTb } from '@/lib/content';
+import { loadAllDrugs, loadPaediatric, loadRenalBands, loadTb } from '@/lib/content';
 import { RATING_META } from '@/lib/ratings';
 import { getDrugPage } from '@/lib/reference';
 import { DoseText, DrugMotion } from '@/components/DrugMotion';
@@ -14,6 +14,7 @@ import { DrugSectionNav } from '@/components/DrugSectionNav';
 import { SectionRail } from '@/components/SectionRail';
 import { SaveButton, TrackVisit } from '@/components/ShelfBits';
 import { ProGate } from '@/components/ProGate';
+import { DoseCalculator } from '@/components/DoseCalculator';
 import { DrugAnimatedList } from '@/components/DrugAnimatedList';
 import { BentoGrid, DSec, GlanceRow, Glow, Lines, tileSpans } from '@/components/drugPage';
 import { Gradient } from '@/components/Gradient';
@@ -64,10 +65,12 @@ export default async function DrugPage({ params }: Props) {
   const tb = loadTb().find((t) => t.drug === drug.id);
   const lead = drug.doses[0];
   const bact = p.groups.length > 0; // false for antivirals, antifungals and eye drops: no matrix coverage
+  const calc = drug.routes.some((r) => r !== 'Topical'); // not for eye drops and skin preparations
   const navItems = ([
     ['dose', 'Adult dose', true],
     ['paeds', 'Paediatric dose', true],
     ['adjust', 'Dose adjustment', true],
+    ['calc', 'Dose calculator', calc],
     ['tb', 'In TB', !!tb],
     ['pregnancy', 'Pregnancy', !!drug.pregnancy],
     ['how', 'Mechanism', true],
@@ -90,6 +93,7 @@ export default async function DrugPage({ params }: Props) {
     ['dose', 2, true],
     ['paeds', 1, true],
     ['adjust', 1, true],
+    ['calc', 4, calc],
     ['tb', 2, !!tb],
     ['pregnancy', 1, !!drug.pregnancy],
     ['how', 2, true],
@@ -240,6 +244,14 @@ export default async function DrugPage({ params }: Props) {
               </ul>
             ) : null}
           </DSec>
+
+          {calc && (
+            <DSec n={num('calc')} title="Dose calculator" sub="By weight and creatinine, for adults." id="calc" span={sp['calc']}>
+              <DoseCalculator name={drug.name} bands={loadRenalBands()[drug.id] ?? []} renal={drug.renal_adjustment}
+                doses={[...p.india.map((g) => ({ setting: `${g.uses[0]}${g.uses.length > 1 ? ` and ${g.uses.length - 1} more` : ''} · NCDC–ICMR 2025`, dose: g.dose })), ...drug.doses]}
+                sources={[p.india.length ? 'NCDC–ICMR 2025' : '', p.doseSource?.short ?? ''].filter(Boolean).join('; ')} />
+            </DSec>
+          )}
 
           {tb && (
             <DSec n={num('tb')} title="In TB (NTEP)" sub={tb.group} id="tb" fold dark span={sp['tb']}>

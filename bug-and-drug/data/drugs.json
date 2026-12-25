@@ -1631,7 +1631,7 @@
       }
     ],
     "dose_source": "sanford",
-    "renal_adjustment": "CrCl 31–50: 1 g every 12 h. 16–30: every 24 h. 6–15: 500 mg every 24 h. Extra dose after haemodialysis.",
+    "renal_adjustment": "CrCl 31–50: 1 g every 12 h. 16–30: 1 g every 24 h. 6–15: 500 mg every 24 h. Extra dose after haemodialysis.",
     "hepatic_adjustment": "No adjustment.",
     "pregnancy": "Considered safe in pregnancy and breastfeeding.",
     "administration": [
