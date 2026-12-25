@@ -405,3 +405,6 @@ Read this first in any new session. It records what is done, what is next, and e
 
 ## 148. Feature-tour reel: suspense soundtrack (25 Dec 2026)
 - Owner sent the reference reel's own audio to use; it belongs to its creator, so it is not embedded. Owner then asked for a different audio with the same suspense: `reels/feature-tour/sound-suspense.py`, an original score (deep pulses, clock, sparse plucks, sudden silences). Picture unchanged.
+
+## 149. Feature-tour reel: upbeat licensed track (25 Dec 2026)
+- Owner said no suspense, pick the best. Used "Voxel Revolution" by Kevin MacLeod (CC BY 4.0, commercial use allowed with credit), cut so its drop lands on "6,816"; script `reels/feature-tour/sound-voxel.py`. Picture unchanged. The caption must include the music credit.
