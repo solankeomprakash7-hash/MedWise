@@ -402,3 +402,6 @@ Read this first in any new session. It records what is done, what is next, and e
 - Search types "ceft", not "cef": the app lists eight matches at most, and ceftriaxone is not among the first eight for "cef".
 - Medical text on screen is the app's own, uncropped where it matters: ceftriaxone dose labelled for complicated enteric fever, the "How to give" card, ICMR first line for community-acquired pneumonia without comorbidities (OPD).
 - Seen, not fixed: Ward chapter 6 shows "&amp;" instead of "&".
+
+## 148. Feature-tour reel: suspense soundtrack (25 Dec 2026)
+- Owner sent the reference reel's own audio to use; it belongs to its creator, so it is not embedded. Owner then asked for a different audio with the same suspense: `reels/feature-tour/sound-suspense.py`, an original score (deep pulses, clock, sparse plucks, sudden silences). Picture unchanged.
