@@ -49,6 +49,16 @@
    "organisms": "Gram-negative bacilli, enterococci, group B streptococci and anaerobes.",
    "why": "Cefazolin covers the usual vaginal and skin flora. For caesarean section, CDC gives the antibiotic before the skin incision in every case (strong recommendation, high-quality evidence).",
    "src": "cdc"
+  },
+  "GI endoscopy": {
+   "organisms": "Skin flora for PEG; gut and biliary flora for the other procedures.",
+   "why": "Most endoscopy causes little infection, so ASGE advises antibiotics only where the risk is clear: incomplete biliary drainage, PEG or PEJ, puncture of a cyst, and cirrhosis with bleeding. Routine cover for solid-lesion EUS-FNA, complete-drainage ERCP, vascular grafts and prosthetic joints is not recommended.",
+   "src": "asge"
+  },
+  "Trauma": {
+   "organisms": "Skin flora (Gram-positive) in every open fracture; Gram-negative bacilli matter in grade III injuries.",
+   "why": "EAST gives Gram-positive cover to all open fractures, adds Gram-negative cover for grade III, and adds penicillin for faecal or clostridial contamination. The Indian national table (NCDC 2016) has one trauma row and no open-fracture entry.",
+   "src": "east"
   }
  },
  "flow": [

@@ -35,6 +35,18 @@
   "audit": {
    "short": "Indian hospital audit",
    "url": "https://www.researchgate.net/publication/232972507_How_good_is_compliance_with_surgical_antibiotic_prophylaxis_guidelines_in_a_tertiary_care_private_hospital_in_India_A_prospective_study"
+  },
+  "eau": {
+   "short": "EAU 2026",
+   "url": "https://uroweb.org/guidelines/urological-infections/chapter/the-guideline"
+  },
+  "asge": {
+   "short": "ASGE 2015",
+   "url": "https://www.asge.org/home/resources/publications/guidelines/antibiotic-prophylaxis-for-gi-endoscopy"
+  },
+  "east": {
+   "short": "EAST 2000 / BOAST 2017",
+   "url": "https://www.east.org/education-resources/practice-management-guidelines/archived/open-fractures-prophylactic-antibiotics"
   }
  },
  "woundSteps": [

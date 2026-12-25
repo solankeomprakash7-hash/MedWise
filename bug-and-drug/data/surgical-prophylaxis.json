@@ -620,6 +620,42 @@
    "name": "Urology",
    "rows": [
     {
+     "op": "Urodynamics",
+     "give": false,
+     "regimen": "No antibiotic",
+     "allergy": "Not needed",
+     "timing": "Not applicable",
+     "redose": "Not applicable",
+     "duration": "No antibiotic",
+     "source": "EAU 2026",
+     "url": "https://uroweb.org/guidelines/urological-infections/chapter/the-guideline",
+     "note": "EAU strongly recommends against antibiotic prophylaxis here."
+    },
+    {
+     "op": "Cystoscopy (flexible or rigid)",
+     "give": false,
+     "regimen": "No antibiotic",
+     "allergy": "Not needed",
+     "timing": "Not applicable",
+     "redose": "Not applicable",
+     "duration": "No antibiotic",
+     "source": "EAU 2026",
+     "url": "https://uroweb.org/guidelines/urological-infections/chapter/the-guideline",
+     "note": "EAU strongly recommends against antibiotic prophylaxis for cystoscopy in a patient without risk factors, given the low absolute risk of infection."
+    },
+    {
+     "op": "Shock-wave lithotripsy (ESWL)",
+     "give": false,
+     "regimen": "No antibiotic",
+     "allergy": "Not needed",
+     "timing": "Not applicable",
+     "redose": "Not applicable",
+     "duration": "No antibiotic",
+     "source": "EAU 2026",
+     "url": "https://uroweb.org/guidelines/urological-infections/chapter/the-guideline",
+     "note": "EAU strongly recommends against prophylaxis. Treat bacteriuria or an infected stone first."
+    },
+    {
      "op": "Urology, clean, no entry into the urinary tract and no risk factors",
      "give": false,
      "regimen": "No antibiotic",
@@ -675,6 +711,192 @@
      "source": "ASHP/IDSA/SIS/SHEA 2013",
      "url": "https://www.ashp.org/surgical-guidelines",
      "note": "Same as elective colorectal surgery."
+    },
+    {
+     "op": "Ureteroscopy",
+     "give": true,
+     "regimen": "Trimethoprim, trimethoprim-sulfamethoxazole, a group 2 or 3 cephalosporin, or an aminopenicillin with a beta-lactamase inhibitor",
+     "allergy": "Not given in this guideline",
+     "timing": "Not specified in the EAU table",
+     "redose": "Not specified",
+     "duration": "Not specified in the EAU table",
+     "source": "EAU 2026",
+     "url": "https://uroweb.org/guidelines/urological-infections/chapter/the-guideline",
+     "note": "EAU lists drug classes as possible choices only and says to pick by your local pathogens and antibiogram; it gives no doses for these procedures."
+    },
+    {
+     "op": "Percutaneous nephrolithotomy (PCNL)",
+     "give": true,
+     "regimen": "Trimethoprim, trimethoprim-sulfamethoxazole, a group 2 or 3 cephalosporin, or an aminopenicillin with a beta-lactamase inhibitor",
+     "allergy": "Not given in this guideline",
+     "timing": "Not specified in the EAU table",
+     "redose": "Not needed: single dose",
+     "duration": "Single dose",
+     "source": "EAU 2026",
+     "url": "https://uroweb.org/guidelines/urological-infections/chapter/the-guideline",
+     "note": "EAU lists drug classes as possible choices only and says to pick by your local pathogens and antibiogram; it gives no doses for these procedures."
+    },
+    {
+     "op": "Transurethral resection of the prostate (TURP)",
+     "give": true,
+     "regimen": "Trimethoprim, trimethoprim-sulfamethoxazole, a group 2 or 3 cephalosporin, or an aminopenicillin with a beta-lactamase inhibitor",
+     "allergy": "Not given in this guideline",
+     "timing": "Not specified in the EAU table",
+     "redose": "Not specified",
+     "duration": "Not specified in the EAU table",
+     "source": "EAU 2026",
+     "url": "https://uroweb.org/guidelines/urological-infections/chapter/the-guideline",
+     "note": "EAU lists drug classes as possible choices only and says to pick by your local pathogens and antibiogram; it gives no doses for these procedures."
+    },
+    {
+     "op": "Transurethral resection of bladder tumour (TURB)",
+     "give": true,
+     "regimen": "Trimethoprim, trimethoprim-sulfamethoxazole, a group 2 or 3 cephalosporin, or an aminopenicillin with a beta-lactamase inhibitor, only in patients at high risk of post-operative sepsis",
+     "allergy": "Not given in this guideline",
+     "timing": "Not specified in the EAU table",
+     "redose": "Not specified",
+     "duration": "Not specified in the EAU table",
+     "source": "EAU 2026",
+     "url": "https://uroweb.org/guidelines/urological-infections/chapter/the-guideline",
+     "note": "EAU lists drug classes as possible choices only and says to pick by your local pathogens and antibiogram; it gives no doses for these procedures. In patients without high risk, EAU does not advise routine prophylaxis."
+    },
+    {
+     "op": "Transrectal prostate biopsy",
+     "give": true,
+     "regimen": "Targeted prophylaxis by rectal swab or stool culture; or augmented prophylaxis (two or more classes); or an alternative: fosfomycin trometamol 3 g before biopsy, ceftriaxone 1 g IM, cefixime 400 mg orally for 3 days starting 24 h before, gentamicin 6–7 mg/kg IV once daily, or amikacin 25–30 mg/kg IV once daily",
+     "allergy": "Not given in this guideline",
+     "timing": "Before the biopsy (see regimen)",
+     "redose": "Not specified",
+     "duration": "Per regimen",
+     "source": "EAU 2026",
+     "url": "https://uroweb.org/guidelines/urological-infections/chapter/the-guideline",
+     "note": "EAU strongly advises against fluoroquinolones for prostate biopsy, and says to clean the rectum with povidone-iodine first. Augmented prophylaxis goes against stewardship; the first option is a culture-targeted drug. Fosfomycin has been withdrawn for this use in Germany; check local guidance."
+    },
+    {
+     "op": "Transperineal prostate biopsy",
+     "give": true,
+     "regimen": "Omit the antibiotic in patients without risk factors for infection (weak recommendation); give it if risk factors are present",
+     "allergy": "Not given in this guideline",
+     "timing": "Not applicable",
+     "redose": "Not applicable",
+     "duration": "None if no risk factors",
+     "source": "EAU 2026",
+     "url": "https://uroweb.org/guidelines/urological-infections/chapter/the-guideline",
+     "note": "EAU prefers the transperineal route (strong recommendation) because the infection risk is lower and it is better for stewardship. Clean the perineal skin with an antiseptic."
+    }
+   ]
+  },
+  {
+   "id": "sp-endo",
+   "name": "GI endoscopy",
+   "rows": [
+    {
+     "op": "ERCP, bile duct obstruction without cholangitis, complete drainage expected",
+     "give": false,
+     "regimen": "No antibiotic",
+     "allergy": "Not needed",
+     "timing": "Not applicable",
+     "redose": "Not applicable",
+     "duration": "No antibiotic",
+     "source": "ASGE 2015",
+     "url": "https://www.asge.org/home/resources/publications/guidelines/antibiotic-prophylaxis-for-gi-endoscopy",
+     "note": "Strong evidence. If the patient has acute cholangitis, treat the cholangitis; ASGE says a separate single-dose ERCP prophylaxis is not needed then."
+    },
+    {
+     "op": "ERCP, bile duct obstruction without cholangitis, incomplete drainage likely",
+     "give": true,
+     "regimen": "Antibiotic recommended before the procedure and continued after it (ASGE’s summary table gives no drug or dose)",
+     "allergy": "Not given in this guideline",
+     "timing": "Before the procedure",
+     "redose": "Not specified",
+     "duration": "Continue after the procedure; length not fixed in the table",
+     "source": "ASGE 2015",
+     "url": "https://www.asge.org/home/resources/publications/guidelines/antibiotic-prophylaxis-for-gi-endoscopy",
+     "note": "Moderate-quality evidence. Choose by local biliary organisms and your antibiogram."
+    },
+    {
+     "op": "EUS-guided fine-needle aspiration of a solid upper or lower GI lesion",
+     "give": false,
+     "regimen": "No antibiotic",
+     "allergy": "Not needed",
+     "timing": "Not applicable",
+     "redose": "Not applicable",
+     "duration": "No antibiotic",
+     "source": "ASGE 2015",
+     "url": "https://www.asge.org/home/resources/publications/guidelines/antibiotic-prophylaxis-for-gi-endoscopy",
+     "note": "High-quality evidence for upper GI lesions; moderate for lower GI lesions."
+    },
+    {
+     "op": "EUS-guided fine-needle aspiration of a pancreatic or mediastinal cyst",
+     "give": true,
+     "regimen": "Antibiotic suggested (ASGE gives no drug or dose in its summary table)",
+     "allergy": "Not given in this guideline",
+     "timing": "Before the procedure",
+     "redose": "Not specified",
+     "duration": "Not specified",
+     "source": "ASGE 2015",
+     "url": "https://www.asge.org/home/resources/publications/guidelines/antibiotic-prophylaxis-for-gi-endoscopy",
+     "note": "This is a suggestion on low-quality evidence."
+    },
+    {
+     "op": "Percutaneous endoscopic gastrostomy (PEG) or jejunostomy",
+     "give": true,
+     "regimen": "Cefazolin 1 g IV (covers skin organisms)",
+     "allergy": "Not given in this guideline",
+     "timing": "30 minutes before the procedure",
+     "redose": "Not specified",
+     "duration": "Single pre-procedure dose in the ASGE text",
+     "source": "ASGE 2015",
+     "url": "https://www.asge.org/home/resources/publications/guidelines/antibiotic-prophylaxis-for-gi-endoscopy",
+     "note": "Recommended for all patients (high-quality evidence). PEJ is not studied; ASGE expects the same benefit."
+    },
+    {
+     "op": "Cirrhosis with acute GI bleeding (any endoscopic procedure)",
+     "give": true,
+     "regimen": "Antibiotic from admission. Oral norfloxacin is a common choice; one trial found IV ceftriaxone better than norfloxacin",
+     "allergy": "Not given in this guideline",
+     "timing": "At admission",
+     "redose": "Not specified",
+     "duration": "Not fixed in the ASGE table",
+     "source": "ASGE 2015",
+     "url": "https://www.asge.org/home/resources/publications/guidelines/antibiotic-prophylaxis-for-gi-endoscopy",
+     "note": "High-quality evidence: lower mortality and fewer bacterial infections (Cochrane meta-analysis of 12 trials)."
+    },
+    {
+     "op": "Endoscopy in a patient with a synthetic vascular graft or other non-valvular cardiovascular device",
+     "give": false,
+     "regimen": "No antibiotic",
+     "allergy": "Not needed",
+     "timing": "Not applicable",
+     "redose": "Not applicable",
+     "duration": "No antibiotic",
+     "source": "ASGE 2015",
+     "url": "https://www.asge.org/home/resources/publications/guidelines/antibiotic-prophylaxis-for-gi-endoscopy",
+     "note": "Strong evidence against routine prophylaxis."
+    },
+    {
+     "op": "Endoscopy in a patient with a prosthetic joint",
+     "give": false,
+     "regimen": "No antibiotic",
+     "allergy": "Not needed",
+     "timing": "Not applicable",
+     "redose": "Not applicable",
+     "duration": "No antibiotic",
+     "source": "ASGE 2015",
+     "url": "https://www.asge.org/home/resources/publications/guidelines/antibiotic-prophylaxis-for-gi-endoscopy",
+     "note": "Moderate-quality evidence against routine prophylaxis."
+    },
+    {
+     "op": "Lower GI endoscopy in a patient on peritoneal dialysis",
+     "give": true,
+     "regimen": "Antibiotic suggested (no drug or dose in the summary table)",
+     "allergy": "Not given in this guideline",
+     "timing": "Before the procedure",
+     "redose": "Not specified",
+     "duration": "Not specified",
+     "source": "ASGE 2015",
+     "url": "https://www.asge.org/home/resources/publications/guidelines/antibiotic-prophylaxis-for-gi-endoscopy",
+     "note": "A low-quality suggestion."
     }
    ]
   },
@@ -776,6 +998,30 @@
      "source": "NCDC 2016, section R",
      "url": "https://clinicalestablishments.mohfw.gov.in/sites/default/files/standard-treatment-guidelines/86111.pdf",
      "note": "This is the 2016 Indian table; the 2025 guideline has no trauma row, and the table does not mention open fractures. Follow your orthopaedic trauma protocol and tetanus status."
+    },
+    {
+     "op": "Open fracture, Gustilo grade I or II",
+     "give": true,
+     "regimen": "Antibiotic covering Gram-positive organisms, given as early as possible after injury (EAST’s studies used cefazolin)",
+     "allergy": "Not given in this guideline",
+     "timing": "As soon as possible; BOAST: IV within 1 hour of injury",
+     "redose": "Not specified",
+     "duration": "Stop 24 h after wound closure",
+     "source": "EAST 2000 and BOAST 2017",
+     "url": "https://www.east.org/education-resources/practice-management-guidelines/archived/open-fractures-prophylactic-antibiotics",
+     "note": "EAST is an older, archived guideline. BOAST 2017 sets the timing but names no drug. Follow your orthopaedic protocol and the local antibiogram; check tetanus status."
+    },
+    {
+     "op": "Open fracture, Gustilo grade III",
+     "give": true,
+     "regimen": "Gram-positive plus Gram-negative cover (EAST cites first-generation cephalosporin with once-daily gentamicin 6 mg/kg/day in studies). Add high-dose penicillin if there is faecal or clostridial contamination, such as a farm injury",
+     "allergy": "Not given in this guideline",
+     "timing": "As soon as possible; BOAST: IV within 1 hour of injury",
+     "redose": "Not specified",
+     "duration": "72 h from injury, or no more than 24 h after soft tissue cover, whichever comes first",
+     "source": "EAST 2000 and BOAST 2017",
+     "url": "https://www.east.org/education-resources/practice-management-guidelines/archived/open-fractures-prophylactic-antibiotics",
+     "note": "EAST also notes that the only trial of a single drug (ciprofloxacin) had an unacceptably high failure rate in type III fractures. Wounds from soil or water carry different organisms; follow local advice."
     }
    ]
   }

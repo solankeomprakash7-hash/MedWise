@@ -1,6 +1,6 @@
 {
  "intro": "Prophylaxis prevents; this part is for an infection that is already there. Each card gives the ICMR 2025 first-line and alternative antibiotics with dose and duration, then when to escalate and when to de-escalate or stop.",
- "gaps": "Not in ICMR 2025, so not written here: prosthetic joint infection, open fracture antibiotics, and infected surgical implants. Follow your orthopaedic and infectious disease protocol for these.",
+ "gaps": "Not written here: prosthetic joint infection by organisms other than staphylococci, implant removal strategies, and other infected implants. Follow your orthopaedic and infectious disease protocol.",
  "items": [
   {
    "id": "appendicitis",
@@ -100,6 +100,16 @@
    "days": "Not stated.",
    "escalate": "Modify as the culture results return.",
    "stop": "Follow the culture and the transplant team."
+  },
+  {
+   "id": "pji",
+   "title": "Prosthetic joint infection (staphylococcal, implant kept)",
+   "ward": "",
+   "icmr": "",
+   "src": "IDSA 2013",
+   "days": "2–6 weeks of pathogen-specific IV antibiotic with rifampin 300–450 mg orally twice daily, then rifampin plus an oral companion drug to a total of 3 months for a hip and 6 months for a knee. Elbow, shoulder and ankle follow the hip schedule.",
+   "escalate": "Companion choices: ciprofloxacin (first), levofloxacin; if the isolate or the patient does not allow a quinolone: co-trimoxazole, minocycline or doxycycline, an oral first-generation cephalosporin or an antistaphylococcal penicillin.",
+   "stop": "If rifampin cannot be used (allergy, toxicity, intolerance): 4–6 weeks of pathogen-specific IV therapy instead. Other organisms and implant-removal strategies are in the IDSA guideline."
   }
  ],
  "rules": [

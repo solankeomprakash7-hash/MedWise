@@ -127,7 +127,7 @@ export default function SurgeryPage() {
           <ul className="mt-4 space-y-3">
             {inf.items.map((x) => (
               <li key={x.id} className="rounded-[12px] border border-rule p-3.5">
-                <p className="flex flex-wrap items-center gap-2"><span className="font-semibold">{x.title}</span><span className="label text-muted !text-[0.625rem]">ICMR 2025 {x.icmr}</span></p>
+                <p className="flex flex-wrap items-center gap-2"><span className="font-semibold">{x.title}</span><span className="label text-muted !text-[0.625rem]">{x.src ?? `ICMR 2025 ${x.icmr}`}</span></p>
                 <dl className="mt-2 space-y-1.5 text-[0.9375rem] leading-snug">
                   {x.icmr.split(', ').map((id) => amrtg.find((e) => e.id === id)).filter((e) => e && tidy(e.first_line_raw)).map((e) => (
                     <div key={e!.id} className="rounded-[10px] bg-paper p-2.5">
@@ -138,11 +138,11 @@ export default function SurgeryPage() {
                   ))}
                   {([['How long', x.days], ['Escalate', x.escalate], ['De-escalate or stop', x.stop]] as const).map(([k, v]) => <div key={k}><dt className="inline font-semibold">{k}: </dt><dd className="inline text-ink-soft">{v}</dd></div>)}
                 </dl>
-                <Link href={`/ward?s=${x.ward}`} className="label mt-2 inline-flex min-h-11 items-center !text-[0.75rem] underline decoration-rule-strong underline-offset-2 hover:text-red">Allergy and kidney checks in Ward mode →</Link>
+                {x.ward && <Link href={`/ward?s=${x.ward}`} className="label mt-2 inline-flex min-h-11 items-center !text-[0.75rem] underline decoration-rule-strong underline-offset-2 hover:text-red">Allergy and kidney checks in Ward mode →</Link>}
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-[0.875rem] text-muted">Doses are reproduced as ICMR AMRTG 2025 prints them. {inf.gaps}</p>
+          <p className="mt-3 text-[0.875rem] text-muted">Doses are reproduced as ICMR AMRTG 2025 prints them; the joint infection card is from IDSA 2013. {inf.gaps}</p>
         </Fold>
 
         <section aria-labelledby="india" className="mt-10 rounded-[14px] border border-rule bg-cream-raised p-5">

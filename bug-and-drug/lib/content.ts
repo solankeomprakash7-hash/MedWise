@@ -80,7 +80,7 @@ export const loadSurgicalProphylaxis = () => z.object({
   specialtyRules: z.array(z.object({ text: z.string(), source: z.string(), url: z.string().url() })),
 }).parse(read('data/surgical-prophylaxis.json'));
 
-const GSrc = z.enum(['icmr25', 'icmr19', 'ncdc16', 'ashp', 'cdc', 'who', 'idsa', 'stopit', 'audit']);
+const GSrc = z.enum(['icmr25', 'icmr19', 'ncdc16', 'ashp', 'cdc', 'who', 'idsa', 'stopit', 'audit', 'eau', 'asge', 'east']);
 export const loadSurgeryGuide = () => z.object({
   sources: z.record(z.string(), z.object({ short: z.string(), url: z.string().url() })),
   woundSteps: z.array(z.object({ class: z.string(), risk: z.string(), example: z.string(), action: z.string(), detail: z.string(), src: GSrc })),
@@ -103,7 +103,7 @@ export const loadSurgeryWhy = () => z.object({
 }).parse(read('data/surgery-why.json'));
 export const loadSurgeryInfections = () => z.object({
   intro: z.string(), gaps: z.string(), rules: z.array(z.string()),
-  items: z.array(z.object({ id: z.string(), title: z.string(), ward: z.string(), icmr: z.string(), days: z.string(), escalate: z.string(), stop: z.string() })),
+  items: z.array(z.object({ id: z.string(), title: z.string(), ward: z.string(), icmr: z.string(), src: z.string().optional(), days: z.string(), escalate: z.string(), stop: z.string() })),
 }).parse(read('data/surgery-infections.json'));
 export const AmrsnEntrySchema = z.object({
   orgs: z.array(z.string()), table: z.string(), sample: z.string(), axis: z.enum(['setting', 'region', 'total']),
