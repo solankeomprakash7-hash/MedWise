@@ -124,3 +124,16 @@ export const loadModule = (id: string) => loadModules().find((m) => m.id === id)
 
 export const lessonFilePath = (moduleId: string, lessonSlug: string) =>
   path.join(/*turbopackIgnore: true*/ ROOT, 'content/lessons', moduleId, `${lessonSlug}.mdx`);
+
+// Where each drug reaches (Ward mode "Reaches" row and /ward/reaches). Every cell cites one source.
+const PenCell = z.object({ level: z.enum(['good', 'limited', 'poor']), note: z.string(), src: z.string() });
+export const PenetrationSchema = z.object({
+  sites: z.record(z.string(), z.string()),
+  sources: z.record(z.string(), z.object({ title: z.string(), url: z.string().url() })),
+  drugs: z.record(z.string(), z.record(z.string(), PenCell)),
+});
+export type Penetration = z.infer<typeof PenetrationSchema>;
+export const loadPenetration = () => PenetrationSchema.parse(read('data/penetration.json'));
+
+/** Kidney ranges for the drug-page calculator: each `text` is the drug's own renal_adjustment wording (tests/adult-calc.test.ts). */
+export const loadRenalBands = () => z.record(z.string(), z.array(z.object({ min: z.number(), max: z.number(), text: z.string(), share: z.number().optional(), for: z.string().optional() }))).parse(read('data/renal-bands.json'));

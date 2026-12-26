@@ -168,7 +168,7 @@ export default function SurgeryPage() {
           <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[0.9375rem] text-ink-soft">{sp.principles.map((p) => <li key={p}>{p}</li>)}</ul>
         </details>
 
-        <p className="mt-6 text-[0.875rem] text-muted">For education only. Follow your local antibiogram, hospital policy and treating consultant. <Link href="/specialties" className="underline">Paediatric doses</Link></p>
+        <p className="mt-6 text-[0.875rem] text-muted">For education only. Follow your local antibiogram, hospital policy and treating consultant. <Link href="/paediatrics" className="underline">Paediatric doses</Link></p>
       </Container>
     </>
   );

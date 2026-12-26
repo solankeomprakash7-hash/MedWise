@@ -5,7 +5,7 @@
 export type DoseNote = { start: number; end: number; label: string };
 
 const NUM = String.raw`(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)`;
-const DOSE = new RegExp(String.raw`${NUM}(?:\s*[–-]\s*${NUM})?\s*(mg|µg|mcg|units?|U|IU)\s*\/\s*kg(?:\s*\/\s*(dose|day|d)\b|\s+per\s+(dose|day))?`, 'gi');
+const DOSE = new RegExp(String.raw`${NUM}(?:\s*[–-]\s*${NUM})?\s*(mg|µg|mcg|units?|U|IU)\s*\/\s*kg(?:\s*\/\s*(dose|day|d)\b|\s+(?:per|a)\s+(dose|day)\b)?`, 'gi');
 const num = (s?: string) => (s ? Number(s.replace(/,/g, '')) : NaN);
 
 /** Doses per day written after a dose: "every 8 h", "q6h", "BD", "in 3 divided doses", "÷ 5 times/day". */
@@ -41,7 +41,7 @@ export function doseNotes(text: string, kg: number): DoseNote[] {
     const per = w && !/dose/i.test(w) ? 'day' : 'dose'; // plain "mg/kg" (e.g. "25 mg/kg BD") is per dose
     const end = (m.index ?? 0) + m[0].length;
     const ctx = text.slice(end, end + 70).split(/[;\n]|\. (?=[A-Z])|\bOr\b|\bor\b(?= [A-Z][a-z])/)[0];
-    const capM = ctx.match(/max(?:imum)?(?:\s*dose)?[\s:—-]*(\d[\d,.]*)\s*(g|mg|units?|U)\b(?:\s*\/?\s*(?:per\s*)?(day|dose|d)\b)?/i);
+    const capM = ctx.match(/max(?:imum)?(?:\s*dose)?[\s:—-]*(\d[\d,.]*)\s*(g|mg|units?|U)\b(?:\s*\/?\s*(?:(?:per|a)\s*)?(day|dose|d)\b)?/i);
     let cap = capM ? num(capM[1]) * (/^g$/i.test(capM[2]) ? 1000 : 1) : NaN;
     const capPerDay = capM ? /^d(ay)?$/i.test(capM[3] ?? '') || (!capM[3] && per === 'day') : false;
     if (capM && /^g$|^mg$/i.test(capM[2]) !== (unit === 'mg')) cap = NaN;

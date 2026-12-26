@@ -6,7 +6,7 @@ import { ArrowRight, GitCompareArrows } from 'lucide-react';
 import { MechanismDiagram } from '@/components/MechanismDiagram';
 import { AwareBadge, DraftBadge, SourceList } from '@/components/reference';
 import { Container } from '@/components/ui';
-import { loadAllDrugs, loadPaediatric, loadTb } from '@/lib/content';
+import { loadAllDrugs, loadPaediatric, loadRenalBands, loadTb } from '@/lib/content';
 import { RATING_META } from '@/lib/ratings';
 import { getDrugPage } from '@/lib/reference';
 import { DoseText, DrugMotion } from '@/components/DrugMotion';
@@ -14,6 +14,7 @@ import { DrugSectionNav } from '@/components/DrugSectionNav';
 import { SectionRail } from '@/components/SectionRail';
 import { SaveButton, TrackVisit } from '@/components/ShelfBits';
 import { ProGate } from '@/components/ProGate';
+import { DoseCalculator } from '@/components/DoseCalculator';
 import { DrugAnimatedList } from '@/components/DrugAnimatedList';
 import { BentoGrid, DSec, GlanceRow, Glow, Lines, tileSpans } from '@/components/drugPage';
 import { Gradient } from '@/components/Gradient';
@@ -64,10 +65,12 @@ export default async function DrugPage({ params }: Props) {
   const tb = loadTb().find((t) => t.drug === drug.id);
   const lead = drug.doses[0];
   const bact = p.groups.length > 0; // false for antivirals, antifungals and eye drops: no matrix coverage
+  const calc = drug.routes.some((r) => r !== 'Topical'); // not for eye drops and skin preparations
   const navItems = ([
     ['dose', 'Adult dose', true],
     ['paeds', 'Paediatric dose', true],
     ['adjust', 'Dose adjustment', true],
+    ['calc', 'Dose calculator', calc],
     ['tb', 'In TB', !!tb],
     ['pregnancy', 'Pregnancy', !!drug.pregnancy],
     ['how', 'Mechanism', true],
@@ -90,6 +93,7 @@ export default async function DrugPage({ params }: Props) {
     ['dose', 2, true],
     ['paeds', 1, true],
     ['adjust', 1, true],
+    ['calc', 4, calc],
     ['tb', 2, !!tb],
     ['pregnancy', 1, !!drug.pregnancy],
     ['how', 2, true],
@@ -118,15 +122,12 @@ export default async function DrugPage({ params }: Props) {
       <section className="border-b border-bench-rule bg-bench text-bench-ink">
         <Container className="grid grid-cols-1 items-start gap-8 py-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_23rem] lg:gap-12">
           <div className="min-w-0">
-            <nav aria-label="Breadcrumb" className="label !text-[0.75rem] text-bench-muted">
-              <Link href="/reference" className="inline-flex min-h-11 items-center hover:text-bench-ink">Look up</Link> /{' '}
-              <Link href="/reference/drugs" className="inline-flex min-h-11 items-center hover:text-bench-ink">Drugs</Link> / <span className="text-bench-ink">{p.className}</span>
-            </nav>
             <p data-gs="kicker" className="label mt-5 !text-[0.8125rem]"><Gradient on="bench">{p.className}</Gradient></p>
             <h1 data-gs="title" className="mt-2 font-title text-[3rem] font-extrabold leading-[1] tracking-[-0.015em] sm:text-[5rem]">{drug.name}</h1>
             {drug.aka && <p className="mt-3 font-serif text-lg italic text-bench-muted">Also: {drug.aka}</p>}
             <div className="mt-4 flex flex-wrap gap-2">
               <Link href={`/ward/drugs/${drug.id}`} className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-agar px-4 font-semibold text-ink">Bedside card: one screen →</Link>
+              {bact && <Link href={`/reference/compare?a=${drug.id}&b=${p.sameClass[0]?.id ?? (drug.id === 'meropenem' ? 'piperacillin-tazobactam' : 'meropenem')}`} className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-bench-rule px-4 font-semibold text-bench-ink hover:border-agar">Compare with another</Link>}
               <SaveButton dark item={{ href: `/reference/drugs/${drug.id}`, name: drug.name, kind: 'drug' }} />
             </div>
             <TrackVisit href={`/reference/drugs/${drug.id}`} name={drug.name} kind="drug" />
@@ -213,7 +214,6 @@ export default async function DrugPage({ params }: Props) {
                 </ul>
               </>
             )}
-            {!p.india.length && !drug.doses.length && <p className="text-bench-muted">Dose to be added.</p>}
             <p className="mt-3 border-t border-bench-rule pt-3 font-serif text-[0.875rem] italic leading-snug text-bench-muted">
               Usual adult doses with normal kidney function, for learning. Check your formulary, the patient’s weight and kidney function, and drug levels where relevant.
               {p.india.length > 0 && <> Indian doses: {p.indiaSource?.short ?? 'NCDC–ICMR 2025'}, chapter in brackets; where the guideline gives a range, so does this page.</>}
@@ -229,7 +229,7 @@ export default async function DrugPage({ params }: Props) {
                 ))}
                 <p className="text-[0.8125rem] text-muted">Source: <a href={paed.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{paed.source}</a></p>
               </dl>
-            ) : <p className="text-muted">Not yet added from a cited source. See <Link href="/specialties?s=Paediatrics" className="underline underline-offset-2">Specialties: Paediatrics</Link>.</p>}
+            ) : <p className="text-muted">Not yet added from a cited source. See <Link href="/paediatrics" className="underline underline-offset-2">Paediatrics</Link>.</p>}
           </DSec>
 
           <DSec n={num('adjust')} title="Dose adjustment" sub="Kidney and liver." id="adjust" span={sp['adjust']}>
@@ -242,8 +242,16 @@ export default async function DrugPage({ params }: Props) {
                   </li>
                 ))}
               </ul>
-            ) : <p className="text-muted">No kidney or liver adjustment listed yet.</p>}
+            ) : null}
           </DSec>
+
+          {calc && (
+            <DSec n={num('calc')} title="Dose calculator" sub="By weight and creatinine, for adults." id="calc" span={sp['calc']}>
+              <DoseCalculator name={drug.name} bands={loadRenalBands()[drug.id] ?? []} renal={drug.renal_adjustment}
+                doses={[...p.india.map((g) => ({ setting: `${g.uses[0]}${g.uses.length > 1 ? ` and ${g.uses.length - 1} more` : ''} · NCDC–ICMR 2025`, dose: g.dose })), ...drug.doses]}
+                sources={[p.india.length ? 'NCDC–ICMR 2025' : '', p.doseSource?.short ?? ''].filter(Boolean).join('; ')} />
+            </DSec>
+          )}
 
           {tb && (
             <DSec n={num('tb')} title="In TB (NTEP)" sub={tb.group} id="tb" fold dark span={sp['tb']}>
@@ -274,7 +282,7 @@ export default async function DrugPage({ params }: Props) {
 
           <DSec n={num('side-effects')} title="Adverse drug reactions" id="side-effects" span={sp['side-effects']}><Lines items={drug.toxicities} /></DSec>
 
-          <DSec n={num('interactions')} title="Major interactions" id="interactions" fold span={sp['interactions']}><Lines items={drug.interactions} empty="No major interactions of note." /></DSec>
+          <DSec n={num('interactions')} title="Major interactions" id="interactions" fold span={sp['interactions']}><Lines items={drug.interactions} empty="Check the interaction checker before combining it with other medicines." /></DSec>
 
           <DSec n={num('quirks')} title="Warnings and traps" sub="What catches people out." id="quirks" span={sp['quirks']}><Lines items={drug.quirks} /></DSec>
 

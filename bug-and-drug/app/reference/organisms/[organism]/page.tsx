@@ -71,10 +71,6 @@ export default async function OrganismPage({ params }: Props) {
       <section className="border-b border-bench-rule bg-bench text-bench-ink">
         <Container className="grid grid-cols-1 items-start gap-8 py-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_23rem] lg:gap-12">
           <div className="min-w-0">
-            <nav aria-label="Breadcrumb" className="label !text-[0.75rem] text-bench-muted">
-              <Link href="/reference" className="inline-flex min-h-11 items-center hover:text-bench-ink">Look up</Link> /{' '}
-              <Link href="/reference/organisms" className="inline-flex min-h-11 items-center hover:text-bench-ink">Bugs</Link> / <span className="text-bench-ink">{p.groupName}</span>
-            </nav>
             <p className="label mt-5 !text-[0.8125rem]"><Gradient on="bench">{p.groupName}</Gradient></p>
             <h1 className="mt-2 font-title text-[2.75rem] font-extrabold italic leading-[1] tracking-[-0.015em] sm:text-[4.5rem]">{org.name}</h1>
             {org.short !== org.name && <p className="mt-3 font-serif text-lg italic text-bench-muted">“{org.short}” in the matrix</p>}

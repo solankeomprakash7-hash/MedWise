@@ -9,6 +9,7 @@ import './globals.css';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { BottomTabs } from '@/components/BottomTabs';
+import { BackBar } from '@/components/BackBar';
 import { CloudSync } from '@/components/CloudSync';
 import { SmoothScroll } from '@/components/motion/SmoothScroll';
 import { loadSettings } from '@/lib/content';
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <SiteHeader showPricing={settings.showPricing} />
+        <BackBar />
         <main id="main">{children}</main>
         <SiteFooter disclaimer={settings.footerDisclaimer} />
         <BottomTabs />

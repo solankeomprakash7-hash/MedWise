@@ -1,33 +1,12 @@
 'use client';
 /* "What are you treating?": pick one bug, get the drugs in the order you'd reach for them. */
 import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
-import { Search } from 'lucide-react';
+import { X } from 'lucide-react';
 import { cellIndex, drugsForOrganism, type CompactMatrix } from '@/lib/compact';
 import { RATING_META } from '@/lib/ratings';
 import { RatingSwatch } from '@/components/Legend';
-import { cx } from '@/components/ui';
 
-const COMMON = ['escherichia-coli', 'klebsiella-pneumoniae', 'mssa', 'mrsa', 'pseudomonas-aeruginosa', 'acinetobacter-baumannii', 'enterococcus-faecalis', 'streptococcus-pneumoniae', 'salmonella-typhi', 'orientia-tsutsugamushi'];
-
-export function BugFinder({ m, showDrafts, choice }: { m: CompactMatrix; showDrafts: boolean; choice: Record<string, string[]> }) {
-  const [q, setQ] = useState('');
-  const [oi, setOi] = useState(-1);
-  useEffect(() => {
-    const id = new URLSearchParams(window.location.search).get('bug');
-    const i = m.orgs.findIndex((o) => o.id === id);
-    if (i >= 0) setOi(i);
-  }, [m]);
-  const pick = (i: number) => {
-    setOi(i);
-    setQ('');
-    history.replaceState(null, '', `?bug=${m.orgs[i].id}`);
-  };
-  const hits = useMemo(() => {
-    const t = q.trim().toLowerCase();
-    if (!t) return [];
-    return m.orgs.map((o, i) => ({ o, i })).filter(({ o }) => `${o.name} ${o.short}`.toLowerCase().includes(t)).slice(0, 8);
-  }, [q, m]);
+export function BugAnswer({ m, oi, showDrafts, choice, onClose }: { m: CompactMatrix; oi: number; showDrafts: boolean; choice: Record<string, string[]>; onClose: () => void }) {
   const o = oi >= 0 ? m.orgs[oi] : null;
   const list = o ? drugsForOrganism(m, oi, showDrafts) : [];
   // First choice = the organism's own drugs of choice (as on its page), else the matrix's preferred drugs.
@@ -39,30 +18,10 @@ export function BugFinder({ m, showDrafts, choice }: { m: CompactMatrix; showDra
   const reason = (di: number) => m.reasons[m.reason[cellIndex(m, di, oi)]] ?? '';
 
   return (
-    <div>
-      <label className="relative block max-w-xl">
-        <span className="sr-only">Search an organism</span>
-        <Search aria-hidden className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted" />
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Type a bug, e.g. Klebsiella" className="min-h-14 w-full rounded-[12px] border-2 border-agar/60 bg-cream-raised pl-12 pr-4 text-[1.0625rem] placeholder:text-muted focus:border-agar" />
-      </label>
-      {hits.length > 0 && (
-        <ul className="mt-2 max-w-xl divide-y divide-rule rounded-[12px] border border-rule-strong bg-cream-raised">
-          {hits.map(({ o, i }) => (
-            <li key={o.id}><button type="button" onClick={() => pick(i)} className="flex min-h-12 w-full items-center px-4 text-left italic hover:bg-paper">{o.name}</button></li>
-          ))}
-        </ul>
-      )}
-      <p className="label mt-4 !text-[0.75rem] text-muted">Common on Indian wards</p>
-      <div className="mt-2 flex flex-wrap gap-2">
-        {COMMON.map((id) => {
-          const i = m.orgs.findIndex((x) => x.id === id);
-          if (i < 0) return null;
-          return <button key={id} type="button" onClick={() => pick(i)} aria-pressed={i === oi} className={cx('min-h-10 rounded-full border px-3.5 text-[0.9375rem] italic', i === oi ? 'border-agar bg-agar text-white' : 'border-rule-strong hover:border-ink')}>{m.orgs[i].short}</button>;
-        })}
-      </div>
-
+    <>
       {o && (
-        <div className="mt-6 rounded-[16px] border border-rule-strong bg-cream-raised p-5 sm:p-7">
+        <div className="relative mt-4 rounded-[16px] border border-rule-strong bg-cream-raised p-5 sm:p-7">
+          <button type="button" onClick={onClose} aria-label="Close" className="absolute right-2 top-2 grid size-11 place-items-center text-muted hover:text-ink"><X className="size-5" /></button>
           <p className="label !text-[0.75rem] text-muted">{m.groups.find((g) => g.id === o.group)?.name}</p>
           <h2 className="mt-1 text-[1.8rem] italic leading-tight sm:text-[2.2rem]">{o.name}</h2>
           {o.india && <p className="mt-2 max-w-3xl border-l-2 border-gold pl-3 font-serif text-[1.0625rem] leading-snug text-ink-soft"><span className="label mr-1 !text-[0.75rem] text-gold-ink">India</span>{o.india}</p>}
@@ -96,6 +55,6 @@ export function BugFinder({ m, showDrafts, choice }: { m: CompactMatrix; showDra
           </div>
         </div>
       )}
-    </div>
+    </>
   );
 }

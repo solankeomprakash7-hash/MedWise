@@ -101,7 +101,7 @@ export function Finder<T extends FinderItem>({ items, sections, placeholder, ren
               Show {Math.min(20, shown.length - limit)} more of {shown.length - limit}
             </button>
           )}
-          {!shown.length && <p className="mt-2 rounded-[14px] border border-dashed border-rule-strong p-5 text-ink-soft">Nothing matches. Try a shorter word, or clear the search.</p>}
+          {!shown.length && <p className="mt-2 rounded-[14px] border border-dashed border-rule-strong p-5 text-ink-soft">Try a shorter word or the generic name, or clear the search to see every group.</p>}
           </>}
         </>
       )}

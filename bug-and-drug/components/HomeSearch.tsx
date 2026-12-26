@@ -24,6 +24,15 @@ const norm = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]
 
 type Hit = { item: SearchItem; score: number; via?: string };
 
+function edit(a: string, b: string) {
+  const row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    let prev = row[0]; row[0] = i;
+    for (let j = 1; j <= b.length; j++) { const t = row[j]; row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = t; }
+  }
+  return row[b.length];
+}
+
 function rank(items: SearchItem[], raw: string): Hit[] {
   const q = norm(raw);
   if (!q) return [];
@@ -46,6 +55,16 @@ function rank(items: SearchItem[], raw: string): Hit[] {
       else if (q.length > 2 && n.includes(q)) consider(5, b);
     }
     if (best) hits.push(best);
+  }
+  // A misspelling ("ceftriaxon", "azithromicin") still lands somewhere: the nearest names by edit distance.
+  if (!hits.length && q.length >= 3) {
+    const near: Hit[] = [];
+    for (const item of items) {
+      const words = [item.name, item.aka ?? '', ...(item.brands ?? [])].filter(Boolean).flatMap((w) => [norm(w), ...norm(w).split(' ')]);
+      const d = Math.min(...words.map((w) => edit(q, w.slice(0, q.length + 2))));
+      if (d <= Math.max(2, Math.floor(q.length / 3))) near.push({ item, score: 10 + d, via: 'Did you mean?' });
+    }
+    return near.sort((x, y) => x.score - y.score).slice(0, 5);
   }
   return hits.sort((a, b) => a.score - b.score || (a.item.kind === b.item.kind ? 0 : a.item.kind === 'org' ? 1 : b.item.kind === 'org' ? -1 : 0) || a.item.name.localeCompare(b.item.name)).slice(0, 8);
 }
@@ -123,7 +142,13 @@ export function HomeSearch({ items, hints, placeholder }: { items: SearchItem[];
       </div>
       {show && (
         <ul ref={listRef} id={listId} role="listbox" className="absolute inset-x-0 top-full z-40 mt-2 max-h-[min(26rem,60vh)] overflow-auto rounded-[10px] border border-rule-strong bg-cream-raised p-1.5 text-ink shadow-[0_24px_60px_-20px_rgb(0_0_0/0.7)]">
-          {hits.length === 0 && <li className="px-3 py-3 text-ink-soft">No antibiotic or organism matches “{q.trim()}”.</li>}
+          {hits.length === 0 && (
+            <li className="px-3 py-3 text-ink-soft">
+              Try the generic name or a shorter word. Or browse{' '}
+              <Link href="/reference/drugs" className="font-semibold text-marker underline underline-offset-4">all antibiotics</Link> and{' '}
+              <Link href="/reference/organisms" className="font-semibold text-marker underline underline-offset-4">all bugs</Link>.
+            </li>
+          )}
           {hits.map((h, i) => {
             const Icon = h.item.kind === 'org' ? Microscope : Pill;
             return (
@@ -139,7 +164,7 @@ export function HomeSearch({ items, hints, placeholder }: { items: SearchItem[];
                   <span className="min-w-0 flex-1">
                     <span className={`block truncate text-[1.0625rem] font-semibold`}>{h.item.name}</span>
                     <span className="block truncate text-[0.875rem] text-ink-soft">
-                      {h.via ? <>{h.item.brands?.includes(h.via) ? 'Brand' : 'Also'}: {h.via} · </> : null}{h.item.sub}
+                      {h.via === 'Did you mean?' ? <>Did you mean this? · </> : h.via ? <>{h.item.brands?.includes(h.via) ? 'Brand' : 'Also'}: {h.via} · </> : null}{h.item.sub}
                     </span>
                   </span>
                   <span className="label shrink-0 !text-[0.6875rem] text-muted">{h.item.kind === 'drug' ? 'Drug' : h.item.kind === 'tb' ? 'TB' : h.item.kind === 'page' ? 'Section' : 'Organism'}</span>

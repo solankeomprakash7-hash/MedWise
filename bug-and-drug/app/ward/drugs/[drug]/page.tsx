@@ -4,7 +4,7 @@ import { SaveButton, TrackVisit } from '@/components/ShelfBits';
 import { ProGate } from '@/components/ProGate';
 import { FREE_BEDSIDE } from '@/lib/access';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ArrowRight, ChevronDown, Flag } from 'lucide-react';
+import { ArrowRight, ChevronDown, Flag } from 'lucide-react';
 import { AwareBadge } from '@/components/reference';
 import { Container } from '@/components/ui';
 import { DoseText } from '@/components/DrugMotion';
@@ -65,7 +65,6 @@ export default async function BedsidePage({ params }: Props) {
   return (
     <Container className="py-6 sm:py-10">
       <WardGate>
-        <Link href="/ward" className="label inline-flex min-h-11 items-center gap-1.5 !text-[0.8125rem] text-muted hover:text-ink"><ArrowLeft className="size-4" aria-hidden />Ward mode</Link>
         <article className="mt-3 rounded-[18px] border border-bench-rule bg-bench p-5 text-bench-ink sm:p-7">
           <header>
             <p className="label !text-[0.75rem] text-bench-muted">Bedside card · {p.className}</p>
@@ -101,10 +100,11 @@ export default async function BedsidePage({ params }: Props) {
                   <span className="block font-sans text-[0.8125rem] text-bench-muted">{d.head}</span>
                   <span className="font-display text-[1.1875rem] font-bold"><DoseText text={d.dose} /></span>
                 </span>
-              )) : <span className="text-bench-muted">Dose to be added.</span>}
+              )) : null}
               {doses[0]?.src && <span className="mt-1 block font-sans text-[0.75rem] text-bench-muted">Source: {doses[0].src}. Normal kidney function.</span>}
             </Row>
-            <Row label="Kidney">{drug.renal_adjustment || <span className="text-bench-muted">Not listed yet.</span>}</Row>
+            {drug.renal_adjustment && <Row label="Kidney">{drug.renal_adjustment}</Row>}
+            {/* Reaches row hidden until the owner asks for it (PROGRESS 143). */}
           </dl>
           <details className="group mt-1 border-t border-bench-rule">
             <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between py-3 font-semibold text-agar">
@@ -113,12 +113,12 @@ export default async function BedsidePage({ params }: Props) {
             </summary>
             <dl>
             {drug.quirks.length > 0 && <Row label="Watch out" tone="red">{drug.quirks.slice(0, 2).map((q) => <span key={q} className="block">{q}</span>)}</Row>}
-            <Row label="Liver">{drug.hepatic_adjustment || <span className="text-bench-muted">Not listed yet.</span>}</Row>
+            {drug.hepatic_adjustment && <Row label="Liver">{drug.hepatic_adjustment}</Row>}
             {drug.administration.length > 0 && <Row label="How to give">{drug.administration.slice(0, 3).map((a) => <span key={a} className="block">{a}</span>)}</Row>}
             <Row label="Side effects">{drug.toxicities.slice(0, 5).join(' · ')}</Row>
             {drug.monitoring.length > 0 && <Row label="Monitor">{drug.monitoring.slice(0, 2).map((m) => <span key={m} className="block">{m}</span>)}</Row>}
             <Row label="Interactions">
-              {drug.interactions.length ? drug.interactions.slice(0, 3).map((i) => <span key={i} className="block">{i}</span>) : <span className="text-bench-muted">None listed in its sources; check the interaction checker.</span>}
+              {drug.interactions.length ? drug.interactions.slice(0, 3).map((i) => <span key={i} className="block">{i}</span>) : <span className="text-bench-muted">Check the interaction checker before combining it with other medicines.</span>}
               {labelRows > 0 && <Link href="/reference/interactions" className="mt-1 inline-flex items-center gap-1 font-sans text-[0.875rem] font-semibold text-agar underline underline-offset-4">{labelRows} label interactions in the checker <ArrowRight className="size-3.5" aria-hidden /></Link>}
             </Row>
             {drug.pregnancy && <Row label="Pregnancy">{firstSentence(drug.pregnancy)}</Row>}

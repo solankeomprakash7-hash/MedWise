@@ -124,7 +124,12 @@
       "Ask what happened with any past \"allergy\": rash, swelling, wheeze or anaphylaxis matter; nausea or diarrhoea do not.",
       "Observe for 30 minutes after the injection."
     ],
-    "interactions": [],
+    "interactions": [
+      "Probenecid: raises and prolongs penicillin levels, but cuts its entry into the brain further.",
+      "Methotrexate: excretion falls and toxicity rises; combination not recommended.",
+      "Warfarin and other coumarin anticoagulants: INR may rise; check INR more often.",
+      "Bacteriostatic antibiotics: not recommended together."
+    ],
     "quirks": [
       "Never give intravenously.",
       "Levels are too low for invasive infection."
@@ -141,7 +146,8 @@
       "harrison-22",
       "sanford",
       "who-aware-2023",
-      "product-label"
+      "product-label",
+      "emc-smpc"
     ],
     "reviewed": false,
     "last_reviewed": null
@@ -182,7 +188,15 @@
     "monitoring": [
       "Ask what happened with any past \"allergy\": rash, swelling, wheeze or anaphylaxis matter; nausea or diarrhoea do not."
     ],
-    "interactions": [],
+    "interactions": [
+      "Probenecid and sulfinpyrazone: slow penicillin excretion and prolong its action.",
+      "Methotrexate: excretion falls.",
+      "Warfarin and other coumarin anticoagulants: INR may rise; check INR more often.",
+      "Bacteriostatic antibiotics (tetracyclines, macrolides, chloramphenicol, sulfonamides): may blunt its killing; avoid together.",
+      "Oral contraceptives: may work less well; advise extra contraception.",
+      "Neomycin and guar gum: reduce absorption.",
+      "Oral typhoid vaccine: may be inactivated."
+    ],
     "quirks": [
       "Take on an empty stomach."
     ],
@@ -193,7 +207,8 @@
       "harrison-22",
       "sanford",
       "who-aware-2023",
-      "product-label"
+      "product-label",
+      "emc-smpc"
     ],
     "reviewed": false,
     "last_reviewed": null
@@ -898,7 +913,13 @@
     "monitoring": [
       "Ask what happened with any past \"allergy\": rash, swelling, wheeze or anaphylaxis matter; nausea or diarrhoea do not."
     ],
-    "interactions": [],
+    "interactions": [
+      "Bacteriostatic antibiotics (tetracyclines, macrolides, chloramphenicol, sulfonamides): may blunt its killing; avoid together.",
+      "Aminoglycosides, polymyxin B, colistin or high-dose loop diuretics: more kidney damage; avoid together.",
+      "Anticoagulants and antiplatelets: check clotting often during long courses.",
+      "Cholestyramine: binds cefadroxil and lowers absorption.",
+      "Probenecid: raises cefadroxil levels."
+    ],
     "quirks": [],
     "india_notes": [],
     "brands": [
@@ -909,7 +930,8 @@
       "harrison-22",
       "sanford",
       "who-aware-2023",
-      "product-label"
+      "product-label",
+      "emc-smpc"
     ],
     "reviewed": false,
     "last_reviewed": null
@@ -1030,7 +1052,9 @@
     "monitoring": [
       "Ask what happened with any past \"allergy\": rash, swelling, wheeze or anaphylaxis matter; nausea or diarrhoea do not."
     ],
-    "interactions": [],
+    "interactions": [
+      "Oral anticoagulants (warfarin): INR may rise during antibiotic courses; check INR."
+    ],
     "quirks": [
       "A strong inducer of AmpC.",
       "Used in the laboratory to detect MRSA."
@@ -1049,7 +1073,8 @@
       "harrison-22",
       "sanford",
       "who-aware-2023",
-      "product-label"
+      "product-label",
+      "emc-smpc"
     ],
     "reviewed": false,
     "last_reviewed": null
@@ -1089,7 +1114,11 @@
     "monitoring": [
       "Joint pain and rash a week into the course: stop the drug."
     ],
-    "interactions": [],
+    "interactions": [
+      "Warfarin: prothrombin time may rise, with or without bleeding; monitor and adjust.",
+      "Antacids with magnesium or aluminium within 1 hour: lower absorption of the prolonged-release tablet.",
+      "Probenecid: slows its kidney excretion."
+    ],
     "quirks": [],
     "india_notes": [],
     "brands": [],
@@ -1098,7 +1127,8 @@
       "harrison-22",
       "sanford",
       "who-aware-2023",
-      "product-label"
+      "product-label",
+      "emc-smpc"
     ],
     "reviewed": false,
     "last_reviewed": null
@@ -1137,7 +1167,10 @@
     "monitoring": [
       "Ask what happened with any past \"allergy\": rash, swelling, wheeze or anaphylaxis matter; nausea or diarrhoea do not."
     ],
-    "interactions": [],
+    "interactions": [
+      "Probenecid: doubles cefprozil levels.",
+      "Aminoglycosides: kidney damage reported with cephalosporins given together; monitor renal function."
+    ],
     "quirks": [],
     "india_notes": [],
     "brands": [],
@@ -1407,7 +1440,11 @@
     "monitoring": [
       "Ask what happened with any past \"allergy\": rash, swelling, wheeze or anaphylaxis matter; nausea or diarrhoea do not."
     ],
-    "interactions": [],
+    "interactions": [
+      "Aminoglycosides and potent diuretics (furosemide): more kidney damage; monitor renal function.",
+      "Probenecid: doubles cefotaxime exposure; may need a dose change if kidneys are impaired.",
+      "False positive Coombs test (can upset cross-matching) and false urine glucose with copper-reduction tests."
+    ],
     "quirks": [
       "Needs dosing every 6–8 hours."
     ],
@@ -1434,7 +1471,8 @@
       "harrison-22",
       "sanford",
       "who-aware-2023",
-      "product-label"
+      "product-label",
+      "emc-smpc"
     ],
     "reviewed": false,
     "last_reviewed": null
@@ -1478,7 +1516,10 @@
     "monitoring": [
       "Do not use as step-down for S. aureus: cefixime has weak staphylococcal activity."
     ],
-    "interactions": [],
+    "interactions": [
+      "Warfarin and other coumarin anticoagulants: INR may rise; check INR more often.",
+      "False positive urine glucose with copper-reduction tests (not with glucose oxidase tests) and false positive Coombs test."
+    ],
     "quirks": [
       "Weak against pneumococci and no S. aureus cover.",
       "Inactive against ESBL producers."
@@ -1502,7 +1543,8 @@
       "harrison-22",
       "sanford",
       "who-aware-2023",
-      "product-label"
+      "product-label",
+      "emc-smpc"
     ],
     "reviewed": false,
     "last_reviewed": null
@@ -1589,7 +1631,7 @@
       }
     ],
     "dose_source": "sanford",
-    "renal_adjustment": "CrCl 31–50: 1 g every 12 h. 16–30: every 24 h. 6–15: 500 mg every 24 h. Extra dose after haemodialysis.",
+    "renal_adjustment": "CrCl 31–50: 1 g every 12 h. 16–30: 1 g every 24 h. 6–15: 500 mg every 24 h. Extra dose after haemodialysis.",
     "hepatic_adjustment": "No adjustment.",
     "pregnancy": "Considered safe in pregnancy and breastfeeding.",
     "administration": [
@@ -1603,7 +1645,10 @@
     "monitoring": [
       "New confusion or myoclonus in a patient with poor kidney function: check the dose."
     ],
-    "interactions": [],
+    "interactions": [
+      "Nephrotoxic drugs with high doses: may worsen kidney function.",
+      "Chloramphenicol: antagonistic in vitro; consider the risk before combining."
+    ],
     "quirks": [
       "Weak against streptococci and does not cover S. aureus.",
       "Shares a side chain with aztreonam: allergy to one can mean allergy to the other."
@@ -1630,7 +1675,8 @@
       "harrison-22",
       "sanford",
       "who-aware-2023",
-      "product-label"
+      "product-label",
+      "emc-smpc"
     ],
     "reviewed": false,
     "last_reviewed": null
@@ -1734,7 +1780,12 @@
     "monitoring": [
       "New confusion, twitching or reduced consciousness on cefepime: check kidney function and the dose; consider EEG."
     ],
-    "interactions": [],
+    "interactions": [
+      "Bacteriostatic antibiotics (tetracyclines, macrolides, chloramphenicol, sulfonamides): may blunt its killing; avoid together.",
+      "Aminoglycosides and potent diuretics: monitor kidney function.",
+      "Warfarin and other coumarin anticoagulants: INR may rise; check INR more often.",
+      "False positive Coombs test and false urine glucose with copper-reduction tests."
+    ],
     "quirks": [
       "Not reliable for serious ESBL infection."
     ],
@@ -1759,7 +1810,8 @@
       "harrison-22",
       "sanford",
       "who-aware-2023",
-      "product-label"
+      "product-label",
+      "emc-smpc"
     ],
     "reviewed": false,
     "last_reviewed": null
@@ -1800,7 +1852,9 @@
     "monitoring": [
       "Blood count weekly on long courses."
     ],
-    "interactions": [],
+    "interactions": [
+      "Low interaction potential: not a CYP450 inhibitor, inducer or substrate, and not affected by probenecid."
+    ],
     "quirks": [
       "No Pseudomonas or ESBL cover."
     ],
@@ -1819,7 +1873,8 @@
       "harrison-22",
       "sanford",
       "who-aware-2023",
-      "product-label"
+      "product-label",
+      "emc-smpc"
     ],
     "reviewed": false,
     "last_reviewed": null
@@ -1856,7 +1911,10 @@
     "monitoring": [
       "Ask what happened with any past \"allergy\": rash, swelling, wheeze or anaphylaxis matter; nausea or diarrhoea do not."
     ],
-    "interactions": [],
+    "interactions": [
+      "Inhibits OATP1B1/1B3: may raise statins (pravastatin, rosuvastatin, pitavastatin), glyburide and bosentan.",
+      "Narrow-therapeutic-index drugs: use with caution."
+    ],
     "quirks": [],
     "india_notes": [
       "Not widely available in India."
@@ -1867,7 +1925,8 @@
       "harrison-22",
       "sanford",
       "who-aware-2023",
-      "product-label"
+      "product-label",
+      "emc-smpc"
     ],
     "reviewed": false,
     "last_reviewed": null
@@ -1907,7 +1966,9 @@
     "monitoring": [
       "Reserve drug: use only with microbiology and ID input."
     ],
-    "interactions": [],
+    "interactions": [
+      "No significant interactions expected with CYP450 substrates, inhibitors or inducers, or with drug transporters."
+    ],
     "quirks": [
       "Higher mortality in the CRAB subgroup of the CREDIBLE-CR trial: use with care in Acinetobacter."
     ],
@@ -1920,7 +1981,8 @@
       "harrison-22",
       "sanford",
       "who-aware-2023",
-      "product-label"
+      "product-label",
+      "emc-smpc"
     ],
     "reviewed": false,
     "last_reviewed": null
@@ -2255,7 +2317,11 @@
     "monitoring": [
       "Allergy history: check for ceftazidime allergy."
     ],
-    "interactions": [],
+    "interactions": [
+      "Probenecid or furosemide: small rise in aztreonam levels, not clinically important.",
+      "No significant interaction with gentamicin, clindamycin or metronidazole.",
+      "No disulfiram-like reaction with alcohol."
+    ],
     "quirks": [
       "Usually safe in severe penicillin allergy."
     ],
@@ -2280,7 +2346,8 @@
       "harrison-22",
       "sanford",
       "who-aware-2023",
-      "product-label"
+      "product-label",
+      "medsafe-datasheet"
     ],
     "reviewed": false,
     "last_reviewed": null
@@ -2322,7 +2389,12 @@
     "monitoring": [
       "Repeat cultures if the patient relapses."
     ],
-    "interactions": [],
+    "interactions": [
+      "Probenecid: may alter avibactam elimination; not recommended together.",
+      "Aminoglycosides and potent diuretics (furosemide) with high doses: may worsen kidney function.",
+      "Chloramphenicol: possible antagonism; avoid the combination.",
+      "No interaction with metronidazole."
+    ],
     "quirks": [],
     "india_notes": [
       "NCDC–ICMR guidance keeps it for culture-proven, susceptible CRE."
@@ -2348,7 +2420,8 @@
       "harrison-22",
       "sanford",
       "who-aware-2023",
-      "product-label"
+      "product-label",
+      "emc-smpc"
     ],
     "reviewed": false,
     "last_reviewed": null
@@ -2388,7 +2461,10 @@
     "monitoring": [
       "Reserve drug for difficult-to-treat Pseudomonas; not active against carbapenemase producers."
     ],
-    "interactions": [],
+    "interactions": [
+      "Probenecid and other OAT1/OAT3 inhibitors: may raise tazobactam levels.",
+      "No significant CYP450 interactions expected."
+    ],
     "quirks": [
       "No activity against carbapenemase producers."
     ],
@@ -2407,7 +2483,8 @@
       "harrison-22",
       "sanford",
       "who-aware-2023",
-      "product-label"
+      "product-label",
+      "emc-smpc"
     ],
     "reviewed": false,
     "last_reviewed": null
@@ -2542,7 +2619,10 @@
     "monitoring": [
       "Liver tests during treatment."
     ],
-    "interactions": [],
+    "interactions": [
+      "Probenecid: may alter avibactam elimination; not recommended together.",
+      "Low CYP450 and transporter interaction potential."
+    ],
     "quirks": [],
     "india_notes": [
       "Highly relevant to India, where NDM predominates; availability is limited."
@@ -2561,7 +2641,8 @@
       "harrison-22",
       "sanford",
       "who-aware-2023",
-      "product-label"
+      "product-label",
+      "emc-smpc"
     ],
     "reviewed": false,
     "last_reviewed": null
@@ -2598,7 +2679,9 @@
     "monitoring": [
       "Liver tests."
     ],
-    "interactions": [],
+    "interactions": [
+      "Probenecid: may slow sulbactam excretion and raise its levels; not recommended together."
+    ],
     "quirks": [],
     "india_notes": [
       "Not yet widely available in India."
@@ -2654,7 +2737,10 @@
     "monitoring": [
       "Kidney function and the dose, as for cefepime."
     ],
-    "interactions": [],
+    "interactions": [
+      "Bacteriostatic antibiotics (tetracyclines, macrolides, chloramphenicol, sulfonamides): may blunt its killing; avoid together.",
+      "Warfarin and other coumarin anticoagulants: INR may rise; check INR more often."
+    ],
     "quirks": [],
     "india_notes": [],
     "brands": [
@@ -2665,7 +2751,8 @@
       "harrison-22",
       "sanford",
       "who-aware-2023",
-      "product-label"
+      "product-label",
+      "emc-smpc"
     ],
     "reviewed": false,
     "last_reviewed": null
@@ -4739,7 +4826,11 @@
     "monitoring": [
       "Liver tests."
     ],
-    "interactions": [],
+    "interactions": [
+      "Transporter inhibitors (boosted protease inhibitors, verapamil, quinidine, itraconazole, clarithromycin, ciclosporin): may raise dalbavancin levels.",
+      "Statins and digoxin: higher levels cannot be excluded.",
+      "Not a CYP450 inhibitor or inducer."
+    ],
     "quirks": [],
     "india_notes": [
       "Limited availability in India."
@@ -4750,7 +4841,8 @@
       "harrison-22",
       "sanford",
       "who-aware-2023",
-      "product-label"
+      "product-label",
+      "emc-smpc"
     ],
     "reviewed": false,
     "last_reviewed": null
@@ -5747,7 +5839,9 @@
       "Sodium and potassium daily.",
       "Fluid balance in heart failure."
     ],
-    "interactions": [],
+    "interactions": [
+      "Oral anticoagulants (warfarin): INR may rise during antibiotic courses; check INR."
+    ],
     "quirks": [
       "Resistance emerges quickly when used alone."
     ],
@@ -5766,7 +5860,8 @@
       "harrison-22",
       "sanford",
       "who-aware-2023",
-      "product-label"
+      "product-label",
+      "emc-smpc"
     ],
     "reviewed": false,
     "last_reviewed": null

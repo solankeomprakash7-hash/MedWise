@@ -1,0 +1,857 @@
+{
+ "sites": {
+  "csf": "CSF / brain",
+  "lung": "Lung",
+  "abdomen": "Abdomen",
+  "skin": "Skin & soft tissue",
+  "bone": "Bone",
+  "joint": "Joint",
+  "bile": "Bile",
+  "valve": "Heart valve"
+ },
+ "sources": {
+  "icu1": {
+   "title": "Finazzi S et al. Tissue penetration of antimicrobials in ICU patients, Part I. Antibiotics 2022",
+   "url": "https://doi.org/10.3390/antibiotics11091164"
+  },
+  "icu2": {
+   "title": "Viaggi B et al. Tissue penetration of antimicrobials in ICU patients, Part II. Antibiotics 2022",
+   "url": "https://doi.org/10.3390/antibiotics11091193"
+  },
+  "bone": {
+   "title": "Thabit AK et al. Antibiotic penetration into bone and joints: an updated review. Int J Infect Dis 2019",
+   "url": "https://doi.org/10.1016/j.ijid.2019.02.005"
+  },
+  "csf10": {
+   "title": "Nau R et al. Penetration of drugs through the blood-CSF/blood-brain barrier. Clin Microbiol Rev 2010",
+   "url": "https://doi.org/10.1128/CMR.00007-10"
+  },
+  "csf24": {
+   "title": "Nau R et al. New antibiotics for nosocomial CNS infections. Antibiotics 2024",
+   "url": "https://doi.org/10.3390/antibiotics13010058"
+  },
+  "dapto": {
+   "title": "Silverman JA et al. Inhibition of daptomycin by pulmonary surfactant. J Infect Dis 2005",
+   "url": "https://doi.org/10.1086/430352"
+  }
+ },
+ "drugs": {
+  "benzylpenicillin": {
+   "csf": {
+    "level": "limited",
+    "note": "About 10% of blood level or less; higher when meninges are inflamed (falls as steroids settle inflammation).",
+    "src": "icu1"
+   },
+   "bone": {
+    "level": "limited",
+    "note": "Below-optimal bone penetration.",
+    "src": "bone"
+   }
+  },
+  "ampicillin": {
+   "skin": {
+    "level": "good",
+    "note": "Skin level about the same as blood (0.95×).",
+    "src": "icu1"
+   }
+  },
+  "amoxicillin": {
+   "bone": {
+    "level": "good",
+    "note": "Reaches bone and joint above the MIC90 of common bone-infection bugs.",
+    "src": "bone"
+   }
+  },
+  "cloxacillin": {
+   "bone": {
+    "level": "good",
+    "note": "Reaches bone and joint above the MIC90 of common bone-infection bugs.",
+    "src": "bone"
+   }
+  },
+  "amoxicillin-clavulanate": {
+   "lung": {
+    "level": "limited",
+    "note": "Lung lining fluid 13–18% of blood; bronchial mucosa about 40%.",
+    "src": "icu1"
+   }
+  },
+  "piperacillin-tazobactam": {
+   "csf": {
+    "level": "poor",
+    "note": "Under 10% of blood level.",
+    "src": "icu1"
+   },
+   "lung": {
+    "level": "good",
+    "note": "Lung lining fluid about half of blood level (0.54×).",
+    "src": "icu1"
+   },
+   "skin": {
+    "level": "good",
+    "note": "Skin 60–110% of blood level.",
+    "src": "icu1"
+   },
+   "abdomen": {
+    "level": "limited",
+    "note": "Gut wall about 45–50% of blood level.",
+    "src": "icu1"
+   },
+   "bone": {
+    "level": "good",
+    "note": "Reaches bone and joint above the MIC90 of common bone-infection bugs.",
+    "src": "bone"
+   }
+  },
+  "cefazolin": {
+   "csf": {
+    "level": "poor",
+    "note": "Under 10% of blood level.",
+    "src": "icu1"
+   },
+   "skin": {
+    "level": "good",
+    "note": "Tissue fluid 74–106% of blood level.",
+    "src": "icu1"
+   },
+   "bone": {
+    "level": "good",
+    "note": "Reaches bone and joint above the MIC90 of common bone-infection bugs.",
+    "src": "bone"
+   }
+  },
+  "cefuroxime": {
+   "skin": {
+    "level": "limited",
+    "note": "Skin and fat fluid about 30–45% of blood level.",
+    "src": "icu1"
+   }
+  },
+  "ceftriaxone": {
+   "csf": {
+    "level": "limited",
+    "note": "Usually under 10% of blood level, but very variable (1–100%) at high meningitis doses.",
+    "src": "icu1"
+   },
+   "lung": {
+    "level": "limited",
+    "note": "Lung tissue about 45% of blood level.",
+    "src": "icu1"
+   },
+   "skin": {
+    "level": "good",
+    "note": "Skin about half of blood level (0.53×).",
+    "src": "icu1"
+   },
+   "bone": {
+    "level": "good",
+    "note": "Reaches bone and joint above the MIC90 of common bone-infection bugs.",
+    "src": "bone"
+   }
+  },
+  "cefotaxime": {
+   "csf": {
+    "level": "limited",
+    "note": "Median 28% of blood level (studied in newborns and infants).",
+    "src": "icu1"
+   }
+  },
+  "cefixime": {
+   "csf": {
+    "level": "poor",
+    "note": "Under 10% of blood level.",
+    "src": "icu1"
+   },
+   "skin": {
+    "level": "good",
+    "note": "Skin about 70% and tissue fluid 130% of blood level.",
+    "src": "icu1"
+   }
+  },
+  "ceftazidime": {
+   "csf": {
+    "level": "limited",
+    "note": "5–24% of blood level.",
+    "src": "icu1"
+   },
+   "lung": {
+    "level": "limited",
+    "note": "Lung lining fluid about 20% of blood level.",
+    "src": "icu1"
+   },
+   "abdomen": {
+    "level": "limited",
+    "note": "Peritoneal fluid 33–64% of blood level (higher with continuous infusion).",
+    "src": "icu1"
+   }
+  },
+  "cefoperazone-sulbactam": {
+   "csf": {
+    "level": "limited",
+    "note": "Cefoperazone CSF about 15% of blood level.",
+    "src": "icu1"
+   }
+  },
+  "cefepime": {
+   "csf": {
+    "level": "good",
+    "note": "In ICU patients with drains, 30% to over 100% of blood level, even without meningitis.",
+    "src": "icu1"
+   },
+   "lung": {
+    "level": "good",
+    "note": "Lung lining fluid about equal to blood (continuous infusion).",
+    "src": "icu1"
+   },
+   "skin": {
+    "level": "good",
+    "note": "Skin above blood level.",
+    "src": "icu1"
+   },
+   "abdomen": {
+    "level": "good",
+    "note": "Abdominal tissue 50–70% of blood level.",
+    "src": "icu1"
+   },
+   "bone": {
+    "level": "good",
+    "note": "Reaches bone and joint above the MIC90 of common bone-infection bugs.",
+    "src": "bone"
+   }
+  },
+  "ceftaroline": {
+   "csf": {
+    "level": "poor",
+    "note": "Under 10% of blood level.",
+    "src": "icu1"
+   },
+   "skin": {
+    "level": "good",
+    "note": "Muscle and fat fluid about 70% of free blood level.",
+    "src": "icu1"
+   }
+  },
+  "ceftobiprole": {
+   "skin": {
+    "level": "good",
+    "note": "Muscle 69% and fat 49% of free blood level.",
+    "src": "icu1"
+   }
+  },
+  "cefiderocol": {
+   "csf": {
+    "level": "limited",
+    "note": "Behaves like older cephalosporins; likely useful for CNS infection only at high doses.",
+    "src": "csf24"
+   }
+  },
+  "imipenem-cilastatin": {
+   "csf": {
+    "level": "poor",
+    "note": "Under 10% of blood level.",
+    "src": "icu1"
+   },
+   "lung": {
+    "level": "limited",
+    "note": "Lung lining fluid about 45–55% of blood level.",
+    "src": "icu1"
+   },
+   "bone": {
+    "level": "good",
+    "note": "Reaches bone and joint above the MIC90 of common bone-infection bugs.",
+    "src": "bone"
+   }
+  },
+  "meropenem": {
+   "csf": {
+    "level": "limited",
+    "note": "About 10% of blood level; up to 20% with inflamed meninges.",
+    "src": "icu1"
+   },
+   "lung": {
+    "level": "limited",
+    "note": "Lung lining fluid about 25–35% of blood level.",
+    "src": "icu1"
+   },
+   "skin": {
+    "level": "good",
+    "note": "Tissue fluid 60–80% of blood level.",
+    "src": "icu1"
+   },
+   "abdomen": {
+    "level": "good",
+    "note": "Peritoneal fluid about 75% of blood level; 1 g 8-hourly may fall short for less-susceptible strains.",
+    "src": "icu1"
+   },
+   "bone": {
+    "level": "good",
+    "note": "Reaches bone and joint above the MIC90 of common bone-infection bugs.",
+    "src": "bone"
+   }
+  },
+  "ertapenem": {
+   "lung": {
+    "level": "limited",
+    "note": "Lung lining fluid about 30% of blood level.",
+    "src": "icu1"
+   },
+   "skin": {
+    "level": "limited",
+    "note": "Muscle and fat fluid 5–13% of blood level, still above MIC for common skin bugs for 7–10 h.",
+    "src": "icu1"
+   },
+   "abdomen": {
+    "level": "good",
+    "note": "Peritoneal fluid about equal to blood, though authors judged 1 g/day too low.",
+    "src": "icu1"
+   },
+   "bone": {
+    "level": "good",
+    "note": "Reaches bone and joint above the MIC90 of common bone-infection bugs.",
+    "src": "bone"
+   }
+  },
+  "aztreonam": {
+   "bone": {
+    "level": "good",
+    "note": "Reaches bone and joint above the MIC90 of common bone-infection bugs.",
+    "src": "bone"
+   }
+  },
+  "ceftazidime-avibactam": {
+   "csf": {
+    "level": "limited",
+    "note": "The partner drug enters CSF, but the inhibitor dose is usually too low for adequate CSF levels.",
+    "src": "csf24"
+   },
+   "lung": {
+    "level": "limited",
+    "note": "Lung lining fluid about 30–50% of blood level for both drugs.",
+    "src": "icu1"
+   }
+  },
+  "ceftolozane-tazobactam": {
+   "csf": {
+    "level": "limited",
+    "note": "The partner drug enters CSF, but the inhibitor dose is usually too low for adequate CSF levels.",
+    "src": "csf24"
+   },
+   "lung": {
+    "level": "good",
+    "note": "Lung lining fluid about half of blood level (0.50×), higher than piperacillin.",
+    "src": "icu1"
+   }
+  },
+  "meropenem-vaborbactam": {
+   "csf": {
+    "level": "limited",
+    "note": "The partner drug enters CSF, but the inhibitor dose is usually too low for adequate CSF levels.",
+    "src": "csf24"
+   },
+   "lung": {
+    "level": "good",
+    "note": "Lung lining fluid 60–80% of free blood level for both drugs.",
+    "src": "icu1"
+   }
+  },
+  "imipenem-relebactam": {
+   "csf": {
+    "level": "limited",
+    "note": "The partner drug enters CSF, but the inhibitor dose is usually too low for adequate CSF levels.",
+    "src": "csf24"
+   },
+   "lung": {
+    "level": "good",
+    "note": "Lung lining fluid about 55% of blood level for both drugs.",
+    "src": "icu1"
+   }
+  },
+  "gentamicin": {
+   "lung": {
+    "level": "limited",
+    "note": "Lung lining fluid 30–114% of blood level.",
+    "src": "icu2"
+   },
+   "joint": {
+    "level": "good",
+    "note": "Joint fluid above blood level.",
+    "src": "icu2"
+   },
+   "bone": {
+    "level": "good",
+    "note": "Reaches bone and joint above the MIC90 of common bone-infection bugs.",
+    "src": "bone"
+   }
+  },
+  "amikacin": {
+   "csf": {
+    "level": "poor",
+    "note": "About 10% of blood level (studied in children).",
+    "src": "icu2"
+   },
+   "lung": {
+    "level": "poor",
+    "note": "Lung lining fluid about 10% of blood level in ventilator pneumonia.",
+    "src": "icu2"
+   },
+   "joint": {
+    "level": "good",
+    "note": "Joint fluid above blood level.",
+    "src": "icu2"
+   },
+   "bone": {
+    "level": "good",
+    "note": "Reaches bone and joint above the MIC90 of common bone-infection bugs.",
+    "src": "bone"
+   }
+  },
+  "tobramycin": {
+   "lung": {
+    "level": "limited",
+    "note": "Lung lining fluid 12–160% of blood level; high doses needed.",
+    "src": "icu2"
+   },
+   "bone": {
+    "level": "good",
+    "note": "Reaches bone and joint above the MIC90 of common bone-infection bugs.",
+    "src": "bone"
+   }
+  },
+  "ciprofloxacin": {
+   "csf": {
+    "level": "limited",
+    "note": "About 25% of blood level; lower than other fluoroquinolones.",
+    "src": "icu2"
+   },
+   "lung": {
+    "level": "good",
+    "note": "Lung tissue and bronchial mucosa above blood level.",
+    "src": "icu2"
+   },
+   "skin": {
+    "level": "limited",
+    "note": "Fat and muscle 40–70% of blood; blister fluid above blood.",
+    "src": "icu2"
+   },
+   "bone": {
+    "level": "good",
+    "note": "Reaches bone and joint above the MIC90 of common bone-infection bugs.",
+    "src": "bone"
+   }
+  },
+  "levofloxacin": {
+   "csf": {
+    "level": "good",
+    "note": "About 70% of blood level.",
+    "src": "icu2"
+   },
+   "lung": {
+    "level": "good",
+    "note": "Lung lining fluid over twice blood level.",
+    "src": "icu2"
+   },
+   "skin": {
+    "level": "good",
+    "note": "Skin about twice blood level; high in wounds.",
+    "src": "icu2"
+   },
+   "joint": {
+    "level": "good",
+    "note": "Joint fluid about equal to blood (1.2×).",
+    "src": "icu2"
+   },
+   "bone": {
+    "level": "good",
+    "note": "Reaches bone and joint above the MIC90 of common bone-infection bugs.",
+    "src": "bone"
+   }
+  },
+  "moxifloxacin": {
+   "csf": {
+    "level": "good",
+    "note": "About 70–80% of blood level.",
+    "src": "icu2"
+   },
+   "lung": {
+    "level": "good",
+    "note": "Lung lining fluid over 5× blood level.",
+    "src": "icu2"
+   },
+   "skin": {
+    "level": "good",
+    "note": "Muscle and fat about 80% of free blood level.",
+    "src": "icu2"
+   },
+   "bone": {
+    "level": "good",
+    "note": "Reaches bone and joint above the MIC90 of common bone-infection bugs.",
+    "src": "bone"
+   }
+  },
+  "ofloxacin": {
+   "csf": {
+    "level": "good",
+    "note": "About 65–75% of blood level.",
+    "src": "icu2"
+   },
+   "lung": {
+    "level": "good",
+    "note": "Lung lining fluid about 5× blood level.",
+    "src": "icu2"
+   },
+   "skin": {
+    "level": "good",
+    "note": "Tissue fluid about equal to blood.",
+    "src": "icu2"
+   },
+   "bone": {
+    "level": "good",
+    "note": "Reaches bone and joint above the MIC90 of common bone-infection bugs.",
+    "src": "bone"
+   }
+  },
+  "azithromycin": {
+   "lung": {
+    "level": "good",
+    "note": "Lung tissue over 40× blood level; concentrates in white cells.",
+    "src": "icu2"
+   },
+   "skin": {
+    "level": "limited",
+    "note": "Free level in skin fluid is low, but white cells carry high drug levels to the site.",
+    "src": "icu2"
+   },
+   "bone": {
+    "level": "good",
+    "note": "Bone up to 6× blood level (few studies).",
+    "src": "icu2"
+   }
+  },
+  "clarithromycin": {
+   "lung": {
+    "level": "good",
+    "note": "Lung lining fluid over 4× and alveolar cells over 100× blood level.",
+    "src": "icu2"
+   }
+  },
+  "clindamycin": {
+   "csf": {
+    "level": "poor",
+    "note": "Under 2% of blood level.",
+    "src": "icu2"
+   },
+   "skin": {
+    "level": "limited",
+    "note": "Skin 20–100% of blood level; lower in ischaemic limbs.",
+    "src": "icu2"
+   },
+   "abdomen": {
+    "level": "good",
+    "note": "Peritoneal fluid about equal to blood (children).",
+    "src": "icu2"
+   },
+   "bone": {
+    "level": "good",
+    "note": "Reaches bone and joint above the MIC90 of common bone-infection bugs.",
+    "src": "bone"
+   }
+  },
+  "doxycycline": {
+   "csf": {
+    "level": "limited",
+    "note": "About 20% of blood level.",
+    "src": "icu2"
+   },
+   "skin": {
+    "level": "limited",
+    "note": "Tissue fluid about half of blood level.",
+    "src": "icu2"
+   },
+   "bone": {
+    "level": "good",
+    "note": "Reaches bone and joint above the MIC90 of common bone-infection bugs.",
+    "src": "bone"
+   }
+  },
+  "tigecycline": {
+   "csf": {
+    "level": "poor",
+    "note": "About 10% of blood level.",
+    "src": "icu2"
+   },
+   "lung": {
+    "level": "good",
+    "note": "Lung tissue 2–11× blood level.",
+    "src": "icu2"
+   },
+   "skin": {
+    "level": "good",
+    "note": "Free tissue level about equal to blood after repeated doses.",
+    "src": "icu2"
+   },
+   "abdomen": {
+    "level": "good",
+    "note": "Colon wall 2–12× blood level.",
+    "src": "icu2"
+   },
+   "bile": {
+    "level": "good",
+    "note": "Bile over 600× blood level.",
+    "src": "icu2"
+   },
+   "joint": {
+    "level": "good",
+    "note": "Joint fluid 60–90% of blood level.",
+    "src": "icu2"
+   },
+   "bone": {
+    "level": "good",
+    "note": "Bone 40–200% of blood level.",
+    "src": "icu2"
+   }
+  },
+  "eravacycline": {
+   "csf": {
+    "level": "poor",
+    "note": "Does not reach CSF levels enough for colistin-resistant Gram-negatives at usual IV doses.",
+    "src": "csf24"
+   }
+  },
+  "vancomycin": {
+   "csf": {
+    "level": "limited",
+    "note": "About 10–25% of blood level; about 30–50% with meningitis.",
+    "src": "icu1"
+   },
+   "lung": {
+    "level": "limited",
+    "note": "Lung lining fluid about two-thirds of blood level in healthy people; very variable in pneumonia.",
+    "src": "icu1"
+   },
+   "skin": {
+    "level": "limited",
+    "note": "Fat about 30% of free blood level.",
+    "src": "icu1"
+   },
+   "bone": {
+    "level": "good",
+    "note": "Reaches bone and joint above the MIC90 of common bone-infection bugs.",
+    "src": "bone"
+   }
+  },
+  "teicoplanin": {
+   "csf": {
+    "level": "poor",
+    "note": "Not detectable in CSF at 400 mg/day.",
+    "src": "icu1"
+   },
+   "lung": {
+    "level": "good",
+    "note": "Lung lining fluid above free blood level.",
+    "src": "icu1"
+   },
+   "valve": {
+    "level": "limited",
+    "note": "Heart valve tissue up to 45% of blood level.",
+    "src": "icu1"
+   },
+   "skin": {
+    "level": "limited",
+    "note": "Muscle and fat about half of blood level.",
+    "src": "icu1"
+   }
+  },
+  "dalbavancin": {
+   "csf": {
+    "level": "poor",
+    "note": "Highly protein-bound; unlikely to reach effective CSF levels when given IV alone.",
+    "src": "csf24"
+   },
+   "bone": {
+    "level": "good",
+    "note": "Reaches bone and joint above the MIC90 of common bone-infection bugs.",
+    "src": "bone"
+   }
+  },
+  "oritavancin": {
+   "csf": {
+    "level": "poor",
+    "note": "Highly protein-bound; unlikely to reach effective CSF levels when given IV alone.",
+    "src": "csf24"
+   },
+   "bone": {
+    "level": "good",
+    "note": "Reaches bone and joint above the MIC90 of common bone-infection bugs.",
+    "src": "bone"
+   }
+  },
+  "telavancin": {
+   "csf": {
+    "level": "poor",
+    "note": "Highly protein-bound; unlikely to reach effective CSF levels when given IV alone.",
+    "src": "csf24"
+   }
+  },
+  "linezolid": {
+   "csf": {
+    "level": "good",
+    "note": "70–90% of blood level, with or without meningitis.",
+    "src": "icu2"
+   },
+   "lung": {
+    "level": "good",
+    "note": "Lung lining fluid about equal to blood.",
+    "src": "icu2"
+   },
+   "skin": {
+    "level": "good",
+    "note": "Muscle and fat fluid about equal to blood.",
+    "src": "icu2"
+   },
+   "bone": {
+    "level": "good",
+    "note": "Reaches bone and joint above the MIC90 of common bone-infection bugs.",
+    "src": "bone"
+   }
+  },
+  "colistin": {
+   "csf": {
+    "level": "poor",
+    "note": "Under 10% of blood level; given into the ventricles for meningitis.",
+    "src": "icu1"
+   },
+   "lung": {
+    "level": "limited",
+    "note": "Very variable after IV dosing, sometimes undetectable; supports the inhaled route.",
+    "src": "icu1"
+   }
+  },
+  "metronidazole": {
+   "csf": {
+    "level": "good",
+    "note": "About 90% of blood level; brain tissue about equal to blood.",
+    "src": "icu2"
+   },
+   "skin": {
+    "level": "good",
+    "note": "Muscle 88% and skin 67% of blood level.",
+    "src": "icu2"
+   },
+   "abdomen": {
+    "level": "good",
+    "note": "High levels in peritoneum and colon wall for up to 36 h.",
+    "src": "icu2"
+   },
+   "bone": {
+    "level": "limited",
+    "note": "Below-optimal bone penetration.",
+    "src": "bone"
+   }
+  },
+  "fosfomycin-iv": {
+   "csf": {
+    "level": "limited",
+    "note": "About 20–27% of blood level; higher with inflamed meninges.",
+    "src": "icu1"
+   },
+   "lung": {
+    "level": "good",
+    "note": "Lung tissue fluid 53–63% of blood level.",
+    "src": "icu1"
+   },
+   "skin": {
+    "level": "good",
+    "note": "Muscle and soft tissue fluid 60–75% of blood level.",
+    "src": "icu1"
+   },
+   "bone": {
+    "level": "good",
+    "note": "Reaches bone and joint above the MIC90 of common bone-infection bugs.",
+    "src": "bone"
+   }
+  },
+  "co-trimoxazole": {
+   "csf": {
+    "level": "limited",
+    "note": "Trimethoprim 18% and sulfamethoxazole 12% of blood level.",
+    "src": "icu2"
+   },
+   "skin": {
+    "level": "good",
+    "note": "Tissue fluid: trimethoprim 70–140%, sulfamethoxazole 40–80% of blood level.",
+    "src": "icu2"
+   },
+   "joint": {
+    "level": "good",
+    "note": "Joint fluid: trimethoprim about equal to blood.",
+    "src": "icu2"
+   },
+   "bone": {
+    "level": "good",
+    "note": "Reaches bone and joint above the MIC90 of common bone-infection bugs.",
+    "src": "bone"
+   }
+  },
+  "chloramphenicol": {
+   "csf": {
+    "level": "good",
+    "note": "60–70% of blood level.",
+    "src": "icu2"
+   }
+  },
+  "rifampicin": {
+   "csf": {
+    "level": "limited",
+    "note": "About 7–30% of blood level; most TB-meningitis patients stay below the MIC at usual doses.",
+    "src": "icu2"
+   },
+   "lung": {
+    "level": "limited",
+    "note": "Lung lining fluid 20–34% of blood; alveolar macrophages much higher.",
+    "src": "icu2"
+   },
+   "bone": {
+    "level": "good",
+    "note": "Reaches bone and joint above the MIC90 of common bone-infection bugs.",
+    "src": "bone"
+   }
+  },
+  "daptomycin": {
+   "csf": {
+    "level": "poor",
+    "note": "Under 5% of blood level.",
+    "src": "icu1"
+   },
+   "lung": {
+    "level": "poor",
+    "note": "Inactivated by lung surfactant; failed in pneumococcal pneumonia.",
+    "src": "dapto"
+   },
+   "skin": {
+    "level": "good",
+    "note": "Soft-tissue fluid 70–150% of free blood level.",
+    "src": "icu1"
+   },
+   "joint": {
+    "level": "limited",
+    "note": "Joint fluid about half of blood level.",
+    "src": "icu1"
+   },
+   "bile": {
+    "level": "good",
+    "note": "Reaches bile.",
+    "src": "icu1"
+   },
+   "valve": {
+    "level": "good",
+    "note": "Reaches heart valves.",
+    "src": "icu1"
+   },
+   "bone": {
+    "level": "good",
+    "note": "Reaches bone and joint above the MIC90 of common bone-infection bugs.",
+    "src": "bone"
+   }
+  }
+ }
+}

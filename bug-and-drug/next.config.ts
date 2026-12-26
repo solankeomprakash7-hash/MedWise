@@ -17,8 +17,9 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: '/', destination: '/bug-and-drug', basePath: false, permanent: false },
-      { source: '/reference/surgical-prophylaxis', destination: '/specialties?s=Surgery', permanent: true },
-      { source: '/reference/paediatrics', destination: '/specialties?s=Paediatrics', permanent: true },
+      { source: '/reference/surgical-prophylaxis', destination: '/surgery', permanent: true },
+      { source: '/specialties', destination: '/paediatrics', permanent: false },
+      { source: '/reference/paediatrics', destination: '/paediatrics', permanent: false },
     ];
   },
   async headers() {
