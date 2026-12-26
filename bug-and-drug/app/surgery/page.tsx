@@ -53,8 +53,7 @@ export default function SurgeryPage() {
       </section>
       <Container className="pt-5">
         <aside aria-label="Clinical decision support disclaimer" className="rounded-[12px] border border-rule-strong bg-paper p-3.5 text-[0.9375rem] leading-snug">
-          <p className="font-semibold">For clinical decision support only</p>
-          <p className="mt-1 text-ink-soft">Everything on this page is a summary of published guideline recommendations. It is not an order or a prescription. Guidelines differ and may be out of date, and every patient is different. The final decision on whether to give an antibiotic, which one, the dose and the duration rests with the treating clinician’s judgement, your hospital policy and your local antibiogram.</p>
+          <p><strong>Clinical decision support only.</strong> These are guideline recommendations; the final decision rests with the treating clinician’s judgement.</p>
         </aside>
       </Container>
       <Container className="pb-16 pt-5">
@@ -169,7 +168,7 @@ export default function SurgeryPage() {
           <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[0.9375rem] text-ink-soft">{sp.principles.map((p) => <li key={p}>{p}</li>)}</ul>
         </details>
 
-        <p className="mt-6 text-[0.875rem] text-muted">For education and clinical decision support only. These are guideline recommendations; the final decision rests with the treating clinician’s judgement. Follow your local antibiogram, hospital policy and treating consultant. <Link href="/specialties" className="underline">Paediatric doses</Link></p>
+        <p className="mt-6 text-[0.875rem] text-muted">For education only. Follow your local antibiogram, hospital policy and treating consultant. <Link href="/specialties" className="underline">Paediatric doses</Link></p>
       </Container>
     </>
   );
