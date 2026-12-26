@@ -12,8 +12,8 @@
   },
   "ENT": {
    "organisms": "S. aureus, streptococci and mouth anaerobes.",
-   "why": "Clean neck surgery (thyroid, parotid) opens no mucosa, so no antibiotic. When the operation goes through the mouth or throat, anaerobic cover is added (cefazolin or cefuroxime + metronidazole, or ampicillin-sulbactam). Tonsillectomy and sinus surgery have not been shown to benefit.",
-   "src": "ashp"
+   "why": "Clean neck, tonsil, septum, sinus and ear operations open no contaminated mucosa, and the evidence does not support routine antibiotics. They are advised for complex septorhinoplasty, skull base surgery, infected ear surgery and operations that enter the mouth or throat, where 24–48 hours is as good as longer.",
+   "src": "aao"
   },
   "Eye": {
    "organisms": "S. aureus, coagulase-negative staphylococci, streptococci, Gram-negative bacilli.",
