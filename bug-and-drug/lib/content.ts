@@ -80,7 +80,7 @@ export const loadSurgicalProphylaxis = () => z.object({
   specialtyRules: z.array(z.object({ text: z.string(), source: z.string(), url: z.string().url() })),
 }).parse(read('data/surgical-prophylaxis.json'));
 
-const GSrc = z.enum(['icmr25', 'icmr19', 'ncdc16', 'ashp', 'cdc', 'who', 'idsa', 'stopit', 'audit', 'eau', 'asge', 'east', 'aao']);
+const GSrc = z.enum(['icmr25', 'icmr19', 'ncdc16', 'ashp', 'cdc', 'who', 'idsa', 'stopit', 'audit', 'eau', 'asge', 'east', 'aao', 'burn']);
 export const loadSurgeryGuide = () => z.object({
   sources: z.record(z.string(), z.object({ short: z.string(), url: z.string().url() })),
   woundSteps: z.array(z.object({ class: z.string(), risk: z.string(), example: z.string(), action: z.string(), detail: z.string(), src: GSrc })),

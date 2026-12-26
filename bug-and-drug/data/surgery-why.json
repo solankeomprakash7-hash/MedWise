@@ -59,6 +59,11 @@
    "organisms": "Skin flora (Gram-positive) in every open fracture; Gram-negative bacilli matter in grade III injuries.",
    "why": "EAST gives Gram-positive cover to all open fractures, adds Gram-negative cover for grade III, and adds penicillin for faecal or clostridial contamination. The Indian national table (NCDC 2016) has one trauma row and no open-fracture entry.",
    "src": "east"
+  },
+  "Burns": {
+   "organisms": "Skin flora and, later, hospital Gram-negative organisms and Pseudomonas.",
+   "why": "A review of 19 trials found that routine systemic antibiotics do not prevent burn wound infection, and they add resistance. They may help in severe burns on a ventilator and in selected skin grafts; treat an infection once it is diagnosed.",
+   "src": "burn"
   }
  },
  "flow": [

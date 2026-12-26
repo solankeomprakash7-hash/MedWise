@@ -749,7 +749,8 @@
      "redose": "",
      "duration": "Single dose",
      "source": "ESCRS endophthalmitis guideline (2018)",
-     "url": "https://www.escrs.org/media/uljgvpn1/english_2018_updated.pdf"
+     "url": "https://www.escrs.org/media/uljgvpn1/english_2018_updated.pdf",
+     "note": "ESCRS trial (about 16,000 patients): presumed endophthalmitis 0.28% without intracameral cefuroxime and 0.06% with it. A post-operative topical fluoroquinolone (levofloxacin) added no protection. Some surgeons use intracameral moxifloxacin instead; ESCRS authors note no randomised trial supports another drug."
     },
     {
      "op": "External vitreous procedures",
@@ -794,6 +795,18 @@
      "duration": "",
      "source": "SA Health surgical prophylaxis, ophthalmic appendix (2021)",
      "url": "https://www.sahealth.sa.gov.au/wps/wcm/connect/public+content/sa+health+internet/resources/appendix+9+ophthalmic+surgery"
+    },
+    {
+     "op": "Intravitreal injection",
+     "give": false,
+     "regimen": "No antibiotic",
+     "allergy": "Not needed",
+     "timing": "Not applicable",
+     "redose": "Not applicable",
+     "duration": "No antibiotic",
+     "source": "AAO Editor’s Choice (2026), headline and summary",
+     "url": "https://www.aao.org/education/editors-choice/topical-antibiotics-do-not-reduce-endophthalmitis-",
+     "note": "Topical antibiotics before or after an intravitreal injection do not reduce endophthalmitis and may be harmful. Antiseptic skin and conjunctival preparation is separate from this."
     }
    ]
   },
@@ -1276,6 +1289,48 @@
      "source": "EAST 2000 and BOAST 2017",
      "url": "https://www.east.org/education-resources/practice-management-guidelines/archived/open-fractures-prophylactic-antibiotics",
      "note": "EAST also notes that the only trial of a single drug (ciprofloxacin) had an unacceptably high failure rate in type III fractures. Wounds from soil or water carry different organisms; follow local advice."
+    }
+   ]
+  },
+  {
+   "id": "sp-burns",
+   "name": "Burns",
+   "rows": [
+    {
+     "op": "Burn injury, early after the burn",
+     "give": false,
+     "regimen": "No routine systemic antibiotic",
+     "allergy": "Not needed",
+     "timing": "Not applicable",
+     "redose": "Not applicable",
+     "duration": "No routine antibiotic",
+     "source": "Ramos 2017 systematic review",
+     "url": "https://www.journalofhospitalinfection.com/article/S0195-6701(17)30337-7/abstract",
+     "note": "19 trials: no effect on burn wound infection or toxic shock (Grade 1C). It may help in severe burns needing mechanical ventilation (Grade 2B). Treat infection when it is diagnosed."
+    },
+    {
+     "op": "Excision of devitalised burn tissue",
+     "give": false,
+     "regimen": "No routine systemic antibiotic",
+     "allergy": "Not needed",
+     "timing": "Not applicable",
+     "redose": "Not applicable",
+     "duration": "No routine antibiotic",
+     "source": "Ramos 2017 systematic review",
+     "url": "https://www.journalofhospitalinfection.com/article/S0195-6701(17)30337-7/abstract",
+     "note": "No benefit in most burn patients (Grade 2B); evidence is insufficient to recommend for extensive burns. An earlier systematic review (Avni 2010) found a benefit of perioperative prophylaxis but rated the trials as weak."
+    },
+    {
+     "op": "Split-thickness skin grafting of a burn",
+     "give": true,
+     "regimen": "Systemic prophylaxis may be effective in selected procedures (the review names no drug or dose)",
+     "allergy": "Not given in this guideline",
+     "timing": "Before the procedure",
+     "redose": "Not specified",
+     "duration": "Not specified",
+     "source": "Ramos 2017 systematic review",
+     "url": "https://www.journalofhospitalinfection.com/article/S0195-6701(17)30337-7/abstract",
+     "note": "Grade 2B and limited to selected procedures. Follow your burn unit protocol and the local antibiogram."
     }
    ]
   }

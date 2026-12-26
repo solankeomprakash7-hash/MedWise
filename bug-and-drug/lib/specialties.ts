@@ -21,7 +21,7 @@ const SURG: Record<string, [string, string]> = {
   general: ['Surgery', 'General & GI'], obgy: ['Obs & Gynae', 'Operations'], cardio: ['Surgery', 'Cardiothoracic'], neuro: ['Surgery', 'Neuro'],
   uro: ['Surgery', 'Urology'], transplant: ['Surgery', 'Transplant'], 'sp-general': ['Surgery', 'General & GI'], 'sp-obs': ['Obs & Gynae', 'Operations'],
   'sp-gyn': ['Obs & Gynae', 'Operations'], 'sp-ortho': ['Surgery', 'Orthopaedics'], 'sp-ent': ['Surgery', 'ENT'], 'sp-eye': ['Surgery', 'Eye'],
-  'sp-cardio': ['Surgery', 'Cardiothoracic'], 'sp-neuro': ['Surgery', 'Neuro'], 'sp-uro': ['Surgery', 'Urology'], 'sp-plastic': ['Surgery', 'Plastic & breast'], 'sp-transplant': ['Surgery', 'Transplant'], 'sp-trauma': ['Surgery', 'Trauma'], 'sp-endo': ['Surgery', 'GI endoscopy'],
+  'sp-cardio': ['Surgery', 'Cardiothoracic'], 'sp-neuro': ['Surgery', 'Neuro'], 'sp-uro': ['Surgery', 'Urology'], 'sp-plastic': ['Surgery', 'Plastic & breast'], 'sp-transplant': ['Surgery', 'Transplant'], 'sp-trauma': ['Surgery', 'Trauma'], 'sp-endo': ['Surgery', 'GI endoscopy'], 'sp-burns': ['Surgery', 'Burns'],
 };
 
 export function specialtyItems(): SpecItem[] {

@@ -15,7 +15,7 @@ describe('surgery guide', () => {
   });
   it('every surgical chip has a rationale (Trauma is Indian-table only)', () => {
     const w = loadSurgeryWhy();
-    for (const c of ['General & GI', 'Orthopaedics', 'ENT', 'Eye', 'Cardiothoracic', 'Neuro', 'Urology', 'Plastic & breast', 'Transplant', 'GI endoscopy', 'Trauma', 'Operations']) expect(w.groups[c], c).toBeTruthy();
+    for (const c of ['General & GI', 'Orthopaedics', 'ENT', 'Eye', 'Cardiothoracic', 'Neuro', 'Urology', 'Plastic & breast', 'Transplant', 'GI endoscopy', 'Burns', 'Trauma', 'Operations']) expect(w.groups[c], c).toBeTruthy();
   });
   it('every infection card points to a real Ward mode syndrome', async () => {
     const { loadAmrtg } = await import('../lib/content');
