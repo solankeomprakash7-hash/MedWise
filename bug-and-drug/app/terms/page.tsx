@@ -4,7 +4,7 @@ import { ContactBlock, LegalPage } from '@/components/LegalPage';
 import { business } from '@/lib/business';
 import { loadSettings } from '@/lib/content';
 
-export const metadata: Metadata = { title: 'Terms and conditions' };
+export const metadata: Metadata = { title: 'Terms and conditions', description: 'The terms for using MedWise Bug & Drug: education only, your account, plans, payment and copyright.' };
 
 export default function TermsPage() {
   const b = business();

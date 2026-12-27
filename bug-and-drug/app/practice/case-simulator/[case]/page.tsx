@@ -1,3 +1,4 @@
+import { RelatedLinks } from '@/components/RelatedLinks';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { CaseRunner } from '@/components/practice/CaseRunner';
@@ -17,7 +18,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ case: string }> }): Promise<Metadata> {
   const id = (await params).case;
   const c = loadCases().find((x) => x.id === id);
-  return c ? { title: `${c.title} · Case Simulator`, description: `${c.syndrome}: treat the patient from day 0 to the stop date.` } : {};
+  return c ? { title: `${c.title} · Case Simulator`, description: `${c.syndrome}: treat the patient from day 0 to the stop date.`, ...(c.free ? {} : { robots: { index: false, follow: true } }) } : {};
 }
 
 export default async function CasePage({ params }: { params: Promise<{ case: string }> }) {
@@ -33,6 +34,11 @@ export default async function CasePage({ params }: { params: Promise<{ case: str
       {caseOpen(c, loadSettings(), viewer)
         ? <CaseRunner data={c} matrix={getLiteMatrix()} pearls={pearls} sources={sources} />
         : <><p className="mt-8 text-[1.125rem] leading-relaxed">{c.patient}</p><Paywall title="Premium case" body="One case is free. This patient, and every other case, unlocks with the Founding Member plan." signedIn={!!viewer} /></>}
+      <RelatedLinks title="Read around this case" links={[
+        { href: '/ward', label: 'Guideline recommendations by infection' },
+        { href: '/learn/syndrome-playbooks', label: 'Syndrome playbooks: lessons by infection' },
+        { href: '/reference', label: 'Antibiotic coverage chart' },
+      ]} />
     </Container>
   );
 }

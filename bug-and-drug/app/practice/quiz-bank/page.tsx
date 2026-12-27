@@ -8,7 +8,7 @@ import { loadSettings } from '@/lib/content';
 import { getViewer } from '@/lib/server/viewer';
 import { Paywall } from '@/components/account/Paywall';
 
-export const metadata: Metadata = { title: 'Quiz Bank', description: 'Single-best-answer antibiotic questions by module, drug, organism and level, timed or untimed.' };
+export const metadata: Metadata = { title: 'Antibiotic quiz bank (MCQs)', description: 'Single-best-answer antibiotic questions by module, drug, organism and level, timed or untimed.' };
 
 export default async function QuizBankPage() {
   const settings = loadSettings();

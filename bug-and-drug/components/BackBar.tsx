@@ -14,7 +14,7 @@ const LABEL: Record<string, string> = {
   '/practice/build-a-regimen': 'Build-a-Regimen', '/practice/case-simulator': 'Case Simulator', '/practice/daily-challenge': 'Daily Challenge',
   '/practice/flashcards': 'Flashcards', '/practice/gram-stain-lab': 'Gram Stain Lab', '/practice/mechanism-theatre': 'Mechanism Theatre',
   '/practice/quiz-bank': 'Quiz Bank', '/about': 'About me', '/guide': 'How to use', '/pricing': 'Full access', '/contact': 'Contact',
-  '/account': 'Account', '/login': 'Sign in', '/privacy': 'Privacy', '/terms': 'Terms', '/refunds': 'Refunds', '/shipping': 'Shipping',
+  '/account': 'Account', '/login': 'Sign in', '/editorial': 'Sources and corrections', '/privacy': 'Privacy', '/terms': 'Terms', '/refunds': 'Refunds', '/shipping': 'Shipping',
   '/waitlist': 'Waitlist', '/links': 'Links', '/admin': 'Admin', '/design': 'Design',
 };
 // Screens that live under a tab without sharing its address.

@@ -40,7 +40,7 @@ export function DrugMotion({ children }: { children: ReactNode }) {
       }
       tl.fromTo(q('[data-gs="kicker"]'), { autoAlpha: 0, x: -16 }, { autoAlpha: 1, x: 0, duration: 0.5 }, 0)
         .fromTo(q('[data-gs="badges"] > *'), { autoAlpha: 0, y: 8, scale: 0.92 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.4, stagger: 0.05, ease: 'back.out(2)' }, 0.35)
-        .fromTo(q('[data-gs="lead"]'), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.6 }, 0.45)
+        .fromTo(q('[data-gs="lead"]'), { y: 14 }, { y: 0, duration: 0.6 }, 0) // never hidden: it is the largest text, so the page counts as loaded sooner
         .fromTo(q('[data-gs="actions"] > *'), { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.07 }, 0.6)
         .fromTo(q('[data-gs="aside"]'), { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.7 }, 0.5);
 

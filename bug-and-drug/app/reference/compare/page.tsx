@@ -4,7 +4,7 @@ import { ReferenceTabs } from '@/components/reference';
 import { DrugCompare } from '@/components/compare/DrugCompare';
 
 export const metadata: Metadata = {
-  title: 'Compare two antibiotics: which to choose and how they differ · MedWise Bug & Drug',
+  title: 'Compare two antibiotics side by side',
   description: 'Put two antibiotics side by side: which to choose when, what only one covers, dose, kidney, pregnancy, side effects and interactions.',
 };
 

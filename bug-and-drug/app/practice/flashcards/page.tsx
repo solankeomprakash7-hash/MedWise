@@ -9,7 +9,7 @@ import { loadSettings } from '@/lib/content';
 import { getViewer } from '@/lib/server/viewer';
 import { Paywall } from '@/components/account/Paywall';
 
-export const metadata: Metadata = { title: 'Flashcards', description: 'Spaced-repetition flashcards for antibiotic spectra, toxicities, doses and mechanisms.' };
+export const metadata: Metadata = { title: 'Antibiotic flashcards', description: 'Spaced-repetition flashcards for antibiotic spectra, toxicities, doses and mechanisms.' };
 
 export default async function FlashcardsPage() {
   const viewer = await getViewer();

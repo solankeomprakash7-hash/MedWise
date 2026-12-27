@@ -2,12 +2,12 @@
 import ParticleText from './reactbits/ParticleText';
 
 /** The home-page question, drawn in particles that gather into words (tap a line to scatter it).
-    The real words stay in a visually hidden <h1> for screen readers and search. */
+    The real words stay in visually hidden text for screen readers; the page's one <h1> is the line above. */
 export function HeroTitle({ lines, text }: { lines: string[]; text: string }) {
   // The dots gather into the words; once they settle, smooth lettering fades in over them.
   return (
     <>
-      <h1 className="sr-only">{text}</h1>
+      <p className="sr-only">{text}</p>
       <div aria-hidden className="relative -ml-1">
         {/* A soft dark halo so the moving bacilli behind never cut through the words. */}
         <div className="pointer-events-none absolute -inset-x-6 -inset-y-4 rounded-[2.5rem] bg-bench/85 blur-2xl" />

@@ -11,6 +11,8 @@ import { isLessonFree, moduleMinutes } from '@/lib/stats';
 import { lessonOpen } from '@/lib/access';
 import { getViewer } from '@/lib/server/viewer';
 
+import { JsonLd, ORGANIZATION, absUrl, breadcrumbs, clip } from '@/lib/seo';
+
 type Props = { params: Promise<{ module: string }> };
 
 export const generateStaticParams = () => loadModules().map((m) => ({ module: m.id }));
@@ -18,7 +20,7 @@ export const dynamicParams = false;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const m = loadModule((await params).module);
-  return m ? { title: m.title, description: m.summary } : {};
+  return m ? { title: `${m.title}: antibiotic lessons`, description: clip(m.summary) } : {};
 }
 
 export default async function ModulePage({ params }: Props) {
@@ -33,6 +35,10 @@ export default async function ModulePage({ params }: Props) {
 
   return (
     <>
+      <JsonLd graph={[
+        { '@type': 'Course', name: m.title, description: m.summary, url: absUrl(`/learn/${m.id}`), inLanguage: 'en-IN', provider: ORGANIZATION },
+        breadcrumbs([['Learn', '/learn'], [m.title, `/learn/${m.id}`]]),
+      ]} />
       <section className="border-b border-rule bg-paper/50">
         <Container className="py-10 sm:py-14">
           <div className="mt-6 flex flex-wrap items-center gap-3">

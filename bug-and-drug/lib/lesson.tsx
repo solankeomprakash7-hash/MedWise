@@ -13,7 +13,7 @@ import { Commit, Depth, Guided, OneRule, Step } from '@/components/lesson/Guided
 import { WriteOrderClient } from '@/components/lesson/WriteOrder';
 import { getMatrixData, sourceShortNames } from './matrixData';
 import { MECHANISMS } from './schema';
-import { lessonFilePath, loadOrders, loadSettings, loadSources } from './content';
+import { lessonFilePath, loadAllDrugs, loadOrders, loadOrganisms, loadSettings, loadSources } from './content';
 import { LessonFrontmatterSchema } from './schema';
 
 export async function compileLesson(moduleId: string, slug: string) {
@@ -57,4 +57,18 @@ export async function compileLesson(moduleId: string, slug: string) {
       Guided, Step, Depth, OneRule, Commit, WriteOrder },
   });
   return { content, meta: LessonFrontmatterSchema.parse(frontmatter) };
+}
+
+/** The drugs and organisms a lesson names most, as links to their pages. */
+export function lessonLinks(moduleId: string, slug: string) {
+  const text = fs.readFileSync(lessonFilePath(moduleId, slug), 'utf8').replace(/\*/g, '').toLowerCase();
+  const count = (name: string) => {
+    const n = name.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return text.match(new RegExp(`(?<![\\w-])${n}(?![\\w-])`, 'g'))?.length ?? 0;
+  };
+  const top = (items: { href: string; label: string; n: number }[], max: number) => items.filter((x) => x.n > 0).sort((a, b) => b.n - a.n).slice(0, max).map(({ href, label }) => ({ href, label }));
+  return [
+    ...top(loadAllDrugs().map((d) => ({ href: `/reference/drugs/${d.id}`, label: d.name, n: count(d.name) })), 6),
+    ...top(loadOrganisms().map((o) => ({ href: `/reference/organisms/${o.id}`, label: o.short, n: count(o.short) })), 4),
+  ];
 }

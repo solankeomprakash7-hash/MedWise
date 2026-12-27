@@ -7,6 +7,7 @@ import { loadDrugs, loadModules, loadOrganisms, loadSettings } from '@/lib/conte
 import { currentPrice } from '@/lib/server/payments';
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: true },
   title: 'Links',
   description: 'Try the Spectrum Matrix, play today’s Bug Challenge, start the free lessons, or see the Founding Member offer.',
 };

@@ -7,7 +7,7 @@ import { ReferenceTabs } from '@/components/reference';
 import { Container } from '@/components/ui';
 import { getReferenceIndex } from '@/lib/reference';
 
-export const metadata: Metadata = { title: 'Organisms', description: 'Every organism in the Spectrum Matrix: Gram stain, habitat, infections, intrinsic resistance and the drugs of choice.' };
+export const metadata: Metadata = { title: 'Gram-positive and Gram-negative bacteria guide', description: 'Every organism in the antibiotic chart: Gram stain, habitat, infections, intrinsic resistance and the drugs of choice.' };
 
 export default function OrganismsIndex() {
   const { groups } = getReferenceIndex();

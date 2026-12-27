@@ -20,11 +20,15 @@ const settings = loadSettings();
 export const metadata: Metadata = {
   // The live address (set NEXT_PUBLIC_SITE_URL in hosting) so link previews use full URLs.
   metadataBase: new URL(withBase('/'), process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3100'),
-  openGraph: { siteName: 'MedWise Bug & Drug', type: 'website', locale: 'en_IN' },
+  openGraph: { siteName: 'MedWise Bug & Drug', type: 'website', locale: 'en_IN', url: './' },
+  // './' means "this page's own address": every page names itself as the original, without ?query copies.
+  alternates: { canonical: './' },
+  // Google Search Console: set GOOGLE_SITE_VERIFICATION in hosting to the code Google gives.
+  ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
   // Private until launch: search engines skip it while it runs on its own netlify.app address.
   ...(!process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_SITE_URL.includes('netlify.app') ? { robots: { index: false, follow: false } } : {}),
   twitter: { card: 'summary_large_image' },
-  title: { default: `${settings.brand.product}: learn antibiotics properly`, template: `%s · MedWise Bug & Drug` },
+  title: { default: `${settings.brand.product}: learn antibiotics properly`, template: `%s | MedWise` },
   description: settings.brand.tagline,
   icons: { icon: withBase('/brand/icon-32.png'), apple: withBase('/brand/apple-touch-icon.png') },
   // One installable MedWise app for the whole site (home, ECG, Bug & Drug): the main site's manifest.

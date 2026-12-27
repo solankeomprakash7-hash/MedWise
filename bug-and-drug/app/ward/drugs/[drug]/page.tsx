@@ -22,7 +22,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getDrugPage((await params).drug);
   if (!p) return {};
   return {
-    title: { absolute: `${p.drug.name} at the bedside: coverage, dose, kidney, how to give · MedWise Bug & Drug` },
+    title: { absolute: `${p.drug.name} at the bedside: coverage, dose, kidney, how to give | MedWise` },
+    // Same drug as the full page: that one is the address Google should show.
+    alternates: { canonical: `./../../../reference/drugs/${p.drug.id}` },
     description: `${p.drug.name} on one screen: what it covers and doesn't, dose, kidney and liver changes, how to give it, side effects and interactions.`,
   };
 }

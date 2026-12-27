@@ -10,7 +10,7 @@ import { getReferenceIndex } from '@/lib/reference';
 import { loadDrugs, loadOtherDrugs } from '@/lib/content';
 import { DrugAnimatedList } from '@/components/DrugAnimatedList';
 
-export const metadata: Metadata = { title: 'Drugs', description: 'Every antibiotic in the Spectrum Matrix, by class: spectrum, mechanism, dose and traps.' };
+export const metadata: Metadata = { title: 'Antibiotic guide: every drug by class, with dose', description: 'Every antibiotic by class, from penicillins to cefiderocol: spectrum, mechanism, dose, renal adjustment and Indian brands.' };
 
 export default function DrugsIndex() {
   const { classes } = getReferenceIndex();

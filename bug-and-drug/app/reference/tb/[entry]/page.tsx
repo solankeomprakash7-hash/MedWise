@@ -13,6 +13,8 @@ import { DoseText, DrugMotion } from '@/components/DrugMotion';
 import { DrugSectionNav } from '@/components/DrugSectionNav';
 import { SectionRail } from '@/components/SectionRail';
 
+import { JsonLd, breadcrumbs, clip } from '@/lib/seo';
+
 type Props = { params: Promise<{ entry: string }> };
 
 export const generateStaticParams = () => loadTb().map((e) => ({ entry: e.id }));
@@ -21,7 +23,7 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const id = (await params).entry;
   const e = loadTb().find((x) => x.id === id);
-  return e ? { title: `${e.name} in TB: dose, strengths and monitoring`, description: `${e.name} (${e.group}) under India’s NTEP: ${e.use}. Dose: ${e.dose}.` } : {};
+  return e ? { title: `${e.name}: TB dose & monitoring`, description: clip(`${e.name} (${e.group}) under India’s NTEP: ${e.use}. Dose: ${e.dose}.`) } : {};
 }
 
 export default async function TbEntryPage({ params }: Props) {
@@ -53,6 +55,7 @@ export default async function TbEntryPage({ params }: Props) {
 
   return (
     <DrugMotion>
+      <JsonLd graph={[breadcrumbs([['Look up', '/reference'], ['TB drugs', '/reference/tb'], [e.name, `/reference/tb/${e.id}`]])]} />
       <section className="border-b border-bench-rule bg-bench text-bench-ink">
         <Container className="grid grid-cols-1 items-start gap-8 py-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_23rem] lg:gap-12">
           <div className="min-w-0">

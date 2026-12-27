@@ -20,6 +20,9 @@ import { BentoGrid, DSec, GlanceRow, Glow, Lines, tileSpans } from '@/components
 import { Gradient } from '@/components/Gradient';
 import { StarButton } from '@/components/StarButton';
 
+import { RelatedLinks } from '@/components/RelatedLinks';
+import { JsonLd, breadcrumbs, clip, medicalPage } from '@/lib/seo';
+
 type Props = { params: Promise<{ drug: string }> };
 
 export const generateStaticParams = () => loadAllDrugs().map((d) => ({ drug: d.id }));
@@ -28,9 +31,18 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getDrugPage((await params).drug);
   if (!p) return {};
+  const { title, description } = seoText(p);
+  return { title: { absolute: title }, description };
+}
+
+/** Search title and description, from the drug's own data. */
+function seoText(p: NonNullable<ReturnType<typeof getDrugPage>>) {
   const d = p.drug, dose = d.doses[0];
-  const description = [d.summary, dose ? `Adult dose (${dose.setting}): ${dose.dose}.` : '', d.brands?.length ? `Indian brands: ${d.brands.slice(0, 3).join(', ')}.` : ''].filter(Boolean).join(' ').slice(0, 300);
-  return { title: { absolute: `${d.name} dose, renal adjustment, coverage and Indian brands · MedWise Bug & Drug` }, description };
+  const has = [p.groups.length > 0 && 'spectrum', 'dose', d.renal_adjustment ? 'renal adjustment' : 'side effects'].filter(Boolean) as string[];
+  return {
+    title: `${d.name}: ${has.slice(0, -1).join(', ')} & ${has.at(-1)} | MedWise`,
+    description: clip([dose ? `${d.name} adult dose (${dose.setting}): ${dose.dose}.` : '', d.summary, d.brands?.length ? `Indian brands: ${d.brands.slice(0, 3).join(', ')}.` : ''].filter(Boolean).join(' ')),
+  };
 }
 
 const COMBO = {
@@ -115,10 +127,16 @@ export default async function DrugPage({ params }: Props) {
   const RANK = { yes: 0, partly: 1, unknown: 2, no: 3 } as const;
   const score = (side: string) => p.mustKnow.filter((k) => k.side === side && k.verdict === 'yes').length;
   const sides = ['Gram-positive', 'Gram-negative', 'Others'].sort((x, y) => score(y) - score(x));
-  const covers = p.mustKnow.filter((k) => k.verdict === 'yes').map((k) => k.label);
+  const covers = p.mustKnow.filter((k) => k.verdict === 'yes');
+
+  const seo = seoText(p);
 
   return (
     <DrugMotion>
+      <JsonLd graph={[
+        medicalPage(`/reference/drugs/${drug.id}`, seo.title, seo.description, { '@type': 'Drug', name: drug.name, ...(drug.aka ? { alternateName: drug.aka } : {}), drugClass: p.className }),
+        breadcrumbs([['Look up', '/reference'], ['Drugs', '/reference/drugs'], [drug.name, `/reference/drugs/${drug.id}`]]),
+      ]} />
       <section className="border-b border-bench-rule bg-bench text-bench-ink">
         <Container className="grid grid-cols-1 items-start gap-8 py-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_23rem] lg:gap-12">
           <div className="min-w-0">
@@ -159,7 +177,7 @@ export default async function DrugPage({ params }: Props) {
                     <span className="font-display text-[1.625rem] font-black leading-[1.1] tracking-[-0.01em] [font-stretch:92%]"><DoseText text={lead.dose} /></span>
                   </GlanceRow>
                 )}
-                {bact && <GlanceRow k="Covers">{covers.length ? covers.join(', ') : 'None of the must-know groups reliably'} <a href="#spectrum" className="text-agar hover:underline">see coverage</a></GlanceRow>}
+                {bact && <GlanceRow k="Covers">{covers.length ? covers.map((k, i) => <span key={k.label}>{i > 0 && ', '}{k.orgs[0] ? <Link href={`/reference/organisms/${k.orgs[0].id}`} className="underline decoration-bench-rule underline-offset-4 hover:text-agar">{k.label}</Link> : k.label}</span>) : 'None of the must-know groups reliably'} <a href="#spectrum" className="text-agar hover:underline">see coverage</a></GlanceRow>}
                 {(drug.renal_adjustment || drug.hepatic_adjustment) && <GlanceRow k="Adjust for">{drug.renal_adjustment ? (drug.hepatic_adjustment ? 'Kidney and liver' : 'Kidney') : 'Liver'} impairment <a href="#dose" className="text-agar hover:underline">see doses</a></GlanceRow>}
                 {p.intrinsic.length > 0 && <GlanceRow k="Never covers">{p.intrinsic.flatMap((g) => g.orgs).slice(0, 4).map((o) => o.short).join(', ')}{p.intrinsic.flatMap((g) => g.orgs).length > 4 && '…'} <a href="#intrinsic" className="text-agar hover:underline">why</a></GlanceRow>}
               </div>
@@ -408,6 +426,12 @@ export default async function DrugPage({ params }: Props) {
             <span aria-hidden className="font-semibold text-marker transition-transform group-hover:translate-x-1">→</span>
           </Link>
         )}
+        <RelatedLinks title={`${drug.name}: related pages`} links={[
+          { href: '/ward', label: 'Guideline recommendations by infection' },
+          ...(bact ? [{ href: '/reference', label: 'Antibiotic coverage chart' }] : []),
+          { href: '/learn/dosing-smart', label: 'Dosing and renal adjustment, explained' },
+          ...p.sameClass.slice(0, 6).map((x) => ({ href: `/reference/drugs/${x.id}`, label: x.name })),
+        ]} />
         {lastReviewedLabel(drug.last_reviewed) && <p className="mt-4 text-[0.875rem] text-muted">{lastReviewedLabel(drug.last_reviewed)}</p>}
       </Container>
     </DrugMotion>

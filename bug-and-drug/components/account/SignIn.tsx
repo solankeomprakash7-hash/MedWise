@@ -88,8 +88,8 @@ export function SignIn({ next = '/account' }: { next?: string }) {
   const Brand = (
     <div className="mb-6 flex flex-col items-center gap-2 text-center">
       <span className="flex items-center gap-2.5">
-        <img src={withBase('/brand/logo-mark.png')} alt="" width={252} height={272} className="h-10 w-auto" />
-        <img src={withBase('/brand/logo-word.png')} alt="MedWise" width={593} height={150} className="h-6 w-auto" />
+        <img src={withBase('/brand/logo-mark.webp')} alt="" width={111} height={120} className="h-10 w-auto" />
+        <img src={withBase('/brand/logo-word.webp')} alt="MedWise" width={285} height={72} className="h-6 w-auto" />
       </span>
       <p className="label !text-[0.75rem] text-agar-deep">Bug &amp; Drug</p>
     </div>

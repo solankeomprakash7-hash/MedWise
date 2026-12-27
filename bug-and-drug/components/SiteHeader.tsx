@@ -35,9 +35,9 @@ function WordmarkInner() {
     <span className="flex items-center gap-2">
       {/* The MedWise logo as on the main MedWise site: the M mark (a faint light outline keeps its navy half
           visible on the dark bar), the word in white, and "Bug & Drug" tucked underneath. */}
-      <span className="grid size-[38px] shrink-0 place-items-center rounded-[10px] bg-white shadow-[0_0_14px_rgba(167,150,255,0.45)]"><img src={withBase('/brand/logo-mark.png')} alt="" width={252} height={272} className="h-[28px] w-auto" /></span>
+      <span className="grid size-[38px] shrink-0 place-items-center rounded-[10px] bg-white shadow-[0_0_14px_rgba(167,150,255,0.45)]"><img src={withBase('/brand/logo-mark.webp')} alt="" width={111} height={120} className="h-[28px] w-auto" /></span>
       <span className="flex flex-col items-start gap-[4px]">
-        <img src={withBase('/brand/logo-word.png')} alt="MedWise" width={593} height={150} className="h-[20px] w-auto [filter:brightness(0)_invert(1)]" />
+        <img src={withBase('/brand/logo-word.webp')} alt="MedWise" width={285} height={72} className="h-[20px] w-auto [filter:brightness(0)_invert(1)]" />
         <span className="font-mono text-[0.625rem] uppercase leading-none tracking-[0.14em] text-agar [font-stretch:85%]">Bug&nbsp;&amp;&nbsp;Drug</span>
       </span>
     </span>

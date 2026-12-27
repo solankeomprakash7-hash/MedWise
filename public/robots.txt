@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /bug-and-drug/api/
+
+Sitemap: https://medwisee.in/bug-and-drug/sitemap.xml

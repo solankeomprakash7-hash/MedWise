@@ -17,6 +17,9 @@ import { getOrganismPage } from '@/lib/reference';
 import { SaveButton, TrackVisit } from '@/components/ShelfBits';
 import { ProGate } from '@/components/ProGate';
 
+import { RelatedLinks } from '@/components/RelatedLinks';
+import { JsonLd, breadcrumbs, clip, medicalPage } from '@/lib/seo';
+
 type Props = { params: Promise<{ organism: string }> };
 
 export const generateStaticParams = () => loadOrganisms().map((o) => ({ organism: o.id }));
@@ -24,8 +27,18 @@ export const dynamicParams = false;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getOrganismPage((await params).organism);
-  return p ? { title: `${p.org.short}: which antibiotics cover it`, description: `${p.org.name}: Gram stain, habitat, infections, intrinsic resistance and the drugs of choice.` } : {};
+  return p ? { title: `${p.org.short}: antibiotic coverage and drugs of choice`, description: describe(p.org) } : {};
 }
+
+const describe = (o: { name: string; infections: string[]; drugs_of_choice: string[] }) =>
+  clip(`Antibiotics for ${o.name}. ${o.drugs_of_choice.length ? `Drugs of choice: ${o.drugs_of_choice.join(', ')}. ` : ''}Causes: ${o.infections.join('; ')}. Gram stain, resistance in India and sources.`);
+
+/** The lesson that explains this bug's resistance. */
+const LESSON: Record<string, [string, string]> = {
+  'esbl-e-coli': ['how-bugs-fight-back', 'How bacteria resist antibiotics: ESBL, AmpC and carbapenemases'],
+  'esbl-k-pneumoniae': ['how-bugs-fight-back', 'How bacteria resist antibiotics: ESBL, AmpC and carbapenemases'],
+  mrsa: ['how-bugs-fight-back', 'How bacteria resist antibiotics: MRSA, VRE and ESBL'],
+};
 
 const GRAM: Record<string, string> = { positive: 'Gram-positive', negative: 'Gram-negative', 'not applicable': 'Gram stain not useful' };
 
@@ -68,6 +81,10 @@ export default async function OrganismPage({ params }: Props) {
 
   return (
     <DrugMotion>
+      <JsonLd graph={[
+        medicalPage(`/reference/organisms/${org.id}`, `${org.short}: antibiotic coverage and drugs of choice`, describe(org), { '@type': 'Thing', name: org.name, ...(org.short !== org.name ? { alternateName: org.short } : {}) }),
+        breadcrumbs([['Look up', '/reference'], ['Organisms', '/reference/organisms'], [org.short, `/reference/organisms/${org.id}`]]),
+      ]} />
       <section className="border-b border-bench-rule bg-bench text-bench-ink">
         <Container className="grid grid-cols-1 items-start gap-8 py-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_23rem] lg:gap-12">
           <div className="min-w-0">
@@ -82,6 +99,7 @@ export default async function OrganismPage({ params }: Props) {
               <span className="label inline-flex h-6 items-center rounded-[4px] border border-bench-rule px-2 !text-[0.75rem]">{org.oxygen}</span>
               <DraftBadge reviewed={org.reviewed} />
             </div>
+            <p className="mt-5 max-w-2xl font-serif text-[1.125rem] leading-[1.5] text-bench-ink/85"><strong className="font-semibold text-bench-ink">Causes:</strong> {org.infections.slice(0, 3).join('; ')}.</p>
             {p.related.length > 0 && (
               <p className="mt-4 flex flex-wrap items-center gap-2 text-[1rem] text-bench-muted">
                 <span className="label !text-[0.75rem]">Related</span>
@@ -111,7 +129,7 @@ export default async function OrganismPage({ params }: Props) {
             {!choice.length && <p className="text-bench-muted">No single first-line drug: choose from the reliable options, guided by susceptibility.</p>}
           </DSec>
         </BentoGrid>
-        <ProGate body={`What ${org.short} causes, where it lives, its resistance in India, every drug that works or fails, and the sources are part of the full plan. The stain and the drugs of choice above are free.`}>
+        <ProGate body={`Everything ${org.short} causes, where it lives, its resistance in India, every drug that works or fails, and the sources are part of the full plan. The stain and the drugs of choice above are free.`}>
         <BentoGrid className="mt-3 sm:mt-4">
           <DSec n={num()} title="What it causes" id="does" span={sp['does']}><Lines items={org.infections} /></DSec>
           <DSec n={num()} title="Where it lives" id="lives" span={sp['lives']}><Lines items={org.habitat} /></DSec>
@@ -146,6 +164,11 @@ export default async function OrganismPage({ params }: Props) {
           <DSec n={num()} title="Sources" id="sources" fold span={sp['sources']}><SourceList sources={p.sources} /></DSec>
         </BentoGrid>
         </ProGate>
+        <RelatedLinks title={`${org.short}: related pages`} links={[
+          { href: '/reference', label: 'Antibiotic coverage chart' },
+          { href: '/ward', label: 'Guideline recommendations by infection' },
+          { href: `/learn/${LESSON[org.id]?.[0] ?? 'bacteria-you-must-know'}`, label: LESSON[org.id]?.[1] ?? 'Gram-positive and Gram-negative bacteria, explained' },
+        ]} />
         {lastReviewedLabel(p.org.last_reviewed) && <p className="mt-4 text-[0.875rem] text-muted">{lastReviewedLabel(p.org.last_reviewed)}</p>}
       </Container>
     </DrugMotion>

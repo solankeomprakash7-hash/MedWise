@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Container, Kicker } from '@/components/ui';
 import { PathCarousel } from '@/components/learn/Paths';
 
-export const metadata: Metadata = { title: 'Learning paths', description: 'Modules in the right order for MBBS students, interns, residents, ICU teams, consultants and exam candidates.' };
+export const metadata: Metadata = { title: 'Antibiotic learning paths for students and residents', description: 'Modules in the right order for MBBS students, interns, residents, ICU teams, consultants and exam candidates.' };
 
 export default function PathsPage() {
   return (

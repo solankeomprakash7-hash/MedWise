@@ -402,3 +402,11 @@ Read this first in any new session. It records what is done, what is next, and e
 
 ## 147. Admin: confirm a user's email by hand (25 Dec 2026)
 - A user's phone would not open the Firebase confirmation link. /admin now has "Confirm a user's email": type their email, it sets emailVerified via the Admin SDK (`app/api/admin/verify`, admins only).
+
+## 148. SEO brief carried out (27 Dec 2026)
+- Owner's SEO brief implemented; details and open items in `SEO-REPORT.md`. `lib/seo.tsx` holds the site address, `clip` and JSON-LD; `lib/publicPages.ts` decides which lessons go to Google; `components/RelatedLinks.tsx` is the free cross-link row; tests/seo.test.ts guards the sitemap.
+- Home: the brief's H1 is a small visible line above the Student/Clinician switch; the animated question is unchanged but no longer an H1.
+- Locked lessons and cases, /waitlist and /links are noindex. /ward/drugs/* is canonical to /reference/drugs/*. Titles end in "| MedWise".
+- New /editorial (sources and correction policy). Contact page no longer says "checked by our reviewers". Organism pages show their first three infections free.
+- `public/robots.txt` is on the main site, because crawlers only read it at the domain root.
+- Drug page summary is no longer hidden for its fade-in (largest paint 4.9 s to 2.2 s on a simulated phone).

@@ -1,4 +1,6 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
+import { AUTHOR, JsonLd, ORGANIZATION, WEBSITE_ID, absUrl } from '@/lib/seo';
 import { Baby, BookOpen, Check, FlaskConical, Grid3x3, Minus, Pill, Stethoscope } from 'lucide-react';
 import { AgarPlate, type PlateData } from '@/components/plate/AgarPlate';
 import { MatrixPreview } from '@/components/MatrixPreview';
@@ -51,6 +53,14 @@ const INDIA = [
   ['Scrub typhus', 'Enteric fever', 'Leptospirosis', 'Melioidosis', 'XDR typhoid', 'Rickettsial fevers'],
   ['ESBL', 'NDM', 'OXA-48', 'CRAB', 'DTR Pseudomonas', 'MRSA', 'AWaRe'],
 ];
+
+export const metadata: Metadata = {
+  // Written out in full: './' would add a slash here, a second address for the same page.
+  alternates: { canonical: absUrl('/') },
+  openGraph: { siteName: 'MedWise Bug & Drug', type: 'website', locale: 'en_IN', url: absUrl('/') },
+  title: { absolute: 'Antibiotic Spectrum Chart & Drug Guide for Doctors | MedWise' },
+  description: `Explore antibiotic coverage against ${loadOrganisms().length} organisms with MedWise. Learn antibiotic spectrum, Indian guidelines, drug doses, resistance patterns and clinical applications.`,
+};
 
 export default function Landing() {
   const settings = loadSettings();
@@ -109,12 +119,18 @@ export default function Landing() {
   return (
     <div className="aud-fade">
       <script dangerouslySetInnerHTML={{ __html: AUDIENCE_BOOT }} />
+      <JsonLd graph={[
+        ORGANIZATION,
+        { '@type': 'WebSite', '@id': WEBSITE_ID, url: absUrl('/'), name: 'MedWise Bug & Drug', inLanguage: 'en-IN', publisher: { '@id': ORGANIZATION['@id'] } },
+        { '@type': 'WebPage', '@id': absUrl('/'), url: absUrl('/'), name: 'Antibiotic Spectrum, Coverage & Clinical Drug Guide', isPartOf: { '@id': WEBSITE_ID }, author: AUTHOR, inLanguage: 'en-IN' },
+      ]} />
       {/* The bench: the question, and a plate that answers it */}
       <section className="relative overflow-hidden bg-bench text-bench-ink">
         <div aria-hidden className="pointer-events-none absolute inset-0" style={{ backgroundImage: 'radial-gradient(circle at 76% 34%, rgb(167 150 255 / 0.08), transparent 42%)' }} />
         <HeroField />
         <Container className="relative grid items-start gap-6 pb-14 pt-6 sm:pt-12 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-12 lg:pb-24 lg:pt-20">
           <div className="lg:sticky lg:top-28">
+            <h1 className="mb-3 font-sans text-[0.9375rem] font-semibold leading-snug tracking-normal text-bench-ink sm:text-[1.0625rem]">Antibiotic Spectrum, Coverage &amp; Clinical Drug Guide</h1>
             <AudienceToggle />
             {AUD.map((a) => (
               <Aud key={a} v={a}>
@@ -236,7 +252,7 @@ export default function Landing() {
           </Link>
           <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <Link href="/about" className="group flex max-w-2xl items-start gap-4 rounded-[14px] border border-rule bg-paper/60 p-4 hover:border-ink">
-              <img src={withBase('/brand/founder.webp')} alt="" width={52} height={52} className="size-13 shrink-0 rounded-full object-cover ring-2 ring-agar/60" />
+              <img src={withBase('/brand/founder.webp')} alt="" width={52} height={52} loading="lazy" decoding="async" className="size-13 shrink-0 rounded-full object-cover ring-2 ring-agar/60" />
               <span>
                 <span className="label !text-[0.75rem] text-agar-deep">Why I built this</span>
                 <span className="mt-1 block text-[1rem] leading-snug text-ink">

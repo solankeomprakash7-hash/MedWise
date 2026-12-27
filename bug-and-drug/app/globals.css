@@ -207,7 +207,7 @@
 /* Drug pages: GSAP drives the entrances, so the CSS scroll reveal is switched off there. */
 .gs-page .reveal { animation: none; }
 /* Hero parts stay hidden until GSAP brings them in (only when JS has marked the page, see the head script). */
-html.gs .gs-page :is([data-gs="kicker"], [data-gs="title"], [data-gs="lead"], [data-gs="aside"], [data-gs="badges"] > *, [data-gs="actions"] > *) { visibility: hidden; }
+html.gs .gs-page :is([data-gs="kicker"], [data-gs="title"], [data-gs="aside"], [data-gs="badges"] > *, [data-gs="actions"] > *) { visibility: hidden; }
 /* Marker-pen highlight behind the numbers in a dose. GSAP sweeps it in. */
 .dose-hl { background-image: linear-gradient(transparent 58%, rgb(167 150 255 / 0.6) 58%, rgb(167 150 255 / 0.6) 92%, transparent 92%); background-repeat: no-repeat; background-size: 100% 100%; padding: 0 0.08em; margin: 0 -0.08em; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {

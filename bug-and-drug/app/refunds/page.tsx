@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { ContactBlock, LegalPage } from '@/components/LegalPage';
 import { business } from '@/lib/business';
 
-export const metadata: Metadata = { title: 'Cancellation and refund policy' };
+export const metadata: Metadata = { title: 'Cancellation and refund policy', description: 'How to cancel a MedWise Bug & Drug plan and when you can get a refund.' };
 
 export default function RefundsPage() {
   const b = business();

@@ -6,7 +6,10 @@ import { LessonComplete } from '@/components/learn/ProgressBits';
 import { Quiz } from '@/components/learn/Quiz';
 import { Container, Kicker, Ruler } from '@/components/ui';
 import { loadModule, loadModules, loadQuizzes, loadSettings } from '@/lib/content';
-import { compileLesson } from '@/lib/lesson';
+import { compileLesson, lessonLinks } from '@/lib/lesson';
+import { RelatedLinks } from '@/components/RelatedLinks';
+import { AUTHOR, JsonLd, ORGANIZATION, absUrl, breadcrumbs, clip } from '@/lib/seo';
+import { lessonPublic } from '@/lib/publicPages';
 import { lessonOpen } from '@/lib/access';
 import { getViewer } from '@/lib/server/viewer';
 import { Paywall } from '@/components/account/Paywall';
@@ -20,8 +23,11 @@ export const dynamicParams = false;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await params;
-  const l = loadModule(p.module)?.lessons.find((x) => x.slug === p.lesson);
-  return l ? { title: l.title, description: l.subtitle } : {};
+  const m = loadModule(p.module);
+  const i = m?.lessons.findIndex((x) => x.slug === p.lesson) ?? -1;
+  const l = m?.lessons[i];
+  // Locked lessons show search engines only a title and a payment card, so they stay out of Google; the free ones go in.
+  return l ? { title: `${l.title} · ${m!.title}`, description: clip(`${l.subtitle}. An antibiotic lesson for medical students and doctors, from the module “${m!.title}”.`), ...(lessonPublic(m!, i) ? {} : { robots: { index: false, follow: true } }) } : {};
 }
 
 export default async function LessonPage({ params }: Props) {
@@ -77,6 +83,10 @@ export default async function LessonPage({ params }: Props) {
 
   return (
     <Container narrow className="py-10 sm:py-14">
+      <JsonLd graph={[
+        { '@type': 'Article', headline: lesson.meta.title, description: ref.subtitle, mainEntityOfPage: absUrl(`/learn/${m.id}/${ref.slug}`), image: absUrl(`/learn/${m.id}/${ref.slug}/opengraph-image`), inLanguage: 'en-IN', isAccessibleForFree: free, author: AUTHOR, publisher: ORGANIZATION },
+        breadcrumbs([['Learn', '/learn'], [m.title, `/learn/${m.id}`], [lesson.meta.title, `/learn/${m.id}/${ref.slug}`]]),
+      ]} />
       {header(lesson.meta.minutes)}
       <h1 className="mt-4 text-4xl sm:text-5xl">{lesson.meta.title}</h1>
       <div className="mt-6 border-y border-ink py-5">
@@ -88,6 +98,7 @@ export default async function LessonPage({ params }: Props) {
       {quiz && <div id="quiz" className="scroll-mt-24"><Quiz questions={quiz.questions} progressKey={`${m.id}/${ref.slug}`} /></div>}
       <TakeawaysCard items={lesson.meta.takeaways} title={lesson.meta.title} kicker={`${m.title} · Lesson ${idx + 1}`} slug={ref.slug} />
       <LessonComplete moduleId={m.id} slug={ref.slug} title={lesson.meta.title} nextHref={next ? `/learn/${m.id}/${next.slug}` : undefined} nextTitle={next?.title} />
+      <RelatedLinks title="Look up what this lesson mentions" links={lessonLinks(m.id, ref.slug)} />
       <Ruler />
       {nav}
     </Container>

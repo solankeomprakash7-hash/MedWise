@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { ContactBlock, LegalPage } from '@/components/LegalPage';
 import { business } from '@/lib/business';
 
-export const metadata: Metadata = { title: 'Privacy policy' };
+export const metadata: Metadata = { title: 'Privacy policy', description: 'What MedWise Bug & Drug stores about you, why, and how to have it deleted.' };
 
 export default function PrivacyPage() {
   const b = business();

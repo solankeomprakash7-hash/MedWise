@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { ContactBlock, LegalPage } from '@/components/LegalPage';
 
-export const metadata: Metadata = { title: 'Delivery policy' };
+export const metadata: Metadata = { title: 'Delivery policy', description: 'MedWise Bug & Drug is a digital service: how and when access is given after payment.' };
 
 export default function ShippingPage() {
   return (

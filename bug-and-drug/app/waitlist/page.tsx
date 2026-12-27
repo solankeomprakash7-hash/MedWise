@@ -7,6 +7,7 @@ import { WaitlistForm } from '@/components/WaitlistForm';
 import { loadDrugs, loadModules, loadOrganisms, loadSettings, loadAmrtg } from '@/lib/content';
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: true },
   title: 'Join the waitlist',
   description: 'MedWise Bug & Drug opens soon: bugs, drugs, doses, stewardship and cases in one app. Join the waitlist.',
 };

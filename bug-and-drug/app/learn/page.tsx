@@ -9,7 +9,7 @@ import { Container, Kicker, StatTile } from '@/components/ui';
 import { loadModules, loadSettings, loadTools } from '@/lib/content';
 import { catalogueStats, moduleMinutes } from '@/lib/stats';
 
-export const metadata: Metadata = { title: 'Learn' };
+export const metadata: Metadata = { title: 'Learn antibiotics: free lessons for medical students', description: 'Short antibiotic lessons with quizzes: Gram stain, how antibiotics work, resistance, empirical therapy, renal dosing and stewardship on Indian wards.' };
 
 export default function LearnPage() {
   const settings = loadSettings();

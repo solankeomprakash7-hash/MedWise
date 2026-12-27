@@ -5,7 +5,7 @@ import { business } from '@/lib/business';
 import { AboutLanyard, AboutName } from '@/components/AboutHero';
 
 export const metadata: Metadata = {
-  title: 'About me',
+  title: 'About Dr Omprakash Solanke',
   description: 'Dr Omprakash Solanke, MBBS, DNB Medicine resident and founder of MedWise: why I built MedWise Bug & Drug.',
 };
 

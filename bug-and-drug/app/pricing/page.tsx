@@ -10,7 +10,7 @@ import { loadCases, loadModules, loadSettings } from '@/lib/content';
 import { currentPrice } from '@/lib/server/payments';
 import { getViewer } from '@/lib/server/viewer';
 
-export const metadata: Metadata = { title: 'Founding Member offer', description: 'Unlock every lesson, case, quiz and flashcard in MedWise Bug & Drug.', ...(loadSettings().showPricing ? {} : { robots: { index: false, follow: false } }) };
+export const metadata: Metadata = { title: 'Plans and price', description: 'Unlock every lesson, case, quiz and flashcard in MedWise Bug & Drug.', ...(loadSettings().showPricing ? {} : { robots: { index: false, follow: false } }) };
 
 const fmt = (iso?: string) => (iso ? new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) : '');
 

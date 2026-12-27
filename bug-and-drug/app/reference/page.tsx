@@ -10,8 +10,8 @@ import { getCompactMatrix } from '@/lib/matrixData';
 import { subsetMatrix } from '@/lib/compact';
 
 export const metadata: Metadata = {
-  title: 'Reference: the Spectrum Matrix',
-  description: 'Which antibiotic covers which organism, with reasons, India notes and sources.',
+  title: `Antibiotic coverage chart: ${loadDrugs().length} drugs vs ${loadOrganisms().length} organisms`,
+  description: 'Antibiotic spectrum of activity in one chart: search a drug or pick a bacterium to see what covers it, with the reason, India notes and source.',
 };
 
 export default async function ReferencePage() {
@@ -32,7 +32,7 @@ export default async function ReferencePage() {
     <Container className="py-5 sm:py-12">
       <h1 className="text-[2rem] leading-tight sm:text-5xl">The Spectrum Matrix</h1>
       <p className="mt-1.5 max-w-2xl text-ink-soft sm:mt-3">
-        Search a drug or pick a bug. {cells.toLocaleString('en-IN')} ratings, each with its source.
+        The antibiotic coverage chart: search a drug or pick a bug. {cells.toLocaleString('en-IN')} ratings, each with its source.
       </p>
       <div className="mt-2 sm:mt-5"><ReferenceTabs active="/reference" /></div>
       {false && showDraftRatings && reviewed < cells && (

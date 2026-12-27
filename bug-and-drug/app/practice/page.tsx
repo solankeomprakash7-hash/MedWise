@@ -6,7 +6,7 @@ import { buildFlashcards } from '@/lib/flashcards';
 import { loadCases, loadMechanismActs, loadSyndromes, loadTools } from '@/lib/content';
 import { bankQuestions, challengePool } from '@/lib/practiceData';
 
-export const metadata: Metadata = { title: 'Practice', description: 'Treat virtual patients, drill antibiotic questions and flashcards, and play the Daily Bug Challenge.' };
+export const metadata: Metadata = { title: 'Practise antibiotics: cases, quizzes and flashcards', description: 'Treat virtual patients, drill antibiotic questions and flashcards, and play the Daily Bug Challenge.' };
 
 export default function PracticePage() {
   const tools = loadTools().filter((t) => t.section === 'Practice');
