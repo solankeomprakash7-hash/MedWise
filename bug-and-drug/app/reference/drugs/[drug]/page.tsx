@@ -61,6 +61,7 @@ const VERDICT_MK = {
 /** Drug class → its lesson in module 03 (Drug class deep dives). */
 const LESSON: Record<string, [string, string]> = {
   penicillins: ['l01-penicillins', 'Penicillins'], cephalosporins: ['l02-cephalosporins', 'Cephalosporins'],
+  penems: ['l03-carbapenems-and-monobactams', 'Carbapenems and monobactams (with a note on faropenem)'],
   carbapenems: ['l03-carbapenems-and-monobactams', 'Carbapenems and monobactams'], monobactams: ['l03-carbapenems-and-monobactams', 'Carbapenems and monobactams'],
   'newer-bl-bli': ['l04-newer-lactam-combinations', 'Newer β-lactam combinations'], aminoglycosides: ['l05-aminoglycosides', 'Aminoglycosides'],
   fluoroquinolones: ['l06-fluoroquinolones', 'Fluoroquinolones'], macrolides: ['l07-macrolides-and-lincosamides', 'Macrolides and lincosamides'],

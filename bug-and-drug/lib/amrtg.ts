@@ -9,4 +9,4 @@ export type AmrtgEntry = {
 };
 /** What Ward mode needs from a drug page: name, AWaRe group, whether it is a β-lactam, and the sourced renal note. */
 export type WardDrug = { name: string; aware?: string; betaLactam: boolean; renal?: string; renalSource?: string };
-export const BETA_LACTAM_CLASSES = ['penicillins', 'cephalosporins', 'carbapenems', 'monobactams', 'newer-bl-bli'];
+export const BETA_LACTAM_CLASSES = ['penicillins', 'cephalosporins', 'carbapenems', 'penems', 'monobactams', 'newer-bl-bli'];

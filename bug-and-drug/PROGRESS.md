@@ -433,3 +433,6 @@ Read this first in any new session. It records what is done, what is next, and e
 
 ## 150. SEO and install button joined with Surgery, to main (28 Dec 2026)
 - Owner: "Merge both to main". /surgery stays live; added to the sitemap and the back-bar path (under Ward), and its page title shortened for Google.
+
+## 151. Faropenem is a penem (28 Dec 2026)
+- Owner: faropenem was filed under Carbapenems (a mistake from the first drug sheet). New class "Penems" (sits after Carbapenems) with faropenem in it; drug summary, lesson and quiz now say "not a carbapenem". It still counts as a β-lactam for the Ward allergy warning. tests/drug-class.test.ts.

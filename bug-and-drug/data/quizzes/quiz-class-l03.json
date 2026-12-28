@@ -211,7 +211,7 @@
     }
    ],
    "answer": "d",
-   "explanation": "Faropenem is a penem; overuse in the community risks selecting carbapenem resistance.",
+   "explanation": "Faropenem is a penem, not a carbapenem; overuse in the community risks selecting carbapenem resistance.",
    "why_not": {
     "a": "It is broad.",
     "b": "It is an oral drug.",

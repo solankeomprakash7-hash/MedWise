@@ -137,7 +137,7 @@ DRUGS = [
   ('doripenem', 'Doripenem', None, 'carbapenems', W, [IV], CW,
    "A carbapenem similar to meropenem; withdrawn in several countries after worse outcomes in a VAP trial at short courses.",
    dict(renal=RENAL_YES, tox=['Seizures (rare)'])),
-  ('faropenem', 'Faropenem', None, 'carbapenems', R, [PO], CW,
+  ('faropenem', 'Faropenem', None, 'penems', R, [PO], CW,
    "An oral penem with no established clinical role; its use risks carbapenem cross-resistance.",
    dict(renal=RENAL_YES, tox=['Diarrhoea'], aware_note=CONFIRM,
         india=['Heavily marketed in India for UTI and respiratory infection. Avoid: there is little evidence and it may select carbapenem resistance.'])),

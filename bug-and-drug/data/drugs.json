@@ -2230,14 +2230,14 @@
   {
     "id": "faropenem",
     "name": "Faropenem",
-    "class": "carbapenems",
+    "class": "penems",
     "aware": "Reserve",
     "aware_note": "AWaRe group to be confirmed against the current WHO list at review.",
     "routes": [
       "Oral"
     ],
     "mechanism": "cell_wall",
-    "summary": "An oral penem with no established clinical role; its use risks carbapenem cross-resistance.",
+    "summary": "An oral penem, not a carbapenem. It has no established clinical role, and its use risks carbapenem cross-resistance.",
     "doses": [
       {
         "setting": "Usual (Indian label)",
@@ -2260,7 +2260,7 @@
       "Oral penem: NCDC-ICMR advises against routine use; it drives carbapenem resistance and has no guideline indication."
     ],
     "interactions": [
-      "Valproate: possible fall in levels (class effect)."
+      "Valproate: possible fall in levels, as seen with carbapenems."
     ],
     "quirks": [],
     "india_notes": [

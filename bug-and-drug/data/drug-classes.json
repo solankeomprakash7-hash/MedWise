@@ -18,6 +18,12 @@
     "domain": "antibacterial"
   },
   {
+    "id": "penems",
+    "name": "Penems",
+    "order": 3.5,
+    "domain": "antibacterial"
+  },
+  {
     "id": "monobactams",
     "name": "Monobactams",
     "order": 4,
