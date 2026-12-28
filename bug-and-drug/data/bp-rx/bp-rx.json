@@ -1,0 +1,49 @@
+{
+  "reviewed": false,
+  "sources": {
+    "igh5": { "short": "IGH-V 2025–26", "url": "https://japi.org/assets/announcment/JAPI%20May%20Hypertension%20%202026%20binder_low.pdf" },
+    "icmr": { "short": "ICMR workflow 2026", "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1778941063_hypertensioninadults_final.pdf" }
+  },
+  "drugs": {
+    "telmisartan": { "name": "Telmisartan", "start": "40 mg", "low": "40 mg", "full": "80 mg", "how": "once daily" },
+    "losartan": { "name": "Losartan", "start": "50 mg", "low": "50 mg", "full": "100 mg", "how": "once daily" },
+    "ramipril": { "name": "Ramipril", "start": "2.5 mg", "low": "1.25 mg", "full": "10 mg", "how": "once daily" },
+    "perindopril": { "name": "Perindopril", "start": "4 mg", "low": "2 mg", "full": "8 mg", "how": "once daily" },
+    "amlodipine": { "name": "Amlodipine", "start": "5 mg", "low": "2.5 mg", "full": "10 mg", "how": "once daily" },
+    "chlorthalidone": { "name": "Chlorthalidone", "start": "12.5 mg", "low": "6.25 mg", "full": "25 mg", "how": "once daily, morning" },
+    "indapamide": { "name": "Indapamide SR", "start": "1.5 mg", "low": "1.5 mg", "full": "1.5 mg", "how": "once daily, morning" },
+    "metoprolol": { "name": "Metoprolol succinate", "start": "50 mg", "low": "25 mg", "full": "100 mg", "how": "once daily" },
+    "labetalol": { "name": "Labetalol", "start": "100 mg", "low": "100 mg", "full": "400 mg", "how": "twice daily" },
+    "methyldopa": { "name": "Methyldopa", "start": "250 mg", "low": "250 mg", "full": "750 mg", "how": "twice daily" },
+    "spironolactone": { "name": "Spironolactone", "start": "25 mg", "low": "25 mg", "full": "25 mg", "how": "once daily" }
+  },
+  "why": {
+    "standard": "Two drugs in one pill is the usual start. An ARB with amlodipine works for most adults.",
+    "dm": "In diabetes an ARB or ACE inhibitor comes first, for the kidneys. Most patients need two drugs.",
+    "ckd": "In kidney disease an ARB or ACE inhibitor comes first, above all with albumin in the urine.",
+    "gout": "Losartan lowers uric acid. Thiazides raise it.",
+    "stroke": "After a stroke, an ACE inhibitor with indapamide cut repeat strokes in PROGRESS. Not for the acute stroke itself.",
+    "strokeArb": "After a stroke, a RAAS blocker with a diuretic. An ARB here, because an ACE inhibitor does not suit.",
+    "ihd": "After an MI or with angina, a beta-blocker leads.",
+    "ihdNoBeta": "Asthma rules out a beta-blocker. An ACE inhibitor or ARB protects after an MI, and amlodipine helps angina.",
+    "hf": "In heart failure with a low ejection fraction, an ACE inhibitor or ARB comes first. Add carvedilol at a low dose once stable.",
+    "pregnant": "Labetalol, methyldopa and long-acting nifedipine are the choices here.",
+    "gentle": "Aged 80 or over, or frail: start with one drug at a low dose and go slowly.",
+    "noRaas": "An ACE inhibitor or ARB is not safe here, so amlodipine leads.",
+    "triple": "Add another class before pushing the first drugs to full dose.",
+    "full": "Take each drug to the highest dose tolerated."
+  },
+  "avoid": {
+    "raasPreg": "ACE inhibitor or ARB: harms the baby",
+    "thzPreg": "Thiazides",
+    "raasNo": "ACE inhibitor, ARB or spironolactone",
+    "two": "ACE inhibitor and ARB together",
+    "thzGout": "Thiazides: bring on gout",
+    "bbAsthma": "Beta-blockers: asthma",
+    "bbBlock": "Beta-blocker if very slow pulse or AV block",
+    "ndhp": "Verapamil or diltiazem with a beta-blocker",
+    "ndhpHf": "Verapamil, diltiazem and alpha-blockers",
+    "aceCough": "ACE inhibitors: cough again",
+    "raasWomen": "ACE inhibitor or ARB if she could be pregnant"
+  }
+}

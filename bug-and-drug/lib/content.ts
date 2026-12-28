@@ -10,7 +10,7 @@ import {
 import type { AmrtgEntry } from './amrtg';
 import { OrderSpecSchema } from './order';
 import { TbEntrySchema } from './tb';
-import { RxCaseSchema } from './firstRx';
+import { BpRxSchema } from './bpRx';
 
 export const ROOT = process.cwd();
 const read = (rel: string) => JSON.parse(fs.readFileSync(path.join(/*turbopackIgnore: true*/ ROOT, rel), 'utf8'));
@@ -114,7 +114,7 @@ export const AmrsnEntrySchema = z.object({
 export type AmrsnEntry = z.infer<typeof AmrsnEntrySchema>;
 /** ICMR AMRSN 2025 susceptibility %, by OPD/ward/ICU (or region for S. Typhi). */
 export const loadAmrsn = () => z.object({ source: z.string(), entries: z.array(AmrsnEntrySchema) }).parse(read('data/amrsn-2025.json'));
-export const loadRxCase = () => RxCaseSchema.parse(read('data/first-prescription/first-patient.json'));
+export const loadBpRx = () => BpRxSchema.parse(read('data/bp-rx/bp-rx.json'));
 export const loadCases = () => readDir('data/cases').map((f) => CaseSchema.parse(f.data));
 
 /** Every module, including the hidden 'later' ones, in catalogue order. */
