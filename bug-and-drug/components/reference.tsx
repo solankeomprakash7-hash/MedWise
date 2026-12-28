@@ -43,7 +43,7 @@ export const AWARE_TONE: Record<string, string> = {
 export function AwareBadge({ group, note }: { group: string; note?: string }) {
   return (
     <span title={note} className={cx('label inline-flex h-6 items-center gap-1 rounded-[4px] border px-2 !text-[0.75rem] whitespace-nowrap', AWARE_TONE[group])}>
-      AWaRe {group}{note && <span aria-label="to be confirmed">*</span>}
+      AWaRe {group}{note && <span aria-label="see note">*</span>}
     </span>
   );
 }

@@ -6,6 +6,15 @@ import type { DisplayRating } from './ratings';
 
 const sourceMap = () => new Map(loadSources().map((s) => [s.id, s]));
 
+/** The real class of each drug filed under "Others", so its page never says just "Others" or calls unrelated drugs its class. */
+export const FAMILY: Record<string, string> = {
+  metronidazole: 'Nitroimidazoles', ornidazole: 'Nitroimidazoles', tinidazole: 'Nitroimidazoles', secnidazole: 'Nitroimidazoles',
+  'co-trimoxazole': 'Folate inhibitors', trimethoprim: 'Folate inhibitors', sulfadiazine: 'Folate inhibitors',
+  rifampicin: 'Rifamycins', rifaximin: 'Rifamycins', 'fosfomycin-oral': 'Phosphonics', 'fosfomycin-iv': 'Phosphonics',
+  methenamine: 'Urinary antiseptic', nitrofurantoin: 'Nitrofurans', spectinomycin: 'Aminocyclitols', 'quinupristin-dalfopristin': 'Streptogramins',
+  chloramphenicol: 'Amphenicols', fidaxomicin: 'Macrocyclic antibiotic', 'fusidic-acid': 'Fusidane (steroid antibacterial)', daptomycin: 'Lipopeptides', lefamulin: 'Pleuromutilins',
+};
+
 export function getDrugPage(id: string) {
   const drug = loadAllDrugs().find((d) => d.id === id);
   if (!drug) return null;
@@ -27,7 +36,7 @@ export function getDrugPage(id: string) {
   const sources = sourceMap();
   return {
     drug,
-    className: m.classes.find((c) => c.id === drug.class)?.name ?? drug.class,
+    className: FAMILY[drug.id] ?? m.classes.find((c) => c.id === drug.class)?.name ?? drug.class,
     groups,
     mustKnow: mustKnow(groups),
     india: indiaDoses(id),
@@ -35,7 +44,7 @@ export function getDrugPage(id: string) {
     pearls: loadPearls().filter((p) => p.drugs.includes(id)).map((p) => ({ ...p, names: p.drugs.map((d) => m.drugs.find((x) => x.id === d)?.name ?? d) })),
     sources: drug.sources.map((s) => sources.get(s)).filter((s) => !!s),
     doseSource: drug.dose_source ? sources.get(drug.dose_source) : undefined,
-    sameClass: loadAllDrugs().filter((d) => d.class === drug.class && d.id !== id).map((d) => ({ id: d.id, name: d.name, aware: d.aware, routes: d.routes, sub: d.routes.join(' · ') })),
+    sameClass: loadAllDrugs().filter((d) => d.class === drug.class && FAMILY[d.id] === FAMILY[id] && d.id !== id).map((d) => ({ id: d.id, name: d.name, aware: d.aware, routes: d.routes, sub: d.routes.join(' · ') })),
     showDrafts: showDraftRatings,
     intrinsic: intrinsicGaps(groups),
     comboNames: Object.fromEntries(m.drugs.map((d) => [d.id, d.name])),

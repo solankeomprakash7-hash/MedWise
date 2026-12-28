@@ -436,3 +436,9 @@ Read this first in any new session. It records what is done, what is next, and e
 
 ## 151. Faropenem is a penem (28 Dec 2026)
 - Owner: faropenem was filed under Carbapenems (a mistake from the first drug sheet). New class "Penems" (sits after Carbapenems) with faropenem in it; drug summary, lesson and quiz now say "not a carbapenem". It still counts as a β-lactam for the Ward allergy warning. tests/drug-class.test.ts.
+
+## 152. Every antibacterial checked against WHO's 2025 AWaRe table (28 Dec 2026)
+- Owner: "check for any other drug wrongly there, people are paying". All 99 antibacterials compared with WHO B09489 (class and Access/Watch/Reserve). tests/drug-class.test.ts now does this on every run with `tests/fixtures/who-aware-2025.json`; a new drug must match WHO or be named as absent from it.
+- Class: faropenem (entry 151) and nalidixic acid (a quinolone without fluorine; the class is now called "Quinolones") were the only two. Drugs under "Others" now show their real class on their page (`FAMILY` in lib/reference.ts), and "same class" links no longer mix them.
+- AWaRe corrected: levonadifloxacin Watch, sulfadiazine Access; sulbactam-durlobactam, cefepime-enmetazobactam and methenamine are not in WHO's list (were shown as Reserve, Reserve, Access); minocycline IV is Reserve, oral Watch. Cefoperazone-sulbactam was shown as Watch: WHO gives it no group and lists it among fixed-dose combinations it does not recommend; the page says so and that NCDC–ICMR 2025 includes it. All "to be confirmed" notes are resolved. Source entry updated to the 2025 document.
+- Not covered by this check: doses, kidney changes and coverage ratings.

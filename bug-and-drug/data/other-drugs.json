@@ -960,7 +960,7 @@
     "name": "Gatifloxacin",
     "class": "fluoroquinolones",
     "aware": "Not classified",
-    "aware_note": "WHO AWaRe groups systemic antibiotics; eye-drop use is not classified here.",
+    "aware_note": "WHO AWaRe 2025 puts systemic gatifloxacin in Watch; this page is about the eye drops.",
     "routes": [
       "Topical"
     ],
@@ -1040,8 +1040,7 @@
     "id": "sulfadiazine",
     "name": "Sulfadiazine",
     "class": "others",
-    "aware": "Not classified",
-    "aware_note": "AWaRe group not confirmed here.",
+    "aware": "Access",
     "routes": [
       "Oral"
     ],

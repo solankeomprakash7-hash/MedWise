@@ -1017,7 +1017,6 @@
     "aka": "A cephamycin",
     "class": "cephalosporins",
     "aware": "Watch",
-    "aware_note": "AWaRe group to be confirmed against the current WHO list at review.",
     "routes": [
       "IV"
     ],
@@ -1685,7 +1684,8 @@
     "id": "cefoperazone-sulbactam",
     "name": "Cefoperazone-sulbactam",
     "class": "cephalosporins",
-    "aware": "Watch",
+    "aware": "Not classified",
+    "aware_note": "WHO AWaRe 2025 gives this combination no group: it is on WHO’s list of fixed-dose combinations it does not recommend. Cefoperazone alone is Watch. NCDC–ICMR 2025 does include the combination.",
     "routes": [
       "IV"
     ],
@@ -1727,7 +1727,7 @@
       "Cefoperazone is cleared in bile."
     ],
     "india_notes": [
-      "Popular in Indian ICUs; it is not a substitute for a carbapenem in serious ESBL infection."
+      "Popular in Indian ICUs and listed in NCDC–ICMR 2025, but WHO (AWaRe 2025) does not recommend this fixed combination. It is not a substitute for a carbapenem in serious ESBL infection."
     ],
     "brands": [
       "Magnex"
@@ -2232,7 +2232,6 @@
     "name": "Faropenem",
     "class": "penems",
     "aware": "Reserve",
-    "aware_note": "AWaRe group to be confirmed against the current WHO list at review.",
     "routes": [
       "Oral"
     ],
@@ -2592,7 +2591,6 @@
     "name": "Aztreonam-avibactam",
     "class": "newer-bl-bli",
     "aware": "Reserve",
-    "aware_note": "Not in the WHO 2023 AWaRe list (newer or regional drug); group to be confirmed at review.",
     "routes": [
       "IV"
     ],
@@ -2651,8 +2649,8 @@
     "id": "sulbactam-durlobactam",
     "name": "Sulbactam-durlobactam",
     "class": "newer-bl-bli",
-    "aware": "Reserve",
-    "aware_note": "Not in the WHO 2023 AWaRe list (newer or regional drug); group to be confirmed at review.",
+    "aware": "Not classified",
+    "aware_note": "Not in the WHO AWaRe 2025 list.",
     "routes": [
       "IV"
     ],
@@ -2709,8 +2707,8 @@
     "id": "cefepime-enmetazobactam",
     "name": "Cefepime-enmetazobactam",
     "class": "newer-bl-bli",
-    "aware": "Reserve",
-    "aware_note": "Not in the WHO 2023 AWaRe list (newer or regional drug); group to be confirmed at review.",
+    "aware": "Not classified",
+    "aware_note": "Not in the WHO AWaRe 2025 list.",
     "routes": [
       "IV"
     ],
@@ -2933,7 +2931,6 @@
     "name": "Tobramycin",
     "class": "aminoglycosides",
     "aware": "Watch",
-    "aware_note": "AWaRe group to be confirmed against the current WHO list at review.",
     "routes": [
       "IV",
       "Inhaled"
@@ -3006,7 +3003,6 @@
     "name": "Streptomycin",
     "class": "aminoglycosides",
     "aware": "Watch",
-    "aware_note": "AWaRe group to be confirmed against the current WHO list at review.",
     "routes": [
       "IM"
     ],
@@ -3081,7 +3077,6 @@
     "name": "Netilmicin",
     "class": "aminoglycosides",
     "aware": "Watch",
-    "aware_note": "AWaRe group to be confirmed against the current WHO list at review.",
     "routes": [
       "IV",
       "IM"
@@ -3599,7 +3594,6 @@
     "aka": "The first quinolone",
     "class": "fluoroquinolones",
     "aware": "Watch",
-    "aware_note": "AWaRe group to be confirmed against the current WHO list at review.",
     "routes": [
       "Oral"
     ],
@@ -3649,7 +3643,6 @@
     "name": "Prulifloxacin",
     "class": "fluoroquinolones",
     "aware": "Watch",
-    "aware_note": "AWaRe group to be confirmed against the current WHO list at review.",
     "routes": [
       "Oral"
     ],
@@ -3708,7 +3701,6 @@
     "name": "Gemifloxacin",
     "class": "fluoroquinolones",
     "aware": "Watch",
-    "aware_note": "AWaRe group to be confirmed against the current WHO list at review.",
     "routes": [
       "Oral"
     ],
@@ -3768,8 +3760,7 @@
     "name": "Levonadifloxacin",
     "aka": "Alalevonadifloxacin (oral)",
     "class": "fluoroquinolones",
-    "aware": "Not classified",
-    "aware_note": "Not in the WHO 2023 AWaRe list (newer or regional drug); group to be confirmed at review.",
+    "aware": "Watch",
     "routes": [
       "IV",
       "Oral"
@@ -4087,7 +4078,6 @@
     "name": "Roxithromycin",
     "class": "macrolides",
     "aware": "Watch",
-    "aware_note": "AWaRe group to be confirmed against the current WHO list at review.",
     "routes": [
       "Oral"
     ],
@@ -4338,7 +4328,7 @@
     "name": "Minocycline",
     "class": "tetracyclines",
     "aware": "Watch",
-    "aware_note": "AWaRe group to be confirmed against the current WHO list at review.",
+    "aware_note": "WHO AWaRe 2025: oral minocycline is Watch, IV minocycline is Reserve.",
     "routes": [
       "Oral",
       "IV"
@@ -5345,7 +5335,6 @@
     "name": "Ornidazole",
     "class": "others",
     "aware": "Access",
-    "aware_note": "AWaRe group to be confirmed against the current WHO list at review.",
     "routes": [
       "Oral",
       "IV"
@@ -5420,7 +5409,6 @@
     "name": "Tinidazole",
     "class": "others",
     "aware": "Access",
-    "aware_note": "AWaRe group to be confirmed against the current WHO list at review.",
     "routes": [
       "Oral"
     ],
@@ -5479,7 +5467,6 @@
     "name": "Secnidazole",
     "class": "others",
     "aware": "Access",
-    "aware_note": "AWaRe group to be confirmed against the current WHO list at review.",
     "routes": [
       "Oral"
     ],
@@ -5527,8 +5514,8 @@
     "id": "methenamine",
     "name": "Methenamine hippurate",
     "class": "others",
-    "aware": "Access",
-    "aware_note": "AWaRe group to be confirmed against the current WHO list at review.",
+    "aware": "Not classified",
+    "aware_note": "Not in the WHO AWaRe 2025 list.",
     "routes": [
       "Oral"
     ],
@@ -5756,7 +5743,6 @@
     "aka": "Fosfomycin trometamol",
     "class": "others",
     "aware": "Watch",
-    "aware_note": "AWaRe group to be confirmed against the current WHO list at review.",
     "routes": [
       "Oral"
     ],
