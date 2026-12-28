@@ -6,7 +6,7 @@ import { lessonPublic } from '@/lib/publicPages';
 /* Only pages worth finding on Google: locked lessons and cases, sign-in, the link page and the waitlist are left out. */
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
-    '', '/learn', '/learn/paths', '/practice', '/reference', '/reference/drugs', '/reference/organisms', '/reference/tb', '/reference/compare', '/reference/interactions', '/paediatrics', ...(loadSettings().showPricing ? ['/pricing'] : []),
+    '', '/learn', '/learn/paths', '/practice', '/reference', '/reference/drugs', '/reference/organisms', '/reference/tb', '/reference/compare', '/reference/interactions', '/paediatrics', '/surgery', ...(loadSettings().showPricing ? ['/pricing'] : []),
     '/ward', '/practice/case-simulator', '/practice/quiz-bank', '/practice/flashcards', '/practice/daily-challenge',
     '/practice/gram-stain-lab', '/practice/mechanism-theatre', '/practice/build-a-regimen',
     '/guide', '/about', '/editorial', '/contact', '/terms', '/privacy', '/refunds', '/shipping',

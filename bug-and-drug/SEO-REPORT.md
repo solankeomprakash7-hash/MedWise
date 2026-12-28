@@ -1,6 +1,6 @@
 # SEO report: MedWise Bug & Drug (27 December 2026)
 
-Checked by crawling a production build: 284 pages in the sitemap, all open correctly, each with its own title, description, canonical address and one H1. No broken internal links found; every sitemap page is linked from another page.
+Checked by crawling a production build: 285 pages in the sitemap, all open correctly, each with its own title, description, canonical address and one H1. No broken internal links found; every sitemap page is linked from another page.
 
 ## Done
 | Brief | What changed |

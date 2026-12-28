@@ -17,9 +17,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: '/', destination: '/bug-and-drug', basePath: false, permanent: false },
-      // Surgery is "coming soon" on the Paediatrics page; temporary, so it can get its own address again.
-      { source: '/reference/surgical-prophylaxis', destination: '/paediatrics', permanent: false },
-      { source: '/surgery', destination: '/paediatrics', permanent: false },
+      { source: '/reference/surgical-prophylaxis', destination: '/surgery', permanent: true },
       { source: '/specialties', destination: '/paediatrics', permanent: false },
       { source: '/reference/paediatrics', destination: '/paediatrics', permanent: false },
     ];

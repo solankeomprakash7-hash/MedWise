@@ -1,0 +1,121 @@
+{
+ "intro": "Prophylaxis prevents; this part is for an infection that is already there. Each card gives the ICMR 2025 first-line and alternative antibiotics with dose and duration, then when to escalate and when to de-escalate or stop.",
+ "gaps": "Not written here: prosthetic joint infection by organisms other than staphylococci, implant removal strategies, and other infected implants. Follow your orthopaedic and infectious disease protocol.",
+ "items": [
+  {
+   "id": "appendicitis",
+   "title": "Appendicitis",
+   "ward": "4.5",
+   "icmr": "4.5.1, 4.5.2",
+   "days": "Uncomplicated, managed without surgery: 5 days. Complicated: 7–10 days (ICMR). The STOP-IT trial used about 4 days in complicated abdominal infection, so do not run past ICMR’s range without a reason.",
+   "escalate": "Complicated disease moves from amoxicillin-clavulanate to piperacillin-tazobactam or cefoperazone-sulbactam.",
+   "stop": "Stop at the end of the course if the patient is well."
+  },
+  {
+   "id": "biliary",
+   "title": "Cholecystitis and cholangitis",
+   "ward": "4.4",
+   "icmr": "4.4.3, 4.4.4",
+   "days": "5–7 days (ICMR, when drainage is done and there is no complication such as a liver abscess).",
+   "escalate": "With sepsis, step up from amoxicillin-clavulanate to piperacillin-tazobactam or cefoperazone-sulbactam.",
+   "stop": "Stop at 5–7 days. A persisting fever calls for a reassessment, not a longer course."
+  },
+  {
+   "id": "peritonitis",
+   "title": "Secondary peritonitis",
+   "ward": "4.7",
+   "icmr": "4.7.2",
+   "days": "5–7 days (ICMR, when no abscess or collection persists).",
+   "escalate": "Piperacillin-tazobactam, cefoperazone-sulbactam or ertapenem are the first-line choices; a hospital-acquired (tertiary) peritonitis goes to a carbapenem and follows your antibiogram.",
+   "stop": "Stop at 5–7 days. For tertiary peritonitis (ICMR 18.7.1) the same 5–7 days applies; add Candida cover only if risk factors are present."
+  },
+  {
+   "id": "pancreas",
+   "title": "Infected pancreatic necrosis or pseudocyst",
+   "ward": "4.9",
+   "icmr": "4.9.2",
+   "days": "Stop 5–7 days after source control starts.",
+   "escalate": "Adjust to the culture of the aspirate or necrosectomy material. Add fluconazole or an echinocandin (caspofungin, micafungin) if risk factors for disseminated candidiasis are present.",
+   "stop": "Narrow to the culture result and stop 5–7 days after source control."
+  },
+  {
+   "id": "liver",
+   "title": "Liver abscess",
+   "ward": "4.4",
+   "icmr": "4.4.1",
+   "days": "Metronidazole for 10 days in the amoebic case. Most amoebic liver abscesses need no antibacterial. If there is no sign of resolution after 72 hours of anti-amoebic treatment, ICMR advises aspirating to look for a pathogen.",
+   "escalate": "With a bile-duct abnormality it is a different entry (ICMR 4.4.2): see Ward mode.",
+   "stop": "Reassess at 72 hours; do not add antibacterials for a typical amoebic abscess that is improving."
+  },
+  {
+   "id": "nf",
+   "title": "Necrotising fasciitis",
+   "ward": "9.4",
+   "icmr": "9.4.1",
+   "days": "Until 48–72 hours after clinical improvement and fever resolution, or until no further surgery is needed.",
+   "escalate": "Piperacillin-tazobactam with clindamycin from the start.",
+   "stop": "De-escalate promptly on the Gram stain and culture result."
+  },
+  {
+   "id": "gas",
+   "title": "Gas gangrene (traumatic)",
+   "ward": "10.3",
+   "icmr": "10.3.1",
+   "days": "Not stated by ICMR; follow the clinical course and the anaerobic culture.",
+   "escalate": "Penicillin G with clindamycin from the start.",
+   "stop": "Follow the clinical course and the anaerobic culture."
+  },
+  {
+   "id": "dfi",
+   "title": "Diabetic foot infection",
+   "ward": "9.7",
+   "icmr": "9.7.1, 9.7.2, 9.7.3",
+   "days": "Moderate: 1–2 weeks by clinical response.",
+   "escalate": "Moderate with recent antibiotics or Pseudomonas colonisation: piperacillin-tazobactam. Severe: cefoperazone-sulbactam or piperacillin-tazobactam; in septic shock add meropenem or imipenem; with MRSA risk factors add vancomycin.",
+   "stop": "Stop by clinical response. Bone involvement follows the osteomyelitis card."
+  },
+  {
+   "id": "osteo",
+   "title": "Osteomyelitis after trauma or surgery",
+   "ward": "10.1",
+   "icmr": "10.1.1, 10.2.1",
+   "days": "4–6 weeks in total. Stay on IV until fever, CRP and ESR fall, then consider oral.",
+   "escalate": "Start narrow (cloxacillin in non-haematogenous disease); widen only on the culture.",
+   "stop": "Narrow to the susceptible organism as soon as the culture is back."
+  },
+  {
+   "id": "wound",
+   "title": "Contaminated or lacerated wound (trauma)",
+   "ward": "10.5",
+   "icmr": "10.5.2",
+   "days": "3–7 days of amoxicillin-clavulanate by clinical response.",
+   "escalate": "No extra metronidazole is needed.",
+   "stop": "Stop at 3–7 days by clinical response."
+  },
+  {
+   "id": "transplant",
+   "title": "Surgical site infection after transplant",
+   "ward": "17.2",
+   "icmr": "17.2.2",
+   "days": "Not stated.",
+   "escalate": "Modify as the culture results return.",
+   "stop": "Follow the culture and the transplant team."
+  },
+  {
+   "id": "pji",
+   "title": "Prosthetic joint infection (staphylococcal, implant kept)",
+   "ward": "",
+   "icmr": "",
+   "src": "IDSA 2013",
+   "days": "2–6 weeks of pathogen-specific IV antibiotic with rifampin 300–450 mg orally twice daily, then rifampin plus an oral companion drug to a total of 3 months for a hip and 6 months for a knee. Elbow, shoulder and ankle follow the hip schedule.",
+   "escalate": "Companion choices: ciprofloxacin (first), levofloxacin; if the isolate or the patient does not allow a quinolone: co-trimoxazole, minocycline or doxycycline, an oral first-generation cephalosporin or an antistaphylococcal penicillin.",
+   "stop": "If rifampin cannot be used (allergy, toxicity, intolerance): 4–6 weeks of pathogen-specific IV therapy instead. Other organisms and implant-removal strategies are in the IDSA guideline."
+  }
+ ],
+ "rules": [
+  "Culture before you change drugs, and change to the narrowest drug the culture supports (ICMR 2019, 2025).",
+  "Hospital-onset infection follows your own antibiogram; ICMR itself says to build one.",
+  "Count antibiotic days from the day the infection source was dealt with, not from admission. In the STOP-IT trial 4 days gave the same result as 8.",
+  "Review at 48–72 hours: stop, narrow or switch to oral by the culture and the clinical response."
+ ]
+}

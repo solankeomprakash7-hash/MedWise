@@ -7,7 +7,7 @@ import { Finder, type FinderItem, type Section } from './Finder';
 type Src = { source: string; url?: string };
 type RegRow = { setting: string; drug: string; role: string; dose: string; duration?: string; notes?: string; drugLinks: [string, string][] };
 export type SpecItem = FinderItem & Src & (
-  | { kind: 'op'; give: boolean; india: boolean; regimen: string; covers?: string; allergy?: string; timing?: string; redose?: string; stop?: string; note?: string; drugLinks: [string, string][] }
+  | { kind: 'op'; give: boolean; india: boolean; regimen: string; covers?: string; allergy?: string; timing?: string; redose?: string; stop?: string; note?: string; drugLinks: [string, string][]; why?: { organisms: string; why: string; srcName: string; srcUrl: string } }
   | { kind: 'paed-cond'; regimen: string; duration: string }
   | { kind: 'paed-reg'; rows: RegRow[] }
   | { kind: 'paed-drug'; child: string; neonate: string; max: string; drugId?: string; calc?: { mgkg: [number, number]; every: string; maxDose?: number } }
@@ -17,7 +17,7 @@ export type SpecItem = FinderItem & Src & (
 );
 
 export const SECTIONS: Section[] = [
-  { name: 'Surgery', groups: ['General & GI', 'Orthopaedics', 'ENT', 'Eye', 'Cardiothoracic', 'Neuro', 'Urology', 'Transplant'] },
+  { name: 'Surgery', groups: ['General & GI', 'Orthopaedics', 'ENT', 'Eye', 'Cardiothoracic', 'Neuro', 'Urology', 'Plastic & breast', 'Transplant', 'GI endoscopy', 'Burns', 'Trauma'] },
   { name: 'Obs & Gynae', groups: ['Operations', 'Labour: GBS', 'Infections in pregnancy', 'Pregnancy & breastfeeding'] },
   { name: 'Paediatrics', groups: ['Neonates', 'Children', 'Dose by drug'] },
 ];
@@ -55,6 +55,14 @@ function Card({ it, weight }: { it: SpecItem; weight: number }) {
         {it.regimen && <p className="mt-1 font-display text-[1.0625rem] font-bold leading-snug text-red-deep">{it.regimen}</p>}
         <Rows rows={[['Penicillin allergy', it.allergy], ['When', it.timing], ['Re-dose', it.redose], ['Stop', it.stop], ['Covers', it.covers]]} />
         {it.note && <p className="mt-2 text-[0.9375rem] text-ink-soft">{it.note}</p>}
+        {it.why && (
+          <details className="mt-3 rounded-[10px] border border-rule bg-paper px-3 py-2">
+            <summary className="min-h-9 cursor-pointer text-[0.9375rem] font-semibold">Why this, and what next</summary>
+            <p className="mt-2 text-[0.875rem] text-ink-soft"><strong className="text-ink">Usual organisms:</strong> {it.why.organisms}</p>
+            <p className="mt-1.5 text-[0.875rem] text-ink-soft"><strong className="text-ink">Why:</strong> {it.why.why} <a href={it.why.srcUrl} target="_blank" rel="noopener noreferrer" className="label whitespace-nowrap !text-[0.625rem] underline">{it.why.srcName}</a></p>
+            <p className="mt-1.5 text-[0.875rem] text-ink-soft"><strong className="text-ink">Next:</strong> stop at closure, no post-operative doses. If the wound turns red or the patient is septic, see the checklist at the bottom of this page.</p>
+          </details>
+        )}
         {it.drugLinks.length > 0 && <p className="mt-2 flex flex-wrap gap-1.5">{it.drugLinks.map(([id, n]) => <Link key={id} href={`/reference/drugs/${id}`} className="label rounded-full border border-rule-strong px-2 py-1 !text-[0.625rem] hover:border-red hover:text-red">{n} page →</Link>)}</p>}
       </>)}
       {(it.kind === 'paed-cond' || it.kind === 'obs-inf') && (<>
@@ -80,9 +88,10 @@ function Card({ it, weight }: { it: SpecItem; weight: number }) {
 export function SpecialtyFinder({ items }: { items: SpecItem[] }) {
   const [weight, setWeight] = useState('');
   const w = Math.min(Number(weight) || 0, 150);
+  const paed = items.some((i) => i.section === 'Paediatrics');
   return (
-    <Finder items={items} sections={SECTIONS.filter((s) => items.some((i) => i.section === s.name))} placeholder="Type a child’s condition or a drug…" quota="specialties"
-      examples={['neonatal sepsis', 'pneumonia', 'typhoid', 'UTI', 'scrub typhus', 'meningitis', 'amoxicillin', 'gentamicin']}
+    <Finder items={items} sections={SECTIONS.filter((s) => items.some((i) => i.section === s.name))} placeholder={paed ? 'Type a child’s condition or a drug…' : 'Type an operation, e.g. LSCS, lap chole, TKR…'} quota="specialties"
+      examples={paed ? ['neonatal sepsis', 'pneumonia', 'typhoid', 'UTI', 'scrub typhus', 'meningitis', 'amoxicillin', 'gentamicin'] : ['LSCS', 'appendicectomy', 'hernia', 'TKR', 'cataract', 'hysterectomy', 'TURP', 'thyroid']}
       render={(it) => <Card it={it} weight={w} />}
       extra={(section) => section === 'Paediatrics' && (
         <label className="mt-2 flex items-center gap-2 text-[0.9375rem]">
