@@ -1,32 +1,121 @@
 ---
 title: Renal adjustment
-hook: "A 78-year-old, 45 kg woman has a serum creatinine of 1.1, which looks 'normal'. Her calculated creatinine clearance is 30 mL/min. Her full-dose cefepime is about to make her confused."
+hook: "A 78-year-old, 42 kg woman has a serum creatinine of 1.1, which looks 'normal'. Her calculated creatinine clearance is 28 mL/min. On full-dose cefepime, she is confused by day 3."
 minutes: 12
 takeaways:
-  - "Estimate kidney function with Cockcroft–Gault (creatinine clearance) or eGFR; a 'normal' creatinine can hide low clearance in small or older patients."
+  - "Calculate creatinine clearance (Cockcroft–Gault); a 'normal' creatinine can hide a low clearance in small or older patients."
   - "Adjust most β-lactams, vancomycin, aminoglycosides, levofloxacin, ciprofloxacin, co-trimoxazole and colistin; avoid nitrofurantoin when clearance is low."
   - "No adjustment is needed for ceftriaxone, doxycycline, linezolid, clindamycin, metronidazole, azithromycin, moxifloxacin and polymyxin B."
-  - "In septic acute kidney injury, avoid cutting doses in the first 24–48 hours: kidney function often recovers, and underdosing kills."
+  - "Never cut the loading dose, and in septic acute kidney injury avoid cutting doses in the first 24–48 hours. Recalculate whenever the creatinine changes."
 ---
 
-## Estimating kidney function
+<Guided lessonKey="renal">
 
-**Cockcroft–Gault**: CrCl = (140 − age) × weight (kg) ÷ (72 × serum creatinine in mg/dL), × 0.85 for women. Most drug labels use it. In unstable acute kidney injury, any formula is unreliable; base decisions on urine output and the trend.
+<Step title="1. The patient">
+
+Mrs Kamala is 78 and weighs 42 kg. She is on cefepime 2 g every 8 hours for hospital-acquired pneumonia. The fever has settled. On day 3 the family says she is "not herself": drowsy, muddled, with jerking of the hands. Her creatinine is 1.1 mg/dL, printed on the report as normal.
+
+<Commit id="renal-first" question="Before any teaching: what is the most useful next step?" options="Nothing about the antibiotic: the creatinine is normal | Calculate her creatinine clearance and check the cefepime dose | Escalate to meropenem for worsening sepsis | Sedate her and repeat the creatinine in three days" answer="2" feedback="The report compares her with an average adult. At 42 kg and 78 years, 1.1 is not normal for her. | Confusion and jerks on full-dose cefepime in a small, older patient are drug toxicity until you have checked the dose. | Her fever has settled. A broader drug does not treat a side effect, and meropenem also needs adjusting. | Sedation hides the sign, and the drug keeps building up." />
+
+</Step>
+
+<Step title="2. The one rule">
+
+<OneRule>
+
+Do not read the creatinine. Calculate the clearance, then look up the drug.
+
+</OneRule>
+
+Creatinine comes from muscle. A small, older patient makes little of it, so the number stays low even when the kidneys are failing. The clearance puts age, weight and sex back in.
+
+</Step>
+
+<Step title="3. Work it out">
+
+**Cockcroft–Gault**, the formula most drug labels use:
+
+CrCl (mL/min) = (140 − age) × weight in kg ÷ (72 × creatinine in mg/dL). Multiply by 0.85 for a woman.
+
+For Mrs Kamala:
+
+1. 140 − 78 = **62**
+2. 62 × 42 = **2,604**
+3. 72 × 1.1 = **79.2**
+4. 2,604 ÷ 79.2 = **32.9**
+5. 32.9 × 0.85 = **28 mL/min**
+
+<Commit id="renal-man" question="Your turn. A 30-year-old man, 70 kg, has the same creatinine of 1.1. What is his clearance?" options="About 28 mL/min, the same as hers | About 60 mL/min | About 97 mL/min | It cannot be calculated" answer="3" feedback="Same creatinine, very different patient: age and weight change everything. | Check step 1: 140 − 30 is 110. | 110 × 70 = 7,700; divided by 79.2 is about 97. The same creatinine hides more than a threefold difference. | You have all you need: age, weight, sex and creatinine." />
+
+<Depth level="exam">
+
+**When the formula fails.** It assumes a steady creatinine. In acute kidney injury the creatinine lags behind the kidney, so a rising value means the true clearance is lower than the number you get. Go by the urine output and the trend.
+
+</Depth>
+
+</Step>
+
+<Step title="4. Look up the drug">
+
+Three groups cover almost every prescription. Tap each card.
 
 <RevealGrid>
   <RevealCard front="Adjust" back="Penicillins (high-dose), cephalosporins except ceftriaxone, carbapenems, aztreonam, vancomycin, teicoplanin, aminoglycosides, ciprofloxacin, levofloxacin, co-trimoxazole, colistin, fluconazole, aciclovir." />
   <RevealCard front="No adjustment" back="Ceftriaxone, doxycycline, minocycline, linezolid, clindamycin, metronidazole, azithromycin, moxifloxacin, rifampicin, polymyxin B, tigecycline." />
-  <RevealCard front="Avoid when clearance is low" back="Nitrofurantoin (ineffective and toxic below about 30–45 mL/min), tetracycline (not doxycycline), methenamine." />
+  <RevealCard front="Avoid when clearance is low" back="Nitrofurantoin (avoid below 30; a short course with caution at 30–44), tetracycline (not doxycycline), methenamine." />
 </RevealGrid>
 
-<Sorter prompt="Adjust for CrCl 25 mL/min?" bins="Adjust the dose | No adjustment | Avoid" items="Cefepime = 0 :: Accumulation causes neurotoxicity. ; Ceftriaxone = 1 :: Dual hepatic and renal clearance. ; Nitrofurantoin = 2 :: Low urine levels and more toxicity. ; Linezolid = 1 :: No adjustment, though platelets drop more often. ; Meropenem = 0 :: Reduce frequency or dose. ; Doxycycline = 1 :: No adjustment." />
+What a clearance of **28** does to common ward doses:
 
-<IndiaNote>
-Creatinine-based formulas overestimate kidney function in thin, older Indian women and malnourished patients with low muscle mass. When in doubt, calculate creatinine clearance with actual weight and check drug levels where available.
-</IndiaNote>
+| Drug | Usual dose | At 28 mL/min |
+|---|---|---|
+| Cefepime (HAP) | 2 g every 8 h | 2 g every 24 h |
+| Meropenem | 1 g every 8 h | 1 g every 12 h |
+| Piperacillin-tazobactam | 4.5 g every 6–8 h | 4.5 g every 8 h |
+| Ertapenem | 1 g once daily | 500 mg once daily |
+| Levofloxacin | 750 mg once daily | 750 mg every 48 h |
+| Ceftriaxone | 1–2 g once daily | No change |
+
+Mrs Kamala was getting 6 g of cefepime a day. The dose for her kidneys is 2 g a day.
+
+<Sorter prompt="Clearance is 25 mL/min. What do you do?" bins="Adjust the dose | No adjustment | Avoid" items="Cefepime = 0 :: Accumulation causes neurotoxicity. ; Ceftriaxone = 1 :: It leaves by both liver and kidney. ; Nitrofurantoin = 2 :: Too little reaches the urine, and toxicity rises. ; Linezolid = 1 :: No adjustment, but watch the platelets closely. ; Meropenem = 0 :: Half dose every 12 hours at 10–25. ; Doxycycline = 1 :: No adjustment." />
+
+</Step>
+
+<Step title="5. When not to cut">
+
+**The first dose stays full.** A loading dose fills the body, and that does not depend on the kidneys. Vancomycin and colistin both keep their full loading dose, even in kidney failure. Only the doses after it change.
+
+**The first day or two of sepsis.** In septic acute kidney injury the clearance often recovers with fluids and pressure. Cutting the dose on day 1 can leave a sick patient undertreated.
+
+<Commit id="renal-load" question="Septic shock, MRSA suspected, creatinine 3.0 and rising. How do you start vancomycin?" options="Half the loading dose because of the kidneys | Full loading dose by weight, then the next doses by levels | No loading dose, 500 mg daily | Avoid vancomycin completely" answer="2" feedback="Half a load means low levels on the day it matters most. | The load depends on weight. The kidneys decide when the next dose is due, and levels tell you. | This can take days to reach a useful level. | Kidney injury needs care and levels, not avoidance, when MRSA is likely." />
+
+</Step>
+
+<Step title="6. Use it: day 6">
+
+You reduced the cefepime. Two days later Mrs Kamala knows her family again. She is drinking well, and her creatinine is now 0.8 mg/dL, so her clearance is about 38 mL/min.
+
+<Commit recall="renal-first" question="What do you do with the cefepime now?" options="Leave it at 2 g every 24 hours; she is getting better | Go to 2 g every 12 hours, the dose for 30–60 mL/min, and check the stop date | Go straight back to 2 g every 8 hours | Change to nitrofurantoin" answer="2" feedback="She is now underdosed. Doses go up as well as down. | The dose follows the kidneys in both directions. Every dose check is also the time to ask when it stops. | That is the dose for normal kidneys, and it is what made her confused. | It does not reach the lungs." />
+
+</Step>
+
+<Step title="7. Ward pearls">
 
 <WardNote>
 In septic shock with a rising creatinine, I give full doses for the first day or two, then adjust. Kidney injury often reverses with resuscitation, and a reduced dose on day 1 can mean the infection wins.
 </WardNote>
+
+<IndiaNote>
+Formulas based on creatinine overestimate kidney function in thin, older and malnourished patients with little muscle. When in doubt, use the actual weight and check drug levels where you can.
+</IndiaNote>
+
+**Four checks for every order:** clearance today, full first dose, adjusted next dose, date to recalculate.
+
+Every drug page in **Look up** has a dose calculator that does this sum and shows the range for that drug.
+
+</Step>
+
+</Guided>
 
 <SourceLine ids="sanford, product-label, harrison-22" />

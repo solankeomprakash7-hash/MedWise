@@ -449,3 +449,8 @@ Read this first in any new session. It records what is done, what is next, and e
 
 ## 154. Surgery: septic arthritis and orthopaedic implant infection (28 Dec 2026)
 - Two treatment cards from ICMR AMRTG 2025 entries 10.4 and 10.6. Both refer to acute osteomyelitis for the drugs, so the cards print entry 10.1.1's regimen. The "not written here" line no longer says implant infection is missing. Four ENT rows still name no drug, because the review cited names none.
+
+## 155. Lessons: audit and a sample rewrite (28 Dec 2026)
+- Owner: can the lessons be better? Audit of the 84 written lessons: only Community-acquired pneumonia uses the step-by-step `Guided` format; modules 5–10 are much shorter than 0–3 (many have about 100–150 words of text outside their cards), although all are paid.
+- Sample: "Renal adjustment" rewritten in the Guided format (patient, decision, worked Cockcroft–Gault sum, dose table, day 6 recheck). Doses come from the drug pages; tests/renal-lesson.test.ts checks the lesson's sums and doses against the calculator. Waiting for the owner's view before doing others. On the branch, not live.
+- The pneumonia lesson no longer says Ward mode builds a patient's order with kidney dosing (it does not).
