@@ -1,0 +1,206 @@
+{
+  "id": "first-patient",
+  "title": "One high reading",
+  "patient": { "name": "Mr Rao", "line": "48, bank officer. No past illness, no regular medicines.", "story": "He came for a sore throat. The nurse took one blood pressure on the way in. He feels fine and wants to go back to work.", "facts": [["Smoking", "Never"], ["Waist-to-hip", "0.94"], ["Pulse", "78, regular"], ["Father", "High BP at 55"]] },
+  "start": { "sys": 178, "dia": 106, "label": "Nurse's reading" },
+  "sources": {
+    "igh5": { "short": "IGH-V 2025–26", "kind": "Guideline", "url": "https://japi.org/assets/announcment/JAPI%20May%20Hypertension%20%202026%20binder_low.pdf" },
+    "icmr": { "short": "ICMR workflow 2026", "kind": "Guideline", "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1778941063_hypertensioninadults_final.pdf" },
+    "esc": { "short": "ESC 2024 (summary)", "kind": "Guideline", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11805683/" },
+    "aha": { "short": "AHA/ACC 2025 (ACC release)", "kind": "Guideline", "url": "https://www.acc.org/About-ACC/Press-Releases/2025/08/13/20/03/New-high-blood-pressure-guideline-emphasizes-prevention-early-treatment-to-reduce-cvd-risk" },
+    "topspin": { "short": "TOPSPIN, India 2025", "kind": "Trial", "url": "https://doi.org/10.1038/s41591-025-03854-w" },
+    "liang": { "short": "Liang 2022, 71 trials", "kind": "Trial", "url": "https://doi.org/10.1111/jch.14436" },
+    "morris": { "short": "Morris 2021", "kind": "Study", "url": "https://doi.org/10.1007/s40266-021-00868-0" }
+  },
+  "guidelines": [
+    { "source": "icmr", "name": "ICMR 2026", "start": "140/90", "target": "Below 140/90", "sys": 140, "dia": 90 },
+    { "source": "igh5", "name": "IGH-V", "start": "140/90", "target": "130/80 or lower", "sys": 131, "dia": 81 },
+    { "source": "aha", "name": "AHA/ACC 2025", "start": "140/90", "target": "Below 130/80", "sys": 130, "dia": 80 },
+    { "source": "esc", "name": "ESC 2024", "start": "140/90", "target": "120–129/70–79", "sys": 130, "dia": 80 }
+  ],
+  "home": [[158, 98], [150, 93], [147, 92], [149, 91], [146, 92], [149, 93], [147, 91]],
+  "steps": [
+    {
+      "id": "measure", "kind": "fix", "when": "Day 0", "title": "The reading",
+      "situation": "178/106 is on the slip. Before you believe it, look at how it was taken.",
+      "question": "Tap everything that is wrong with this reading",
+      "options": [
+        { "id": "talk", "label": "He is talking", "right": true, "why": "Speaking adds about 7–10 mmHg." },
+        { "id": "back", "label": "Back not supported", "right": true, "why": "No back support adds about 6–10 mmHg." },
+        { "id": "legs", "label": "Legs crossed", "right": true, "why": "Crossed legs add about 2–8 mmHg." },
+        { "id": "cuff", "label": "Cuff over the shirt", "right": true, "why": "A cuff over clothes can add 5–50 mmHg." },
+        { "id": "arm", "label": "Arm resting on the table", "right": false, "why": "That is correct: arm supported, cuff at heart level." },
+        { "id": "device", "label": "Upper-arm machine", "right": false, "why": "That is correct: use a validated upper-arm device, not wrist or finger." }
+      ],
+      "result": "He sits quietly for five minutes and you repeat it properly: 156/96, and the same in the other arm. The errors do not simply add up, but together they mattered.",
+      "after": { "sys": 156, "dia": 96, "label": "Clinic, done properly" },
+      "sources": ["igh5"]
+    },
+    {
+      "id": "confirm", "kind": "single", "when": "Day 0", "title": "One visit",
+      "situation": "156/96 in the clinic, properly measured. He has no symptoms and nothing to suggest organ damage.",
+      "question": "What do you do today?",
+      "options": [
+        { "id": "home", "label": "Home readings, morning and night, for 7 days", "grade": "best", "feedback": "IGH-V asks for mild hypertension to be confirmed with home or ambulatory readings. This also rules out white-coat hypertension, and he can do it himself." },
+        { "id": "recheck", "label": "Call him back for a second clinic visit", "grade": "ok", "feedback": "ICMR accepts 140/90 or more on two clinic visits, so this makes the diagnosis. It cannot show you white-coat hypertension." },
+        { "id": "drug", "label": "Start a tablet now", "grade": "poor", "feedback": "Too early. ICMR accepts a single visit only from 160/100. At 156/96 he could still have white-coat hypertension and be given lifelong tablets for it." },
+        { "id": "year", "label": "Reassure him and recheck next year", "grade": "poor", "feedback": "156/96 needs confirming now. High BP is usually silent, so feeling well tells you nothing." }
+      ],
+      "result": "He borrows a validated upper-arm machine and brings you a week of readings. Drop day 1 and average the rest: 148/92. The home cut-off is 135/85, so this is sustained hypertension.",
+      "show": "home",
+      "after": { "sys": 148, "dia": 92, "label": "Home average" },
+      "sources": ["igh5", "icmr"]
+    },
+    {
+      "id": "flags", "kind": "multi", "when": "Week 1", "title": "Is it something else?",
+      "situation": "Most hypertension at 48 is primary. You have two minutes to look for the few that are not.",
+      "question": "Which findings would make you stop and investigate?",
+      "options": [
+        { "id": "femoral", "label": "Weak or delayed femoral pulses", "right": true, "why": "Suggests coarctation or aortic disease." },
+        { "id": "four", "label": "Headache, palpitations, pallor and sweating together", "right": true, "why": "The four Ps of phaeochromocytoma." },
+        { "id": "snore", "label": "Loud snoring and daytime sleepiness", "right": true, "why": "Suggests obstructive sleep apnoea." },
+        { "id": "nsaid", "label": "Daily painkillers (NSAIDs) or steroids", "right": true, "why": "Both can raise BP and blunt the treatment." },
+        { "id": "father", "label": "Father had high BP at 55", "right": false, "why": "A family history fits primary hypertension. It is the lack of one, with onset before 30, that worries you." },
+        { "id": "tired", "label": "Tired after a long day at work", "right": false, "why": "Too common to point anywhere." }
+      ],
+      "result": "You ask and examine. He has none of the warning signs. This looks like primary hypertension.",
+      "sources": ["igh5"]
+    },
+    {
+      "id": "tests", "kind": "multi", "when": "Week 1", "title": "The bill",
+      "situation": "He pays for his own tests. Order what changes your treatment, and nothing else.",
+      "question": "Which tests does he need now?",
+      "options": [
+        { "id": "renal", "label": "Creatinine and potassium", "right": true, "why": "You need both before an ACE inhibitor, ARB or diuretic." },
+        { "id": "sugar", "label": "Fasting glucose and cholesterol", "right": true, "why": "Diabetes would change his risk and his target." },
+        { "id": "urine", "label": "Urine protein, glucose and microscopy", "right": true, "why": "A cheap look for kidney damage." },
+        { "id": "ecg", "label": "12-lead ECG", "right": true, "why": "Looks for left ventricular hypertrophy." },
+        { "id": "acr", "label": "Urine albumin–creatinine ratio", "right": null, "why": "Guidelines differ, so this is not scored: AHA/ACC 2025 wants it for everyone, IGH-V lists it as an extra." },
+        { "id": "cimt", "label": "Carotid thickness scan", "right": false, "why": "IGH-V keeps this for special circumstances." },
+        { "id": "ct", "label": "CT of the adrenals", "right": false, "why": "Only when the history or first tests point to a secondary cause." }
+      ],
+      "result": "Nothing here points to organ damage, diabetes or kidney disease.",
+      "labs": [["Creatinine", "0.9 mg/dL"], ["Potassium", "4.3 mmol/L"], ["Fasting glucose", "94 mg/dL"], ["Cholesterol", "198 mg/dL"], ["Urine", "Normal"], ["ECG", "No LVH"]],
+      "sources": ["igh5", "aha"]
+    },
+    {
+      "id": "decide", "kind": "single", "when": "Week 1", "title": "Tablet or no tablet",
+      "situation": "Confirmed hypertension, 156/96 in clinic and 148/92 at home. No organ damage, no diabetes, no kidney or heart disease.",
+      "question": "He asks: “Can I try without medicines first?”",
+      "options": [
+        { "id": "both", "label": "Lifestyle changes and medicine, starting now", "grade": "best", "feedback": "At 140/90 or more, all four guidelines here recommend medicine alongside lifestyle. IGH-V says to start immediately." },
+        { "id": "life", "label": "Lifestyle alone for 3 months, then review", "grade": "ok", "feedback": "A fair instinct, but that rule belongs to a different patient: high-risk people at 130–139. At 140/90 or more the guidelines start both together." },
+        { "id": "only", "label": "Medicine now. Skip the diet talk", "grade": "poor", "feedback": "Lifestyle is part of the treatment, not an extra. IGH-V estimates a DASH-style diet lowers BP by 8–14 mmHg." }
+      ],
+      "result": "He agrees. On when to start, the guidelines agree too. On how low to go, they do not.",
+      "show": "guidelines",
+      "sources": ["igh5", "icmr", "esc", "aha"]
+    },
+    {
+      "id": "pair", "kind": "pair", "when": "Week 1", "title": "The first prescription",
+      "situation": "Normal potassium and creatinine. No angina, heart failure, gout or asthma.",
+      "question": "Pick one or two classes to start",
+      "options": [
+        { "id": "acei", "label": "ACE inhibitor", "why": "ramipril, enalapril" },
+        { "id": "arb", "label": "ARB", "why": "telmisartan, losartan" },
+        { "id": "ccb", "label": "Calcium channel blocker", "why": "amlodipine" },
+        { "id": "diuretic", "label": "Thiazide-type diuretic", "why": "chlorthalidone" },
+        { "id": "bb", "label": "Beta-blocker", "why": "metoprolol, nebivolol" }
+      ],
+      "result": "In TOPSPIN, 1,981 Indian adults were given one of three two-drug pills. All three lowered clinic BP by about 30/14 mmHg, and about 70% were below 140/90 at 6 months. Untreated adults with a systolic of 150–179 could join, so Mr Rao’s reading would have fitted.",
+      "sources": ["igh5", "icmr", "topspin"]
+    },
+    {
+      "id": "write", "kind": "single", "when": "Week 1", "title": "Write it down",
+      "situation": "You have chosen {pair}. Now the dose.",
+      "question": "Which prescription do you hand him?",
+      "options": [
+        { "id": "one", "label": "{pill}. One combined tablet, once a day", "grade": "best", "feedback": "Both drugs within ICMR’s dose range, with room to go up. One tablet a day is easier to keep taking, and every guideline here prefers it." },
+        { "id": "two", "label": "The same two drugs as separate tablets, morning and night", "grade": "ok", "feedback": "The same medicine, and sensible if the combined pill is out of stock. But twice the tablets means more missed doses." },
+        { "id": "max", "label": "Both drugs at full dose, to reach target quickly", "grade": "poor", "feedback": "IGH-V advises low doses and a gradual fall. A fast drop brings dizziness and fainting, and a patient who stops his tablets." }
+      ],
+      "result": "One tablet, once a day.",
+      "sources": ["igh5", "icmr"]
+    },
+    {
+      "id": "talk", "kind": "multi", "when": "Week 1", "title": "Two minutes at the door",
+      "situation": "He has the prescription in his hand and is halfway out of the chair.",
+      "question": "What do you tell him?",
+      "options": [
+        { "id": "long", "label": "Keep taking it even when your BP is normal", "right": true, "why": "A normal reading means it is working. Treatment is usually lifelong." },
+        { "id": "salt", "label": "Under 5 g of salt a day: go easy on pickle and papad", "right": true, "why": "Both Indian guidelines set 5 g a day, about one level teaspoon." },
+        { "id": "walk", "label": "Walk briskly for 30 minutes a day", "right": true, "why": "IGH-V estimates a fall of 4–9 mmHg." },
+        { "id": "extra", "label": "Take an extra tablet if your head feels heavy", "right": false, "why": "Symptoms do not track BP. He should measure, not guess." },
+        { "id": "stop", "label": "Stop once you reach the target", "right": false, "why": "Reaching the target is not a cure. IGH-V calls treatment usually lifelong." }
+      ],
+      "result": "He repeats it back to you and books a visit in four weeks, as ICMR suggests. IGH-V asks for a reading at least every two weeks until he is stable, so he checks at home too.",
+      "sources": ["igh5", "icmr"]
+    },
+    {
+      "id": "effect", "kind": "branch", "when": "Week 4", "title": "He is back",
+      "branches": {
+        "cough": {
+          "situation": "144/90. He has a dry, tickly cough that started two weeks after the tablet. No fever, chest clear, no swelling of the lips or face.",
+          "question": "What do you do about the cough?",
+          "options": [
+            { "id": "swap", "label": "Change the ACE inhibitor to an ARB", "grade": "best", "feedback": "Dry cough is an ACE-inhibitor effect, and IGH-V lists it as a definite reason to use an ARB. The other drug stays." },
+            { "id": "syrup", "label": "Add a cough syrup and carry on", "grade": "poor", "feedback": "That treats a side effect with another drug. The cough lasts as long as the ACE inhibitor does." },
+            { "id": "both", "label": "Add an ARB to the ACE inhibitor", "grade": "poor", "feedback": "Never both. ICMR warns that combining them raises the risk of kidney injury." }
+          ],
+          "result": "The cough settles on the ARB.", "sources": ["igh5", "icmr"]
+        },
+        "ankle": {
+          "situation": "144/90. His ankles are puffy by evening, both sides. No breathlessness, calves soft, urine still clear of protein.",
+          "question": "What do you do about the swelling?",
+          "options": [
+            { "id": "know", "label": "Put it down to amlodipine, explain, keep the ARB with it", "grade": "best", "feedback": "You have already looked for heart, kidney and clot causes. Amlodipine is the likely one. Across 71 trials, pairing this class with an ARB or ACE inhibitor meant less swelling than using it alone. If it bothers him, lower the amlodipine dose." },
+            { "id": "furo", "label": "Add furosemide", "grade": "poor", "feedback": "A classic prescribing cascade: a second drug for the first drug’s side effect. In a US survey, people given a loop diuretic this way had poorer physical health scores." },
+            { "id": "stop", "label": "Stop everything and start again", "grade": "poor", "feedback": "It is mild and has a clear cause. Stopping both leaves him untreated, with less trust in the next tablet." }
+          ],
+          "result": "He was worried about his kidneys. Knowing the cause is enough, and he keeps taking it.", "sources": ["icmr", "liang", "morris"]
+        },
+        "kidney": {
+          "situation": "144/90 and he feels well. Repeat bloods: creatinine up from 0.9 to 1.1 mg/dL, a rise of 22%. Potassium 4.7 mmol/L.",
+          "question": "What do you do about the creatinine?",
+          "options": [
+            { "id": "carry", "label": "Continue, and repeat the test", "grade": "best", "feedback": "A small rise is expected with an ARB. IGH-V’s line is a 30% rise within 4 weeks, and he is under it with a normal potassium." },
+            { "id": "stop", "label": "Stop the ARB for good", "grade": "poor", "feedback": "This is how patients lose a useful drug. 22% is below the 30% limit and his potassium is normal." },
+            { "id": "half", "label": "Halve the dose and repeat the test", "grade": "ok", "feedback": "Safe, but not needed at 22%, and his BP is still above target." }
+          ],
+          "result": "The repeat creatinine is steady at 1.1.", "sources": ["igh5"]
+        }
+      },
+      "before": { "sys": 144, "dia": 90, "label": "Week 4" }
+    },
+    {
+      "id": "stepup", "kind": "single", "when": "Week 8", "title": "Nearly there",
+      "situation": "138/86. He has not missed a tablet and the reading was taken properly. He says: “Doctor, it is almost normal.”",
+      "question": "Is almost normal good enough?",
+      "before": { "sys": 138, "dia": 86, "label": "Week 8" },
+      "show": "guidelinesBefore",
+      "options": [
+        { "id": "triple", "label": "Move to a low-dose three-drug pill: ARB + amlodipine + thiazide-type", "grade": "best", "feedback": "He is under 65, so IGH-V aims for 130/80. Its next step is three drugs at low dose, before pushing any one drug to its maximum. ESC says the same.", "after": { "sys": 126, "dia": 78, "label": "Week 12" } },
+        { "id": "leave", "label": "Leave it. 138/86 is below 140/90", "grade": "ok", "feedback": "By the ICMR workflow he is at target, so this is defensible. By the other three he is not. Whatever you choose, know which guideline you are following.", "after": { "sys": 138, "dia": 86, "label": "Week 12" } },
+        { "id": "double", "label": "Double the dose of one drug", "grade": "ok", "feedback": "ICMR’s stepwise protocol does raise doses before adding the third drug. IGH-V and ESC add a third drug at low dose first, for quicker control with fewer side effects.", "after": { "sys": 132, "dia": 82, "label": "Week 12" } },
+        { "id": "spiro", "label": "Add spironolactone", "grade": "poor", "feedback": "That is for resistant hypertension, still high on three drugs including a diuretic. He is on two. With an ARB it also risks a high potassium.", "after": { "sys": 132, "dia": 82, "label": "Week 12" } }
+      ],
+      "result": "Four weeks later he is back.",
+      "sources": ["igh5", "icmr", "esc"]
+    }
+  ],
+  "pairs": {
+    "best": "Your pair is the one IGH-V prefers, citing the ACCOMPLISH trial, and it fits ICMR’s advice to build on an ACE inhibitor or ARB.",
+    "raasDiuretic": "A sound pair that ICMR supports. IGH-V puts an ACE inhibitor or ARB with a calcium channel blocker first, citing ACCOMPLISH, but in TOPSPIN the diuretic pairs lowered BP just as well.",
+    "ccbDiuretic": "It would lower his BP as well as the others did in TOPSPIN. But ICMR wants either drug paired with an ACE inhibitor or ARB. Your consultant changes it to an ARB with amlodipine.",
+    "single": "ICMR allows one drug in low-risk grade 1 hypertension, so this is defensible. But most patients end up needing two, and all four guidelines prefer a combination for most adults at 140/90 or more. Your consultant makes it an ARB with amlodipine.",
+    "raasBoth": "Never together. ICMR warns that two of these raise the risk of kidney injury, and IGH-V lists the pair as undesirable. Your consultant changes it to an ARB with amlodipine.",
+    "bb": "He has no reason to need a beta-blocker: no angina, past heart attack, heart failure or fast rhythm. IGH-V does list newer ones as first line, but ICMR and ESC keep them for those reasons. Your consultant changes it to an ARB with amlodipine."
+  },
+  "regimens": {
+    "acei+ccb": { "name": "an ACE inhibitor with amlodipine", "pill": "Ramipril 5 mg + amlodipine 5 mg", "effect": "cough" },
+    "arb+ccb": { "name": "an ARB with amlodipine", "pill": "Telmisartan 40 mg + amlodipine 5 mg", "effect": "ankle" },
+    "acei+diuretic": { "name": "an ACE inhibitor with a thiazide-type diuretic", "pill": "Ramipril 2.5 mg + hydrochlorothiazide 12.5 mg", "effect": "cough" },
+    "arb+diuretic": { "name": "an ARB with a thiazide-type diuretic", "pill": "Telmisartan 40 mg + chlorthalidone 12.5 mg", "effect": "kidney" }
+  },
+  "reviewed": false
+}
