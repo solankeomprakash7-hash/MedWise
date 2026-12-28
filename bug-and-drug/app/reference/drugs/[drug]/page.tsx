@@ -2,7 +2,9 @@ import { lastReviewedLabel } from '@/lib/reviewed';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowRight, GitCompareArrows } from 'lucide-react';
+import { ArrowRight, Flag } from 'lucide-react';
+import { business } from '@/lib/business';
+import { reportHref } from '@/lib/report';
 import { MechanismDiagram } from '@/components/MechanismDiagram';
 import { AwareBadge, DraftBadge, SourceList } from '@/components/reference';
 import { Container } from '@/components/ui';
@@ -14,12 +16,13 @@ import { DrugSectionNav } from '@/components/DrugSectionNav';
 import { SectionRail } from '@/components/SectionRail';
 import { SaveButton, TrackVisit } from '@/components/ShelfBits';
 import { ProGate } from '@/components/ProGate';
-import { DoseCalculator } from '@/components/DoseCalculator';
+import { CalcJump, DoseCalculator } from '@/components/DoseCalculator';
 import { DrugAnimatedList } from '@/components/DrugAnimatedList';
 import { BentoGrid, DSec, GlanceRow, Glow, Lines, tileSpans } from '@/components/drugPage';
 import { Gradient } from '@/components/Gradient';
 import { StarButton } from '@/components/StarButton';
 
+import { withBase } from '@/lib/base';
 import { RelatedLinks } from '@/components/RelatedLinks';
 import { JsonLd, breadcrumbs, clip, medicalPage } from '@/lib/seo';
 
@@ -158,19 +161,17 @@ export default async function DrugPage({ params }: Props) {
             </div>
             <p data-gs="lead" className="mt-6 max-w-2xl font-serif text-[1.25rem] leading-[1.45] text-bench-ink/85 sm:text-[1.4375rem]">{drug.summary}</p>
             {drug.aware_note && <p className="label mt-3 !text-[0.75rem] text-bench-muted">* {drug.aware_note}</p>}
-            {bact && <div data-gs="actions" className="mt-7 flex flex-wrap items-center gap-3">
-              <StarButton href={`/reference?drug=${drug.id}`} tone="agar">Show in the matrix <ArrowRight className="size-4" aria-hidden /></StarButton>
-              <Link href={`/reference?compare=${drug.id}`} className="inline-flex min-h-12 items-center gap-2 rounded-[10px] border border-bench-rule px-5 text-[1.0625rem] font-semibold text-bench-ink hover:border-agar hover:text-agar">
-                <GitCompareArrows className="size-4" aria-hidden /> Compare
-              </Link>
-            </div>}
+            <div data-gs="actions" className="mt-7 flex flex-wrap items-center gap-3">
+              {bact && <StarButton href={`/reference?drug=${drug.id}`} tone="agar">Show in the matrix <ArrowRight className="size-4" aria-hidden /></StarButton>}
+              {calc && <span><CalcJump /></span>}
+            </div>
           </div>
           <div data-gs="aside">
             <Glow>
               <p className="font-mono text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-agar">At a glance</p>
               <div className="mt-4">
                 {p.india[0] ? (
-                  <GlanceRow k={`Indian guideline · ${p.india[0].uses[0].replace(/ \([\d., ]+\)$/, '')}`}>
+                  <GlanceRow k={`Indian guideline · ${p.india[0].uses.length > 4 ? `${p.india[0].uses.length} conditions` : p.india[0].uses[0].replace(/ \([\d., ]+\)$/, '')}`}>
                     <span className="font-display text-[1.625rem] font-black leading-[1.1] tracking-[-0.01em] [font-stretch:92%]"><DoseText text={p.india[0].dose} /></span>
                   </GlanceRow>
                 ) : lead && (
@@ -427,12 +428,14 @@ export default async function DrugPage({ params }: Props) {
             <span aria-hidden className="font-semibold text-marker transition-transform group-hover:translate-x-1">→</span>
           </Link>
         )}
+        <RelatedLinks title={`Infections where ICMR 2025 mentions ${drug.name}`} links={p.icmr.map((x) => ({ href: `/ward?s=${x.key}`, label: x.name }))} max={8} />
         <RelatedLinks title={`${drug.name}: related pages`} links={[
           { href: '/ward', label: 'Guideline recommendations by infection' },
           ...(bact ? [{ href: '/reference', label: 'Antibiotic coverage chart' }] : []),
           { href: '/learn/dosing-smart', label: 'Dosing and renal adjustment, explained' },
           ...p.sameClass.slice(0, 6).map((x) => ({ href: `/reference/drugs/${x.id}`, label: x.name })),
         ]} />
+        <p className="mt-6"><a href={reportHref(business().email, `the ${drug.name} page`) || withBase('/contact')} className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-ink-soft underline underline-offset-4"><Flag className="size-4" aria-hidden />Something wrong on this page? Report it</a></p>
         {lastReviewedLabel(drug.last_reviewed) && <p className="mt-4 text-[0.875rem] text-muted">{lastReviewedLabel(drug.last_reviewed)}</p>}
       </Container>
     </DrugMotion>

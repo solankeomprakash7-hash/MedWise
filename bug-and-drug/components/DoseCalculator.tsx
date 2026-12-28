@@ -2,17 +2,26 @@
 /* Dose calculator on every drug page: weight for mg/kg doses, creatinine for the kidney range.
    Only arithmetic on the page's own cited text. Nothing typed here is saved or sent. */
 import Link from 'next/link';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { Calculator } from 'lucide-react';
 import { crcl, pickBands, shareOf, weightLines, type Band } from '@/lib/adultCalc';
 import { cx } from '@/components/ui';
+import { usePlan } from '@/lib/plan';
 
 type Dose = { setting: string; dose: string };
 const within = (s: string, lo: number, hi: number) => { const n = Number(s); return s.trim() && n >= lo && n <= hi ? n : 0; };
+
+/** Top-of-page shortcut to the calculator, for members (it sits inside the paid part). */
+export function CalcJump() {
+  return usePlan().pro ? <a href="#calc" className="inline-flex min-h-12 items-center gap-2 rounded-[10px] border border-bench-rule px-5 text-[1.0625rem] font-semibold text-bench-ink hover:border-agar hover:text-agar"><Calculator className="size-4" aria-hidden /> Dose calculator</a> : null;
+}
 
 export function DoseCalculator({ name, doses, bands, renal, sources }: { name: string; doses: Dose[]; bands: Band[]; renal?: string; sources: string }) {
   const [v, setV] = useState({ age: '', kg: '', cr: '', cm: '' });
   const [sex, setSex] = useState<'m' | 'f' | ''>('');
   const [dialysis, setDialysis] = useState(false);
+  // A link to #calc from Ward mode: this part appears only after the plan check, so the browser cannot jump there itself.
+  useEffect(() => { if (location.hash === '#calc') setTimeout(() => document.getElementById('calc')?.scrollIntoView(), 300); }, []);
   const age = within(v.age, 18, 110), kg = within(v.kg, 25, 250), cr = within(v.cr, 0.2, 20), cm = within(v.cm, 120, 220);
   const child = !!v.age.trim() && Number(v.age) < 18;
   const cl = age && kg && cr && sex && !dialysis ? crcl({ age, kg, creatinine: cr, female: sex === 'f', cm: cm || undefined }) : null;

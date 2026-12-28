@@ -1,6 +1,6 @@
 /* Server-side data for the drug and organism pages. */
 import { cellIndex, drugsForOrganism, shownAt } from './compact';
-import { loadAllDrugs, loadIndiaDoses, loadOrganisms, loadPearls, loadSettings, loadSources } from './content';
+import { loadAllDrugs, loadAmrtg, loadIndiaDoses, loadOrganisms, loadPearls, loadSettings, loadSources } from './content';
 import { getCompactMatrix } from './matrixData';
 import type { DisplayRating } from './ratings';
 
@@ -43,6 +43,7 @@ export function getDrugPage(id: string) {
     indiaSource: sources.get('ncdc-icmr-2025'),
     pearls: loadPearls().filter((p) => p.drugs.includes(id)).map((p) => ({ ...p, names: p.drugs.map((d) => m.drugs.find((x) => x.id === d)?.name ?? d) })),
     sources: drug.sources.map((s) => sources.get(s)).filter((s) => !!s),
+    icmr: [...new Map(loadAmrtg().filter((e) => e.drugs_mentioned.includes(id)).map((e) => [`${e.chapter_no}.${e.entry_no}`, { key: `${e.chapter_no}.${e.entry_no}`, name: e.syndrome.replace(/\s*\(.*\)$/, '') }])).values()],
     doseSource: drug.dose_source ? sources.get(drug.dose_source) : undefined,
     sameClass: loadAllDrugs().filter((d) => d.class === drug.class && FAMILY[d.id] === FAMILY[id] && d.id !== id).map((d) => ({ id: d.id, name: d.name, aware: d.aware, routes: d.routes, sub: d.routes.join(' · ') })),
     showDrafts: showDraftRatings,

@@ -455,3 +455,9 @@ Read this first in any new session. It records what is done, what is next, and e
 - Sample: "Renal adjustment" rewritten in the Guided format (patient, decision, worked Cockcroft–Gault sum, dose table, day 6 recheck). Doses come from the drug pages; tests/renal-lesson.test.ts checks the lesson's sums and doses against the calculator. Waiting for the owner's view before doing others. On the branch, not live.
 - The pneumonia lesson no longer says Ward mode builds a patient's order with kidney dosing (it does not).
 - Fixed in `Guided`: "At the start you chose" showed the later question's option in the same position, not the words actually chosen (also wrong in the live pneumonia lesson).
+
+## 156. Ward mode and drug pages made quicker and safer (28 Dec 2026)
+- Ward: one search box for infections and drugs, near the top (two boxes and two intro blocks before; `DrugFinder` removed). `lib/wardSearch.ts` knows short forms (CAP, UTI, VAP, C diff, mero); tests/ward-search.test.ts.
+- Ward safety: "Beta-lactam allergy?" used to start on "No". Neither answer is chosen now, and both questions reset for every infection. The open infection is in the address (/ward?s=5.2), so the phone's Back button returns to the list. Locks show before a tap. Kidney lines link to that drug's calculator (#calc). "Report an error" on every recommendation (`lib/report.ts`).
+- Drug pages: the second Compare button is now "Dose calculator" (members); new "Infections where ICMR 2025 mentions …" links into Ward; "Report it" link. A dose the Indian guideline gives for more than four conditions says how many, instead of naming only the first.
+- ICMR data: "&amp;" printed as text in a chapter name, fixed.

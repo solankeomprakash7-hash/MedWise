@@ -40,7 +40,7 @@ const firstSentence = (s: string) => (s.match(/^.*?[.;](\s|$)/)?.[0] ?? s).trim(
 function Row({ label, children, tone }: { label: string; children: React.ReactNode; tone?: 'red' }) {
   return (
     <div className="grid gap-1 border-t border-bench-rule py-3 sm:grid-cols-[8.5rem_1fr] sm:gap-4">
-      <dt className={`label !text-[0.75rem] ${tone === 'red' ? 'text-red' : 'text-agar'}`}>{label}</dt>
+      <dt className={`label !text-[0.75rem] ${tone === 'red' ? 'text-[#ff9a94]' : 'text-agar'}`}>{label}</dt>
       <dd className="font-serif text-[1.0625rem] leading-snug text-bench-ink">{children}</dd>
     </div>
   );
@@ -53,7 +53,7 @@ export default async function BedsidePage({ params }: Props) {
   const chips = (v: Verdict[]) => p.mustKnow.filter((k) => v.includes(k.verdict));
   const covers = chips(['yes', 'partly']), misses = chips(['no']);
   const doses = p.india.length
-    ? p.india.slice(0, 3).map((g) => ({ head: g.uses[0] + (g.uses.length > 1 ? ` (+${g.uses.length - 1} more)` : ''), dose: g.dose, src: p.indiaSource?.short ?? 'NCDC–ICMR 2025' }))
+    ? p.india.slice(0, 3).map((g) => ({ head: g.uses.length > 4 ? `${g.uses.length} conditions, including: ${g.uses[0]}` : g.uses[0] + (g.uses.length > 1 ? ` (+${g.uses.length - 1} more)` : ''), dose: g.dose, src: p.indiaSource?.short ?? 'NCDC–ICMR 2025' }))
     : drug.doses.slice(0, 3).map((d) => ({ head: d.setting, dose: d.dose, src: p.doseSource?.short }));
   const usedFor = [...new Set(p.india.length
     ? p.india.flatMap((g) => g.uses).map((u) => u.replace(/\s*\([\d.]+\)\s*$/, ''))
