@@ -1,6 +1,6 @@
 {
  "intro": "Prophylaxis prevents; this part is for an infection that is already there. Each card gives the ICMR 2025 first-line and alternative antibiotics with dose and duration, then when to escalate and when to de-escalate or stop.",
- "gaps": "Not written here: prosthetic joint infection by organisms other than staphylococci, implant removal strategies, and other infected implants. Follow your orthopaedic and infectious disease protocol.",
+ "gaps": "Not written here: antibiotic courses for prosthetic joint infection by organisms other than staphylococci, and after an implant is removed. Follow your orthopaedic and infectious disease protocol.",
  "items": [
   {
    "id": "appendicitis",
@@ -82,6 +82,26 @@
    "days": "4–6 weeks in total. Stay on IV until fever, CRP and ESR fall, then consider oral.",
    "escalate": "Start narrow (cloxacillin in non-haematogenous disease); widen only on the culture.",
    "stop": "Narrow to the susceptible organism as soon as the culture is back."
+  },
+  {
+   "id": "septic-arthritis",
+   "title": "Septic arthritis",
+   "ward": "10.4",
+   "icmr": "10.1.1",
+   "days": "4–6 weeks for adults (the ICMR comment also gives 3–6 weeks). Gonococcal arthritis: ceftriaxone 1 g every 24 h for 2 weeks.",
+   "escalate": "ICMR 10.4 uses the same antibiotics as acute osteomyelitis, shown above. In a joint infection with a risk of sexually transmitted infection, think of gonococcus. ICMR calls a septic hip an emergency: start antibiotics early.",
+   "stop": "Narrow to the organism as soon as the culture is back.",
+   "src": "ICMR 2025 10.4"
+  },
+  {
+   "id": "implant",
+   "title": "Orthopaedic implant infection",
+   "ward": "10.6",
+   "icmr": "10.1.1",
+   "days": "Not stated by ICMR for implants. For a staphylococcal joint infection with the implant kept, see the next card.",
+   "escalate": "ICMR 10.6 treats this as acute osteomyelitis at first, shown above. If pus is discharging or the implant is visible, ICMR says not to start empirical antibiotics and preferably to wait for the deep culture.",
+   "stop": "Change to the targeted antibiotic as soon as the culture is back. Keeping or removing the implant is the surgeon’s decision.",
+   "src": "ICMR 2025 10.6"
   },
   {
    "id": "wound",

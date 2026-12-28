@@ -446,3 +446,6 @@ Read this first in any new session. It records what is done, what is next, and e
 ## 153. Ward mode has three tabs: Medicine, Surgery, Paediatrics (28 Dec 2026)
 - Owner: separate tabs for surgery and paediatrics inside Ward, not in Look up, with the disclaimer. `components/ward/WardTabs.tsx` sits at the top of /ward, /surgery and /paediatrics (addresses unchanged, so Google and shared links keep working). Paediatrics tab and card removed from Look up; both pages light the Ward tab and go back to Ward.
 - The terms popup and the one-line disclaimer (`WardGate`) now cover all three. New key `bd_ward_terms_v2`: everyone accepts once more, because the terms now name Surgery and Paediatrics. Surgery's own "Clinical decision support only" box is replaced by the shared line, so the three say the same thing.
+
+## 154. Surgery: septic arthritis and orthopaedic implant infection (28 Dec 2026)
+- Two treatment cards from ICMR AMRTG 2025 entries 10.4 and 10.6. Both refer to acute osteomyelitis for the drugs, so the cards print entry 10.1.1's regimen. The "not written here" line no longer says implant infection is missing. Four ENT rows still name no drug, because the review cited names none.
