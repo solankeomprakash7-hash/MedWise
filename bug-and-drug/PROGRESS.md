@@ -465,3 +465,10 @@ Read this first in any new session. It records what is done, what is next, and e
 - Changed to match it: target below 130/80 (120–129/70–79 under 65 with diabetes, kidney, heart disease or stroke; systolic 130–150 if frail or 80+); full doses of the pair before the third class; spironolactone fourth (potassium below 4.5, eGFR above 45); bloods at 1–2 weeks, review at 4; angina and past MI split; AF and ankle swelling (cilnidipine) added; "Why these drugs?" and six example cases.
 - Not followed: lifestyle alone for 3–6 months at 140–159/90–99. IGH-V and ICMR both start medicine there, and the guide's own Case 1 does too. In asthma with heart disease no beta-blocker is written, because ICMR lists asthma as a contraindication. Nifedipine ER is named in pregnancy without a dose, because the guide gives none.
 - For the guide: lorundrostat was approved by the FDA (announced 21 Dec 2026), so its "decision due 22 December" is out of date.
+
+## 157. Hypertension app: learn it, then treat it (29 Dec 2026)
+- Owner: BP Rx alone was too short; wants a complete app that teaches hypertension and then treats it. `/hypertension` (noindex, unlinked) replaces `/bp-rx`, which is now its Treat tab.
+- Learn: 14 short lessons (`data/hypertension/lessons.json`, 71 cards, 21 questions, 12 drawings to touch), built from the owner's guide. Drugs: 36 entries in 5 classes. Cases: the guide's 7, decide first, then "See the prescription" opens Treat with that patient; 6 quick-recall cards. All tabs are open from the start.
+- Home screen: a patient at 178/106 whose BP falls with each lesson finished, to 124/76. Progress is kept in the browser only (`medwise-htn`).
+- Code: `lib/htn.ts`, `components/htn/`, tests/htn.test.ts (cases and Treat must agree). React Bits: SplitText, CountUp, SpotlightCard, StarBorder, PixelCard. Right answers are rotated out of first place by `turn`.
+- Content is unreviewed. Points not from the guide: IGH-V (risk doubling, lifestyle falls, stroke BP limits, 1 in 12 controlled) and general teaching written for the wrong-answer notes.

@@ -3,7 +3,6 @@
 import { useRef, useState } from 'react';
 import { ArrowUpRight, Ban, Check, ChevronDown, RotateCcw } from 'lucide-react';
 import { FLAGS, planBp, validBp, type Age, type BpRxData, type Flag, type Plan, type Taking } from '@/lib/bpRx';
-import SplitText from '../reactbits/SplitText';
 import StarBorder from '../reactbits/StarBorder';
 import { Glow } from '../GlanceCard';
 import { cx } from '../ui';
@@ -12,12 +11,13 @@ const AGES: { id: Age; label: string }[] = [{ id: 'under65', label: '<65' }, { i
 const TAKING: { id: Taking; label: string }[] = [{ id: 0, label: 'None' }, { id: 1, label: '1' }, { id: 2, label: '2' }, { id: 3, label: '3' }];
 const TONE: Record<Plan['tone'], string> = { refer: 'text-[#b0202e]', ask: 'text-[#b0202e]', write: 'text-ink', hold: 'text-[#8a5a00]', good: 'text-[#1f6b43]' };
 
-export function BpRx({ data }: { data: BpRxData }) {
-  const [sys, setSys] = useState('');
-  const [dia, setDia] = useState('');
-  const [age, setAge] = useState<Age>();
-  const [taking, setTaking] = useState<Taking>(0);
-  const [flags, setFlags] = useState<Flag[]>([]);
+/** `start` opens the slip on a ready patient, for example one from the Cases tab. */
+export function BpRx({ data, start }: { data: BpRxData; start?: Omit<BpRxData['cases'][number], 'label'> }) {
+  const [sys, setSys] = useState(start ? String(start.sys) : '');
+  const [dia, setDia] = useState(start ? String(start.dia) : '');
+  const [age, setAge] = useState<Age | undefined>(start?.age);
+  const [taking, setTaking] = useState<Taking>(start?.taking ?? 0);
+  const [flags, setFlags] = useState<Flag[]>((start?.flags ?? []) as Flag[]);
   const [danger, setDanger] = useState<boolean>();
   const diaRef = useRef<HTMLInputElement>(null);
 
@@ -34,9 +34,9 @@ export function BpRx({ data }: { data: BpRxData }) {
 
   const bpBox = 'h-16 w-full min-w-0 rounded-xl border border-bench-rule bg-bench text-center font-mono text-4xl text-bench-ink placeholder:text-bench-muted/40 focus-visible:border-agar focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-agar';
   return (
-    <div className="pt-3 sm:pt-10">
+    <div>
       <div className="flex items-end justify-between gap-4 max-sm:items-center">
-        <h1 className="font-title text-[clamp(1.875rem,8vw,3.5rem)] leading-none" aria-label="BP Rx"><SplitText text="BP Rx" tag="span" effect="rise" splitType="words" textAlign="left" trigger="load" accentColor="#a796ff" /></h1>
+        <h1 className="font-title text-3xl leading-none">What to write</h1>
         <button type="button" onClick={clear} className="inline-flex min-h-11 items-center gap-2 px-2 text-bench-muted hover:text-bench-ink"><RotateCcw className="size-4" aria-hidden />New patient</button>
       </div>
 
@@ -70,8 +70,7 @@ export function BpRx({ data }: { data: BpRxData }) {
       </div>
 
       <div className="mt-8 border-t border-bench-rule pt-4 text-[0.9688rem] text-bench-muted">
-        <p>Draft under review. For education only, not yet for treating real patients.</p>
-        <p className="mt-1">Not covered: children, breastfeeding, dialysis, acute stroke, and hypertension with a known secondary cause.</p>
+        <p>Not covered: children, breastfeeding, dialysis, acute stroke, and hypertension with a known secondary cause.</p>
         <p className="mt-2 flex flex-wrap gap-x-5">
           {Object.values(data.sources).map((s) => <a key={s.url} href={s.url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1 text-agar underline-offset-4 hover:underline">{s.short}<ArrowUpRight className="size-4" aria-hidden /></a>)}
         </p>

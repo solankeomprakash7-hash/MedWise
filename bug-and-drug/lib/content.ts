@@ -11,6 +11,7 @@ import type { AmrtgEntry } from './amrtg';
 import { OrderSpecSchema } from './order';
 import { TbEntrySchema } from './tb';
 import { BpRxSchema } from './bpRx';
+import { HtnSchema } from './htn';
 
 export const ROOT = process.cwd();
 const read = (rel: string) => JSON.parse(fs.readFileSync(path.join(/*turbopackIgnore: true*/ ROOT, rel), 'utf8'));
@@ -114,6 +115,7 @@ export const AmrsnEntrySchema = z.object({
 export type AmrsnEntry = z.infer<typeof AmrsnEntrySchema>;
 /** ICMR AMRSN 2025 susceptibility %, by OPD/ward/ICU (or region for S. Typhi). */
 export const loadAmrsn = () => z.object({ source: z.string(), entries: z.array(AmrsnEntrySchema) }).parse(read('data/amrsn-2025.json'));
+export const loadHtn = () => HtnSchema.parse({ lessons: read('data/hypertension/lessons.json'), drugs: read('data/hypertension/drugs.json'), ...(read('data/hypertension/cases.json') as object) });
 export const loadBpRx = () => BpRxSchema.parse(read('data/bp-rx/bp-rx.json'));
 export const loadCases = () => readDir('data/cases').map((f) => CaseSchema.parse(f.data));
 

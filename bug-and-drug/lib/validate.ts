@@ -64,6 +64,7 @@ export function validateContent(): { problems: string[]; summary: Record<string,
   for (const r of attempt('data/india-doses.json', C.loadIndiaDoses) ?? []) if (!drugIds.has(r.drug)) problems.push(`india-doses: unknown drug "${r.drug}"`);
   attempt('data/surgery-guide.json', C.loadSurgeryGuide);
   attempt('data/bp-rx/bp-rx.json', C.loadBpRx);
+  attempt('data/hypertension', C.loadHtn);
   attempt('data/surgery-why.json', C.loadSurgeryWhy);
   attempt('data/surgery-infections.json', C.loadSurgeryInfections);
   const proph = attempt('data/surgical-prophylaxis.json', C.loadSurgicalProphylaxis);
