@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Container } from '@/components/ui';
+import { WardTabs } from '@/components/ward/WardTabs';
+import { WardGate } from '@/components/ward/WardGate';
 import { Gradient } from '@/components/Gradient';
 import { SpecialtyFinder } from '@/components/finder/SpecialtyFinder';
 import { specialtyItems } from '@/lib/specialties';
@@ -42,6 +44,7 @@ export default function SurgeryPage() {
   const items = specialtyItems().filter((it) => it.section === 'Surgery' || (it.section === 'Obs & Gynae' && it.group === 'Operations'));
   return (
     <>
+      <WardTabs active="/surgery" />
       <section className="border-b border-bench-rule bg-bench text-bench-ink">
         <Container className="py-7 sm:py-10">
           <p className="label !text-[0.8125rem]"><Gradient on="bench">Before surgery · NCDC–ICMR 2025 first</Gradient></p>
@@ -51,12 +54,8 @@ export default function SurgeryPage() {
           </p>
         </Container>
       </section>
-      <Container className="pt-5">
-        <aside aria-label="Clinical decision support disclaimer" className="rounded-[12px] border border-rule-strong bg-paper p-3.5 text-[0.9375rem] leading-snug">
-          <p><strong>Clinical decision support only.</strong> These are guideline recommendations; the final decision rests with the treating clinician’s judgement.</p>
-        </aside>
-      </Container>
       <Container className="pb-16 pt-5">
+        <WardGate>
         <SpecialtyFinder items={items} />
 
         <section aria-labelledby="flow" className="mt-6 rounded-[14px] border border-rule bg-cream-raised p-5">
@@ -169,6 +168,7 @@ export default function SurgeryPage() {
         </details>
 
         <p className="mt-6 text-[0.875rem] text-muted">For education only. Follow your local antibiogram, hospital policy and treating consultant. <Link href="/paediatrics" className="underline">Paediatric doses</Link></p>
+        </WardGate>
       </Container>
     </>
   );

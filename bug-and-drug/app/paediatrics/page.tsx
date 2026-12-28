@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { Container } from '@/components/ui';
-import { ReferenceTabs } from '@/components/reference';
+import { WardTabs } from '@/components/ward/WardTabs';
+import { WardGate } from '@/components/ward/WardGate';
 import { Gradient } from '@/components/Gradient';
 import { SpecialtyFinder } from '@/components/finder/SpecialtyFinder';
 import { specialtyItems } from '@/lib/specialties';
@@ -14,6 +14,7 @@ export const metadata: Metadata = {
 export default function PaediatricsPage() {
   return (
     <>
+      <WardTabs active="/paediatrics" />
       <section className="border-b border-bench-rule bg-bench text-bench-ink">
         <Container className="py-7 sm:py-10">
           <p className="label !text-[0.8125rem]"><Gradient on="bench">IAP, ICMR and WHO</Gradient></p>
@@ -24,15 +25,15 @@ export default function PaediatricsPage() {
         </Container>
       </section>
       <Container className="pb-16 pt-5">
-        <div className="mb-5"><ReferenceTabs active="/paediatrics" /></div>
+        <WardGate>
         <SpecialtyFinder items={specialtyItems().filter((it) => it.section === 'Paediatrics')} />
         <section aria-labelledby="soon" className="mt-10 rounded-[14px] border border-dashed border-rule-strong bg-cream-raised p-5">
           <h2 id="soon" className="font-title text-[1.25rem] font-extrabold">More specialties</h2>
           <ul className="mt-3 flex flex-wrap gap-2">
-            <li><Link href="/surgery" className="inline-flex min-h-11 items-center rounded-full bg-marker px-4 font-semibold text-cream">Surgical prophylaxis →</Link></li>
             <li className="inline-flex min-h-10 items-center gap-2 rounded-full border border-rule-strong px-3.5 font-semibold text-ink-soft">Obs & Gynae <span className="label rounded-full bg-gold-wash px-2 !text-[0.6875rem] text-gold-ink">Under review</span></li>
           </ul>
         </section>
+        </WardGate>
       </Container>
     </>
   );

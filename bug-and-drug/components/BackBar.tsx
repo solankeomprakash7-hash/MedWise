@@ -18,7 +18,7 @@ const LABEL: Record<string, string> = {
   '/waitlist': 'Waitlist', '/links': 'Links', '/admin': 'Admin', '/design': 'Design',
 };
 // Screens that live under a tab without sharing its address.
-const PARENT: Record<string, string> = { practice: '/learn', paediatrics: '/reference', surgery: '/ward' };
+const PARENT: Record<string, string> = { practice: '/learn', paediatrics: '/ward', surgery: '/ward' };
 const NO_PAGE = new Set(['/ward/drugs', '/account/finish']);
 const NAV_KEY = 'bd_nav_depth';
 const nice = (slug: string) => decodeURIComponent(slug).replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());

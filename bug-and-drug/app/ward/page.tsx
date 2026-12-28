@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { Baby } from 'lucide-react';
 import { Container } from '@/components/ui';
 import { WardMode } from '@/components/ward/WardMode';
+import { WardTabs } from '@/components/ward/WardTabs';
 import { WardGate } from '@/components/ward/WardGate';
 import { DrugFinder } from '@/components/ward/DrugFinder';
 import { loadAllDrugs, loadAmrtg, loadAmrtgMeta, loadDrugClasses, loadSources } from '@/lib/content';
@@ -25,17 +24,13 @@ export default function WardPage() {
   const cls = Object.fromEntries(loadDrugClasses().map((c) => [c.id, c.name]));
   const finder = loadAllDrugs().map((d) => ({ id: d.id, name: d.name, aka: d.aka, brands: d.brands, cls: cls[d.class] ?? d.class }));
   return (
-    <Container className="py-8 sm:py-12">
+    <>
+    <WardTabs active="/ward" />
+    <Container className="py-6 sm:py-10">
       <WardGate>
-        <WardMode finder={<>
-          <DrugFinder drugs={finder} />
-          <Link href="/paediatrics" className="group mt-4 flex min-h-16 items-center gap-4 rounded-[12px] border border-rule-strong bg-cream-raised px-4 py-3 hover:border-ink">
-            <Baby className="size-6 shrink-0 text-marker" aria-hidden />
-            <span className="flex-1"><span className="block font-semibold">Paediatrics: children’s doses</span><span className="block text-[0.9375rem] text-ink-soft">By condition or drug, from IAP, ICMR and WHO, with a weight calculator.</span></span>
-            <span aria-hidden className="text-marker transition-transform group-hover:translate-x-1">→</span>
-          </Link>
-        </>} entries={entries} drugs={drugs} checkedOn={loadAmrtgMeta().checked_on} />
+        <WardMode finder={<DrugFinder drugs={finder} />} entries={entries} drugs={drugs} checkedOn={loadAmrtgMeta().checked_on} />
       </WardGate>
     </Container>
+    </>
   );
 }

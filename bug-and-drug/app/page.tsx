@@ -157,7 +157,7 @@ export default function Landing() {
             <nav aria-label="By specialty" className="mt-4">
               <p className="label !text-[0.6875rem] text-bench-muted">Jump to</p>
               <div className="mt-1.5 flex flex-wrap gap-2">
-                {[['Paediatrics', '/paediatrics'], ['Ward (medicine)', '/ward'], ['Interactions', '/reference/interactions']].map(([l, h]) => (
+                {[['Medicine (Ward)', '/ward'], ['Surgery', '/surgery'], ['Paediatrics', '/paediatrics'], ['Interactions', '/reference/interactions']].map(([l, h]) => (
                   <Link key={l} href={h} className="inline-flex min-h-10 items-center rounded-full border border-bench-rule bg-bench-raised px-3.5 text-[0.9375rem] font-semibold text-bench-ink hover:border-agar hover:text-agar">{l}</Link>
                 ))}
               </div>
