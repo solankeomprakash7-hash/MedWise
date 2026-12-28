@@ -459,3 +459,9 @@ Read this first in any new session. It records what is done, what is next, and e
 - Sources: IGH-V 2025–26 and the ICMR workflow 2026 only. Where they disagree the slip says so ("Your call"). Severe pregnancy BP is referred from 160/110 (IGH-V calls 170/110 the emergency); IGH-V's Table 23 lists methyldopa both for and against pregnancy, and its text, which recommends it, was followed.
 - React Bits: SplitText title, SpotlightCard panel, StarBorder round the slip. Doses are never animated, for safety.
 - Not to go public before a regulatory opinion: a tool that suggests treatment for a real patient may count as medical software under the CDSCO guidance (see 154).
+
+## 156. BP Rx follows the owner's own hypertension guide (29 Dec 2026)
+- Owner sent "Starting an antihypertensive: a module-by-module approach" (15 Dec 2026). It is kept out of this public repo; its choices are now the rules of BP Rx. Still one screen, not 11 modules.
+- Changed to match it: target below 130/80 (120–129/70–79 under 65 with diabetes, kidney, heart disease or stroke; systolic 130–150 if frail or 80+); full doses of the pair before the third class; spironolactone fourth (potassium below 4.5, eGFR above 45); bloods at 1–2 weeks, review at 4; angina and past MI split; AF and ankle swelling (cilnidipine) added; "Why these drugs?" and six example cases.
+- Not followed: lifestyle alone for 3–6 months at 140–159/90–99. IGH-V and ICMR both start medicine there, and the guide's own Case 1 does too. In asthma with heart disease no beta-blocker is written, because ICMR lists asthma as a contraindication. Nifedipine ER is named in pregnancy without a dose, because the guide gives none.
+- For the guide: lorundrostat was approved by the FDA (announced 21 Dec 2026), so its "decision due 22 December" is out of date.

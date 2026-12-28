@@ -1,37 +1,130 @@
 {
   "reviewed": false,
   "sources": {
-    "igh5": { "short": "IGH-V 2025–26", "url": "https://japi.org/assets/announcment/JAPI%20May%20Hypertension%20%202026%20binder_low.pdf" },
-    "icmr": { "short": "ICMR workflow 2026", "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1778941063_hypertensioninadults_final.pdf" }
+    "igh5": {
+      "short": "IGH-V 2025–26",
+      "url": "https://japi.org/assets/announcment/JAPI%20May%20Hypertension%20%202026%20binder_low.pdf"
+    },
+    "icmr": {
+      "short": "ICMR workflow 2026",
+      "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1778941063_hypertensioninadults_final.pdf"
+    }
   },
   "drugs": {
-    "telmisartan": { "name": "Telmisartan", "start": "40 mg", "low": "40 mg", "full": "80 mg", "how": "once daily" },
-    "losartan": { "name": "Losartan", "start": "50 mg", "low": "50 mg", "full": "100 mg", "how": "once daily" },
-    "ramipril": { "name": "Ramipril", "start": "2.5 mg", "low": "1.25 mg", "full": "10 mg", "how": "once daily" },
-    "perindopril": { "name": "Perindopril", "start": "4 mg", "low": "2 mg", "full": "8 mg", "how": "once daily" },
-    "amlodipine": { "name": "Amlodipine", "start": "5 mg", "low": "2.5 mg", "full": "10 mg", "how": "once daily" },
-    "chlorthalidone": { "name": "Chlorthalidone", "start": "12.5 mg", "low": "6.25 mg", "full": "25 mg", "how": "once daily, morning" },
-    "indapamide": { "name": "Indapamide SR", "start": "1.5 mg", "low": "1.5 mg", "full": "1.5 mg", "how": "once daily, morning" },
-    "metoprolol": { "name": "Metoprolol succinate", "start": "50 mg", "low": "25 mg", "full": "100 mg", "how": "once daily" },
-    "labetalol": { "name": "Labetalol", "start": "100 mg", "low": "100 mg", "full": "400 mg", "how": "twice daily" },
-    "methyldopa": { "name": "Methyldopa", "start": "250 mg", "low": "250 mg", "full": "750 mg", "how": "twice daily" },
-    "spironolactone": { "name": "Spironolactone", "start": "25 mg", "low": "25 mg", "full": "25 mg", "how": "once daily" }
+    "telmisartan": {
+      "name": "Telmisartan",
+      "start": "40 mg",
+      "low": "40 mg",
+      "full": "80 mg",
+      "how": "once daily",
+      "pick": "Lasts about 24 hours. As good as ramipril for heart outcomes in ONTARGET."
+    },
+    "losartan": {
+      "name": "Losartan",
+      "start": "50 mg",
+      "low": "50 mg",
+      "full": "100 mg",
+      "how": "once daily",
+      "pick": "The only ARB that lowers uric acid."
+    },
+    "ramipril": {
+      "name": "Ramipril",
+      "start": "2.5 mg",
+      "low": "1.25 mg",
+      "full": "10 mg",
+      "how": "once daily",
+      "pick": "Strong outcome record after an MI and in high-risk patients (HOPE)."
+    },
+    "perindopril": {
+      "name": "Perindopril",
+      "start": "4 mg",
+      "low": "2 mg",
+      "full": "8 mg",
+      "how": "once daily",
+      "pick": "Tested with indapamide after stroke (PROGRESS)."
+    },
+    "amlodipine": {
+      "name": "Amlodipine",
+      "start": "5 mg",
+      "low": "2.5 mg",
+      "full": "10 mg",
+      "how": "once daily",
+      "pick": "Most outcome evidence of its class, cheap, and a missed dose is forgiven."
+    },
+    "chlorthalidone": {
+      "name": "Chlorthalidone",
+      "start": "12.5 mg",
+      "low": "6.25 mg",
+      "full": "25 mg",
+      "how": "once daily, morning",
+      "pick": "Lasts 40–60 hours. Used in the big outcome trials."
+    },
+    "indapamide": {
+      "name": "Indapamide SR",
+      "start": "1.5 mg",
+      "low": "1.5 mg",
+      "full": "1.5 mg",
+      "how": "once daily, morning",
+      "pick": "Fewest metabolic side effects. Good outcome data in stroke and the elderly."
+    },
+    "metoprolol": {
+      "name": "Metoprolol succinate",
+      "start": "50 mg",
+      "low": "25 mg",
+      "full": "100 mg",
+      "how": "once daily",
+      "pick": "Use the succinate form. Never stop it suddenly in heart disease."
+    },
+    "labetalol": {
+      "name": "Labetalol",
+      "start": "100 mg",
+      "low": "100 mg",
+      "full": "400 mg",
+      "how": "twice daily",
+      "pick": "Long used in pregnancy."
+    },
+    "methyldopa": {
+      "name": "Methyldopa",
+      "start": "250 mg",
+      "low": "250 mg",
+      "full": "750 mg",
+      "how": "twice daily",
+      "pick": "Long safety record in pregnancy. Avoid after delivery: depression."
+    },
+    "spironolactone": {
+      "name": "Spironolactone",
+      "start": "25 mg",
+      "low": "25 mg",
+      "full": "25 mg",
+      "how": "once daily",
+      "pick": "Best fourth drug in PATHWAY-2."
+    },
+    "cilnidipine": {
+      "name": "Cilnidipine",
+      "start": "10 mg",
+      "low": "5 mg",
+      "full": "10 mg",
+      "how": "once daily",
+      "pick": "Less ankle swelling in small trials. No proof yet that it prevents strokes or MIs."
+    }
   },
   "why": {
-    "standard": "Two drugs in one pill is the usual start. An ARB with amlodipine works for most adults.",
-    "dm": "In diabetes an ARB or ACE inhibitor comes first, for the kidneys. Most patients need two drugs.",
-    "ckd": "In kidney disease an ARB or ACE inhibitor comes first, above all with albumin in the urine.",
+    "standard": "Two drugs in one pill is the usual start. An ARB with amlodipine suits most adults.",
+    "dm": "In diabetes an ARB or ACE inhibitor comes first. Albumin still in the urine at full dose? Swap amlodipine for cilnidipine.",
+    "ckd": "In kidney disease an ARB or ACE inhibitor comes first. Albumin still in the urine at full dose? Swap amlodipine for cilnidipine.",
     "gout": "Losartan lowers uric acid. Thiazides raise it.",
     "stroke": "After a stroke, an ACE inhibitor with indapamide cut repeat strokes in PROGRESS. Not for the acute stroke itself.",
     "strokeArb": "After a stroke, a RAAS blocker with a diuretic. An ARB here, because an ACE inhibitor does not suit.",
-    "ihd": "After an MI or with angina, a beta-blocker leads.",
     "ihdNoBeta": "Asthma rules out a beta-blocker. An ACE inhibitor or ARB protects after an MI, and amlodipine helps angina.",
-    "hf": "In heart failure with a low ejection fraction, an ACE inhibitor or ARB comes first. Add carvedilol at a low dose once stable.",
+    "hf": "First of the four heart failure drugs. Once stable, add bisoprolol or carvedilol, then spironolactone and an SGLT2 inhibitor.",
     "pregnant": "Labetalol, methyldopa and long-acting nifedipine are the choices here.",
     "gentle": "Aged 80 or over, or frail: start with one drug at a low dose and go slowly.",
     "noRaas": "An ACE inhibitor or ARB is not safe here, so amlodipine leads.",
-    "triple": "Add another class before pushing the first drugs to full dose.",
-    "full": "Take each drug to the highest dose tolerated."
+    "full": "Full doses first, then the next class.",
+    "mi": "After an MI: a beta-blocker with an ACE inhibitor or ARB.",
+    "angina": "In angina: a beta-blocker with amlodipine.",
+    "af": "A beta-blocker controls the rate. An ARB goes with it.",
+    "afNoBeta": "Asthma rules out a beta-blocker, so rate control needs its own plan."
   },
   "avoid": {
     "raasPreg": "ACE inhibitor or ARB: harms the baby",
@@ -45,5 +138,62 @@
     "ndhpHf": "Verapamil, diltiazem and alpha-blockers",
     "aceCough": "ACE inhibitors: cough again",
     "raasWomen": "ACE inhibitor or ARB if she could be pregnant"
-  }
+  },
+  "cases": [
+    {
+      "label": "Clerk, 48, well",
+      "sys": 156,
+      "dia": 96,
+      "age": "under65",
+      "taking": 0,
+      "flags": []
+    },
+    {
+      "label": "Gout, 62",
+      "sys": 162,
+      "dia": 94,
+      "age": "under65",
+      "taking": 0,
+      "flags": [
+        "gout"
+      ]
+    },
+    {
+      "label": "Diabetes, swollen ankles",
+      "sys": 148,
+      "dia": 88,
+      "age": "under65",
+      "taking": 0,
+      "flags": [
+        "dm",
+        "swelling"
+      ]
+    },
+    {
+      "label": "Wants a baby, 34",
+      "sys": 150,
+      "dia": 100,
+      "age": "under65",
+      "taking": 0,
+      "flags": [
+        "planning"
+      ]
+    },
+    {
+      "label": "On three drugs, 66",
+      "sys": 156,
+      "dia": 90,
+      "age": "65to79",
+      "taking": 3,
+      "flags": []
+    },
+    {
+      "label": "No symptoms, 55",
+      "sys": 210,
+      "dia": 124,
+      "age": "under65",
+      "taking": 0,
+      "flags": []
+    }
+  ]
 }

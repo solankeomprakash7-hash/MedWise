@@ -4,9 +4,10 @@ import { z } from 'zod';
 export const BpRxSchema = z.object({
   reviewed: z.boolean(),
   sources: z.record(z.string(), z.object({ short: z.string().min(1), url: z.string().url() })),
-  drugs: z.record(z.string(), z.object({ name: z.string().min(1), start: z.string().min(1), low: z.string().min(1), full: z.string().min(1), how: z.string().min(1) })),
+  drugs: z.record(z.string(), z.object({ name: z.string().min(1), start: z.string().min(1), low: z.string().min(1), full: z.string().min(1), how: z.string().min(1), pick: z.string().min(1) })),
   why: z.record(z.string(), z.string().min(1)),
   avoid: z.record(z.string(), z.string().min(1)),
+  cases: z.array(z.object({ label: z.string().min(1), sys: z.number(), dia: z.number(), age: z.enum(['under65', '65to79', '80plus']), taking: z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)]), flags: z.array(z.string()) })),
 });
 export type BpRxData = z.infer<typeof BpRxSchema>;
 
@@ -14,12 +15,15 @@ export type Age = 'under65' | '65to79' | '80plus';
 export const FLAGS = [
   { id: 'dm', label: 'Diabetes' },
   { id: 'ckd', label: 'Kidney' },
-  { id: 'ihd', label: 'Angina, MI' },
   { id: 'hf', label: 'Heart failure' },
+  { id: 'angina', label: 'Angina' },
+  { id: 'mi', label: 'Past MI' },
+  { id: 'af', label: 'AF' },
   { id: 'stroke', label: 'Past stroke' },
   { id: 'gout', label: 'Gout' },
   { id: 'asthma', label: 'Asthma' },
   { id: 'cough', label: 'ACEi cough' },
+  { id: 'swelling', label: 'Ankle swelling' },
   { id: 'noRaas', label: 'ACEi/ARB unsafe' },
   { id: 'frail', label: 'Frail, dizzy' },
   { id: 'pregnant', label: 'Pregnant' },
@@ -34,6 +38,8 @@ export type Plan = {
   title: string;
   note?: string;
   drugs: { id: string; dose: 'start' | 'low' | 'full' }[];
+  /** The drug to add if those above are already at full dose. */
+  add?: string;
   /** 'or' = choose one of the drugs; 'and' = give them together. */
   join: 'and' | 'or';
   why?: string;
@@ -48,15 +54,15 @@ export const validBp = (sys: number, dia: number) => sys >= 60 && sys <= 300 && 
 export function planBp({ sys, dia, age, flags, taking, danger }: Input): Plan {
   const has = (f: Flag) => flags.includes(f);
   const pregnancy = has('pregnant') || has('planning');
-  const cvd = has('ihd') || has('hf') || has('stroke');
+  const cvd = has('angina') || has('mi') || has('hf') || has('stroke');
+  const cardiac = has('angina') || has('mi') || has('af');
   const highRisk = has('dm') || has('ckd') || cvd;
   const old = age === '80plus';
   const gentle = old || has('frail');
   const target = pregnancy ? 'Below 140/90'
-    : old ? 'Below 150/90, then 130–140/70–80 if tolerated'
-    : highRisk ? 'Below 130/80 if tolerated'
-    : age === '65to79' ? '130–140/70–80'
-    : '130/80 or lower';
+    : gentle ? 'Systolic 130–150, by standing BP'
+    : highRisk && age === 'under65' ? '120–129/70–79'
+    : 'Below 130/80';
   const base = { drugs: [], join: 'and' as const, avoid: [], checks: [], target };
 
   // 1. Emergencies come before everything else.
@@ -68,31 +74,29 @@ export function planBp({ sys, dia, age, flags, taking, danger }: Input): Plan {
   // 2. Is there anything to treat?
   const raised = sys >= 140 || dia >= 90;
   const atGoal = pregnancy ? !raised
-    : old ? sys < 150 && dia < 90
-    : highRisk ? sys < 130 && dia < 80
-    : age === '65to79' ? !raised
-    : sys <= 130 && dia <= 80;
+    : gentle ? sys < 150 && dia < 90
+    : sys < 130 && dia < 80;
   if (taking > 0) {
     if (sys < 120 || (atGoal && dia < 70)) return { ...base, tone: 'hold', title: 'BP is low. Add nothing.', note: 'Ask about dizziness and falls, check standing BP, and consider stepping down.' };
     if (atGoal) return { ...base, tone: 'good', title: 'At target. Same tablets.', note: 'Check that the tablets are taken every day.' };
-    if (!raised && !highRisk) return { ...base, tone: 'hold', title: 'Your call', note: 'ICMR accepts below 140/90. IGH-V aims for 130/80 under 65 and would step up.' };
+    if (!raised && !highRisk) return { ...base, tone: 'hold', title: 'Your call', note: 'Below 130/80 is better if tolerated. ICMR accepts below 140/90.' };
   } else if (!raised) {
-    if (highRisk && !pregnancy && !old && (sys >= 130 || dia >= (has('ckd') ? 80 : 85))) return { ...base, tone: 'hold', title: 'Lifestyle first', note: 'Still 130 or more after 3 months? Then start tablets, because of the other illness. With albumin in the urine, start now.' };
+    if (highRisk && !pregnancy && !gentle && (sys >= 130 || dia >= (has('ckd') ? 80 : 85))) return { ...base, tone: 'hold', title: 'Lifestyle first', note: 'Still 130 or more after 3 months? Then start tablets, because of the other illness. With albumin in the urine, start now.' };
     return { ...base, tone: 'good', title: 'No BP tablet today', note: sys >= 120 || dia >= 80 ? 'Salt under 5 g a day, 30 minutes of activity, no tobacco or alcohol. Check BP at every visit.' : 'Normal BP. Check again at the next visit.' };
-  } else if (old && sys < 150 && dia < 90) return { ...base, tone: 'hold', title: 'Your call', note: 'ICMR accepts below 150/90 from age 80. IGH-V allows starting from 140.' };
+  } else if (gentle && !pregnancy && sys < 150 && dia < 90) return { ...base, tone: 'hold', title: 'Your call', note: 'ICMR accepts below 150/90 from age 80. IGH-V allows starting from 140.' };
 
   // 3. What to write.
   const checks: string[] = [];
   if (taking > 0) checks.push('Taking the tablets daily? Painkillers (NSAIDs)? Salt?');
   else if (sys < 160 && dia < 100) checks.push('Confirm first: high on two visits, or 135/85 or more at home');
-  const next = severe ? 'See again within 1 week. Bring BP down over 24–48 hours, with no IV drugs.' : 'See again in 2–4 weeks. Still high: step up.';
-  const write = (ids: string[], why: string, over: Partial<Plan> = {}): Plan => ({ ...base, tone: 'write', title: taking ? 'Step up to' : 'Write', drugs: ids.map((id) => ({ id, dose: gentle ? 'low' : 'start' })), why, checks, next, avoid, ...over });
+  const next = severe ? 'See again within 1 week. Bring BP down over 24–48 hours, with no IV drugs.' : 'See again in 4 weeks. Still high: step up.';
+  const write = (ids: string[], why: string, over: Partial<Plan> = {}): Plan => ({ ...base, tone: 'write', title: taking ? 'Step up to' : 'Write', drugs: ids.map((id) => ({ id, dose: gentle ? 'low' : 'start' })), why, checks: [...checks, ...(ids.some((d) => d === 'chlorthalidone' || d === 'indapamide') ? ['Sodium and potassium 2–4 weeks after starting the diuretic'] : [])], next, avoid, ...over });
 
   const avoid: string[] = [];
   if (pregnancy) {
     avoid.push('raasPreg', 'thzPreg');
     if (has('asthma')) avoid.push('bbAsthma');
-    if (has('hf') || has('ihd') || has('ckd') || has('noRaas')) return { ...base, tone: 'refer', title: 'Needs a specialist', note: 'Pregnancy with heart or kidney disease, or a high potassium, is beyond this tool.', avoid };
+    if (has('hf') || cardiac || has('ckd') || has('noRaas')) return { ...base, tone: 'refer', title: 'Needs a specialist', note: 'Pregnancy with heart or kidney disease, or a high potassium, is beyond this tool.', avoid };
     return write(has('asthma') ? ['methyldopa'] : ['labetalol', 'methyldopa'], 'pregnant', {
       join: 'or', title: taking ? 'Change or step up with obstetrics' : 'Write one of',
       checks: [...checks, 'Urine protein, platelets, liver enzymes, creatinine'],
@@ -107,10 +111,10 @@ export function planBp({ sys, dia, age, flags, taking, danger }: Input): Plan {
   if (!thiazide) avoid.push('thzGout');
   if (!beta) avoid.push('bbAsthma');
   if (has('cough') && raas) avoid.push('aceCough');
-  if (raas) checks.push('Creatinine and potassium now and within 4 weeks. Creatinine up 30% or more: stop and look for a cause');
+  if (raas) checks.push('Creatinine and potassium now and at 1–2 weeks. Creatinine up more than 30%: stop and look for a cause');
   if (has('ckd')) checks.push('Creatinine above 3 mg/dL: ask nephrology first');
   if (has('dm') || has('ckd')) checks.push('Urine albumin–creatinine ratio');
-  if (gentle) checks.push('Standing BP, and sodium if on a diuretic');
+  if (gentle || age !== 'under65') checks.push('Standing BP');
 
   if (has('hf')) {
     avoid.push('ndhpHf');
@@ -120,32 +124,46 @@ export function planBp({ sys, dia, age, flags, taking, danger }: Input): Plan {
 
   // First and second choice, then what is left to add. Every list is already free of unsafe classes.
   const arb = has('gout') ? 'losartan' : 'telmisartan';
+  const ccb = has('swelling') ? 'cilnidipine' : 'amlodipine';
   const diuretic = has('stroke') ? 'indapamide' : 'chlorthalidone';
   let order: string[];
   let why: string;
-  if (has('ihd') && beta) {
-    order = ['metoprolol', ...(raas ? [has('cough') ? arb : 'ramipril'] : []), 'amlodipine', ...(thiazide ? [diuretic] : [])];
-    why = 'ihd';
+  if (cardiac && beta) {
+    // After an MI the RAAS blocker comes before the CCB; in angina alone the CCB comes first.
+    const a = raas ? [has('cough') || !(has('mi') || has('angina')) ? arb : 'ramipril'] : [];
+    order = ['metoprolol', ...(has('angina') && !has('mi') ? [ccb, ...a] : [...a, ccb]), ...(thiazide ? [diuretic] : [])];
+    why = has('mi') ? 'mi' : has('angina') ? 'angina' : 'af';
     avoid.push('ndhp', 'bbBlock');
   } else if (has('stroke') && raas && thiazide) {
-    order = [has('cough') ? 'telmisartan' : 'perindopril', 'indapamide', 'amlodipine'];
+    order = [has('cough') ? 'telmisartan' : 'perindopril', 'indapamide', ccb];
     why = has('cough') ? 'strokeArb' : 'stroke';
   } else if (!raas) {
-    order = ['amlodipine', ...(thiazide ? [diuretic] : [])];
+    order = [ccb, ...(thiazide ? [diuretic] : [])];
     why = 'noRaas';
   } else {
-    order = [has('ihd') && !has('cough') ? 'ramipril' : arb, 'amlodipine', ...(thiazide ? [diuretic] : [])];
-    why = has('ihd') ? 'ihdNoBeta' : has('gout') ? 'gout' : has('ckd') ? 'ckd' : has('dm') ? 'dm' : 'standard';
-    if (gentle && !has('dm') && !has('ckd') && !has('ihd')) order = ['amlodipine', ...order.filter((d) => d !== 'amlodipine')];
+    order = [(has('mi') || has('angina')) && !has('cough') ? 'ramipril' : arb, ccb, ...(thiazide ? [diuretic] : [])];
+    why = has('mi') || has('angina') ? 'ihdNoBeta' : has('af') ? 'afNoBeta' : has('gout') ? 'gout' : has('ckd') ? 'ckd' : has('dm') ? 'dm' : 'standard';
+    if (gentle && !has('dm') && !has('ckd') && !cardiac) order = [ccb, ...order.filter((d) => d !== ccb)];
   }
 
-  if (taking === 0) return gentle ? write(order.slice(0, 1), 'gentle') : write(order.slice(0, 2), why);
-  if (taking === 1) return write(order.slice(0, 2), why, order.length > 1 ? { note: 'Already on one of these? Add the other.' } : { note: 'If already on it, go up slowly to 10 mg. A second drug needs a specialist.' });
-  if (taking > 1 && order.length > taking) return write(order.slice(0, taking + 1), 'triple', { note: 'Keep what he or she takes from this list and add what is missing.' });
-  // Nothing safe is left to add: full doses (half-way for the frail), then spironolactone.
-  return write(order, 'full', {
+  const swap = has('swelling') ? 'Already on amlodipine? First try a lower dose with an ARB. Still swollen: stop it and give cilnidipine.' : undefined;
+  if (taking === 0) {
+    if (gentle) return write(order.slice(0, 1), 'gentle', { note: swap });
+    const mild = sys < 160 && dia < 100 && why === 'standard';
+    return write(order.slice(0, 2), why, { note: swap ?? (mild ? 'Low risk? One of these alone is enough to start.' : undefined) });
+  }
+  if (taking === 1) return write(order.slice(0, 2), why, { note: swap ?? (order.length > 1 ? 'Already on one of these? Add the other.' : 'Already on it? Go up slowly to full dose. A second drug needs a specialist.') });
+  // Two or three drugs: full doses first (half-way for the frail), then the next class.
+  const now = order.slice(0, taking);
+  const left = order[taking];
+  const mra = taking === 3 && !left && raas && thiazide;
+  const add = left ?? (mra ? 'spironolactone' : undefined);
+  if (mra) checks.push('Before spironolactone: potassium below 4.5 and eGFR above 45. Repeat potassium at 1 and 4 weeks', 'True resistance? Home BP, sleep apnoea, aldosterone–renin ratio');
+  return write(now, 'full', {
     title: gentle ? 'Go up slowly' : 'Go up to full dose',
-    drugs: order.map((id) => ({ id, dose: gentle ? 'start' as const : 'full' as const })),
-    next: raas && thiazide ? 'Still high in 2–4 weeks: look for a secondary cause and add spironolactone 25 mg, if potassium is normal.' : 'Still high in 2–4 weeks: refer. No safe standard drug is left to add.',
+    drugs: now.map((id) => ({ id, dose: gentle ? 'start' as const : 'full' as const })),
+    add,
+    note: swap,
+    next: severe || add ? next : 'Already at full dose and still high: refer. No safe standard drug is left to add.',
   });
 }

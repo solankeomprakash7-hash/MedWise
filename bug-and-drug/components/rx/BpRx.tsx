@@ -1,7 +1,7 @@
 'use client';
 /* BP Rx: one screen for the moment of prescribing. Doses are never animated, so nobody reads a number mid-change. */
 import { useRef, useState } from 'react';
-import { ArrowUpRight, Ban, Check, RotateCcw } from 'lucide-react';
+import { ArrowUpRight, Ban, Check, ChevronDown, RotateCcw } from 'lucide-react';
 import { FLAGS, planBp, validBp, type Age, type BpRxData, type Flag, type Plan, type Taking } from '@/lib/bpRx';
 import SplitText from '../reactbits/SplitText';
 import StarBorder from '../reactbits/StarBorder';
@@ -29,6 +29,7 @@ export function BpRx({ data }: { data: BpRxData }) {
   const typeSys = (v: string) => { const d = digits(v); setSys(d); setDanger(undefined); if (d.length === 3) diaRef.current?.focus(); };
   const typeDia = (v: string) => { setDia(digits(v)); setDanger(undefined); };
   const toggle = (id: Flag) => setFlags((f) => (f.includes(id) ? f.filter((x) => x !== id) : [...f, id]));
+  const load = (c: BpRxData['cases'][number]) => { setSys(String(c.sys)); setDia(String(c.dia)); setAge(c.age); setTaking(c.taking); setFlags(c.flags as Flag[]); setDanger(undefined); };
   const clear = () => { setSys(''); setDia(''); setAge(undefined); setTaking(0); setFlags([]); setDanger(undefined); };
 
   const bpBox = 'h-16 w-full min-w-0 rounded-xl border border-bench-rule bg-bench text-center font-mono text-4xl text-bench-ink placeholder:text-bench-muted/40 focus-visible:border-agar focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-agar';
@@ -57,13 +58,13 @@ export function BpRx({ data }: { data: BpRxData }) {
                 return <button key={f.id} type="button" aria-pressed={on} onClick={() => toggle(f.id)} className={cx('min-h-11 rounded-xl border px-1.5 py-1 text-[0.9688rem] leading-tight', on ? 'border-agar bg-agar font-semibold text-ink' : 'border-bench-rule bg-bench text-bench-ink hover:border-agar')}>{f.label}</button>;
               })}
             </div>
-            <p className="mt-2 text-[0.875rem] leading-snug text-bench-muted">Unsafe = high potassium, past angioedema, or both renal arteries narrowed.</p>
+            {flags.includes('noRaas') && <p className="mt-2 text-[0.875rem] leading-snug text-bench-muted">Unsafe = potassium above 5.5, past angioedema, or both renal arteries narrowed.</p>}
           </fieldset>
         </Glow>
 
         <div aria-live="polite" className="lg:sticky lg:top-32">
           <StarBorder as="div" backgroundColor="#f3f1ec" textColor="#16181b" borderColor="rgba(22,24,27,0.2)" color="#a796ff" theme="light" radius={18} thickness={2} duration={6} hover="none" className="!block w-full !p-0 text-left">
-            <Slip data={data} plan={plan} bp={ok ? `${sys}/${dia}` : ''} onDanger={setDanger} />
+            <Slip data={data} plan={plan} bp={ok ? `${sys}/${dia}` : ''} onDanger={setDanger} onCase={load} />
           </StarBorder>
         </div>
       </div>
@@ -90,11 +91,21 @@ function Pick<T extends string | number>({ label, options, value, onPick }: { la
   );
 }
 
-function Slip({ data, plan, bp, onDanger }: { data: BpRxData; plan?: Plan; bp: string; onDanger: (v: boolean) => void }) {
+function Slip({ data, plan, bp, onDanger, onCase }: { data: BpRxData; plan?: Plan; bp: string; onDanger: (v: boolean) => void; onCase: (c: BpRxData['cases'][number]) => void }) {
   if (!plan) return (
-    <div className="flex min-h-40 items-center gap-4 p-5 sm:p-6">
-      <span className="font-title text-6xl text-agar-deep" aria-hidden>℞</span>
-      <p className="text-[1.0625rem] text-ink-soft">{bp ? 'Now tap the age.' : 'Enter the BP and the age.'}</p>
+    <div className="p-5 sm:p-6">
+      <div className="flex items-center gap-4">
+        <span className="font-title text-5xl text-agar-deep" aria-hidden>℞</span>
+        <p className="text-[1.0625rem] text-ink-soft">{bp ? 'Now tap the age.' : 'Enter the BP and the age.'}</p>
+      </div>
+      {!bp && (
+        <div className="mt-4 border-t border-ink/15 pt-3">
+          <p className="text-[0.9688rem] text-ink-soft">Or decide first, then tap to see the answer:</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {data.cases.map((c) => <button key={c.label} type="button" onClick={() => onCase(c)} className="min-h-11 rounded-xl border border-ink/25 px-3 py-1.5 text-left leading-tight hover:border-agar-deep">{c.label}: {c.sys}/{c.dia}</button>)}
+          </div>
+        </div>
+      )}
     </div>
   );
   return (
@@ -112,23 +123,30 @@ function Slip({ data, plan, bp, onDanger }: { data: BpRxData; plan?: Plan; bp: s
               <li key={d.id} className="py-1.5">
                 {i > 0 && <span className="text-[0.9688rem] text-ink-soft">{plan.join === 'or' ? 'or ' : 'with '}</span>}
                 <span className="font-title text-[1.625rem] leading-tight text-agar-deep">{drug.name} {drug[d.dose]}</span>
-                <span className="block text-[0.9688rem] text-ink-soft">{drug.how}</span>
+                {' '}<span className="text-[0.9688rem] text-ink-soft">{drug.how}</span>
               </li>
             );
           })}
         </ul>
       )}
+      {plan.add && <p className="mt-2">Already at full dose? Add <b className="font-semibold text-agar-deep">{data.drugs[plan.add].name} {data.drugs[plan.add].start}</b>, {data.drugs[plan.add].how}.</p>}
       {plan.note && <p className="mt-2">{plan.note}</p>}
       {plan.tone === 'ask' && (
         <div className="mt-4 grid grid-cols-2 gap-3">
           <button type="button" onClick={() => onDanger(true)} className="min-h-12 rounded-xl bg-[#b0202e] font-semibold text-white">Yes</button>
-          <button type="button" onClick={() => onDanger(false)} className="min-h-12 rounded-xl border border-ink/40 font-semibold">None</button>
+          <button type="button" onClick={() => onDanger(false)} className="min-h-12 rounded-xl border border-ink/40 font-semibold">None of these</button>
         </div>
       )}
       {plan.why && <p className="mt-3">{data.why[plan.why]}</p>}
       {plan.next && <p className="mt-3 font-semibold">{plan.next}</p>}
       {plan.avoid.length > 0 && <Lines title="Do not give" tone="text-[#b0202e]" Icon={Ban} items={plan.avoid.map((a) => data.avoid[a])} />}
       {plan.checks.length > 0 && <Lines title="Check" tone="text-[#1f6b43]" Icon={Check} items={plan.checks} />}
+      {plan.drugs.length > 0 && (
+        <details className="mt-4 border-t border-ink/15 pt-1">
+          <summary className="flex min-h-11 cursor-pointer items-center font-semibold">Why these drugs?<ChevronDown className="ml-1 size-4" aria-hidden /></summary>
+          {[...plan.drugs.map((d) => d.id), ...(plan.add ? [plan.add] : [])].map((id) => <p key={id} className="mt-1.5"><b className="font-semibold">{data.drugs[id].name}:</b> {data.drugs[id].pick}</p>)}
+        </details>
+      )}
     </div>
   );
 }
