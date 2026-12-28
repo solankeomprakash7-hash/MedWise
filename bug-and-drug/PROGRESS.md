@@ -454,3 +454,4 @@ Read this first in any new session. It records what is done, what is next, and e
 - Owner: can the lessons be better? Audit of the 84 written lessons: only Community-acquired pneumonia uses the step-by-step `Guided` format; modules 5–10 are much shorter than 0–3 (many have about 100–150 words of text outside their cards), although all are paid.
 - Sample: "Renal adjustment" rewritten in the Guided format (patient, decision, worked Cockcroft–Gault sum, dose table, day 6 recheck). Doses come from the drug pages; tests/renal-lesson.test.ts checks the lesson's sums and doses against the calculator. Waiting for the owner's view before doing others. On the branch, not live.
 - The pneumonia lesson no longer says Ward mode builds a patient's order with kidney dosing (it does not).
+- Fixed in `Guided`: "At the start you chose" showed the later question's option in the same position, not the words actually chosen (also wrong in the live pneumonia lesson).
