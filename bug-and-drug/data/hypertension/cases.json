@@ -1,17 +1,287 @@
-{"cases":[
-{"id":"clerk","who":"Clerk, 48","bp":"156/96","facts":"High on two visits. No other illness. Creatinine, potassium and urine albumin normal.","q":"What do you start?","options":[{"t":"Telmisartan 40 + amlodipine 5, one pill","ok":true},{"t":"Atenolol 50"},{"t":"Amlodipine 10 alone"},{"t":"Ramipril + telmisartan"}],"why":"Two drugs at low dose in one pill. One drug alone is also accepted if he is low risk. Creatinine and potassium at 2 weeks, BP at 4 weeks.","treat":{"sys":156,"dia":96,"age":"under65","taking":0,"flags":[]}},
-{"id":"swollen","who":"Woman with diabetes, 58","bp":"148/88","facts":"Urine albumin 240 mg/g, eGFR 62. Ankles swelled on amlodipine 10 last year.","q":"Which pair?","options":[{"t":"Amlodipine 10 + furosemide"},{"t":"Telmisartan + cilnidipine","ok":true},{"t":"Metoprolol + chlorthalidone"},{"t":"Telmisartan + ramipril"}],"why":"The ARB is for the albumin: take it to 80 mg. Cilnidipine replaces amlodipine because of the swelling and the albumin. Add an SGLT2 inhibitor for the kidney.","treat":{"sys":148,"dia":88,"age":"under65","taking":0,"flags":["dm","swelling"]}},
-{"id":"gout","who":"Man with gout, 62","bp":"162/94","facts":"Uric acid 9.1 mg/dL.","q":"What do you write?","options":[{"t":"Telmisartan + chlorthalidone"},{"t":"Amlodipine + indapamide"},{"t":"Losartan + amlodipine","ok":true},{"t":"HCTZ alone"}],"why":"Losartan is the only ARB that lowers uric acid. Every other choice here has a thiazide or thiazide-like drug.","treat":{"sys":162,"dia":94,"age":"under65","taking":0,"flags":["gout"]}},
-{"id":"baby","who":"Woman, 34, wants a baby","bp":"150/100","facts":"Resting pulse 98. Plans to conceive next year.","q":"Which drug?","options":[{"t":"Telmisartan"},{"t":"Labetalol","ok":true},{"t":"Chlorthalidone"},{"t":"Ramipril"}],"why":"She will be pregnant on this drug. Labetalol also slows her pulse. She is under 40, so look for a cause too: potassium, aldosterone–renin ratio, renal Doppler and all pulses.","treat":{"sys":150,"dia":100,"age":"under65","taking":0,"flags":["planning"]}},
-{"id":"three","who":"Man on three drugs, 66","bp":"156/90","facts":"Telmisartan 80, amlodipine 10, chlorthalidone 12.5. Potassium 3.9, eGFR 70.","q":"What comes first?","options":[{"t":"Add spironolactone today"},{"t":"Check adherence and home BP","ok":true},{"t":"Add ramipril"},{"t":"Add atenolol"}],"why":"Missed tablets are the commonest cause. Ask about painkillers and salt, and send an aldosterone–renin ratio. If home BP is truly high, add spironolactone 25 mg.","treat":{"sys":156,"dia":90,"age":"65to79","taking":3,"flags":[]}},
-{"id":"mi","who":"Man, 70, two months after an MI","bp":"146/90","facts":"LVEF 35%.","q":"Which drug should he not get?","options":[{"t":"Sacubitril–valsartan"},{"t":"Bisoprolol"},{"t":"Diltiazem","ok":true},{"t":"Spironolactone"}],"why":"Diltiazem weakens the ventricle. The other three, with an SGLT2 inhibitor, treat his heart failure and lower the BP too.","treat":{"sys":146,"dia":90,"age":"65to79","taking":0,"flags":["mi","hf"]}},
-{"id":"urgent","who":"Man in casualty, 55","bp":"210/124","facts":"No symptoms. ECG, fundus and creatinine normal.","q":"What do you do?","options":[{"t":"Sublingual nifedipine"},{"t":"IV labetalol in ICU"},{"t":"Oral drugs, review within a week","ok":true},{"t":"Send home, no treatment"}],"why":"Urgency, not emergency. Lower it over 24–48 hours with tablets.","treat":{"sys":210,"dia":124,"age":"under65","taking":0,"flags":[]}}
-],
-"recall":[
-{"q":"Why does a diuretic not fix amlodipine swelling?","a":"The arteries open but the veins do not, so fluid is pushed out. It is not salt and water overload."},
-{"q":"Why chlorthalidone over HCTZ?","a":"It lasts far longer and was used in the big trials. The price is more low potassium."},
-{"q":"Why not atenolol?","a":"Weaker protection against stroke (LIFE, ASCOT)."},
-{"q":"Why never an ACE inhibitor with an ARB?","a":"More kidney injury and high potassium, with no benefit (ONTARGET)."},
-{"q":"Which ARB for gout? Which pair after a stroke?","a":"Losartan. Perindopril with indapamide."},
-{"q":"What is the fourth drug?","a":"Spironolactone, if potassium is below 4.5 and eGFR above 45."}
-]}
+{
+ "cases": [
+  {
+   "id": "clerk",
+   "who": "Clerk, 48",
+   "bp": "156/96",
+   "facts": "High on two visits. No other illness. Creatinine, potassium and urine albumin normal.",
+   "q": "What do you start?",
+   "options": [
+    {
+     "t": "Telmisartan 40 + amlodipine 5, one pill",
+     "ok": true
+    },
+    {
+     "t": "Atenolol 50"
+    },
+    {
+     "t": "Amlodipine 10 alone"
+    },
+    {
+     "t": "Ramipril + telmisartan"
+    }
+   ],
+   "why": "Two drugs at low dose in one pill. One drug alone is also accepted if he is low risk. Creatinine and potassium at 2 weeks, BP at 4 weeks.",
+   "treat": {
+    "sys": 156,
+    "dia": 96,
+    "age": "under65",
+    "flags": [],
+    "now": [],
+    "labs": {
+     "k": 4.2,
+     "egfr": 95
+    },
+    "also": []
+   }
+  },
+  {
+   "id": "swollen",
+   "who": "Woman with diabetes, 58",
+   "bp": "148/88",
+   "facts": "Urine albumin 240 mg/g, eGFR 62. Ankles swelled on amlodipine 10 last year.",
+   "q": "Which pair?",
+   "options": [
+    {
+     "t": "Amlodipine 10 + furosemide"
+    },
+    {
+     "t": "Telmisartan + cilnidipine",
+     "ok": true
+    },
+    {
+     "t": "Metoprolol + chlorthalidone"
+    },
+    {
+     "t": "Telmisartan + ramipril"
+    }
+   ],
+   "why": "The ARB is for the albumin: take it to 80 mg. Cilnidipine replaces amlodipine because of the swelling and the albumin. Add an SGLT2 inhibitor for the kidney.",
+   "treat": {
+    "sys": 148,
+    "dia": 88,
+    "age": "under65",
+    "flags": [
+     "dm",
+     "swelling"
+    ],
+    "now": [],
+    "labs": {
+     "egfr": 62
+    },
+    "also": []
+   }
+  },
+  {
+   "id": "gout",
+   "who": "Man with gout, 62",
+   "bp": "162/94",
+   "facts": "Uric acid 9.1 mg/dL.",
+   "q": "What do you write?",
+   "options": [
+    {
+     "t": "Telmisartan + chlorthalidone"
+    },
+    {
+     "t": "Amlodipine + indapamide"
+    },
+    {
+     "t": "Losartan + amlodipine",
+     "ok": true
+    },
+    {
+     "t": "HCTZ alone"
+    }
+   ],
+   "why": "Losartan is the only ARB that lowers uric acid. Every other choice here has a thiazide or thiazide-like drug.",
+   "treat": {
+    "sys": 162,
+    "dia": 94,
+    "age": "under65",
+    "flags": [
+     "gout"
+    ],
+    "now": [],
+    "labs": {},
+    "also": []
+   }
+  },
+  {
+   "id": "baby",
+   "who": "Woman, 34, wants a baby",
+   "bp": "150/100",
+   "facts": "Resting pulse 98. Plans to conceive next year.",
+   "q": "Which drug?",
+   "options": [
+    {
+     "t": "Telmisartan"
+    },
+    {
+     "t": "Labetalol",
+     "ok": true
+    },
+    {
+     "t": "Chlorthalidone"
+    },
+    {
+     "t": "Ramipril"
+    }
+   ],
+   "why": "She will be pregnant on this drug. Labetalol also slows her pulse. She is under 40, so look for a cause too: potassium, aldosterone–renin ratio, renal Doppler and all pulses.",
+   "treat": {
+    "sys": 150,
+    "dia": 100,
+    "age": "under65",
+    "flags": [
+     "planning"
+    ],
+    "now": [],
+    "labs": {
+     "pulse": 98
+    },
+    "also": []
+   }
+  },
+  {
+   "id": "three",
+   "who": "Man on three drugs, 66",
+   "bp": "156/90",
+   "facts": "Telmisartan 80, amlodipine 10, chlorthalidone 12.5. Potassium 3.9, eGFR 70.",
+   "q": "What comes first?",
+   "options": [
+    {
+     "t": "Add spironolactone today"
+    },
+    {
+     "t": "Check adherence and home BP",
+     "ok": true
+    },
+    {
+     "t": "Add ramipril"
+    },
+    {
+     "t": "Add atenolol"
+    }
+   ],
+   "why": "Missed tablets are the commonest cause. Ask about painkillers and salt, and send an aldosterone–renin ratio. If home BP is truly high, add spironolactone 25 mg.",
+   "treat": {
+    "sys": 156,
+    "dia": 90,
+    "age": "65to79",
+    "flags": [],
+    "now": [
+     {
+      "id": "telmisartan",
+      "mg": 80
+     },
+     {
+      "id": "amlodipine",
+      "mg": 10
+     },
+     {
+      "id": "chlorthalidone",
+      "mg": 12.5
+     }
+    ],
+    "labs": {
+     "k": 3.9,
+     "egfr": 70
+    },
+    "also": []
+   }
+  },
+  {
+   "id": "mi",
+   "who": "Man, 70, two months after an MI",
+   "bp": "146/90",
+   "facts": "LVEF 35%.",
+   "q": "Which drug should he not get?",
+   "options": [
+    {
+     "t": "Sacubitril–valsartan"
+    },
+    {
+     "t": "Bisoprolol"
+    },
+    {
+     "t": "Diltiazem",
+     "ok": true
+    },
+    {
+     "t": "Spironolactone"
+    }
+   ],
+   "why": "Diltiazem weakens the ventricle. The other three, with an SGLT2 inhibitor, treat his heart failure and lower the BP too.",
+   "treat": {
+    "sys": 146,
+    "dia": 90,
+    "age": "65to79",
+    "flags": [
+     "mi",
+     "hf"
+    ],
+    "now": [],
+    "labs": {},
+    "also": []
+   }
+  },
+  {
+   "id": "urgent",
+   "who": "Man in casualty, 55",
+   "bp": "210/124",
+   "facts": "No symptoms. ECG, fundus and creatinine normal.",
+   "q": "What do you do?",
+   "options": [
+    {
+     "t": "Sublingual nifedipine"
+    },
+    {
+     "t": "IV labetalol in ICU"
+    },
+    {
+     "t": "Oral drugs, review within a week",
+     "ok": true
+    },
+    {
+     "t": "Send home, no treatment"
+    }
+   ],
+   "why": "Urgency, not emergency. Lower it over 24–48 hours with tablets.",
+   "treat": {
+    "sys": 210,
+    "dia": 124,
+    "age": "under65",
+    "flags": [],
+    "now": [],
+    "labs": {},
+    "also": []
+   }
+  }
+ ],
+ "recall": [
+  {
+   "q": "Why does a diuretic not fix amlodipine swelling?",
+   "a": "The arteries open but the veins do not, so fluid is pushed out. It is not salt and water overload."
+  },
+  {
+   "q": "Why chlorthalidone over HCTZ?",
+   "a": "It lasts far longer and was used in the big trials. The price is more low potassium."
+  },
+  {
+   "q": "Why not atenolol?",
+   "a": "Weaker protection against stroke (LIFE, ASCOT)."
+  },
+  {
+   "q": "Why never an ACE inhibitor with an ARB?",
+   "a": "More kidney injury and high potassium, with no benefit (ONTARGET)."
+  },
+  {
+   "q": "Which ARB for gout? Which pair after a stroke?",
+   "a": "Losartan. Perindopril with indapamide."
+  },
+  {
+   "q": "What is the fourth drug?",
+   "a": "Spironolactone, if potassium is below 4.5 and eGFR above 45."
+  }
+ ]
+}

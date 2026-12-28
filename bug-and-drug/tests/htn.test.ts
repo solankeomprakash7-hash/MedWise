@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { FLAGS, planBp, type Flag } from '@/lib/bpRx';
-import { loadBpRx, loadHtn } from '@/lib/content';
+import { suggestRx, type Patient } from '@/lib/bpCheck';
+import { FLAGS } from '@/lib/bpRx';
+import { loadBpRules, loadBpRx, loadHtn } from '@/lib/content';
 import { patientBp, turn } from '@/lib/htn';
 
 const htn = loadHtn();
@@ -19,7 +20,7 @@ describe('hypertension app', () => {
     }
   });
   it('gives the same answer in Cases and in Treat', () => {
-    const names = (id: string) => { const c = htn.cases.find((x) => x.id === id)!; return planBp({ ...c.treat, flags: c.treat.flags as Flag[] }).drugs.map((d) => rx.drugs[d.id].name.toLowerCase()); };
+    const names = (id: string) => { const c = htn.cases.find((x) => x.id === id)!; return suggestRx(c.treat as Patient, rx, loadBpRules()).rx.map((d) => rx.drugs[d.id].name.toLowerCase()); };
     for (const id of ['clerk', 'swollen', 'gout', 'baby']) {
       const right = htn.cases.find((x) => x.id === id)!.options.find((o) => o.ok)!.t.toLowerCase();
       expect(names(id).some((n) => right.includes(n)), id).toBe(true);

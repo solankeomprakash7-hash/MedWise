@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Check, ChevronDown, X } from 'lucide-react';
+import type { Rule } from '@/lib/bpCheck';
 import type { BpRxData } from '@/lib/bpRx';
 import { patientBp, turn, type Htn, type HtnCase, type Lesson } from '@/lib/htn';
 import CountUp from '../reactbits/CountUp';
@@ -20,7 +21,7 @@ type Saved = { lessons: string[]; cases: Record<string, boolean> };
 const good = 'border-[#7fd6a3] bg-[#7fd6a3]/10';
 const bad = 'border-[#ff8f97] bg-[#ff8f97]/10';
 
-export function HtnApp({ data, rx }: { data: Htn; rx: BpRxData }) {
+export function HtnApp({ data, rx, rules }: { data: Htn; rx: BpRxData; rules: Rule[] }) {
   const [view, setView] = useState('learn'); // a tab, or the id of an open lesson
   const [saved, setSaved] = useState<Saved>({ lessons: [], cases: {} });
   const [patient, setPatient] = useState<HtnCase['treat']>();
@@ -50,7 +51,7 @@ export function HtnApp({ data, rx }: { data: Htn; rx: BpRxData }) {
         {view === 'learn' && <Learn data={data} done={saved.lessons} onOpen={go} />}
         {view === 'drugs' && <Drugs classes={data.drugs} />}
         {view === 'cases' && <Cases data={data} results={saved.cases} onResult={(id, ok) => save({ ...saved, cases: { ...saved.cases, [id]: ok } })} onTreat={(c) => { setPatient(c.treat); go('treat'); }} />}
-        {view === 'treat' && <BpRx key={patient ? `${patient.sys}/${patient.dia}` : 'new'} data={rx} start={patient} />}
+        {view === 'treat' && <BpRx key={patient ? `${patient.sys}/${patient.dia}` : 'new'} data={rx} rules={rules} start={patient} />}
       </div>
       <p className="mt-10 border-t border-bench-rule pt-4 text-[0.9688rem] text-bench-muted">Draft under review. For education only, not yet for treating real patients.</p>
     </div>
@@ -237,7 +238,7 @@ function Cases({ data, results, onResult, onTreat }: { data: Htn; results: Recor
               <p className="mt-4 text-lg leading-relaxed">{c.why}</p>
               <div className="mt-5 grid gap-3 sm:grid-cols-2">
                 <button type="button" onClick={() => open((i + 1) % data.cases.length)} className="min-h-[3.25rem] rounded-xl bg-agar px-4 text-lg font-semibold text-ink">{i + 1 < data.cases.length ? 'Next case' : 'Back to case 1'}</button>
-                <button type="button" onClick={() => onTreat(c)} className="min-h-[3.25rem] rounded-xl border border-bench-rule px-4 text-lg hover:border-agar">See the prescription</button>
+                <button type="button" onClick={() => onTreat(c)} className="min-h-[3.25rem] rounded-xl border border-bench-rule px-4 text-lg hover:border-agar">Write for this patient</button>
               </div>
             </>
           )}

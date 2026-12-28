@@ -472,3 +472,10 @@ Read this first in any new session. It records what is done, what is next, and e
 - Home screen: a patient at 178/106 whose BP falls with each lesson finished, to 124/76. Progress is kept in the browser only (`medwise-htn`).
 - Code: `lib/htn.ts`, `components/htn/`, tests/htn.test.ts (cases and Treat must agree). React Bits: SplitText, CountUp, SpotlightCard, StarBorder, PixelCard. Right answers are rotated out of first place by `turn`.
 - Content is unreviewed. Points not from the guide: IGH-V (risk doubling, lifestyle falls, stroke BP limits, 1 in 12 controlled) and general teaching written for the wrong-answer notes.
+
+## 158. Treat becomes decision support: write it, then it is checked (29 Dec 2026)
+- Owner asked for an "interactive tool with CDSS". Treat no longer shows an answer first. The doctor enters the patient (BP, age, conditions, exact drugs and doses, potassium, sodium, eGFR, pulse, creatinine before/now, other medicines), writes the prescription, and it is checked as it is written.
+- 63 rules in `data/bp-rx/rules.json`, read by the pure functions in `lib/bpCheck.ts` (`checkRx`, `suggestRx`). Levels: stop (cannot finish until fixed or a reason is typed), caution (read before finishing), note. Each names its source; those marked `general` are standard practice not taken from the guide, IGH-V or ICMR and need the owner's check.
+- "Compare with the guideline answer" is hidden until tapped. The final slip lists changes, reasons, what to tell the patient and when to review. Nothing is saved or sent.
+- With an NSAID on board the tool holds BP doses and says stop the painkiller first.
+- tests/bp-check.test.ts: every rule must have a patient that fires it (in both drug orders), and no suggestion may trip a stop.

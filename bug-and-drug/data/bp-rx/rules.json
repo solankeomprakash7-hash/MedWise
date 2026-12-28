@@ -1,0 +1,1374 @@
+[
+ {
+  "id": "preg-raas",
+  "level": "stop",
+  "when": [
+   {
+    "cls": [
+     "acei",
+     "arb"
+    ]
+   },
+   {
+    "flag": [
+     "pregnant",
+     "planning"
+    ]
+   }
+  ],
+  "title": "ACE inhibitor or ARB in pregnancy",
+  "fix": "Harms the baby. Use labetalol, nifedipine ER or methyldopa.",
+  "src": "icmr",
+  "drop": [
+   "acei",
+   "arb"
+  ]
+ },
+ {
+  "id": "preg-arni",
+  "level": "stop",
+  "when": [
+   {
+    "also": [
+     "arni"
+    ]
+   },
+   {
+    "flag": [
+     "pregnant",
+     "planning"
+    ]
+   }
+  ],
+  "title": "Sacubitril–valsartan in pregnancy",
+  "fix": "Harms the baby. Stop it and call her cardiologist.",
+  "src": "guide"
+ },
+ {
+  "id": "preg-diuretic",
+  "level": "stop",
+  "when": [
+   {
+    "cls": [
+     "thz",
+     "mra"
+    ]
+   },
+   {
+    "flag": [
+     "pregnant",
+     "planning"
+    ]
+   }
+  ],
+  "title": "Diuretic in pregnancy",
+  "fix": "Do not start a thiazide or spironolactone.",
+  "src": "icmr",
+  "drop": [
+   "thz",
+   "mra"
+  ]
+ },
+ {
+  "id": "preg-atenolol",
+  "level": "stop",
+  "when": [
+   {
+    "drug": [
+     "atenolol"
+    ]
+   },
+   {
+    "flag": [
+     "pregnant",
+     "planning"
+    ]
+   }
+  ],
+  "title": "Atenolol in pregnancy",
+  "fix": "Linked to poor fetal growth. Use labetalol.",
+  "src": "guide",
+  "drop": [
+   "atenolol"
+  ]
+ },
+ {
+  "id": "dual-raas",
+  "level": "stop",
+  "when": [
+   {
+    "cls": [
+     "acei"
+    ]
+   },
+   {
+    "cls": [
+     "arb"
+    ]
+   }
+  ],
+  "title": "ACE inhibitor with an ARB",
+  "fix": "More kidney injury and high potassium, no benefit. Keep one.",
+  "src": "icmr",
+  "drop": [
+   "acei"
+  ]
+ },
+ {
+  "id": "same-acei",
+  "level": "stop",
+  "when": [
+   {
+    "two": [
+     "acei"
+    ]
+   }
+  ],
+  "title": "Two ACE inhibitors",
+  "fix": "Same class twice. Keep one.",
+  "src": "general",
+  "drop": [
+   "acei"
+  ],
+  "dropExtra": true
+ },
+ {
+  "id": "same-arb",
+  "level": "stop",
+  "when": [
+   {
+    "two": [
+     "arb"
+    ]
+   }
+  ],
+  "title": "Two ARBs",
+  "fix": "Same class twice. Keep one.",
+  "src": "general",
+  "drop": [
+   "arb"
+  ],
+  "dropExtra": true
+ },
+ {
+  "id": "same-ccb",
+  "level": "stop",
+  "when": [
+   {
+    "two": [
+     "ccb"
+    ]
+   }
+  ],
+  "title": "Two drugs of the amlodipine type",
+  "fix": "Same class twice. Keep one.",
+  "src": "general",
+  "drop": [
+   "ccb"
+  ],
+  "dropExtra": true
+ },
+ {
+  "id": "same-thz",
+  "level": "stop",
+  "when": [
+   {
+    "two": [
+     "thz"
+    ]
+   }
+  ],
+  "title": "Two thiazide-type diuretics",
+  "fix": "Same class twice. Keep one.",
+  "src": "general",
+  "drop": [
+   "thz"
+  ],
+  "dropExtra": true
+ },
+ {
+  "id": "same-bb",
+  "level": "stop",
+  "when": [
+   {
+    "two": [
+     "bb"
+    ]
+   }
+  ],
+  "title": "Two beta-blockers",
+  "fix": "Same class twice. Keep one.",
+  "src": "general",
+  "drop": [
+   "bb"
+  ],
+  "dropExtra": true
+ },
+ {
+  "id": "same-ndhp",
+  "level": "stop",
+  "when": [
+   {
+    "two": [
+     "ndhp"
+    ]
+   }
+  ],
+  "title": "Verapamil with diltiazem",
+  "fix": "Same class twice. Keep one.",
+  "src": "general",
+  "drop": [
+   "ndhp"
+  ],
+  "dropExtra": true
+ },
+ {
+  "id": "raas-unsafe",
+  "level": "stop",
+  "when": [
+   {
+    "cls": [
+     "acei",
+     "arb",
+     "mra"
+    ]
+   },
+   {
+    "flag": [
+     "noRaas"
+    ]
+   }
+  ],
+  "title": "ACE inhibitor, ARB or spironolactone is marked unsafe",
+  "fix": "High potassium, past angioedema or narrowed renal arteries. Choose another class.",
+  "src": "icmr",
+  "drop": [
+   "acei",
+   "arb",
+   "mra"
+  ]
+ },
+ {
+  "id": "k-high",
+  "level": "stop",
+  "when": [
+   {
+    "cls": [
+     "acei",
+     "arb",
+     "mra"
+    ]
+   },
+   {
+    "lab": "k",
+    "op": ">",
+    "v": 5.5
+   }
+  ],
+  "title": "Potassium above 5.5",
+  "fix": "Stop ACE inhibitor, ARB and spironolactone. Repeat potassium and do an ECG today.",
+  "src": "guide",
+  "drop": [
+   "acei",
+   "arb",
+   "mra"
+  ]
+ },
+ {
+  "id": "k-high-alone",
+  "level": "warn",
+  "when": [
+   {
+    "lab": "k",
+    "op": ">",
+    "v": 5.5
+   },
+   {
+    "noCls": [
+     "acei",
+     "arb",
+     "mra"
+    ]
+   }
+  ],
+  "title": "Potassium above 5.5",
+  "fix": "Repeat it and do an ECG today, whatever the BP drugs.",
+  "src": "general"
+ },
+ {
+  "id": "k-border",
+  "level": "warn",
+  "when": [
+   {
+    "cls": [
+     "acei",
+     "arb",
+     "mra"
+    ]
+   },
+   {
+    "lab": "k",
+    "op": ">",
+    "v": 5.0
+   },
+   {
+    "lab": "k",
+    "op": "<=",
+    "v": 5.5
+   }
+  ],
+  "title": "Potassium 5.1–5.5",
+  "fix": "Do not raise the ACE inhibitor, ARB or spironolactone. Repeat potassium within a week.",
+  "src": "general"
+ },
+ {
+  "id": "cr-rise",
+  "level": "stop",
+  "when": [
+   {
+    "cls": [
+     "acei",
+     "arb"
+    ]
+   },
+   {
+    "is": "rise"
+   }
+  ],
+  "title": "Creatinine up more than 30%",
+  "fix": "Stop the ACE inhibitor or ARB. Look for dehydration, painkillers and renal artery stenosis.",
+  "src": "igh5",
+  "drop": [
+   "acei",
+   "arb"
+  ]
+ },
+ {
+  "id": "cr-3",
+  "level": "warn",
+  "when": [
+   {
+    "cls": [
+     "acei",
+     "arb"
+    ]
+   },
+   {
+    "lab": "crNow",
+    "op": ">",
+    "v": 3
+   }
+  ],
+  "title": "Creatinine above 3 mg/dL",
+  "fix": "Ask nephrology before an ACE inhibitor or ARB.",
+  "src": "igh5"
+ },
+ {
+  "id": "mra-egfr30",
+  "level": "stop",
+  "when": [
+   {
+    "cls": [
+     "mra"
+    ]
+   },
+   {
+    "lab": "egfr",
+    "op": "<",
+    "v": 30
+   }
+  ],
+  "title": "Spironolactone with eGFR below 30",
+  "fix": "High risk of dangerous potassium. Use another drug.",
+  "src": "general",
+  "drop": [
+   "mra"
+  ]
+ },
+ {
+  "id": "mra-limits",
+  "level": "warn",
+  "when": [
+   {
+    "cls": [
+     "mra"
+    ]
+   },
+   {
+    "is": "mraRisk"
+   }
+  ],
+  "title": "Spironolactone: potassium 4.5 or more, or eGFR 45 or less",
+  "fix": "Risk of high potassium. Consider amiloride or prazosin with a specialist.",
+  "src": "guide"
+ },
+ {
+  "id": "mra-raas",
+  "level": "warn",
+  "when": [
+   {
+    "cls": [
+     "mra"
+    ]
+   },
+   {
+    "cls": [
+     "acei",
+     "arb"
+    ]
+   }
+  ],
+  "title": "Spironolactone with an ACE inhibitor or ARB",
+  "fix": "Repeat potassium at 1 and 4 weeks.",
+  "src": "igh5"
+ },
+ {
+  "id": "gout-thz",
+  "level": "stop",
+  "when": [
+   {
+    "cls": [
+     "thz"
+    ]
+   },
+   {
+    "flag": [
+     "gout"
+    ]
+   }
+  ],
+  "title": "Thiazide in gout",
+  "fix": "Raises uric acid. Use losartan with amlodipine.",
+  "src": "icmr",
+  "drop": [
+   "thz"
+  ]
+ },
+ {
+  "id": "na-low",
+  "level": "stop",
+  "when": [
+   {
+    "cls": [
+     "thz"
+    ]
+   },
+   {
+    "lab": "na",
+    "op": "<",
+    "v": 130
+   }
+  ],
+  "title": "Sodium below 130 with a thiazide",
+  "fix": "Stop the thiazide and find the cause.",
+  "src": "general",
+  "drop": [
+   "thz"
+  ]
+ },
+ {
+  "id": "na-border",
+  "level": "warn",
+  "when": [
+   {
+    "cls": [
+     "thz"
+    ]
+   },
+   {
+    "lab": "na",
+    "op": ">=",
+    "v": 130
+   },
+   {
+    "lab": "na",
+    "op": "<",
+    "v": 135
+   }
+  ],
+  "title": "Sodium 130–134 with a thiazide",
+  "fix": "May fall further. Choose another class or repeat within a week.",
+  "src": "general"
+ },
+ {
+  "id": "k-low",
+  "level": "warn",
+  "when": [
+   {
+    "cls": [
+     "thz"
+    ]
+   },
+   {
+    "lab": "k",
+    "op": "<",
+    "v": 3.5
+   }
+  ],
+  "title": "Potassium below 3.5 with a thiazide",
+  "fix": "Correct it first. Send an aldosterone–renin ratio.",
+  "src": "guide",
+  "drop": [
+   "thz"
+  ]
+ },
+ {
+  "id": "k-low-alone",
+  "level": "warn",
+  "when": [
+   {
+    "lab": "k",
+    "op": "<",
+    "v": 3.5
+   },
+   {
+    "noCls": [
+     "thz"
+    ]
+   }
+  ],
+  "title": "Potassium below 3.5",
+  "fix": "Correct it and think of primary aldosteronism.",
+  "src": "guide"
+ },
+ {
+  "id": "hctz-weak",
+  "level": "note",
+  "when": [
+   {
+    "drug": [
+     "hctz",
+     "indapamide"
+    ]
+   },
+   {
+    "lab": "egfr",
+    "op": "<",
+    "v": 30
+   }
+  ],
+  "title": "eGFR below 30 weakens HCTZ and indapamide",
+  "fix": "Chlorthalidone has trial evidence here, or use torsemide if overloaded.",
+  "src": "guide"
+ },
+ {
+  "id": "asthma-bb",
+  "level": "stop",
+  "when": [
+   {
+    "cls": [
+     "bb"
+    ]
+   },
+   {
+    "flag": [
+     "asthma"
+    ]
+   }
+  ],
+  "title": "Beta-blocker in asthma",
+  "fix": "Can cause severe bronchospasm.",
+  "src": "icmr",
+  "drop": [
+   "bb"
+  ]
+ },
+ {
+  "id": "slow-stop",
+  "level": "stop",
+  "when": [
+   {
+    "cls": [
+     "bb",
+     "ndhp"
+    ]
+   },
+   {
+    "lab": "pulse",
+    "op": "<",
+    "v": 50
+   }
+  ],
+  "title": "Pulse below 50 with a rate-slowing drug",
+  "fix": "Do an ECG for heart block. Do not start or continue it unchanged.",
+  "src": "general",
+  "drop": [
+   "bb",
+   "ndhp"
+  ]
+ },
+ {
+  "id": "slow-warn",
+  "level": "warn",
+  "when": [
+   {
+    "cls": [
+     "bb",
+     "ndhp"
+    ]
+   },
+   {
+    "lab": "pulse",
+    "op": ">=",
+    "v": 50
+   },
+   {
+    "lab": "pulse",
+    "op": "<",
+    "v": 60
+   }
+  ],
+  "title": "Pulse 50–59 with a rate-slowing drug",
+  "fix": "Do an ECG and do not raise the dose.",
+  "src": "general"
+ },
+ {
+  "id": "bb-ndhp",
+  "level": "stop",
+  "when": [
+   {
+    "cls": [
+     "bb"
+    ]
+   },
+   {
+    "cls": [
+     "ndhp"
+    ]
+   }
+  ],
+  "title": "Beta-blocker with verapamil or diltiazem",
+  "fix": "Risk of heart block. Keep one.",
+  "src": "igh5",
+  "drop": [
+   "ndhp"
+  ]
+ },
+ {
+  "id": "hf-ndhp",
+  "level": "stop",
+  "when": [
+   {
+    "cls": [
+     "ndhp"
+    ]
+   },
+   {
+    "flag": [
+     "hf"
+    ]
+   }
+  ],
+  "title": "Verapamil or diltiazem in heart failure",
+  "fix": "Weakens the ventricle.",
+  "src": "guide",
+  "drop": [
+   "ndhp"
+  ]
+ },
+ {
+  "id": "hf-alpha",
+  "level": "warn",
+  "when": [
+   {
+    "cls": [
+     "alpha"
+    ]
+   },
+   {
+    "flag": [
+     "hf"
+    ]
+   }
+  ],
+  "title": "Prazosin in heart failure",
+  "fix": "Linked to more heart failure. Avoid.",
+  "src": "igh5",
+  "drop": [
+   "alpha"
+  ]
+ },
+ {
+  "id": "bb-reason",
+  "level": "warn",
+  "when": [
+   {
+    "cls": [
+     "bb"
+    ]
+   },
+   {
+    "noFlag": [
+     "angina",
+     "mi",
+     "af",
+     "hf",
+     "pregnant",
+     "planning"
+    ]
+   }
+  ],
+  "title": "Beta-blocker without a heart reason",
+  "fix": "Prevents fewer strokes. Choose an ARB, amlodipine or a diuretic. If already on it, taper.",
+  "src": "guide"
+ },
+ {
+  "id": "atenolol",
+  "level": "warn",
+  "when": [
+   {
+    "drug": [
+     "atenolol"
+    ]
+   },
+   {
+    "noFlag": [
+     "pregnant",
+     "planning"
+    ]
+   }
+  ],
+  "title": "Atenolol",
+  "fix": "Weaker protection against stroke. Change to metoprolol succinate or bisoprolol if a beta-blocker is needed.",
+  "src": "guide"
+ },
+ {
+  "id": "stop-bb",
+  "level": "warn",
+  "when": [
+   {
+    "stopped": [
+     "bb"
+    ]
+   }
+  ],
+  "title": "Beta-blocker has been taken off",
+  "fix": "Never stop suddenly. Taper it, above all in angina or after an MI.",
+  "src": "guide"
+ },
+ {
+  "id": "stop-clonidine",
+  "level": "warn",
+  "when": [
+   {
+    "stoppedDrug": [
+     "clonidine"
+    ]
+   }
+  ],
+  "title": "Clonidine has been taken off",
+  "fix": "BP can rebound to a crisis. Taper it.",
+  "src": "guide"
+ },
+ {
+  "id": "insulin-bb",
+  "level": "note",
+  "when": [
+   {
+    "cls": [
+     "bb"
+    ]
+   },
+   {
+    "also": [
+     "insulin"
+    ]
+   }
+  ],
+  "title": "Beta-blocker with insulin or a sulfonylurea",
+  "fix": "May hide the warning signs of low sugar.",
+  "src": "igh5"
+ },
+ {
+  "id": "cough-acei",
+  "level": "warn",
+  "when": [
+   {
+    "cls": [
+     "acei"
+    ]
+   },
+   {
+    "flag": [
+     "cough"
+    ]
+   }
+  ],
+  "title": "ACE inhibitor with a past cough",
+  "fix": "Change to an ARB.",
+  "src": "igh5",
+  "drop": [
+   "acei"
+  ]
+ },
+ {
+  "id": "swelling-amlo",
+  "level": "warn",
+  "when": [
+   {
+    "drug": [
+     "amlodipine"
+    ]
+   },
+   {
+    "flag": [
+     "swelling"
+    ]
+   }
+  ],
+  "title": "Amlodipine with ankle swelling",
+  "fix": "Lower the dose and add an ARB. Still swollen: change to cilnidipine.",
+  "src": "guide",
+  "drop": [
+   "amlodipine"
+  ]
+ },
+ {
+  "id": "fall-risk",
+  "level": "warn",
+  "when": [
+   {
+    "drug": [
+     "prazosin",
+     "clonidine"
+    ]
+   },
+   {
+    "is": "gentle"
+   }
+  ],
+  "title": "Prazosin or clonidine in a frail or very old patient",
+  "fix": "Risk of falls. Avoid.",
+  "src": "guide",
+  "drop": [
+   "prazosin",
+   "clonidine"
+  ]
+ },
+ {
+  "id": "triple-whammy",
+  "level": "stop",
+  "when": [
+   {
+    "also": [
+     "nsaid"
+    ]
+   },
+   {
+    "cls": [
+     "acei",
+     "arb"
+    ]
+   },
+   {
+    "cls": [
+     "thz",
+     "mra"
+    ]
+   }
+  ],
+  "title": "Painkiller + ACE inhibitor or ARB + diuretic",
+  "fix": "A common cause of kidney injury. Stop the painkiller, then untap it under other medicines.",
+  "src": "guide"
+ },
+ {
+  "id": "nsaid",
+  "level": "warn",
+  "when": [
+   {
+    "also": [
+     "nsaid"
+    ]
+   },
+   {
+    "not": {
+     "both": [
+      [
+       "acei",
+       "arb"
+      ],
+      [
+       "thz",
+       "mra"
+      ]
+     ]
+    }
+   }
+  ],
+  "title": "Painkillers raise BP and strain the kidney",
+  "fix": "Stop the NSAID and recheck BP before adding drugs. Use paracetamol if it suits.",
+  "src": "igh5"
+ },
+ {
+  "id": "k-supplement",
+  "level": "warn",
+  "when": [
+   {
+    "also": [
+     "potassium"
+    ]
+   },
+   {
+    "cls": [
+     "acei",
+     "arb",
+     "mra"
+    ]
+   }
+  ],
+  "title": "Potassium supplement with a drug that raises potassium",
+  "fix": "Stop the supplement unless potassium is low. Repeat potassium within a week.",
+  "src": "general"
+ },
+ {
+  "id": "lithium",
+  "level": "stop",
+  "when": [
+   {
+    "also": [
+     "lithium"
+    ]
+   },
+   {
+    "cls": [
+     "acei",
+     "arb",
+     "thz"
+    ]
+   }
+  ],
+  "title": "Lithium with an ACE inhibitor, ARB or thiazide",
+  "fix": "Lithium can reach toxic levels. Prefer amlodipine, or involve psychiatry.",
+  "src": "general",
+  "drop": [
+   "acei",
+   "arb",
+   "thz"
+  ]
+ },
+ {
+  "id": "simva-amlo",
+  "level": "warn",
+  "when": [
+   {
+    "also": [
+     "simvastatin"
+    ]
+   },
+   {
+    "drug": [
+     "amlodipine"
+    ]
+   }
+  ],
+  "title": "Simvastatin with amlodipine",
+  "fix": "Keep simvastatin at 20 mg or less, or change the statin.",
+  "src": "general"
+ },
+ {
+  "id": "simva-ndhp",
+  "level": "warn",
+  "when": [
+   {
+    "also": [
+     "simvastatin"
+    ]
+   },
+   {
+    "cls": [
+     "ndhp"
+    ]
+   }
+  ],
+  "title": "Simvastatin with verapamil or diltiazem",
+  "fix": "Muscle damage risk. Change the statin.",
+  "src": "igh5"
+ },
+ {
+  "id": "arni-acei",
+  "level": "stop",
+  "when": [
+   {
+    "also": [
+     "arni"
+    ]
+   },
+   {
+    "cls": [
+     "acei"
+    ]
+   }
+  ],
+  "title": "Sacubitril–valsartan with an ACE inhibitor",
+  "fix": "Risk of angioedema. Leave 36 hours between them.",
+  "src": "general",
+  "drop": [
+   "acei"
+  ]
+ },
+ {
+  "id": "arni-arb",
+  "level": "stop",
+  "when": [
+   {
+    "also": [
+     "arni"
+    ]
+   },
+   {
+    "cls": [
+     "arb"
+    ]
+   }
+  ],
+  "title": "Sacubitril–valsartan with an ARB",
+  "fix": "It already contains an ARB.",
+  "src": "general",
+  "drop": [
+   "arb"
+  ]
+ },
+ {
+  "id": "raiser",
+  "level": "note",
+  "when": [
+   {
+    "also": [
+     "raiser"
+    ]
+   }
+  ],
+  "title": "A medicine that raises BP",
+  "fix": "Stop or change it if possible before adding a BP drug.",
+  "src": "igh5"
+ },
+ {
+  "id": "no-k",
+  "level": "warn",
+  "when": [
+   {
+    "cls": [
+     "acei",
+     "arb",
+     "mra",
+     "thz"
+    ]
+   },
+   {
+    "missing": [
+     "k"
+    ]
+   }
+  ],
+  "title": "Potassium not entered",
+  "fix": "Send it before starting, and again at 1–2 weeks.",
+  "src": "guide"
+ },
+ {
+  "id": "no-cr",
+  "level": "warn",
+  "when": [
+   {
+    "cls": [
+     "acei",
+     "arb",
+     "mra"
+    ]
+   },
+   {
+    "missing": [
+     "egfr",
+     "crNow"
+    ]
+   }
+  ],
+  "title": "Creatinine or eGFR not entered",
+  "fix": "Send it before starting, and again at 1–2 weeks.",
+  "src": "guide"
+ },
+ {
+  "id": "no-na",
+  "level": "note",
+  "when": [
+   {
+    "cls": [
+     "thz"
+    ]
+   },
+   {
+    "missing": [
+     "na"
+    ]
+   }
+  ],
+  "title": "Sodium not entered",
+  "fix": "Send it now and 2–4 weeks after starting the diuretic.",
+  "src": "guide"
+ },
+ {
+  "id": "no-pulse",
+  "level": "warn",
+  "when": [
+   {
+    "cls": [
+     "bb",
+     "ndhp"
+    ]
+   },
+   {
+    "missing": [
+     "pulse"
+    ]
+   }
+  ],
+  "title": "Pulse not entered",
+  "fix": "Check it before a rate-slowing drug.",
+  "src": "general"
+ },
+ {
+  "id": "could-conceive",
+  "level": "note",
+  "when": [
+   {
+    "cls": [
+     "acei",
+     "arb"
+    ]
+   },
+   {
+    "age": [
+     "under65"
+    ]
+   },
+   {
+    "noFlag": [
+     "pregnant",
+     "planning"
+    ]
+   }
+  ],
+  "title": "Could this patient become pregnant?",
+  "fix": "If yes, choose amlodipine or make sure of contraception.",
+  "src": "icmr"
+ },
+ {
+  "id": "egfr-60",
+  "level": "note",
+  "when": [
+   {
+    "lab": "egfr",
+    "op": "<",
+    "v": 60
+   },
+   {
+    "noFlag": [
+     "ckd"
+    ]
+   }
+  ],
+  "title": "eGFR below 60",
+  "fix": "If it has lasted 3 months, tap Kidney.",
+  "src": "general"
+ },
+ {
+  "id": "gap-raas",
+  "level": "warn",
+  "when": [
+   {
+    "flag": [
+     "dm",
+     "ckd"
+    ]
+   },
+   {
+    "noFlag": [
+     "noRaas",
+     "pregnant",
+     "planning"
+    ]
+   },
+   {
+    "noCls": [
+     "acei",
+     "arb"
+    ]
+   },
+   {
+    "not": {
+     "also": [
+      "arni"
+     ]
+    }
+   },
+   {
+    "not": {
+     "lab": "k",
+     "op": ">",
+     "v": 5.5
+    }
+   },
+   {
+    "not": {
+     "is": "rise"
+    }
+   }
+  ],
+  "title": "No ACE inhibitor or ARB in diabetes or kidney disease",
+  "fix": "It protects the kidney, above all with albumin in the urine.",
+  "src": "guide"
+ },
+ {
+  "id": "gap-mi",
+  "level": "warn",
+  "when": [
+   {
+    "flag": [
+     "mi"
+    ]
+   },
+   {
+    "noFlag": [
+     "asthma"
+    ]
+   },
+   {
+    "noCls": [
+     "bb"
+    ]
+   },
+   {
+    "not": {
+     "lab": "pulse",
+     "op": "<",
+     "v": 50
+    }
+   }
+  ],
+  "title": "No beta-blocker after an MI",
+  "fix": "Add one unless asthma, a slow pulse or heart block forbids it.",
+  "src": "guide"
+ },
+ {
+  "id": "gap-hf",
+  "level": "warn",
+  "when": [
+   {
+    "flag": [
+     "hf"
+    ]
+   },
+   {
+    "noFlag": [
+     "noRaas",
+     "pregnant",
+     "planning"
+    ]
+   },
+   {
+    "noCls": [
+     "acei",
+     "arb"
+    ]
+   },
+   {
+    "not": {
+     "also": [
+      "arni"
+     ]
+    }
+   }
+  ],
+  "title": "Heart failure without an ACE inhibitor or ARB",
+  "fix": "Needs a cardiology plan.",
+  "src": "guide"
+ },
+ {
+  "id": "gap-diuretic",
+  "level": "warn",
+  "when": [
+   {
+    "is": "three"
+   },
+   {
+    "noCls": [
+     "thz"
+    ]
+   },
+   {
+    "noFlag": [
+     "gout",
+     "pregnant",
+     "planning"
+    ]
+   },
+   {
+    "not": {
+     "lab": "na",
+     "op": "<",
+     "v": 135
+    }
+   }
+  ],
+  "title": "Three drugs and no diuretic",
+  "fix": "Resistant BP often needs one: chlorthalidone or indapamide.",
+  "src": "guide"
+ },
+ {
+  "id": "inertia",
+  "level": "warn",
+  "when": [
+   {
+    "is": "unchanged"
+   }
+  ],
+  "title": "BP is above target and nothing has changed",
+  "fix": "Check the tablets are taken. Then raise a dose or add a class.",
+  "src": "igh5"
+ },
+ {
+  "id": "one-drug",
+  "level": "note",
+  "when": [
+   {
+    "is": "oneAt160"
+   }
+  ],
+  "title": "One drug at 160/100 or more",
+  "fix": "Most patients need two, ideally in one pill.",
+  "src": "icmr"
+ },
+ {
+  "id": "mra-early",
+  "level": "note",
+  "when": [
+   {
+    "cls": [
+     "mra"
+    ]
+   },
+   {
+    "noFlag": [
+     "hf"
+    ]
+   },
+   {
+    "is": "underFour"
+   }
+  ],
+  "title": "Spironolactone is usually the fourth drug",
+  "fix": "Try an ARB, a CCB and a thiazide-type diuretic first, unless there is heart failure.",
+  "src": "guide"
+ },
+ {
+  "id": "high-start",
+  "level": "warn",
+  "when": [
+   {
+    "is": "highStart"
+   }
+  ],
+  "title": "New drug above the usual starting dose",
+  "fix": "Start lower and review at 4 weeks.",
+  "src": "guide"
+ }
+]

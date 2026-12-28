@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { PatientSchema } from './bpRx';
 
 /** The hypertension app: lessons, drug library and cases. The prescribing rules live in lib/bpRx.ts. */
 const text = z.string().min(1);
@@ -16,7 +17,7 @@ export const HtnSchema = z.object({
   cases: z.array(z.object({
     id: text, who: text, bp: z.string().regex(/^\d+\/\d+$/), facts: text, q: text, why: text,
     options: z.array(z.object({ t: text, ok: z.boolean().optional() })).refine(oneRight, 'needs exactly one right answer'),
-    treat: z.object({ sys: z.number(), dia: z.number(), age: z.enum(['under65', '65to79', '80plus']), taking: z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)]), flags: z.array(z.string()) }),
+    treat: PatientSchema,
   })),
   recall: z.array(z.object({ q: text, a: text })),
 });

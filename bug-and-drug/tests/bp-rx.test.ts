@@ -69,7 +69,7 @@ describe('BP Rx', () => {
   it('opens every example case', () => {
     for (const c of data.cases) {
       expect(c.flags.every((f) => FLAGS.some((x) => x.id === f))).toBe(true);
-      expect(['write', 'ask']).toContain(planBp({ ...c, flags: c.flags as Flag[] }).tone);
+      expect(['write', 'ask']).toContain(planBp({ ...c, taking: c.now.length as Taking, flags: c.flags as Flag[] }).tone);
     }
   });
 });

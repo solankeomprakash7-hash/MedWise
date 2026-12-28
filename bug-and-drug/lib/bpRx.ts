@@ -1,13 +1,30 @@
 import { z } from 'zod';
 
 /** BP Rx: blood pressure, age and conditions in; one prescription out. Doses and wording live in data/bp-rx/bp-rx.json. */
+const text = z.string().min(1);
+export const CLASSES = { arb: 'ARB', acei: 'ACE inhibitor', ccb: 'Calcium channel blocker', thz: 'Thiazide-type diuretic', bb: 'Beta-blocker', mra: 'Potassium-sparing', ndhp: 'Verapamil and diltiazem', central: 'Central', alpha: 'Alpha-blocker' } as const;
+export type Cls = keyof typeof CLASSES;
+const cls = z.enum(Object.keys(CLASSES) as [Cls, ...Cls[]]);
+/** `mg` is missing for the few drugs whose dose is left to the label. */
+const line = z.object({ id: text, mg: z.number().positive().optional() });
+export const LABS = ['k', 'na', 'egfr', 'pulse', 'crBefore', 'crNow'] as const;
+export type Lab = (typeof LABS)[number];
+export const PatientSchema = z.object({
+  sys: z.number(), dia: z.number(), age: z.enum(['under65', '65to79', '80plus']), flags: z.array(z.string()),
+  now: z.array(line), labs: z.partialRecord(z.enum(LABS), z.number()), also: z.array(z.string()),
+});
+export type Start = z.infer<typeof PatientSchema>;
+export type Line = z.infer<typeof line>;
+
 export const BpRxSchema = z.object({
   reviewed: z.boolean(),
-  sources: z.record(z.string(), z.object({ short: z.string().min(1), url: z.string().url() })),
-  drugs: z.record(z.string(), z.object({ name: z.string().min(1), start: z.string().min(1), low: z.string().min(1), full: z.string().min(1), how: z.string().min(1), pick: z.string().min(1) })),
-  why: z.record(z.string(), z.string().min(1)),
-  avoid: z.record(z.string(), z.string().min(1)),
-  cases: z.array(z.object({ label: z.string().min(1), sys: z.number(), dia: z.number(), age: z.enum(['under65', '65to79', '80plus']), taking: z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)]), flags: z.array(z.string()) })),
+  sources: z.record(z.string(), z.object({ short: text, url: z.string().url() })),
+  drugs: z.record(z.string(), z.object({ name: text, cls, steps: z.array(z.number().positive()), start: z.number().optional(), low: z.number().optional(), full: z.number().optional(), how: text, pick: text })),
+  why: z.record(z.string(), text),
+  avoid: z.record(z.string(), text),
+  also: z.array(z.object({ id: text, label: text })),
+  tell: z.record(cls, text),
+  cases: z.array(PatientSchema.extend({ label: text })),
 });
 export type BpRxData = z.infer<typeof BpRxSchema>;
 
@@ -38,6 +55,8 @@ export type Plan = {
   title: string;
   note?: string;
   drugs: { id: string; dose: 'start' | 'low' | 'full' }[];
+  /** Every drug that suits, best first. Used to fill a prescription. */
+  order?: string[];
   /** The drug to add if those above are already at full dose. */
   add?: string;
   /** 'or' = choose one of the drugs; 'and' = give them together. */
@@ -98,6 +117,7 @@ export function planBp({ sys, dia, age, flags, taking, danger }: Input): Plan {
     if (has('asthma')) avoid.push('bbAsthma');
     if (has('hf') || cardiac || has('ckd') || has('noRaas')) return { ...base, tone: 'refer', title: 'Needs a specialist', note: 'Pregnancy with heart or kidney disease, or a high potassium, is beyond this tool.', avoid };
     return write(has('asthma') ? ['methyldopa'] : ['labetalol', 'methyldopa'], 'pregnant', {
+      order: has('asthma') ? ['methyldopa'] : ['labetalol', 'methyldopa'],
       join: 'or', title: taking ? 'Change or step up with obstetrics' : 'Write one of',
       checks: [...checks, 'Urine protein, platelets, liver enzymes, creatinine'],
       next: has('pregnant') ? 'See again within days. Send in for 160/110, headache, vision trouble or upper belly pain.' : next,
@@ -119,7 +139,7 @@ export function planBp({ sys, dia, age, flags, taking, danger }: Input): Plan {
   if (has('hf')) {
     avoid.push('ndhpHf');
     if (!raas || taking > 0) return { ...base, tone: 'refer', title: 'Ask cardiology', note: taking ? 'Heart failure drugs are stepped up in their own order, not by BP alone.' : 'Heart failure without an ACE inhibitor or ARB needs a specialist plan.', avoid, checks };
-    return write([has('cough') ? 'losartan' : 'ramipril'], 'hf', { next: 'Early cardiology review. Furosemide if congested.' });
+    return write([has('cough') ? 'losartan' : 'ramipril'], 'hf', { order: [has('cough') ? 'losartan' : 'ramipril'], next: 'Early cardiology review. Furosemide if congested.' });
   }
 
   // First and second choice, then what is left to add. Every list is already free of unsafe classes.
@@ -148,11 +168,11 @@ export function planBp({ sys, dia, age, flags, taking, danger }: Input): Plan {
 
   const swap = has('swelling') ? 'Already on amlodipine? First try a lower dose with an ARB. Still swollen: stop it and give cilnidipine.' : undefined;
   if (taking === 0) {
-    if (gentle) return write(order.slice(0, 1), 'gentle', { note: swap });
+    if (gentle) return write(order.slice(0, 1), 'gentle', { order, note: swap });
     const mild = sys < 160 && dia < 100 && why === 'standard';
-    return write(order.slice(0, 2), why, { note: swap ?? (mild ? 'Low risk? One of these alone is enough to start.' : undefined) });
+    return write(order.slice(0, 2), why, { order, note: swap ?? (mild ? 'Low risk? One of these alone is enough to start.' : undefined) });
   }
-  if (taking === 1) return write(order.slice(0, 2), why, { note: swap ?? (order.length > 1 ? 'Already on one of these? Add the other.' : 'Already on it? Go up slowly to full dose. A second drug needs a specialist.') });
+  if (taking === 1) return write(order.slice(0, 2), why, { order, note: swap ?? (order.length > 1 ? 'Already on one of these? Add the other.' : 'Already on it? Go up slowly to full dose. A second drug needs a specialist.') });
   // Two or three drugs: full doses first (half-way for the frail), then the next class.
   const now = order.slice(0, taking);
   const left = order[taking];
@@ -160,6 +180,7 @@ export function planBp({ sys, dia, age, flags, taking, danger }: Input): Plan {
   const add = left ?? (mra ? 'spironolactone' : undefined);
   if (mra) checks.push('Before spironolactone: potassium below 4.5 and eGFR above 45. Repeat potassium at 1 and 4 weeks', 'True resistance? Home BP, sleep apnoea, aldosterone–renin ratio');
   return write(now, 'full', {
+    order: mra ? [...order, 'spironolactone'] : order,
     title: gentle ? 'Go up slowly' : 'Go up to full dose',
     drugs: now.map((id) => ({ id, dose: gentle ? 'start' as const : 'full' as const })),
     add,

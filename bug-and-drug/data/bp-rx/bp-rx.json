@@ -1,199 +1,523 @@
 {
-  "reviewed": false,
-  "sources": {
-    "igh5": {
-      "short": "IGH-V 2025–26",
-      "url": "https://japi.org/assets/announcment/JAPI%20May%20Hypertension%20%202026%20binder_low.pdf"
+ "reviewed": false,
+ "sources": {
+  "igh5": {
+   "short": "IGH-V 2025–26",
+   "url": "https://japi.org/assets/announcment/JAPI%20May%20Hypertension%20%202026%20binder_low.pdf"
+  },
+  "icmr": {
+   "short": "ICMR workflow 2026",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1778941063_hypertensioninadults_final.pdf"
+  }
+ },
+ "drugs": {
+  "telmisartan": {
+   "name": "Telmisartan",
+   "cls": "arb",
+   "steps": [
+    20,
+    40,
+    80
+   ],
+   "start": 40,
+   "low": 40,
+   "full": 80,
+   "how": "once daily",
+   "pick": "Lasts about 24 hours. As good as ramipril for heart outcomes in ONTARGET."
+  },
+  "losartan": {
+   "name": "Losartan",
+   "cls": "arb",
+   "steps": [
+    25,
+    50,
+    100
+   ],
+   "start": 50,
+   "low": 50,
+   "full": 100,
+   "how": "once daily",
+   "pick": "The only ARB that lowers uric acid."
+  },
+  "olmesartan": {
+   "name": "Olmesartan",
+   "cls": "arb",
+   "steps": [
+    20,
+    40
+   ],
+   "start": 20,
+   "low": 20,
+   "full": 40,
+   "how": "once daily",
+   "pick": "A stronger fall in BP. Rarely causes long-lasting diarrhoea."
+  },
+  "ramipril": {
+   "name": "Ramipril",
+   "cls": "acei",
+   "steps": [
+    1.25,
+    2.5,
+    5,
+    10
+   ],
+   "start": 2.5,
+   "low": 1.25,
+   "full": 10,
+   "how": "once daily",
+   "pick": "Strong outcome record after an MI and in high-risk patients (HOPE)."
+  },
+  "perindopril": {
+   "name": "Perindopril",
+   "cls": "acei",
+   "steps": [
+    2,
+    4,
+    8
+   ],
+   "start": 4,
+   "low": 2,
+   "full": 8,
+   "how": "once daily",
+   "pick": "Tested with indapamide after stroke (PROGRESS)."
+  },
+  "enalapril": {
+   "name": "Enalapril",
+   "cls": "acei",
+   "steps": [
+    2.5,
+    5,
+    10,
+    20
+   ],
+   "start": 5,
+   "low": 2.5,
+   "full": 20,
+   "how": "twice daily",
+   "pick": "Low cost, but two doses a day."
+  },
+  "amlodipine": {
+   "name": "Amlodipine",
+   "cls": "ccb",
+   "steps": [
+    2.5,
+    5,
+    10
+   ],
+   "start": 5,
+   "low": 2.5,
+   "full": 10,
+   "how": "once daily",
+   "pick": "Most outcome evidence of its class, cheap, and a missed dose is forgiven."
+  },
+  "cilnidipine": {
+   "name": "Cilnidipine",
+   "cls": "ccb",
+   "steps": [
+    5,
+    10
+   ],
+   "start": 10,
+   "low": 5,
+   "full": 10,
+   "how": "once daily",
+   "pick": "Less ankle swelling in small trials. No proof yet that it prevents strokes or MIs."
+  },
+  "nifedipine": {
+   "name": "Nifedipine ER",
+   "cls": "ccb",
+   "steps": [],
+   "how": "dose by the label",
+   "pick": "Used in pregnancy. Long-acting forms only."
+  },
+  "chlorthalidone": {
+   "name": "Chlorthalidone",
+   "cls": "thz",
+   "steps": [
+    6.25,
+    12.5,
+    25
+   ],
+   "start": 12.5,
+   "low": 6.25,
+   "full": 25,
+   "how": "once daily, morning",
+   "pick": "Lasts 40–60 hours. Used in the big outcome trials."
+  },
+  "indapamide": {
+   "name": "Indapamide SR",
+   "cls": "thz",
+   "steps": [
+    1.5
+   ],
+   "start": 1.5,
+   "low": 1.5,
+   "full": 1.5,
+   "how": "once daily, morning",
+   "pick": "Fewest metabolic side effects. Good outcome data in stroke and the elderly."
+  },
+  "hctz": {
+   "name": "Hydrochlorothiazide",
+   "cls": "thz",
+   "steps": [
+    12.5,
+    25
+   ],
+   "start": 12.5,
+   "low": 12.5,
+   "full": 25,
+   "how": "once daily, morning",
+   "pick": "Short acting. Best kept for combined pills that already suit."
+  },
+  "spironolactone": {
+   "name": "Spironolactone",
+   "cls": "mra",
+   "steps": [
+    12.5,
+    25,
+    50
+   ],
+   "start": 25,
+   "low": 12.5,
+   "full": 50,
+   "how": "once daily",
+   "pick": "Best fourth drug in PATHWAY-2."
+  },
+  "metoprolol": {
+   "name": "Metoprolol succinate",
+   "cls": "bb",
+   "steps": [
+    25,
+    50,
+    100,
+    200
+   ],
+   "start": 50,
+   "low": 25,
+   "full": 100,
+   "how": "once daily",
+   "pick": "Use the succinate form. Never stop it suddenly in heart disease."
+  },
+  "bisoprolol": {
+   "name": "Bisoprolol",
+   "cls": "bb",
+   "steps": [
+    2.5,
+    5,
+    10
+   ],
+   "start": 2.5,
+   "low": 2.5,
+   "full": 10,
+   "how": "once daily",
+   "pick": "Heart failure, angina and AF."
+  },
+  "nebivolol": {
+   "name": "Nebivolol",
+   "cls": "bb",
+   "steps": [
+    2.5,
+    5
+   ],
+   "start": 5,
+   "low": 2.5,
+   "full": 5,
+   "how": "once daily",
+   "pick": "Kinder to sugar and lipids than older beta-blockers."
+  },
+  "carvedilol": {
+   "name": "Carvedilol",
+   "cls": "bb",
+   "steps": [
+    3.125,
+    6.25,
+    12.5,
+    25
+   ],
+   "start": 3.125,
+   "low": 3.125,
+   "full": 25,
+   "how": "twice daily",
+   "pick": "Heart failure with high BP."
+  },
+  "labetalol": {
+   "name": "Labetalol",
+   "cls": "bb",
+   "steps": [
+    100,
+    200,
+    400
+   ],
+   "start": 100,
+   "low": 100,
+   "full": 400,
+   "how": "twice daily",
+   "pick": "Long used in pregnancy."
+  },
+  "atenolol": {
+   "name": "Atenolol",
+   "cls": "bb",
+   "steps": [
+    25,
+    50
+   ],
+   "start": 25,
+   "low": 25,
+   "full": 50,
+   "how": "once daily",
+   "pick": "No good reason to choose it for BP."
+  },
+  "diltiazem": {
+   "name": "Diltiazem",
+   "cls": "ndhp",
+   "steps": [],
+   "how": "dose by the label",
+   "pick": "Fast AF, or angina with asthma."
+  },
+  "verapamil": {
+   "name": "Verapamil",
+   "cls": "ndhp",
+   "steps": [],
+   "how": "dose by the label",
+   "pick": "Fast AF, or angina with asthma."
+  },
+  "prazosin": {
+   "name": "Prazosin",
+   "cls": "alpha",
+   "steps": [],
+   "how": "start low, at night",
+   "pick": "Enlarged prostate, or resistant hypertension."
+  },
+  "clonidine": {
+   "name": "Clonidine",
+   "cls": "central",
+   "steps": [
+    0.1,
+    0.2,
+    0.3
+   ],
+   "start": 0.1,
+   "low": 0.1,
+   "full": 0.3,
+   "how": "twice daily",
+   "pick": "A late add-on in resistant hypertension."
+  },
+  "methyldopa": {
+   "name": "Methyldopa",
+   "cls": "central",
+   "steps": [
+    250,
+    500,
+    750
+   ],
+   "start": 250,
+   "low": 250,
+   "full": 750,
+   "how": "twice daily",
+   "pick": "Long safety record in pregnancy. Avoid after delivery: depression."
+  }
+ },
+ "why": {
+  "standard": "Two drugs in one pill is the usual start. An ARB with amlodipine suits most adults.",
+  "dm": "In diabetes an ARB or ACE inhibitor comes first. Albumin still in the urine at full dose? Swap amlodipine for cilnidipine.",
+  "ckd": "In kidney disease an ARB or ACE inhibitor comes first. Albumin still in the urine at full dose? Swap amlodipine for cilnidipine.",
+  "gout": "Losartan lowers uric acid. Thiazides raise it.",
+  "stroke": "After a stroke, an ACE inhibitor with indapamide cut repeat strokes in PROGRESS. Not for the acute stroke itself.",
+  "strokeArb": "After a stroke, a RAAS blocker with a diuretic. An ARB here, because an ACE inhibitor does not suit.",
+  "ihdNoBeta": "Asthma rules out a beta-blocker. An ACE inhibitor or ARB protects after an MI, and amlodipine helps angina.",
+  "hf": "First of the four heart failure drugs. Once stable, add bisoprolol or carvedilol, then spironolactone and an SGLT2 inhibitor.",
+  "pregnant": "Labetalol, methyldopa and long-acting nifedipine are the choices here.",
+  "gentle": "Aged 80 or over, or frail: start with one drug at a low dose and go slowly.",
+  "noRaas": "An ACE inhibitor or ARB is not safe here, so amlodipine leads.",
+  "full": "Full doses first, then the next class.",
+  "mi": "After an MI: a beta-blocker with an ACE inhibitor or ARB.",
+  "angina": "In angina: a beta-blocker with amlodipine.",
+  "af": "A beta-blocker controls the rate. An ARB goes with it.",
+  "afNoBeta": "Asthma rules out a beta-blocker, so rate control needs its own plan."
+ },
+ "avoid": {
+  "raasPreg": "ACE inhibitor or ARB: harms the baby",
+  "thzPreg": "Thiazides",
+  "raasNo": "ACE inhibitor, ARB or spironolactone",
+  "two": "ACE inhibitor and ARB together",
+  "thzGout": "Thiazides: bring on gout",
+  "bbAsthma": "Beta-blockers: asthma",
+  "bbBlock": "Beta-blocker if very slow pulse or AV block",
+  "ndhp": "Verapamil or diltiazem with a beta-blocker",
+  "ndhpHf": "Verapamil, diltiazem and alpha-blockers",
+  "aceCough": "ACE inhibitors: cough again",
+  "raasWomen": "ACE inhibitor or ARB if she could be pregnant"
+ },
+ "cases": [
+  {
+   "label": "Clerk, 48, first visit",
+   "sys": 156,
+   "dia": 96,
+   "age": "under65",
+   "flags": [],
+   "now": [],
+   "labs": {
+    "k": 4.2,
+    "egfr": 95
+   },
+   "also": []
+  },
+  {
+   "label": "Potassium back at 5.8",
+   "sys": 146,
+   "dia": 88,
+   "age": "under65",
+   "flags": [
+    "dm",
+    "ckd"
+   ],
+   "now": [
+    {
+     "id": "telmisartan",
+     "mg": 80
     },
-    "icmr": {
-      "short": "ICMR workflow 2026",
-      "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1778941063_hypertensioninadults_final.pdf"
+    {
+     "id": "spironolactone",
+     "mg": 25
     }
+   ],
+   "labs": {
+    "k": 5.8,
+    "egfr": 41
+   },
+   "also": []
   },
-  "drugs": {
-    "telmisartan": {
-      "name": "Telmisartan",
-      "start": "40 mg",
-      "low": "40 mg",
-      "full": "80 mg",
-      "how": "once daily",
-      "pick": "Lasts about 24 hours. As good as ramipril for heart outcomes in ONTARGET."
+  {
+   "label": "Creatinine 1.0 to 1.5",
+   "sys": 150,
+   "dia": 92,
+   "age": "under65",
+   "flags": [],
+   "now": [
+    {
+     "id": "ramipril",
+     "mg": 5
     },
-    "losartan": {
-      "name": "Losartan",
-      "start": "50 mg",
-      "low": "50 mg",
-      "full": "100 mg",
-      "how": "once daily",
-      "pick": "The only ARB that lowers uric acid."
-    },
-    "ramipril": {
-      "name": "Ramipril",
-      "start": "2.5 mg",
-      "low": "1.25 mg",
-      "full": "10 mg",
-      "how": "once daily",
-      "pick": "Strong outcome record after an MI and in high-risk patients (HOPE)."
-    },
-    "perindopril": {
-      "name": "Perindopril",
-      "start": "4 mg",
-      "low": "2 mg",
-      "full": "8 mg",
-      "how": "once daily",
-      "pick": "Tested with indapamide after stroke (PROGRESS)."
-    },
-    "amlodipine": {
-      "name": "Amlodipine",
-      "start": "5 mg",
-      "low": "2.5 mg",
-      "full": "10 mg",
-      "how": "once daily",
-      "pick": "Most outcome evidence of its class, cheap, and a missed dose is forgiven."
-    },
-    "chlorthalidone": {
-      "name": "Chlorthalidone",
-      "start": "12.5 mg",
-      "low": "6.25 mg",
-      "full": "25 mg",
-      "how": "once daily, morning",
-      "pick": "Lasts 40–60 hours. Used in the big outcome trials."
-    },
-    "indapamide": {
-      "name": "Indapamide SR",
-      "start": "1.5 mg",
-      "low": "1.5 mg",
-      "full": "1.5 mg",
-      "how": "once daily, morning",
-      "pick": "Fewest metabolic side effects. Good outcome data in stroke and the elderly."
-    },
-    "metoprolol": {
-      "name": "Metoprolol succinate",
-      "start": "50 mg",
-      "low": "25 mg",
-      "full": "100 mg",
-      "how": "once daily",
-      "pick": "Use the succinate form. Never stop it suddenly in heart disease."
-    },
-    "labetalol": {
-      "name": "Labetalol",
-      "start": "100 mg",
-      "low": "100 mg",
-      "full": "400 mg",
-      "how": "twice daily",
-      "pick": "Long used in pregnancy."
-    },
-    "methyldopa": {
-      "name": "Methyldopa",
-      "start": "250 mg",
-      "low": "250 mg",
-      "full": "750 mg",
-      "how": "twice daily",
-      "pick": "Long safety record in pregnancy. Avoid after delivery: depression."
-    },
-    "spironolactone": {
-      "name": "Spironolactone",
-      "start": "25 mg",
-      "low": "25 mg",
-      "full": "25 mg",
-      "how": "once daily",
-      "pick": "Best fourth drug in PATHWAY-2."
-    },
-    "cilnidipine": {
-      "name": "Cilnidipine",
-      "start": "10 mg",
-      "low": "5 mg",
-      "full": "10 mg",
-      "how": "once daily",
-      "pick": "Less ankle swelling in small trials. No proof yet that it prevents strokes or MIs."
+    {
+     "id": "amlodipine",
+     "mg": 5
     }
+   ],
+   "labs": {
+    "k": 4.9,
+    "crBefore": 1.0,
+    "crNow": 1.5
+   },
+   "also": []
   },
-  "why": {
-    "standard": "Two drugs in one pill is the usual start. An ARB with amlodipine suits most adults.",
-    "dm": "In diabetes an ARB or ACE inhibitor comes first. Albumin still in the urine at full dose? Swap amlodipine for cilnidipine.",
-    "ckd": "In kidney disease an ARB or ACE inhibitor comes first. Albumin still in the urine at full dose? Swap amlodipine for cilnidipine.",
-    "gout": "Losartan lowers uric acid. Thiazides raise it.",
-    "stroke": "After a stroke, an ACE inhibitor with indapamide cut repeat strokes in PROGRESS. Not for the acute stroke itself.",
-    "strokeArb": "After a stroke, a RAAS blocker with a diuretic. An ARB here, because an ACE inhibitor does not suit.",
-    "ihdNoBeta": "Asthma rules out a beta-blocker. An ACE inhibitor or ARB protects after an MI, and amlodipine helps angina.",
-    "hf": "First of the four heart failure drugs. Once stable, add bisoprolol or carvedilol, then spironolactone and an SGLT2 inhibitor.",
-    "pregnant": "Labetalol, methyldopa and long-acting nifedipine are the choices here.",
-    "gentle": "Aged 80 or over, or frail: start with one drug at a low dose and go slowly.",
-    "noRaas": "An ACE inhibitor or ARB is not safe here, so amlodipine leads.",
-    "full": "Full doses first, then the next class.",
-    "mi": "After an MI: a beta-blocker with an ACE inhibitor or ARB.",
-    "angina": "In angina: a beta-blocker with amlodipine.",
-    "af": "A beta-blocker controls the rate. An ARB goes with it.",
-    "afNoBeta": "Asthma rules out a beta-blocker, so rate control needs its own plan."
-  },
-  "avoid": {
-    "raasPreg": "ACE inhibitor or ARB: harms the baby",
-    "thzPreg": "Thiazides",
-    "raasNo": "ACE inhibitor, ARB or spironolactone",
-    "two": "ACE inhibitor and ARB together",
-    "thzGout": "Thiazides: bring on gout",
-    "bbAsthma": "Beta-blockers: asthma",
-    "bbBlock": "Beta-blocker if very slow pulse or AV block",
-    "ndhp": "Verapamil or diltiazem with a beta-blocker",
-    "ndhpHf": "Verapamil, diltiazem and alpha-blockers",
-    "aceCough": "ACE inhibitors: cough again",
-    "raasWomen": "ACE inhibitor or ARB if she could be pregnant"
-  },
-  "cases": [
+  {
+   "label": "Knee pain, on painkillers",
+   "sys": 158,
+   "dia": 94,
+   "age": "65to79",
+   "flags": [],
+   "now": [
     {
-      "label": "Clerk, 48, well",
-      "sys": 156,
-      "dia": 96,
-      "age": "under65",
-      "taking": 0,
-      "flags": []
+     "id": "telmisartan",
+     "mg": 40
     },
     {
-      "label": "Gout, 62",
-      "sys": 162,
-      "dia": 94,
-      "age": "under65",
-      "taking": 0,
-      "flags": [
-        "gout"
-      ]
-    },
-    {
-      "label": "Diabetes, swollen ankles",
-      "sys": 148,
-      "dia": 88,
-      "age": "under65",
-      "taking": 0,
-      "flags": [
-        "dm",
-        "swelling"
-      ]
-    },
-    {
-      "label": "Wants a baby, 34",
-      "sys": 150,
-      "dia": 100,
-      "age": "under65",
-      "taking": 0,
-      "flags": [
-        "planning"
-      ]
-    },
-    {
-      "label": "On three drugs, 66",
-      "sys": 156,
-      "dia": 90,
-      "age": "65to79",
-      "taking": 3,
-      "flags": []
-    },
-    {
-      "label": "No symptoms, 55",
-      "sys": 210,
-      "dia": 124,
-      "age": "under65",
-      "taking": 0,
-      "flags": []
+     "id": "chlorthalidone",
+     "mg": 12.5
     }
-  ]
+   ],
+   "labs": {
+    "k": 4.4,
+    "na": 136,
+    "egfr": 62
+   },
+   "also": [
+    "nsaid"
+   ]
+  },
+  {
+   "label": "On an ARB, wants a baby",
+   "sys": 150,
+   "dia": 100,
+   "age": "under65",
+   "flags": [
+    "planning"
+   ],
+   "now": [
+    {
+     "id": "telmisartan",
+     "mg": 40
+    }
+   ],
+   "labs": {},
+   "also": []
+  },
+  {
+   "label": "Three drugs, still high",
+   "sys": 156,
+   "dia": 90,
+   "age": "65to79",
+   "flags": [],
+   "now": [
+    {
+     "id": "telmisartan",
+     "mg": 80
+    },
+    {
+     "id": "amlodipine",
+     "mg": 10
+    },
+    {
+     "id": "chlorthalidone",
+     "mg": 12.5
+    }
+   ],
+   "labs": {
+    "k": 3.9,
+    "egfr": 70
+   },
+   "also": []
+  }
+ ],
+ "also": [
+  {
+   "id": "nsaid",
+   "label": "Painkillers (NSAID)"
+  },
+  {
+   "id": "potassium",
+   "label": "Potassium supplement"
+  },
+  {
+   "id": "simvastatin",
+   "label": "Simvastatin"
+  },
+  {
+   "id": "lithium",
+   "label": "Lithium"
+  },
+  {
+   "id": "insulin",
+   "label": "Insulin or gliclazide type"
+  },
+  {
+   "id": "arni",
+   "label": "Sacubitril–valsartan"
+  },
+  {
+   "id": "raiser",
+   "label": "Steroid, decongestant or the pill"
+  }
+ ],
+ "tell": {
+  "acei": "Stop this and the water tablet during vomiting or loose motions, and tell us. Dry cough? Tell us.",
+  "arb": "Stop this and the water tablet during vomiting or loose motions, and tell us.",
+  "ccb": "Ankles may swell. Tell us, do not just stop.",
+  "thz": "Take it in the morning. Cramps, weakness or confusion? Come for a blood test.",
+  "bb": "Never stop this suddenly.",
+  "central": "Never stop this suddenly.",
+  "mra": "No salt substitutes: they contain potassium. Men: tell us about breast pain.",
+  "alpha": "Take it lying down at bedtime. Rise slowly.",
+  "ndhp": "Constipation or a slow pulse? Tell us."
+ }
 }
