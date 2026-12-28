@@ -31,7 +31,7 @@ function detect(): Mode {
 }
 
 /** "Install app": the browser's own install prompt where it exists, step-by-step help where it doesn't (iPhone). */
-export function InstallButton({ variant = 'header', className }: { variant?: 'header' | 'block' | 'silent'; className?: string }) {
+export function InstallButton({ variant = 'header', className }: { variant?: 'header' | 'hero' | 'block' | 'silent'; className?: string }) {
   const [mode, setMode] = useState<Mode>('manual');
   const [ready, setReady] = useState(false);
   const [help, setHelp] = useState(false);
@@ -78,6 +78,10 @@ export function InstallButton({ variant = 'header', className }: { variant?: 'he
         <button type="button" onClick={onClick} className={cx('inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-[8px] sm:px-2.5 text-[0.875rem] font-medium text-bench-muted transition-colors hover:text-bench-ink', className)}>
           <Download className="size-[18px]" strokeWidth={1.8} aria-hidden />
           <span className="max-sm:sr-only lg:max-xl:sr-only">Install app</span>
+        </button>
+      ) : variant === 'hero' ? (
+        <button type="button" onClick={onClick} aria-label="Install app" className={cx('inline-flex min-h-11 items-center gap-1.5 rounded-full border border-agar bg-bench px-3 text-[0.875rem] font-semibold text-agar', className)}>
+          <Download className="size-4" aria-hidden /><span>Install<span className="max-[385px]:hidden"> app</span></span>
         </button>
       ) : (
         <button type="button" onClick={onClick} className={cx('inline-flex min-h-12 items-center justify-center gap-2 rounded-[8px] bg-marker px-5 font-semibold text-white transition-colors hover:bg-marker/90', className)}>

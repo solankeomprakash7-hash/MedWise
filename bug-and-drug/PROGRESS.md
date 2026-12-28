@@ -410,3 +410,6 @@ Read this first in any new session. It records what is done, what is next, and e
 - New /editorial (sources and correction policy). Contact page no longer says "checked by our reviewers". Organism pages show their first three infections free.
 - `public/robots.txt` is on the main site, because crawlers only read it at the domain root.
 - Drug page summary is no longer hidden for its fade-in (largest paint 4.9 s to 2.2 s on a simulated phone).
+
+## 149. Install button at the top of the phone homepage (28 Dec 2026)
+- "Install app" pill beside the Student/Clinician switch, phones only (`InstallButton` variant `hero`); hidden once the app is installed. Android gets the browser's install box, iPhone the Add to Home Screen steps.

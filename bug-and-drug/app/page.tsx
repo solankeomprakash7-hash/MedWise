@@ -131,7 +131,11 @@ export default function Landing() {
         <Container className="relative grid items-start gap-6 pb-14 pt-6 sm:pt-12 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-12 lg:pb-24 lg:pt-20">
           <div className="lg:sticky lg:top-28">
             <h1 className="mb-3 font-sans text-[0.9375rem] font-semibold leading-snug tracking-normal text-bench-ink sm:text-[1.0625rem]">Antibiotic Spectrum, Coverage &amp; Clinical Drug Guide</h1>
-            <AudienceToggle />
+            <div className="relative">
+              <AudienceToggle />
+              {/* Phones only: larger screens have Install app in the header. */}
+              <InstallButton variant="hero" className="absolute right-0 top-1 sm:hidden" />
+            </div>
             {AUD.map((a) => (
               <Aud key={a} v={a}>
                 <p className="font-mono text-[0.8125rem] uppercase tracking-[0.06em] text-bench-muted sm:text-[0.875rem]">{AUDIENCES[a].eyebrow}</p>
