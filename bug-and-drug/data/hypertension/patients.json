@@ -1,0 +1,236 @@
+[
+ {
+  "who": "No other illness, under 60",
+  "first": "Telmisartan + amlodipine, one pill",
+  "why": "Best-supported first pair.",
+  "next": "Chlorthalidone",
+  "avoid": "Atenolol",
+  "drugs": [
+   "telmisartan",
+   "amlodipine"
+  ]
+ },
+ {
+  "who": "Older, only the systolic is high",
+  "first": "Amlodipine or indapamide",
+  "why": "Stiff arteries and low renin respond to C and D.",
+  "next": "The missing one of A, C, D",
+  "avoid": "Alpha-blockers and clonidine: falls",
+  "drugs": [
+   "amlodipine",
+   "indapamide"
+  ]
+ },
+ {
+  "who": "Diabetes, no albumin",
+  "first": "ARB + CCB",
+  "why": "No harm to sugar.",
+  "next": "Chlorthalidone or indapamide",
+  "avoid": "High-dose thiazide with a beta-blocker",
+  "drugs": [
+   "telmisartan",
+   "amlodipine"
+  ]
+ },
+ {
+  "who": "Albumin in the urine",
+  "first": "ARB or ACE inhibitor at full dose",
+  "why": "Lowers pressure inside the glomerulus.",
+  "next": "CCB: cilnidipine if albumin stays. SGLT2 inhibitor",
+  "avoid": "ACE inhibitor with an ARB",
+  "drugs": [
+   "telmisartan",
+   "losartan",
+   "cilnidipine",
+   "sglt"
+  ]
+ },
+ {
+  "who": "Kidney disease, eGFR below 30",
+  "first": "ARB or ACE inhibitor if potassium allows, + CCB",
+  "why": "Slows damage.",
+  "next": "Torsemide or chlorthalidone",
+  "avoid": "Spironolactone without close potassium checks",
+  "drugs": [
+   "telmisartan",
+   "amlodipine",
+   "torsemide",
+   "chlorthalidone"
+  ]
+ },
+ {
+  "who": "Stable angina",
+  "first": "Beta-blocker + amlodipine",
+  "why": "Both relieve angina.",
+  "next": "Ramipril or perindopril",
+  "avoid": "Verapamil or diltiazem with a beta-blocker",
+  "drugs": [
+   "bisoprolol",
+   "amlodipine",
+   "ramipril"
+  ]
+ },
+ {
+  "who": "After an MI",
+  "first": "Beta-blocker + ACE inhibitor",
+  "why": "Protects the damaged heart.",
+  "next": "Spironolactone if LVEF is 40% or less",
+  "avoid": "Verapamil or diltiazem with a weak ventricle",
+  "drugs": [
+   "metoprolol",
+   "ramipril"
+  ]
+ },
+ {
+  "who": "Heart failure, weak ventricle",
+  "first": "Sacubitril–valsartan or ACE inhibitor + beta-blocker + spironolactone + SGLT2 inhibitor",
+  "why": "These lengthen life and lower BP too.",
+  "next": "Amlodipine if BP is still high",
+  "avoid": "Verapamil, diltiazem, alpha-blockers, moxonidine",
+  "drugs": [
+   "arni",
+   "bisoprolol",
+   "spironolactone",
+   "sglt"
+  ]
+ },
+ {
+  "who": "Atrial fibrillation",
+  "first": "Beta-blocker or diltiazem for the rate, + ARB",
+  "why": "Slows the pulse.",
+  "next": "By BP",
+  "avoid": "Beta-blocker with diltiazem or verapamil",
+  "drugs": [
+   "bisoprolol",
+   "diltiazem",
+   "telmisartan"
+  ]
+ },
+ {
+  "who": "After a stroke",
+  "first": "Perindopril + indapamide, or ARB + CCB",
+  "why": "PROGRESS.",
+  "next": "The missing one of A, C, D",
+  "avoid": "Fast lowering in the first days",
+  "drugs": [
+   "perindopril",
+   "indapamide"
+  ]
+ },
+ {
+  "who": "Thick left ventricle",
+  "first": "ARB + CCB",
+  "why": "LIFE: losartan shrank it more than atenolol.",
+  "next": "Chlorthalidone",
+  "avoid": "Atenolol",
+  "drugs": [
+   "losartan",
+   "amlodipine"
+  ]
+ },
+ {
+  "who": "Gout or high uric acid",
+  "first": "Losartan + amlodipine",
+  "why": "Losartan passes uric acid.",
+  "next": "Raise doses first",
+  "avoid": "Thiazides and loop diuretics",
+  "drugs": [
+   "losartan",
+   "amlodipine"
+  ]
+ },
+ {
+  "who": "Asthma or COPD",
+  "first": "ARB + CCB",
+  "why": "No effect on the airways.",
+  "next": "COPD with a heart reason: bisoprolol or nebivolol",
+  "avoid": "Asthma: any beta-blocker",
+  "drugs": [
+   "telmisartan",
+   "amlodipine"
+  ]
+ },
+ {
+  "who": "Enlarged prostate",
+  "first": "ARB + CCB as usual",
+  "why": "Treat BP first.",
+  "next": "Prazosin or doxazosin for the urine",
+  "avoid": "Relying on an alpha-blocker alone",
+  "drugs": [
+   "telmisartan",
+   "amlodipine",
+   "alpha"
+  ]
+ },
+ {
+  "who": "Under 40 with a fast pulse",
+  "first": "Look for a cause. Then an ARB",
+  "why": "Often high renin.",
+  "next": "Cilnidipine or nebivolol may suit",
+  "avoid": "Atenolol",
+  "drugs": [
+   "telmisartan",
+   "cilnidipine",
+   "nebivolol"
+  ]
+ },
+ {
+  "who": "Pregnant or planning",
+  "first": "Labetalol, nifedipine ER or methyldopa",
+  "why": "Long safety record.",
+  "next": "A second one of the three",
+  "avoid": "ACE inhibitor, ARB, thiazide, spironolactone",
+  "drugs": [
+   "labetalol",
+   "nifedipine",
+   "methyldopa"
+  ]
+ },
+ {
+  "who": "Swollen ankles on amlodipine",
+  "first": "Add an ARB, lower the amlodipine",
+  "why": "Opens the vein side.",
+  "next": "Change to cilnidipine or lercanidipine",
+  "avoid": "A diuretic just for the ankles",
+  "drugs": [
+   "telmisartan",
+   "cilnidipine",
+   "lercanidipine"
+  ]
+ },
+ {
+  "who": "Obesity",
+  "first": "ARB + CCB, with weight loss",
+  "why": "No weight gain.",
+  "next": "Ask about sleep apnoea",
+  "avoid": "High-dose thiazide with a beta-blocker",
+  "drugs": [
+   "telmisartan",
+   "amlodipine"
+  ]
+ },
+ {
+  "who": "Erectile trouble",
+  "first": "ARB + CCB",
+  "why": "Least effect on erections.",
+  "next": "Nebivolol if a beta-blocker is needed",
+  "avoid": "Older beta-blockers, high-dose thiazide",
+  "drugs": [
+   "telmisartan",
+   "amlodipine",
+   "nebivolol"
+  ]
+ },
+ {
+  "who": "High on three full doses",
+  "first": "Spironolactone",
+  "why": "PATHWAY-2.",
+  "next": "Beta-blocker or alpha-blocker",
+  "avoid": "Adding before checking the tablets are taken",
+  "drugs": [
+   "spironolactone",
+   "amiloride",
+   "eplerenone"
+  ]
+ }
+]

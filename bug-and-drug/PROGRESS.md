@@ -479,3 +479,10 @@ Read this first in any new session. It records what is done, what is next, and e
 - "Compare with the guideline answer" is hidden until tapped. The final slip lists changes, reasons, what to tell the patient and when to review. Nothing is saved or sent.
 - With an NSAID on board the tool holds BP doses and says stop the painkiller first.
 - tests/bp-check.test.ts: every rule must have a patient that fires it (in both drug orders), and no suggestion may trip a stop.
+
+## 159. Think tab and a full drug library (29 Dec 2026)
+- Owner wants learners to reason through any real patient before the first tablet (age, sympathetic drive and so on), and a detailed library with "which is preferred in what".
+- Think: 8 questions in a fixed order; "My patient", a board of 27 clues that shows what pushes for or against A, C, D and B, what to do before any tablet and a lean (`lean` in `lib/htn.ts`, weights in `data/hypertension/think.json`; a teaching aid, not odds); 7 practice patients ending in a one-breath summary. Studies are linked by DOI.
+- Drugs: 48 entries with own pages (`#drug-<id>`): dose, start, mechanism, best for, do not give, why this one over its neighbour, side effects, checks, interactions, half-life, pregnancy, proof, what to tell the patient. Search, by class, or by patient (20 rows, from Module 8 of the owner's guide).
+- Fast pulse is taught as a clue to look for a cause, not a reason for a beta-blocker (ASCOT heart-rate analysis).
+- Doses for nifedipine ER, diltiazem and verapamil now show the IGH-V range.

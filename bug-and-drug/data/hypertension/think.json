@@ -1,0 +1,1149 @@
+{
+ "questions": [
+  {
+   "q": "Is the number real?",
+   "look": [
+    "Seated 5 minutes, right cuff, 2–3 readings, both arms",
+    "High on two visits, or 160/100 once",
+    "Home average 135/85 or more"
+   ],
+   "changes": "White-coat BP needs follow-up, not tablets. A false high reading leads to falls."
+  },
+  {
+   "q": "Is there danger today?",
+   "look": [
+    "180/120 or more: chest pain, breathlessness, weakness, vision, confusion",
+    "Pregnant with 160/110 or more"
+   ],
+   "changes": "Organ damage: admit. None: tablets and slow lowering. Pregnancy: send in."
+  },
+  {
+   "q": "Is something causing it?",
+   "look": [
+    "Under 30, sudden onset, or very high",
+    "Low potassium, weak pulses, a bruit, spells of sweating",
+    "Snoring. NSAIDs, steroids, decongestants, the pill, alcohol"
+   ],
+   "changes": "Finding the cause can cure it. Stopping a painkiller may be the whole treatment."
+  },
+  {
+   "q": "What is driving the pressure?",
+   "look": [
+    "Young: often high renin and a strong, fast heart",
+    "Old, wide pulse pressure: stiff arteries and low renin",
+    "Fast pulse, anxiety, snoring: sympathetic drive",
+    "Swelling, much salt, kidney disease: too much volume"
+   ],
+   "changes": "High renin leans to A. Stiff or salt-loaded leans to C and D. It is a hint, not a rule: most patients need two drugs anyway."
+  },
+  {
+   "q": "What is already damaged?",
+   "look": [
+    "Kidney: creatinine, eGFR, urine albumin",
+    "Heart: ECG, past MI, angina, failure, AF",
+    "Brain and eyes: past stroke, fundus",
+    "Diabetes"
+   ],
+   "changes": "This is the strongest clue of all. It names the first drug and lowers the target."
+  },
+  {
+   "q": "What could my drug harm?",
+   "look": [
+    "Potassium, sodium, creatinine, pulse",
+    "Could she become pregnant?",
+    "Gout, asthma, heart block, a BP drop on standing",
+    "What else is taken: NSAID, lithium, simvastatin"
+   ],
+   "changes": "One answer here can remove a whole class. Check it before you fall for a drug."
+  },
+  {
+   "q": "How low, how fast, how many?",
+   "look": [
+    "Most: below 130/80. Frail or 80+: systolic 130–150",
+    "160/100 or more, or high risk: two drugs in one pill",
+    "Low risk, frail or 80+: one drug"
+   ],
+   "changes": "Two low doses beat one high dose. Only an emergency is hurried."
+  },
+  {
+   "q": "Will this patient take it?",
+   "look": [
+    "Can they pay every month?",
+    "Once a day, one pill, any fixed time",
+    "Which side effect would make them stop?",
+    "When will I see them, and with which blood test?"
+   ],
+   "changes": "The cheapest pill that is taken beats the best pill that is not. Morning or night made no difference to outcomes in trials."
+  }
+ ],
+ "clues": [
+  {
+   "id": "young",
+   "group": "The person",
+   "label": "Under 40",
+   "mean": "Often high renin and a strong heartbeat. Also the age to look for a cause.",
+   "push": [
+    {
+     "c": "A",
+     "w": 1,
+     "why": "Young patients often have high renin, which A blocks"
+    }
+   ],
+   "proof": "guideline",
+   "first": "Look for a cause: aldosterone, kidney, renal artery, sleep apnoea, drugs. Confirm with home BP."
+  },
+  {
+   "id": "old",
+   "group": "The person",
+   "label": "Over 60",
+   "mean": "Often low renin and stiffer arteries.",
+   "push": [
+    {
+     "c": "C",
+     "w": 1,
+     "why": "Works well when renin is low"
+    },
+    {
+     "c": "D",
+     "w": 1,
+     "why": "Works well when renin is low"
+    },
+    {
+     "c": "B",
+     "w": -1,
+     "why": "Over 60, more strokes than with other classes"
+    }
+   ],
+   "proof": "trial",
+   "first": "Standing BP at 1 and 3 minutes.",
+   "pick": "D: indapamide or low-dose chlorthalidone. Watch sodium."
+  },
+  {
+   "id": "frail",
+   "group": "The person",
+   "label": "80+, frail or falls",
+   "mean": "The danger is too much treatment.",
+   "push": [
+    {
+     "c": "C",
+     "w": 1,
+     "why": "Amlodipine 2.5 mg is the usual gentle start"
+    }
+   ],
+   "proof": "guideline",
+   "first": "Standing BP before every change. Aim for systolic 130–150.",
+   "pick": "Start one drug, low dose. No prazosin or clonidine."
+  },
+  {
+   "id": "conceive",
+   "group": "The person",
+   "label": "Could become pregnant",
+   "mean": "A pregnancy may start on whatever you write.",
+   "push": [
+    {
+     "c": "A",
+     "w": -9,
+     "why": "Harms the baby"
+    },
+    {
+     "c": "D",
+     "w": -9,
+     "why": "ICMR: not without reliable contraception"
+    },
+    {
+     "c": "C",
+     "w": 1,
+     "why": "Amlodipine is the safe start"
+    }
+   ],
+   "proof": "guideline",
+   "first": "Ask about contraception and plans."
+  },
+  {
+   "id": "pregnant",
+   "group": "The person",
+   "label": "Pregnant or planning",
+   "mean": "The usual rules are off.",
+   "push": [
+    {
+     "c": "A",
+     "w": -9,
+     "why": "Harms the baby"
+    },
+    {
+     "c": "D",
+     "w": -9,
+     "why": "Do not start one in pregnancy"
+    },
+    {
+     "c": "B",
+     "w": 4,
+     "why": "Labetalol only"
+    },
+    {
+     "c": "C",
+     "w": 2,
+     "why": "Nifedipine ER only"
+    }
+   ],
+   "proof": "guideline",
+   "first": "Urine protein, platelets, liver enzymes, creatinine. 160/110: send in.",
+   "pick": "Labetalol, nifedipine ER or methyldopa. One to start."
+  },
+  {
+   "id": "obese",
+   "group": "The person",
+   "label": "Obesity, snoring",
+   "mean": "Sympathetic drive and salt retention. Sleep apnoea is common.",
+   "push": [
+    {
+     "c": "A",
+     "w": 1,
+     "why": "No effect on weight or sugar"
+    },
+    {
+     "c": "B",
+     "w": -1,
+     "why": "Can add weight and raise sugar"
+    }
+   ],
+   "proof": "guideline",
+   "first": "Ask about snoring and daytime sleep. Weight loss is treatment."
+  },
+  {
+   "id": "money",
+   "group": "The person",
+   "label": "Pays from own pocket",
+   "mean": "The best drug is the one bought every month.",
+   "push": [
+    {
+     "c": "C",
+     "w": 1,
+     "why": "Amlodipine is the cheapest"
+    }
+   ],
+   "proof": "guideline",
+   "pick": "Ask the price of the one-pill combination, not the brand you like."
+  },
+  {
+   "id": "fast",
+   "group": "The drive",
+   "label": "Pulse above 80 at rest",
+   "mean": "Sympathetic drive, or something else is wrong. It marks higher risk, but no trial has shown that slowing it helps.",
+   "push": [
+    {
+     "c": "A",
+     "w": 0,
+     "why": "If also under 40, start here"
+    },
+    {
+     "c": "B",
+     "w": 0,
+     "why": "Not for the pulse alone. In ASCOT, atenolol was no better in patients with a fast pulse"
+    }
+   ],
+   "proof": "trial",
+   "first": "Find the reason: pain, anxiety, fever, anaemia, thyroid, inhalers, decongestants.",
+   "pick": "If a CCB is needed, cilnidipine does not raise the pulse. Small trials only."
+  },
+  {
+   "id": "spells",
+   "group": "The drive",
+   "label": "Spells of headache, sweating, palpitations",
+   "mean": "Think of phaeochromocytoma.",
+   "push": [
+    {
+     "c": "B",
+     "w": -9,
+     "why": "Before an alpha-blocker it can cause a crisis"
+    }
+   ],
+   "proof": "guideline",
+   "first": "Metanephrines in plasma or urine, before choosing drugs."
+  },
+  {
+   "id": "wide",
+   "group": "The drive",
+   "label": "Wide gap, such as 168/72",
+   "mean": "A stiff aorta.",
+   "push": [
+    {
+     "c": "C",
+     "w": 1,
+     "why": "Best proof in isolated systolic hypertension"
+    },
+    {
+     "c": "D",
+     "w": 1,
+     "why": "SHEP and HYVET"
+    }
+   ],
+   "proof": "guideline",
+   "first": "Exclude aortic regurgitation, anaemia, thyroid disease and beriberi."
+  },
+  {
+   "id": "salt",
+   "group": "The drive",
+   "label": "Swollen feet, or much salt",
+   "mean": "Too much volume.",
+   "push": [
+    {
+     "c": "D",
+     "w": 2,
+     "why": "Removes salt and water"
+    }
+   ],
+   "proof": "guideline",
+   "first": "Kidney, heart or liver disease? Is it amlodipine? Cut pickles, papad and packets.",
+   "pick": "Kidney or heart failure with swelling: torsemide."
+  },
+  {
+   "id": "slow",
+   "group": "The drive",
+   "label": "Pulse below 60",
+   "mean": "Little room to slow the heart.",
+   "push": [
+    {
+     "c": "B",
+     "w": -9,
+     "why": "May cause heart block"
+    }
+   ],
+   "proof": "practice",
+   "first": "ECG for heart block.",
+   "pick": "Avoid verapamil and diltiazem too."
+  },
+  {
+   "id": "dm",
+   "group": "The organs",
+   "label": "Diabetes",
+   "mean": "Protect the kidney and do not disturb sugar.",
+   "push": [
+    {
+     "c": "A",
+     "w": 2,
+     "why": "Protects the kidney"
+    },
+    {
+     "c": "C",
+     "w": 1,
+     "why": "No effect on sugar"
+    },
+    {
+     "c": "B",
+     "w": -1,
+     "why": "Hides low sugar, and raises sugar"
+    }
+   ],
+   "proof": "guideline",
+   "first": "Urine albumin. Under 65, aim for 120–129/70–79."
+  },
+  {
+   "id": "albumin",
+   "group": "The organs",
+   "label": "Albumin in the urine",
+   "mean": "Pressure is high inside the glomerulus.",
+   "push": [
+    {
+     "c": "A",
+     "w": 3,
+     "why": "The only class that opens the way out. Go to full dose"
+    }
+   ],
+   "proof": "trial",
+   "first": "Creatinine and potassium at 1–2 weeks. Accept a rise up to 30%.",
+   "pick": "Still leaking? SGLT2 inhibitor. As the CCB, cilnidipine."
+  },
+  {
+   "id": "ckd",
+   "group": "The organs",
+   "label": "eGFR below 30",
+   "mean": "Salt is held back and potassium climbs.",
+   "push": [
+    {
+     "c": "A",
+     "w": 1,
+     "why": "If potassium allows"
+    },
+    {
+     "c": "C",
+     "w": 1,
+     "why": "Safe at any eGFR"
+    },
+    {
+     "c": "D",
+     "w": 0,
+     "why": "Chlorthalidone or torsemide. HCTZ is weak here"
+    }
+   ],
+   "proof": "guideline",
+   "first": "Potassium before and after every change."
+  },
+  {
+   "id": "angina",
+   "group": "The organs",
+   "label": "Angina",
+   "mean": "Lower the work of the heart.",
+   "push": [
+    {
+     "c": "B",
+     "w": 4,
+     "why": "Relieves angina"
+    },
+    {
+     "c": "C",
+     "w": 2,
+     "why": "Amlodipine relieves angina"
+    }
+   ],
+   "proof": "guideline",
+   "first": "Pulse and ECG first."
+  },
+  {
+   "id": "mi",
+   "group": "The organs",
+   "label": "Past MI",
+   "mean": "Protect the damaged heart.",
+   "push": [
+    {
+     "c": "B",
+     "w": 4,
+     "why": "Metoprolol or bisoprolol"
+    },
+    {
+     "c": "A",
+     "w": 2,
+     "why": "Ramipril: HOPE"
+    }
+   ],
+   "proof": "guideline",
+   "first": "Echo for LVEF."
+  },
+  {
+   "id": "hf",
+   "group": "The organs",
+   "label": "Heart failure",
+   "mean": "Treat the heart. BP follows.",
+   "push": [
+    {
+     "c": "A",
+     "w": 3,
+     "why": "Sacubitril–valsartan or an ACE inhibitor"
+    },
+    {
+     "c": "B",
+     "w": 4,
+     "why": "Bisoprolol, carvedilol or metoprolol succinate"
+    },
+    {
+     "c": "C",
+     "w": -2,
+     "why": "Never verapamil or diltiazem. Amlodipine only if BP stays high"
+    }
+   ],
+   "proof": "trial",
+   "first": "Cardiology early.",
+   "pick": "Add spironolactone and an SGLT2 inhibitor."
+  },
+  {
+   "id": "af",
+   "group": "The organs",
+   "label": "Atrial fibrillation",
+   "mean": "The rate needs control.",
+   "push": [
+    {
+     "c": "B",
+     "w": 4,
+     "why": "Slows the rate"
+    },
+    {
+     "c": "A",
+     "w": 1,
+     "why": "Usual partner"
+    }
+   ],
+   "proof": "guideline",
+   "first": "Decide on a blood thinner."
+  },
+  {
+   "id": "stroke",
+   "group": "The organs",
+   "label": "Past stroke",
+   "mean": "Lower BP prevents the next one.",
+   "push": [
+    {
+     "c": "D",
+     "w": 3,
+     "why": "Indapamide"
+    },
+    {
+     "c": "A",
+     "w": 2,
+     "why": "Perindopril: PROGRESS"
+    },
+    {
+     "c": "B",
+     "w": -1,
+     "why": "Prevents fewer strokes"
+    }
+   ],
+   "proof": "trial",
+   "first": "Not a sudden drop in the first days."
+  },
+  {
+   "id": "gout",
+   "group": "Limits",
+   "label": "Gout",
+   "mean": "Uric acid must not rise.",
+   "push": [
+    {
+     "c": "D",
+     "w": -9,
+     "why": "Raises uric acid"
+    },
+    {
+     "c": "A",
+     "w": 1,
+     "why": "Losartan lowers uric acid"
+    }
+   ],
+   "proof": "guideline",
+   "pick": "A: losartan."
+  },
+  {
+   "id": "asthma",
+   "group": "Limits",
+   "label": "Asthma",
+   "mean": "The airways need their beta-2 receptors.",
+   "push": [
+    {
+     "c": "B",
+     "w": -9,
+     "why": "Can close the airways"
+    }
+   ],
+   "proof": "guideline"
+  },
+  {
+   "id": "lowk",
+   "group": "Limits",
+   "label": "Potassium below 3.5",
+   "mean": "Unexplained: think of aldosterone.",
+   "push": [
+    {
+     "c": "D",
+     "w": -9,
+     "why": "Not until it is corrected and explained"
+    }
+   ],
+   "proof": "guideline",
+   "first": "Aldosterone–renin ratio."
+  },
+  {
+   "id": "highk",
+   "group": "Limits",
+   "label": "Potassium above 5.5",
+   "mean": "One class is off the table.",
+   "push": [
+    {
+     "c": "A",
+     "w": -9,
+     "why": "Raises it further"
+    }
+   ],
+   "proof": "guideline",
+   "first": "Repeat it and do an ECG today."
+  },
+  {
+   "id": "lowna",
+   "group": "Limits",
+   "label": "Sodium below 135",
+   "mean": "Thin older women fall lowest.",
+   "push": [
+    {
+     "c": "D",
+     "w": -9,
+     "why": "Lowers it further"
+    }
+   ],
+   "proof": "practice",
+   "first": "Find the cause."
+  },
+  {
+   "id": "nsaid",
+   "group": "Limits",
+   "label": "Daily painkillers",
+   "mean": "They raise BP, hold salt and strain the kidney.",
+   "push": [
+    {
+     "c": "A",
+     "w": -1,
+     "why": "With a painkiller, risk of kidney injury"
+    },
+    {
+     "c": "D",
+     "w": -1,
+     "why": "With a painkiller, risk of kidney injury"
+    }
+   ],
+   "proof": "guideline",
+   "first": "Stop the painkiller and measure again."
+  },
+  {
+   "id": "nolab",
+   "group": "Limits",
+   "label": "No blood tests today",
+   "mean": "You cannot see potassium or creatinine.",
+   "push": [
+    {
+     "c": "C",
+     "w": 1,
+     "why": "Needs no blood test to start"
+    },
+    {
+     "c": "A",
+     "w": -1,
+     "why": "Needs creatinine and potassium first"
+    },
+    {
+     "c": "D",
+     "w": -1,
+     "why": "Needs sodium and potassium first"
+    }
+   ],
+   "proof": "guideline",
+   "first": "Start and send the tests the same day."
+  }
+ ],
+ "practice": [
+  {
+   "id": "engineer",
+   "who": "Software engineer, 32",
+   "bp": "148/94",
+   "facts": "Pulse 96. BMI 31. Snores. Two energy drinks a day. No medicines.",
+   "steps": [
+    {
+     "ask": "First move?",
+     "options": [
+      {
+       "t": "Home BP for a week, and look for a cause",
+       "why": "White-coat BP is common at this age, and so are causes: sleep apnoea, energy drinks, thyroid disease, aldosterone.",
+       "ok": true
+      },
+      {
+       "t": "Start atenolol for the pulse",
+       "why": "The number is not confirmed and the pulse is not explained."
+      },
+      {
+       "t": "Telmisartan today",
+       "why": "He is not at 160/100. Confirm first."
+      }
+     ]
+    },
+    {
+     "ask": "Home average is 144/92. Haemoglobin, TSH and potassium are normal. What drives his BP?",
+     "options": [
+      {
+       "t": "Sympathetic drive and high renin",
+       "why": "Young, heavy, poor sleep, fast pulse.",
+       "ok": true
+      },
+      {
+       "t": "A stiff aorta",
+       "why": "That gives a wide gap in an older patient. His gap is 54."
+      },
+      {
+       "t": "Too much volume",
+       "why": "No swelling and a healthy kidney."
+      }
+     ]
+    },
+    {
+     "ask": "Which class first?",
+     "options": [
+      {
+       "t": "An ARB",
+       "why": "Young patients often have high renin, and an ARB does not add weight or raise sugar.",
+       "ok": true
+      },
+      {
+       "t": "A beta-blocker, because the pulse is 96",
+       "why": "In ASCOT a fast pulse did not make atenolol the better choice."
+      },
+      {
+       "t": "A thiazide",
+       "why": "Works less well when renin is high."
+      }
+     ]
+    },
+    {
+     "ask": "Four weeks on telmisartan: 140/90, pulse 92. Next?",
+     "options": [
+      {
+       "t": "Add a CCB. Cilnidipine is reasonable here",
+       "why": "It does not raise the pulse. The proof is small trials, so amlodipine is also right.",
+       "ok": true
+      },
+      {
+       "t": "Add ramipril",
+       "why": "Never an ACE inhibitor with an ARB."
+      },
+      {
+       "t": "Stop and try prazosin",
+       "why": "An add-on for resistant BP, not a second drug."
+      }
+     ]
+    }
+   ],
+   "say": "Young, obese, probable sleep apnoea, high renin and sympathetic drive, no organ damage. Treat the sleep and weight, start an ARB, add a CCB."
+  },
+  {
+   "id": "teacher",
+   "who": "Retired teacher, 72, thin woman",
+   "bp": "168/72",
+   "facts": "Pulse 66. Fell once last month. Creatinine 0.8, sodium 136.",
+   "steps": [
+    {
+     "ask": "The gap is 96. What does it say?",
+     "options": [
+      {
+       "t": "A stiff aorta",
+       "why": "In older people the systolic climbs and the diastolic falls.",
+       "ok": true
+      },
+      {
+       "t": "High renin",
+       "why": "That is the younger pattern."
+      },
+      {
+       "t": "The cuff is wrong",
+       "why": "Always check, but this pattern is typical at 72."
+      }
+     ]
+    },
+    {
+     "ask": "What must you do before writing?",
+     "options": [
+      {
+       "t": "Stand her up and listen for a murmur",
+       "why": "A BP drop explains falls. Aortic regurgitation also widens the gap.",
+       "ok": true
+      },
+      {
+       "t": "An aldosterone–renin ratio",
+       "why": "Not first. Her potassium and story do not suggest it."
+      },
+      {
+       "t": "Nothing, 168 is enough",
+       "why": "She has fallen. Standing BP decides how hard you push."
+      }
+     ]
+    },
+    {
+     "ask": "No drop on standing, no murmur. First drug?",
+     "options": [
+      {
+       "t": "Amlodipine 2.5 mg",
+       "why": "Low renin and stiff arteries respond to a CCB, and it has the best proof in the elderly.",
+       "ok": true
+      },
+      {
+       "t": "Atenolol 25 mg",
+       "why": "Over 60, beta-blockers prevent fewer strokes."
+      },
+      {
+       "t": "Prazosin at night",
+       "why": "She falls."
+      }
+     ]
+    },
+    {
+     "ask": "You later add indapamide. Which test, and when?",
+     "options": [
+      {
+       "t": "Sodium and potassium at 2–4 weeks",
+       "why": "Thin older women drop their sodium most often.",
+       "ok": true
+      },
+      {
+       "t": "Uric acid at 6 months",
+       "why": "Useful, but sodium is the danger."
+      },
+      {
+       "t": "Creatinine only, at 1 year",
+       "why": "Too late, and the wrong test."
+      }
+     ]
+    }
+   ],
+   "say": "Isolated systolic hypertension from a stiff aorta in a thin older woman who falls. Start one drug, low dose. Check standing BP and sodium."
+  },
+  {
+   "id": "shopkeeper",
+   "who": "Shopkeeper, 45",
+   "bp": "164/102",
+   "facts": "Cramps at night. Potassium 3.0 on no medicines. Creatinine normal.",
+   "steps": [
+    {
+     "ask": "What is the potassium telling you?",
+     "options": [
+      {
+       "t": "Primary aldosteronism until proved otherwise",
+       "why": "High BP with low potassium and no diuretic.",
+       "ok": true
+      },
+      {
+       "t": "Poor diet",
+       "why": "Diet alone rarely does this."
+      },
+      {
+       "t": "Kidney failure",
+       "why": "That raises potassium."
+      }
+     ]
+    },
+    {
+     "ask": "Which drug would make it worse?",
+     "options": [
+      {
+       "t": "Chlorthalidone",
+       "why": "A thiazide drops potassium further, and can cause a dangerous rhythm.",
+       "ok": true
+      },
+      {
+       "t": "Amlodipine",
+       "why": "No effect on potassium."
+      },
+      {
+       "t": "Telmisartan",
+       "why": "Tends to raise potassium."
+      }
+     ]
+    },
+    {
+     "ask": "What do you do today?",
+     "options": [
+      {
+       "t": "Correct potassium, send the ratio, start amlodipine",
+       "why": "BP is high enough to treat now. A CCB disturbs the ratio least.",
+       "ok": true
+      },
+      {
+       "t": "Wait for the ratio before any drug",
+       "why": "164/102 should not wait."
+      },
+      {
+       "t": "Start spironolactone first",
+       "why": "It upsets the ratio. Send the blood first."
+      }
+     ]
+    }
+   ],
+   "say": "Grade 2 hypertension with unexplained low potassium, probably aldosterone. Correct potassium, send the ratio, cover with amlodipine."
+  },
+  {
+   "id": "manager",
+   "who": "Bank manager, 58, diabetic",
+   "bp": "152/90",
+   "facts": "Pulse 78. Urine albumin–creatinine ratio 320. eGFR 58. Potassium 4.6. Creatinine 1.1.",
+   "steps": [
+    {
+     "ask": "Which clue matters most?",
+     "options": [
+      {
+       "t": "Albumin in the urine",
+       "why": "It names the first drug and lowers the target.",
+       "ok": true
+      },
+      {
+       "t": "Age 58",
+       "why": "A weak hint beside organ damage."
+      },
+      {
+       "t": "Pulse 78",
+       "why": "Normal."
+      }
+     ]
+    },
+    {
+     "ask": "Best start?",
+     "options": [
+      {
+       "t": "Telmisartan + amlodipine, then raise telmisartan to 80",
+       "why": "He needs two drugs, and the ARB at full dose for the kidney.",
+       "ok": true
+      },
+      {
+       "t": "Amlodipine alone",
+       "why": "Opens only the way in. Albumin can keep leaking."
+      },
+      {
+       "t": "Ramipril + telmisartan",
+       "why": "More kidney injury, no gain."
+      }
+     ]
+    },
+    {
+     "ask": "Two weeks later creatinine is 1.35 and potassium 4.9. Now?",
+     "options": [
+      {
+       "t": "Continue, and repeat the test",
+       "why": "A 23% rise is expected. The ARB is lowering glomerular pressure.",
+       "ok": true
+      },
+      {
+       "t": "Stop telmisartan",
+       "why": "Only above 30%, or potassium above 5.5."
+      },
+      {
+       "t": "Add spironolactone",
+       "why": "Potassium is already 4.9."
+      }
+     ]
+    },
+    {
+     "ask": "On full doses BP is 128/76 but the ratio is still 180. Next?",
+     "options": [
+      {
+       "t": "Add an SGLT2 inhibitor, and consider cilnidipine for amlodipine",
+       "why": "Protects the kidney. Cilnidipine lowered albumin more in small trials.",
+       "ok": true
+      },
+      {
+       "t": "Add ramipril",
+       "why": "Never both."
+      },
+      {
+       "t": "Nothing, BP is at target",
+       "why": "The kidney is still leaking."
+      }
+     ]
+    }
+   ],
+   "say": "Diabetic kidney disease with albumin. Full-dose ARB plus a CCB, target 120–129/70–79, accept a creatinine rise up to 30%, then an SGLT2 inhibitor."
+  },
+  {
+   "id": "driver",
+   "who": "Driver, 41",
+   "bp": "190/112",
+   "facts": "Pulse 118 during a spell of pounding headache and sweating. 138/84 an hour later. Thinner by 5 kg.",
+   "steps": [
+    {
+     "ask": "What do you suspect?",
+     "options": [
+      {
+       "t": "Phaeochromocytoma",
+       "why": "Headache, sweating and palpitations in spells, with swinging BP.",
+       "ok": true
+      },
+      {
+       "t": "Panic attacks",
+       "why": "Possible, but this must be excluded first."
+      },
+      {
+       "t": "White-coat BP",
+       "why": "That does not cause spells or weight loss."
+      }
+     ]
+    },
+    {
+     "ask": "Which drug is dangerous now?",
+     "options": [
+      {
+       "t": "A beta-blocker",
+       "why": "With beta blocked, adrenaline acts on alpha alone and BP can soar.",
+       "ok": true
+      },
+      {
+       "t": "An alpha-blocker",
+       "why": "This is the right first drug."
+      },
+      {
+       "t": "Amlodipine",
+       "why": "Not harmful here."
+      }
+     ]
+    },
+    {
+     "ask": "Next step?",
+     "options": [
+      {
+       "t": "Metanephrines, then refer. Alpha-blocker before any beta-blocker",
+       "why": "Prove it, block alpha first, then slow the pulse if needed.",
+       "ok": true
+      },
+      {
+       "t": "Metoprolol for the pulse of 118",
+       "why": "This is how a crisis starts."
+      },
+      {
+       "t": "Review in 3 months",
+       "why": "A spell can kill."
+      }
+     ]
+    }
+   ],
+   "say": "Spells with swinging BP, probable phaeochromocytoma. Metanephrines first, alpha before beta, refer."
+  },
+  {
+   "id": "farmer",
+   "who": "Farmer, 61",
+   "bp": "154/94",
+   "facts": "Diclofenac daily for knees. Pickle with every meal. Pulse 74. Creatinine 1.5, potassium 4.8. Buys his own medicines.",
+   "steps": [
+    {
+     "ask": "First treatment?",
+     "options": [
+      {
+       "t": "Stop the diclofenac, cut salt, measure again",
+       "why": "The painkiller raises BP and is hurting his kidney.",
+       "ok": true
+      },
+      {
+       "t": "Telmisartan + chlorthalidone",
+       "why": "With diclofenac this is the classic kidney injury."
+      },
+      {
+       "t": "Amlodipine 10 mg",
+       "why": "Treats the number and leaves the cause."
+      }
+     ]
+    },
+    {
+     "ask": "Three weeks later: 150/92, creatinine 1.2. What do you write?",
+     "options": [
+      {
+       "t": "Telmisartan + amlodipine, one cheap pill",
+       "why": "Still high, so treat. One pill he can afford.",
+       "ok": true
+      },
+      {
+       "t": "Three separate brands",
+       "why": "He will stop within months."
+      },
+      {
+       "t": "Atenolol, because it is cheap",
+       "why": "So is amlodipine, and it prevents more strokes."
+      }
+     ]
+    },
+    {
+     "ask": "What must he know before summer?",
+     "options": [
+      {
+       "t": "Pause telmisartan during loose motions or vomiting",
+       "why": "Dehydration on an ARB injures the kidney.",
+       "ok": true
+      },
+      {
+       "t": "Drink less water",
+       "why": "The opposite."
+      },
+      {
+       "t": "Take double after a missed day",
+       "why": "Never. Take the next dose as usual."
+      }
+     ]
+    }
+   ],
+   "say": "Painkiller and salt driving BP with a strained kidney. Remove the cause first, then one affordable pill, with a sick-day rule."
+  },
+  {
+   "id": "bride",
+   "who": "Office worker, 29",
+   "bp": "152/98",
+   "facts": "Married last year, no contraception. Pulse 84. Left radial pulse weaker than the right. Tired for months.",
+   "steps": [
+    {
+     "ask": "What stands out?",
+     "options": [
+      {
+       "t": "The weak pulse",
+       "why": "A young woman with unequal pulses: think of Takayasu arteritis.",
+       "ok": true
+      },
+      {
+       "t": "The pulse of 84",
+       "why": "A small clue beside the weak radial."
+      },
+      {
+       "t": "Nothing, it is stress",
+       "why": "She is under 30. Look for a cause."
+      }
+     ]
+    },
+    {
+     "ask": "Next step?",
+     "options": [
+      {
+       "t": "BP in both arms and legs, ESR, imaging of the aorta and renal arteries",
+       "why": "A cause here can be treated.",
+       "ok": true
+      },
+      {
+       "t": "Start telmisartan",
+       "why": "Harmful if both renal arteries are narrowed, and in pregnancy."
+      },
+      {
+       "t": "Home BP and review in 6 months",
+       "why": "Too slow with this sign."
+      }
+     ]
+    },
+    {
+     "ask": "BP needs treating meanwhile. Which drug?",
+     "options": [
+      {
+       "t": "Amlodipine",
+       "why": "Safe if she conceives, and safe for narrowed renal arteries.",
+       "ok": true
+      },
+      {
+       "t": "Ramipril",
+       "why": "Two reasons not to: pregnancy and renal arteries."
+      },
+      {
+       "t": "Chlorthalidone",
+       "why": "Not without contraception."
+      }
+     ]
+    }
+   ],
+   "say": "Under 30 with unequal pulses: secondary until proved otherwise. She may conceive, so no A and no D. Cover with a CCB and image."
+  }
+ ],
+ "evidence": [
+  {
+   "t": "A fast pulse did not favour atenolol over amlodipine (ASCOT, 12,759 patients, 2009)",
+   "url": "https://doi.org/10.1016/j.jacc.2009.04.087"
+  },
+  {
+   "t": "No agreed cut-off for a fast pulse, and no trial of slowing it (European consensus, 2016)",
+   "url": "https://doi.org/10.1097/HJH.0000000000000865"
+  },
+  {
+   "t": "Beta-blockers: as good as others under 60, more strokes over 60 (meta-analysis, 2006)",
+   "url": "https://doi.org/10.1503/cmaj.060110"
+  },
+  {
+   "t": "Patients who respond to A also respond to B, and C goes with D (56 patients, 1999)",
+   "url": "https://doi.org/10.1016/s0140-6736(98)07614-4"
+  },
+  {
+   "t": "Matching drug to patient could add 4.4 mmHg (270 patients, 2023)",
+   "url": "https://doi.org/10.1001/jama.2023.3322"
+  },
+  {
+   "t": "High renin: more fall with atenolol, less with a thiazide (363 patients, 2010)",
+   "url": "https://doi.org/10.1038/ajh.2010.98"
+  },
+  {
+   "t": "Cilnidipine calmed the heart’s sympathetic nerves more than amlodipine (47 patients, 1999)",
+   "url": "https://doi.org/10.1161/01.hyp.33.6.1447"
+  },
+  {
+   "t": "Morning or night: no difference in outcomes (42,075 patients, 2026)",
+   "url": "https://doi.org/10.1038/s41371-026-01164-3"
+  }
+ ]
+}

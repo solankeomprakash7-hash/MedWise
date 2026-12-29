@@ -127,7 +127,7 @@
    "name": "Nifedipine ER",
    "cls": "ccb",
    "steps": [],
-   "how": "dose by the label",
+   "how": "IGH-V range 10–120 mg a day; dose by the label",
    "pick": "Used in pregnancy. Long-acting forms only."
   },
   "chlorthalidone": {
@@ -271,14 +271,14 @@
    "name": "Diltiazem",
    "cls": "ndhp",
    "steps": [],
-   "how": "dose by the label",
+   "how": "IGH-V range 90–360 mg a day; dose by the label",
    "pick": "Fast AF, or angina with asthma."
   },
   "verapamil": {
    "name": "Verapamil",
    "cls": "ndhp",
    "steps": [],
-   "how": "dose by the label",
+   "how": "IGH-V range 80–240 mg a day; dose by the label",
    "pick": "Fast AF, or angina with asthma."
   },
   "prazosin": {

@@ -1,42 +1,1071 @@
 [
-{"id":"A","name":"ACE inhibitor / ARB","does":"Widens arteries and protects the kidney.","never":"Pregnancy, both renal arteries narrowed, past angioedema, potassium above 5.5","items":[
-{"n":"Telmisartan","dose":"20–80 mg once daily","pick":"Your everyday ARB. Lasts about 24 hours and leaves mostly in bile.","watch":"Creatinine and potassium at 1–2 weeks."},
-{"n":"Losartan","dose":"25–100 mg daily","pick":"Gout or high uric acid: the only ARB that lowers it.","watch":"Short acting. May need two doses a day."},
-{"n":"Olmesartan","dose":"20–40 mg once daily","pick":"When you need a stronger fall in BP.","watch":"Rarely, long-lasting diarrhoea with weight loss."},
-{"n":"Irbesartan","dose":"150–300 mg once daily","pick":"Diabetic kidney disease (IDNT, IRMA-2).","watch":"Same checks as any ARB."},
-{"n":"Valsartan","dose":"80–320 mg daily","pick":"Heart failure and after an MI.","watch":"Shorter half-life, about 6 hours."},
-{"n":"Azilsartan","dose":"40–80 mg once daily","pick":"The strongest BP fall in head-to-head trials.","watch":"Costs more. Little outcome data."},
-{"n":"Ramipril","dose":"2.5–10 mg once daily","pick":"After an MI, high heart risk, diabetes (HOPE).","watch":"Dry cough. Change to an ARB."},
-{"n":"Perindopril","dose":"4–8 mg once daily","pick":"After a stroke, with indapamide (PROGRESS).","watch":"Dry cough."},
-{"n":"Enalapril","dose":"2.5–20 mg twice daily","pick":"Low cost. Heart failure. Suits breastfeeding.","watch":"Dry cough, and two doses a day."}]},
-{"id":"C","name":"Calcium channel blocker","does":"Opens the small arteries. No blood test needed to start.","never":"Short-acting nifedipine capsules. Verapamil or diltiazem in a weak heart or with a beta-blocker","items":[
-{"n":"Amlodipine","dose":"2.5–10 mg once daily","pick":"The default. Best outcome proof, cheapest, and a missed dose is forgiven.","watch":"Ankle swelling, more at 10 mg. Gum overgrowth."},
-{"n":"Cilnidipine","dose":"5–20 mg once daily","pick":"Swelling on amlodipine, a fast pulse, or albumin still leaking on a full-dose ARB.","watch":"No proof against stroke or MI. IGH-V lists only up to 10 mg."},
-{"n":"S-amlodipine","dose":"2.5–5 mg once daily","pick":"Amlodipine at half the dose.","watch":"The claim of less swelling rests on modest evidence."},
-{"n":"Benidipine","dose":"4–8 mg once daily","pick":"Kidney disease with albumin. Vasospastic angina.","watch":"Little Indian data."},
-{"n":"Azelnidipine","dose":"8–16 mg once daily","pick":"Steady control without a fast pulse.","watch":"Little data outside Japan."},
-{"n":"Lercanidipine","dose":"10–20 mg once daily","pick":"Less swelling than amlodipine in trials.","watch":"Take before food."},
-{"n":"Nifedipine ER","dose":"Dose by the product label","pick":"Pregnancy and after delivery.","watch":"Long-acting forms only."},
-{"n":"Diltiazem, verapamil","dose":"Dose by the product label","pick":"Fast AF, or angina with asthma.","watch":"Heart block. Constipation with verapamil. Interacts with some statins and tacrolimus."}]},
-{"id":"D","name":"Diuretic","does":"Removes salt and water, then relaxes arteries.","never":"Thiazides in gout, unexplained low potassium, or pregnancy","items":[
-{"n":"Chlorthalidone","dose":"6.25–25 mg once daily","pick":"The everyday D. Works even in stage 4 kidney disease (CLICK).","watch":"Low potassium and sodium at 2–4 weeks."},
-{"n":"Indapamide SR","dose":"1.5 mg once daily","pick":"The elderly (HYVET), after a stroke, diabetes.","watch":"Still check sodium."},
-{"n":"Hydrochlorothiazide","dose":"12.5–25 mg once daily","pick":"Only inside a combined pill that already suits.","watch":"Short acting. Skin-cancer signal with long use."},
-{"n":"Torsemide","dose":"5–20 mg once daily","pick":"Fluid overload in kidney disease or heart failure.","watch":"Not a routine BP drug."},
-{"n":"Spironolactone","dose":"12.5–50 mg once daily","pick":"The fourth drug in resistant hypertension (PATHWAY-2).","watch":"High potassium. Breast swelling in men."},
-{"n":"Eplerenone","dose":"25–100 mg daily","pick":"If spironolactone causes breast swelling.","watch":"High potassium. Weaker and costlier."},
-{"n":"Amiloride","dose":"5–10 mg daily","pick":"When spironolactone does not suit.","watch":"High potassium."}]},
-{"id":"B","name":"Beta-blocker","does":"Slows the heart. Needs a heart reason.","never":"Asthma, heart block, very slow pulse. Never stop suddenly","items":[
-{"n":"Metoprolol succinate","dose":"25–200 mg once daily","pick":"Angina, past MI, AF, heart failure.","watch":"Use succinate, not tartrate, in heart failure."},
-{"n":"Bisoprolol","dose":"2.5–10 mg once daily","pick":"Heart failure, angina, AF.","watch":"Slow pulse."},
-{"n":"Nebivolol","dose":"2.5–10 mg once daily","pick":"Diabetes, or erectile trouble, when a beta-blocker is needed.","watch":"IGH-V lists only up to 5 mg."},
-{"n":"Carvedilol","dose":"3.125–25 mg twice daily","pick":"Heart failure with high BP.","watch":"Never in asthma."},
-{"n":"Labetalol","dose":"100–400 mg twice daily","pick":"Pregnancy.","watch":"Not in asthma."},
-{"n":"Atenolol","dose":"Avoid for hypertension","pick":"No reason to choose it for BP.","watch":"Weaker protection against stroke (LIFE, ASCOT)."}]},
-{"id":"+","name":"Late add-ons","does":"For BP still high after A + C + D and spironolactone.","never":"Clonidine stopped suddenly: BP rebounds","items":[
-{"n":"Prazosin, doxazosin","dose":"Start low, at night","pick":"Enlarged prostate. Resistant hypertension.","watch":"Fainting after the first dose. Avoid in heart failure."},
-{"n":"Clonidine","dose":"0.1–0.3 mg twice daily","pick":"Resistant hypertension.","watch":"Dry mouth, sleepiness, rebound."},
-{"n":"Methyldopa","dose":"250 mg to 2 g a day, divided","pick":"Pregnancy.","watch":"Depression after delivery. Liver injury."},
-{"n":"Hydralazine","dose":"25–100 mg twice daily","pick":"Heart failure, with a nitrate, if A does not suit.","watch":"Fast pulse. Lupus-like illness."},
-{"n":"Minoxidil","dose":"2.5–5 mg, specialist use","pick":"Last resort.","watch":"Fluid, hair growth, pericardial effusion."}]}
+ {
+  "id": "A",
+  "name": "ACE inhibitor / ARB",
+  "does": "Widens arteries and protects the kidney.",
+  "never": "Pregnancy, both renal arteries narrowed, past angioedema, potassium above 5.5",
+  "how": "Angiotensin II tightens arteries and holds salt. ACE inhibitors stop it being made. ARBs block its receptor. Both open the way out of the glomerulus, so pressure inside falls and less albumin leaks.",
+  "avoid": [
+   "Pregnancy, or planning it",
+   "Both renal arteries narrowed",
+   "Potassium above 5.5",
+   "Past angioedema",
+   "An ACE inhibitor together with an ARB"
+  ],
+  "check": [
+   "Creatinine and potassium before starting",
+   "Again 1–2 weeks after starting or raising the dose",
+   "Creatinine up to 30% higher is expected. More than 30%: stop and look for the cause"
+  ],
+  "mix": [
+   "NSAID plus a diuretic: kidney injury",
+   "Spironolactone, eplerenone, potassium tablets: high potassium",
+   "Lithium: levels rise"
+  ],
+  "tell": "Stop it, and any water tablet, during vomiting or loose motions, and call.",
+  "items": [
+   {
+    "id": "telmisartan",
+    "n": "Telmisartan",
+    "dose": "20–80 mg once daily",
+    "start": "40 mg",
+    "pick": "Your everyday ARB. Lasts about 24 hours and leaves mostly in bile.",
+    "watch": "Creatinine and potassium at 1–2 weeks.",
+    "how": "ARB. Also a weak action on PPAR-gamma, with a modest metabolic effect.",
+    "best": [
+     "Most patients who need an ARB",
+     "Diabetes and metabolic syndrome",
+     "Early morning BP surge",
+     "Kidney disease: less worry about dose"
+    ],
+    "effects": [
+     "Dizziness when BP falls fast",
+     "High potassium"
+    ],
+    "lasts": "About 24 hours, the longest ARB",
+    "leaves": "Mostly in bile",
+    "proof": "ONTARGET: equal to ramipril for heart outcomes, with less cough.",
+    "vs": "Over losartan: lasts the whole day. Choose losartan instead in gout."
+   },
+   {
+    "id": "losartan",
+    "n": "Losartan",
+    "dose": "25–100 mg daily",
+    "start": "50 mg",
+    "pick": "Gout or high uric acid: the only ARB that lowers it.",
+    "watch": "Short acting. May need two doses a day.",
+    "how": "ARB that also makes the kidney pass uric acid.",
+    "best": [
+     "Gout or high uric acid",
+     "LVH",
+     "Diabetic kidney disease",
+     "Marfan syndrome"
+    ],
+    "effects": [
+     "High potassium"
+    ],
+    "lasts": "2 hours; its active form 6–9 hours",
+    "proof": "LIFE (LVH, fewer strokes than atenolol), RENAAL (diabetic kidney).",
+    "vs": "Weakest ARB per mg. Outside gout, telmisartan is simpler."
+   },
+   {
+    "id": "olmesartan",
+    "n": "Olmesartan",
+    "dose": "20–40 mg once daily",
+    "start": "20 mg",
+    "pick": "When you need a stronger fall in BP.",
+    "watch": "Rarely, long-lasting diarrhoea with weight loss.",
+    "how": "ARB.",
+    "best": [
+     "When you need a stronger fall in BP"
+    ],
+    "effects": [
+     "Rarely, long-lasting diarrhoea with weight loss",
+     "High potassium"
+    ],
+    "lasts": "About 13 hours",
+    "vs": "Stronger than losartan. Diarrhoea for weeks? Stop it before testing for everything else."
+   },
+   {
+    "id": "irbesartan",
+    "n": "Irbesartan",
+    "dose": "150–300 mg once daily",
+    "start": "150 mg",
+    "pick": "Diabetic kidney disease (IDNT, IRMA-2).",
+    "watch": "Same checks as any ARB.",
+    "how": "ARB.",
+    "best": [
+     "Diabetic kidney disease"
+    ],
+    "effects": [
+     "High potassium"
+    ],
+    "lasts": "11–15 hours",
+    "proof": "IDNT and IRMA-2 in diabetic kidney disease."
+   },
+   {
+    "id": "valsartan",
+    "n": "Valsartan",
+    "dose": "80–320 mg daily",
+    "start": "80 mg",
+    "pick": "Heart failure and after an MI.",
+    "watch": "Shorter half-life, about 6 hours.",
+    "how": "ARB. Also half of the heart failure tablet sacubitril–valsartan.",
+    "best": [
+     "Heart failure",
+     "After an MI"
+    ],
+    "effects": [
+     "High potassium"
+    ],
+    "lasts": "About 6 hours",
+    "proof": "Val-HeFT, VALIANT."
+   },
+   {
+    "id": "azilsartan",
+    "n": "Azilsartan",
+    "dose": "40–80 mg once daily",
+    "start": "40 mg",
+    "pick": "The strongest BP fall in head-to-head trials.",
+    "watch": "Costs more. Little outcome data.",
+    "how": "ARB.",
+    "best": [
+     "BP still high on another ARB"
+    ],
+    "effects": [
+     "High potassium"
+    ],
+    "lasts": "About 11 hours",
+    "vs": "Stronger fall in BP, but no proof yet of fewer strokes or MIs."
+   },
+   {
+    "id": "candesartan",
+    "n": "Candesartan",
+    "dose": "8–32 mg daily",
+    "start": "8 mg",
+    "pick": "Heart failure (CHARM).",
+    "watch": "Less common in India.",
+    "how": "ARB.",
+    "best": [
+     "Heart failure"
+    ],
+    "effects": [
+     "High potassium"
+    ],
+    "lasts": "About 9 hours",
+    "proof": "CHARM in heart failure."
+   },
+   {
+    "id": "ramipril",
+    "n": "Ramipril",
+    "dose": "1.25–10 mg once daily",
+    "start": "2.5 mg",
+    "pick": "After an MI, high heart risk, diabetes (HOPE).",
+    "watch": "Dry cough. Change to an ARB.",
+    "how": "ACE inhibitor. Bradykinin also builds up, which causes the cough.",
+    "best": [
+     "After an MI",
+     "High heart risk",
+     "Diabetes",
+     "Heart failure"
+    ],
+    "effects": [
+     "Dry cough in 10–20%",
+     "Angioedema, rare but dangerous",
+     "High potassium"
+    ],
+    "proof": "HOPE: fewer deaths, MIs and strokes in high-risk patients.",
+    "vs": "Over an ARB: longer record after an MI, and cheap. Cough? Change to telmisartan."
+   },
+   {
+    "id": "perindopril",
+    "n": "Perindopril",
+    "dose": "2–8 mg once daily",
+    "start": "4 mg",
+    "pick": "After a stroke, with indapamide (PROGRESS).",
+    "watch": "Dry cough.",
+    "how": "ACE inhibitor.",
+    "best": [
+     "After a stroke, with indapamide",
+     "Coronary disease",
+     "With amlodipine"
+    ],
+    "effects": [
+     "Dry cough",
+     "Angioedema, rare but dangerous",
+     "High potassium"
+    ],
+    "proof": "PROGRESS (stroke), EUROPA (coronary disease), ASCOT (with amlodipine). TOPSPIN in India.",
+    "vs": "The ACE inhibitor with the stroke evidence."
+   },
+   {
+    "id": "enalapril",
+    "n": "Enalapril",
+    "dose": "2.5–20 mg twice daily",
+    "start": "5 mg",
+    "pick": "Low cost. Heart failure. Suits breastfeeding.",
+    "watch": "Dry cough, and two doses a day.",
+    "how": "ACE inhibitor.",
+    "best": [
+     "Low cost",
+     "Heart failure",
+     "After delivery, while breastfeeding"
+    ],
+    "effects": [
+     "Dry cough",
+     "Angioedema, rare but dangerous",
+     "High potassium"
+    ],
+    "preg": "Never in pregnancy. Compatible with breastfeeding after delivery.",
+    "vs": "Cheap and proven, but two doses a day are easily missed."
+   },
+   {
+    "id": "lisinopril",
+    "n": "Lisinopril",
+    "dose": "2.5–20 mg once daily",
+    "start": "5 mg",
+    "pick": "Once daily.",
+    "watch": "Leaves by the kidney, so go lower in kidney disease.",
+    "how": "ACE inhibitor.",
+    "best": [
+     "When a once-daily ACE inhibitor is needed"
+    ],
+    "effects": [
+     "Dry cough",
+     "High potassium"
+    ],
+    "leaves": "By the kidney",
+    "proof": "ALLHAT."
+   },
+   {
+    "id": "arni",
+    "n": "Sacubitril–valsartan",
+    "dose": "50–200 mg twice daily",
+    "start": "50 mg",
+    "pick": "Heart failure with a weak ventricle.",
+    "watch": "Stop an ACE inhibitor 36 hours before the first dose.",
+    "how": "Valsartan plus a drug that keeps the body’s own salt-losing peptides.",
+    "best": [
+     "Heart failure with a weak ventricle",
+     "High BP with heart failure"
+    ],
+    "effects": [
+     "Low BP",
+     "High potassium",
+     "Angioedema"
+    ],
+    "avoid": [
+     "With an ACE inhibitor or another ARB"
+    ],
+    "vs": "Replaces the ACE inhibitor or ARB. It is not an add-on."
+   }
+  ]
+ },
+ {
+  "id": "C",
+  "name": "Calcium channel blocker",
+  "does": "Opens the small arteries. No blood test needed to start.",
+  "never": "Short-acting nifedipine capsules. Verapamil or diltiazem in a weak heart or with a beta-blocker",
+  "how": "Less calcium enters the artery wall, so it relaxes. L-type channels are in arteries. N-type are on sympathetic nerve endings. T-type are in the sinus node and kidney vessels. Which ones a drug blocks explains its side effects.",
+  "avoid": [
+   "Short-acting nifedipine capsules, always"
+  ],
+  "check": [
+   "Ankles and gums at each visit",
+   "Pulse, for verapamil and diltiazem"
+  ],
+  "mix": [
+   "Simvastatin with amlodipine: keep simvastatin at 20 mg or less"
+  ],
+  "tell": "Ankles may swell. Tell us, do not just stop.",
+  "items": [
+   {
+    "id": "amlodipine",
+    "n": "Amlodipine",
+    "dose": "2.5–10 mg once daily",
+    "start": "5 mg (2.5 mg if frail or 80+)",
+    "pick": "The default. Best outcome proof, cheapest, and a missed dose is forgiven.",
+    "watch": "Ankle swelling, more at 10 mg. Gum overgrowth.",
+    "how": "Blocks L-type channels only. Opens the artery side, not the vein side, so ankles swell.",
+    "best": [
+     "Most patients",
+     "The elderly and isolated systolic hypertension",
+     "Angina",
+     "Kidney disease",
+     "Women who may conceive",
+     "No lab nearby, or little money"
+    ],
+    "effects": [
+     "Ankle swelling, about 10% at 10 mg, more in women",
+     "Gum overgrowth",
+     "Headache, flushing"
+    ],
+    "lasts": "35–50 hours",
+    "leaves": "Broken down in the liver. Levels rise with age and severe liver disease",
+    "proof": "ALLHAT, VALUE, ASCOT, ACCOMPLISH. Safe in heart failure (PRAISE).",
+    "vs": "Over cilnidipine: it has proof against stroke and MI, and costs far less."
+   },
+   {
+    "id": "cilnidipine",
+    "n": "Cilnidipine",
+    "dose": "5–20 mg once daily (IGH-V: up to 10 mg)",
+    "start": "10 mg",
+    "pick": "Swelling on amlodipine, a fast pulse, or albumin still leaking on a full-dose ARB.",
+    "watch": "No proof against stroke or MI.",
+    "how": "Blocks L-type and N-type channels. Less noradrenaline is released, so the pulse does not rise and the vein side opens too.",
+    "best": [
+     "Ankle swelling on amlodipine that stays after adding an ARB",
+     "A fast pulse when a beta-blocker does not suit",
+     "Albumin still leaking on a full-dose ARB"
+    ],
+    "effects": [
+     "Headache, flushing",
+     "Some ankle swelling"
+    ],
+    "proof": "BP falls as much as with amlodipine. Small trials show less albumin and a calmer heart nerve supply. No outcome trials.",
+    "vs": "Chosen over amlodipine for comfort and albumin, never for fewer strokes. One study of 1,600 Indian patients found no early gain in swelling."
+   },
+   {
+    "id": "samlodipine",
+    "n": "S-amlodipine",
+    "dose": "2.5–5 mg once daily",
+    "start": "2.5 mg",
+    "pick": "Amlodipine at half the dose.",
+    "watch": "The claim of less swelling rests on modest evidence.",
+    "how": "The active half of amlodipine.",
+    "best": [
+     "Same patients as amlodipine"
+    ],
+    "effects": [
+     "Ankle swelling"
+    ],
+    "vs": "2.5 mg replaces 5 mg of amlodipine."
+   },
+   {
+    "id": "benidipine",
+    "n": "Benidipine",
+    "dose": "4–8 mg once daily",
+    "start": "4 mg",
+    "pick": "Kidney disease with albumin. Vasospastic angina.",
+    "watch": "Little Indian data.",
+    "how": "Blocks L, N and T channels.",
+    "best": [
+     "Kidney disease with albumin",
+     "Angina from artery spasm"
+    ],
+    "effects": [
+     "Headache, flushing"
+    ]
+   },
+   {
+    "id": "efonidipine",
+    "n": "Efonidipine",
+    "dose": "20–40 mg once daily",
+    "start": "20 mg",
+    "pick": "When a slower pulse is also wanted.",
+    "watch": "Short evidence base.",
+    "how": "Blocks L and T channels, so the pulse slows a little.",
+    "best": [
+     "A fast pulse",
+     "Albumin in the urine"
+    ],
+    "effects": [
+     "Headache, flushing"
+    ]
+   },
+   {
+    "id": "azelnidipine",
+    "n": "Azelnidipine",
+    "dose": "8–16 mg once daily",
+    "start": "8 mg",
+    "pick": "Steady control without a fast pulse.",
+    "watch": "Little data outside Japan.",
+    "how": "Blocks L channels, slowly.",
+    "best": [
+     "Steady control without a fast pulse"
+    ],
+    "effects": [
+     "Headache"
+    ]
+   },
+   {
+    "id": "lercanidipine",
+    "n": "Lercanidipine",
+    "dose": "10–20 mg once daily",
+    "start": "10 mg",
+    "pick": "Less swelling than amlodipine in trials.",
+    "watch": "Take before food.",
+    "how": "Blocks L channels, mainly in arteries.",
+    "best": [
+     "Swelling on amlodipine"
+    ],
+    "effects": [
+     "Headache, flushing"
+    ]
+   },
+   {
+    "id": "nifedipine",
+    "n": "Nifedipine ER",
+    "dose": "10–120 mg a day, long-acting (IGH-V)",
+    "start": "By the product label",
+    "pick": "Pregnancy and after delivery.",
+    "watch": "Long-acting forms only.",
+    "how": "Blocks L channels.",
+    "best": [
+     "Pregnancy",
+     "After delivery"
+    ],
+    "effects": [
+     "Headache, flushing",
+     "Ankle swelling"
+    ],
+    "avoid": [
+     "Capsules under the tongue: BP crashes and can cause stroke or MI"
+    ],
+    "preg": "A first choice in pregnancy and after delivery."
+   },
+   {
+    "id": "diltiazem",
+    "n": "Diltiazem",
+    "dose": "90–360 mg a day (IGH-V)",
+    "start": "By the product label",
+    "pick": "Fast AF, or angina with asthma.",
+    "watch": "Heart block.",
+    "how": "Acts on the heart as well as arteries. Slows the pulse and weakens the squeeze.",
+    "best": [
+     "Fast AF",
+     "Angina with asthma",
+     "COPD with a fast pulse"
+    ],
+    "effects": [
+     "Slow pulse, heart block"
+    ],
+    "avoid": [
+     "Weak ventricle",
+     "With a beta-blocker",
+     "Second or third-degree heart block"
+    ],
+    "mix": [
+     "Raises some statins, tacrolimus and ciclosporin"
+    ],
+    "proof": "NORDIL: as good as diuretics and beta-blockers."
+   },
+   {
+    "id": "verapamil",
+    "n": "Verapamil",
+    "dose": "80–240 mg a day (IGH-V)",
+    "start": "By the product label",
+    "pick": "Fast AF, or angina with asthma.",
+    "watch": "Constipation and heart block.",
+    "how": "Acts mainly on the heart. Slows the pulse and weakens the squeeze.",
+    "best": [
+     "Fast AF or SVT",
+     "Angina with asthma"
+    ],
+    "effects": [
+     "Constipation",
+     "Slow pulse, heart block"
+    ],
+    "avoid": [
+     "Weak ventricle",
+     "With a beta-blocker",
+     "Second or third-degree heart block"
+    ],
+    "mix": [
+     "Raises atorvastatin, simvastatin, tacrolimus and ciclosporin"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "D",
+  "name": "Diuretic",
+  "does": "Removes salt and water, then relaxes arteries.",
+  "never": "Thiazides in gout, unexplained low potassium, or pregnancy",
+  "how": "Thiazides make the kidney lose salt. The first fall in BP is from lost fluid. Later the arteries relax. Above a low dose, BP barely falls further but side effects keep rising.",
+  "avoid": [
+   "Gout, for thiazides",
+   "Low potassium that nobody has explained",
+   "Low sodium",
+   "Starting one in pregnancy"
+  ],
+  "check": [
+   "Sodium and potassium before starting and at 2–4 weeks",
+   "Uric acid and glucose"
+  ],
+  "mix": [
+   "NSAIDs: weaker effect, and kidney injury with an ACE inhibitor or ARB",
+   "Lithium: levels rise",
+   "Steroids: potassium falls further",
+   "Amiodarone, sotalol: dangerous rhythm if potassium is low"
+  ],
+  "tell": "Take it in the morning. Cramps, weakness or confusion? Come for a blood test.",
+  "items": [
+   {
+    "id": "chlorthalidone",
+    "n": "Chlorthalidone",
+    "dose": "6.25–25 mg once daily",
+    "start": "6.25–12.5 mg",
+    "pick": "The everyday D. Works even in stage 4 kidney disease (CLICK).",
+    "watch": "Low potassium and sodium at 2–4 weeks.",
+    "how": "Thiazide-like. Works through the night.",
+    "best": [
+     "The usual D",
+     "Resistant hypertension",
+     "Kidney disease, even stage 4",
+     "The elderly"
+    ],
+    "effects": [
+     "Low potassium, more than HCTZ",
+     "Low sodium",
+     "Gout",
+     "Raised sugar"
+    ],
+    "lasts": "40–60 hours",
+    "proof": "ALLHAT, SHEP, CLICK. DCP: same outcomes as HCTZ, with more low potassium.",
+    "vs": "Over HCTZ: lasts all night. Over indapamide: proven in stage 4 kidney disease."
+   },
+   {
+    "id": "indapamide",
+    "n": "Indapamide SR",
+    "dose": "1.5 mg once daily",
+    "start": "1.5 mg",
+    "pick": "The elderly (HYVET), after a stroke, diabetes.",
+    "watch": "Still check sodium.",
+    "how": "Thiazide-like, with the fewest metabolic effects.",
+    "best": [
+     "The elderly",
+     "After a stroke, with perindopril",
+     "Diabetes"
+    ],
+    "effects": [
+     "Low sodium",
+     "Low potassium"
+    ],
+    "lasts": "About 18 hours",
+    "proof": "HYVET (80+), PROGRESS (stroke), ADVANCE (diabetes), TOPSPIN (India).",
+    "vs": "Over chlorthalidone: gentler on sugar and uric acid. One dose, so nothing to raise."
+   },
+   {
+    "id": "hctz",
+    "n": "Hydrochlorothiazide",
+    "dose": "12.5–25 mg once daily (IGH-V: 6.25–12.5)",
+    "start": "12.5 mg",
+    "pick": "Only inside a combined pill that already suits.",
+    "watch": "Short acting. Skin-cancer signal with long use.",
+    "how": "Thiazide. Wears off before morning.",
+    "best": [
+     "Only inside a combined pill that already suits"
+    ],
+    "effects": [
+     "Low potassium and sodium",
+     "Gout",
+     "Skin-cancer signal with long use"
+    ],
+    "lasts": "6–15 hours",
+    "proof": "ACCOMPLISH: with benazepril it did worse than amlodipine did.",
+    "vs": "Weaker cover at night than chlorthalidone."
+   },
+   {
+    "id": "metolazone",
+    "n": "Metolazone",
+    "dose": "2.5–5 mg once daily",
+    "start": "2.5 mg",
+    "pick": "With a loop diuretic when swelling will not shift.",
+    "watch": "Not a routine BP drug.",
+    "how": "Thiazide-like. Works in kidney failure.",
+    "best": [
+     "With a loop diuretic when swelling will not shift"
+    ],
+    "effects": [
+     "Very low potassium and sodium"
+    ],
+    "lasts": "About 14 hours"
+   },
+   {
+    "id": "torsemide",
+    "n": "Torsemide",
+    "dose": "5–20 mg once daily",
+    "start": "5 mg",
+    "pick": "Fluid overload in kidney disease or heart failure.",
+    "watch": "Not a routine BP drug.",
+    "how": "Loop diuretic. Better absorbed than furosemide.",
+    "best": [
+     "Fluid overload in kidney disease or heart failure",
+     "eGFR below 30 with swelling"
+    ],
+    "effects": [
+     "Low potassium",
+     "Low volume"
+    ],
+    "vs": "Over furosemide: once a day."
+   },
+   {
+    "id": "furosemide",
+    "n": "Furosemide",
+    "dose": "20–80 mg twice daily",
+    "start": "20 mg",
+    "pick": "Fluid overload.",
+    "watch": "Once a day is not enough: salt is held back again.",
+    "how": "Loop diuretic. Short acting.",
+    "best": [
+     "Acute fluid overload",
+     "Kidney or heart failure with swelling"
+    ],
+    "effects": [
+     "Low potassium",
+     "Low volume"
+    ]
+   },
+   {
+    "id": "spironolactone",
+    "n": "Spironolactone",
+    "dose": "12.5–50 mg once daily",
+    "start": "12.5–25 mg",
+    "pick": "The fourth drug in resistant hypertension (PATHWAY-2).",
+    "watch": "High potassium. Breast swelling in men.",
+    "how": "Blocks aldosterone, which drives much resistant hypertension.",
+    "best": [
+     "The fourth drug in resistant hypertension",
+     "Primary aldosteronism",
+     "Heart failure"
+    ],
+    "effects": [
+     "High potassium",
+     "Breast swelling in men, about 6%",
+     "Irregular periods"
+    ],
+    "avoid": [
+     "Potassium above 5.5, or eGFR below 30",
+     "Potassium 4.5 or more, or eGFR 45 or less: specialist only"
+    ],
+    "mix": [
+     "ACE inhibitor or ARB: potassium at 1 and 4 weeks"
+    ],
+    "proof": "PATHWAY-2: beat bisoprolol and doxazosin.",
+    "vs": "Over any other fourth drug: the best evidence."
+   },
+   {
+    "id": "eplerenone",
+    "n": "Eplerenone",
+    "dose": "25–100 mg daily",
+    "start": "25 mg",
+    "pick": "If spironolactone causes breast swelling.",
+    "watch": "High potassium. Weaker and costlier.",
+    "how": "Blocks aldosterone and spares sex hormones.",
+    "best": [
+     "Breast swelling on spironolactone"
+    ],
+    "effects": [
+     "High potassium"
+    ]
+   },
+   {
+    "id": "amiloride",
+    "n": "Amiloride",
+    "dose": "5–10 mg daily",
+    "start": "5 mg",
+    "pick": "When spironolactone does not suit.",
+    "watch": "High potassium.",
+    "how": "Saves potassium by closing the sodium channel.",
+    "best": [
+     "When spironolactone does not suit",
+     "With HCTZ, to protect potassium",
+     "Liddle syndrome"
+    ],
+    "effects": [
+     "High potassium"
+    ],
+    "proof": "PATHWAY-3: with HCTZ, better BP and no rise in sugar."
+   }
+  ]
+ },
+ {
+  "id": "B",
+  "name": "Beta-blocker",
+  "does": "Slows the heart. Needs a heart reason.",
+  "never": "Asthma, heart block, very slow pulse. Never stop suddenly",
+  "how": "Blocks adrenaline at the heart, so it beats slower and softer, and the kidney releases less renin. It lowers pressure in the aorta less than other classes, which may be why it prevents fewer strokes.",
+  "avoid": [
+   "Asthma",
+   "Second or third-degree heart block, or a very slow pulse",
+   "Stopping suddenly"
+  ],
+  "check": [
+   "Pulse and ECG before starting",
+   "Pulse at each visit"
+  ],
+  "mix": [
+   "Verapamil or diltiazem: heart block",
+   "Clonidine: avoid together",
+   "Thiazide in high dose: more new diabetes",
+   "Insulin: hides the warning signs of low sugar"
+  ],
+  "tell": "Never stop this suddenly.",
+  "items": [
+   {
+    "id": "metoprolol",
+    "n": "Metoprolol succinate",
+    "dose": "25–200 mg once daily",
+    "start": "50 mg (12.5–25 mg in heart failure)",
+    "pick": "Angina, past MI, AF, heart failure.",
+    "watch": "Use succinate, not tartrate, in heart failure.",
+    "how": "Mainly beta-1.",
+    "best": [
+     "Angina",
+     "After an MI",
+     "AF",
+     "Heart failure"
+    ],
+    "effects": [
+     "Slow pulse",
+     "Tiredness",
+     "Cold hands"
+    ],
+    "leaves": "By the liver (CYP2D6)",
+    "mix": [
+     "Paroxetine raises its level"
+    ],
+    "proof": "MERIT-HF."
+   },
+   {
+    "id": "bisoprolol",
+    "n": "Bisoprolol",
+    "dose": "2.5–10 mg once daily",
+    "start": "2.5 mg (1.25 mg in heart failure)",
+    "pick": "Heart failure, angina, AF.",
+    "watch": "Slow pulse.",
+    "how": "Highly beta-1 selective.",
+    "best": [
+     "Heart failure",
+     "Angina",
+     "AF",
+     "COPD with a heart reason"
+    ],
+    "effects": [
+     "Slow pulse",
+     "Tiredness"
+    ],
+    "leaves": "Half liver, half kidney",
+    "proof": "CIBIS-II.",
+    "vs": "Over metoprolol: more selective, true once a day."
+   },
+   {
+    "id": "nebivolol",
+    "n": "Nebivolol",
+    "dose": "2.5–10 mg once daily (IGH-V: up to 5 mg)",
+    "start": "5 mg",
+    "pick": "Diabetes, or erectile trouble, when a beta-blocker is needed.",
+    "watch": "IGH-V lists only up to 5 mg.",
+    "how": "Beta-1, and releases nitric oxide, so arteries open too.",
+    "best": [
+     "Diabetes, when a beta-blocker is needed",
+     "Erectile trouble",
+     "Young patients with a fast pulse",
+     "COPD with a heart reason"
+    ],
+    "effects": [
+     "Slow pulse",
+     "Headache"
+    ],
+    "leaves": "Liver and kidney",
+    "vs": "The kindest to sugar, lipids and erections."
+   },
+   {
+    "id": "carvedilol",
+    "n": "Carvedilol",
+    "dose": "3.125–25 mg twice daily",
+    "start": "3.125 mg",
+    "pick": "Heart failure with high BP.",
+    "watch": "Never in asthma.",
+    "how": "Blocks beta and alpha, so arteries open too.",
+    "best": [
+     "Heart failure with high BP"
+    ],
+    "effects": [
+     "Low BP on standing",
+     "Slow pulse"
+    ],
+    "leaves": "By the liver (CYP2D6)",
+    "mix": [
+     "Paroxetine raises its level"
+    ]
+   },
+   {
+    "id": "labetalol",
+    "n": "Labetalol",
+    "dose": "100–400 mg twice daily (IGH-V: 50–200 mg a day)",
+    "start": "100 mg",
+    "pick": "Pregnancy.",
+    "watch": "Not in asthma.",
+    "how": "Blocks beta and alpha.",
+    "best": [
+     "Pregnancy",
+     "Emergencies, by vein"
+    ],
+    "effects": [
+     "Low BP on standing",
+     "Slow pulse"
+    ],
+    "leaves": "By the liver",
+    "preg": "The drug of choice in pregnancy (IGH-V). Fine after delivery."
+   },
+   {
+    "id": "propranolol",
+    "n": "Propranolol",
+    "dose": "Not for BP alone",
+    "start": "—",
+    "pick": "Tremor, migraine, thyrotoxicosis, portal hypertension.",
+    "watch": "Not for hypertension alone.",
+    "how": "Blocks beta-1 and beta-2.",
+    "best": [
+     "Thyrotoxicosis",
+     "Tremor, migraine",
+     "Portal hypertension"
+    ],
+    "effects": [
+     "Bronchospasm",
+     "Tiredness"
+    ],
+    "leaves": "By the liver",
+    "avoid": [
+     "Asthma",
+     "Narrowed leg arteries",
+     "Diabetes on insulin"
+    ]
+   },
+   {
+    "id": "atenolol",
+    "n": "Atenolol",
+    "dose": "Avoid for hypertension",
+    "start": "—",
+    "pick": "No reason to choose it for BP.",
+    "watch": "Weaker protection against stroke (LIFE, ASCOT).",
+    "how": "Beta-1. Short action on pressure in the aorta.",
+    "best": [
+     "No reason to choose it for BP"
+    ],
+    "effects": [
+     "Slow pulse",
+     "Cold hands"
+    ],
+    "leaves": "By the kidney, so it builds up in kidney disease",
+    "preg": "Avoid. Linked to poor fetal growth.",
+    "proof": "LIFE and ASCOT: more strokes than with losartan or amlodipine."
+   }
+  ]
+ },
+ {
+  "id": "+",
+  "name": "Late add-ons and new drugs",
+  "does": "For BP still high after A + C + D and spironolactone.",
+  "never": "Clonidine stopped suddenly: BP rebounds",
+  "how": "Each works by a different route. None is a first drug for ordinary hypertension.",
+  "avoid": [
+   "As a first drug"
+  ],
+  "check": [
+   "Standing BP",
+   "That A + C + D are at full dose and really being taken"
+  ],
+  "mix": [
+   "Clonidine with a beta-blocker: avoid"
+  ],
+  "tell": "Rise slowly from bed.",
+  "items": [
+   {
+    "id": "alpha",
+    "n": "Prazosin, doxazosin",
+    "dose": "Prazosin 2.5–10 mg a day in 2–3 doses. Doxazosin 1–4 mg once daily",
+    "start": "Lowest dose, at bedtime",
+    "pick": "Enlarged prostate. Resistant hypertension.",
+    "watch": "Fainting after the first dose. Avoid in heart failure.",
+    "how": "Relaxes arteries and the prostate.",
+    "best": [
+     "Enlarged prostate with high BP",
+     "Resistant hypertension",
+     "Phaeochromocytoma, before surgery"
+    ],
+    "effects": [
+     "Fainting after the first dose",
+     "Fluid retention"
+    ],
+    "avoid": [
+     "Heart failure",
+     "Falls or a BP drop on standing"
+    ],
+    "proof": "ALLHAT: the doxazosin arm was stopped for more heart failure."
+   },
+   {
+    "id": "clonidine",
+    "n": "Clonidine",
+    "dose": "0.1–0.3 mg twice daily",
+    "start": "0.1 mg",
+    "pick": "Resistant hypertension.",
+    "watch": "Dry mouth, sleepiness, rebound.",
+    "how": "Turns down sympathetic outflow from the brain.",
+    "best": [
+     "Resistant hypertension"
+    ],
+    "effects": [
+     "Dry mouth",
+     "Sleepiness",
+     "Rebound crisis if stopped"
+    ],
+    "avoid": [
+     "Patients who miss tablets",
+     "The frail"
+    ]
+   },
+   {
+    "id": "moxonidine",
+    "n": "Moxonidine",
+    "dose": "0.2–0.4 mg daily",
+    "start": "0.2 mg",
+    "pick": "Resistant hypertension.",
+    "watch": "Never in heart failure.",
+    "how": "Turns down sympathetic outflow from the brain.",
+    "best": [
+     "Resistant hypertension"
+    ],
+    "effects": [
+     "Dry mouth",
+     "Sleepiness"
+    ],
+    "avoid": [
+     "Heart failure"
+    ]
+   },
+   {
+    "id": "methyldopa",
+    "n": "Methyldopa",
+    "dose": "250 mg to 2 g a day, divided",
+    "start": "250 mg twice daily",
+    "pick": "Pregnancy.",
+    "watch": "Depression after delivery. Liver injury.",
+    "how": "Turns down sympathetic outflow from the brain.",
+    "best": [
+     "Pregnancy"
+    ],
+    "effects": [
+     "Sleepiness",
+     "Low mood",
+     "Hepatitis",
+     "Haemolysis"
+    ],
+    "avoid": [
+     "Liver disease"
+    ],
+    "mix": [
+     "Tricyclic antidepressants: avoid"
+    ],
+    "preg": "Long safety record. Change it after delivery: low mood."
+   },
+   {
+    "id": "hydralazine",
+    "n": "Hydralazine",
+    "dose": "25–100 mg a day (IGH-V)",
+    "start": "25 mg",
+    "pick": "Heart failure, with a nitrate, if A does not suit.",
+    "watch": "Fast pulse. Lupus-like illness.",
+    "how": "Opens arteries directly.",
+    "best": [
+     "Severe hypertension in pregnancy",
+     "Heart failure, with a nitrate, if A does not suit"
+    ],
+    "effects": [
+     "Fast pulse",
+     "Fluid retention",
+     "Lupus-like illness"
+    ],
+    "avoid": [
+     "Coronary disease"
+    ],
+    "vs": "Give it with a beta-blocker and a diuretic, or the pulse races and fluid builds up."
+   },
+   {
+    "id": "minoxidil",
+    "n": "Minoxidil",
+    "dose": "2.5–5 mg, specialist use",
+    "start": "2.5 mg",
+    "pick": "Last resort.",
+    "watch": "Fluid, hair growth, pericardial effusion.",
+    "how": "Opens arteries directly and strongly.",
+    "best": [
+     "Last resort, often with kidney disease"
+    ],
+    "effects": [
+     "Heavy fluid retention",
+     "Hair growth",
+     "Fluid around the heart"
+    ]
+   },
+   {
+    "id": "sglt",
+    "n": "Empagliflozin, dapagliflozin",
+    "dose": "Not a BP drug",
+    "start": "—",
+    "pick": "Diabetes, kidney disease or heart failure, for the organ and not the BP.",
+    "watch": "Pause during vomiting or loose motions.",
+    "how": "The kidney passes sugar and salt. Systolic BP falls 3–5 mmHg.",
+    "best": [
+     "Diabetes with kidney disease",
+     "Heart failure"
+    ],
+    "effects": [
+     "Genital thrush",
+     "Low volume"
+    ]
+   },
+   {
+    "id": "finerenone",
+    "n": "Finerenone",
+    "dose": "10–20 mg once daily",
+    "start": "10 mg",
+    "pick": "Diabetic kidney disease with albumin.",
+    "watch": "Small effect on BP.",
+    "how": "Blocks aldosterone without a steroid structure.",
+    "best": [
+     "Diabetic kidney disease with albumin"
+    ],
+    "effects": [
+     "High potassium"
+    ],
+    "proof": "FIDELIO, FIGARO."
+   },
+   {
+    "id": "asi",
+    "n": "Baxdrostat, lorundrostat",
+    "dose": "Baxdrostat 1–2 mg once daily",
+    "start": "Know the mechanism",
+    "pick": "BP still high on several drugs.",
+    "watch": "US approval in 2026. Not confirmed in India.",
+    "how": "Stop aldosterone being made.",
+    "best": [
+     "BP still high on several drugs"
+    ],
+    "effects": [
+     "High potassium"
+    ],
+    "proof": "BaxHTN, Launch-HTN."
+   },
+   {
+    "id": "aprocitentan",
+    "n": "Aprocitentan",
+    "dose": "12.5 mg once daily",
+    "start": "Know the mechanism",
+    "pick": "BP still high on several drugs.",
+    "watch": "US approval in 2024. Not confirmed in India.",
+    "how": "Blocks endothelin, which tightens arteries.",
+    "best": [
+     "BP still high on several drugs"
+    ],
+    "effects": [
+     "Fluid retention",
+     "Anaemia"
+    ],
+    "preg": "Never."
+   }
+  ]
+ }
 ]

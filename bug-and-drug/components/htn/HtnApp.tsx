@@ -13,13 +13,14 @@ import { Glow } from '../GlanceCard';
 import { BpRx } from '../rx/BpRx';
 import { StarButton } from '../StarButton';
 import { cx } from '../ui';
+import { Ask, bad, good } from './Ask';
+import { DrugPage, Drugs } from './Drugs';
 import { Figure } from './Figures';
+import { Think } from './Think';
 
-const TABS = [{ id: 'learn', label: 'Learn' }, { id: 'drugs', label: 'Drugs' }, { id: 'cases', label: 'Cases' }, { id: 'treat', label: 'Treat' }];
+const TABS = [{ id: 'learn', label: 'Learn' }, { id: 'think', label: 'Think' }, { id: 'drugs', label: 'Drugs' }, { id: 'cases', label: 'Cases' }, { id: 'treat', label: 'Treat' }];
 const KEY = 'medwise-htn';
 type Saved = { lessons: string[]; cases: Record<string, boolean> };
-const good = 'border-[#7fd6a3] bg-[#7fd6a3]/10';
-const bad = 'border-[#ff8f97] bg-[#ff8f97]/10';
 
 export function HtnApp({ data, rx, rules }: { data: Htn; rx: BpRxData; rules: Rule[] }) {
   const [view, setView] = useState('learn'); // a tab, or the id of an open lesson
@@ -28,11 +29,11 @@ export function HtnApp({ data, rx, rules }: { data: Htn; rx: BpRxData; rules: Ru
 
   useEffect(() => {
     try { const s = JSON.parse(localStorage.getItem(KEY) ?? 'null'); if (Array.isArray(s?.lessons)) setSaved({ lessons: s.lessons, cases: s.cases ?? {} }); } catch { /* private mode: progress lasts for this visit only */ }
-    const read = () => { const h = location.hash.slice(1); setView(TABS.some((t) => t.id === h) || data.lessons.some((l) => l.id === h) ? h : 'learn'); window.scrollTo({ top: 0 }); };
+    const read = () => { const h = location.hash.slice(1); setView(TABS.some((t) => t.id === h) || data.lessons.some((l) => l.id === h) || data.drugs.some((c) => c.items.some((d) => `drug-${d.id}` === h)) ? h : 'learn'); window.scrollTo({ top: 0 }); };
     read();
     window.addEventListener('hashchange', read);
     return () => window.removeEventListener('hashchange', read);
-  }, [data.lessons]);
+  }, [data]);
   const save = (s: Saved) => { setSaved(s); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* as above */ } };
   const go = (id: string) => { location.hash = id; };
 
@@ -42,14 +43,17 @@ export function HtnApp({ data, rx, rules }: { data: Htn; rx: BpRxData; rules: Ru
     return <LessonView key={view} lesson={data.lessons[at]} index={at} next={next} onLeave={() => go('learn')} onNext={() => go(next ? next.id : 'cases')}
       onDone={() => { if (!saved.lessons.includes(view)) save({ ...saved, lessons: [...saved.lessons, view] }); }} />;
   }
+  const tab = view.startsWith('drug-') ? 'drugs' : view;
   return (
     <div className="pt-4">
       <nav aria-label="Hypertension" className="flex gap-1 rounded-2xl border border-bench-rule bg-bench-raised p-1">
-        {TABS.map((t) => <button key={t.id} type="button" aria-current={view === t.id ? 'page' : undefined} onClick={() => { setPatient(undefined); go(t.id); }} className={cx('min-h-11 flex-1 rounded-xl', view === t.id ? 'bg-agar font-semibold text-ink' : 'text-bench-ink hover:bg-bench')}>{t.label}</button>)}
+        {TABS.map((t) => <button key={t.id} type="button" aria-current={tab === t.id ? 'page' : undefined} onClick={() => { setPatient(undefined); go(t.id); }} className={cx('min-h-11 flex-1 rounded-xl', tab === t.id ? 'bg-agar font-semibold text-ink' : 'text-bench-ink hover:bg-bench')}>{t.label}</button>)}
       </nav>
       <div className="pt-6">
         {view === 'learn' && <Learn data={data} done={saved.lessons} onOpen={go} />}
-        {view === 'drugs' && <Drugs classes={data.drugs} />}
+        {view === 'think' && <Think data={data.think} onDrugs={() => go('drugs')} onTreat={() => { setPatient(undefined); go('treat'); }} />}
+        {view === 'drugs' && <Drugs classes={data.drugs} patients={data.patients} onOpen={(id) => go(`drug-${id}`)} />}
+        {view.startsWith('drug-') && <DrugPage key={view} classes={data.drugs} patients={data.patients} id={view.slice(5)} onOpen={(id) => go(`drug-${id}`)} onBack={() => go('drugs')} />}
         {view === 'cases' && <Cases data={data} results={saved.cases} onResult={(id, ok) => save({ ...saved, cases: { ...saved.cases, [id]: ok } })} onTreat={(c) => { setPatient(c.treat); go('treat'); }} />}
         {view === 'treat' && <BpRx key={patient ? `${patient.sys}/${patient.dia}` : 'new'} data={rx} rules={rules} start={patient} />}
       </div>
@@ -164,53 +168,6 @@ function LessonView({ lesson, index, next, onLeave, onNext, onDone }: { lesson: 
 function Point({ text }: { text: string }) {
   const cut = text.indexOf(': ');
   return <li className="rounded-xl border border-bench-rule bg-bench-raised px-4 py-3 text-lg leading-snug">{cut > 0 ? <><b className="font-semibold">{text.slice(0, cut)}</b><span className="block text-bench-muted">{text.slice(cut + 2, cut + 3).toUpperCase() + text.slice(cut + 3)}</span></> : text}</li>;
-}
-
-function Ask({ options, picked, onPick }: { options: { t: string; ok?: boolean; why?: string }[]; picked?: string; onPick: (t: string) => void }) {
-  return (
-    <div className="mt-5 space-y-2.5" aria-live="polite">
-      {options.map((o) => {
-        const mine = picked === o.t;
-        const show = picked !== undefined && (mine || o.ok);
-        return (
-          <button key={o.t} type="button" aria-disabled={picked !== undefined} onClick={() => { if (picked === undefined) onPick(o.t); }} className={cx('block min-h-14 w-full rounded-xl border px-4 py-3 text-left text-lg leading-snug', show ? (o.ok ? good : bad) : 'border-bench-rule bg-bench-raised', picked === undefined && 'hover:border-agar', picked !== undefined && !show && 'opacity-50')}>
-            <span className="flex items-center justify-between gap-3"><span className={show ? 'font-semibold' : ''}>{o.t}</span>{show && (o.ok ? <Check className="size-5 shrink-0 text-[#7fd6a3]" aria-label="Right" /> : <X className="size-5 shrink-0 text-[#ff8f97]" aria-label="Wrong" />)}</span>
-            {show && o.why && <span className="mt-1.5 block text-[1.0625rem]">{o.why}</span>}
-          </button>
-        );
-      })}
-    </div>
-  );
-}
-
-function Drugs({ classes }: { classes: Htn['drugs'] }) {
-  const [id, setId] = useState(classes[0].id);
-  const c = classes.find((x) => x.id === id)!;
-  return (
-    <>
-      <h1 className="font-title text-4xl leading-none">Know your drugs</h1>
-      <div role="group" aria-label="Class" className="mt-5 grid grid-cols-5 gap-2">
-        {classes.map((x) => <button key={x.id} type="button" aria-pressed={x.id === id} aria-label={x.name} onClick={() => setId(x.id)} className={cx('h-16 rounded-2xl border font-title text-3xl', x.id === id ? 'border-agar bg-agar text-ink' : 'border-bench-rule bg-bench-raised hover:border-agar')}>{x.id}</button>)}
-      </div>
-      <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_2fr]">
-        <div>
-          <h2 className="font-title text-2xl">{c.name}</h2>
-          <p className="mt-1 text-lg">{c.does}</p>
-          <p className="mt-3 rounded-xl border border-[#ff8f97]/60 bg-[#ff8f97]/10 px-4 py-3"><b className="font-semibold">Never: </b>{c.never}.</p>
-        </div>
-        <ul className="space-y-2.5">
-          {c.items.map((d) => (
-            <li key={d.n}>
-              <details className="group rounded-2xl border border-bench-rule bg-bench-raised open:border-agar">
-                <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden"><span><b className="text-lg font-semibold">{d.n}</b><span className="block text-bench-muted">{d.dose}</span></span><ChevronDown className="size-5 shrink-0 text-bench-muted transition-transform group-open:rotate-180" aria-hidden /></summary>
-                <div className="space-y-2 px-4 pb-4 text-[1.0625rem]"><p><b className="font-semibold text-[#7fd6a3]">Pick it for: </b>{d.pick}</p><p><b className="font-semibold text-[#f0c265]">Watch: </b>{d.watch}</p></div>
-              </details>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </>
-  );
 }
 
 function Cases({ data, results, onResult, onTreat }: { data: Htn; results: Record<string, boolean>; onResult: (id: string, ok: boolean) => void; onTreat: (c: HtnCase) => void }) {
