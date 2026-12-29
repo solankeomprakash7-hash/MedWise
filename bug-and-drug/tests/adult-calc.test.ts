@@ -42,9 +42,12 @@ describe('kidney ranges', () => {
     expect(at('meropenem', 25)).toEqual(['half dose every 12 h']);
     expect(at('meropenem', 26)).toEqual(['usual dose every 12 h']);
     expect(at('meropenem', 51)).toEqual(['above']);
-    expect(at('ceftazidime', 4)).toEqual(['unlisted']);
-    expect(at('cefuroxime', 15)).toEqual(['every 12 h', 'every 24 h']);
-    expect(at('piperacillin-tazobactam', 19)).toEqual(['2.25 g every 8 h']);
+    expect(at('ceftazidime', 4)).toEqual(['500 mg every 48 h']);
+    expect(at('cefepime', 28)).toEqual(['2 g every 24 h', '1 g once daily', '500 mg daily']);
+    expect(at('imipenem-cilastatin', 40)).toEqual(['300 mg every 6 h', '500 mg every 8 h', '500 mg every 6 h']);
+    expect(at('ciprofloxacin', 40)).toEqual(['250–500 mg every 12 h', 'above']);
+    expect(at('cefuroxime', 15)).toEqual(['750 mg every 12 h', 'usual dose every 24 h']);
+    expect(at('piperacillin-tazobactam', 19)[0]).toMatch(/^2\.25 g every 8 h/);
   });
 });
 

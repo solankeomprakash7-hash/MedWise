@@ -261,6 +261,7 @@ export default async function DrugPage({ params }: Props) {
                     <p className="mt-1 font-serif text-[1rem] leading-snug text-ink">{v}</p>
                   </li>
                 ))}
+                {drug.label_checked && <li className="pt-3 text-[0.8125rem] leading-snug text-muted">Kidney ranges compared with the US FDA label, December 2026.</li>}
               </ul>
             ) : null}
           </DSec>
@@ -269,7 +270,7 @@ export default async function DrugPage({ params }: Props) {
             <DSec n={num('calc')} title="Dose calculator" sub="By weight and creatinine, for adults." id="calc" span={sp['calc']}>
               <DoseCalculator name={drug.name} bands={loadRenalBands()[drug.id] ?? []} renal={drug.renal_adjustment}
                 doses={[...p.india.map((g) => ({ setting: `${g.uses[0]}${g.uses.length > 1 ? ` and ${g.uses.length - 1} more` : ''} · NCDC–ICMR 2025`, dose: g.dose })), ...drug.doses]}
-                sources={[p.india.length ? 'NCDC–ICMR 2025' : '', p.doseSource?.short ?? ''].filter(Boolean).join('; ')} />
+                sources={[p.india.length ? 'NCDC–ICMR 2025' : '', p.doseSource?.short ?? '', drug.label_checked ? 'US FDA label (kidney)' : ''].filter(Boolean).join('; ')} />
             </DSec>
           )}
 

@@ -2,7 +2,7 @@
 /* Dose calculator on every drug page: weight for mg/kg doses, creatinine for the kidney range.
    Only arithmetic on the page's own cited text. Nothing typed here is saved or sent. */
 import Link from 'next/link';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Calculator } from 'lucide-react';
 import { crcl, pickBands, shareOf, weightLines, type Band } from '@/lib/adultCalc';
 import { cx } from '@/components/ui';
@@ -20,8 +20,6 @@ export function DoseCalculator({ name, doses, bands, renal, sources }: { name: s
   const [v, setV] = useState({ age: '', kg: '', cr: '', cm: '' });
   const [sex, setSex] = useState<'m' | 'f' | ''>('');
   const [dialysis, setDialysis] = useState(false);
-  // A link to #calc from Ward mode: this part appears only after the plan check, so the browser cannot jump there itself.
-  useEffect(() => { if (location.hash === '#calc') setTimeout(() => document.getElementById('calc')?.scrollIntoView(), 300); }, []);
   const age = within(v.age, 18, 110), kg = within(v.kg, 25, 250), cr = within(v.cr, 0.2, 20), cm = within(v.cm, 120, 220);
   const child = !!v.age.trim() && Number(v.age) < 18;
   const cl = age && kg && cr && sex && !dialysis ? crcl({ age, kg, creatinine: cr, female: sex === 'f', cm: cm || undefined }) : null;

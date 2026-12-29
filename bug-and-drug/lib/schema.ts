@@ -49,6 +49,8 @@ export const DrugSchema = z.object({
   /** Usual adult doses with normal kidney function */
   doses: z.array(z.object({ setting: z.string(), dose: z.string() })).default([]),
   dose_source: id.optional(),
+  /** Month the kidney ranges were compared with the US FDA label (labels read through openFDA). */
+  label_checked: z.string().optional(),
   renal_adjustment: z.string().optional(),
   hepatic_adjustment: z.string().optional(),
   /** Pregnancy and breastfeeding, in words (no letter categories) */

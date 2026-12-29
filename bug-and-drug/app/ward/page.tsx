@@ -19,7 +19,7 @@ export default function WardPage() {
   // Only what Ward mode shows from each drug page: name, AWaRe, β-lactam class and the sourced renal note.
   const drugs: Record<string, WardDrug> = Object.fromEntries(loadAllDrugs().filter((d) => used.has(d.id)).map((d) => [d.id, {
     name: d.name, aware: d.aware, calc: d.routes.some((r) => r !== 'Topical'), betaLactam: BETA_LACTAM_CLASSES.includes(d.class),
-    renal: d.renal_adjustment || undefined, renalSource: src[d.dose_source ?? d.sources[0]] ?? undefined,
+    renal: d.renal_adjustment || undefined, renalSource: d.label_checked ? 'US FDA label' : src[d.dose_source ?? d.sources[0]] ?? undefined,
   }]));
   const cls = Object.fromEntries(loadDrugClasses().map((c) => [c.id, c.name]));
   const finder = loadAllDrugs().map((d) => ({ id: d.id, name: d.name, aka: d.aka, brands: d.brands, cls: cls[d.class] ?? d.class }));

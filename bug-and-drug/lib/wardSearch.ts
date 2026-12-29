@@ -1,7 +1,7 @@
 /* Ward search: short forms people actually type, mapped to ICMR entry numbers and drug ids. Names only, no advice. */
 export type FinderDrug = { id: string; name: string; aka?: string; brands: string[]; cls: string };
 
-const DRUG_SHORT: Record<string, string> = {
+export const DRUG_SHORT: Record<string, string> = {
   'pip-taz': 'piperacillin-tazobactam', piptaz: 'piperacillin-tazobactam', tazo: 'piperacillin-tazobactam', mero: 'meropenem',
   vanco: 'vancomycin', 'amox-clav': 'amoxicillin-clavulanate', coamox: 'amoxicillin-clavulanate', augmentin: 'amoxicillin-clavulanate',
   metro: 'metronidazole', genta: 'gentamicin',

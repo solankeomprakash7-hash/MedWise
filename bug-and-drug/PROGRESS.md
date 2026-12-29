@@ -461,3 +461,14 @@ Read this first in any new session. It records what is done, what is next, and e
 - Ward safety: "Beta-lactam allergy?" used to start on "No". Neither answer is chosen now, and both questions reset for every infection. The open infection is in the address (/ward?s=5.2), so the phone's Back button returns to the list. Locks show before a tap. Kidney lines link to that drug's calculator (#calc). "Report an error" on every recommendation (`lib/report.ts`).
 - Drug pages: the second Compare button is now "Dose calculator" (members); new "Infections where ICMR 2025 mentions …" links into Ward; "Report it" link. A dose the Indian guideline gives for more than four conditions says how many, instead of naming only the first.
 - ICMR data: "&amp;" printed as text in a chapter name, fixed.
+
+## 157. Doses of the 35 most-used drugs compared with official labels (29 Dec 2026)
+- US FDA labels read through openFDA for 32 drugs (label ids in the session); teicoplanin against the UK/EMA product information. Not checked: cloxacillin and cefoperazone-sulbactam (no US label), and ampicillin's kidney text (its label gives none). Doses above the label that come from newer guidelines (vancomycin 15–20 mg/kg, once-daily gentamicin and amikacin, colistin loading) were left.
+- Corrected: cefepime and imipenem gave kidney doses for one regimen only (cefepime's were for 2 g every 8 h, too high for patients on 2 g or 1 g every 12 h); levofloxacin lacked the 500 mg regimen; ciprofloxacin mixed oral and IV; cefuroxime IV did not say 750 mg, and oral below 10 was missing; pip-taz lacked the pneumonia doses and gave no amount after dialysis; ceftazidime lacked 5 or below; ertapenem and clarithromycin additions; azithromycin had no pneumonia dose.
+- Ceftazidime 16–30 = 1 g every 24 h (entry 146) is confirmed by the label.
+- The app and the label differ, both now shown, owner to decide: cefazolin (label halves the dose at 11–34 and below), cefalexin, cefixime, nitrofurantoin (label: avoid below 60), metronidazole in severe liver disease, clindamycin in liver disease.
+- `label_checked` on 20 drugs shows "Kidney ranges compared with the US FDA label" on their pages. That is a comparison with a label, not a medical review.
+
+## 158. Smart search (29 Dec 2026)
+- The site search answers short questions: coverage ("ertapenem pseudomonas"), a section ("meropenem kidney"), a comparison ("meropenem vs ertapenem"), drugs of choice for a bug, and the ICMR page for an infection ("UTI"). `lib/smartAnswer.ts` + `components/SmartAnswer.tsx`; data from `/answers.json` (22 KB compressed, fetched on first typing). No AI: verdicts and reasons come from the matrix, doses are linked, never restated. tests/smart-answer.test.ts checks every drug × bug pair.
+- A common bug also shows its resistant form (E. coli with ESBL E. coli). Links to a section now work inside the paid part (`ProGate`).
