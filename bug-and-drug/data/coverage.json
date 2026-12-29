@@ -54538,5 +54538,573 @@
   "reason": "Not part of any mycobacterial regimen.",
   "source": "sanford",
   "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "streptococcus-pyogenes",
+  "rating": "active",
+  "reason": "Active through its cefepime; use a narrower drug.",
+  "source": "sanford",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "streptococcus-agalactiae",
+  "rating": "active",
+  "reason": "Active through its cefepime; use a narrower drug.",
+  "source": "sanford",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "viridans-streptococci",
+  "rating": "not_active",
+  "reason": "Not an established treatment for this organism.",
+  "source": "zaynich-label-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "streptococcus-pneumoniae",
+  "rating": "active",
+  "reason": "Active through its cefepime; use a narrower drug.",
+  "source": "sanford",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "streptococcus-pneumoniae-pen-r",
+  "rating": "not_active",
+  "reason": "Not an established treatment for this organism.",
+  "source": "zaynich-label-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "mssa",
+  "rating": "active",
+  "reason": "Active through its cefepime; use a narrower drug.",
+  "source": "sanford",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "mrsa",
+  "rating": "not_active",
+  "reason": "Not an established treatment for this organism.",
+  "source": "zaynich-label-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "coagulase-negative-staphylococci",
+  "rating": "not_active",
+  "reason": "Not an established treatment for this organism.",
+  "source": "zaynich-label-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "staphylococcus-saprophyticus",
+  "rating": "not_active",
+  "reason": "Not an established treatment for this organism.",
+  "source": "zaynich-label-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "enterococcus-faecalis",
+  "rating": "not_active",
+  "reason": "Intrinsic resistance: enterococcal PBPs bind cephalosporins poorly.",
+  "source": "eucast-expected",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "enterococcus-faecium",
+  "rating": "not_active",
+  "reason": "Intrinsic resistance: enterococcal PBPs bind cephalosporins poorly.",
+  "source": "eucast-expected",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "vre",
+  "rating": "not_active",
+  "reason": "Intrinsic resistance: enterococcal PBPs bind cephalosporins poorly.",
+  "source": "eucast-expected",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "listeria-monocytogenes",
+  "rating": "not_active",
+  "reason": "Intrinsic resistance: Listeria is resistant to all cephalosporins.",
+  "source": "eucast-expected",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "corynebacterium-diphtheriae",
+  "rating": "not_active",
+  "reason": "Not an established treatment for this organism.",
+  "source": "zaynich-label-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "corynebacterium-jeikeium",
+  "rating": "not_active",
+  "reason": "Not an established treatment for this organism.",
+  "source": "zaynich-label-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "bacillus-anthracis",
+  "rating": "not_active",
+  "reason": "Not an established treatment for this organism.",
+  "source": "zaynich-label-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "bacillus-cereus",
+  "rating": "not_active",
+  "reason": "Not an established treatment for this organism.",
+  "source": "zaynich-label-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "nocardia",
+  "rating": "not_active",
+  "reason": "Not an established treatment for this organism.",
+  "source": "zaynich-label-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "escherichia-coli",
+  "rating": "active",
+  "reason": "Active (label), but keep it for resistant strains.",
+  "source": "zaynich-label-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "esbl-e-coli",
+  "rating": "active",
+  "reason": "Active, but keep it for carbapenem resistance.",
+  "source": "zaynich-label-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "klebsiella-pneumoniae",
+  "rating": "active",
+  "reason": "Active (label), but keep it for resistant strains.",
+  "source": "zaynich-label-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "esbl-k-pneumoniae",
+  "rating": "active",
+  "reason": "Active, but keep it for carbapenem resistance.",
+  "source": "zaynich-label-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "proteus-mirabilis",
+  "rating": "active",
+  "reason": "Active (label), but keep it for resistant strains.",
+  "source": "zaynich-label-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "enterobacter-cloacae",
+  "rating": "active",
+  "reason": "Active (label), but keep it for resistant strains.",
+  "source": "zaynich-label-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "citrobacter-freundii",
+  "rating": "active",
+  "reason": "Active in the laboratory (label); not proven in patients.",
+  "source": "zaynich-label-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "serratia-marcescens",
+  "rating": "active",
+  "reason": "Active in the laboratory (label); not proven in patients.",
+  "source": "zaynich-label-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "morganella-morganii",
+  "rating": "active",
+  "reason": "Active in the laboratory (label); not proven in patients.",
+  "source": "zaynich-label-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "salmonella-typhi",
+  "rating": "not_active",
+  "reason": "Not an established treatment for this organism.",
+  "source": "zaynich-label-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "non-typhoidal-salmonella",
+  "rating": "not_active",
+  "reason": "Not an established treatment for this organism.",
+  "source": "zaynich-label-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "shigella",
+  "rating": "not_active",
+  "reason": "Not an established treatment for this organism.",
+  "source": "zaynich-label-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "cre-kpc",
+  "rating": "active",
+  "reason": "Active in the laboratory against KPC producers. Approved for complicated UTI only.",
+  "source": "zaynich-label-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "cre-oxa-48",
+  "rating": "active",
+  "reason": "Over 99% of Indian carbapenemase producers inhibited in the laboratory. Approved for complicated UTI only.",
+  "source": "fep-zid-india-2023",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "cre-ndm",
+  "rating": "active",
+  "reason": "Over 99% of Indian carbapenemase producers, NDM included, inhibited in the laboratory. Approved for complicated UTI only.",
+  "source": "fep-zid-india-2023",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "pseudomonas-aeruginosa",
+  "rating": "active",
+  "reason": "Active (label), but keep it for resistant strains.",
+  "source": "zaynich-label-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "pseudomonas-aeruginosa-dtr",
+  "rating": "variable",
+  "reason": "Active in the laboratory against many resistant strains; test it first.",
+  "source": "zaynich-label-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "acinetobacter-baumannii",
+  "rating": "variable",
+  "reason": "Only about half of isolates inhibited at 8 mg/L in the laboratory; no trial in patients.",
+  "source": "fep-zid-global-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "crab",
+  "rating": "not_active",
+  "reason": "Not an established treatment: about half of Acinetobacter isolates need more than 8 mg/L, and there is no trial in patients.",
+  "source": "fep-zid-global-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "stenotrophomonas-maltophilia",
+  "rating": "variable",
+  "reason": "80% of isolates inhibited at 8 mg/L in the laboratory; no trial in patients.",
+  "source": "fep-zid-sentry-2022",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "burkholderia-pseudomallei",
+  "rating": "not_active",
+  "reason": "Not an established treatment for this organism.",
+  "source": "zaynich-label-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "burkholderia-cepacia",
+  "rating": "variable",
+  "reason": "89% of isolates inhibited at 8 mg/L in the laboratory; no trial in patients.",
+  "source": "fep-zid-sentry-2022",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "haemophilus-influenzae",
+  "rating": "active",
+  "reason": "Active through its cefepime; use a narrower drug.",
+  "source": "sanford",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "moraxella-catarrhalis",
+  "rating": "active",
+  "reason": "Active through its cefepime; use a narrower drug.",
+  "source": "sanford",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "neisseria-meningitidis",
+  "rating": "not_active",
+  "reason": "Not an established treatment for this organism.",
+  "source": "zaynich-label-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "neisseria-gonorrhoeae",
+  "rating": "not_active",
+  "reason": "Not an established treatment for this organism.",
+  "source": "zaynich-label-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "bordetella-pertussis",
+  "rating": "not_active",
+  "reason": "Not an established treatment for this organism.",
+  "source": "zaynich-label-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "pasteurella-multocida",
+  "rating": "not_active",
+  "reason": "Not an established treatment for this organism.",
+  "source": "zaynich-label-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "vibrio-cholerae",
+  "rating": "not_active",
+  "reason": "Not an established treatment for this organism.",
+  "source": "zaynich-label-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "campylobacter-jejuni",
+  "rating": "not_active",
+  "reason": "Not an established treatment for this organism.",
+  "source": "zaynich-label-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "helicobacter-pylori",
+  "rating": "not_active",
+  "reason": "Not an established treatment for this organism.",
+  "source": "zaynich-label-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "brucella",
+  "rating": "not_active",
+  "reason": "Not an established treatment for this organism.",
+  "source": "zaynich-label-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "mycoplasma-pneumoniae",
+  "rating": "not_active",
+  "reason": "Intrinsic resistance: Mycoplasma has no cell wall.",
+  "source": "harrison-22",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "chlamydia-pneumoniae",
+  "rating": "not_active",
+  "reason": "Lives inside cells, where β-lactams do not work.",
+  "source": "harrison-22",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "chlamydia-trachomatis",
+  "rating": "not_active",
+  "reason": "Not an established treatment for this organism.",
+  "source": "zaynich-label-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "legionella-pneumophila",
+  "rating": "not_active",
+  "reason": "Lives inside cells, where β-lactams do not work.",
+  "source": "harrison-22",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "orientia-tsutsugamushi",
+  "rating": "not_active",
+  "reason": "Lives inside cells, where β-lactams do not work.",
+  "source": "harrison-22",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "rickettsia",
+  "rating": "not_active",
+  "reason": "Lives inside cells, where β-lactams do not work.",
+  "source": "harrison-22",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "coxiella-burnetii",
+  "rating": "not_active",
+  "reason": "Lives inside cells, where β-lactams do not work.",
+  "source": "harrison-22",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "treponema-pallidum",
+  "rating": "not_active",
+  "reason": "Not an established treatment for this organism.",
+  "source": "zaynich-label-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "leptospira",
+  "rating": "not_active",
+  "reason": "Not an established treatment for this organism.",
+  "source": "zaynich-label-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "borrelia-burgdorferi",
+  "rating": "not_active",
+  "reason": "Not an established treatment for this organism.",
+  "source": "zaynich-label-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "bacteroides-fragilis",
+  "rating": "not_active",
+  "reason": "Not an established treatment for this organism.",
+  "source": "zaynich-label-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "prevotella",
+  "rating": "not_active",
+  "reason": "Not an established treatment for this organism.",
+  "source": "zaynich-label-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "fusobacterium",
+  "rating": "not_active",
+  "reason": "Not an established treatment for this organism.",
+  "source": "zaynich-label-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "anaerobic-gram-positive-cocci",
+  "rating": "not_active",
+  "reason": "Not an established treatment for this organism.",
+  "source": "zaynich-label-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "clostridium-perfringens",
+  "rating": "not_active",
+  "reason": "Not an established treatment for this organism.",
+  "source": "zaynich-label-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "clostridioides-difficile",
+  "rating": "not_active",
+  "reason": "Not used for C. difficile infection.",
+  "source": "sanford",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "actinomyces",
+  "rating": "not_active",
+  "reason": "Not an established treatment for this organism.",
+  "source": "zaynich-label-2026",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "mycobacterium-tuberculosis",
+  "rating": "not_active",
+  "reason": "Not part of any mycobacterial regimen.",
+  "source": "sanford",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "mycobacterium-avium-complex",
+  "rating": "not_active",
+  "reason": "Not part of any mycobacterial regimen.",
+  "source": "sanford",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "mycobacterium-abscessus",
+  "rating": "not_active",
+  "reason": "Not part of any mycobacterial regimen.",
+  "source": "sanford",
+  "reviewed": true
+ },
+ {
+  "drug": "cefepime-zidebactam",
+  "organism": "mycobacterium-leprae",
+  "rating": "not_active",
+  "reason": "Not part of any mycobacterial regimen.",
+  "source": "sanford",
+  "reviewed": true
  }
 ]

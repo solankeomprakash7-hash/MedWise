@@ -52,5 +52,6 @@
   "valganciclovir": [{"min": 25, "max": 39, "text": "450 mg once daily, 450 mg every 2 days"}, {"min": 40, "max": 59, "text": "450 mg twice daily (induction), 450 mg once daily (maintenance)"}],
   "oseltamivir": [{"min": 11, "max": 30, "text": "30 mg once daily", "for": "Treatment"}, {"min": 31, "max": 60, "text": "30 mg twice daily", "for": "Treatment"}],
   "fluconazole": [{"min": 0, "max": 50, "text": "half dose", "share": 0.5}],
-  "voriconazole": [{"min": 0, "max": 49, "text": "Avoid IV voriconazole"}]
+  "voriconazole": [{"min": 0, "max": 49, "text": "Avoid IV voriconazole"}],
+  "cefepime-zidebactam": [{"min": 8, "max": 14, "text": "1.5 g every 24 h"}, {"min": 15, "max": 29, "text": "1.5 g every 12 h"}, {"min": 30, "max": 59, "text": "1.5 g every 8 h"}]
 }

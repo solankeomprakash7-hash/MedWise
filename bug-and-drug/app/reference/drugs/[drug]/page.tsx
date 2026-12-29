@@ -145,7 +145,7 @@ export default async function DrugPage({ params }: Props) {
         <Container className="grid grid-cols-1 items-start gap-8 py-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_23rem] lg:gap-12">
           <div className="min-w-0">
             <p data-gs="kicker" className="label mt-5 !text-[0.8125rem]"><Gradient on="bench">{p.className}</Gradient></p>
-            <h1 data-gs="title" className="mt-2 font-title text-[3rem] font-extrabold leading-[1] tracking-[-0.015em] sm:text-[5rem]">{drug.name}</h1>
+            <h1 data-gs="title" className="mt-2 font-title text-[3rem] font-extrabold leading-[1] tracking-[-0.015em] sm:text-[5rem]">{drug.name.split(/(?<=-)/).map((w) => <span key={w} className="inline-block">{w}</span>)}</h1>
             {drug.aka && <p className="mt-3 font-serif text-lg italic text-bench-muted">Also: {drug.aka}</p>}
             <div className="mt-4 flex flex-wrap gap-2">
               <Link href={`/ward/drugs/${drug.id}`} className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-agar px-4 font-semibold text-ink">Bedside card: one screen →</Link>

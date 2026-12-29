@@ -2770,6 +2770,75 @@
     "last_reviewed": null
   },
   {
+    "id": "cefepime-zidebactam",
+    "name": "Cefepime-zidebactam",
+    "aka": "FEP-ZID, WCK 5222",
+    "class": "newer-bl-bli",
+    "aware": "Not classified",
+    "aware_note": "Not in the WHO AWaRe 2025 list (approved in 2026). Treat it as a last-resort drug.",
+    "routes": [
+      "IV"
+    ],
+    "mechanism": "cell_wall",
+    "summary": "Cefepime with an enhancer that blocks a second binding protein: active in the laboratory against KPC, OXA-48 and NDM producers. Approved for complicated UTI only.",
+    "doses": [
+      {
+        "setting": "Complicated UTI, including pyelonephritis (eGFR 60 or above)",
+        "dose": "3 g (2 g + 1 g) IV every 8 h, each over 1 hour, for 7–10 days"
+      }
+    ],
+    "dose_source": "zaynich-label-2026",
+    "label_checked": "2026-12",
+    "renal_adjustment": "eGFR 30–59: 1.5 g every 8 h. 15–29: 1.5 g every 12 h. 8–14: 1.5 g every 24 h, after the session on dialysis days. The label uses eGFR (MDRD), not creatinine clearance. 1.5 g is 1 g cefepime + 0.5 g zidebactam.",
+    "hepatic_adjustment": "No adjustment expected: the liver clears less than 10%.",
+    "pregnancy": "No data for zidebactam in pregnancy; decades of cephalosporin use have not shown a clear risk. Cefepime reaches breast milk in small amounts; nothing is known for zidebactam. Discuss with the infectious diseases team.",
+    "administration": [
+      "Infuse over 1 hour in 100 mL of 0.9% saline, 5% dextrose or Ringer’s lactate.",
+      "Reconstitute the 3 g vial with 10 mL first; for 1.5 g, use 6.5 mL of the 13 mL.",
+      "Give within 12 h at room temperature, or 24 h in the fridge.",
+      "Do not mix with other drugs: compatibility is not established."
+    ],
+    "toxicities": [
+      "Diarrhoea, headache, high blood pressure, low potassium (the commonest, 2% or more)",
+      "Encephalopathy, myoclonus and seizures, mainly when the dose is not reduced in kidney failure (cefepime)",
+      "Allergy",
+      "C. difficile infection",
+      "Raised INR; positive direct Coombs’ test"
+    ],
+    "monitoring": [
+      "Kidney function and the dose, especially in older patients.",
+      "New confusion or jerks: stop it and look for cefepime toxicity.",
+      "Potassium."
+    ],
+    "interactions": [
+      "Aminoglycosides: more risk to kidneys and hearing; monitor kidney function.",
+      "Furosemide and other strong diuretics: monitor kidney function.",
+      "Some urine glucose tests read falsely positive; use a glucose oxidase test."
+    ],
+    "quirks": [
+      "Zidebactam does not block NDM itself: it hits PBP2 while cefepime hits PBP3, and the pair kills even when NDM is present.",
+      "Its trial compared it with meropenem in complicated UTI: success (cure plus cleared urine) 89.0% vs 68.4%; clinical cure was similar (96.8% vs 94.9%). It was not a trial of carbapenem-resistant infection."
+    ],
+    "india_notes": [
+      "Discovered in India (Wockhardt) and approved by CDSCO in May 2026 for complicated UTI, including pyelonephritis.",
+      "In 570 Indian carbapenemase-producing E. coli and Klebsiella, over 99% were inhibited at 8 mg/L or less, NDM producers included.",
+      "Keep it for proven or strongly suspected resistant infection, with microbiology or infectious diseases advice."
+    ],
+    "brands": [
+      "Zaynich"
+    ],
+    "sources": [
+      "zaynich-label-2026",
+      "enhance-1-2026",
+      "fep-zid-india-2023",
+      "fep-zid-global-2026",
+      "fep-zid-sentry-2022",
+      "who-aware-2023"
+    ],
+    "reviewed": false,
+    "last_reviewed": null
+  },
+  {
     "id": "gentamicin",
     "name": "Gentamicin",
     "class": "aminoglycosides",

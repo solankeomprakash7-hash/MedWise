@@ -35,7 +35,7 @@ export function DrugMotion({ children }: { children: ReactNode }) {
       const h1 = root.querySelector('[data-gs="title"]');
       if (h1) {
         gsap.set(h1, { autoAlpha: 1 });
-        const split = SplitText.create(h1, { type: 'chars', mask: 'chars' });
+        const split = SplitText.create(h1.querySelectorAll('span').length ? h1.querySelectorAll('span') : h1, { type: 'chars', mask: 'chars' });
         tl.fromTo(split.chars, { yPercent: 110 }, { yPercent: 0, duration: 0.7, stagger: 0.025 }, 0.1);
       }
       tl.fromTo(q('[data-gs="kicker"]'), { autoAlpha: 0, x: -16 }, { autoAlpha: 1, x: 0, duration: 0.5 }, 0)

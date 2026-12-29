@@ -472,3 +472,8 @@ Read this first in any new session. It records what is done, what is next, and e
 ## 158. Smart search (29 Dec 2026)
 - The site search answers short questions: coverage ("ertapenem pseudomonas"), a section ("meropenem kidney"), a comparison ("meropenem vs ertapenem"), drugs of choice for a bug, and the ICMR page for an infection ("UTI"). `lib/smartAnswer.ts` + `components/SmartAnswer.tsx`; data from `/answers.json` (22 KB compressed, fetched on first typing). No AI: verdicts and reasons come from the matrix, doses are linked, never restated. tests/smart-answer.test.ts checks every drug × bug pair.
 - A common bug also shows its resistant form (E. coli with ESBL E. coli). Links to a section now work inside the paid part (`ProGate`).
+
+## 159. Cefepime-zidebactam (Zaynich) added (29 Dec 2026)
+- Owner asked for it. Drug 97 on the matrix, class Newer β-lactam combinations. Approved by the US FDA and CDSCO in May 2026 for complicated UTI. Dose, kidney table, preparation and safety from the US prescribing information (read in full); trial numbers from the ENHANCE-1 abstract (JAMA 2026); laboratory data from the Indian isolate study (2023) and two global studies (abstracts).
+- 71 coverage ratings are mine from those sources. They are shown (`reviewed: true` is what shows a cell) but have not been through the specialist review the other 6,816 had. Key calls: active against KPC, OXA-48 and NDM producers with "laboratory, approved for UTI only" in the reason; DTR Pseudomonas and Acinetobacter variable; CRAB not active. Not added to any bug's drugs of choice.
+- The share picture (`assets/og-home.jpg`) still says 96 antibiotics.

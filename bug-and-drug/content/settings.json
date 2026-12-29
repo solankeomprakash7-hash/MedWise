@@ -17,7 +17,7 @@
   },
   "footerDisclaimer": "For education only. Follow your local antibiogram, hospital policy and treating consultant.",
   "showDraftRatings": false,
-  "_showDraftRatings_note": "false = launch setting. All 6,816 cells are specialist-approved, so this changes nothing today; any future unreviewed cell shows grey 'Not yet reviewed'.",
+  "_showDraftRatings_note": "false = launch setting. The first 6,816 cells are specialist-approved; the 71 for cefepime-zidebactam (29 Dec 2026) were added from its label and published studies and shown at the owner's request, without specialist review; any future unreviewed cell shows grey 'Not yet reviewed'.",
   "previewAllLessons": false,
   "showPricing": true,
   "_showPricing_note": "true = pricing is on (18 Dec 2026): the offer bar, the Get full access button, the home-page offer and the Pricing page (with the access-code box) are shown. Access codes are set in the hosting setting BD_ACCESS_CODES.",
