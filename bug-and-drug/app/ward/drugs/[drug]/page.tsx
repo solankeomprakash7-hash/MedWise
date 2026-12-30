@@ -53,10 +53,10 @@ export default async function BedsidePage({ params }: Props) {
   const chips = (v: Verdict[]) => p.mustKnow.filter((k) => v.includes(k.verdict));
   const covers = chips(['yes', 'partly']), misses = chips(['no']);
   const doses = p.india.length
-    ? p.india.slice(0, 3).map((g) => ({ head: g.uses.length > 4 ? `${g.uses.length} conditions, including: ${g.uses[0]}` : g.uses[0] + (g.uses.length > 1 ? ` (+${g.uses.length - 1} more)` : ''), dose: g.dose, src: p.indiaSource?.short ?? 'NCDC–ICMR 2025' }))
-    : drug.doses.slice(0, 3).map((d) => ({ head: d.setting, dose: d.dose, src: p.doseSource?.short }));
+    ? p.india.slice(0, 3).map((g) => ({ uses: g.uses, dose: g.dose, src: p.indiaSource?.short ?? 'NCDC–ICMR 2025' }))
+    : drug.doses.slice(0, 3).map((d) => ({ uses: [d.setting], dose: d.dose, src: p.doseSource?.short }));
   const usedFor = [...new Set(p.india.length
-    ? p.india.flatMap((g) => g.uses).map((u) => u.replace(/\s*\([\d.]+\)\s*$/, ''))
+    ? p.india.flatMap((g) => g.uses)
     : drug.doses.map((d) => d.setting).filter((s) => !/^(usual|adult|standard|oral, usual|iv, usual)/i.test(s)))].slice(0, 6);
   const labelRows = loadInteractions().filter((r) => r.abx.includes(drug.id)).length;
   const email = business().email;
@@ -86,9 +86,15 @@ export default async function BedsidePage({ params }: Props) {
           <dl className="mt-4">
             <Row label="Adult dose">
               {doses.length ? doses.map((d) => (
-                <div key={d.dose + d.head} className="border-t border-rule py-3 first:border-0 first:pt-0">
-                  <p className="text-[0.9375rem] leading-snug text-ink-soft">{d.head}</p>
+                <div key={d.dose + d.uses[0]} className="border-t border-rule py-3 first:border-0 first:pt-0">
                   <DoseChart text={d.dose} named={false} />
+                  <ul className="mt-2.5 list-disc space-y-1 pl-5 leading-snug text-ink-soft marker:text-marker">{d.uses.slice(0, 4).map((u) => <li key={u}>{u}</li>)}</ul>
+                  {d.uses.length > 4 && (
+                    <details>
+                      <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold text-marker underline underline-offset-4">Show {d.uses.length - 4} more</summary>
+                      <ul className="list-disc space-y-1 pl-5 leading-snug text-ink-soft marker:text-marker">{d.uses.slice(4).map((u) => <li key={u}>{u}</li>)}</ul>
+                    </details>
+                  )}
                 </div>
               )) : null}
               {doses[0]?.src && <span className="mt-1 block text-[0.75rem] text-muted">Source: {doses[0].src}. Normal renal function.</span>}

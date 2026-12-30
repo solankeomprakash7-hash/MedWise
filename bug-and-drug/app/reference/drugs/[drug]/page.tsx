@@ -136,7 +136,7 @@ export default async function DrugPage({ params }: Props) {
   const seo = seoText(p);
 
   return (
-    <div className="appdark"><DrugMotion>
+    <DrugMotion>
       <JsonLd graph={[
         medicalPage(`/reference/drugs/${drug.id}`, seo.title, seo.description, { '@type': 'Drug', name: drug.name, ...(drug.aka ? { alternateName: drug.aka } : {}), drugClass: p.className }),
         breadcrumbs([['Look up', '/reference'], ['Drugs', '/reference/drugs'], [drug.name, `/reference/drugs/${drug.id}`]]),
@@ -171,7 +171,7 @@ export default async function DrugPage({ params }: Props) {
               <p className="font-mono text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-agar">At a glance</p>
               <div className="mt-4">
                 {p.india[0] ? (
-                  <GlanceRow k={`Indian guideline · ${p.india[0].uses.length > 4 ? `${p.india[0].uses.length} conditions` : p.india[0].uses[0].replace(/ \([\d., ]+\)$/, '')}`}>
+                  <GlanceRow k={`Indian guideline · ${p.india[0].uses.length > 4 ? `${p.india[0].uses.length} conditions` : p.india[0].uses[0]}`}>
                     <span className="font-display text-[1.625rem] font-black leading-[1.1] tracking-[-0.01em] [font-stretch:92%]"><DoseText text={p.india[0].dose} /></span>
                   </GlanceRow>
                 ) : lead && (
@@ -204,13 +204,13 @@ export default async function DrugPage({ params }: Props) {
                   {p.india.map((g, i) => (
                     <li key={g.dose} data-gs-item className="py-3">
                       <p className={`font-display leading-[1.15] tracking-[-0.01em] text-bench-ink ${i === 0 ? 'text-[1.625rem] font-black [font-stretch:92%] sm:text-[1.875rem]' : 'text-[1.1875rem] font-bold'}`}><DoseText text={g.dose} /></p>
-                      <ul className="mt-1.5 space-y-0.5 font-serif text-[0.9375rem] leading-snug text-bench-muted">
+                      <ul className="mt-2.5 list-disc space-y-1.5 pl-5 text-[1rem] leading-snug text-bench-ink/90 marker:text-agar">
                         {g.uses.slice(0, 4).map((u) => <li key={u}>{u}</li>)}
                       </ul>
                       {g.uses.length > 4 && (
                         <details className="mt-1">
-                          <summary className="label cursor-pointer !text-[0.6875rem] text-agar">{g.uses.length - 4} more conditions</summary>
-                          <ul className="mt-1 space-y-0.5 font-serif text-[0.9375rem] leading-snug text-bench-muted">{g.uses.slice(4).map((u) => <li key={u}>{u}</li>)}</ul>
+                          <summary className="inline-flex min-h-11 cursor-pointer items-center text-[0.9375rem] font-semibold text-agar underline underline-offset-4">Show {g.uses.length - 4} more</summary>
+                          <ul className="mt-1.5 list-disc space-y-1.5 pl-5 text-[1rem] leading-snug text-bench-ink/90 marker:text-agar">{g.uses.slice(4).map((u) => <li key={u}>{u}</li>)}</ul>
                         </details>
                       )}
                     </li>
@@ -236,7 +236,7 @@ export default async function DrugPage({ params }: Props) {
             )}
             <p className="mt-3 border-t border-bench-rule pt-3 font-serif text-[0.875rem] italic leading-snug text-bench-muted">
               Usual adult doses with normal kidney function, for learning. Check your formulary, the patient’s weight and kidney function, and drug levels where relevant.
-              {p.india.length > 0 && <> Indian doses: {p.indiaSource?.short ?? 'NCDC–ICMR 2025'}, chapter in brackets; where the guideline gives a range, so does this page.</>}
+              {p.india.length > 0 && <> Indian doses: {p.indiaSource?.short ?? 'NCDC–ICMR 2025'}; where the guideline gives a range, so does this page.</>}
               {p.doseSource && <> {p.india.length ? 'Other doses' : 'Source'}: {p.doseSource.short}.</>}
             </p>
           </DSec>
@@ -439,6 +439,6 @@ export default async function DrugPage({ params }: Props) {
         <p className="mt-6"><a href={reportHref(business().email, `the ${drug.name} page`) || withBase('/contact')} className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-ink-soft underline underline-offset-4"><Flag className="size-4" aria-hidden />Something wrong on this page? Report it</a></p>
         {lastReviewedLabel(drug.last_reviewed) && <p className="mt-4 text-[0.875rem] text-muted">{lastReviewedLabel(drug.last_reviewed)}</p>}
       </Container>
-    </DrugMotion></div>
+    </DrugMotion>
   );
 }

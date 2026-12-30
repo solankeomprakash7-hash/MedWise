@@ -178,7 +178,7 @@ export function HomeSearch({ items, hints, placeholder }: { items: SearchItem[];
           })}
         </ul>
       )}
-      <p className="mt-2 text-[0.875rem] text-bench-muted">Ask a short question too: “ertapenem pseudomonas”, “meropenem kidney” or “UTI”.</p>
+      <p className="mt-2 text-[0.875rem] opacity-80">Ask a short question too: “ertapenem pseudomonas”, “meropenem kidney” or “UTI”.</p>
     </div>
   );
 }

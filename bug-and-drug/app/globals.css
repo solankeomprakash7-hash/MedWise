@@ -111,7 +111,7 @@
 }
 
 @layer components {
-  /* Ward and Look up are dark app screens: the same tokens, read on the bench. Every component inside follows without its own dark styles. */
+  /* Ward mode is a dark app screen: the same tokens, read on the bench. Every component inside follows without its own dark styles. */
   .appdark {
     --color-cream: #121315; --color-cream-raised: #1c1e22; --color-paper: #292c32;
     --color-ink: #f4f1ea; --color-ink-soft: #cfcbc2; --color-muted: #a9a59b;
@@ -208,7 +208,21 @@
 
 @media (prefers-reduced-motion: no-preference) {
   /* Each page's content rises in once when you arrive. */
-  .page-enter { animation: page-enter 0.5s var(--ease-calm) both; }
+  /* backwards, not both: a kept transform would pin every fixed popup inside the page to the page instead of the screen */
+  .page-enter { animation: page-enter 0.5s var(--ease-calm) backwards; }
+  /* A fold's rows rise in one after another when it opens */
+  details[open] > .fold-rows > li { animation: fade-rise 0.35s var(--ease-calm) backwards; }
+  details[open] > .fold-rows > li:nth-child(2) { animation-delay: 0.06s; }
+  details[open] > .fold-rows > li:nth-child(3) { animation-delay: 0.09s; }
+  details[open] > .fold-rows > li:nth-child(4) { animation-delay: 0.12s; }
+  details[open] > .fold-rows > li:nth-child(5) { animation-delay: 0.15s; }
+  details[open] > .fold-rows > li:nth-child(6) { animation-delay: 0.18s; }
+  details[open] > .fold-rows > li:nth-child(7) { animation-delay: 0.21s; }
+  details[open] > .fold-rows > li:nth-child(8) { animation-delay: 0.24s; }
+  details[open] > .fold-rows > li:nth-child(9) { animation-delay: 0.27s; }
+  details[open] > .fold-rows > li:nth-child(10) { animation-delay: 0.30s; }
+  details[open] > .fold-rows > li:nth-child(11) { animation-delay: 0.33s; }
+  details[open] > .fold-rows > li:nth-child(12) { animation-delay: 0.36s; }
   /* Sections and cards rise in as they scroll into view. Browsers without scroll-linked animation
      simply show them, so nothing is ever hidden. */
   @supports (animation-timeline: view()) {
@@ -267,7 +281,6 @@ main:has(.bench-page) + footer { margin-top: 0; }
 }
 .bento:hover { transform: translateY(-3px); box-shadow: 0 1px 0 rgb(255 255 255 / 0.8) inset, 0 22px 36px -24px rgb(0 0 0 / 0.45); }
 .bento-dark { --tone: 167 150 255; background: linear-gradient(180deg, #1c1e21 0%, #141518 100%); border-color: rgb(236 232 222 / 0.09); color: var(--color-bench-ink); box-shadow: 0 14px 30px -22px rgb(0 0 0 / 0.7); }
-.appdark .bento { background: #1c1e22; border-color: transparent; box-shadow: none; }
 .bento[data-tone='green'] { --tone: 38 104 74; }
 .bento[data-tone='red'] { --tone: 176 32 46; }
 .bento[data-tone='gold'] { --tone: 176 120 20; }

@@ -80,7 +80,7 @@ export default async function OrganismPage({ params }: Props) {
   );
 
   return (
-    <div className="appdark"><DrugMotion>
+    <DrugMotion>
       <JsonLd graph={[
         medicalPage(`/reference/organisms/${org.id}`, `${org.short}: antibiotic coverage and drugs of choice`, describe(org), { '@type': 'Thing', name: org.name, ...(org.short !== org.name ? { alternateName: org.short } : {}) }),
         breadcrumbs([['Look up', '/reference'], ['Organisms', '/reference/organisms'], [org.short, `/reference/organisms/${org.id}`]]),
@@ -171,6 +171,6 @@ export default async function OrganismPage({ params }: Props) {
         ]} />
         {lastReviewedLabel(p.org.last_reviewed) && <p className="mt-4 text-[0.875rem] text-muted">{lastReviewedLabel(p.org.last_reviewed)}</p>}
       </Container>
-    </DrugMotion></div>
+    </DrugMotion>
   );
 }

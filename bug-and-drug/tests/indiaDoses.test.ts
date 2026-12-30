@@ -12,3 +12,7 @@ describe('Indian guideline doses', () => {
     for (const r of loadIndiaDoses()) expect(r.use).toMatch(/\(\d+\.\d+(, \d+\.\d+)*\)$/);
   });
 });
+
+it('chapter numbers stay in the data and never reach the reader', () => {
+  for (const d of new Set(loadIndiaDoses().map((r) => r.drug))) for (const g of indiaDoses(d)) for (const u of g.uses) expect(u).not.toMatch(/\(\d+\.\d+/);
+});

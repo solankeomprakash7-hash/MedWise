@@ -57,7 +57,8 @@ export function getDrugPage(id: string) {
 export function indiaDoses(id: string) {
   const byDose = new Map<string, string[]>();
   for (const r of loadIndiaDoses()) if (r.drug === id) byDose.set(r.dose, [...(byDose.get(r.dose) ?? []), r.use]);
-  return [...byDose].map(([dose, uses]) => ({ dose, uses })).sort((a, b) => b.uses.length - a.uses.length);
+  // the data keeps the guideline chapter, "(1.1)", for checking; readers do not need it
+  return [...byDose].map(([dose, uses]) => ({ dose, uses: [...new Set(uses.map((u) => u.replace(/\s*\(\d+\.\d+(?:, \d+\.\d+)*\)$/, '')))] })).sort((a, b) => b.uses.length - a.uses.length);
 }
 
 /* The coverage questions a ward doctor actually asks, each answered from the matrix ratings of the organisms that stand for it. */

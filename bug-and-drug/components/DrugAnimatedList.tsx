@@ -20,8 +20,8 @@ export function DrugAnimatedList({ items, maxHeight = 'none', label }: { items: 
     <div ref={root} aria-label={label}>
       <AnimatedList
         items={items.map((d) => ({ ...d, title: d.name }))}
-        theme="dark"
-        accentColor="#a796ff"
+        theme="light"
+        accentColor="#b0202e"
         width="100%"
         maxHeight={maxHeight}
         radius={12}

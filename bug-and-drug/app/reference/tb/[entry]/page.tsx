@@ -54,7 +54,7 @@ export default async function TbEntryPage({ params }: Props) {
   ] as const).filter(([, , show]) => show).map(([id, w]) => ({ id, w })));
 
   return (
-    <div className="appdark"><DrugMotion>
+    <DrugMotion>
       <JsonLd graph={[breadcrumbs([['Look up', '/reference'], ['TB drugs', '/reference/tb'], [e.name, `/reference/tb/${e.id}`]])]} />
       <section className="border-b border-bench-rule bg-bench text-bench-ink">
         <Container className="grid grid-cols-1 items-start gap-8 py-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_23rem] lg:gap-12">
@@ -161,6 +161,6 @@ export default async function TbEntryPage({ params }: Props) {
         </div>
         </div>
       </Container>
-    </DrugMotion></div>
+    </DrugMotion>
   );
 }

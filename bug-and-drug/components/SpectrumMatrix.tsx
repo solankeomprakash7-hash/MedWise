@@ -208,7 +208,7 @@ export function SpectrumMatrix({ m, showDrafts, pearls = [], only, mark }: { m: 
         ref={scrollRef}
         onClick={onClick}
         data-zoom={zoom}
-        data-lenis-prevent className="mx relative mt-3 scroll-mt-24 overflow-auto overscroll-contain rounded-[12px] border border-rule-strong bg-cream-raised"
+        data-lenis-prevent className="mx relative mt-3 scroll-mt-24 overflow-auto overscroll-contain rounded-[8px] border border-ink bg-cream-raised"
         style={{ '--cell': ZOOM[zoom], maxHeight: 'clamp(420px, calc(100dvh - 9rem), 920px)' } as CSSProperties}
       >
         <style>{markCss + css + cmpCss}</style>
@@ -221,7 +221,7 @@ export function SpectrumMatrix({ m, showDrafts, pearls = [], only, mark }: { m: 
               </th>
               {classSpans.map((s, i) => (
                 <th key={`${s.id}-${i}`} colSpan={s.n} scope="colgroup" className="sticky top-0 z-20 h-7 max-w-0 border-b border-l border-rule bg-paper px-1 text-left">
-                  <span className="label block truncate !text-[0.6875rem] !tracking-[0.06em] text-marker" title={s.name}>{s.name}</span>
+                  <span className="label block truncate !text-[0.6875rem] !tracking-[0.06em] text-red" title={s.name}>{s.name}</span>
                 </th>
               ))}
             </tr>
@@ -244,7 +244,7 @@ export function SpectrumMatrix({ m, showDrafts, pearls = [], only, mark }: { m: 
                 header && (
                   <tr key={`g-${g}`} data-group={g}>
                     <th scope="colgroup" className="mx-org sticky left-0 z-10 border-b border-rule bg-paper px-2 py-1 text-left">
-                      <span className="label block truncate !text-[0.6875rem] text-marker">{m.groups.find((x) => x.id === g)?.name}</span>
+                      <span className="label block truncate !text-[0.6875rem] text-red">{m.groups.find((x) => x.id === g)?.name}</span>
                     </th>
                     <td colSpan={vis.drugs.length} className="border-b border-rule bg-paper" />
                   </tr>
@@ -399,6 +399,8 @@ function DetailPanel({ m, sel, setSel, showDrafts }: { m: CompactMatrix; sel: Se
   const breadth = useMemo(() => drugBreadth(m), [m]);
   return (
     <AnimatePresence>
+      {/* On phones a tap outside the sheet closes it; on a laptop the grid stays live beside it. */}
+      {sel && <button key="shade" type="button" aria-hidden tabIndex={-1} onClick={() => setSel(null)} className="fixed inset-0 z-[45] bg-ink/40 lg:hidden" />}
       {sel && (
         <motion.aside
           key="panel"
@@ -408,13 +410,14 @@ function DetailPanel({ m, sel, setSel, showDrafts }: { m: CompactMatrix; sel: Se
           animate={{ y: 0, opacity: 1 }}
           exit={reduce ? undefined : { y: 40, opacity: 0 }}
           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-          data-lenis-prevent className="fixed inset-x-0 bottom-0 z-50 max-h-[62dvh] overflow-y-auto border-t-2 border-ink bg-cream-raised px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-4 shadow-[0_-12px_40px_rgb(0_0_0/0.18)] lg:inset-x-auto lg:bottom-6 lg:right-6 lg:top-auto lg:max-h-[75dvh] lg:w-[26rem] lg:border-2"
+          data-lenis-prevent className="fixed inset-x-0 bottom-0 z-50 max-h-[76dvh] overflow-y-auto overscroll-contain rounded-t-[22px] border-t border-rule-strong bg-cream-raised px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-3 shadow-[0_-12px_40px_rgb(0_0_0/0.25)] lg:inset-x-auto lg:bottom-6 lg:right-6 lg:top-auto lg:max-h-[75dvh] lg:w-[26rem] lg:rounded-[18px] lg:border"
         >
-          <div className="flex items-start justify-between gap-3">
-            <div className="min-w-0 flex-1">{panelBody(m, sel, setSel, showDrafts, breadth)}</div>
-            <button type="button" onClick={() => setSel(null)} aria-label="Close" className="-mr-2 -mt-1 flex size-11 shrink-0 items-center justify-center text-muted hover:text-ink">
+          <span aria-hidden className="mx-auto mb-2 block h-1 w-10 rounded-full bg-rule-strong lg:hidden" />
+          <div className="relative">
+            <button type="button" onClick={() => setSel(null)} aria-label="Close" className="absolute -right-2 -top-1 z-10 grid size-11 place-items-center rounded-full bg-cream-raised text-ink-soft hover:text-ink">
               <X className="size-5" />
             </button>
+            <div className="[&>div>p:first-child]:pr-11">{panelBody(m, sel, setSel, showDrafts, breadth)}</div>
           </div>
         </motion.aside>
       )}
@@ -424,7 +427,7 @@ function DetailPanel({ m, sel, setSel, showDrafts }: { m: CompactMatrix; sel: Se
 
 function panelBody(m: CompactMatrix, sel: NonNullable<Sel>, setSel: (s: Sel) => void, showDrafts: boolean, breadth: number[]) {
   const link = (label: string, s: Sel) => (
-    <button type="button" onClick={() => setSel(s)} className="label min-h-9 border border-rule-strong px-3 !text-[0.6875rem] text-ink hover:border-ink">{label}</button>
+    <button type="button" onClick={() => setSel(s)} className="min-h-11 rounded-full border border-rule-strong px-4 text-left text-[0.9375rem] font-semibold text-ink hover:border-ink">{label}</button>
   );
 
   if (sel.kind === 'cell') {
@@ -433,6 +436,9 @@ function panelBody(m: CompactMatrix, sel: NonNullable<Sel>, setSel: (s: Sel) => 
     const shown = shownAt(m, i, showDrafts);
     const reviewed = m.reviewed[i] === '1';
     const src = m.sources[m.source[i]];
+    // What to look at next: up to four other drugs that reliably cover this bug, first choices before the rest.
+    const cover = drugsForOrganism(m, sel.oi, showDrafts).filter((x) => x.di !== sel.di && (x.shown === 'preferred' || x.shown === 'active'))
+      .sort((x, y) => Number(y.shown === 'preferred') - Number(x.shown === 'preferred')).slice(0, 4);
     return (
       <div>
         <p className="label !text-[0.6875rem] text-muted">{d.name} × <span className="normal-case italic">{o.short}</span></p>
@@ -450,6 +456,16 @@ function panelBody(m: CompactMatrix, sel: NonNullable<Sel>, setSel: (s: Sel) => 
         {!m.india[i] && o.india && (
           <p className="mt-3 border-l-2 border-gold pl-3 text-[1rem] leading-snug text-ink-soft"><span className="label mr-1 !text-[0.6875rem] text-gold-ink">India context</span>{o.india}</p>
         )}
+        {cover.length > 0 && (
+          <div className="mt-4 rounded-[12px] bg-paper/70 p-3">
+            <p className="text-[0.9375rem] font-bold">{shown === 'preferred' || shown === 'active' ? `Also cover ${o.short} in this chart` : `These cover ${o.short} in this chart`}</p>
+            <ul className="mt-2 flex flex-wrap gap-1.5">
+              {cover.map((x) => (
+                <li key={x.di}><button type="button" onClick={() => setSel({ kind: 'cell', di: x.di, oi: sel.oi })} className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-rule-strong bg-cream-raised px-3 text-[0.9375rem] font-semibold hover:border-ink"><RatingSwatch rating={x.shown} className="!size-4 !text-[0.6875rem]" />{x.drug.name}</button></li>
+              ))}
+            </ul>
+          </div>
+        )}
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <Aware g={d.aware} />
           <span className="label !text-[0.6875rem] text-muted">{m.classes.find((c) => c.id === d.cls)?.name}</span>
@@ -461,6 +477,7 @@ function panelBody(m: CompactMatrix, sel: NonNullable<Sel>, setSel: (s: Sel) => 
           </p>
         )}
         <div className="mt-4 flex flex-wrap gap-2">
+          <Link href={`/reference/drugs/${d.id}`} className="inline-flex min-h-11 items-center rounded-full bg-ink px-4 text-[0.9375rem] font-semibold text-cream hover:bg-red">{d.name}: dose and details</Link>
           {link(`Everything ${d.name} covers`, { kind: 'drug', di: sel.di })}
           {link(`Drugs for ${o.short}`, { kind: 'org', oi: sel.oi })}
         </div>

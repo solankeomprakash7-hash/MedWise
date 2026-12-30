@@ -172,7 +172,7 @@ function Pick({ k, rows, onPick, locked, inset }: { k: string; rows: AmrtgEntry[
       className={cx('press flex min-h-14 w-full items-center gap-3 rounded-[14px] px-3.5 py-2.5 text-left', inset ? 'bg-paper' : 'bg-cream-raised hover:bg-paper')}>
       {!inset && <WardIcon id={k} />}
       <span className="min-w-0 flex-1"><span className="block font-semibold leading-snug">{rows[0].syndrome}</span>
-        <span className="block text-[0.8125rem] text-muted">{rows[0].population === 'paediatric' ? 'Neonates, ' : ''}ICMR {k}</span></span>
+        {rows[0].population === 'paediatric' && <span className="block text-[0.8125rem] text-muted">Neonates</span>}</span>
       {locked ? <Lock className="size-4 shrink-0 text-gold" aria-label="Pro" /> : <ChevronRight aria-hidden className="size-5 shrink-0 text-muted" />}
     </button>
   );
