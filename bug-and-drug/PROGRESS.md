@@ -411,3 +411,7 @@ Read this first in any new session. It records what is done, what is next, and e
 
 ## 150. "5 antibiotic doubts" infographic (31 Dec 2026)
 - Owner wanted one image showing the problem solved and what the user gains. Five questions, each with a real answer from the app (coverage, ICMR AMRTG 2025 entries 12.5.1 and 7.1.1, interactions, ceftriaxone administration). Source `reels/infographic/5-doubts.html`, screenshot at 1080×1350.
+
+## 151. "How to use" reel (31 Dec 2026)
+- Owner wanted a clearer motion-graphics video on using the app. Built in `reels/how-to-use/`: pneumonia in OPD (Ward), Monocef strip (Search), clarithromycin + simvastatin (Interactions), then a recap and the link. All screens are real and open on the free plan; medical text is the app's own.
+- Seen, not fixed: the interaction checker suggests "Clarithromycin" twice.
