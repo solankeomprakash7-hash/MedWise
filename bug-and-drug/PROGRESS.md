@@ -415,3 +415,7 @@ Read this first in any new session. It records what is done, what is next, and e
 ## 151. "How to use" reel (31 Dec 2026)
 - Owner wanted a clearer motion-graphics video on using the app. Built in `reels/how-to-use/`: pneumonia in OPD (Ward), Monocef strip (Search), clarithromycin + simvastatin (Interactions), then a recap and the link. All screens are real and open on the free plan; medical text is the app's own.
 - Seen, not fixed: the interaction checker suggests "Clarithromycin" twice.
+
+## 152. Film "Sensitive": storyboard, awaiting approval (31 Dec 2026)
+- Owner's rule: never render a video before the storyboard is approved. The owner did not like the "How to use" storyline (151) and wants filmmaking.
+- Story approved: nitrofurantoin is "sensitive" on the report, but the patient has pyelonephritis and the drug barely reaches the kidney. Pip-taz follows ICMR AMRTG 2025 5.2.1. Storyboard: `reels/sensitive/storyboard.html`, 12 shots, 60 s.
