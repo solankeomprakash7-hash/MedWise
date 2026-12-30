@@ -97,7 +97,7 @@
     text-wrap: balance;
   }
   p { text-wrap: pretty; }
-  ::selection { background: var(--color-agar); color: var(--color-ink); }
+  ::selection { background: var(--color-agar); color: #16181b; }
   :focus-visible { outline: 2px solid var(--color-marker); outline-offset: 2px; border-radius: 2px; }
   input, textarea { caret-color: var(--color-marker); }
   a { text-underline-offset: 0.2em; }
@@ -111,6 +111,23 @@
 }
 
 @layer components {
+  /* Ward mode is one dark app screen: the same tokens, read on the bench. Every ward component follows without its own dark styles. */
+  .ward {
+    --color-cream: #121315; --color-cream-raised: #1c1e22; --color-paper: #292c32;
+    --color-ink: #f4f1ea; --color-ink-soft: #cfcbc2; --color-muted: #a9a59b;
+    --color-rule: #2e3136; --color-rule-strong: #474b53;
+    --color-marker: #a796ff; --color-marker-deep: #d3caff; --color-marker-wash: #2a2547;
+    --color-red: #ff8f88; --color-red-deep: #ffb8b3; --color-red-wash: #3b1f22;
+    --color-gold: #e2ad48; --color-gold-wash: #372c17; --color-gold-ink: #f3d28d;
+    --color-green: #8fd9b1; --color-green-wash: #18342a;
+    background: var(--color-cream); color: var(--color-ink); min-height: 100dvh; color-scheme: dark;
+  }
+  body:has(.ward) { background: #121315; }
+  /* App feel: a control answers the finger at once, without the browser's grey flash or a text-selection menu */
+  .ward :is(button, summary, a, label) { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  .ward :is(button, summary) { user-select: none; -webkit-user-select: none; }
+  .press { transition: transform 0.12s var(--ease-calm), background-color 0.12s var(--ease-calm), border-color 0.12s var(--ease-calm); }
+  .press:active { transform: scale(0.975); background-color: var(--color-paper); }
   /* A label in DM Mono capitals: kickers, badges, matrix headers */
   .label {
     font-family: var(--font-mono);

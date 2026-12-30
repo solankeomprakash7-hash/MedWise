@@ -11,7 +11,7 @@ export function WardTabs({ active }: { active: (typeof TABS)[number][0] }) {
         {TABS.map(([href, label]) => (
           <li key={href}>
             <Link href={href} aria-current={active === href ? 'page' : undefined}
-              className={cx('flex min-h-11 items-center justify-center rounded-full text-[0.9375rem] font-semibold', active === href ? 'bg-agar text-ink' : 'text-bench-ink hover:text-agar')}>{label}</Link>
+              className={cx('flex min-h-11 items-center justify-center rounded-full text-[0.9375rem] font-semibold', active === href ? 'bg-agar text-bench' : 'text-bench-ink hover:text-agar')}>{label}</Link>
           </li>
         ))}
       </ul>

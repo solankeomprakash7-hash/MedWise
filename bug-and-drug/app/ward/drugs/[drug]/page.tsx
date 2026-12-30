@@ -7,7 +7,7 @@ import { notFound } from 'next/navigation';
 import { ArrowRight, ChevronDown, Flag } from 'lucide-react';
 import { AwareBadge } from '@/components/reference';
 import { Container } from '@/components/ui';
-import { DoseText } from '@/components/DrugMotion';
+import { DoseChart } from '@/components/ward/Dose';
 import { WardGate } from '@/components/ward/WardGate';
 import { loadAllDrugs, loadInteractions } from '@/lib/content';
 import { getDrugPage, type Verdict } from '@/lib/reference';
@@ -39,9 +39,9 @@ const firstSentence = (s: string) => (s.match(/^.*?[.;](\s|$)/)?.[0] ?? s).trim(
 
 function Row({ label, children, tone }: { label: string; children: React.ReactNode; tone?: 'red' }) {
   return (
-    <div className="grid gap-1 border-t border-bench-rule py-3 sm:grid-cols-[8.5rem_1fr] sm:gap-4">
-      <dt className={`label !text-[0.75rem] ${tone === 'red' ? 'text-[#ff9a94]' : 'text-agar'}`}>{label}</dt>
-      <dd className="font-serif text-[1.0625rem] leading-snug text-bench-ink">{children}</dd>
+    <div className="mt-2.5 rounded-[18px] bg-cream-raised p-4">
+      <dt className={`font-bold ${tone === 'red' ? 'text-red' : 'text-marker'}`}>{label}</dt>
+      <dd className="mt-1.5 leading-relaxed text-ink">{children}</dd>
     </div>
   );
 }
@@ -65,51 +65,52 @@ export default async function BedsidePage({ params }: Props) {
     : '/contact';
 
   return (
-    <Container className="py-6 sm:py-10">
+    <div className="ward">
+    <Container className="max-w-3xl pb-16 pt-4 sm:pt-8">
       <WardGate>
-        <article className="mt-3 rounded-[18px] border border-bench-rule bg-bench p-5 text-bench-ink sm:p-7">
+        <article>
           <header>
-            <p className="label !text-[0.75rem] text-bench-muted">Bedside card · {p.className}</p>
-            <h1 className="mt-1 font-title text-[2.25rem] font-extrabold leading-none tracking-[-0.015em] sm:text-[3rem]">{drug.name}</h1>
+            <p className="text-[0.9375rem] text-muted">{p.className}</p>
+            <h1 className="mt-1 break-words font-title text-[clamp(1.625rem,8.4vw,2.25rem)] font-extrabold leading-none tracking-[-0.015em] sm:text-[3rem]">{drug.name}</h1>
             <div className="mt-3 flex flex-wrap items-center gap-2 text-[0.875rem]">
               <AwareBadge group={drug.aware} note={drug.aware_note} />
-              <span className="rounded-full border border-bench-rule px-2.5 py-0.5 font-semibold">{drug.routes.join(' · ')}</span>
-              {drug.brands.length > 0 && <span className="text-bench-muted">Brands: {drug.brands.slice(0, 3).join(', ')}</span>}
+              <span className="rounded-full border border-rule-strong px-2.5 py-0.5 font-semibold">{drug.routes.join(' · ')}</span>
+              {drug.brands.length > 0 && <span className="text-muted">Brands: {drug.brands.slice(0, 3).join(', ')}</span>}
             </div>
-            <p className="mt-3 font-serif text-[1.0625rem] leading-snug text-bench-ink/85">{drug.summary}</p>
+            <p className="mt-3 text-[1.0625rem] leading-snug text-ink-soft">{drug.summary}</p>
             <div className="mt-3"><SaveButton dark item={{ href: `/ward/drugs/${drug.id}`, name: drug.name, kind: 'card' }} /></div>
             <TrackVisit href={`/ward/drugs/${drug.id}`} name={drug.name} kind="card" />
           </header>
 
           <ProGate free={FREE_BEDSIDE.includes(drug.id)} title="Bedside card" body={`Ten common drugs have free bedside cards (ceftriaxone, pip-taz, meropenem, vancomycin and more). The ${drug.name} card is part of the full plan.`}>
           <dl className="mt-4">
+            <Row label="Adult dose">
+              {doses.length ? doses.map((d) => (
+                <div key={d.dose + d.head} className="border-t border-rule py-3 first:border-0 first:pt-0">
+                  <p className="text-[0.9375rem] leading-snug text-ink-soft">{d.head}</p>
+                  <DoseChart text={d.dose} named={false} />
+                </div>
+              )) : null}
+              {doses[0]?.src && <span className="mt-1 block text-[0.75rem] text-muted">Source: {doses[0].src}. Normal kidney function.</span>}
+            </Row>
+            {drug.renal_adjustment && <Row label="Kidney">{drug.renal_adjustment}</Row>}
             {misses.length > 0 && (
               <Row label="Doesn't cover" tone="red">
-                <span className="flex flex-wrap gap-1.5">{misses.map((k) => <span key={k.label} className={`rounded-full border px-2.5 py-0.5 font-sans text-[0.875rem] font-semibold ${MK.no.cls}`}>✕ {k.label}</span>)}</span>
+                <span className="flex flex-wrap gap-1.5">{misses.map((k) => <span key={k.label} className={`rounded-full border px-2.5 py-0.5 text-[0.875rem] font-semibold ${MK.no.cls}`}>✕ {k.label}</span>)}</span>
               </Row>
             )}
             {covers.length > 0 && (
               <Row label="Covers">
-                <span className="flex flex-wrap gap-1.5">{covers.map((k) => <span key={k.label} className={`rounded-full border px-2.5 py-0.5 font-sans text-[0.875rem] font-semibold ${MK[k.verdict].cls}`}>{MK[k.verdict].mark} {k.label}</span>)}</span>
-                {covers.some((k) => k.verdict === 'partly') && <span className="mt-1 block text-[0.8125rem] text-bench-muted">~ some strains or only in combination: check the culture report.</span>}
+                <span className="flex flex-wrap gap-1.5">{covers.map((k) => <span key={k.label} className={`rounded-full border px-2.5 py-0.5 text-[0.875rem] font-semibold ${MK[k.verdict].cls}`}>{MK[k.verdict].mark} {k.label}</span>)}</span>
+                {covers.some((k) => k.verdict === 'partly') && <span className="mt-1 block text-[0.8125rem] text-muted">~ some strains or only in combination: check the culture report.</span>}
               </Row>
             )}
-            {!p.groups.length && <Row label="Coverage"><span className="text-bench-muted">Not an antibacterial on the Spectrum Matrix.</span></Row>}
+            {!p.groups.length && <Row label="Coverage"><span className="text-muted">Not an antibacterial on the Spectrum Matrix.</span></Row>}
 
-            <Row label="Adult dose">
-              {doses.length ? doses.map((d) => (
-                <span key={d.dose + d.head} className="mb-2 block last:mb-0">
-                  <span className="block font-sans text-[0.8125rem] text-bench-muted">{d.head}</span>
-                  <span className="font-display text-[1.1875rem] font-bold"><DoseText text={d.dose} /></span>
-                </span>
-              )) : null}
-              {doses[0]?.src && <span className="mt-1 block font-sans text-[0.75rem] text-bench-muted">Source: {doses[0].src}. Normal kidney function.</span>}
-            </Row>
-            {drug.renal_adjustment && <Row label="Kidney">{drug.renal_adjustment}</Row>}
             {/* Reaches row hidden until the owner asks for it (PROGRESS 143). */}
           </dl>
-          <details className="group mt-1 border-t border-bench-rule">
-            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between py-3 font-semibold text-agar">
+          <details className="group mt-2.5">
+            <summary className="press flex min-h-16 cursor-pointer list-none items-center justify-between gap-3 rounded-[18px] bg-cream-raised px-4 py-3 font-semibold [&::-webkit-details-marker]:hidden">
               <span>Watch out, liver, how to give, side effects, interactions, pregnancy</span>
               <ChevronDown className="size-5 shrink-0 transition-transform group-open:rotate-180" aria-hidden />
             </summary>
@@ -120,8 +121,8 @@ export default async function BedsidePage({ params }: Props) {
             <Row label="Side effects">{drug.toxicities.slice(0, 5).join(' · ')}</Row>
             {drug.monitoring.length > 0 && <Row label="Monitor">{drug.monitoring.slice(0, 2).map((m) => <span key={m} className="block">{m}</span>)}</Row>}
             <Row label="Interactions">
-              {drug.interactions.length ? drug.interactions.slice(0, 3).map((i) => <span key={i} className="block">{i}</span>) : <span className="text-bench-muted">Check the interaction checker before combining it with other medicines.</span>}
-              {labelRows > 0 && <Link href="/reference/interactions" className="mt-1 inline-flex items-center gap-1 font-sans text-[0.875rem] font-semibold text-agar underline underline-offset-4">{labelRows} label interactions in the checker <ArrowRight className="size-3.5" aria-hidden /></Link>}
+              {drug.interactions.length ? drug.interactions.slice(0, 3).map((i) => <span key={i} className="block">{i}</span>) : <span className="text-muted">Check the interaction checker before combining it with other medicines.</span>}
+              {labelRows > 0 && <Link href="/reference/interactions" className="mt-1 inline-flex items-center gap-1 text-[0.875rem] font-semibold text-marker underline underline-offset-4">{labelRows} label interactions in the checker <ArrowRight className="size-3.5" aria-hidden /></Link>}
             </Row>
             {drug.pregnancy && <Row label="Pregnancy">{firstSentence(drug.pregnancy)}</Row>}
             {usedFor.length > 0 && <Row label="Used for">{usedFor.join(' · ')}</Row>}
@@ -129,16 +130,17 @@ export default async function BedsidePage({ params }: Props) {
           </details>
           </ProGate>
 
-          <div className="mt-5 flex flex-wrap gap-2 border-t border-bench-rule pt-4">
-            <Link href={`/reference/drugs/${drug.id}`} className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-marker px-4 font-semibold text-cream">Full drug page <ArrowRight className="size-4" aria-hidden /></Link>
-            <a href={report} className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-bench-rule px-4 font-semibold"><Flag className="size-4" aria-hidden />Report an error</a>
+          <div className="mt-5 flex flex-wrap gap-2 border-t border-rule-strong pt-4">
+            <Link href={`/reference/drugs/${drug.id}`} className="inline-flex min-h-12 items-center gap-1.5 rounded-full bg-marker px-4 font-semibold text-cream">Full drug page <ArrowRight className="size-4" aria-hidden /></Link>
+            <a href={report} className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-rule-strong px-4 font-semibold"><Flag className="size-4" aria-hidden />Report an error</a>
           </div>
-          <p className="mt-4 font-sans text-[0.8125rem] leading-snug text-bench-muted">
+          <p className="mt-4 text-[0.8125rem] leading-snug text-muted">
             Sources: {p.sources.map((s) => s.short).join(', ')}{p.india.length > 0 && <>; doses {p.indiaSource?.short ?? 'NCDC–ICMR 2025'}</>}. Coverage from the Spectrum Matrix.
             For education only. Follow your local antibiogram, hospital policy and treating consultant.
           </p>
         </article>
       </WardGate>
     </Container>
+    </div>
   );
 }

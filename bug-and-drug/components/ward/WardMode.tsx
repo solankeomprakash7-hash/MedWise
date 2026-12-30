@@ -3,7 +3,7 @@
    This file holds no drug, dose or regimen text. Nothing the user enters is saved or sent. */
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { AlertTriangle, ArrowLeft, ChevronDown, ExternalLink, Flag, Lock, Search } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, ChevronDown, ChevronRight, ExternalLink, Flag, Lock, Search } from 'lucide-react';
 import type { AmrtgEntry, AmrtgOption, WardDrug } from '@/lib/amrtg';
 import { usePlan } from '@/lib/plan';
 import { withBase } from '@/lib/base';
@@ -12,12 +12,13 @@ import { reportHref } from '@/lib/report';
 import { findDrugs, matchSyndrome, type FinderDrug } from '@/lib/wardSearch';
 import { Paywall } from '../account/Paywall';
 import { DoseChart, Marked } from './Dose';
+import { WardIcon } from './WardIcon';
 import { notePoints } from '@/lib/doseParts';
 
 const cx = (...c: (string | false | undefined | null)[]) => c.filter(Boolean).join(' ');
 const NOT_COVERED = 'Not covered in ICMR AMRTG 2025. Follow your hospital policy, local antibiogram and consultant.';
-/** Quick picks: the most common ward syndromes, as AMRTG chapter.entry numbers. */
-const QUICK = ['12.5', '5.2', '5.1', '3.4', '9.3', '2.3', '3.2', '4.7', '17.1', '9.7', '18.3', '4.2'];
+/** Quick picks: the most common ward syndromes, as AMRTG chapter.entry numbers with the short name on the tile. */
+const QUICK: [string, string][] = [['12.5', 'Community pneumonia'], ['5.2', 'Pyelonephritis'], ['5.1', 'Cystitis'], ['3.4', 'Sepsis'], ['9.3', 'Cellulitis'], ['2.3', 'Meningitis'], ['3.2', 'Enteric fever'], ['4.7', 'Peritonitis'], ['17.1', 'Febrile neutropenia'], ['9.7', 'Diabetic foot'], ['18.3', 'HAP and VAP'], ['4.2', 'Gastroenteritis']];
 const fmtDate = (d: string) => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
 const AWARE: Record<string, string> = { Access: 'bg-green-wash text-green', Watch: 'bg-gold-wash text-gold-ink', Reserve: 'bg-red-wash text-red-deep' };
 
@@ -64,26 +65,28 @@ export function WardMode({ entries, drugs, checkedOn, finder, email }: Props) {
     <div>
       {!sel ? (
         <div>
-          <h1 className="text-[1.75rem] leading-tight sm:text-[2.5rem]">Your bedside reference</h1>
-          <label className="relative mt-4 block">
+          <h1 className="font-title text-[1.875rem] font-extrabold leading-[1.05] tracking-[-0.015em] sm:text-[2.75rem]">Your bedside reference</h1>
+          <div className="sticky top-[calc(var(--header-h,64px)+4px)] z-20 -mx-1 mt-3 rounded-[18px] bg-cream/90 p-1 backdrop-blur">
+          <label className="relative block">
             <span className="sr-only">Search an infection or a drug</span>
             <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted" aria-hidden />
-            <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="CAP, UTI, mero, Monocef…" autoComplete="off"
-              className="min-h-14 w-full rounded-[12px] border-2 border-rule-strong bg-cream-raised pl-12 pr-4 text-[1.0625rem] outline-none placeholder:text-muted focus:border-marker" />
+            <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Infection or drug: CAP, UTI, mero" autoComplete="off" enterKeyHint="search"
+              className="min-h-14 w-full rounded-[16px] border border-rule-strong bg-cream-raised pl-12 pr-4 text-[1.0625rem] outline-none placeholder:text-muted focus:border-marker" />
           </label>
-          <p className="mt-2 text-[0.9375rem] text-ink-soft">Type an infection for what ICMR 2025 recommends, or a drug for its one-screen card.</p>
+          </div>
 
           {q.trim() ? (
             <div aria-live="polite">
               {found.length > 0 && <><h2 className="mt-6 text-[1.125rem] font-bold">Infections</h2>
                 <ul className="mt-2 grid gap-2 sm:grid-cols-2">{found.map(([k, r]) => <li key={k}><Pick k={k} rows={r} onPick={open} locked={locked(k)} /></li>)}</ul></>}
               {foundDrugs.length > 0 && <><h2 className="mt-6 text-[1.125rem] font-bold">Drugs</h2>
-                <ul className="mt-2 divide-y divide-rule overflow-hidden rounded-[10px] border border-rule-strong">
+                <ul className="mt-2 divide-y divide-rule overflow-hidden rounded-[16px] bg-cream-raised">
                   {foundDrugs.map((d) => (
                     <li key={d.id}>
-                      <Link href={`/ward/drugs/${d.id}`} className="flex min-h-12 items-center justify-between gap-3 bg-cream-raised px-4 py-2 hover:bg-paper">
-                        <span><span className="font-semibold">{d.name}</span><span className="block text-[0.8125rem] text-muted">{d.cls}{d.brands.length > 0 && ` · ${d.brands.slice(0, 2).join(', ')}`}</span></span>
-                        {plan.ready && !plan.pro && !FREE_BEDSIDE.includes(d.id) ? <Lock className="size-4 shrink-0 text-gold-ink" aria-label="Full plan" /> : <span aria-hidden className="text-marker">→</span>}
+                      <Link href={`/ward/drugs/${d.id}`} className="press flex min-h-16 items-center gap-3 px-3.5 py-2.5 hover:bg-paper">
+                        <WardIcon id="drug" />
+                        <span className="min-w-0 flex-1"><span className="font-semibold">{d.name}</span><span className="block text-[0.8125rem] text-muted">{d.cls}{d.brands.length > 0 && ` · ${d.brands.slice(0, 2).join(', ')}`}</span></span>
+                        {plan.ready && !plan.pro && !FREE_BEDSIDE.includes(d.id) ? <Lock className="size-4 shrink-0 text-gold-ink" aria-label="Full plan" /> : <ChevronRight aria-hidden className="size-5 shrink-0 text-muted" />}
                       </Link>
                     </li>
                   ))}
@@ -92,21 +95,36 @@ export function WardMode({ entries, drugs, checkedOn, finder, email }: Props) {
             </div>
           ) : (
             <>
-              <h2 className="mt-7 text-[1.25rem]">Common on the ward</h2>
-              <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                {QUICK.filter((k) => syndromes.has(k)).map((k) => <li key={k}><Pick k={k} rows={syndromes.get(k)!} onPick={open} locked={locked(k)} /></li>)}
+              <h2 className="mt-6 text-[1.125rem] font-bold">Common infections</h2>
+              <ul className="mt-2.5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
+                {QUICK.filter(([k]) => syndromes.has(k)).map(([k, name]) => (
+                  <li key={k}>
+                    <button type="button" onClick={() => open(k)} className="press relative flex h-full min-h-[6.75rem] w-full flex-col items-start justify-between gap-2.5 rounded-[18px] bg-cream-raised p-3.5 text-left hover:bg-paper">
+                      <WardIcon id={k} />
+                      <span className="font-bold leading-tight">{name}</span>
+                      {locked(k) && <Lock className="absolute right-3.5 top-3.5 size-4 text-gold" aria-label="Full plan" />}
+                    </button>
+                  </li>
+                ))}
               </ul>
-              <h2 className="mt-8 text-[1.25rem]">Every ICMR chapter</h2>
-              <ul className="mt-3 divide-y divide-rule rounded-[12px] border border-rule-strong bg-cream-raised">
+              <h2 className="mt-8 text-[1.125rem] font-bold">Common drugs</h2>
+              <ul className="-mx-5 mt-2.5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
+                {FREE_BEDSIDE.map((id) => finder.find((d) => d.id === id)).filter((d) => !!d).map((d) => (
+                  <li key={d.id} className="shrink-0"><Link href={`/ward/drugs/${d.id}`} className="press inline-flex min-h-11 items-center rounded-full bg-cream-raised px-4 font-semibold hover:bg-paper">{d.name}</Link></li>
+                ))}
+              </ul>
+              <h2 className="mt-8 text-[1.125rem] font-bold">All infections by body system</h2>
+              <ul className="mt-2.5 divide-y divide-rule overflow-hidden rounded-[18px] bg-cream-raised">
                 {chapters.map(([n, name]) => (
                   <li key={n}>
                     <button type="button" aria-expanded={openCh === n} onClick={() => setOpenCh(openCh === n ? null : n)}
-                      className="flex min-h-12 w-full items-center justify-between gap-3 px-4 py-2 text-left font-semibold">
-                      <span><span className="font-mono text-muted">{n}.</span> {name}</span><span aria-hidden className="text-muted">{openCh === n ? '−' : '+'}</span>
+                      className="press flex min-h-16 w-full items-center gap-3 px-3.5 py-2.5 text-left font-semibold leading-snug">
+                      <WardIcon id={n} /><span className="min-w-0 flex-1">{name}</span>
+                      <ChevronDown aria-hidden className={cx('size-5 shrink-0 text-muted transition-transform', openCh === n && 'rotate-180')} />
                     </button>
                     {openCh === n && (
-                      <ul className="grid gap-2 px-4 pb-4 sm:grid-cols-2">
-                        {[...syndromes.entries()].filter(([, r]) => r[0].chapter_no === n).map(([k, r]) => <li key={k}><Pick k={k} rows={r} onPick={open} locked={locked(k)} /></li>)}
+                      <ul className="grid gap-2 px-3.5 pb-4 sm:grid-cols-2">
+                        {[...syndromes.entries()].filter(([, r]) => r[0].chapter_no === n).map(([k, r]) => <li key={k}><Pick k={k} rows={r} onPick={open} locked={locked(k)} inset /></li>)}
                       </ul>
                     )}
                   </li>
@@ -120,21 +138,18 @@ export function WardMode({ entries, drugs, checkedOn, finder, email }: Props) {
           <button type="button" onClick={() => open(null)} className="inline-flex min-h-11 items-center gap-2 font-semibold text-marker">
             <ArrowLeft className="size-4" aria-hidden /> All infections
           </button>
-          <p className="label mt-2 !text-[0.75rem] text-muted">Chapter {head.chapter_no}. {head.chapter}</p>
-          <h1 className="text-[1.75rem] leading-tight">{head.syndrome}</h1>
+          <div className="mt-1 flex items-center gap-3.5">
+            <WardIcon id={sel} className="size-12" />
+            <div className="min-w-0"><p className="text-[0.875rem] text-muted">{head.chapter}</p>
+            <h1 className="font-title text-[1.625rem] font-extrabold leading-[1.08] tracking-[-0.01em] sm:text-[2.25rem]">{head.syndrome}</h1></div>
+          </div>
           {!plan.pro && !FREE_WARD_SYNDROMES.includes(sel) ? (
             plan.ready ? <Paywall title="ICMR recommendation" body="Three common syndromes are free in Ward mode (community-acquired pneumonia, pyelonephritis and cystitis). This one, and every other ICMR AMRTG 2025 syndrome, is part of the full plan." signedIn={plan.signedIn} next="/ward" /> : <div className="mt-6 h-40 animate-pulse rounded-[14px] bg-paper" />
           ) : (<>
 
-          <div className="mt-4 grid gap-3 rounded-[12px] border border-rule-strong bg-cream-raised p-4 sm:grid-cols-2">
-            <fieldset>
-              <legend className="font-semibold">Beta-lactam allergy?</legend>
-              <div className="mt-2 flex gap-2"><Toggle on={allergy === true} onClick={() => setAllergy(true)}>Yes</Toggle><Toggle on={allergy === false} onClick={() => setAllergy(false)}>No</Toggle></div>
-            </fieldset>
-            <fieldset>
-              <legend className="font-semibold">Kidney problem suspected?</legend>
-              <div className="mt-2 flex gap-2"><Toggle on={renal === true} onClick={() => setRenal(true)}>Yes</Toggle><Toggle on={renal === false} onClick={() => setRenal(false)}>No</Toggle></div>
-            </fieldset>
+          <div className="mt-4 divide-y divide-rule rounded-[18px] bg-cream-raised px-4 sm:grid sm:grid-cols-2 sm:gap-8 sm:divide-y-0">
+            <Ask label="Beta-lactam allergy?" value={allergy} set={setAllergy} />
+            <Ask label="Kidney problem?" value={renal} set={setRenal} />
           </div>
 
           {rows.length > 2 && <p className="mt-6 text-[1.0625rem] font-semibold">Open the type that matches. <span className="font-normal text-muted">{rows.length} types in this guideline.</span></p>}
@@ -151,24 +166,30 @@ export function WardMode({ entries, drugs, checkedOn, finder, email }: Props) {
   );
 }
 
-function Pick({ k, rows, onPick, locked }: { k: string; rows: AmrtgEntry[]; onPick: (k: string) => void; locked: boolean }) {
+function Pick({ k, rows, onPick, locked, inset }: { k: string; rows: AmrtgEntry[]; onPick: (k: string) => void; locked: boolean; /** Inside a chapter: no icon, a shade lighter. */ inset?: boolean }) {
   return (
     <button type="button" onClick={() => onPick(k)}
-      className="lift flex min-h-12 w-full items-center gap-3 rounded-[10px] border border-rule-strong bg-cream-raised px-4 py-3 text-left hover:border-ink">
-      <span className="font-mono text-[0.875rem] text-muted">{k}</span>
-      <span className="font-semibold leading-snug">{rows[0].syndrome}</span>
-      {rows[0].population === 'paediatric' && <span className="label ml-auto rounded-full bg-paper px-2 py-0.5 !text-[0.625rem] text-muted">Neonates</span>}
-      {locked && <Lock className={cx('size-4 shrink-0 text-gold-ink', rows[0].population !== 'paediatric' && 'ml-auto')} aria-label="Full plan" />}
+      className={cx('press flex min-h-14 w-full items-center gap-3 rounded-[14px] px-3.5 py-2.5 text-left', inset ? 'bg-paper' : 'bg-cream-raised hover:bg-paper')}>
+      {!inset && <WardIcon id={k} />}
+      <span className="min-w-0 flex-1"><span className="block font-semibold leading-snug">{rows[0].syndrome}</span>
+        <span className="block text-[0.8125rem] text-muted">{rows[0].population === 'paediatric' ? 'Neonates, ' : ''}ICMR {k}</span></span>
+      {locked ? <Lock className="size-4 shrink-0 text-gold" aria-label="Full plan" /> : <ChevronRight aria-hidden className="size-5 shrink-0 text-muted" />}
     </button>
   );
 }
 
-function Toggle({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
+/** A yes/no question on one line. Neither side is chosen until someone taps. */
+function Ask({ label, value, set }: { label: string; value: boolean | undefined; set: (v: boolean) => void }) {
   return (
-    <button type="button" aria-pressed={on} onClick={onClick}
-      className={cx('min-h-11 flex-1 rounded-[8px] border px-4 font-semibold transition-colors', on ? 'border-ink bg-ink text-cream' : 'border-rule-strong bg-paper hover:border-ink')}>
-      {children}
-    </button>
+    <fieldset className="flex items-center justify-between gap-3 py-2.5">
+      <legend className="float-left mr-auto flex-1 font-semibold leading-snug">{label}</legend>
+      <div className="flex shrink-0 rounded-full bg-paper p-1">
+        {([[true, 'Yes'], [false, 'No']] as const).map(([v, t]) => (
+          <button key={t} type="button" aria-pressed={value === v} onClick={() => set(v)}
+            className={cx('min-h-11 min-w-14 rounded-full px-4 font-semibold transition-colors', value === v ? 'bg-marker text-cream' : 'text-ink')}>{t}</button>
+        ))}
+      </div>
+    </fieldset>
   );
 }
 
@@ -180,7 +201,7 @@ function Chips({ ids, drugs, allergy }: { ids: string[]; drugs: Record<string, W
         const d = drugs[id]; if (!d) return null;
         const warn = allergy && d.betaLactam;
         return (
-          <Link key={id} href={`/ward/drugs/${id}`} className={cx('inline-flex min-h-8 items-center gap-1.5 rounded-full border px-2.5 text-[0.8125rem] font-semibold', warn ? 'border-red bg-red-wash text-red-deep' : 'border-rule-strong bg-paper hover:border-ink')}>
+          <Link key={id} href={`/ward/drugs/${id}`} className={cx('inline-flex min-h-8 items-center gap-1.5 rounded-full border px-2.5 text-[0.8125rem] font-semibold', warn ? 'border-red bg-red-wash text-red-deep' : 'border-transparent bg-paper hover:border-ink')}>
             {warn && <AlertTriangle className="size-3.5" aria-label="Beta-lactam" />}
             {d.name}
             {d.aware && AWARE[d.aware] && <span className={cx('rounded-full px-1.5 text-[0.6875rem]', AWARE[d.aware])}>{d.aware}</span>}
@@ -250,8 +271,8 @@ function RowCard({ r, drugs, allergy, renal, email, open }: { r: AmrtgEntry; dru
   );
   const preview = high ? [...new Set(firstDrugs)].map((id) => drugs[id]?.name).filter(Boolean).join(', ') : '';
   return (
-    <details open={open} className="group rounded-[12px] border border-rule-strong bg-cream-raised">
-      <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
+    <details open={open} className="group rounded-[18px] bg-cream-raised">
+      <summary className="press flex min-h-16 cursor-pointer list-none items-center gap-3 rounded-[18px] px-4 py-3 [&::-webkit-details-marker]:hidden">
         <span className="min-w-0 flex-1">
           <span className="block text-[1.125rem] font-bold leading-snug">{r.type_of_infection.replace(/\s+/g, ' ').trim() || r.syndrome}</span>
           {r.population === 'paediatric' && <span className="block text-[0.875rem] font-semibold text-marker">Neonates and children</span>}

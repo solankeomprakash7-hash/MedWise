@@ -21,9 +21,9 @@ export function DoseChart({ text, named = true }: { text: string; named?: boolea
           {l.words && <p className="text-[1.1875rem] font-bold leading-snug text-ink">{clean(l.words)}</p>}{' '}
           <ul className="mt-1.5 flex flex-wrap gap-1.5">
             {l.parts.map((p, k) => (
-              <li key={k} className={cx('min-w-[4.25rem] border rounded-[10px] px-3 py-1.5', p.kind === 'dose' ? 'border-ink bg-ink text-cream' : 'border-rule-strong bg-cream-raised text-ink')}>
+              <li key={k} className={cx('min-w-[4.25rem] border rounded-[12px] px-3 py-1.5', p.kind === 'dose' ? 'border-marker bg-marker text-cream' : 'border-rule-strong bg-paper text-ink')}>
                 <span className="block text-[1.0625rem] font-bold leading-tight">{clean(p.s)}</span>{' '}
-                <span className={cx('block text-[0.75rem] leading-tight', p.kind === 'dose' ? 'text-cream/80' : 'text-ink-soft')}>{plain(p)}</span>
+                <span className={cx('block text-[0.75rem] leading-tight', p.kind === 'dose' ? 'text-cream' : 'text-ink-soft')}>{plain(p)}</span>
               </li>
             ))}
           </ul>
