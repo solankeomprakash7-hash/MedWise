@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Container } from '@/components/ui';
 import { WardTabs } from '@/components/ward/WardTabs';
 import { WardGate } from '@/components/ward/WardGate';
+import { DoseChart } from '@/components/ward/Dose';
 import { Gradient } from '@/components/Gradient';
 import { SpecialtyFinder } from '@/components/finder/SpecialtyFinder';
 import { specialtyItems } from '@/lib/specialties';
@@ -135,12 +136,16 @@ export default function SurgeryPage() {
                 <dl className="mt-2 space-y-1.5 text-[0.9375rem] leading-snug">
                   {x.icmr.split(', ').map((id) => amrtg.find((e) => e.id === id)).filter((e) => e && tidy(e.first_line_raw)).map((e) => (
                     <div key={e!.id} className="rounded-[10px] bg-paper p-2.5">
-                      <dt className="text-[0.8125rem] font-semibold text-muted">{tidy(e!.type_of_infection)}</dt>
-                      <dd><strong>First line:</strong> {tidy(e!.first_line_raw)}</dd>
-                      {tidy(e!.alternative_raw) && <dd className="mt-1 text-ink-soft"><strong className="text-ink">Alternative:</strong> {tidy(e!.alternative_raw)}</dd>}
+                      <dt className="font-bold">{tidy(e!.type_of_infection)}</dt>
+                      {([['First line', e!.first_line, e!.first_line_raw], ['Alternative first line', e!.alternatives, e!.alternative_raw]] as const).filter(([, , raw]) => tidy(raw)).map(([k, opts, raw]) => (
+                        <dd key={k} className={`mt-2.5 border-l-4 pl-3 ${k === 'First line' ? 'border-marker' : 'border-rule-strong'}`}>
+                          <p className={`text-[0.875rem] font-bold ${k === 'First line' ? 'text-marker' : 'text-ink-soft'}`}>{k}</p>
+                          {(e!.parse_confidence === 'high' && opts.length ? opts.map((o) => o.text) : [tidy(raw)]).map((t, i) => <div key={i}>{i > 0 && <p className="my-2 font-bold text-ink-soft">or</p>}<DoseChart text={t} /></div>)}
+                        </dd>
+                      ))}
                     </div>
                   ))}
-                  {([['How long', x.days], ['Escalate', x.escalate], ['De-escalate or stop', x.stop]] as const).map(([k, v]) => <div key={k}><dt className="inline font-semibold">{k}: </dt><dd className="inline text-ink-soft">{v}</dd></div>)}
+                  {([['How long', x.days], ['Escalate', x.escalate], ['De-escalate or stop', x.stop]] as const).map(([k, v]) => <div key={k} className="pt-1"><dt className="font-bold">{k}</dt><dd className="text-ink-soft">{v}</dd></div>)}
                 </dl>
                 {x.ward && <Link href={`/ward?s=${x.ward}`} className="label mt-2 inline-flex min-h-11 items-center !text-[0.75rem] underline decoration-rule-strong underline-offset-2 hover:text-red">Allergy and kidney checks in Ward mode →</Link>}
               </li>
