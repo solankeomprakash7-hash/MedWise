@@ -1,0 +1,31 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:B;src:url(../48-hours/bricolage.woff2);font-weight:200 800}
+*{box-sizing:border-box;margin:0}body{width:1560px;background:#e9e6df;color:#17181b;font-family:B,sans-serif;padding:52px 48px 56px}
+h1{font-size:64px;font-weight:800;letter-spacing:-.025em;line-height:1}.sub{font-size:27px;color:#55534d;margin:12px 0 36px;font-weight:500}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 36px}
+.v{position:relative;width:464px;height:825px;border-radius:18px;overflow:hidden;background:#121315}.w{position:absolute;width:360px;height:640px;transform:scale(1.289);transform-origin:0 0;color:#f4f2ec}
+.w:before{content:"";position:absolute;width:520px;height:520px;left:-80px;top:220px;border-radius:50%;background:radial-gradient(#5b47d650,#5b47d600 68%)}
+.w>*{position:absolute}.t{left:24px;width:316px;font-weight:800;letter-spacing:-.025em;line-height:1.02}
+.k{color:#a796ff}.no{color:#ff8b7e}.ok{color:#6fd3a0}.s{color:#c9c6d2;font-weight:600;letter-spacing:-.005em}
+.ph{left:42px;top:176px;width:276px;height:538px;border-radius:32px;background:#2a2932;box-shadow:0 0 0 1.5px #4a4856;overflow:hidden;padding:6px}.ph img{width:264px;border-radius:26px;display:block}
+.cd{left:18px;width:324px;height:106px;border-radius:16px;background-size:340px auto;background-position:-3.5px -347px;box-shadow:0 26px 60px #000c,0 0 0 1.5px #ffffff3a}
+.mk{border:3px solid #a796ff;border-radius:8px}
+.m{display:flex;justify-content:space-between;font-size:23px;font-weight:700;margin-top:14px;color:#5b47d6}.a{font-size:23px;line-height:1.3;margin-top:4px;color:#3d3b37;font-weight:500}
+</style><h1>Sensitive. But does it get there?</h1><div class=sub>Storyboard, 45 seconds, vertical, motion graphics. Nothing rendered yet.</div><div class=g id=g></div><script>
+const rnd=n=>{let s=n;return()=>(s=s*16807%2147483647)/2147483647};
+const pool=(cx,cy,R,n,fill,seed)=>{const r=rnd(seed);let d='',c=0;while(c<n){const x=(r()*2-1)*R,y=(r()*2-1)*R;if(x*x+y*y<(R-8)**2&&y>R-2*R*fill){d+=`<circle cx=${cx+x} cy=${cy+y} r=${3.6+r()*2.6} fill="#a796ff"/>`;c++}}return d};
+const jar=(n,f,col,label,seed)=>`<svg width=360 height=640 style="left:0;top:0"><circle cx=180 cy=360 r=128 fill="#1d1c26" stroke="${col}" stroke-width=4 />${pool(180,360,128,n,f,seed)}<text x=180 y=524 text-anchor=middle font-family=B font-weight=800 font-size=30 fill="#f4f2ec">${label}</text></svg>`;
+const T=(y,z,h,c='')=>`<div class="t ${c}" style="top:${y}px;font-size:${z}px">${h}</div>`;
+const page=(d,q,h,mk)=>T(58,17,q,'s')+T(84,34,h)+`<div class=ph><img src=${d}.jpg style="opacity:.3"></div><div class=cd style="top:300px;background-image:url(${d}.jpg)"></div>`+mk.map(m=>`<div class=mk style="left:${m[0]}px;top:${m[1]}px;width:${m[2]}px;height:26px"></div>`).join('');
+const F=[
+['0–5 s','A lab report line slams in. The S turns green. A clean, satisfying click.',T(190,20,'Urine culture: <i>E. coli</i>','s')+`<div style="left:24px;top:226px;width:312px;border-top:2px solid #4a4856;border-bottom:2px solid #4a4856;padding:16px 0;font-size:28px;font-weight:700;display:flex;justify-content:space-between;letter-spacing:-.02em"><span>Nitrofurantoin</span><b class=ok>S</b></div>`+T(322,54,'<span class=ok>Sensitive.</span>')],
+['5–9 s','Beat drops out. The green drains to coral.',T(214,54,'So it will<br>work?')+T(338,54,'<span class=no>Not always.</span>')],
+['9–14 s','The drug pours in as violet dots and fills the circle to the top.',T(58,17,'Infection in the bladder','s')+T(84,36,'It gets there.')+jar(230,.93,'#6fd3a0','Bladder',5)],
+['14–19 s','Same pour, new circle. Only a few dots arrive. The music thins out.',T(58,17,'Same report. Now the kidney.','s')+T(84,36,'<span class=no>It barely does.</span>')+jar(7,.16,'#ff8b7e','Kidney',9)],
+['19–24 s','The lesson, one line at a time. Held long enough to read twice.',T(170,33,'Sensitive means it can kill the bug.')+T(300,33,"<span class=k>It doesn't mean it gets there.</span>")],
+['24–29 s','The dot becomes a finger. It types "nitro" and taps.',T(58,17,'Before you write it','s')+T(84,34,'Look it up.')+'<div class=ph><img src=search.jpg></div><div style="left:262px;top:380px;width:42px;height:42px;border-radius:50%;background:#a796ffaa;box-shadow:0 0 0 2px #fff"></div>'],
+['29–33 s','The real line lifts out of the phone. Key words get marked.',page('nitrofurantoin','Kidney infection?','Not this one.',[[150,335,180],[28,360,126]])],
+['33–39 s','Two quick swipes, one on each beat: daptomycin, then tigecycline.',page('daptomycin','MRSA pneumonia?','Not daptomycin.',[[212,335,120],[28,360,137]])+'<div class=t style="top:440px;font-size:17px;color:#c9c6d2;font-weight:600">then tigecycline for a UTI:</div><div class=cd style="top:470px;background-image:url(tigecycline.jpg)"></div><div class=mk style="left:161px;top:505px;width:128px;height:26px"></div><div class=mk style="left:28px;top:530px;width:107px;height:26px"></div>'],
+['39–45 s','Dots gather into the logo. The last drop lands on the link.',T(150,42,'Right bug.<br>Right drug.<br><span class=k>Right place.</span>')+'<div style="left:24px;top:330px;width:50px;height:50px;border-radius:13px;background:#fff;padding:7px"><img src=../../public/brand/logo-mark.png style="width:36px;height:36px;object-fit:contain"></div>'+`<div style="left:86px;top:336px;font-size:27px;font-weight:800;letter-spacing:-.02em">Bug <span class=k>&amp;</span> Drug</div>`+'<div style="left:24px;top:400px;width:312px;background:#a796ff;color:#121315;border-radius:15px;padding:13px 0;text-align:center;font-weight:800;font-size:21px">medwisee.in/bug-and-drug</div>'+'<div style="left:24px;top:466px;width:312px;font-size:11.5px;line-height:1.35;color:#a5a2ae">For education only. Follow your local antibiogram, hospital policy and treating consultant.</div>']];
+document.querySelector('#g').innerHTML=F.map((f,i)=>`<div><div class=v><div class=w>${f[2]}</div></div><div class=m><span>${i+1}</span><span>${f[0]}</span></div><div class=a>${f[1]}</div></div>`).join('')
+</script>

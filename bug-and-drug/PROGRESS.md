@@ -419,3 +419,6 @@ Read this first in any new session. It records what is done, what is next, and e
 ## 152. Film "Sensitive": storyboard, awaiting approval (31 Dec 2026)
 - Owner's rule: never render a video before the storyboard is approved. The owner did not like the "How to use" storyline (151) and wants filmmaking.
 - Story approved: nitrofurantoin is "sensitive" on the report, but the patient has pyelonephritis and the drug barely reaches the kidney. Pip-taz follows ICMR AMRTG 2025 5.2.1. Storyboard: `reels/sensitive/storyboard.html`, 12 shots, 60 s.
+
+## 153. "Sensitive. But does it get there?": storyboard, awaiting approval (31 Dec 2026)
+- Owner rejected the drawn film (152); its folder is removed. Now a 45 s motion-graphics video in the style of 151. Storyboard `reels/reach/storyboard.html`; do not render before the owner approves. All drug lines are the live drug summaries (nitrofurantoin, daptomycin, tigecycline).
