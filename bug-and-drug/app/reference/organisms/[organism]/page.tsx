@@ -129,7 +129,7 @@ export default async function OrganismPage({ params }: Props) {
             {!choice.length && <p className="text-bench-muted">No single first-line drug: choose from the reliable options, guided by susceptibility.</p>}
           </DSec>
         </BentoGrid>
-        <ProGate body={`Everything ${org.short} causes, where it lives, its resistance in India, every drug that works or fails, and the sources are part of the full plan. The stain and the drugs of choice above are free.`}>
+        <ProGate body={`Everything ${org.short} causes, where it lives, its resistance in India, every drug that works or fails, and the sources are part of Pro. The stain and the drugs of choice above are free.`}>
         <BentoGrid className="mt-3 sm:mt-4">
           <DSec n={num()} title="What it causes" id="does" span={sp['does']}><Lines items={org.infections} /></DSec>
           <DSec n={num()} title="Where it lives" id="lives" span={sp['lives']}><Lines items={org.habitat} /></DSec>

@@ -39,7 +39,7 @@ export const CLINICIAN_STEPS = [
 /** Not built yet: everything here is shown as "coming". */
 export const CLINICIAN_PRO = {
   badge: 'Early access',
-  title: 'Coming to Clinician Pro',
+  title: 'Coming next for clinicians',
   intro: 'Tools we are building for the ward. None of these is available yet.',
   items: [
     ['Culture report to de-escalation', 'Enter the sensitivity report, get the narrowest drug that works.'],
@@ -50,14 +50,14 @@ export const CLINICIAN_PRO = {
     ['Shareable plan card', 'A no-identifier summary to send to your consultant.'],
     ['Exam mode', 'Questions in DNB and NEET-SS style.'],
   ],
-  button: 'Join Clinician Pro early access',
-  priceText: 'Founding price announced to early-access members.',
+  button: 'Tell me when they open',
+  priceText: 'The price will be announced to the early-access list first.',
 };
 
 /** Clinician pricing cards. Prices come from settings.offer, so they change in one place. */
 export const CLINICIAN_PLANS = {
-  free: { name: 'Free', points: ['Ward mode', 'Surgical prophylaxis, obs & gynae and paediatric doses', 'Every drug and organism page', 'Interaction checker'] },
-  full: { name: 'Full plan', points: ['The full Spectrum Matrix with compare mode', 'Every patient case', 'Build-a-Regimen for every syndrome', 'Every lesson and quiz'] },
+  free: { name: 'Free', points: ['3 common infections in Ward mode', '10 common drug cards', 'Surgery, children’s doses and interactions: 3 searches a day', 'A summary of every drug and organism'] },
+  full: { name: 'Pro', points: ['Every infection and drug card in Ward mode', 'Unlimited searches', 'The full Spectrum Matrix with compare mode', 'Every patient case', 'Build-a-Regimen for every syndrome', 'Every lesson and quiz'] },
 };
 
 export const COLLEGE = {

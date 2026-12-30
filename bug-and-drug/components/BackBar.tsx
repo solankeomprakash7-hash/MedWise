@@ -13,7 +13,7 @@ const LABEL: Record<string, string> = {
   '/ward/reaches': 'Does it reach?', '/paediatrics': 'Paediatrics', '/surgery': 'Surgery', '/learn/paths': 'Paths',
   '/practice/build-a-regimen': 'Build-a-Regimen', '/practice/case-simulator': 'Case Simulator', '/practice/daily-challenge': 'Daily Challenge',
   '/practice/flashcards': 'Flashcards', '/practice/gram-stain-lab': 'Gram Stain Lab', '/practice/mechanism-theatre': 'Mechanism Theatre',
-  '/practice/quiz-bank': 'Quiz Bank', '/about': 'About me', '/guide': 'How to use', '/pricing': 'Full access', '/contact': 'Contact',
+  '/practice/quiz-bank': 'Quiz Bank', '/about': 'About me', '/guide': 'How to use', '/pricing': 'Free and Pro', '/contact': 'Contact',
   '/account': 'Account', '/login': 'Sign in', '/editorial': 'Sources and corrections', '/privacy': 'Privacy', '/terms': 'Terms', '/refunds': 'Refunds', '/shipping': 'Shipping',
   '/waitlist': 'Waitlist', '/links': 'Links', '/admin': 'Admin', '/design': 'Design',
 };

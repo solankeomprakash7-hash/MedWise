@@ -17,7 +17,7 @@ export default function CasesPage() {
         options={cases.map((c) => ({
           id: c.id,
           href: `/practice/case-simulator/${c.id}`,
-          kicker: loadSettings().previewAllLessons ? c.syndrome : `${c.syndrome} · ${c.free ? 'Free' : 'Full plan'}`,
+          kicker: loadSettings().previewAllLessons ? c.syndrome : `${c.syndrome} · ${c.free ? 'Free' : 'Pro'}`,
           title: c.title,
           summary: c.patient,
           meta: <>{c.steps.length} decisions · day {c.steps[0].day}–{c.steps[c.steps.length - 1].day} <CaseScore id={c.id} /></>,

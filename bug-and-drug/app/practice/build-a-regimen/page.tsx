@@ -19,7 +19,7 @@ export default async function BuildPage() {
     <Container className="py-10 sm:py-14">
       <PracticeHead kicker="Practice · Build-a-Regimen" title="Build a regimen" intro="Choose a syndrome, then drag drugs onto it (or tap +). Must-cover gaps show in red, overlapping drugs pulse, and any drug that adds nothing is flagged." />
       <BuildRegimen matrix={getLiteMatrix()} syndromes={syndromes} sources={sourceShortNames()} />
-      {!full && <Paywall title={`${all.length - FREE_SYNDROMES} more syndromes`} body="Three syndromes are free. Meningitis, ICU pneumonia, febrile neutropenia, tropical fever, diabetic foot and more unlock with the Founding Member plan." signedIn={!!viewer} />}
+      {!full && <Paywall title={`${all.length - FREE_SYNDROMES} more syndromes`} body="Three syndromes are free. Meningitis, ICU pneumonia, febrile neutropenia, tropical fever, diabetic foot and more unlock with Pro." signedIn={!!viewer} />}
     </Container>
   );
 }

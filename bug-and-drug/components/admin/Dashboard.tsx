@@ -36,7 +36,7 @@ export function Dashboard({ r, modules }: { r: AdminReport; modules: Module[] })
         <StatTile value={inr(r.revenue30)} label="Revenue, 30 days" />
       </div>
       <p className="label mt-3 !text-[0.6875rem] text-muted">
-        All-time: {inr(r.revenue)} from {r.payments} payments · {r.foundingSold} Founding places sold · {r.freeUsers} free accounts
+        All-time: {inr(r.revenue)} from {r.payments} payments · {r.foundingSold} introductory-price places sold · {r.freeUsers} free accounts
       </p>
 
       <Panel title="Sign-ups per day" note="Last 30 days, India time">

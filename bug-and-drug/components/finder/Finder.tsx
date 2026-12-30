@@ -94,8 +94,8 @@ export function Finder<T extends FinderItem>({ items, sections, placeholder, ren
         </>
       ) : (
         <>
-          {quota && !qa.pro && <p className="mt-3 text-[0.875rem] text-muted">{qa.left} of {FREE_SEARCHES_PER_DAY} free searches left today. Unlimited with the full plan.</p>}
-          {!qa.allowed ? <Paywall title="Free searches used for today" body={`You have used today's ${FREE_SEARCHES_PER_DAY} free searches. They come back tomorrow, or get unlimited searches with the full plan.`} signedIn={qa.signedIn} /> : <>
+          {quota && !qa.pro && <p className="mt-3 text-[0.875rem] text-muted">{qa.left} of {FREE_SEARCHES_PER_DAY} free searches left today. Unlimited with Pro.</p>}
+          {!qa.allowed ? <Paywall title="Free searches used for today" body={`You have used today's ${FREE_SEARCHES_PER_DAY} free searches. They come back tomorrow, or get unlimited searches with Pro.`} signedIn={qa.signedIn} /> : <>
           <p className="mt-4 text-[0.9375rem] text-muted" aria-live="polite">{shown.length} {shown.length === 1 ? 'result' : 'results'}</p>
           <ul className="mt-2 grid gap-3 md:grid-cols-2">
             {shown.slice(0, limit).map((it) => <li key={it.key}>{render(it)}</li>)}

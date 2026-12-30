@@ -131,7 +131,7 @@ export default function SurgeryPage() {
                   ))}
                   {([['How long', x.days], ['Escalate', x.escalate], ['De-escalate or stop', x.stop]] as const).map(([k, v]) => <div key={k} className="pt-1"><dt className="font-bold">{k}</dt><dd className="text-ink-soft">{v}</dd></div>)}
                 </dl>
-                {x.ward && <Link href={`/ward?s=${x.ward}`} className="label mt-2 inline-flex min-h-11 items-center !text-[0.75rem] underline decoration-rule-strong underline-offset-2 hover:text-red">Allergy and kidney checks in Ward mode →</Link>}
+                {x.ward && <Link href={`/ward?s=${x.ward}`} className="label mt-2 inline-flex min-h-11 items-center !text-[0.75rem] underline decoration-rule-strong underline-offset-2 hover:text-red">Allergy and renal checks in Ward mode →</Link>}
               </li>
             ))}
           </ul>

@@ -112,7 +112,7 @@ export default function GuidePage() {
                 ['Key takeaways', 'with a button to save them as an image for your notes or Instagram'],
               ].map(([a, b]) => <li key={a} className="flex gap-3"><span aria-hidden className="mt-2.5 size-1.5 shrink-0 rounded-full bg-marker" /><span><strong>{a}:</strong> {b}</span></li>)}
             </ul>
-            <p className="mt-4">Lessons with a lock still show their title, so you can see what the full plan unlocks.</p>
+            <p className="mt-4">Lessons with a lock still show their title, so you can see what Pro unlocks.</p>
           </Section>
 
           <Section id="practice" title="Practice">
@@ -133,7 +133,7 @@ export default function GuidePage() {
             <ul className="grid gap-3">
               <li><strong>Without an account,</strong> your completed lessons, quiz scores, flashcards and streak are saved on this phone or computer.</li>
               <li><strong>Sign in</strong> (the person icon at the top right, with Google or an email link) to keep them on every device. Your MedWise ECG login works here too.</li>
-              {settings.showPricing && <li><strong>The full plan</strong> unlocks every lesson, case and question. See <Link href="/pricing">Pricing</Link>.</li>}
+              {settings.showPricing && <li><strong>Pro</strong> unlocks every lesson, case and question. See <Link href="/pricing">Pricing</Link>.</li>}
             </ul>
           </Section>
 
@@ -145,7 +145,7 @@ export default function GuidePage() {
           <Section id="faq" title="Questions">
             <dl className="grid gap-5">
               {[
-                ['Do I need to sign in?', 'No. Pick a bug, every drug and organism page, the free lessons and most of Practice work straight away. Sign in only to keep progress across devices or to buy the full plan.'],
+                ['Do I need to sign in?', 'No. Pick a bug, every drug and organism page, the free lessons and most of Practice work straight away. Sign in only to keep progress across devices or to buy Pro.'],
                 ['Is this advice for my patient?', 'No. It is for learning. For a patient in front of you, follow your local antibiogram, hospital policy and treating consultant.'],
                 ['Where do the ratings come from?', `All ${(loadDrugs().length * loadOrganisms().length).toLocaleString('en-IN')} coverage ratings come from standard references (ICMR, WHO AWaRe, Harrison's, Sanford, IDSA). Each rating shows its source when you tap it.`],
                 ['I think something is wrong.', 'Please tell us the page and what your source says. Every correction is checked and fixed.'],

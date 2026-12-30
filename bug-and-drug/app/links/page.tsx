@@ -9,7 +9,7 @@ import { currentPrice } from '@/lib/server/payments';
 export const metadata: Metadata = {
   robots: { index: false, follow: true },
   title: 'Links',
-  description: 'Try the Spectrum Matrix, play today’s Bug Challenge, start the free lessons, or see the Founding Member offer.',
+  description: 'Try the Spectrum Matrix, play today’s Bug Challenge, start the free lessons, or see what Pro includes.',
 };
 export const revalidate = 3600;
 
@@ -24,7 +24,7 @@ export default async function LinksPage() {
     s.previewAllLessons
       ? { href: '/learn', icon: BookOpen, title: 'Start the lessons', note: `${loadModules().length} modules, every lesson open` }
       : { href: '/learn', icon: BookOpen, title: 'Start the free lessons', note: `Module 0 free, and the first lesson of each of ${loadModules().length} modules` },
-    { href: '/pricing', icon: Sparkles, title: `${s.offer.name} offer`, note: `Everything for ₹${price.rupees} ${price.billing}` },
+    { href: '/pricing', icon: Sparkles, title: `Unlock ${s.offer.name}`, note: `Everything for ₹${price.rupees} ${price.billing}` },
   ].filter((l) => s.showPricing || l.href !== '/pricing');
   return (
     <div className="mx-auto flex max-w-md flex-col px-5 py-10">

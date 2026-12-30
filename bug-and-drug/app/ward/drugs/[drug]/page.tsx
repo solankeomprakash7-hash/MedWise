@@ -82,7 +82,7 @@ export default async function BedsidePage({ params }: Props) {
             <TrackVisit href={`/ward/drugs/${drug.id}`} name={drug.name} kind="card" />
           </header>
 
-          <ProGate free={FREE_BEDSIDE.includes(drug.id)} title="Bedside card" body={`Ten common drugs have free bedside cards (ceftriaxone, pip-taz, meropenem, vancomycin and more). The ${drug.name} card is part of the full plan.`}>
+          <ProGate free={FREE_BEDSIDE.includes(drug.id)} title="Bedside card" body={`Ten common drugs have free bedside cards (ceftriaxone, pip-taz, meropenem, vancomycin and more). The ${drug.name} card is part of Pro.`}>
           <dl className="mt-4">
             <Row label="Adult dose">
               {doses.length ? doses.map((d) => (
@@ -91,9 +91,9 @@ export default async function BedsidePage({ params }: Props) {
                   <DoseChart text={d.dose} named={false} />
                 </div>
               )) : null}
-              {doses[0]?.src && <span className="mt-1 block text-[0.75rem] text-muted">Source: {doses[0].src}. Normal kidney function.</span>}
+              {doses[0]?.src && <span className="mt-1 block text-[0.75rem] text-muted">Source: {doses[0].src}. Normal renal function.</span>}
             </Row>
-            {drug.renal_adjustment && <Row label="Kidney">{drug.renal_adjustment}</Row>}
+            {drug.renal_adjustment && <Row label="Dose in renal impairment">{drug.renal_adjustment}</Row>}
             {misses.length > 0 && (
               <Row label="Doesn't cover" tone="red">
                 <span className="flex flex-wrap gap-1.5">{misses.map((k) => <span key={k.label} className={`rounded-full border px-2.5 py-0.5 text-[0.875rem] font-semibold ${MK.no.cls}`}>✕ {k.label}</span>)}</span>

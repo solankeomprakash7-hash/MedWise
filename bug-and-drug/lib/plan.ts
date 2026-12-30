@@ -1,5 +1,5 @@
 'use client';
-/* Does this browser's signed-in person have the full plan? Asked once per page load (/api/me), shared by every locked part.
+/* Does this browser's signed-in person have Pro? Asked once per page load (/api/me), shared by every locked part.
    Signed-out visitors are known free at once, with no network call. */
 import { useSyncExternalStore } from 'react';
 import { withBase } from './base';

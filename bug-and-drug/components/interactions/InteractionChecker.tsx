@@ -117,9 +117,9 @@ export function InteractionChecker({ abx, rows }: { abx: Abx[]; rows: Row[] }) {
       </div>
 
       <div aria-live="polite">
-        {chosenAbx.length > 0 && !qa.pro && <p className="mb-3 text-[0.875rem] text-muted">{qa.left} of {FREE_SEARCHES_PER_DAY} free checks left today. Unlimited with the full plan.</p>}
+        {chosenAbx.length > 0 && !qa.pro && <p className="mb-3 text-[0.875rem] text-muted">{qa.left} of {FREE_SEARCHES_PER_DAY} free checks left today. Unlimited with Pro.</p>}
         {chosenAbx.length > 0 && !qa.allowed ? (
-          <Paywall title="Free checks used for today" body={`You have used today's ${FREE_SEARCHES_PER_DAY} free interaction checks. They come back tomorrow, or get unlimited checks with the full plan.`} signedIn={qa.signedIn} />
+          <Paywall title="Free checks used for today" body={`You have used today's ${FREE_SEARCHES_PER_DAY} free interaction checks. They come back tomorrow, or get unlimited checks with Pro.`} signedIn={qa.signedIn} />
         ) : !chosenAbx.length ? (
           <p className="rounded-[14px] border border-dashed border-rule-strong p-5 text-ink-soft">Start with an antibiotic.</p>
         ) : single.length ? (

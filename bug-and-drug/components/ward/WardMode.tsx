@@ -86,7 +86,7 @@ export function WardMode({ entries, drugs, checkedOn, finder, email }: Props) {
                       <Link href={`/ward/drugs/${d.id}`} className="press flex min-h-16 items-center gap-3 px-3.5 py-2.5 hover:bg-paper">
                         <WardIcon id="drug" />
                         <span className="min-w-0 flex-1"><span className="font-semibold">{d.name}</span><span className="block text-[0.8125rem] text-muted">{d.cls}{d.brands.length > 0 && ` · ${d.brands.slice(0, 2).join(', ')}`}</span></span>
-                        {plan.ready && !plan.pro && !FREE_BEDSIDE.includes(d.id) ? <Lock className="size-4 shrink-0 text-gold-ink" aria-label="Full plan" /> : <ChevronRight aria-hidden className="size-5 shrink-0 text-muted" />}
+                        {plan.ready && !plan.pro && !FREE_BEDSIDE.includes(d.id) ? <Lock className="size-4 shrink-0 text-gold-ink" aria-label="Pro" /> : <ChevronRight aria-hidden className="size-5 shrink-0 text-muted" />}
                       </Link>
                     </li>
                   ))}
@@ -102,7 +102,7 @@ export function WardMode({ entries, drugs, checkedOn, finder, email }: Props) {
                     <button type="button" onClick={() => open(k)} className="press relative flex h-full min-h-[6.75rem] w-full flex-col items-start justify-between gap-2.5 rounded-[18px] bg-cream-raised p-3.5 text-left hover:bg-paper">
                       <WardIcon id={k} />
                       <span className="font-bold leading-tight">{name}</span>
-                      {locked(k) && <Lock className="absolute right-3.5 top-3.5 size-4 text-gold" aria-label="Full plan" />}
+                      {locked(k) && <Lock className="absolute right-3.5 top-3.5 size-4 text-gold" aria-label="Pro" />}
                     </button>
                   </li>
                 ))}
@@ -144,12 +144,12 @@ export function WardMode({ entries, drugs, checkedOn, finder, email }: Props) {
             <h1 className="font-title text-[1.625rem] font-extrabold leading-[1.08] tracking-[-0.01em] sm:text-[2.25rem]">{head.syndrome}</h1></div>
           </div>
           {!plan.pro && !FREE_WARD_SYNDROMES.includes(sel) ? (
-            plan.ready ? <Paywall title="ICMR recommendation" body="Three common syndromes are free in Ward mode (community-acquired pneumonia, pyelonephritis and cystitis). This one, and every other ICMR AMRTG 2025 syndrome, is part of the full plan." signedIn={plan.signedIn} next="/ward" /> : <div className="mt-6 h-40 animate-pulse rounded-[14px] bg-paper" />
+            plan.ready ? <Paywall title="ICMR recommendation" body="Three common syndromes are free in Ward mode (community-acquired pneumonia, pyelonephritis and cystitis). This one, and every other ICMR AMRTG 2025 syndrome, is part of Pro." signedIn={plan.signedIn} next="/ward" /> : <div className="mt-6 h-40 animate-pulse rounded-[14px] bg-paper" />
           ) : (<>
 
           <div className="mt-4 divide-y divide-rule rounded-[18px] bg-cream-raised px-4 sm:grid sm:grid-cols-2 sm:gap-8 sm:divide-y-0">
             <Ask label="Beta-lactam allergy?" value={allergy} set={setAllergy} />
-            <Ask label="Kidney problem?" value={renal} set={setRenal} />
+            <Ask label="Suspected renal failure or raised creatinine?" value={renal} set={setRenal} />
           </div>
 
           {rows.length > 2 && <p className="mt-6 text-[1.0625rem] font-semibold">Open the type that matches. <span className="font-normal text-muted">{rows.length} types in this guideline.</span></p>}
@@ -161,7 +161,7 @@ export function WardMode({ entries, drugs, checkedOn, finder, email }: Props) {
         </div>
       )}
 
-      <p className="mt-10 text-[0.875rem] text-muted">Guideline data last checked: {fmtDate(checkedOn)}. Recommendations are reproduced from ICMR AMRTG 2025; drug cards come from each drug’s cited sources. Allergy and kidney answers are not saved or sent. Confirm with your local antibiogram, hospital policy and consultant.</p>
+      <p className="mt-10 text-[0.875rem] text-muted">Guideline data last checked: {fmtDate(checkedOn)}. Recommendations are reproduced from ICMR AMRTG 2025; drug cards come from each drug’s cited sources. Allergy and creatinine answers are not saved or sent. Confirm with your local antibiogram, hospital policy and consultant.</p>
     </div>
   );
 }
@@ -173,7 +173,7 @@ function Pick({ k, rows, onPick, locked, inset }: { k: string; rows: AmrtgEntry[
       {!inset && <WardIcon id={k} />}
       <span className="min-w-0 flex-1"><span className="block font-semibold leading-snug">{rows[0].syndrome}</span>
         <span className="block text-[0.8125rem] text-muted">{rows[0].population === 'paediatric' ? 'Neonates, ' : ''}ICMR {k}</span></span>
-      {locked ? <Lock className="size-4 shrink-0 text-gold" aria-label="Full plan" /> : <ChevronRight aria-hidden className="size-5 shrink-0 text-muted" />}
+      {locked ? <Lock className="size-4 shrink-0 text-gold" aria-label="Pro" /> : <ChevronRight aria-hidden className="size-5 shrink-0 text-muted" />}
     </button>
   );
 }
@@ -297,13 +297,13 @@ function RowCard({ r, drugs, allergy, renal, email, open }: { r: AmrtgEntry; dru
 
       {renal && r.drugs_mentioned.length > 0 && (
         <div className="mt-4 rounded-[10px] bg-paper p-4">
-          <h4 className="text-[0.9375rem] font-bold">Kidney changes</h4>
+          <h4 className="text-[0.9375rem] font-bold">Dose changes in renal impairment</h4>
           <p className="text-[0.875rem] text-muted">From each drug’s own source, not part of the ICMR table.</p>
           <ul className="mt-2 divide-y divide-rule-strong text-[0.9375rem]">
             {r.drugs_mentioned.map((id) => { const d = drugs[id]; if (!d) return null; return (
               <li key={id} className="py-2.5">
                 <p className="flex flex-wrap items-center justify-between gap-x-3 font-bold">{d.name}{d.calc && <Link href={`/reference/drugs/${id}#calc`} className="inline-flex min-h-9 items-center font-semibold text-marker underline underline-offset-4">Calculate</Link>}</p>
-                <p className="leading-snug">{d.renal ?? 'No kidney information on its page.'} {d.renal && <span className="text-muted">({d.renalSource ?? 'drug page'})</span>}</p>
+                <p className="leading-snug">{d.renal ?? 'No renal dose information on its page.'} {d.renal && <span className="text-muted">({d.renalSource ?? 'drug page'})</span>}</p>
               </li>
             ); })}
           </ul>

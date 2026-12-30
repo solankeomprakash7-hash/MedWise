@@ -44,7 +44,7 @@ export default async function ReferencePage() {
       <div className="mt-4 sm:mt-6">
         <MatrixLookup m={m} grid={full ? m : preview} locked={!full} showDrafts={showDraftRatings} pearls={pearls} words={words}
           choice={Object.fromEntries(loadOrganisms().map((o) => [o.id, o.drugs_of_choice]))}>
-          {!full && <div className="mt-8"><Paywall title="The full grid and compare mode" body={`See all ${m.drugs.length} drugs × ${m.orgs.length} organisms, with tap-to-see reasons and compare mode for two or three drugs. Unlocks with the Founding Member plan.`} signedIn={!!viewer} next="/reference" /></div>}
+          {!full && <div className="mt-8"><Paywall title="The full grid and compare mode" body={`See all ${m.drugs.length} drugs × ${m.orgs.length} organisms, with tap-to-see reasons and compare mode for two or three drugs. Unlocks with Pro.`} signedIn={!!viewer} next="/reference" /></div>}
         </MatrixLookup>
       </div>
     </Container>

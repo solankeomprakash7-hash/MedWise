@@ -1,5 +1,5 @@
 'use client';
-/* Shows its children to members with the full plan; everyone else sees the lock card. */
+/* Shows its children to members with Pro; everyone else sees the lock card. */
 import { useEffect, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 import { usePlan } from '@/lib/plan';

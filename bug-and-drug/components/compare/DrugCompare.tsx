@@ -56,7 +56,7 @@ export function DrugCompare() {
         ))}
       </div>
       {A && B && a !== b && (quota.allowed || isExample ? <Result A={A} B={B} /> : (
-        <Paywall title="Free comparisons used for today" body={`You have used today's ${FREE_SEARCHES_PER_DAY} free comparisons. Azithromycin vs clarithromycin stays open, the rest come back tomorrow, or get unlimited comparisons with the full plan.`} signedIn={quota.signedIn} />
+        <Paywall title="Free comparisons used for today" body={`You have used today's ${FREE_SEARCHES_PER_DAY} free comparisons. Azithromycin vs clarithromycin stays open, the rest come back tomorrow, or get unlimited comparisons with Pro.`} signedIn={quota.signedIn} />
       ))}
       {a === b && <p className="mt-6 text-ink-soft">Pick two different drugs.</p>}
     </div>

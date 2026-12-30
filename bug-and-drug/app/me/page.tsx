@@ -13,7 +13,7 @@ export default function MePage() {
   const { showPricing } = loadSettings();
   const links = [
     ['/account', UserRound, 'Your account', 'Sign in, your plan, progress across phones'],
-    ...(showPricing ? [['/pricing', Sparkles, 'Get full access', 'Every lesson, case and the full Spectrum Matrix'] as const] : []),
+    ...(showPricing ? [['/pricing', Sparkles, 'Unlock Pro', 'Every lesson, case and the full Spectrum Matrix'] as const] : []),
     ['/guide', CircleHelp, 'How to use Bug & Drug', 'A two-minute guide'],
     ['/about', IdCard, 'About me', 'Who writes this app, and why'],
     ['/contact', Mail, 'Contact and report an error', 'Write to us'],
