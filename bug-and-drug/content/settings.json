@@ -12,8 +12,8 @@
     "introBilling": "for your first year",
     "regularPrice": 999,
     "regularBilling": "per year",
-    "bannerText": "Pro: every lesson and case for ₹499, for the first 500 members",
-    "bannerTextShort": "Pro: ₹499 for the first 500"
+    "bannerText": "Pro: every lesson and case for ₹499, introductory price",
+    "bannerTextShort": "Pro: ₹499"
   },
   "footerDisclaimer": "For education only. Follow your local antibiogram, hospital policy and treating consultant.",
   "showDraftRatings": false,

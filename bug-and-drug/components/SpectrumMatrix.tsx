@@ -208,7 +208,7 @@ export function SpectrumMatrix({ m, showDrafts, pearls = [], only, mark }: { m: 
         ref={scrollRef}
         onClick={onClick}
         data-zoom={zoom}
-        data-lenis-prevent className="mx relative mt-3 scroll-mt-24 overflow-auto overscroll-contain rounded-[8px] border border-ink bg-cream-raised"
+        data-lenis-prevent className="mx relative mt-3 scroll-mt-24 overflow-auto overscroll-contain rounded-[12px] border border-rule-strong bg-cream-raised"
         style={{ '--cell': ZOOM[zoom], maxHeight: 'clamp(420px, calc(100dvh - 9rem), 920px)' } as CSSProperties}
       >
         <style>{markCss + css + cmpCss}</style>
@@ -221,7 +221,7 @@ export function SpectrumMatrix({ m, showDrafts, pearls = [], only, mark }: { m: 
               </th>
               {classSpans.map((s, i) => (
                 <th key={`${s.id}-${i}`} colSpan={s.n} scope="colgroup" className="sticky top-0 z-20 h-7 max-w-0 border-b border-l border-rule bg-paper px-1 text-left">
-                  <span className="label block truncate !text-[0.6875rem] !tracking-[0.06em] text-red" title={s.name}>{s.name}</span>
+                  <span className="label block truncate !text-[0.6875rem] !tracking-[0.06em] text-marker" title={s.name}>{s.name}</span>
                 </th>
               ))}
             </tr>
@@ -244,7 +244,7 @@ export function SpectrumMatrix({ m, showDrafts, pearls = [], only, mark }: { m: 
                 header && (
                   <tr key={`g-${g}`} data-group={g}>
                     <th scope="colgroup" className="mx-org sticky left-0 z-10 border-b border-rule bg-paper px-2 py-1 text-left">
-                      <span className="label block truncate !text-[0.6875rem] text-red">{m.groups.find((x) => x.id === g)?.name}</span>
+                      <span className="label block truncate !text-[0.6875rem] text-marker">{m.groups.find((x) => x.id === g)?.name}</span>
                     </th>
                     <td colSpan={vis.drugs.length} className="border-b border-rule bg-paper" />
                   </tr>

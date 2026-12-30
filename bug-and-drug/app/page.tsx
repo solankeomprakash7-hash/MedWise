@@ -384,10 +384,10 @@ export default function Landing() {
                 <p className="mt-2 flex flex-wrap items-baseline gap-x-3">
                   <span className="font-mono text-5xl font-medium tabular-nums tracking-tight">{inr(offer.introPrice)}</span>
                   <span className="text-ink-soft">{offer.introBilling}</span>
-                  <span className="hand -rotate-3 text-[1.25rem] leading-none text-marker">first {offer.introLimit.toLocaleString('en-IN')} only</span>
+                  <span className="hand -rotate-3 text-[1.25rem] leading-none text-marker">introductory price</span>
                 </p>
                 <p className="mt-2 text-ink-soft">
-                  For the first {offer.introLimit.toLocaleString('en-IN')} members, then {inr(offer.regularPrice)} {offer.regularBilling}. Pay by UPI, card or netbanking.
+                  Then {inr(offer.regularPrice)} {offer.regularBilling}. Pay by UPI, card or netbanking.
                 </p>
                 <div className="mt-6 flex flex-wrap items-center gap-4">
                   <ButtonLink href="/pricing" size="lg">See Free and Pro</ButtonLink>

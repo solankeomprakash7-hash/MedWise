@@ -111,8 +111,8 @@
 }
 
 @layer components {
-  /* Ward mode is one dark app screen: the same tokens, read on the bench. Every ward component follows without its own dark styles. */
-  .ward {
+  /* Ward and Look up are dark app screens: the same tokens, read on the bench. Every component inside follows without its own dark styles. */
+  .appdark {
     --color-cream: #121315; --color-cream-raised: #1c1e22; --color-paper: #292c32;
     --color-ink: #f4f1ea; --color-ink-soft: #cfcbc2; --color-muted: #a9a59b;
     --color-rule: #2e3136; --color-rule-strong: #474b53;
@@ -120,12 +120,14 @@
     --color-red: #ff8f88; --color-red-deep: #ffb8b3; --color-red-wash: #3b1f22;
     --color-gold: #e2ad48; --color-gold-wash: #372c17; --color-gold-ink: #f3d28d;
     --color-green: #8fd9b1; --color-green-wash: #18342a;
+    --color-r-none: #2b2e34; --color-r-unreviewed: #4a4f57;
+    --color-agar-deep: #f3a6c8; /* the second colour beside violet, e.g. drug B in Compare */
     background: var(--color-cream); color: var(--color-ink); min-height: 100dvh; color-scheme: dark;
   }
-  body:has(.ward) { background: #121315; }
+  body:has(.appdark) { background: #121315; }
   /* App feel: a control answers the finger at once, without the browser's grey flash or a text-selection menu */
-  .ward :is(button, summary, a, label) { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-  .ward :is(button, summary) { user-select: none; -webkit-user-select: none; }
+  .appdark :is(button, summary, a, label) { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  .appdark :is(button, summary) { user-select: none; -webkit-user-select: none; }
   .press { transition: transform 0.12s var(--ease-calm), background-color 0.12s var(--ease-calm), border-color 0.12s var(--ease-calm); }
   .press:active { transform: scale(0.975); background-color: var(--color-paper); }
   /* A label in DM Mono capitals: kickers, badges, matrix headers */
@@ -265,6 +267,7 @@ main:has(.bench-page) + footer { margin-top: 0; }
 }
 .bento:hover { transform: translateY(-3px); box-shadow: 0 1px 0 rgb(255 255 255 / 0.8) inset, 0 22px 36px -24px rgb(0 0 0 / 0.45); }
 .bento-dark { --tone: 167 150 255; background: linear-gradient(180deg, #1c1e21 0%, #141518 100%); border-color: rgb(236 232 222 / 0.09); color: var(--color-bench-ink); box-shadow: 0 14px 30px -22px rgb(0 0 0 / 0.7); }
+.appdark .bento { background: #1c1e22; border-color: transparent; box-shadow: none; }
 .bento[data-tone='green'] { --tone: 38 104 74; }
 .bento[data-tone='red'] { --tone: 176 32 46; }
 .bento[data-tone='gold'] { --tone: 176 120 20; }
@@ -284,3 +287,8 @@ html[data-audience='clinician'] [data-aud='student'] { display: none; }
   .aud-fade [data-aud] > * { animation: aud-fade 150ms ease-out; }
 }
 @keyframes aud-fade { from { opacity: 0.35; } to { opacity: 1; } }
+
+/* Fixed-colour chips keep the text colour that reads on them */
+.appdark :is(.bg-agar, .bg-r-active, .bg-r-variable, .bg-r-urinary, .bg-r-combination) { color: #121315; }
+.appdark .bg-agar :is(.text-ink-soft, .text-muted) { color: #2e3136; }
+.appdark :is(.bg-r-preferred, .bg-gram-neg, .bg-gram-pos) { color: #fbfaf7; }

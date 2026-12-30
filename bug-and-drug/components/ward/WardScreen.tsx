@@ -6,7 +6,7 @@ import { WardTabs } from './WardTabs';
 /** The app screen shared by Medicine, Surgery and Paediatrics: tabs, the disclaimer line, a title, then the tool. */
 export function WardScreen({ active, title, children }: { active: '/ward' | '/surgery' | '/paediatrics'; title?: string; children: ReactNode }) {
   return (
-    <div className="ward">
+    <div className="appdark">
       <WardTabs active={active} />
       <Container className="pb-16 pt-4 sm:pt-8">
         <WardGate>

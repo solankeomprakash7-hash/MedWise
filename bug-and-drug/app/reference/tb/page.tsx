@@ -3,14 +3,9 @@ import Link from 'next/link';
 import { HomeSearch } from '@/components/HomeSearch';
 import { searchItems } from '@/lib/searchItems';
 
-import { ArrowRight } from 'lucide-react';
-import { ReferenceTabs } from '@/components/reference';
-import { Container } from '@/components/ui';
+import { FoldList, LookupScreen } from '@/components/reference';
 import { loadTb } from '@/lib/content';
-import { TB_KIND, TB_TONE, tbTone, type TbEntry } from '@/lib/tb';
-import { DrugAnimatedList } from '@/components/DrugAnimatedList';
-import { Glow } from '@/components/drugPage';
-import { Gradient } from '@/components/Gradient';
+import { TB_TONE, tbTone, type TbEntry } from '@/lib/tb';
 import { TbFormula } from '@/components/TbFormula';
 import { DrugMotion } from '@/components/DrugMotion';
 
@@ -41,44 +36,15 @@ export default function TbIndex() {
   }).filter((g) => g.items.length);
 
   return (
-    <DrugMotion>
-      <section className="border-b border-bench-rule bg-bench text-bench-ink">
-        <Container className="py-8 sm:py-12">
-          <p data-gs="kicker" className="label mt-5 !text-[0.8125rem]"><Gradient on="bench">India · NTEP</Gradient></p>
-          <h1 data-gs="title" className="mt-2 font-title text-[3rem] font-extrabold leading-[1] tracking-[-0.015em] sm:text-[5rem]">TB drugs</h1>
-          <p data-gs="lead" className="mt-5 max-w-2xl font-serif text-[1.25rem] leading-[1.45] text-bench-ink/85 sm:text-[1.4375rem]">
-            Every drug, fixed-dose combination and regimen used under India’s National TB Elimination Programme, with the dose, the strengths on the strip and what to watch.
-          </p>
-          <div className="mt-6"><HomeSearch items={searchItems()} placeholder="Search a TB drug or regimen, e.g. BPaLM" /></div>
-          <div data-gs="badges" className="mt-6 flex flex-wrap gap-2">
-            {Object.values(TB_TONE).filter((t) => t.label !== 'Other').map((t) => (
-              <span key={t.label} className={`label inline-flex h-7 items-center rounded-[6px] px-2.5 !text-[0.75rem] ${t.chip}`}>{t.label}</span>
-            ))}
-          </div>
-          <ul data-gs="actions" className="mt-8 grid grid-cols-3 gap-2.5 sm:gap-4">
-            {(['regimen', 'fdc', 'drug'] as const).map((k) => (
-              <li key={k}>
-                <a href={`#${k}`} className="block h-full">
-                  <Glow className="h-full !p-4 sm:!p-5">
-                    <p className="font-display text-[2.25rem] font-black leading-none tabular-nums sm:text-[3.25rem]">{of(k).length}</p>
-                    <p className="mt-2 text-[0.9375rem] font-semibold leading-tight text-bench-ink sm:text-[1.0625rem]">{TB_KIND[k].label}</p>
-                  </Glow>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
-
-      <Container className="pb-16 pt-6">
-        <ReferenceTabs active="/reference/tb" />
-
-        <section id="regimen" data-gs-section className="mt-10 scroll-mt-28">
-          <h2 className="border-b-2 border-ink pb-2 font-title text-[2rem] font-extrabold tracking-[-0.01em] sm:text-[2.625rem]">Regimens</h2>
-          <p className="mt-2 font-serif text-[1.0625rem] italic text-muted">What the patient actually gets. Tap a code to open that drug.</p>
-          <ul data-gs="combos" className="mt-5 grid gap-3 md:grid-cols-2">
+    <LookupScreen active="/reference/tb" title="TB drugs (NTEP)" intro="Every regimen, fixed-dose combination and drug used under India’s TB programme.">
+      <DrugMotion>
+        <HomeSearch items={searchItems()} placeholder="TB drug or regimen, e.g. BPaLM" />
+        <section id="regimen" data-gs-section className="mt-7 scroll-mt-28">
+          <h2 className="text-[1.25rem] font-bold">Regimens</h2>
+          <p className="mt-2 text-[0.9375rem] text-ink-soft">What the patient actually gets. Tap a code to open that drug.</p>
+          <ul data-gs="combos" className="mt-3 grid gap-2.5 md:grid-cols-2">
             {of('regimen').map((e) => (
-              <li key={e.id} data-gs-item data-tone={TB_TONE[tbTone(e)].bento} className="bento flex flex-col p-5">
+              <li key={e.id} data-gs-item data-tone={TB_TONE[tbTone(e)].bento} className="bento flex flex-col p-4">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <Link href={`/reference/tb/${e.id}`} className="font-title text-[1.625rem] font-bold leading-tight hover:text-red">{e.abbr === 'Shorter' || e.abbr === 'Longer' ? e.name : e.abbr}</Link>
                   <span data-gs="tag" className="label !text-[0.6875rem] text-muted">{e.group}</span>
@@ -91,12 +57,12 @@ export default function TbIndex() {
           </ul>
         </section>
 
-        <section id="fdc" data-gs-section className="mt-14 scroll-mt-28">
-          <h2 className="border-b-2 border-ink pb-2 font-title text-[2rem] font-extrabold tracking-[-0.01em] sm:text-[2.625rem]">Fixed-dose combinations</h2>
-          <p className="mt-2 font-serif text-[1.0625rem] italic text-muted">The strips and kits you will see on the ward. Dosed by weight band.</p>
-          <ul data-gs="combos" className="mt-5 grid gap-3 md:grid-cols-2">
+        <section id="fdc" data-gs-section className="mt-9 scroll-mt-28">
+          <h2 className="text-[1.25rem] font-bold">Fixed-dose combinations</h2>
+          <p className="mt-2 text-[0.9375rem] text-ink-soft">The strips and kits you will see on the ward. Dosed by weight band.</p>
+          <ul data-gs="combos" className="mt-3 grid gap-2.5 md:grid-cols-2">
             {of('fdc').map((e) => (
-              <li key={e.id} data-gs-item className="bento flex flex-col p-5">
+              <li key={e.id} data-gs-item className="bento flex flex-col p-4">
                 <Link href={`/reference/tb/${e.id}`} className="font-title text-[1.4375rem] font-bold leading-tight hover:text-red">{e.name}</Link>
                 <p className="mt-1 font-serif text-[1.0625rem] leading-snug text-ink-soft">{e.use}</p>
                 {e.parts && <div className="mt-3"><TbFormula parts={e.parts} all={all} /></div>}
@@ -106,28 +72,15 @@ export default function TbIndex() {
           </ul>
         </section>
 
-        <section id="drug" data-gs-section className="mt-14 scroll-mt-28">
-          <h2 className="border-b-2 border-ink pb-2 font-title text-[2rem] font-extrabold tracking-[-0.01em] sm:text-[2.625rem]">Single drugs</h2>
-          <div className="mt-6 grid grid-cols-1 gap-x-8 gap-y-8 lg:grid-cols-2">
-            {groups.map((g) => (
-              <div key={g.id} className="min-w-0">
-                <h3 className="label !text-[0.8125rem] text-red">{g.name} <span className="text-muted">{g.items.length}</span></h3>
-                <div className="mt-3">
-                  <DrugAnimatedList
-                    label={`${g.name}: TB drugs`}
-                    items={g.items.map((e) => ({ id: e.id, name: e.name, aware: '', routes: [], badge: e.abbr, href: `/reference/tb/${e.id}`, sub: `${e.dose} · ${e.use}` }))}
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
+        <section id="drug" data-gs-section className="mt-9 scroll-mt-28">
+          <h2 className="text-[1.25rem] font-bold">Single drugs</h2>
+          <div className="mt-3"><FoldList groups={groups.map((g) => ({ id: g.id, name: g.name, items: g.items.map((e) => ({ href: `/reference/tb/${e.id}`, name: `${e.name}${e.abbr && e.abbr !== e.name ? ` (${e.abbr})` : ''}`, sub: `${e.dose} · ${e.use}` })) }))} /></div>
         </section>
 
-        <p className="mt-12 max-w-2xl font-serif text-[0.9375rem] italic leading-snug text-muted">
+        <p className="mt-8 max-w-2xl text-[0.875rem] leading-snug text-muted">
           From the Bug &amp; Drug India antibiotic index, based on NTEP guidance. Doses are usual adult doses for learning; follow the current NTEP guidelines and weight bands. Brands are examples for recognition and change often; check the pack.
         </p>
-        <Link href="/reference/drugs" className="label mt-6 inline-flex min-h-11 items-center gap-1.5 !text-[0.75rem] text-red hover:underline">All antibiotics <ArrowRight className="size-3.5" aria-hidden /></Link>
-      </Container>
-    </DrugMotion>
+      </DrugMotion>
+    </LookupScreen>
   );
 }

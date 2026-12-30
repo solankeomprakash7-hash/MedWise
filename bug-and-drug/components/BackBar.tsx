@@ -4,9 +4,9 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { ArrowLeft, ChevronRight } from 'lucide-react';
 
-/* One back button and a "you are here" path on every screen except the five main tabs and Ward's own three.
+/* One back button and a "you are here" path on every screen except the five main tabs and the tabs inside Look up and Ward.
    Back goes to the previous screen if you came from inside the app, otherwise up one level. */
-const ROOTS = new Set(['/', '/learn', '/reference', '/ward', '/surgery', '/paediatrics', '/me']);
+const ROOTS = new Set(['/', '/learn', '/reference', '/reference/drugs', '/reference/organisms', '/reference/compare', '/reference/interactions', '/reference/tb', '/ward', '/surgery', '/paediatrics', '/me']);
 const LABEL: Record<string, string> = {
   '/learn': 'Learn', '/practice': 'Practice', '/reference': 'Look up', '/ward': 'Ward', '/me': 'Me',
   '/reference/drugs': 'Drugs', '/reference/compare': 'Compare', '/reference/organisms': 'Bugs', '/reference/tb': 'TB', '/reference/interactions': 'Interactions',

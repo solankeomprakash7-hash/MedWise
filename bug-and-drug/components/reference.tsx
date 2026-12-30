@@ -2,36 +2,79 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { RATING_META, type DisplayRating } from '@/lib/ratings';
 import { RatingSwatch } from './Legend';
-import { cx } from './ui';
+import { Container, cx } from './ui';
+import { ArrowLeftRight, ChevronDown, ChevronRight, Grid3x3, Microscope, Pill, TriangleAlert, Wind } from 'lucide-react';
 
+/** Find something, or check something: the six tools of Look up, all visible at once. */
 const TABS = [
-  { href: '/reference', label: 'Matrix' },
-  { href: '/reference/drugs', label: 'Drugs' },
-  { href: '/reference/compare', label: 'Compare' },
-  { href: '/reference/organisms', label: 'Bugs' },
-  { href: '/reference/tb', label: 'TB' },
-  { href: '/reference/interactions', label: 'Interactions' },
+  { href: '/reference', label: 'Chart', icon: Grid3x3 },
+  { href: '/reference/drugs', label: 'Drugs', icon: Pill },
+  { href: '/reference/organisms', label: 'Bugs', icon: Microscope },
+  { href: '/reference/compare', label: 'Compare', icon: ArrowLeftRight },
+  { href: '/reference/interactions', label: 'Interactions', icon: TriangleAlert },
+  { href: '/reference/tb', label: 'TB', icon: Wind },
 ];
 
-export function ReferenceTabs({ active }: { active: string }) {
+/** The dark app screen shared by every Look up tool: the six tabs, a title, one line, then the tool. */
+export function LookupScreen({ active, title, intro, children }: { active: string; title: string; intro?: string; children: ReactNode }) {
   return (
-    <nav aria-label="Reference sections" className="border-b border-rule">
-      <ul className="flex gap-5 overflow-x-auto whitespace-nowrap [scrollbar-width:none] sm:gap-7">
-        {TABS.map((t) => (
-          <li key={t.href}>
-            <Link
-              href={t.href}
-              aria-current={active === t.href ? 'page' : undefined}
-              className={cx('label -mb-px inline-flex min-h-11 items-center border-b-2 !text-[0.75rem]', active === t.href ? 'border-red text-ink' : 'border-transparent text-muted hover:text-ink')}
-            >
-              {t.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </nav>
+    <div className="appdark">
+      <nav aria-label="Look up sections" className="border-b border-rule bg-cream px-3 py-2.5">
+        <ul className="mx-auto grid max-w-3xl grid-cols-3 gap-1.5 md:grid-cols-6">
+          {TABS.map(({ href, label, icon: Icon }) => (
+            <li key={href}>
+              <Link href={href} aria-current={active === href ? 'page' : undefined}
+                className={cx('press flex min-h-11 items-center justify-center gap-1.5 rounded-full px-2 text-[0.875rem] font-semibold', active === href ? 'bg-marker text-cream' : 'bg-cream-raised text-ink-soft hover:text-ink')}>
+                <Icon className="size-4 shrink-0" aria-hidden />{label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <Container className="pb-16 pt-5 sm:pt-8">
+        <h1 className="font-title text-[1.875rem] font-extrabold leading-[1.05] tracking-[-0.015em] sm:text-[2.75rem]">{title}</h1>
+        {intro && <p className="mt-1.5 max-w-2xl text-[1rem] leading-snug text-ink-soft">{intro}</p>}
+        <div className="mt-4">{children}</div>
+      </Container>
+    </div>
   );
 }
+
+export type FoldGroup = { id: string; name: string; items: { href: string; name: string; sub?: string; aware?: string; italic?: boolean }[] };
+/** A long list as one tidy block: each group is a row naming its first few entries, and opens to all of them. */
+export function FoldList({ groups }: { groups: FoldGroup[] }) {
+  return (
+    <div className="divide-y divide-rule overflow-hidden rounded-[18px] bg-cream-raised">
+      {groups.map((g) => (
+        <details key={g.id} id={g.id} className="group scroll-mt-24">
+          <summary className="press flex min-h-16 cursor-pointer list-none items-center gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
+            <span className="min-w-0 flex-1">
+              <span className="block text-[1.0625rem] font-bold leading-snug">{g.name}</span>
+              <span className="block truncate text-[0.875rem] text-muted group-open:hidden">{g.items.slice(0, 4).map((x) => x.name).join(', ')}</span>
+            </span>
+            <span className="text-[0.9375rem] text-muted">{g.items.length}</span>
+            <ChevronDown className="size-5 shrink-0 text-muted transition-transform group-open:rotate-180" aria-hidden />
+          </summary>
+          <ul className="grid gap-2 px-3 pb-4 sm:grid-cols-2 lg:grid-cols-3">
+            {g.items.map((x) => (
+              <li key={x.href}>
+                <Link href={x.href} className="press flex h-full min-h-14 items-center gap-3 rounded-[14px] bg-paper px-3.5 py-2.5">
+                  <span className="min-w-0 flex-1">
+                    <span className={cx('block font-semibold leading-snug [overflow-wrap:anywhere]', x.italic && 'italic')}>{x.name}</span>
+                    {x.sub && <span className="mt-0.5 line-clamp-2 text-[0.875rem] leading-snug text-ink-soft">{x.sub}</span>}
+                  </span>
+                  {x.aware && x.aware !== 'Not classified' && <span title={`WHO AWaRe: ${x.aware}`} className={cx('shrink-0 rounded-full px-2 py-0.5 text-[0.75rem] font-semibold', AWARE_PILL[x.aware])}>{x.aware}</span>}
+                  <ChevronRight className="size-5 shrink-0 text-muted" aria-hidden />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </details>
+      ))}
+    </div>
+  );
+}
+const AWARE_PILL: Record<string, string> = { Access: 'bg-green-wash text-green', Watch: 'bg-gold-wash text-gold-ink', Reserve: 'bg-red-wash text-red-deep' };
 
 export const AWARE_TONE: Record<string, string> = {
   Access: 'border-green text-green',

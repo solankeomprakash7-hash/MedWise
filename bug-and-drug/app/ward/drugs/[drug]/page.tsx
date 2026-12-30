@@ -65,7 +65,7 @@ export default async function BedsidePage({ params }: Props) {
     : '/contact';
 
   return (
-    <div className="ward">
+    <div className="appdark">
     <Container className="max-w-3xl pb-16 pt-4 sm:pt-8">
       <WardGate>
         <article>

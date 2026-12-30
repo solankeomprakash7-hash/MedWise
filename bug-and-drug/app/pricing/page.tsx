@@ -62,7 +62,7 @@ export default async function PricingPage() {
             <div id="offer" className="relative z-[3] m-2 flex h-[calc(100%-1rem)] flex-col rounded-[13px] bg-[#16171a]/90 p-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <p className="label !text-[0.8125rem] text-agar">Pro</p>
-                {price.founding && <span className="rounded-full bg-agar px-3 py-1 font-mono text-[0.75rem] font-semibold text-ink">{price.left} of {s.offer.introLimit} places left at this price</span>}
+                {price.founding && <span className="rounded-full bg-agar px-3 py-1 font-mono text-[0.75rem] font-semibold text-ink">Introductory price</span>}
               </div>
               <p className="mt-3 flex items-baseline gap-3">
                 <span className="font-display text-6xl font-black tabular-nums text-agar">₹{price.rupees}</span>

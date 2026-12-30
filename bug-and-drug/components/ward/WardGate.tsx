@@ -24,7 +24,7 @@ export function WardGate({ children }: { children: ReactNode }) {
       <p className="mb-4 flex gap-2 text-[0.8125rem] leading-snug text-ink-soft"><Info className="mt-px size-4 shrink-0 text-gold" aria-hidden />{WARD_DISCLAIMER}</p>
       {children}
       {open && createPortal(
-        <div role="dialog" aria-modal="true" aria-labelledby="ward-terms-title" className="ward !min-h-0 !bg-black/70 fixed inset-0 z-[80] flex items-end justify-center p-3 sm:items-center">
+        <div role="dialog" aria-modal="true" aria-labelledby="ward-terms-title" className="appdark !min-h-0 !bg-black/70 fixed inset-0 z-[80] flex items-end justify-center p-3 sm:items-center">
           <div className="max-h-[calc(100dvh-1.5rem)] w-full max-w-md overflow-y-auto rounded-[20px] border border-rule-strong bg-cream-raised p-6 text-ink shadow-2xl">
             <h2 id="ward-terms-title" className="font-title text-[1.625rem] font-extrabold">Before you open Ward mode</h2>
             <ul className="mt-3 grid list-disc gap-2 pl-5 text-ink-soft">
