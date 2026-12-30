@@ -408,3 +408,6 @@ Read this first in any new session. It records what is done, what is next, and e
 
 ## 149. Feature-tour reel: upbeat licensed track (25 Dec 2026)
 - Owner said no suspense, pick the best. Used "Voxel Revolution" by Kevin MacLeod (CC BY 4.0, commercial use allowed with credit), cut so its drop lands on "6,816"; script `reels/feature-tour/sound-voxel.py`. Picture unchanged. The caption must include the music credit.
+
+## 150. "5 antibiotic doubts" infographic (31 Dec 2026)
+- Owner wanted one image showing the problem solved and what the user gains. Five questions, each with a real answer from the app (coverage, ICMR AMRTG 2025 entries 12.5.1 and 7.1.1, interactions, ceftriaxone administration). Source `reels/infographic/5-doubts.html`, screenshot at 1080×1350.
