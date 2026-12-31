@@ -2,34 +2,70 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { RATING_META, type DisplayRating } from '@/lib/ratings';
 import { RatingSwatch } from './Legend';
-import { cx } from './ui';
+import { Container, cx } from './ui';
+import { ArrowLeftRight, ChevronDown, ChevronRight, Grid3x3, Microscope, Pill, TriangleAlert, Wind } from 'lucide-react';
 
+/** Find something, or check something: the six tools of Look up, all visible at once. */
 const TABS = [
-  { href: '/reference', label: 'Matrix' },
-  { href: '/reference/drugs', label: 'Drugs' },
-  { href: '/reference/compare', label: 'Compare' },
-  { href: '/reference/organisms', label: 'Bugs' },
-  { href: '/reference/tb', label: 'TB' },
-  { href: '/reference/interactions', label: 'Interactions' },
+  { href: '/reference', label: 'Chart', icon: Grid3x3 },
+  { href: '/reference/drugs', label: 'Drugs', icon: Pill },
+  { href: '/reference/organisms', label: 'Bugs', icon: Microscope },
+  { href: '/reference/compare', label: 'Compare', icon: ArrowLeftRight },
+  { href: '/reference/interactions', label: 'Interactions', icon: TriangleAlert },
+  { href: '/reference/tb', label: 'TB', icon: Wind },
 ];
 
-export function ReferenceTabs({ active }: { active: string }) {
+/** The six tools, on the same dark strip as Ward's tabs. */
+export function LookupTabs({ active }: { active: string }) {
   return (
-    <nav aria-label="Reference sections" className="border-b border-rule">
-      <ul className="flex gap-5 overflow-x-auto whitespace-nowrap [scrollbar-width:none] sm:gap-7">
-        {TABS.map((t) => (
-          <li key={t.href}>
-            <Link
-              href={t.href}
-              aria-current={active === t.href ? 'page' : undefined}
-              className={cx('label -mb-px inline-flex min-h-11 items-center border-b-2 !text-[0.75rem]', active === t.href ? 'border-red text-ink' : 'border-transparent text-muted hover:text-ink')}
-            >
-              {t.label}
+    <nav aria-label="Look up sections" className="border-b border-bench-rule bg-bench px-3 py-2.5 text-bench-ink">
+      <ul className="mx-auto grid max-w-3xl grid-cols-3 gap-1.5 md:grid-cols-6">
+        {TABS.map(({ href, label, icon: Icon }) => (
+          <li key={href}>
+            <Link href={href} aria-current={active === href ? 'page' : undefined}
+              className={cx('flex min-h-11 items-center justify-center gap-1.5 rounded-full px-2 text-[0.875rem] font-semibold transition-colors', active === href ? 'bg-agar text-ink' : 'bg-bench-raised text-bench-ink hover:text-agar')}>
+              <Icon className="size-4 shrink-0" aria-hidden />{label}
             </Link>
           </li>
         ))}
       </ul>
     </nav>
+  );
+}
+
+/** The screen shared by the Look up tools: the tabs, then a light page with a title, one line and the tool. */
+export function LookupScreen({ active, title, intro, children }: { active: string; title: string; intro?: string; children: ReactNode }) {
+  return (
+    <>
+      <LookupTabs active={active} />
+      <Container className="pb-16 pt-5 sm:pt-8">
+        <h1 className="font-title text-[2rem] font-extrabold leading-[1.05] tracking-[-0.015em] sm:text-[3rem]">{title}</h1>
+        {intro && <p className="mt-1.5 max-w-2xl text-[1rem] leading-snug text-ink-soft">{intro}</p>}
+        <div className="mt-4">{children}</div>
+      </Container>
+    </>
+  );
+}
+
+export type FoldGroup = { id: string; name: string; names: string[]; /** <li> rows, or any list */ rows: ReactNode; plain?: boolean };
+/** A long list as one tidy block: each group is a row naming its first few entries, and opens to all of them. */
+export function FoldList({ groups, openFirst }: { groups: FoldGroup[]; openFirst?: boolean }) {
+  return (
+    <div className="divide-y divide-rule overflow-hidden rounded-[18px] border border-rule-strong bg-cream-raised">
+      {groups.map((g, i) => (
+        <details key={g.id} id={g.id} open={openFirst && i === 0} className="group scroll-mt-24">
+          <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3 px-4 py-3 transition-colors hover:bg-paper/60 [&::-webkit-details-marker]:hidden">
+            <span className="min-w-0 flex-1">
+              <span className="block font-title text-[1.1875rem] font-bold leading-snug">{g.name}</span>
+              <span className="block truncate text-[0.875rem] text-muted group-open:hidden">{g.names.slice(0, 4).join(', ')}</span>
+            </span>
+            <span className="text-[0.9375rem] text-muted">{g.names.length}</span>
+            <ChevronDown className="size-5 shrink-0 text-muted transition-transform group-open:rotate-180" aria-hidden />
+          </summary>
+          {g.plain ? <ul className="fold-rows grid gap-2 px-3 pb-4 sm:grid-cols-2 lg:grid-cols-3">{g.rows}</ul> : <div className="px-2 pb-3">{g.rows}</div>}
+        </details>
+      ))}
+    </div>
   );
 }
 

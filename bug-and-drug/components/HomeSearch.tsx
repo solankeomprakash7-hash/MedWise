@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Pill, Microscope, X } from 'lucide-react';
 import SignalOrb from './reactbits/SignalOrb';
+import { SmartAnswer, useSmartAnswer } from './SmartAnswer';
 
 export type SearchItem = {
   kind: 'drug' | 'org' | 'tb' | 'page';
@@ -77,13 +78,14 @@ export function HomeSearch({ items, hints, placeholder }: { items: SearchItem[];
   const listId = useId();
   const listRef = useRef<HTMLUListElement>(null);
   const hits = useMemo(() => rank(items, q), [items, q]);
+  const answers = useSmartAnswer(q);
   const show = open && q.trim().length > 0;
   // The orb at the start of the box: resting, listening when the box has focus, thinking while
   // you type, answering once results are showing.
   const [typing, setTyping] = useState(false);
   const [focused, setFocused] = useState(false);
   useEffect(() => { if (!typing) return; const t = setTimeout(() => setTyping(false), 450); return () => clearTimeout(t); }, [typing, q]);
-  const orb = typing ? 'thinking' : show && hits.length ? 'speaking' : focused ? 'listening' : 'idle';
+  const orb = typing ? 'thinking' : show && (hits.length || answers.length) ? 'speaking' : focused ? 'listening' : 'idle';
 
   // The dock's Search button opens /#find: put the cursor straight in the box.
   useEffect(() => {
@@ -130,6 +132,7 @@ export function HomeSearch({ items, hints, placeholder }: { items: SearchItem[];
             if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(true); setActive((a) => Math.min(a + 1, hits.length - 1)); }
             else if (e.key === 'ArrowUp') { e.preventDefault(); setActive((a) => Math.max(a - 1, 0)); }
             else if (e.key === 'Enter' && hits.length) { e.preventDefault(); go(active); }
+            else if (e.key === 'Enter' && answers.length) { e.preventDefault(); listRef.current?.querySelector<HTMLAnchorElement>('a[data-answer]')?.click(); }
             else if (e.key === 'Escape') { setOpen(false); }
           }}
           className="h-16 w-full rounded-[14px] border-2 border-agar/70 bg-[#24212f] pl-[3.6rem] pr-12 text-[1.125rem] font-medium text-bench-ink shadow-[0_0_0_5px_rgb(167_150_255/0.14),0_18px_50px_-14px_rgb(167_150_255/0.55)] outline-none transition-[border-color,box-shadow] placeholder:text-bench-ink/70 hover:border-agar focus:border-agar focus:shadow-[0_0_0_6px_rgb(167_150_255/0.28),0_18px_50px_-12px_rgb(167_150_255/0.7)] [&::-webkit-search-cancel-button]:hidden"
@@ -142,7 +145,8 @@ export function HomeSearch({ items, hints, placeholder }: { items: SearchItem[];
       </div>
       {show && (
         <ul ref={listRef} id={listId} role="listbox" className="absolute inset-x-0 top-full z-40 mt-2 max-h-[min(26rem,60vh)] overflow-auto rounded-[10px] border border-rule-strong bg-cream-raised p-1.5 text-ink shadow-[0_24px_60px_-20px_rgb(0_0_0/0.7)]">
-          {hits.length === 0 && (
+          {answers.length > 0 && <li role="presentation"><SmartAnswer answers={answers} /></li>}
+          {hits.length === 0 && !answers.length && (
             <li className="px-3 py-3 text-ink-soft">
               Try the generic name or a shorter word. Or browse{' '}
               <Link href="/reference/drugs" className="font-semibold text-marker underline underline-offset-4">all antibiotics</Link> and{' '}
@@ -174,7 +178,7 @@ export function HomeSearch({ items, hints, placeholder }: { items: SearchItem[];
           })}
         </ul>
       )}
-      <p className="mt-2 text-[0.875rem] text-bench-muted">Try ceftriaxone, Monocef or E. coli. Dose, side effects, Indian brands and coverage for every antibiotic.</p>
+      <p className="mt-2 text-[0.875rem] opacity-80">Ask a short question too: “ertapenem pseudomonas”, “meropenem kidney” or “UTI”.</p>
     </div>
   );
 }

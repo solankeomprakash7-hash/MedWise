@@ -53,6 +53,36 @@
     "url": "https://doi.org/10.1001/jama.2018.12163"
   },
   {
+    "id": "zaynich-label-2026",
+    "short": "Zaynich label 2026",
+    "full": "Zaynich (cefepime and zidebactam) for injection. US prescribing information. Wockhardt, 2026.",
+    "url": "https://www.zaynich.com/assets/pdfs/zaynich-prescribing-information.pdf"
+  },
+  {
+    "id": "enhance-1-2026",
+    "short": "ENHANCE-1, JAMA 2026",
+    "full": "Genov PP et al. Cefepime-Zidebactam vs Meropenem for Complicated Urinary Tract Infection or Acute Pyelonephritis: A Randomized Clinical Trial. JAMA, published online 30 November 2026.",
+    "url": "https://doi.org/10.1001/jama.2026.22301"
+  },
+  {
+    "id": "fep-zid-india-2023",
+    "short": "Indian isolates study 2023",
+    "full": "Bakthavatchalam YD et al. In Vitro Activity of Two Cefepime-Based Novel Combinations, Cefepime/Taniborbactam and Cefepime/Zidebactam, against Carbapenemase-Expressing Enterobacterales Collected in India. Microbiology Spectrum, 2023.",
+    "url": "https://doi.org/10.1128/spectrum.04925-22"
+  },
+  {
+    "id": "fep-zid-global-2026",
+    "short": "Global isolates study 2026",
+    "full": "Papp-Wallace KM et al. Antimicrobial activity of cefepime-zidebactam tested against global clinical gram-negative organisms including carbapenem-resistant isolates. Antimicrobial Agents and Chemotherapy, 2026.",
+    "url": "https://doi.org/10.1128/aac.01016-26"
+  },
+  {
+    "id": "fep-zid-sentry-2022",
+    "short": "Global isolates study 2022",
+    "full": "Sader HS et al. Antimicrobial activity of cefepime/zidebactam (WCK 5222), a β-lactam/β-lactam enhancer combination, against clinical isolates of Gram-negative bacteria collected worldwide (2018–19). Journal of Antimicrobial Chemotherapy, 2022.",
+    "url": "https://doi.org/10.1093/jac/dkac233"
+  },
+  {
     "id": "nmc-cbme",
     "short": "NMC CBME",
     "full": "Competency Based Undergraduate Curriculum for the Indian Medical Graduate. National Medical Commission (edition confirmed at review)."

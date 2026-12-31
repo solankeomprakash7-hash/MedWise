@@ -1,6 +1,6 @@
 /* Server-side data for the drug and organism pages. */
 import { cellIndex, drugsForOrganism, shownAt } from './compact';
-import { loadAllDrugs, loadIndiaDoses, loadOrganisms, loadPearls, loadSettings, loadSources } from './content';
+import { loadAllDrugs, loadAmrtg, loadIndiaDoses, loadOrganisms, loadPearls, loadSettings, loadSources } from './content';
 import { getCompactMatrix } from './matrixData';
 import type { DisplayRating } from './ratings';
 
@@ -43,6 +43,7 @@ export function getDrugPage(id: string) {
     indiaSource: sources.get('ncdc-icmr-2025'),
     pearls: loadPearls().filter((p) => p.drugs.includes(id)).map((p) => ({ ...p, names: p.drugs.map((d) => m.drugs.find((x) => x.id === d)?.name ?? d) })),
     sources: drug.sources.map((s) => sources.get(s)).filter((s) => !!s),
+    icmr: [...new Map(loadAmrtg().filter((e) => e.drugs_mentioned.includes(id)).map((e) => [`${e.chapter_no}.${e.entry_no}`, { key: `${e.chapter_no}.${e.entry_no}`, name: e.syndrome.replace(/\s*\(.*\)$/, '') }])).values()],
     doseSource: drug.dose_source ? sources.get(drug.dose_source) : undefined,
     sameClass: loadAllDrugs().filter((d) => d.class === drug.class && FAMILY[d.id] === FAMILY[id] && d.id !== id).map((d) => ({ id: d.id, name: d.name, aware: d.aware, routes: d.routes, sub: d.routes.join(' · ') })),
     showDrafts: showDraftRatings,
@@ -56,7 +57,8 @@ export function getDrugPage(id: string) {
 export function indiaDoses(id: string) {
   const byDose = new Map<string, string[]>();
   for (const r of loadIndiaDoses()) if (r.drug === id) byDose.set(r.dose, [...(byDose.get(r.dose) ?? []), r.use]);
-  return [...byDose].map(([dose, uses]) => ({ dose, uses })).sort((a, b) => b.uses.length - a.uses.length);
+  // the data keeps the guideline chapter, "(1.1)", for checking; readers do not need it
+  return [...byDose].map(([dose, uses]) => ({ dose, uses: [...new Set(uses.map((u) => u.replace(/\s*\(\d+\.\d+(?:, \d+\.\d+)*\)$/, '')))] })).sort((a, b) => b.uses.length - a.uses.length);
 }
 
 /* The coverage questions a ward doctor actually asks, each answered from the matrix ratings of the organisms that stand for it. */

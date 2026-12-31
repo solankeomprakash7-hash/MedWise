@@ -60,7 +60,7 @@ export default async function TbEntryPage({ params }: Props) {
         <Container className="grid grid-cols-1 items-start gap-8 py-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_23rem] lg:gap-12">
           <div className="min-w-0">
             <p data-gs="kicker" className="label mt-5 !text-[0.8125rem]"><Gradient on="bench">{e.group}</Gradient></p>
-            <h1 data-gs="title" className="mt-2 font-title text-[2.75rem] font-extrabold leading-[1.02] tracking-[-0.015em] sm:text-[4.5rem]">{e.name}</h1>
+            <h1 data-gs="title" className="mt-2 font-title [overflow-wrap:anywhere] text-[clamp(1.75rem,8.6vw,2.75rem)] font-extrabold leading-[1.02] tracking-[-0.015em] sm:text-[4.5rem]">{e.name}</h1>
             <div data-gs="badges" className="mt-4 flex flex-wrap items-center gap-2">
               {e.abbr !== e.name && <span className={`inline-flex h-8 items-center rounded-[6px] px-2.5 font-display text-[1.125rem] font-extrabold ${tone.chip}`}>{e.abbr}</span>}
               <span className="label inline-flex h-6 items-center rounded-[4px] border border-bench-rule px-2 !text-[0.75rem]">{TB_KIND[e.kind].one}</span>

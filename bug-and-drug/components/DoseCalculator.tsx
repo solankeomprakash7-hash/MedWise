@@ -3,11 +3,18 @@
    Only arithmetic on the page's own cited text. Nothing typed here is saved or sent. */
 import Link from 'next/link';
 import { useState, type ReactNode } from 'react';
+import { Calculator } from 'lucide-react';
 import { crcl, pickBands, shareOf, weightLines, type Band } from '@/lib/adultCalc';
 import { cx } from '@/components/ui';
+import { usePlan } from '@/lib/plan';
 
 type Dose = { setting: string; dose: string };
 const within = (s: string, lo: number, hi: number) => { const n = Number(s); return s.trim() && n >= lo && n <= hi ? n : 0; };
+
+/** Top-of-page shortcut to the calculator, for members (it sits inside the paid part). */
+export function CalcJump() {
+  return usePlan().pro ? <a href="#calc" className="inline-flex min-h-12 items-center gap-2 rounded-[10px] border border-bench-rule px-5 text-[1.0625rem] font-semibold text-bench-ink hover:border-agar hover:text-agar"><Calculator className="size-4" aria-hidden /> Dose calculator</a> : null;
+}
 
 export function DoseCalculator({ name, doses, bands, renal, sources }: { name: string; doses: Dose[]; bands: Band[]; renal?: string; sources: string }) {
   const [v, setV] = useState({ age: '', kg: '', cr: '', cm: '' });

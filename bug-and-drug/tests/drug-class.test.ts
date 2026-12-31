@@ -12,7 +12,7 @@ const OK: Record<string, RegExp> = {
   others: /^(Imidazoles|Aminocyclitols|Streptogramins|Nitrofuran-derivatives|Phosphonics|Sulfonamide|Trimethoprim|Amphenicols|Rifamycins|Macrolides|Steroid|Lipopeptides|Pleuromutilin)/,
 };
 // Not in WHO's table; each says so on its page.
-const NOT_IN_WHO = ['cefoperazone-sulbactam', 'sulbactam-durlobactam', 'cefepime-enmetazobactam', 'methenamine', 'gatifloxacin', 'besifloxacin'];
+const NOT_IN_WHO = ['cefoperazone-sulbactam', 'sulbactam-durlobactam', 'cefepime-enmetazobactam', 'cefepime-zidebactam', 'methenamine', 'gatifloxacin', 'besifloxacin'];
 const antibacterial = new Set(loadDrugClasses().filter((c) => c.domain === 'antibacterial').map((c) => c.id));
 const drugs = loadAllDrugs().filter((d) => antibacterial.has(d.class));
 

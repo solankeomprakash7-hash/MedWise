@@ -30,7 +30,7 @@ export default function LearnPage() {
       {!settings.previewAllLessons && <div className="mt-10 border border-gold bg-gold-wash/50 px-5 py-4">
         <p className="text-[1.0625rem]">
           Start with <strong>all of Module 0 and the first {settings.freeLessonsPerModule === 1 ? 'lesson' : `${settings.freeLessonsPerModule} lessons`} of every module, free</strong> · Get every lesson with the{' '}
-          <Link href="/pricing" className="font-semibold text-gold-ink underline underline-offset-4">{settings.offer.name} offer</Link>
+          <Link href="/pricing" className="font-semibold text-gold-ink underline underline-offset-4">See {settings.offer.name}</Link>
         </p>
       </div>}
 

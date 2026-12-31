@@ -97,7 +97,7 @@
     text-wrap: balance;
   }
   p { text-wrap: pretty; }
-  ::selection { background: var(--color-agar); color: var(--color-ink); }
+  ::selection { background: var(--color-agar); color: #16181b; }
   :focus-visible { outline: 2px solid var(--color-marker); outline-offset: 2px; border-radius: 2px; }
   input, textarea { caret-color: var(--color-marker); }
   a { text-underline-offset: 0.2em; }
@@ -111,6 +111,25 @@
 }
 
 @layer components {
+  /* Ward mode is a dark app screen: the same tokens, read on the bench. Every component inside follows without its own dark styles. */
+  .appdark {
+    --color-cream: #121315; --color-cream-raised: #1c1e22; --color-paper: #292c32;
+    --color-ink: #f4f1ea; --color-ink-soft: #cfcbc2; --color-muted: #a9a59b;
+    --color-rule: #2e3136; --color-rule-strong: #474b53;
+    --color-marker: #a796ff; --color-marker-deep: #d3caff; --color-marker-wash: #2a2547;
+    --color-red: #ff8f88; --color-red-deep: #ffb8b3; --color-red-wash: #3b1f22;
+    --color-gold: #e2ad48; --color-gold-wash: #372c17; --color-gold-ink: #f3d28d;
+    --color-green: #8fd9b1; --color-green-wash: #18342a;
+    --color-r-none: #2b2e34; --color-r-unreviewed: #4a4f57;
+    --color-agar-deep: #f3a6c8; /* the second colour beside violet, e.g. drug B in Compare */
+    background: var(--color-cream); color: var(--color-ink); min-height: 100dvh; color-scheme: dark;
+  }
+  body:has(.appdark) { background: #121315; }
+  /* App feel: a control answers the finger at once, without the browser's grey flash or a text-selection menu */
+  .appdark :is(button, summary, a, label) { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  .appdark :is(button, summary) { user-select: none; -webkit-user-select: none; }
+  .press { transition: transform 0.12s var(--ease-calm), background-color 0.12s var(--ease-calm), border-color 0.12s var(--ease-calm); }
+  .press:active { transform: scale(0.975); background-color: var(--color-paper); }
   /* A label in DM Mono capitals: kickers, badges, matrix headers */
   .label {
     font-family: var(--font-mono);
@@ -189,7 +208,21 @@
 
 @media (prefers-reduced-motion: no-preference) {
   /* Each page's content rises in once when you arrive. */
-  .page-enter { animation: page-enter 0.5s var(--ease-calm) both; }
+  /* backwards, not both: a kept transform would pin every fixed popup inside the page to the page instead of the screen */
+  .page-enter { animation: page-enter 0.5s var(--ease-calm) backwards; }
+  /* A fold's rows rise in one after another when it opens */
+  details[open] > .fold-rows > li { animation: fade-rise 0.35s var(--ease-calm) backwards; }
+  details[open] > .fold-rows > li:nth-child(2) { animation-delay: 0.06s; }
+  details[open] > .fold-rows > li:nth-child(3) { animation-delay: 0.09s; }
+  details[open] > .fold-rows > li:nth-child(4) { animation-delay: 0.12s; }
+  details[open] > .fold-rows > li:nth-child(5) { animation-delay: 0.15s; }
+  details[open] > .fold-rows > li:nth-child(6) { animation-delay: 0.18s; }
+  details[open] > .fold-rows > li:nth-child(7) { animation-delay: 0.21s; }
+  details[open] > .fold-rows > li:nth-child(8) { animation-delay: 0.24s; }
+  details[open] > .fold-rows > li:nth-child(9) { animation-delay: 0.27s; }
+  details[open] > .fold-rows > li:nth-child(10) { animation-delay: 0.30s; }
+  details[open] > .fold-rows > li:nth-child(11) { animation-delay: 0.33s; }
+  details[open] > .fold-rows > li:nth-child(12) { animation-delay: 0.36s; }
   /* Sections and cards rise in as they scroll into view. Browsers without scroll-linked animation
      simply show them, so nothing is ever hidden. */
   @supports (animation-timeline: view()) {
@@ -267,3 +300,8 @@ html[data-audience='clinician'] [data-aud='student'] { display: none; }
   .aud-fade [data-aud] > * { animation: aud-fade 150ms ease-out; }
 }
 @keyframes aud-fade { from { opacity: 0.35; } to { opacity: 1; } }
+
+/* Fixed-colour chips keep the text colour that reads on them */
+.appdark :is(.bg-agar, .bg-r-active, .bg-r-variable, .bg-r-urinary, .bg-r-combination) { color: #121315; }
+.appdark .bg-agar :is(.text-ink-soft, .text-muted) { color: #2e3136; }
+.appdark :is(.bg-r-preferred, .bg-gram-neg, .bg-gram-pos) { color: #fbfaf7; }

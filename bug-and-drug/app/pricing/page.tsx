@@ -36,12 +36,12 @@ export default async function PricingPage() {
     ['Progress saved to your account', true, true],
   ];
   const perDay = (price.rupees / 365).toFixed(2);
-  const freeList = ['Pick a bug, a grid preview, and the summary of every drug and organism page', 'All of Module 0, and the first lesson of every other module', '1 patient case and the Daily Bug Challenge', 'Gram Stain Lab and Mechanism Theatre'];
-  const fullList = [`All ${lessons} lessons in ${modules.length} modules`, `All ${cases} patient cases, admission to stop date`, 'Every quiz question and all five flashcard decks', 'Build-a-Regimen for every syndrome', 'Progress saved to your account on every device', 'Every new lesson and case added this year'];
+  const freeList = ['Ward mode: 3 common infections and 10 common drugs', 'Pick a bug, a grid preview, and the summary of every drug and organism page', 'All of Module 0, and the first lesson of every other module', '1 patient case and the Daily Bug Challenge', 'Gram Stain Lab and Mechanism Theatre'];
+  const fullList = ['Ward mode: every infection and every drug card', 'Unlimited surgery, children’s dose and interaction searches', `All ${lessons} lessons in ${modules.length} modules`, `All ${cases} patient cases, admission to stop date`, 'Every quiz question and all five flashcard decks', 'Build-a-Regimen for every syndrome', 'Progress saved to your account on every device', 'Every new lesson and case added this year'];
   return (
     <div className="bench-page bg-bench text-bench-ink">
       <Container className="py-10 sm:py-16">
-        <p className="label !text-[0.8125rem] text-agar">Founding Member offer</p>
+        <p className="label !text-[0.8125rem] text-agar">Free and Pro</p>
         <h1 className="mt-3 max-w-3xl text-[2.6rem] leading-[1.02] sm:text-6xl">Unlock <Gradient on="bench">all of Bug &amp; Drug</Gradient></h1>
         <p className="mt-4 max-w-2xl text-[1.125rem] text-bench-muted">Every lesson, case, question and flashcard, written by a practising physician. One payment, no auto-renewal.</p>
 
@@ -61,8 +61,8 @@ export default async function PricingPage() {
           <PixelCard theme="dark" colors={['#5b47d6', '#a796ff', '#d9d0ff']} gap={6} speed={24} trigger="hover" intro radius={18} className="!h-auto !w-full !place-items-stretch ring-2 ring-agar">
             <div id="offer" className="relative z-[3] m-2 flex h-[calc(100%-1rem)] flex-col rounded-[13px] bg-[#16171a]/90 p-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <p className="label !text-[0.8125rem] text-agar">Full plan</p>
-                {price.founding && <span className="rounded-full bg-agar px-3 py-1 font-mono text-[0.75rem] font-semibold text-ink">{price.left} of {s.offer.introLimit} founding places left</span>}
+                <p className="label !text-[0.8125rem] text-agar">Pro</p>
+                {price.founding && <span className="rounded-full bg-agar px-3 py-1 font-mono text-[0.75rem] font-semibold text-ink">Introductory price</span>}
               </div>
               <p className="mt-3 flex items-baseline gap-3">
                 <span className="font-display text-6xl font-black tabular-nums text-agar">₹{price.rupees}</span>
@@ -75,12 +75,12 @@ export default async function PricingPage() {
               <div className="mt-7">
                 {v?.pro ? (
                   <>
-                    <p className="text-[1.0625rem]">You are a {v.plan === 'founding' ? 'Founding Member' : 'member'} until {fmt(v.until)}.</p>
+                    <p className="text-[1.0625rem]">You have Pro until {fmt(v.until)}.</p>
                     <p className="mt-2 text-[1rem] text-bench-muted">Paying again adds a year to your current end date.</p>
                     <div className="mt-4"><PayButton signedIn label={`Add a year · ₹${price.rupees}`} /></div>
                   </>
                 ) : (
-                  <PayButton signedIn={!!v} label={`Unlock everything · ₹${price.rupees}`} />
+                  <PayButton signedIn={!!v} label={`Unlock Pro · ₹${price.rupees}`} />
                 )}
               </div>
             </div>
@@ -96,10 +96,10 @@ export default async function PricingPage() {
           <li className="flex gap-2"><KeyRound className="size-5 shrink-0 text-agar" aria-hidden />One MedWise account for Bug &amp; Drug and the ECG course</li>
         </ul>
 
-        <h2 className="mt-16 text-3xl sm:text-4xl">Free and full, side by side</h2>
+        <h2 className="mt-16 text-3xl sm:text-4xl">Free and Pro, side by side</h2>
         <div className="mt-6 overflow-x-auto">
           <table className="w-full border-collapse text-left">
-            <thead><tr className="border-b-2 border-bench-ink"><th className="label py-3 pr-3 !text-[0.75rem] font-medium"><span className="sr-only">Feature</span></th><th className="label px-3 py-3 !text-[0.75rem] font-medium">Free</th><th className="label px-3 py-3 !text-[0.75rem] font-medium text-agar">Full plan</th></tr></thead>
+            <thead><tr className="border-b-2 border-bench-ink"><th className="label py-3 pr-3 !text-[0.75rem] font-medium"><span className="sr-only">Feature</span></th><th className="label px-3 py-3 !text-[0.75rem] font-medium">Free</th><th className="label px-3 py-3 !text-[0.75rem] font-medium text-agar">Pro</th></tr></thead>
             <tbody>
               {rows.map(([what, free, pro]) => (
                 <tr key={what} className="border-b border-bench-rule">

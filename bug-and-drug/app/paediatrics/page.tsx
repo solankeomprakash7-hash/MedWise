@@ -1,8 +1,5 @@
 import type { Metadata } from 'next';
-import { Container } from '@/components/ui';
-import { WardTabs } from '@/components/ward/WardTabs';
-import { WardGate } from '@/components/ward/WardGate';
-import { Gradient } from '@/components/Gradient';
+import { WardScreen } from '@/components/ward/WardScreen';
 import { SpecialtyFinder } from '@/components/finder/SpecialtyFinder';
 import { specialtyItems } from '@/lib/specialties';
 
@@ -13,19 +10,7 @@ export const metadata: Metadata = {
 
 export default function PaediatricsPage() {
   return (
-    <>
-      <WardTabs active="/paediatrics" />
-      <section className="border-b border-bench-rule bg-bench text-bench-ink">
-        <Container className="py-7 sm:py-10">
-          <p className="label !text-[0.8125rem]"><Gradient on="bench">IAP, ICMR and WHO</Gradient></p>
-          <h1 className="mt-2 font-title text-[2.25rem] font-extrabold leading-[1] tracking-[-0.015em] sm:text-[3.5rem]">Paediatrics</h1>
-          <p className="mt-3 max-w-2xl font-serif text-[1.125rem] leading-[1.45] text-bench-ink/85">
-            Doses for children and newborns. Type the child’s weight, then a condition or a drug: each card gives the drug, dose and duration with its source; Indian guidelines first.
-          </p>
-        </Container>
-      </section>
-      <Container className="pb-16 pt-5">
-        <WardGate>
+    <WardScreen active="/paediatrics" title="Children’s doses">
         <SpecialtyFinder items={specialtyItems().filter((it) => it.section === 'Paediatrics')} />
         <section aria-labelledby="soon" className="mt-10 rounded-[14px] border border-dashed border-rule-strong bg-cream-raised p-5">
           <h2 id="soon" className="font-title text-[1.25rem] font-extrabold">More specialties</h2>
@@ -33,8 +18,6 @@ export default function PaediatricsPage() {
             <li className="inline-flex min-h-10 items-center gap-2 rounded-full border border-rule-strong px-3.5 font-semibold text-ink-soft">Obs & Gynae <span className="label rounded-full bg-gold-wash px-2 !text-[0.6875rem] text-gold-ink">Under review</span></li>
           </ul>
         </section>
-        </WardGate>
-      </Container>
-    </>
+    </WardScreen>
   );
 }

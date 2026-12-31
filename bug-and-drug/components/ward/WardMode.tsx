@@ -1,29 +1,36 @@
 'use client';
 /* Ward mode: chapter → syndrome → type of infection, every regimen read from ICMR AMRTG 2025 (data/amrtg-2025/entries.json).
    This file holds no drug, dose or regimen text. Nothing the user enters is saved or sent. */
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { AlertTriangle, ArrowLeft, ExternalLink, Info, Search } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, ChevronDown, ChevronRight, ExternalLink, Flag, Lock, Search } from 'lucide-react';
 import type { AmrtgEntry, AmrtgOption, WardDrug } from '@/lib/amrtg';
 import { usePlan } from '@/lib/plan';
-import { FREE_WARD_SYNDROMES } from '@/lib/access';
+import { withBase } from '@/lib/base';
+import { FREE_BEDSIDE, FREE_WARD_SYNDROMES } from '@/lib/access';
+import { reportHref } from '@/lib/report';
+import { findDrugs, matchSyndrome, type FinderDrug } from '@/lib/wardSearch';
 import { Paywall } from '../account/Paywall';
+import { DoseChart, Marked } from './Dose';
+import { WardIcon } from './WardIcon';
+import { notePoints } from '@/lib/doseParts';
 
 const cx = (...c: (string | false | undefined | null)[]) => c.filter(Boolean).join(' ');
 const NOT_COVERED = 'Not covered in ICMR AMRTG 2025. Follow your hospital policy, local antibiogram and consultant.';
-/** Quick picks: the most common ward syndromes, as AMRTG chapter.entry numbers. */
-const QUICK = ['12.5', '5.2', '5.1', '3.4', '9.3', '2.3', '3.2', '4.7', '17.1', '9.7', '18.3', '4.2'];
+/** Quick picks: the most common ward syndromes, as AMRTG chapter.entry numbers with the short name on the tile. */
+const QUICK: [string, string][] = [['12.5', 'Community pneumonia'], ['5.2', 'Pyelonephritis'], ['5.1', 'Cystitis'], ['3.4', 'Sepsis'], ['9.3', 'Cellulitis'], ['2.3', 'Meningitis'], ['3.2', 'Enteric fever'], ['4.7', 'Peritonitis'], ['17.1', 'Febrile neutropenia'], ['9.7', 'Diabetic foot'], ['18.3', 'HAP and VAP'], ['4.2', 'Gastroenteritis']];
 const fmtDate = (d: string) => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
 const AWARE: Record<string, string> = { Access: 'bg-green-wash text-green', Watch: 'bg-gold-wash text-gold-ink', Reserve: 'bg-red-wash text-red-deep' };
 
-type Props = { entries: AmrtgEntry[]; drugs: Record<string, WardDrug>; checkedOn: string; finder?: ReactNode };
+type Props = { entries: AmrtgEntry[]; drugs: Record<string, WardDrug>; checkedOn: string; finder: FinderDrug[]; email: string };
 
-export function WardMode({ entries, drugs, checkedOn, finder }: Props) {
+export function WardMode({ entries, drugs, checkedOn, finder, email }: Props) {
   const [q, setQ] = useState('');
   const plan = usePlan();
   const [sel, setSel] = useState<string | null>(null);
   const [openCh, setOpenCh] = useState<number | null>(null);
-  const [allergy, setAllergy] = useState(false);
+  // Not answered until someone taps: a pre-ticked "No" could hide an allergy.
+  const [allergy, setAllergy] = useState<boolean | undefined>(undefined);
   const [renal, setRenal] = useState<boolean | undefined>(undefined);
 
   /** Syndromes (chapter.entry) in order, each with its rows. */
@@ -33,67 +40,91 @@ export function WardMode({ entries, drugs, checkedOn, finder }: Props) {
     return m;
   }, [entries]);
   const chapters = useMemo(() => [...new Map(entries.map((e) => [e.chapter_no, e.chapter])).entries()], [entries]);
-  const found = useMemo(() => {
-    const words = q.toLowerCase().split(/\s+/).filter(Boolean);
-    if (!words.length) return [];
-    return [...syndromes.entries()].filter(([, rows]) => {
-      const hay = rows.map((r) => `${r.chapter} ${r.syndrome} ${r.type_of_infection}`).join(' ').toLowerCase();
-      return words.every((w) => hay.includes(w));
-    });
-  }, [q, syndromes]);
+  const found = useMemo(() => [...syndromes.entries()].filter(([k, rows]) => matchSyndrome(q, k, rows.map((r) => `${r.chapter} ${r.syndrome} ${r.type_of_infection}`).join(' '))), [q, syndromes]);
+  const foundDrugs = useMemo(() => findDrugs(q, finder), [q, finder]);
+  const locked = (k: string) => plan.ready && !plan.pro && !FREE_WARD_SYNDROMES.includes(k);
 
-  // Deep link from the Surgery page: /ward?s=4.5 opens that syndrome.
-  useEffect(() => { const k = new URLSearchParams(location.search).get('s'); if (k && syndromes.has(k)) setSel(k); }, [syndromes]);
+  // The open infection lives in the address (/ward?s=5.2): links from other pages work, and the phone's Back button returns to the list.
+  useEffect(() => {
+    const read = () => { const k = new URLSearchParams(location.search).get('s'); show(k && syndromes.has(k) ? k : null); };
+    read();
+    window.addEventListener('popstate', read);
+    return () => window.removeEventListener('popstate', read);
+  }, [syndromes]);
+  /** A new infection is a new question: the last patient's allergy and kidney answers never carry over. */
+  const show = (k: string | null) => { setSel(k); setAllergy(undefined); setRenal(undefined); };
+  const open = (k: string | null) => {
+    history.pushState(null, '', k ? `?s=${k}` : location.pathname);
+    show(k);
+    window.scrollTo({ top: 0 });
+  };
   const rows = sel ? syndromes.get(sel) ?? [] : [];
   const head = rows[0];
 
   return (
     <div>
-      <header>
-        <p className="label !text-[0.8125rem] text-muted">Ward mode</p>
-        <h1 className="text-[2rem] leading-tight sm:text-[2.5rem]">Your bedside reference</h1>
-        <p className="mt-2 text-lg text-ink-soft">Any doubt about an antibiotic, answered on one screen, plus the ICMR AMRTG 2025 recommendations for each condition.</p>
-      </header>
-      <p className="mt-4 flex gap-2 rounded-[8px] border border-rule bg-paper p-3 text-[0.9375rem] text-ink-soft">
-        <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
-        <span>For learning. Nothing you enter is saved or sent. Condition recommendations are reproduced from ICMR AMRTG 2025; drug cards from each drug’s cited sources. Confirm with your local antibiogram, hospital policy and consultant.</span>
-      </p>
-
       {!sel ? (
-        <div className="mt-6">
-          {finder}
-          <h2 className="mt-8 text-[1.25rem] font-bold">What do the guidelines recommend?</h2>
-          <p className="mb-3 mt-1 text-[0.9375rem] text-ink-soft">Search a condition, or pick one below.</p>
+        <div>
+          <h1 className="font-title text-[1.875rem] font-extrabold leading-[1.05] tracking-[-0.015em] sm:text-[2.75rem]">Your bedside reference</h1>
+          <div className="sticky top-[calc(var(--header-h,64px)+4px)] z-20 -mx-1 mt-3 rounded-[18px] bg-cream/90 p-1 backdrop-blur">
           <label className="relative block">
-            <span className="sr-only">Search syndromes</span>
+            <span className="sr-only">Search an infection or a drug</span>
             <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted" aria-hidden />
-            <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search a syndrome: pneumonia, cellulitis, CAUTI…"
-              className="min-h-12 w-full rounded-[10px] border border-rule-strong bg-cream-raised pl-12 pr-4 text-[1.0625rem] placeholder:text-muted" />
+            <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Infection or drug: CAP, UTI, mero" autoComplete="off" enterKeyHint="search"
+              className="min-h-14 w-full rounded-[16px] border border-rule-strong bg-cream-raised pl-12 pr-4 text-[1.0625rem] outline-none placeholder:text-muted focus:border-marker" />
           </label>
+          </div>
 
           {q.trim() ? (
-            found.length ? (
-              <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-                {found.map(([k, r]) => <li key={k}><Pick k={k} rows={r} onPick={setSel} /></li>)}
-              </ul>
-            ) : <p className="mt-4 rounded-[8px] border border-gold bg-gold-wash/60 p-4 font-medium">{NOT_COVERED}</p>
+            <div aria-live="polite">
+              {found.length > 0 && <><h2 className="mt-6 text-[1.125rem] font-bold">Infections</h2>
+                <ul className="mt-2 grid gap-2 sm:grid-cols-2">{found.map(([k, r]) => <li key={k}><Pick k={k} rows={r} onPick={open} locked={locked(k)} /></li>)}</ul></>}
+              {foundDrugs.length > 0 && <><h2 className="mt-6 text-[1.125rem] font-bold">Drugs</h2>
+                <ul className="mt-2 divide-y divide-rule overflow-hidden rounded-[16px] bg-cream-raised">
+                  {foundDrugs.map((d) => (
+                    <li key={d.id}>
+                      <Link href={`/ward/drugs/${d.id}`} className="press flex min-h-16 items-center gap-3 px-3.5 py-2.5 hover:bg-paper">
+                        <WardIcon id="drug" />
+                        <span className="min-w-0 flex-1"><span className="font-semibold">{d.name}</span><span className="block text-[0.8125rem] text-muted">{d.cls}{d.brands.length > 0 && ` · ${d.brands.slice(0, 2).join(', ')}`}</span></span>
+                        {plan.ready && !plan.pro && !FREE_BEDSIDE.includes(d.id) ? <Lock className="size-4 shrink-0 text-gold-ink" aria-label="Pro" /> : <ChevronRight aria-hidden className="size-5 shrink-0 text-muted" />}
+                      </Link>
+                    </li>
+                  ))}
+                </ul></>}
+              {!found.length && !foundDrugs.length && <p className="mt-4 rounded-[8px] border border-gold bg-gold-wash/60 p-4 font-medium">Nothing found for “{q.trim()}”. Try the full name of the infection or the generic name of the drug. If ICMR AMRTG 2025 does not cover it, follow your hospital policy, local antibiogram and consultant.</p>}
+            </div>
           ) : (
             <>
-              <h2 className="mt-7 text-[1.25rem]">Common on the ward</h2>
-              <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                {QUICK.filter((k) => syndromes.has(k)).map((k) => <li key={k}><Pick k={k} rows={syndromes.get(k)!} onPick={setSel} /></li>)}
+              <h2 className="mt-6 text-[1.125rem] font-bold">Common infections</h2>
+              <ul className="mt-2.5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
+                {QUICK.filter(([k]) => syndromes.has(k)).map(([k, name]) => (
+                  <li key={k}>
+                    <button type="button" onClick={() => open(k)} className="press relative flex h-full min-h-[6.75rem] w-full flex-col items-start justify-between gap-2.5 rounded-[18px] bg-cream-raised p-3.5 text-left hover:bg-paper">
+                      <WardIcon id={k} />
+                      <span className="font-bold leading-tight">{name}</span>
+                      {locked(k) && <Lock className="absolute right-3.5 top-3.5 size-4 text-gold" aria-label="Pro" />}
+                    </button>
+                  </li>
+                ))}
               </ul>
-              <h2 className="mt-8 text-[1.25rem]">Every ICMR chapter</h2>
-              <ul className="mt-3 divide-y divide-rule rounded-[12px] border border-rule-strong bg-cream-raised">
+              <h2 className="mt-8 text-[1.125rem] font-bold">Common drugs</h2>
+              <ul className="-mx-5 mt-2.5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
+                {FREE_BEDSIDE.map((id) => finder.find((d) => d.id === id)).filter((d) => !!d).map((d) => (
+                  <li key={d.id} className="shrink-0"><Link href={`/ward/drugs/${d.id}`} className="press inline-flex min-h-11 items-center rounded-full bg-cream-raised px-4 font-semibold hover:bg-paper">{d.name}</Link></li>
+                ))}
+              </ul>
+              <h2 className="mt-8 text-[1.125rem] font-bold">All infections by body system</h2>
+              <ul className="mt-2.5 divide-y divide-rule overflow-hidden rounded-[18px] bg-cream-raised">
                 {chapters.map(([n, name]) => (
                   <li key={n}>
                     <button type="button" aria-expanded={openCh === n} onClick={() => setOpenCh(openCh === n ? null : n)}
-                      className="flex min-h-12 w-full items-center justify-between gap-3 px-4 py-2 text-left font-semibold">
-                      <span><span className="font-mono text-muted">{n}.</span> {name}</span><span aria-hidden className="text-muted">{openCh === n ? '−' : '+'}</span>
+                      className="press flex min-h-16 w-full items-center gap-3 px-3.5 py-2.5 text-left font-semibold leading-snug">
+                      <WardIcon id={n} /><span className="min-w-0 flex-1">{name}</span>
+                      <ChevronDown aria-hidden className={cx('size-5 shrink-0 text-muted transition-transform', openCh === n && 'rotate-180')} />
                     </button>
                     {openCh === n && (
-                      <ul className="grid gap-2 px-4 pb-4 sm:grid-cols-2">
-                        {[...syndromes.entries()].filter(([, r]) => r[0].chapter_no === n).map(([k, r]) => <li key={k}><Pick k={k} rows={r} onPick={setSel} /></li>)}
+                      <ul className="grid gap-2 px-3.5 pb-4 sm:grid-cols-2">
+                        {[...syndromes.entries()].filter(([, r]) => r[0].chapter_no === n).map(([k, r]) => <li key={k}><Pick k={k} rows={r} onPick={open} locked={locked(k)} inset /></li>)}
                       </ul>
                     )}
                   </li>
@@ -103,65 +134,62 @@ export function WardMode({ entries, drugs, checkedOn, finder }: Props) {
           )}
         </div>
       ) : (
-        <div className="mt-6">
-          <button type="button" onClick={() => setSel(null)} className="inline-flex min-h-11 items-center gap-2 font-semibold text-marker">
-            <ArrowLeft className="size-4" aria-hidden /> All syndromes
+        <div>
+          <button type="button" onClick={() => open(null)} className="inline-flex min-h-11 items-center gap-2 font-semibold text-marker">
+            <ArrowLeft className="size-4" aria-hidden /> All infections
           </button>
-          <p className="label mt-2 !text-[0.75rem] text-muted">Chapter {head.chapter_no}. {head.chapter}</p>
-          <h2 className="text-[1.75rem] leading-tight">{sel} {head.syndrome}</h2>
+          <div className="mt-1 flex items-center gap-3.5">
+            <WardIcon id={sel} className="size-12" />
+            <div className="min-w-0"><p className="text-[0.875rem] text-muted">{head.chapter}</p>
+            <h1 className="font-title text-[1.625rem] font-extrabold leading-[1.08] tracking-[-0.01em] sm:text-[2.25rem]">{head.syndrome}</h1></div>
+          </div>
           {!plan.pro && !FREE_WARD_SYNDROMES.includes(sel) ? (
-            plan.ready ? <Paywall title="ICMR recommendation" body="Three common syndromes are free in Ward mode (community-acquired pneumonia, pyelonephritis and cystitis). This one, and every other ICMR AMRTG 2025 syndrome, is part of the full plan." signedIn={plan.signedIn} next="/ward" /> : <div className="mt-6 h-40 animate-pulse rounded-[14px] bg-paper" />
+            plan.ready ? <Paywall title="ICMR recommendation" body="Three common syndromes are free in Ward mode (community-acquired pneumonia, pyelonephritis and cystitis). This one, and every other ICMR AMRTG 2025 syndrome, is part of Pro." signedIn={plan.signedIn} next="/ward" /> : <div className="mt-6 h-40 animate-pulse rounded-[14px] bg-paper" />
           ) : (<>
 
-          <div className="mt-4 grid gap-3 rounded-[12px] border border-rule-strong bg-cream-raised p-4 sm:grid-cols-2">
-            <fieldset>
-              <legend className="font-semibold">Beta-lactam allergy?</legend>
-              <div className="mt-2 flex gap-2"><Toggle on={allergy} onClick={() => setAllergy(true)}>Yes</Toggle><Toggle on={!allergy} onClick={() => setAllergy(false)}>No</Toggle></div>
-            </fieldset>
-            <fieldset>
-              <legend className="font-semibold">Does the patient have suspected renal failure?</legend>
-              <div className="mt-2 flex gap-2"><Toggle on={renal === true} onClick={() => setRenal(true)}>Yes</Toggle><Toggle on={renal === false} onClick={() => setRenal(false)}>No</Toggle></div>
-            </fieldset>
+          <div className="mt-4 divide-y divide-rule rounded-[18px] bg-cream-raised px-4 sm:grid sm:grid-cols-2 sm:gap-8 sm:divide-y-0">
+            <Ask label="Beta-lactam allergy?" value={allergy} set={setAllergy} />
+            <Ask label="Suspected renal failure or raised creatinine?" value={renal} set={setRenal} />
           </div>
 
-          {rows.length > 1 && (
-            <nav aria-label="Jump to type of infection" className="mt-5">
-              <p className="label !text-[0.75rem] text-muted">Jump to</p>
-              <ul className="mt-2 flex flex-wrap gap-2">
-                {rows.map((r, i) => <li key={r.id}><a href={`#${r.id}`} className="inline-flex min-h-10 items-center rounded-full border border-rule-strong bg-paper px-3 text-[0.9375rem] font-semibold hover:border-marker hover:text-marker">{r.type_of_infection.split('\n')[0] || `Option ${i + 1}`}</a></li>)}
-              </ul>
-            </nav>
-          )}
+          {rows.length > 2 && <p className="mt-6 text-[1.0625rem] font-semibold">Open the type that matches. <span className="font-normal text-muted">{rows.length} types in this guideline.</span></p>}
 
-          <ul className="mt-5 space-y-4">
-            {rows.map((r) => <li key={r.id} id={r.id} className="scroll-mt-24"><RowCard r={r} drugs={drugs} allergy={allergy} renal={renal === true} /></li>)}
+          <ul className="mt-4 space-y-3">
+            {rows.map((r) => <li key={r.id} id={r.id} className="scroll-mt-24"><RowCard r={r} drugs={drugs} allergy={allergy === true} renal={renal === true} email={email} open={rows.length <= 2} /></li>)}
           </ul>
           </>)}
         </div>
       )}
 
-      <p className="mt-10 text-[0.875rem] text-muted">Guideline data last checked: {fmtDate(checkedOn)}.</p>
+      <p className="mt-10 text-[0.875rem] text-muted">Guideline data last checked: {fmtDate(checkedOn)}. Recommendations are reproduced from ICMR AMRTG 2025; drug cards come from each drug’s cited sources. Allergy and creatinine answers are not saved or sent. Confirm with your local antibiogram, hospital policy and consultant.</p>
     </div>
   );
 }
 
-function Pick({ k, rows, onPick }: { k: string; rows: AmrtgEntry[]; onPick: (k: string) => void }) {
+function Pick({ k, rows, onPick, locked, inset }: { k: string; rows: AmrtgEntry[]; onPick: (k: string) => void; locked: boolean; /** Inside a chapter: no icon, a shade lighter. */ inset?: boolean }) {
   return (
     <button type="button" onClick={() => onPick(k)}
-      className="lift flex min-h-12 w-full items-center gap-3 rounded-[10px] border border-rule-strong bg-cream-raised px-4 py-3 text-left hover:border-ink">
-      <span className="font-mono text-[0.875rem] text-muted">{k}</span>
-      <span className="font-semibold leading-snug">{rows[0].syndrome}</span>
-      {rows[0].population === 'paediatric' && <span className="label ml-auto rounded-full bg-paper px-2 py-0.5 !text-[0.625rem] text-muted">Neonates</span>}
+      className={cx('press flex min-h-14 w-full items-center gap-3 rounded-[14px] px-3.5 py-2.5 text-left', inset ? 'bg-paper' : 'bg-cream-raised hover:bg-paper')}>
+      {!inset && <WardIcon id={k} />}
+      <span className="min-w-0 flex-1"><span className="block font-semibold leading-snug">{rows[0].syndrome}</span>
+        {rows[0].population === 'paediatric' && <span className="block text-[0.8125rem] text-muted">Neonates</span>}</span>
+      {locked ? <Lock className="size-4 shrink-0 text-gold" aria-label="Pro" /> : <ChevronRight aria-hidden className="size-5 shrink-0 text-muted" />}
     </button>
   );
 }
 
-function Toggle({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
+/** A yes/no question on one line. Neither side is chosen until someone taps. */
+function Ask({ label, value, set }: { label: string; value: boolean | undefined; set: (v: boolean) => void }) {
   return (
-    <button type="button" aria-pressed={on} onClick={onClick}
-      className={cx('min-h-11 flex-1 rounded-[8px] border px-4 font-semibold transition-colors', on ? 'border-ink bg-ink text-cream' : 'border-rule-strong bg-paper hover:border-ink')}>
-      {children}
-    </button>
+    <fieldset className="flex items-center justify-between gap-3 py-2.5">
+      <legend className="float-left mr-auto flex-1 font-semibold leading-snug">{label}</legend>
+      <div className="flex shrink-0 rounded-full bg-paper p-1">
+        {([[true, 'Yes'], [false, 'No']] as const).map(([v, t]) => (
+          <button key={t} type="button" aria-pressed={value === v} onClick={() => set(v)}
+            className={cx('min-h-11 min-w-14 rounded-full px-4 font-semibold transition-colors', value === v ? 'bg-marker text-cream' : 'text-ink')}>{t}</button>
+        ))}
+      </div>
+    </fieldset>
   );
 }
 
@@ -173,7 +201,7 @@ function Chips({ ids, drugs, allergy }: { ids: string[]; drugs: Record<string, W
         const d = drugs[id]; if (!d) return null;
         const warn = allergy && d.betaLactam;
         return (
-          <Link key={id} href={`/ward/drugs/${id}`} className={cx('inline-flex min-h-8 items-center gap-1.5 rounded-full border px-2.5 text-[0.8125rem] font-semibold', warn ? 'border-red bg-red-wash text-red-deep' : 'border-rule-strong bg-paper hover:border-ink')}>
+          <Link key={id} href={`/ward/drugs/${id}`} className={cx('inline-flex min-h-8 items-center gap-1.5 rounded-full border px-2.5 text-[0.8125rem] font-semibold', warn ? 'border-red bg-red-wash text-red-deep' : 'border-transparent bg-paper hover:border-ink')}>
             {warn && <AlertTriangle className="size-3.5" aria-label="Beta-lactam" />}
             {d.name}
             {d.aware && AWARE[d.aware] && <span className={cx('rounded-full px-1.5 text-[0.6875rem]', AWARE[d.aware])}>{d.aware}</span>}
@@ -184,42 +212,54 @@ function Chips({ ids, drugs, allergy }: { ids: string[]; drugs: Record<string, W
   );
 }
 
-/** One regimen cell: the parsed options when the extract is confident, the ICMR text as written otherwise. */
+/** One regimen cell: each parsed option as a dose chart; the ICMR text as written when the extract is not confident. */
 function Regimen({ title, raw, opts, high, drugs, allergy }: { title: string; raw: string; opts: AmrtgOption[]; high: boolean; drugs: Record<string, WardDrug>; allergy: boolean }) {
-  if (!raw.trim()) return null;
+  if (!raw.trim() || /^-+$/.test(raw.trim())) return null;
+  const first = title === 'First line';
+  const list = high && opts.length ? opts : [{ text: raw, drugs: [] as string[] }];
   return (
-    <div>
-      <p className={cx('label inline-block rounded-[4px] px-2 py-0.5 !text-[0.75rem]', title === 'First line' ? 'bg-marker text-cream' : 'bg-paper text-ink-soft')}>{title}</p>
-      {high && opts.length ? (
-        <ol className="mt-2 space-y-3">
-          {opts.map((o, i) => (
-            <li key={i}>
-              {i > 0 && <p className="label mb-2 flex items-center gap-2 !text-[0.6875rem] text-muted"><span className="h-px flex-1 bg-rule" aria-hidden />or<span className="h-px flex-1 bg-rule" aria-hidden /></p>}
-              <p className="whitespace-pre-line text-[1.0625rem] font-medium leading-snug">{o.text}</p>
-              <Chips ids={o.drugs} drugs={drugs} allergy={allergy} />
-            </li>
-          ))}
-        </ol>
-      ) : (
-        <>
-          <p className="mt-2 whitespace-pre-line text-[1.0625rem] font-medium leading-snug">{raw}</p>
-          <p className="mt-1 text-[0.8125rem] text-muted">Shown exactly as written by ICMR.</p>
-        </>
-      )}
-    </div>
+    <section className={cx('border-l-4 pl-4', first ? 'border-marker' : 'border-rule-strong')}>
+      <h4 className={cx('text-[0.9375rem] font-bold', first ? 'text-marker' : 'text-ink-soft')}>{title}</h4>
+      <ol className="mt-1.5 space-y-3">
+        {list.map((o, i) => (
+          <li key={i}>
+            {i > 0 && <p className="mb-3 flex items-center gap-3 text-[0.9375rem] font-bold text-ink-soft"><span className="h-px flex-1 bg-rule-strong" aria-hidden />or<span className="h-px flex-1 bg-rule-strong" aria-hidden /></p>}
+            <DoseChart text={o.text} />
+            <Chips ids={o.drugs} drugs={drugs} allergy={allergy} />
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }
 
-function RowCard({ r, drugs, allergy, renal }: { r: AmrtgEntry; drugs: Record<string, WardDrug>; allergy: boolean; renal: boolean }) {
+/** ICMR's comments as short points. The first four show when there are more than six; the rest are one tap away and the button says how many. */
+function Notes({ raw }: { raw: string }) {
+  const [all, setAll] = useState(false);
+  const pts = notePoints(raw);
+  if (!pts.length) return null;
+  const more = pts.length > 6 ? pts.length - 4 : 0;
+  return (
+    <section className="rounded-[10px] bg-gold-wash/50 p-4">
+      <h4 className="text-[0.9375rem] font-bold text-gold-ink">ICMR comments</h4>
+      <ul className="mt-2 space-y-2">
+        {(more && !all ? pts.slice(0, 4) : pts).map((p, i) => <li key={i} className="flex gap-2.5 leading-snug"><span aria-hidden className="mt-[0.5em] size-1.5 shrink-0 rounded-full bg-gold" /><span className="min-w-0"><Marked text={p} /></span></li>)}
+      </ul>
+      {more > 0 && <button type="button" aria-expanded={all} onClick={() => setAll(!all)} className="mt-1 min-h-11 font-semibold text-gold-ink underline underline-offset-4">{all ? 'Show fewer' : `Show ${more} more comments`}</button>}
+    </section>
+  );
+}
+
+function RowCard({ r, drugs, allergy, renal, email, open }: { r: AmrtgEntry; drugs: Record<string, WardDrug>; allergy: boolean; renal: boolean; email: string; open: boolean }) {
   const high = r.parse_confidence === 'high';
   const noTable = !r.first_line_raw && !r.alternative_raw && !r.comments_raw;
   const firstDrugs = high ? r.first_line.flatMap((o) => o.drugs) : r.drugs_mentioned;
   const betaInFirst = allergy && firstDrugs.some((d) => drugs[d]?.betaLactam);
   const source = (
-    <p className="mt-4 text-[0.875rem] text-muted">
-      <a href={r.source_url} target="_blank" rel="noopener" className="inline-flex items-center gap-1 font-semibold text-marker underline underline-offset-4">
-        ICMR AMRTG 2025 · {r.chapter_no}.{r.entry_no} {r.syndrome}<ExternalLink className="size-3.5" aria-hidden />
-      </a>{' '}· accessed on {fmtDate(r.accessed_on)}
+    <p className="mt-4 flex flex-wrap items-center gap-x-4 border-t border-rule pt-2 text-[0.875rem] text-muted">
+      <a href={r.source_url} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center gap-1 font-semibold text-marker underline underline-offset-4">ICMR AMRTG 2025, {r.chapter_no}.{r.entry_no}<ExternalLink className="size-3.5" aria-hidden /></a>
+      <a href={reportHref(email, `Ward mode ${r.id} ${r.syndrome}`) || withBase('/contact')} className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-ink-soft underline underline-offset-4"><Flag className="size-3.5" aria-hidden />Report an error</a>
+      <span className="basis-full">Accessed on {fmtDate(r.accessed_on)}</span>
     </p>
   );
   if (noTable) return (
@@ -229,32 +269,41 @@ function RowCard({ r, drugs, allergy, renal }: { r: AmrtgEntry; drugs: Record<st
       {source}
     </article>
   );
+  const preview = high ? [...new Set(firstDrugs)].map((id) => drugs[id]?.name).filter(Boolean).join(', ') : '';
   return (
-    <article className="rounded-[12px] border border-rule-strong bg-cream-raised p-5">
-      {r.type_of_infection && <h3 className="-mx-5 -mt-5 mb-1 whitespace-pre-line rounded-t-[12px] border-b border-rule-strong bg-paper px-5 py-3 text-[1.1875rem] font-bold leading-snug">{r.type_of_infection}</h3>}
-      {r.population === 'paediatric' && <p className="label mt-1 !text-[0.6875rem] text-marker">Neonates and children</p>}
-      <div className="mt-3 space-y-4">
-        <Regimen title="First line" raw={r.first_line_raw} opts={r.first_line} high={high} drugs={drugs} allergy={allergy} />
-        <Regimen title="Alternative first line" raw={r.alternative_raw} opts={r.alternatives} high={high} drugs={drugs} allergy={allergy} />
-        {!high && r.drugs_mentioned.length > 0 && <div><p className="label !text-[0.75rem] text-muted">Drugs named in this row</p><Chips ids={r.drugs_mentioned} drugs={drugs} allergy={allergy} /></div>}
-        {r.comments_raw && <div className="rounded-[8px] border-l-4 border-gold bg-gold-wash/40 p-3"><p className="label !text-[0.75rem] text-gold-ink">ICMR comments</p><p className="mt-1 whitespace-pre-line text-ink">{r.comments_raw}</p></div>}
-      </div>
-
+    <details open={open} className="group rounded-[18px] bg-cream-raised">
+      <summary className="press flex min-h-16 cursor-pointer list-none items-center gap-3 rounded-[18px] px-4 py-3 [&::-webkit-details-marker]:hidden">
+        <span className="min-w-0 flex-1">
+          <span className="block text-[1.125rem] font-bold leading-snug">{r.type_of_infection.replace(/\s+/g, ' ').trim() || r.syndrome}</span>
+          {r.population === 'paediatric' && <span className="block text-[0.875rem] font-semibold text-marker">Neonates and children</span>}
+          {preview && <span className="mt-0.5 block text-[0.9375rem] leading-snug text-ink-soft group-open:hidden">First line: {preview}</span>}
+          {betaInFirst && <span className="mt-1 flex items-center gap-1.5 text-[0.875rem] font-semibold text-red-deep group-open:hidden"><AlertTriangle className="size-4 shrink-0" aria-hidden />{high ? 'First line includes a beta-lactam' : 'Names a beta-lactam'}</span>}
+        </span>
+        <ChevronDown className="size-5 shrink-0 text-ink-soft transition-transform group-open:rotate-180" aria-hidden />
+      </summary>
+      <div className="border-t border-rule px-4 pb-3 pt-4">
       {betaInFirst && (
-        <p className="mt-4 flex gap-2 rounded-[8px] border border-red bg-red-wash p-3 text-[0.9375rem] text-red-deep">
+        <p className="mb-4 flex gap-2 rounded-[8px] border border-red bg-red-wash p-3 text-[0.9375rem] text-red-deep">
           <AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden />
-          <span>{high ? 'The first line includes' : 'This row names'} a beta-lactam (marked). See the ICMR alternatives above. Discuss with your consultant if no ICMR alternative fits.</span>
+          <span>{high ? 'The first line includes' : 'This row names'} a beta-lactam (marked). See the ICMR alternatives below. Discuss with your consultant if no ICMR alternative fits.</span>
         </p>
       )}
+      <div className="space-y-5">
+        <Regimen title="First line" raw={r.first_line_raw} opts={r.first_line} high={high} drugs={drugs} allergy={allergy} />
+        <Regimen title="Alternative first line" raw={r.alternative_raw} opts={r.alternatives} high={high} drugs={drugs} allergy={allergy} />
+        {!high && r.drugs_mentioned.length > 0 && <div><p className="text-[0.875rem] text-muted">Shown exactly as written by ICMR. Drugs named here:</p><Chips ids={r.drugs_mentioned} drugs={drugs} allergy={allergy} /></div>}
+        <Notes raw={r.comments_raw} />
+      </div>
 
       {renal && r.drugs_mentioned.length > 0 && (
-        <div className="mt-4 rounded-[8px] border border-rule-strong bg-paper p-3">
-          <ul className="space-y-2 text-[0.9375rem]">
+        <div className="mt-4 rounded-[10px] bg-paper p-4">
+          <h4 className="text-[0.9375rem] font-bold">Dose changes in renal impairment</h4>
+          <p className="text-[0.875rem] text-muted">From each drug’s own source, not part of the ICMR table.</p>
+          <ul className="mt-2 divide-y divide-rule-strong text-[0.9375rem]">
             {r.drugs_mentioned.map((id) => { const d = drugs[id]; if (!d) return null; return (
-              <li key={id}>
-                <span className="font-semibold">{d.name}: </span>
-                {d.renal ? <>{d.renal} <span className="text-muted">Dose adjustment for kidney function (source: {d.renalSource ?? 'drug page'}), not part of the ICMR table.</span></>
-                  : <Link href={`/ward/drugs/${id}`} className="font-semibold text-marker underline underline-offset-4">Check renal dosing</Link>}
+              <li key={id} className="py-2.5">
+                <p className="flex flex-wrap items-center justify-between gap-x-3 font-bold">{d.name}{d.calc && <Link href={`/reference/drugs/${id}#calc`} className="inline-flex min-h-9 items-center font-semibold text-marker underline underline-offset-4">Calculate</Link>}</p>
+                <p className="leading-snug">{d.renal ?? 'No renal dose information on its page.'} {d.renal && <span className="text-muted">({d.renalSource ?? 'drug page'})</span>}</p>
               </li>
             ); })}
           </ul>
@@ -263,7 +312,8 @@ function RowCard({ r, drugs, allergy, renal }: { r: AmrtgEntry; drugs: Record<st
 
       <LearnMore r={r} drugs={drugs} />
       {source}
-    </article>
+      </div>
+    </details>
   );
 }
 
@@ -279,8 +329,8 @@ function LearnMore({ r, drugs }: { r: AmrtgEntry; drugs: Record<string, WardDrug
   if (!ids.length && !r.annexure_url) return null;
   const groups = [...new Set(ids.map((id) => drugs[id].aware).filter((a): a is string => !!a && a in AWARE_MEANING))];
   return (
-    <details className="mt-4 rounded-[8px] border border-rule-strong bg-paper p-3">
-      <summary className="min-h-8 cursor-pointer font-semibold">Learn more about this recommendation</summary>
+    <details className="mt-4 rounded-[10px] bg-paper px-4 py-2">
+      <summary className="min-h-9 py-1.5 cursor-pointer font-semibold">Learn more</summary>
       <div className="mt-2 space-y-3 text-[0.9375rem]">
         {r.annexure_url && <p><a href={r.annexure_url} target="_blank" rel="noopener" className="font-semibold text-marker underline underline-offset-4">Likely organisms (ICMR annexure)</a></p>}
         {ids.length > 0 && (

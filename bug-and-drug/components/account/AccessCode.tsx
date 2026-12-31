@@ -1,5 +1,5 @@
 'use client';
-/* "Have an access code?": unlocks the full plan for a year without paying. */
+/* "Have an access code?": unlocks Pro for a year without paying. */
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { KeyRound } from 'lucide-react';
@@ -35,7 +35,7 @@ export function AccessCode({ signedIn }: { signedIn: boolean }) {
         <span className="grid size-10 shrink-0 place-items-center rounded-full bg-agar/15 text-agar"><KeyRound className="size-5" aria-hidden /></span>
         <div>
           <h2 className="text-[1.25rem] font-semibold leading-tight">Have an access code?</h2>
-          <p className="text-[0.9375rem] text-bench-muted">From your college, a workshop or MedWise. It unlocks the full plan for a year.</p>
+          <p className="text-[0.9375rem] text-bench-muted">From your college, a workshop or MedWise. It unlocks Pro for a year.</p>
         </div>
       </div>
       <div className="mt-4 flex flex-col gap-2.5 sm:flex-row">

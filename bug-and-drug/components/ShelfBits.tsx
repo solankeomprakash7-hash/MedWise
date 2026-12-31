@@ -21,7 +21,7 @@ export function SaveButton({ item, className, dark }: { item: ShelfItem; classNa
   return (
     <button type="button" onClick={() => toggleSaved(item)} aria-pressed={saved}
       className={cx('inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3.5 text-[0.9375rem] font-semibold transition-colors',
-        dark ? (saved ? 'border-agar bg-agar text-ink' : 'border-bench-rule text-bench-ink hover:border-agar')
+        dark ? (saved ? 'border-agar bg-agar text-bench' : 'border-bench-rule text-bench-ink hover:border-agar')
              : (saved ? 'border-ink bg-ink text-cream' : 'border-rule-strong text-ink hover:border-ink'), className)}>
       <Icon className="size-4" aria-hidden />{saved ? 'Saved' : 'Save'}
     </button>

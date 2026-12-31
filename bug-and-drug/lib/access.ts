@@ -2,7 +2,7 @@
    Free: 'Pick a bug' on the Spectrum Matrix (the full grid and compare mode are paid), the summary of every drug and organism page,
    10 bedside cards, 3 ICMR syndromes in Ward mode, 3 searches a day of children's doses and interactions, Module 0 and the first lesson of every module, the free case,
    the Daily Challenge, the Gram Stain Lab, the Mechanism Theatre, and tasters of the Quiz Bank, Flashcards and Build-a-Regimen.
-   Pro (Founding Member or annual plan): everything. */
+   Pro (any paid plan): everything. */
 export type Viewer = { uid: string; email: string; pro: boolean; plan?: string; until?: string; admin: boolean };
 export type AccessSettings = { freeLessonsPerModule: number; previewAllLessons: boolean };
 

@@ -103,6 +103,7 @@ export default function Landing() {
   const plans: { feature: string; free: string | boolean; paid: string | boolean }[] = [
     { feature: 'Spectrum Matrix', free: 'Pick a bug, and a 10 × 8 grid preview', paid: 'Full grid, with compare mode' },
     { feature: 'Drug and bug pages', free: 'Summary and drugs of choice', paid: 'The full page' },
+    { feature: 'Ward mode infections', free: '3 common ones', paid: 'Every infection' },
     { feature: 'Ward bedside cards', free: '10 common drugs', paid: 'Every drug' },
     { feature: "Children's doses and interactions", free: '3 searches a day', paid: 'Unlimited' },
     { feature: 'Lessons', free: 'Module 0 + 1 per module', paid: 'All' },
@@ -383,13 +384,13 @@ export default function Landing() {
                 <p className="mt-2 flex flex-wrap items-baseline gap-x-3">
                   <span className="font-mono text-5xl font-medium tabular-nums tracking-tight">{inr(offer.introPrice)}</span>
                   <span className="text-ink-soft">{offer.introBilling}</span>
-                  <span className="hand -rotate-3 text-[1.25rem] leading-none text-marker">first {offer.introLimit.toLocaleString('en-IN')} only</span>
+                  <span className="hand -rotate-3 text-[1.25rem] leading-none text-marker">introductory price</span>
                 </p>
                 <p className="mt-2 text-ink-soft">
-                  For the first {offer.introLimit.toLocaleString('en-IN')} members, then {inr(offer.regularPrice)} {offer.regularBilling}. Pay by UPI, card or netbanking.
+                  Then {inr(offer.regularPrice)} {offer.regularBilling}. Pay by UPI, card or netbanking.
                 </p>
                 <div className="mt-6 flex flex-wrap items-center gap-4">
-                  <ButtonLink href="/pricing" size="lg">See the offer</ButtonLink>
+                  <ButtonLink href="/pricing" size="lg">See Free and Pro</ButtonLink>
                   <ButtonLink href="/learn" variant="ghost">Try the free lessons first</ButtonLink>
                 </div>
               </div>

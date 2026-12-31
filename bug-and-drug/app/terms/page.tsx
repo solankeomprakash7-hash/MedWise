@@ -26,7 +26,7 @@ export default function TermsPage() {
       <h2>3. Plans and payment</h2>
       <ul>
         <li>The Free plan is free. Paid plans unlock all lessons, cases, questions and flashcards for one year from the date of payment.</li>
-        <li>Prices are in Indian rupees and are shown on the <Link href="/pricing">pricing page</Link> before you pay. The {s.offer.name} price applies to the first {s.offer.introLimit} members only.</li>
+        <li>Prices are in Indian rupees and are shown on the <Link href="/pricing">pricing page</Link> before you pay. The introductory {s.offer.name} price applies to the first {s.offer.introLimit} members only.</li>
         <li>Payments are processed by Razorpay. Plans do not renew automatically; you will never be charged without paying again yourself.</li>
         <li>Refunds follow our <Link href="/refunds">refund policy</Link>.</li>
       </ul>

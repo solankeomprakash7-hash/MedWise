@@ -1645,7 +1645,7 @@
   {
     "id": "6.1.0",
     "chapter_no": 6,
-    "chapter": "Gynaecological &amp; Reproductive organ Infections and STDs",
+    "chapter": "Gynaecological & Reproductive organ Infections and STDs",
     "entry_no": 1,
     "syndrome": "Genital Ulcers",
     "type_of_infection": "",
@@ -1669,7 +1669,7 @@
   {
     "id": "6.2.0",
     "chapter_no": 6,
-    "chapter": "Gynaecological &amp; Reproductive organ Infections and STDs",
+    "chapter": "Gynaecological & Reproductive organ Infections and STDs",
     "entry_no": 2,
     "syndrome": "Anogenital Warts",
     "type_of_infection": "",
@@ -1693,7 +1693,7 @@
   {
     "id": "6.3.1",
     "chapter_no": 6,
-    "chapter": "Gynaecological &amp; Reproductive organ Infections and STDs",
+    "chapter": "Gynaecological & Reproductive organ Infections and STDs",
     "entry_no": 3,
     "syndrome": "Septic abortion",
     "type_of_infection": "Septic Abortion – Fever, Vaginal discharge, pelvic/abdominal pain, etc",
@@ -1743,7 +1743,7 @@
   {
     "id": "6.3.2",
     "chapter_no": 6,
-    "chapter": "Gynaecological &amp; Reproductive organ Infections and STDs",
+    "chapter": "Gynaecological & Reproductive organ Infections and STDs",
     "entry_no": 3,
     "syndrome": "Septic abortion",
     "type_of_infection": "Complicated with Sepsis-Associated with organdysfunction (Peritonitis,Vaginal bleeding, andSevere pelvic/abdominalpain).",
@@ -1781,7 +1781,7 @@
   {
     "id": "6.4.0",
     "chapter_no": 6,
-    "chapter": "Gynaecological &amp; Reproductive organ Infections and STDs",
+    "chapter": "Gynaecological & Reproductive organ Infections and STDs",
     "entry_no": 4,
     "syndrome": "Vaginal Discharge Syndrome",
     "type_of_infection": "",
@@ -1805,7 +1805,7 @@
   {
     "id": "6.5.1",
     "chapter_no": 6,
-    "chapter": "Gynaecological &amp; Reproductive organ Infections and STDs",
+    "chapter": "Gynaecological & Reproductive organ Infections and STDs",
     "entry_no": 5,
     "syndrome": "Epididymo-Orchitis",
     "type_of_infection": "Epididymo-orchitis – of elderly men (likely caused by enteric organism only)",
@@ -1850,7 +1850,7 @@
   {
     "id": "6.5.2",
     "chapter_no": 6,
-    "chapter": "Gynaecological &amp; Reproductive organ Infections and STDs",
+    "chapter": "Gynaecological & Reproductive organ Infections and STDs",
     "entry_no": 5,
     "syndrome": "Epididymo-Orchitis",
     "type_of_infection": "Epididymo-orchitis of young sexually active men (likely due to N. gonorrhoeae, C. trachomatis)",
@@ -1898,7 +1898,7 @@
   {
     "id": "6.6.0",
     "chapter_no": 6,
-    "chapter": "Gynaecological &amp; Reproductive organ Infections and STDs",
+    "chapter": "Gynaecological & Reproductive organ Infections and STDs",
     "entry_no": 6,
     "syndrome": "Pelvic Inflammatory Disease syndrome",
     "type_of_infection": "",
@@ -1922,7 +1922,7 @@
   {
     "id": "6.7.1",
     "chapter_no": 6,
-    "chapter": "Gynaecological &amp; Reproductive organ Infections and STDs",
+    "chapter": "Gynaecological & Reproductive organ Infections and STDs",
     "entry_no": 7,
     "syndrome": "Prostatitis",
     "type_of_infection": "Acute Prostatitis (seen in young, sexually active with no structural urinary tract abnormality)",
@@ -1963,7 +1963,7 @@
   {
     "id": "6.7.2",
     "chapter_no": 6,
-    "chapter": "Gynaecological &amp; Reproductive organ Infections and STDs",
+    "chapter": "Gynaecological & Reproductive organ Infections and STDs",
     "entry_no": 7,
     "syndrome": "Prostatitis",
     "type_of_infection": "Acute Prostatitis (seen in elderly or with persons with structural urinary tract abnormality)",
@@ -2008,7 +2008,7 @@
   {
     "id": "6.8.1",
     "chapter_no": 6,
-    "chapter": "Gynaecological &amp; Reproductive organ Infections and STDs",
+    "chapter": "Gynaecological & Reproductive organ Infections and STDs",
     "entry_no": 8,
     "syndrome": "Puerperal sepsis",
     "type_of_infection": "Puerperal sepsis: defined as: “‘a serious infection of the genital tract which occurs within 42 days of delivery",
@@ -2048,7 +2048,7 @@
   {
     "id": "6.8.2",
     "chapter_no": 6,
-    "chapter": "Gynaecological &amp; Reproductive organ Infections and STDs",
+    "chapter": "Gynaecological & Reproductive organ Infections and STDs",
     "entry_no": 8,
     "syndrome": "Puerperal sepsis",
     "type_of_infection": "Puerperal sepsis in Septic Shock",
@@ -2080,7 +2080,7 @@
   {
     "id": "6.9.0",
     "chapter_no": 6,
-    "chapter": "Gynaecological &amp; Reproductive organ Infections and STDs",
+    "chapter": "Gynaecological & Reproductive organ Infections and STDs",
     "entry_no": 9,
     "syndrome": "Urethral discharge syndrome",
     "type_of_infection": "",
@@ -2104,7 +2104,7 @@
   {
     "id": "6.10.1",
     "chapter_no": 6,
-    "chapter": "Gynaecological &amp; Reproductive organ Infections and STDs",
+    "chapter": "Gynaecological & Reproductive organ Infections and STDs",
     "entry_no": 10,
     "syndrome": "Chorio-amnionitis",
     "type_of_infection": "Chorio-amnionitis",
@@ -2154,7 +2154,7 @@
   {
     "id": "6.10.2",
     "chapter_no": 6,
-    "chapter": "Gynaecological &amp; Reproductive organ Infections and STDs",
+    "chapter": "Gynaecological & Reproductive organ Infections and STDs",
     "entry_no": 10,
     "syndrome": "Chorio-amnionitis",
     "type_of_infection": "Chorio-amnionitis (Sepsis)",

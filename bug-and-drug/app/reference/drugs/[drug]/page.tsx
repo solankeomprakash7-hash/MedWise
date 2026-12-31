@@ -2,7 +2,9 @@ import { lastReviewedLabel } from '@/lib/reviewed';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowRight, GitCompareArrows } from 'lucide-react';
+import { ArrowRight, Flag } from 'lucide-react';
+import { business } from '@/lib/business';
+import { reportHref } from '@/lib/report';
 import { MechanismDiagram } from '@/components/MechanismDiagram';
 import { AwareBadge, DraftBadge, SourceList } from '@/components/reference';
 import { Container } from '@/components/ui';
@@ -14,12 +16,13 @@ import { DrugSectionNav } from '@/components/DrugSectionNav';
 import { SectionRail } from '@/components/SectionRail';
 import { SaveButton, TrackVisit } from '@/components/ShelfBits';
 import { ProGate } from '@/components/ProGate';
-import { DoseCalculator } from '@/components/DoseCalculator';
+import { CalcJump, DoseCalculator } from '@/components/DoseCalculator';
 import { DrugAnimatedList } from '@/components/DrugAnimatedList';
 import { BentoGrid, DSec, GlanceRow, Glow, Lines, tileSpans } from '@/components/drugPage';
 import { Gradient } from '@/components/Gradient';
 import { StarButton } from '@/components/StarButton';
 
+import { withBase } from '@/lib/base';
 import { RelatedLinks } from '@/components/RelatedLinks';
 import { JsonLd, breadcrumbs, clip, medicalPage } from '@/lib/seo';
 
@@ -142,7 +145,7 @@ export default async function DrugPage({ params }: Props) {
         <Container className="grid grid-cols-1 items-start gap-8 py-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_23rem] lg:gap-12">
           <div className="min-w-0">
             <p data-gs="kicker" className="label mt-5 !text-[0.8125rem]"><Gradient on="bench">{p.className}</Gradient></p>
-            <h1 data-gs="title" className="mt-2 font-title text-[3rem] font-extrabold leading-[1] tracking-[-0.015em] sm:text-[5rem]">{drug.name}</h1>
+            <h1 data-gs="title" className="mt-2 font-title [overflow-wrap:anywhere] text-[clamp(1.75rem,8.6vw,3rem)] font-extrabold leading-[1] tracking-[-0.015em] sm:text-[5rem]">{drug.name.split(/(?<=-)/).map((w) => <span key={w} className="inline-block">{w}</span>)}</h1>
             {drug.aka && <p className="mt-3 font-serif text-lg italic text-bench-muted">Also: {drug.aka}</p>}
             <div className="mt-4 flex flex-wrap gap-2">
               <Link href={`/ward/drugs/${drug.id}`} className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-agar px-4 font-semibold text-ink">Bedside card: one screen →</Link>
@@ -158,19 +161,17 @@ export default async function DrugPage({ params }: Props) {
             </div>
             <p data-gs="lead" className="mt-6 max-w-2xl font-serif text-[1.25rem] leading-[1.45] text-bench-ink/85 sm:text-[1.4375rem]">{drug.summary}</p>
             {drug.aware_note && <p className="label mt-3 !text-[0.75rem] text-bench-muted">* {drug.aware_note}</p>}
-            {bact && <div data-gs="actions" className="mt-7 flex flex-wrap items-center gap-3">
-              <StarButton href={`/reference?drug=${drug.id}`} tone="agar">Show in the matrix <ArrowRight className="size-4" aria-hidden /></StarButton>
-              <Link href={`/reference?compare=${drug.id}`} className="inline-flex min-h-12 items-center gap-2 rounded-[10px] border border-bench-rule px-5 text-[1.0625rem] font-semibold text-bench-ink hover:border-agar hover:text-agar">
-                <GitCompareArrows className="size-4" aria-hidden /> Compare
-              </Link>
-            </div>}
+            <div data-gs="actions" className="mt-7 flex flex-wrap items-center gap-3">
+              {bact && <StarButton href={`/reference?drug=${drug.id}`} tone="agar">Show in the matrix <ArrowRight className="size-4" aria-hidden /></StarButton>}
+              {calc && <span><CalcJump /></span>}
+            </div>
           </div>
           <div data-gs="aside">
             <Glow>
               <p className="font-mono text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-agar">At a glance</p>
               <div className="mt-4">
                 {p.india[0] ? (
-                  <GlanceRow k={`Indian guideline · ${p.india[0].uses[0].replace(/ \([\d., ]+\)$/, '')}`}>
+                  <GlanceRow k={`Indian guideline · ${p.india[0].uses.length > 4 ? `${p.india[0].uses.length} conditions` : p.india[0].uses[0]}`}>
                     <span className="font-display text-[1.625rem] font-black leading-[1.1] tracking-[-0.01em] [font-stretch:92%]"><DoseText text={p.india[0].dose} /></span>
                   </GlanceRow>
                 ) : lead && (
@@ -193,7 +194,7 @@ export default async function DrugPage({ params }: Props) {
         <div className="lg:grid lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-8">
         <aside className="hidden lg:block"><div className="sticky top-[calc(var(--header-h)+1.5rem)]"><SectionRail items={navItems} /></div></aside>
         <div>
-        <ProGate body={`The full ${drug.name} page is part of the full plan: dose by condition, children's dose, kidney and liver changes, side effects, interactions, warnings, how to give it, monitoring, brands, coverage and sources. The summary above is free.`}>
+        <ProGate body={`The full ${drug.name} page is part of Pro: dose by condition, children's dose, kidney and liver changes, side effects, interactions, warnings, how to give it, monitoring, brands, coverage and sources. The summary above is free.`}>
         <BentoGrid>
           <DSec n={num('dose')} title="Adult dose" sub="By condition, Indian national guideline first." id="dose" dark span={sp['dose']}>
             {p.india.length > 0 && (
@@ -203,13 +204,13 @@ export default async function DrugPage({ params }: Props) {
                   {p.india.map((g, i) => (
                     <li key={g.dose} data-gs-item className="py-3">
                       <p className={`font-display leading-[1.15] tracking-[-0.01em] text-bench-ink ${i === 0 ? 'text-[1.625rem] font-black [font-stretch:92%] sm:text-[1.875rem]' : 'text-[1.1875rem] font-bold'}`}><DoseText text={g.dose} /></p>
-                      <ul className="mt-1.5 space-y-0.5 font-serif text-[0.9375rem] leading-snug text-bench-muted">
+                      <ul className="mt-2.5 list-disc space-y-1.5 pl-5 text-[1rem] leading-snug text-bench-ink/90 marker:text-agar">
                         {g.uses.slice(0, 4).map((u) => <li key={u}>{u}</li>)}
                       </ul>
                       {g.uses.length > 4 && (
                         <details className="mt-1">
-                          <summary className="label cursor-pointer !text-[0.6875rem] text-agar">{g.uses.length - 4} more conditions</summary>
-                          <ul className="mt-1 space-y-0.5 font-serif text-[0.9375rem] leading-snug text-bench-muted">{g.uses.slice(4).map((u) => <li key={u}>{u}</li>)}</ul>
+                          <summary className="inline-flex min-h-11 cursor-pointer items-center text-[0.9375rem] font-semibold text-agar underline underline-offset-4">Show {g.uses.length - 4} more</summary>
+                          <ul className="mt-1.5 list-disc space-y-1.5 pl-5 text-[1rem] leading-snug text-bench-ink/90 marker:text-agar">{g.uses.slice(4).map((u) => <li key={u}>{u}</li>)}</ul>
                         </details>
                       )}
                     </li>
@@ -235,7 +236,7 @@ export default async function DrugPage({ params }: Props) {
             )}
             <p className="mt-3 border-t border-bench-rule pt-3 font-serif text-[0.875rem] italic leading-snug text-bench-muted">
               Usual adult doses with normal kidney function, for learning. Check your formulary, the patient’s weight and kidney function, and drug levels where relevant.
-              {p.india.length > 0 && <> Indian doses: {p.indiaSource?.short ?? 'NCDC–ICMR 2025'}, chapter in brackets; where the guideline gives a range, so does this page.</>}
+              {p.india.length > 0 && <> Indian doses: {p.indiaSource?.short ?? 'NCDC–ICMR 2025'}; where the guideline gives a range, so does this page.</>}
               {p.doseSource && <> {p.india.length ? 'Other doses' : 'Source'}: {p.doseSource.short}.</>}
             </p>
           </DSec>
@@ -260,6 +261,7 @@ export default async function DrugPage({ params }: Props) {
                     <p className="mt-1 font-serif text-[1rem] leading-snug text-ink">{v}</p>
                   </li>
                 ))}
+                {drug.label_checked && <li className="pt-3 text-[0.8125rem] leading-snug text-muted">Kidney ranges compared with the US FDA label, December 2026.</li>}
               </ul>
             ) : null}
           </DSec>
@@ -268,7 +270,7 @@ export default async function DrugPage({ params }: Props) {
             <DSec n={num('calc')} title="Dose calculator" sub="By weight and creatinine, for adults." id="calc" span={sp['calc']}>
               <DoseCalculator name={drug.name} bands={loadRenalBands()[drug.id] ?? []} renal={drug.renal_adjustment}
                 doses={[...p.india.map((g) => ({ setting: `${g.uses[0]}${g.uses.length > 1 ? ` and ${g.uses.length - 1} more` : ''} · NCDC–ICMR 2025`, dose: g.dose })), ...drug.doses]}
-                sources={[p.india.length ? 'NCDC–ICMR 2025' : '', p.doseSource?.short ?? ''].filter(Boolean).join('; ')} />
+                sources={[p.india.length ? 'NCDC–ICMR 2025' : '', p.doseSource?.short ?? '', drug.label_checked ? 'US FDA label (kidney)' : ''].filter(Boolean).join('; ')} />
             </DSec>
           )}
 
@@ -427,12 +429,14 @@ export default async function DrugPage({ params }: Props) {
             <span aria-hidden className="font-semibold text-marker transition-transform group-hover:translate-x-1">→</span>
           </Link>
         )}
+        <RelatedLinks title={`Infections where ICMR 2025 mentions ${drug.name}`} links={p.icmr.map((x) => ({ href: `/ward?s=${x.key}`, label: x.name }))} max={8} />
         <RelatedLinks title={`${drug.name}: related pages`} links={[
           { href: '/ward', label: 'Guideline recommendations by infection' },
           ...(bact ? [{ href: '/reference', label: 'Antibiotic coverage chart' }] : []),
           { href: '/learn/dosing-smart', label: 'Dosing and renal adjustment, explained' },
           ...p.sameClass.slice(0, 6).map((x) => ({ href: `/reference/drugs/${x.id}`, label: x.name })),
         ]} />
+        <p className="mt-6"><a href={reportHref(business().email, `the ${drug.name} page`) || withBase('/contact')} className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-ink-soft underline underline-offset-4"><Flag className="size-4" aria-hidden />Something wrong on this page? Report it</a></p>
         {lastReviewedLabel(drug.last_reviewed) && <p className="mt-4 text-[0.875rem] text-muted">{lastReviewedLabel(drug.last_reviewed)}</p>}
       </Container>
     </DrugMotion>

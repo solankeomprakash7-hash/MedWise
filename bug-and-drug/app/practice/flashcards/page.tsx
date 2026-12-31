@@ -19,7 +19,7 @@ export default async function FlashcardsPage() {
     <Container narrow className="py-10 sm:py-14">
       <PracticeHead kicker="Practice · Flashcards" title="Spaced repetition" intro="Tap a card to flip it. “Got it” brings it back in 1, then 3, 7 and 14 days; “Again” shows it again before you finish. Twenty new cards a session." />
       <Flashcards cards={cards} decks={full ? DECKS : DECKS.filter((d) => FREE_FLASHCARD_DECKS.includes(d.id))} sources={sourceShortNames()} />
-      {!full && <Paywall title="Four more decks" body="The Spectrum deck is free. Toxicity, Doses, Mechanism and Resistance decks unlock with the Founding Member plan." signedIn={!!viewer} />}
+      {!full && <Paywall title="Four more decks" body="The Spectrum deck is free. Toxicity, Doses, Mechanism and Resistance decks unlock with Pro." signedIn={!!viewer} />}
     </Container>
   );
 }

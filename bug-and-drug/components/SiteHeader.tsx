@@ -66,7 +66,7 @@ export function SiteHeader({ showPricing = false }: { showPricing?: boolean }) {
   const path = usePathname();
   // mw_si=1 is set by the server at sign-in, so the header knows without loading Firebase.
   const { signedIn, pro } = usePlan();
-  const cta = showPricing ? { label: 'Get full access', short: 'Unlock', href: '/pricing' } : { label: 'Join the waitlist', short: 'Waitlist', href: '/waitlist' };
+  const cta = showPricing ? { label: 'Unlock Pro', short: 'Unlock', href: '/pricing' } : { label: 'Join the waitlist', short: 'Waitlist', href: '/waitlist' };
   const icon = (href: string) => cx('inline-flex size-11 items-center justify-center rounded-[8px] transition-colors hover:text-bench-ink', isActive(path, href) ? 'text-agar' : 'text-bench-muted');
   const tabs: PillNavItem[] = NAV.map((n) => ({ label: n.label, href: n.href }));
   const active = activeTab(path);
@@ -95,7 +95,7 @@ export function SiteHeader({ showPricing = false }: { showPricing?: boolean }) {
             </Link>
           )}
           {pro ? (
-            <span className="ml-1 inline-flex min-h-10 items-center gap-1 rounded-full border border-agar/60 px-3 text-[0.8125rem] font-semibold text-agar" title="You have full access">✓ Full access</span>
+            <span className="ml-1 inline-flex min-h-10 items-center gap-1 rounded-full border border-agar/60 px-3 text-[0.8125rem] font-semibold text-agar" title="You have Pro">✓ Pro</span>
           ) : (
           <Link
               href={cta.href}

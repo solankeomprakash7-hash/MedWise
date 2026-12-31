@@ -24,7 +24,7 @@ function ProSignup({ fallbackUrl, id }: { fallbackUrl?: string; id: string }) {
       setState('error');
     } catch { setMsg('No connection. Please try again.'); setState('error'); }
   }
-  if (state === 'done') return <p className="mt-5 rounded-[8px] border border-green/40 bg-green/5 px-4 py-3" role="status">You are on the early-access list. We will write when Clinician Pro opens.</p>;
+  if (state === 'done') return <p className="mt-5 rounded-[8px] border border-green/40 bg-green/5 px-4 py-3" role="status">You are on the early-access list. We will write when the new ward tools open.</p>;
   return (
     <form onSubmit={submit} className="mt-5 grid max-w-xl gap-3 sm:grid-cols-[1fr_auto]">
       <label className="sr-only" htmlFor={id}>Email address</label>
@@ -75,10 +75,10 @@ export function ClinicianPricing({ price, billing, fallbackUrl }: { price: strin
         <p className="font-semibold">{CLINICIAN_PLANS.full.name}</p>
         <p className="mt-2 flex flex-wrap items-baseline gap-x-2"><span className="font-mono text-4xl font-medium">{price}</span><span className="text-ink-soft">{billing}</span></p>
         <Points items={CLINICIAN_PLANS.full.points} />
-        <Link href="/pricing" className="mt-5 inline-flex min-h-11 items-center rounded-[8px] bg-ink px-5 font-semibold text-cream">See the offer</Link>
+        <Link href="/pricing" className="mt-5 inline-flex min-h-11 items-center rounded-[8px] bg-ink px-5 font-semibold text-cream">See Free and Pro</Link>
       </div>
       <div className="rounded-[12px] border border-dashed border-rule-strong bg-cream-raised p-6">
-        <p className="flex items-center gap-2 font-semibold">Clinician Pro <span className="label rounded-full bg-gold-wash px-2 py-0.5 !text-[0.625rem] text-gold-ink">{CLINICIAN_PRO.badge}</span></p>
+        <p className="flex items-center gap-2 font-semibold">New ward tools <span className="label rounded-full bg-gold-wash px-2 py-0.5 !text-[0.625rem] text-gold-ink">{CLINICIAN_PRO.badge}</span></p>
         <p className="mt-2 text-ink-soft">{CLINICIAN_PRO.priceText}</p>
         <ProSignup fallbackUrl={fallbackUrl} id="pro-email-pricing" />
       </div>

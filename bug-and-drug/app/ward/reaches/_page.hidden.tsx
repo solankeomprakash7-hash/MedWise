@@ -53,7 +53,7 @@ export default function ReachesPage() {
       <p className="mt-2 text-ink-soft">A drug that kills the bug in the lab still fails if it can't get to the infection. Levels are shown as a share of the blood level, from published human studies. A drug not listed for a site means no data here yet, not that it fails.</p>
       <div className="mt-6">
         {section(sites[0], true)}
-        <ProGate title="Every site" body="CSF is free. Lung, bone, abdomen, skin, joint, bile and valve come with full access.">
+        <ProGate title="Every site" body="CSF is free. Lung, bone, abdomen, skin, joint, bile and valve come with Pro.">
           {sites.slice(1).map((s) => section(s, false))}
         </ProGate>
       </div>

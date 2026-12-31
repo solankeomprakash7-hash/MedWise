@@ -4,16 +4,16 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { ArrowLeft, ChevronRight } from 'lucide-react';
 
-/* One back button and a "you are here" path on every screen except the five main tabs.
+/* One back button and a "you are here" path on every screen except the five main tabs and the tabs inside Look up and Ward.
    Back goes to the previous screen if you came from inside the app, otherwise up one level. */
-const ROOTS = new Set(['/', '/learn', '/reference', '/ward', '/me']);
+const ROOTS = new Set(['/', '/learn', '/reference', '/reference/drugs', '/reference/organisms', '/reference/compare', '/reference/interactions', '/reference/tb', '/ward', '/surgery', '/paediatrics', '/me']);
 const LABEL: Record<string, string> = {
   '/learn': 'Learn', '/practice': 'Practice', '/reference': 'Look up', '/ward': 'Ward', '/me': 'Me',
   '/reference/drugs': 'Drugs', '/reference/compare': 'Compare', '/reference/organisms': 'Bugs', '/reference/tb': 'TB', '/reference/interactions': 'Interactions',
   '/ward/reaches': 'Does it reach?', '/paediatrics': 'Paediatrics', '/surgery': 'Surgery', '/learn/paths': 'Paths',
   '/practice/build-a-regimen': 'Build-a-Regimen', '/practice/case-simulator': 'Case Simulator', '/practice/daily-challenge': 'Daily Challenge',
   '/practice/flashcards': 'Flashcards', '/practice/gram-stain-lab': 'Gram Stain Lab', '/practice/mechanism-theatre': 'Mechanism Theatre',
-  '/practice/quiz-bank': 'Quiz Bank', '/about': 'About me', '/guide': 'How to use', '/pricing': 'Full access', '/contact': 'Contact',
+  '/practice/quiz-bank': 'Quiz Bank', '/about': 'About me', '/guide': 'How to use', '/pricing': 'Free and Pro', '/contact': 'Contact',
   '/account': 'Account', '/login': 'Sign in', '/editorial': 'Sources and corrections', '/privacy': 'Privacy', '/terms': 'Terms', '/refunds': 'Refunds', '/shipping': 'Shipping',
   '/waitlist': 'Waitlist', '/links': 'Links', '/admin': 'Admin', '/design': 'Design',
 };

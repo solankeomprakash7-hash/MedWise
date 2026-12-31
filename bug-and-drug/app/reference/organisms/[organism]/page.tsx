@@ -89,7 +89,7 @@ export default async function OrganismPage({ params }: Props) {
         <Container className="grid grid-cols-1 items-start gap-8 py-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_23rem] lg:gap-12">
           <div className="min-w-0">
             <p className="label mt-5 !text-[0.8125rem]"><Gradient on="bench">{p.groupName}</Gradient></p>
-            <h1 className="mt-2 font-title text-[2.75rem] font-extrabold italic leading-[1] tracking-[-0.015em] sm:text-[4.5rem]">{org.name}</h1>
+            <h1 className="mt-2 font-title [overflow-wrap:anywhere] text-[clamp(1.75rem,8.6vw,2.75rem)] font-extrabold italic leading-[1] tracking-[-0.015em] sm:text-[4.5rem]">{org.name}</h1>
             {org.short !== org.name && <p className="mt-3 font-serif text-lg italic text-bench-muted">“{org.short}” in the matrix</p>}
             <div className="mt-4"><SaveButton dark item={{ href: `/reference/organisms/${org.id}`, name: org.short, kind: 'bug' }} /></div>
             <TrackVisit href={`/reference/organisms/${org.id}`} name={org.short} kind="bug" />
@@ -129,7 +129,7 @@ export default async function OrganismPage({ params }: Props) {
             {!choice.length && <p className="text-bench-muted">No single first-line drug: choose from the reliable options, guided by susceptibility.</p>}
           </DSec>
         </BentoGrid>
-        <ProGate body={`Everything ${org.short} causes, where it lives, its resistance in India, every drug that works or fails, and the sources are part of the full plan. The stain and the drugs of choice above are free.`}>
+        <ProGate body={`Everything ${org.short} causes, where it lives, its resistance in India, every drug that works or fails, and the sources are part of Pro. The stain and the drugs of choice above are free.`}>
         <BentoGrid className="mt-3 sm:mt-4">
           <DSec n={num()} title="What it causes" id="does" span={sp['does']}><Lines items={org.infections} /></DSec>
           <DSec n={num()} title="Where it lives" id="lives" span={sp['lives']}><Lines items={org.habitat} /></DSec>

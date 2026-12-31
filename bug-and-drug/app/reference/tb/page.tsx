@@ -4,7 +4,7 @@ import { HomeSearch } from '@/components/HomeSearch';
 import { searchItems } from '@/lib/searchItems';
 
 import { ArrowRight } from 'lucide-react';
-import { ReferenceTabs } from '@/components/reference';
+import { LookupTabs } from '@/components/reference';
 import { Container } from '@/components/ui';
 import { loadTb } from '@/lib/content';
 import { TB_KIND, TB_TONE, tbTone, type TbEntry } from '@/lib/tb';
@@ -42,9 +42,10 @@ export default function TbIndex() {
 
   return (
     <DrugMotion>
+      <LookupTabs active="/reference/tb" />
       <section className="border-b border-bench-rule bg-bench text-bench-ink">
-        <Container className="py-8 sm:py-12">
-          <p data-gs="kicker" className="label mt-5 !text-[0.8125rem]"><Gradient on="bench">India · NTEP</Gradient></p>
+        <Container className="py-6 sm:py-10">
+          <p data-gs="kicker" className="label !text-[0.8125rem]"><Gradient on="bench">India · NTEP</Gradient></p>
           <h1 data-gs="title" className="mt-2 font-title text-[3rem] font-extrabold leading-[1] tracking-[-0.015em] sm:text-[5rem]">TB drugs</h1>
           <p data-gs="lead" className="mt-5 max-w-2xl font-serif text-[1.25rem] leading-[1.45] text-bench-ink/85 sm:text-[1.4375rem]">
             Every drug, fixed-dose combination and regimen used under India’s National TB Elimination Programme, with the dose, the strengths on the strip and what to watch.
@@ -71,9 +72,7 @@ export default function TbIndex() {
       </section>
 
       <Container className="pb-16 pt-6">
-        <ReferenceTabs active="/reference/tb" />
-
-        <section id="regimen" data-gs-section className="mt-10 scroll-mt-28">
+        <section id="regimen" data-gs-section className="mt-4 scroll-mt-28">
           <h2 className="border-b-2 border-ink pb-2 font-title text-[2rem] font-extrabold tracking-[-0.01em] sm:text-[2.625rem]">Regimens</h2>
           <p className="mt-2 font-serif text-[1.0625rem] italic text-muted">What the patient actually gets. Tap a code to open that drug.</p>
           <ul data-gs="combos" className="mt-5 grid gap-3 md:grid-cols-2">

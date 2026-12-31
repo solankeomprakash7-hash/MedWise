@@ -20,8 +20,8 @@ const DEPTHS: { id: DepthLevel; label: string; hint: string }[] = [
 ];
 const RANK: Record<DepthLevel, number> = { ward: 0, exam: 1, deep: 2 };
 
-type Ctx = { depth: DepthLevel; answers: Record<string, number>; setAnswer: (id: string, i: number) => void };
-const GuidedCtx = createContext<Ctx>({ depth: 'deep', answers: {}, setAnswer: () => {} });
+type Ctx = { depth: DepthLevel; answers: Record<string, number>; chose: Record<string, string>; setAnswer: (id: string, i: number, text: string) => void };
+const GuidedCtx = createContext<Ctx>({ depth: 'deep', answers: {}, chose: {}, setAnswer: () => {} });
 
 const DEPTH_KEY = 'bd-depth';
 
@@ -34,6 +34,8 @@ export function Guided({ children, lessonKey = 'lesson' }: { children: ReactNode
   const [dir, setDir] = useState(1);
   const [depth, setDepth] = useState<DepthLevel>('ward');
   const [answers, setAnswers] = useState<Record<string, number>>({});
+  // The words chosen, not just the position: a later question has different options.
+  const [chose, setChose] = useState<Record<string, string>>({});
   const [marks, setMarks] = useState<Record<number, 'got' | 'unsure'>>({});
   const top = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
@@ -59,7 +61,7 @@ export function Guided({ children, lessonKey = 'lesson' }: { children: ReactNode
   };
   const last = at === steps.length - 1;
   const unsure = Object.entries(marks).filter(([, v]) => v === 'unsure').map(([k]) => Number(k)).filter((i) => i < steps.length);
-  const ctx = useMemo<Ctx>(() => ({ depth, answers, setAnswer: (id, i) => setAnswers((a) => ({ ...a, [id]: i })) }), [depth, answers]);
+  const ctx = useMemo<Ctx>(() => ({ depth, answers, chose, setAnswer: (id, i, text) => { setAnswers((a) => ({ ...a, [id]: i })); setChose((c) => ({ ...c, [id]: text })); } }), [depth, answers, chose]);
 
   return (
     <GuidedCtx.Provider value={ctx}>
@@ -175,19 +177,19 @@ export function OneRule({ children }: { children?: ReactNode }) {
 
 /** Commit to an answer before the teaching. */
 export function Commit({ id, recall, question, options, answer, feedback = '' }: { id?: string; recall?: string; question: string; options: string; answer: string; feedback?: string }) {
-  const { answers, setAnswer } = useContext(GuidedCtx);
+  const { answers, chose, setAnswer } = useContext(GuidedCtx);
   const opts = options.split('|').map((s) => s.trim());
   const notes = feedback.split('|').map((s) => s.trim());
   const right = Number(answer) - 1; // answer is 1-based in lesson files
   const key = id ?? `commit:${question}`;
   const picked = answers[key];
-  const earlier = recall !== undefined ? answers[recall] : undefined;
+  const earlier = recall !== undefined ? chose[recall] : undefined;
   return (
     <div className="not-prose my-6 rounded-[12px] border border-ink bg-cream-raised p-4 sm:p-5">
       <p className="label !text-[0.75rem] text-red">{recall ? 'Decide again' : 'Your call first'}</p>
       <p className="mt-1 font-display text-[1.25rem] font-semibold leading-snug">{question}</p>
       {recall && earlier !== undefined && (
-        <p className="mt-2 text-[0.9375rem] text-ink-soft">At the start you chose: <strong>{opts[earlier] ?? '—'}</strong></p>
+        <p className="mt-2 text-[0.9375rem] text-ink-soft">At the start you chose: <strong>{earlier}</strong></p>
       )}
       <ul className="mt-4 grid list-none gap-2 p-0">
         {opts.map((o, i) => {
@@ -195,7 +197,7 @@ export function Commit({ id, recall, question, options, answer, feedback = '' }:
           const show = picked !== undefined;
           return (
             <li key={i}>
-              <button type="button" disabled={show} onClick={() => setAnswer(key, i)}
+              <button type="button" disabled={show} onClick={() => setAnswer(key, i, opts[i])}
                 className={cx('flex min-h-12 w-full items-center gap-3 rounded-[8px] border px-4 py-2.5 text-left text-[1.0625rem] leading-snug transition-colors',
                   !show ? 'border-rule-strong bg-cream hover:border-ink active:scale-[0.99]' : i === right ? 'border-green bg-green/10' : chosen ? 'border-red bg-red-wash/60' : 'border-rule opacity-60')}>
                 <span className="flex-1">{o}</span>
@@ -210,7 +212,7 @@ export function Commit({ id, recall, question, options, answer, feedback = '' }:
           <p className={cx('font-semibold', picked === right ? 'text-green' : 'text-red')}>{picked === right ? 'Right.' : 'Not the best choice.'}</p>
           {notes[picked] && <p className="mt-1 text-ink-soft">{notes[picked]}</p>}
           {picked !== right && notes[right] && <p className="mt-1 text-ink-soft"><strong>Best:</strong> {opts[right]}. {notes[right]}</p>}
-          {!recall && <p className="mt-2 text-[0.9375rem] text-muted">Keep going: we come back to this patient at the end.</p>}
+          {id?.endsWith('-first') && <p className="mt-2 text-[0.9375rem] text-muted">Keep going: we come back to this patient at the end.</p>}
         </motion.div>
       )}
     </div>

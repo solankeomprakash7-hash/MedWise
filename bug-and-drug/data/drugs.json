@@ -339,6 +339,7 @@
       }
     ],
     "dose_source": "sanford",
+    "label_checked": "2026-12",
     "renal_adjustment": "CrCl 10–30 mL/min: every 12 h. Below 10: every 24 h.",
     "hepatic_adjustment": "No adjustment.",
     "pregnancy": "Considered safe in pregnancy and breastfeeding; penicillins are first choice when they cover the infection.",
@@ -497,6 +498,7 @@
       }
     ],
     "dose_source": "sanford",
+    "label_checked": "2026-12",
     "renal_adjustment": "CrCl 10–30 mL/min: 625 mg every 12 h (avoid the 1 g tablet). Below 10: every 24 h.",
     "hepatic_adjustment": "Use with caution; cholestatic hepatitis risk. Avoid if a previous course caused jaundice.",
     "pregnancy": "Considered safe in pregnancy and breastfeeding; penicillins are first choice when they cover the infection.",
@@ -570,6 +572,7 @@
       }
     ],
     "dose_source": "sanford",
+    "label_checked": "2026-12",
     "renal_adjustment": "CrCl 15–29 mL/min: every 12 h. 5–14: every 24 h.",
     "hepatic_adjustment": "No adjustment.",
     "pregnancy": "Considered safe in pregnancy and breastfeeding; penicillins are first choice when they cover the infection.",
@@ -638,7 +641,8 @@
       }
     ],
     "dose_source": "sanford",
-    "renal_adjustment": "CrCl 20–40 mL/min: 4.5 g every 8 h (or 2.25 g every 6 h). Below 20: 2.25 g every 8 h. Extra dose after haemodialysis.",
+    "label_checked": "2026-12",
+    "renal_adjustment": "CrCl 20–40 mL/min: 4.5 g every 8 h (or 2.25 g every 6 h; 3.375 g every 6 h in hospital-acquired pneumonia). Below 20: 2.25 g every 8 h (every 6 h in hospital-acquired pneumonia). Extra 0.75 g after haemodialysis.",
     "hepatic_adjustment": "No adjustment.",
     "pregnancy": "Considered safe in pregnancy and breastfeeding; penicillins are first choice when they cover the infection.",
     "administration": [
@@ -778,7 +782,7 @@
       }
     ],
     "dose_source": "sanford",
-    "renal_adjustment": "CrCl 11–34 mL/min: every 12 h. 10 or below: every 24 h. After each haemodialysis: 2 g (or 2–3 g three times a week).",
+    "renal_adjustment": "CrCl 11–34 mL/min: every 12 h (US label: half the usual dose). 10 or below: every 24 h (US label: half the usual dose every 18–24 h). The first dose stays full. After each haemodialysis: 2 g (or 2–3 g three times a week).",
     "hepatic_adjustment": "No adjustment.",
     "pregnancy": "Considered safe in pregnancy and breastfeeding.",
     "administration": [
@@ -847,7 +851,7 @@
       }
     ],
     "dose_source": "sanford",
-    "renal_adjustment": "CrCl 10–50 mL/min: every 8–12 h. Below 10: every 12–24 h.",
+    "renal_adjustment": "CrCl 10–50 mL/min: every 8–12 h (US label: no more than 1 g a day at 30–59, 250 mg every 8–12 h at 15–29). Below 10: every 12–24 h (US label: 250 mg every 24 h).",
     "hepatic_adjustment": "No adjustment.",
     "pregnancy": "Considered safe in pregnancy and breastfeeding.",
     "administration": [
@@ -971,7 +975,8 @@
       }
     ],
     "dose_source": "sanford",
-    "renal_adjustment": "IV: CrCl 10–20 mL/min every 12 h; below 10 every 24 h. Oral: CrCl below 30, every 24 h.",
+    "label_checked": "2026-12",
+    "renal_adjustment": "IV: CrCl 10–20 mL/min, 750 mg every 12 h; below 10, 750 mg every 24 h. Oral: CrCl 10–29, usual dose every 24 h; below 10 without dialysis, every 48 h. Extra dose after haemodialysis.",
     "hepatic_adjustment": "No adjustment.",
     "pregnancy": "Considered safe in pregnancy and breastfeeding.",
     "administration": [
@@ -1323,6 +1328,7 @@
       }
     ],
     "dose_source": "sanford",
+    "label_checked": "2026-12",
     "renal_adjustment": "No adjustment; maximum 2 g a day if both kidney and liver function are poor.",
     "hepatic_adjustment": "No adjustment unless kidney function is also poor.",
     "pregnancy": "Considered safe in pregnancy and breastfeeding. Avoid in jaundiced newborns (displaces bilirubin).",
@@ -1425,6 +1431,7 @@
       }
     ],
     "dose_source": "sanford",
+    "label_checked": "2026-12",
     "renal_adjustment": "CrCl below 20 mL/min: halve the dose.",
     "hepatic_adjustment": "No adjustment.",
     "pregnancy": "Considered safe in pregnancy and breastfeeding.",
@@ -1501,7 +1508,7 @@
       }
     ],
     "dose_source": "sanford",
-    "renal_adjustment": "CrCl 21–60: 300 mg a day. 20 or below: 200 mg a day.",
+    "renal_adjustment": "CrCl 21–60: 300 mg a day (US label: 260 mg a day). 20 or below: 200 mg a day.",
     "hepatic_adjustment": "No adjustment.",
     "pregnancy": "Considered safe in pregnancy and breastfeeding.",
     "administration": [
@@ -1573,6 +1580,7 @@
       }
     ],
     "dose_source": "sanford",
+    "label_checked": "2026-12",
     "renal_adjustment": "CrCl below 30 mL/min: every 24 h.",
     "hepatic_adjustment": "No adjustment.",
     "pregnancy": "Considered safe in pregnancy and breastfeeding.",
@@ -1630,7 +1638,8 @@
       }
     ],
     "dose_source": "sanford",
-    "renal_adjustment": "CrCl 31–50: 1 g every 12 h. 16–30: 1 g every 24 h. 6–15: 500 mg every 24 h. Extra dose after haemodialysis.",
+    "label_checked": "2026-12",
+    "renal_adjustment": "CrCl 31–50: 1 g every 12 h. 16–30: 1 g every 24 h. 6–15: 500 mg every 24 h. 5 or below: 500 mg every 48 h. Extra dose after haemodialysis.",
     "hepatic_adjustment": "No adjustment.",
     "pregnancy": "Considered safe in pregnancy and breastfeeding.",
     "administration": [
@@ -1766,7 +1775,8 @@
       }
     ],
     "dose_source": "sanford",
-    "renal_adjustment": "CrCl 30–60: 2 g every 12 h. 11–29: 2 g every 24 h. 10 or below: 1 g every 24 h. Dose after dialysis.",
+    "label_checked": "2026-12",
+    "renal_adjustment": "If the usual dose is 2 g every 8 h: CrCl 30–60, 2 g every 12 h; 11–29, 2 g every 24 h; 10 or below, 1 g every 24 h. If it is 2 g every 12 h: 30–60, 2 g once daily; 11–29, 1 g once daily; 10 or below, 500 mg once daily. If it is 1 g every 12 h: 30–60, 1 g daily; 11–29, 500 mg daily; 10 or below, 250 mg daily. Dose after dialysis.",
     "hepatic_adjustment": "No adjustment.",
     "pregnancy": "Considered safe in pregnancy and breastfeeding.",
     "administration": [
@@ -2008,7 +2018,8 @@
       }
     ],
     "dose_source": "sanford",
-    "renal_adjustment": "CrCl 60–89: 400 mg every 6 h. 30–59: 300 mg every 6 h. 15–29: 200 mg every 6 h. Below 15: avoid unless dialysis is planned within 48 h.",
+    "label_checked": "2026-12",
+    "renal_adjustment": "If the usual dose is 500 mg every 6 h: CrCl 60–89, 400 mg every 6 h; 30–59, 300 mg every 6 h; 15–29, 200 mg every 6 h. If it is 1 g every 8 h: 60–89, 500 mg every 6 h; 30–59, 500 mg every 8 h; 15–29, 500 mg every 12 h. If it is 1 g every 6 h: 60–89, 750 mg every 8 h; 30–59, 500 mg every 6 h; 15–29, 500 mg every 12 h. Below 15: avoid unless dialysis is planned within 48 h.",
     "hepatic_adjustment": "No adjustment.",
     "pregnancy": "Limited human data with no known harm; use in pregnancy when clearly needed. Small amounts reach breast milk; generally considered compatible.",
     "administration": [
@@ -2074,6 +2085,7 @@
       }
     ],
     "dose_source": "sanford",
+    "label_checked": "2026-12",
     "renal_adjustment": "CrCl 26–50: usual dose every 12 h. 10–25: half dose every 12 h. Below 10: half dose every 24 h.",
     "hepatic_adjustment": "No adjustment.",
     "pregnancy": "Limited human data with no known harm; use in pregnancy when clearly needed. Small amounts reach breast milk; generally considered compatible.",
@@ -2148,7 +2160,8 @@
       }
     ],
     "dose_source": "sanford",
-    "renal_adjustment": "CrCl 30 or below: 500 mg once daily. Give after dialysis.",
+    "label_checked": "2026-12",
+    "renal_adjustment": "CrCl 30 or below: 500 mg once daily. Give after dialysis, or add 150 mg if it was given in the 6 h before.",
     "hepatic_adjustment": "No adjustment.",
     "pregnancy": "Limited human data with no known harm; use in pregnancy when clearly needed. Small amounts reach breast milk; generally considered compatible.",
     "administration": [
@@ -2301,6 +2314,7 @@
       }
     ],
     "dose_source": "sanford",
+    "label_checked": "2026-12",
     "renal_adjustment": "CrCl 10–30: usual first dose, then half. Below 10: usual first dose, then a quarter.",
     "hepatic_adjustment": "Reduce by 20–25% in severe liver disease.",
     "pregnancy": "Limited data in pregnancy; use only when no alternative covers the organism. Discuss with the infectious diseases team.",
@@ -2751,6 +2765,75 @@
       "who-aware-2023",
       "product-label",
       "emc-smpc"
+    ],
+    "reviewed": false,
+    "last_reviewed": null
+  },
+  {
+    "id": "cefepime-zidebactam",
+    "name": "Cefepime-zidebactam",
+    "aka": "FEP-ZID, WCK 5222",
+    "class": "newer-bl-bli",
+    "aware": "Not classified",
+    "aware_note": "Not in the WHO AWaRe 2025 list (approved in 2026). Treat it as a last-resort drug.",
+    "routes": [
+      "IV"
+    ],
+    "mechanism": "cell_wall",
+    "summary": "Cefepime with an enhancer that blocks a second binding protein: active in the laboratory against KPC, OXA-48 and NDM producers. Approved for complicated UTI only.",
+    "doses": [
+      {
+        "setting": "Complicated UTI, including pyelonephritis (eGFR 60 or above)",
+        "dose": "3 g (2 g + 1 g) IV every 8 h, each over 1 hour, for 7–10 days"
+      }
+    ],
+    "dose_source": "zaynich-label-2026",
+    "label_checked": "2026-12",
+    "renal_adjustment": "eGFR 30–59: 1.5 g every 8 h. 15–29: 1.5 g every 12 h. 8–14: 1.5 g every 24 h, after the session on dialysis days. The label uses eGFR (MDRD), not creatinine clearance. 1.5 g is 1 g cefepime + 0.5 g zidebactam.",
+    "hepatic_adjustment": "No adjustment expected: the liver clears less than 10%.",
+    "pregnancy": "No data for zidebactam in pregnancy; decades of cephalosporin use have not shown a clear risk. Cefepime reaches breast milk in small amounts; nothing is known for zidebactam. Discuss with the infectious diseases team.",
+    "administration": [
+      "Infuse over 1 hour in 100 mL of 0.9% saline, 5% dextrose or Ringer’s lactate.",
+      "Reconstitute the 3 g vial with 10 mL first; for 1.5 g, use 6.5 mL of the 13 mL.",
+      "Give within 12 h at room temperature, or 24 h in the fridge.",
+      "Do not mix with other drugs: compatibility is not established."
+    ],
+    "toxicities": [
+      "Diarrhoea, headache, high blood pressure, low potassium (the commonest, 2% or more)",
+      "Encephalopathy, myoclonus and seizures, mainly when the dose is not reduced in kidney failure (cefepime)",
+      "Allergy",
+      "C. difficile infection",
+      "Raised INR; positive direct Coombs’ test"
+    ],
+    "monitoring": [
+      "Kidney function and the dose, especially in older patients.",
+      "New confusion or jerks: stop it and look for cefepime toxicity.",
+      "Potassium."
+    ],
+    "interactions": [
+      "Aminoglycosides: more risk to kidneys and hearing; monitor kidney function.",
+      "Furosemide and other strong diuretics: monitor kidney function.",
+      "Some urine glucose tests read falsely positive; use a glucose oxidase test."
+    ],
+    "quirks": [
+      "Zidebactam does not block NDM itself: it hits PBP2 while cefepime hits PBP3, and the pair kills even when NDM is present.",
+      "Its trial compared it with meropenem in complicated UTI: success (cure plus cleared urine) 89.0% vs 68.4%; clinical cure was similar (96.8% vs 94.9%). It was not a trial of carbapenem-resistant infection."
+    ],
+    "india_notes": [
+      "Discovered in India (Wockhardt) and approved by CDSCO in May 2026 for complicated UTI, including pyelonephritis.",
+      "In 570 Indian carbapenemase-producing E. coli and Klebsiella, over 99% were inhibited at 8 mg/L or less, NDM producers included.",
+      "Keep it for proven or strongly suspected resistant infection, with microbiology or infectious diseases advice."
+    ],
+    "brands": [
+      "Zaynich"
+    ],
+    "sources": [
+      "zaynich-label-2026",
+      "enhance-1-2026",
+      "fep-zid-india-2023",
+      "fep-zid-global-2026",
+      "fep-zid-sentry-2022",
+      "who-aware-2023"
     ],
     "reviewed": false,
     "last_reviewed": null
@@ -3225,7 +3308,8 @@
       }
     ],
     "dose_source": "sanford",
-    "renal_adjustment": "CrCl 30–50: 250–500 mg every 12 h. Below 30: 250–500 mg every 18–24 h.",
+    "label_checked": "2026-12",
+    "renal_adjustment": "Oral: CrCl 30–50, 250–500 mg every 12 h; 5–29, 250–500 mg every 18 h; on dialysis, 250–500 mg every 24 h after the session. IV: no change at 30 or above; 5–29, 200–400 mg every 18–24 h.",
     "hepatic_adjustment": "No adjustment.",
     "pregnancy": "Generally avoided in pregnancy and breastfeeding because of joint-cartilage effects in young animals. Human data are reassuring, so use when the benefit is clear and nothing else covers the organism.",
     "administration": [
@@ -3320,7 +3404,8 @@
       }
     ],
     "dose_source": "sanford",
-    "renal_adjustment": "CrCl 20–49: 750 mg every 48 h. 10–19: 750 mg, then 500 mg every 48 h.",
+    "label_checked": "2026-12",
+    "renal_adjustment": "If the usual dose is 750 mg once daily: CrCl 20–49, 750 mg every 48 h; 10–19, 750 mg, then 500 mg every 48 h. If it is 500 mg once daily: 20–49, 500 mg, then 250 mg every 24 h; 10–19, 500 mg, then 250 mg every 48 h.",
     "hepatic_adjustment": "No adjustment.",
     "pregnancy": "Generally avoided in pregnancy and breastfeeding because of joint-cartilage effects in young animals. Human data are reassuring, so use when the benefit is clear and nothing else covers the organism.",
     "administration": [
@@ -3911,6 +3996,10 @@
     "summary": "A long-acting macrolide for atypicals, enteric fever, shigellosis, Campylobacter and chlamydia.",
     "doses": [
       {
+        "setting": "Community-acquired pneumonia, mild (US label)",
+        "dose": "500 mg orally on day 1, then 250 mg once daily on days 2–5"
+      },
+      {
         "setting": "Scrub typhus in pregnancy or doxycycline intolerance",
         "dose": "500 mg orally once daily for 5 days"
       },
@@ -4015,7 +4104,8 @@
       }
     ],
     "dose_source": "sanford",
-    "renal_adjustment": "CrCl below 30: halve the dose or double the interval.",
+    "label_checked": "2026-12",
+    "renal_adjustment": "CrCl below 30: halve the dose. With ritonavir or atazanavir: halve it at 30–60, and give a quarter below 30.",
     "hepatic_adjustment": "Use with caution; avoid if both liver and kidneys are impaired.",
     "pregnancy": "Avoid in pregnancy, especially the first trimester, unless no alternative; prefer azithromycin. Acceptable while breastfeeding.",
     "administration": [
@@ -4156,7 +4246,7 @@
     ],
     "dose_source": "sanford",
     "renal_adjustment": "No adjustment.",
-    "hepatic_adjustment": "Reduce the dose in severe liver disease.",
+    "hepatic_adjustment": "US label: a routine change may not be needed; check liver enzymes in severe liver disease. Some references reduce the dose.",
     "pregnancy": "Considered safe in pregnancy. Compatible with breastfeeding; watch the infant for diarrhoea.",
     "administration": [
       "Excellent oral absorption (about 90%).",
@@ -4261,6 +4351,7 @@
       }
     ],
     "dose_source": "sanford",
+    "label_checked": "2026-12",
     "renal_adjustment": "No adjustment.",
     "hepatic_adjustment": "Use with caution.",
     "pregnancy": "Avoid after about 15 weeks of pregnancy and in children under 8: tetracyclines stain developing teeth and slow bone growth. Short courses are acceptable while breastfeeding. For scrub typhus in pregnancy, use azithromycin.",
@@ -4965,6 +5056,7 @@
       }
     ],
     "dose_source": "sanford",
+    "label_checked": "2026-12",
     "renal_adjustment": "No adjustment (metabolites build up in kidney failure; watch blood counts closely).",
     "hepatic_adjustment": "No adjustment in mild to moderate impairment.",
     "pregnancy": "Limited data in pregnancy; use only if the benefit clearly outweighs the risk.",
@@ -5270,7 +5362,7 @@
     ],
     "dose_source": "sanford",
     "renal_adjustment": "No adjustment.",
-    "hepatic_adjustment": "Severe liver disease: reduce to a third of the dose, or give every 12 h.",
+    "hepatic_adjustment": "Severe liver disease (Child-Pugh C): halve the dose (US label). Some references go lower, to a third.",
     "pregnancy": "Considered safe in pregnancy, including for bacterial vaginosis and trichomoniasis. Avoid the single 2 g dose while breastfeeding, or pause breastfeeding for 12–24 h after it.",
     "administration": [
       "Nearly 100% absorbed: give orally whenever the gut works.",
@@ -5686,7 +5778,7 @@
       }
     ],
     "dose_source": "sanford",
-    "renal_adjustment": "Avoid if eGFR is below 30 (a short course may be used with caution at 30–44): it stops reaching the urine and toxicity rises.",
+    "renal_adjustment": "Avoid if eGFR is below 30: it stops reaching the urine and toxicity rises. 30–44: a short course may be used with caution. The US label says avoid below 60.",
     "hepatic_adjustment": "Avoid in active liver disease.",
     "pregnancy": "Safe in the first and second trimesters. Avoid from 36 weeks and in labour (haemolysis in the newborn), and in G6PD deficiency.",
     "administration": [
@@ -5891,6 +5983,7 @@
       }
     ],
     "dose_source": "sanford",
+    "label_checked": "2026-12",
     "renal_adjustment": "CrCl 15–30: half the dose. Below 15: avoid unless dialysis is available and levels can be monitored.",
     "hepatic_adjustment": "Avoid in severe liver disease.",
     "pregnancy": "Avoid in the first trimester (folate antagonist; if essential, give high-dose folic acid) and near term (kernicterus). Used in pregnancy for Pneumocystis when needed. Avoid while breastfeeding a jaundiced, premature or G6PD-deficient infant.",
