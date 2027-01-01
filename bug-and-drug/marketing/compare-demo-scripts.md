@@ -70,39 +70,37 @@ For an Instagram Live, a class, a ward teaching session or a long video.
 
 ---
 
-## 3. Reel 2: pip-taz vs meropenem (about 41 seconds)
+## 3. Reel 2: pip-taz vs meropenem (about 36 seconds)
 
 | Say | Show | Text on screen |
 |---|---|---|
-| "ESBL in the blood. Pip-taz sensitive. Your pick?" | You, holding a made-up report | ESBL. PIP-TAZ "S". YOUR PICK? |
-| "I'll put pip-taz next to meropenem in Bug and Drug." | Tap the pair in Compare | PIP-TAZ vs MEROPENEM |
-| "ESBL row. Meropenem covers, pip-taz only partly." | Zoom on the ESBL row | ESBL: COVERS vs PARTLY |
-| "That's the MERINO trial, 2018." | The app's ESBL lesson | MERINO, 2018 |
-| "More deaths by day 30 with pip-taz." | Same screen | MORE DEATHS WITH PIP-TAZ |
-| "So for a serious ESBL infection, I'd go meropenem." | You | SERIOUS ESBL: MEROPENEM |
-| "But meropenem isn't simply the bigger drug." | Back to the table | BIGGER? NOT ALWAYS |
-| "Enterococcus faecalis? Pip-taz covers it. Meropenem doesn't." | Enterococcus row | E. FAECALIS: PIP-TAZ |
-| "Gut anaerobes, they both cover." | Anaerobes row | ANAEROBES: BOTH |
-| "You don't need metronidazole just for that." | You, crossing it off a chart | METRONIDAZOLE? SKIP IT HERE |
-| "And they both miss MRSA." | MRSA row | MRSA: NEITHER |
-| "Your patient's on vancomycin? Pip-taz adds kidney risk." | Key interactions | + VANCOMYCIN: KIDNEY RISK |
-| "On valproate? Meropenem drops the level within a day." | Key interactions, other side | + VALPROATE: LEVEL DROPS |
-| "Avoid that pair." | Same screen | AVOID MERO + VALPROATE |
-| "Save this for your next ICU night." | You | SAVE THIS |
-| "Now, ESBL in the blood. Same pick?" | Same frame as the start | SAME PICK? |
+| "The lab says sensitive. Your patient can still die." | Your face close up. Slam a sample report on the table, finger on the S | LAB SAYS S. PATIENT DIES? |
+| "ESBL E. coli, in the blood. Pip-taz: sensitive." | Close-up of the report, circle the S in red | ESBL. PIP-TAZ = S |
+| "So you give pip-taz, right?" | You, holding up the vial | GIVE IT? |
+| "The MERINO trial tested exactly that." | Cut to black, text only | MERINO, JAMA 2018 |
+| "By day 30, 12% had died on pip-taz." | Big number, red | PIP-TAZ: 12.3% |
+| "On meropenem? 4%." | Second number beside it, green. Stay silent for one beat | MEROPENEM: 3.7% |
+| "So for serious ESBL infection, meropenem." | You, calm | SERIOUS ESBL: MEROPENEM |
+| "But don't put everyone on it. Watch this." | You, then lift the phone to camera | NOT FOR EVERYONE |
+| "Enterococcus faecalis? Pip-taz covers it. Meropenem misses it." | App, Compare, Enterococcus row, zoomed in | MEROPENEM MISSES THIS |
+| "Patient on valproate? Meropenem crashes the level, and seizures can follow." | App, Key interactions, zoomed in | + VALPROATE: SEIZURES |
+| "Two drugs, one screen, in Bug and Drug. Link in bio." | App, both drug cards | COMPARE ANY TWO |
+| "So, the lab says sensitive. Do you still trust it?" | Same shot as the start, finger on the S | STILL TRUST THE S? |
 
-**Other openings to test:** "Meropenem misses a bug that pip-taz covers. Can you name it?" / "Stop reaching for meropenem because the patient looks sick."
+**Other openings to test:** "Pip-taz sensitive. 23 of 187 patients still died." / "Meropenem misses a bug that pip-taz covers. Can you name it?"
 
 **Caption**
-> The report says pip-taz sensitive. The bug is an ESBL, and it's in the blood. Do you trust the S?
+> The lab says S. Would you still give pip-taz?
 >
-> MERINO (2018) is why many of us don't: 30-day mortality was higher with pip-taz than with meropenem.
+> In MERINO (JAMA 2018), patients had ceftriaxone-resistant E. coli or Klebsiella in the blood, and the lab called pip-taz sensitive. Deaths by day 30: 23 of 187 on pip-taz, 7 of 191 on meropenem.
 >
-> But meropenem misses Enterococcus faecalis, and it wrecks valproate levels. Bigger isn't the same as better.
+> But meropenem misses Enterococcus faecalis and crashes valproate levels. Compare before you choose. Link in bio.
 >
-> Which two drugs should I compare next? Tell me below.
+> Save this for your next ICU night.
 >
 > For education only. Follow your local antibiogram, hospital policy and treating consultant.
+
+**If someone argues:** "Fair. MERINO is debated: the groups weren't perfectly balanced, and it studied bloodstream infection, not every ESBL urine culture. That's why I said serious infection."
 
 Never show a real patient's report or name. Make one up and write SAMPLE on it.
 
