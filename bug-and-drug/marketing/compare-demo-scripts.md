@@ -88,6 +88,20 @@ The hook is typed on screen: **POV: your consultant asks "why meropenem, why not
 | 20-23 s | Consultant leans in to look at your phone | Consultant: "Which app is that?" | BUG & DRUG: COMPARE. LINK IN BIO |
 | 23-25 s | Cut to your frozen face, same as the first frame | "So, why meropenem?" | Loops to the start |
 
+### Tablet version (Compare on a tablet, filmed on a phone)
+Same hook and same first 3 seconds. The questions follow the order of the page, so you only ever scroll down.
+
+| Time | Phone camera sees | Sound | Text on screen |
+|---|---|---|---|
+| 0-1 s | Your frozen face, tablet held flat against your chest, screen hidden | Consultant, off camera: "Why meropenem?" | POV: your consultant asks "why meropenem, why not pip-taz?" |
+| 1-3 s | Colleagues slowly turn to look | Silence, one monitor beep | Same line stays |
+| 3-5 s | Over your shoulder: you tilt the tablet down, Coverage table already on screen | One tap | *10 seconds to answer* |
+| 5-9 s | Close on the tablet, finger under the ESBL row, hand covering the rows below | "ESBL in the blood, sir. Pip-taz covers it only partly." | ESBL: PARTLY vs COVERS |
+| 9-13 s | Face, then one swipe down to Renal impairment | "Clearance 30?" / "Usual dose, every 12 hours." | KIDNEY DOSE: FOUND |
+| 13-18 s | Face drops, one more swipe down to Key interactions | "He's on valproate." / "Then avoid meropenem, sir. Valproate levels crash." | MEROPENEM + VALPROATE: AVOID |
+| 18-21 s | Consultant's hand pulls the tablet towards them | "Which app is that?" | BUG & DRUG: COMPARE. LINK IN BIO |
+| 21-23 s | Your frozen face, same as the first frame | "So, why meropenem?" | Loops to the start |
+
 **Other typed hooks for the same video**
 - When the consultant says "justify your antibiotic" and the whole unit turns to look at you
 - Nobody: / Consultant at 8 am: "Why meropenem?"
