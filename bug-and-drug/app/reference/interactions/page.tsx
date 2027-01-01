@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { LookupScreen } from '@/components/reference';
+import { LookupHero } from '@/components/LookupHero';
 import { InteractionChecker } from '@/components/interactions/InteractionChecker';
 import { loadDrugs, loadInteractions, loadSources } from '@/lib/content';
 
@@ -14,8 +14,8 @@ export default function InteractionsPage() {
   const drugs = loadDrugs()
     .map((d) => ({ id: d.id, name: d.name, lines: d.interactions ?? [], sources: (d.sources ?? []).map((s) => src.get(s) ?? s) }));
   return (
-    <LookupScreen active="/reference/interactions" title="Interaction checker" intro="Pick an antibiotic to see what it clashes with, or add the patient’s medicines to check them. Each interaction cites its drug label.">
+    <LookupHero active="/reference/interactions" kicker="From the drug labels" title="Interaction checker" lead="Pick an antibiotic to see what it clashes with, or add the patient’s medicines and check them together.">
       <InteractionChecker abx={drugs} rows={rows} />
-    </LookupScreen>
+    </LookupHero>
   );
 }

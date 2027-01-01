@@ -1,3 +1,5 @@
+import { faqs } from '@/content/faq';
+import { FaqList } from '@/components/FaqList';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Container } from '@/components/ui';
@@ -143,16 +145,7 @@ export default function GuidePage() {
           </Section>
 
           <Section id="faq" title="Questions">
-            <dl className="grid gap-5">
-              {[
-                ['Do I need to sign in?', 'No. Pick a bug, every drug and organism page, the free lessons and most of Practice work straight away. Sign in only to keep progress across devices or to buy Pro.'],
-                ['Is this advice for my patient?', 'No. It is for learning. For a patient in front of you, follow your local antibiogram, hospital policy and treating consultant.'],
-                ['Where do the ratings come from?', `All ${(loadDrugs().length * loadOrganisms().length).toLocaleString('en-IN')} coverage ratings come from standard references (ICMR, WHO AWaRe, Harrison's, Sanford, IDSA). Each rating shows its source when you tap it.`],
-                ['I think something is wrong.', 'Please tell us the page and what your source says. Every correction is checked and fixed.'],
-              ].map(([q, a]) => (
-                <div key={q}><dt className="font-semibold">{q}</dt><dd className="mt-1 text-ink-soft">{a}</dd></div>
-              ))}
-            </dl>
+            <div className="grid gap-7">{faqs().map((g) => <div key={g.title}><h3 className="mb-3 text-[1.1875rem] font-bold">{g.title}</h3><FaqList items={g.items} /></div>)}</div>
             <p className="mt-6"><Link href="/contact">Contact us</Link> · <Link href="/about">About the founder</Link></p>
           </Section>
         </article>

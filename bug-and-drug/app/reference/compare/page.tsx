@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { LookupScreen } from '@/components/reference';
+import { LookupHero } from '@/components/LookupHero';
 import { DrugCompare } from '@/components/compare/DrugCompare';
 
 export const metadata: Metadata = {
@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 
 export default function ComparePage() {
   return (
-    <LookupScreen active="/reference/compare" title="Compare two antibiotics" intro="Which to choose when, what only one covers, and dose, renal dose, pregnancy and side effects side by side.">
+    <LookupHero active="/reference/compare" kicker="Side by side" title="Compare two antibiotics" lead="Which to choose when, what only one of them covers, and how the doses and safety differ.">
       <DrugCompare />
-    </LookupScreen>
+    </LookupHero>
   );
 }

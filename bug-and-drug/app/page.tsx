@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { faqs } from '@/content/faq';
+import { FaqList } from '@/components/FaqList';
 import { AUTHOR, JsonLd, ORGANIZATION, WEBSITE_ID, absUrl } from '@/lib/seo';
 import { Baby, BookOpen, Check, FlaskConical, Grid3x3, Minus, Pill, Stethoscope } from 'lucide-react';
 import { AgarPlate, type PlateData } from '@/components/plate/AgarPlate';
@@ -117,6 +119,8 @@ export default function Landing() {
   const cell = (v: string | boolean) =>
     v === true ? <Check aria-label="Included" className="mx-auto size-5 text-green" /> : v === false ? <Minus aria-label="Not included" className="mx-auto size-5 text-rule-strong" /> : <span className="text-[1rem]">{v}</span>;
 
+  const faq = faqs();
+
   return (
     <div className="aud-fade">
       <script dangerouslySetInnerHTML={{ __html: AUDIENCE_BOOT }} />
@@ -124,6 +128,7 @@ export default function Landing() {
         ORGANIZATION,
         { '@type': 'WebSite', '@id': WEBSITE_ID, url: absUrl('/'), name: 'MedWise Bug & Drug', inLanguage: 'en-IN', publisher: { '@id': ORGANIZATION['@id'] } },
         { '@type': 'WebPage', '@id': absUrl('/'), url: absUrl('/'), name: 'Antibiotic Spectrum, Coverage & Clinical Drug Guide', isPartOf: { '@id': WEBSITE_ID }, author: AUTHOR, inLanguage: 'en-IN' },
+        { '@type': 'FAQPage', '@id': `${absUrl('/')}#faq`, mainEntity: faq.flatMap((g) => g.items).map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
       ]} />
       {/* The bench: the question, and a plate that answers it */}
       <section className="relative overflow-hidden bg-bench text-bench-ink">
@@ -402,7 +407,7 @@ export default function Landing() {
                   <tr className="bg-ink text-cream">
                     <th scope="col" className="p-3 text-[0.875rem] font-semibold">What you get</th>
                     <th scope="col" className="w-[28%] p-3 text-center text-[0.875rem] font-semibold">Free</th>
-                    <th scope="col" className="w-[30%] p-3 text-center text-[0.875rem] font-semibold text-agar-deep">{offer.name}</th>
+                    <th scope="col" className="w-[30%] p-3 text-center text-[0.875rem] font-semibold text-agar">{offer.name}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -442,6 +447,15 @@ export default function Landing() {
             </ul>
           </div>
           <CollegeSignup fallbackEmail={business().email} roles={COLLEGE.roles} />
+        </Container>
+      </section>
+
+      <section id="faq" aria-labelledby="faq-h" className="reveal scroll-mt-24 border-t border-rule bg-paper/60 py-16 sm:py-24">
+        <Container>
+          <h2 id="faq-h" className="text-[2.1rem] leading-[1.04] sm:text-5xl">Questions people ask</h2>
+          <div className="mt-8 grid items-start gap-8 lg:grid-cols-3 lg:gap-6">
+            {faq.map((g) => <div key={g.title}><h3 className="mb-3 text-[1.25rem] font-bold">{g.title}</h3><FaqList items={g.items} /></div>)}
+          </div>
         </Container>
       </section>
     </div>
