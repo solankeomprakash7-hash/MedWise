@@ -70,35 +70,36 @@ For an Instagram Live, a class, a ward teaching session or a long video.
 
 ---
 
-## 3. Reel 2: Compare demo, pip-taz vs meropenem (about 35 seconds)
+## 3. Reel 2: the rounds skit, pip-taz vs meropenem (about 25 seconds)
 
-The phone screen fills the frame from the first second. Your voice runs over it.
+Format: a rounds skit that turns into a Compare demo. You don't talk to the camera.
+The hook is typed on screen: **POV: your consultant asks "why meropenem, why not pip-taz?"**
 
-| Say | Do on the phone | Text on screen |
-|---|---|---|
-| "Pip-taz or meropenem? Watch my phone." | Phone already in frame, Compare open, thumb moving | PIP-TAZ or MEROPENEM? |
-| "I tap the first drug. Pip-taz." | Tap card A, pick piperacillin-tazobactam | 1. PICK A DRUG |
-| "Tap the second. Meropenem." | Tap card B, pick meropenem | 2. PICK ANOTHER |
-| "And it tells me which to choose, and when." | Scroll to the Which to choose box, hold | WHICH TO CHOOSE |
-| "Need Enterococcus? Pip-taz. Serious ESBL? Meropenem." | Finger on each line as you say it | ENTEROCOCCUS / ESBL |
-| "Scroll. Every bug group, side by side." | Scroll the Coverage table slowly | WHAT COVERS WHAT |
-| "Green covers. Yellow, partly. Red, no." | Zoom in on the coloured marks | GREEN / YELLOW / RED |
-| "The shaded rows are where they differ." | Finger on the shaded ESBL row | SHADED = DIFFERENT |
-| "Keep going. Doses for both." | Scroll to Adult dose | DOSE |
-| "Creatinine's up? Kidney doses, right here." | Scroll to Renal impairment | KIDNEY DOSE |
-| "And interactions. Meropenem with valproate? Avoid." | Scroll to Key interactions, zoom in | INTERACTIONS |
-| "That's two drug pages on one screen." | Quick scroll back to the top | 2 DRUGS, 1 SCREEN |
-| "Now you try. Link in bio." | Swap the drugs with the middle button | TRY IT: LINK IN BIO |
-| "Comment two drugs, and I'll compare them next." | Your face, or the two cards | WHICH TWO NEXT? |
+| Time | Picture | Sound | Text on screen |
+|---|---|---|---|
+| 0-1 s | Tight on your face, already frozen. Eyes slide sideways | Consultant, off camera: "Why meropenem?" | POV: your consultant asks "why meropenem, why not pip-taz?" |
+| 1-3 s | Two colleagues slowly turn to look at you | Silence, one monitor beep | Same line stays |
+| 3-5 s | Hands: phone slides out from behind the case file, Compare already open | One tap | *10 seconds to answer* |
+| 5-9 s | Screen: tap Piperacillin-tazobactam vs Meropenem, zoom on the ESBL row | You: "ESBL in the blood, sir. Pip-taz covers it only partly." | ESBL: COVERS vs PARTLY |
+| 9-11 s | Your small proud smile | Consultant: "He's on valproate." | The smile drops |
+| 11-15 s | Screen: Key interactions, zoom on valproate | You: "Then avoid meropenem, sir. Valproate levels crash." | MEROPENEM + VALPROATE: AVOID |
+| 15-17 s | Your face again, eyes closed | Consultant: "Next bed. Meropenem, clearance 30?" | NOT AGAIN |
+| 17-20 s | Screen: Renal impairment, zoom on meropenem | You, faster: "Usual dose, every 12 hours." | KIDNEY DOSE: FOUND |
+| 20-23 s | Consultant leans in to look at your phone | Consultant: "Which app is that?" | BUG & DRUG: COMPARE. LINK IN BIO |
+| 23-25 s | Cut to your frozen face, same as the first frame | "So, why meropenem?" | Loops to the start |
 
-**Other openings to test:** "You have two antibiotics and one patient. Watch this." / "Stop opening two tabs to compare two antibiotics."
+**Other typed hooks for the same video**
+- When the consultant says "justify your antibiotic" and the whole unit turns to look at you
+- Nobody: / Consultant at 8 am: "Why meropenem?"
+
+**Filming alone?** Play both people: coat and glasses for the consultant, and film that side from a low angle.
 
 **Caption**
-> Pip-taz or meropenem? Put them side by side.
+> Tag the co-resident who looks at the floor when this question comes.
 >
-> Which to choose, what each one covers, doses, kidney doses and interactions, all on one screen in MedWise Bug & Drug.
+> Two antibiotics, side by side: what covers what, kidney doses, interactions. It's Compare in MedWise Bug & Drug, link in bio.
 >
-> Try it: link in bio. Then comment two drugs and I'll compare them next.
+> What's the question your consultant always asks?
 >
 > For education only. Follow your local antibiogram, hospital policy and treating consultant.
 
