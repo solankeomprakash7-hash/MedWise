@@ -65,7 +65,7 @@ const NAV_STYLE = {
 export function SiteHeader({ showPricing = false }: { showPricing?: boolean }) {
   const path = usePathname();
   // mw_si=1 is set by the server at sign-in, so the header knows without loading Firebase.
-  const { signedIn, pro } = usePlan();
+  const { ready, signedIn, pro } = usePlan();
   const cta = showPricing ? { label: 'Unlock Pro', short: 'Unlock', href: '/pricing' } : { label: 'Join the waitlist', short: 'Waitlist', href: '/waitlist' };
   const icon = (href: string) => cx('inline-flex size-11 items-center justify-center rounded-[8px] transition-colors hover:text-bench-ink', isActive(path, href) ? 'text-agar' : 'text-bench-muted');
   const tabs: PillNavItem[] = NAV.map((n) => ({ label: n.label, href: n.href }));
@@ -99,7 +99,8 @@ export function SiteHeader({ showPricing = false }: { showPricing?: boolean }) {
           ) : (
           <Link
               href={cta.href}
-              className="ml-1 inline-flex min-h-10 items-center rounded-full bg-agar px-3 sm:ml-1.5 sm:px-4 text-[0.875rem] font-semibold text-ink shadow-[0_6px_18px_-8px_var(--color-agar)] transition-transform active:scale-[0.97]"
+              // Until we know who this is, the button keeps its place but does not show: a member should never see it.
+              className={cx('ml-1 inline-flex min-h-10 items-center rounded-full bg-agar px-3 sm:ml-1.5 sm:px-4 text-[0.875rem] font-semibold text-ink shadow-[0_6px_18px_-8px_var(--color-agar)] transition-transform active:scale-[0.97]', !ready && 'invisible')}
             >
               <span className="sm:hidden lg:max-xl:inline">{cta.short}</span><span className="hidden sm:inline lg:max-xl:hidden">{cta.label}</span>
             </Link>

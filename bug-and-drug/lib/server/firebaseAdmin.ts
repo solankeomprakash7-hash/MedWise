@@ -2,14 +2,15 @@
    Needs FIREBASE_SERVICE_ACCOUNT (the service-account JSON on one line) in the hosting environment. */
 import { cert, getApps, initializeApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
-import { getFirestore } from 'firebase-admin/firestore';
+import { initializeFirestore } from 'firebase-admin/firestore';
 import config from '@/firebase-config.json';
 
 export const adminConfigured = () => !!process.env.FIREBASE_SERVICE_ACCOUNT?.trim();
 
 export function admin() {
   if (!getApps().length) initializeApp({ credential: cert(JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT!)) });
-  return { auth: getAuth(), db: getFirestore(config.firestoreDatabaseId) };
+  // preferRest: plain HTTPS calls instead of loading gRPC, which made the first request after a quiet spell slow.
+  return { auth: getAuth(), db: initializeFirestore(getApps()[0], { preferRest: true }, config.firestoreDatabaseId) };
 }
 
 // Keys as pasted into the hosting settings, without stray spaces or quotes (a common copy-paste slip).

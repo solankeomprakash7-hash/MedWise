@@ -16,18 +16,23 @@ export async function POST(req: Request) {
   let decoded;
   try { decoded = await auth.verifyIdToken(idToken); } catch { return json({ error: 'Sign-in expired. Please try again.' }, 401); }
   if (!decoded.email_verified) return json({ error: 'Please verify your email first.' }, 403);
-  if (Date.now() / 1000 - decoded.auth_time > 5 * 60) return json({ error: 'Please sign in again.' }, 401);
+  const jar = await cookies();
+  // A new session needs a fresh sign-in. Someone already signed in on this device may extend their own session,
+  // so a person who uses the app is not signed out every 14 days.
+  if (Date.now() / 1000 - decoded.auth_time > 5 * 60) {
+    const mine = jar.get(SESSION_COOKIE)?.value;
+    const uid = mine ? await auth.verifySessionCookie(mine, true).then((d) => d.uid, () => null) : null;
+    if (uid !== decoded.uid) return json({ error: 'Please sign in again.' }, 401);
+  }
 
-  const cookie = await auth.createSessionCookie(idToken, { expiresIn: DAYS * 86_400_000 });
   const ref = db.doc(`users/${decoded.uid}`);
-  const snap = await ref.get();
+  const [cookie, snap] = await Promise.all([auth.createSessionCookie(idToken, { expiresIn: DAYS * 86_400_000 }), ref.get()]);
   const utm = sanitizeUtm(body.utm);
   const patch: Record<string, unknown> = { email: decoded.email ?? null };
   if (!snap.get('bugDrugJoined')) patch.bugDrugJoined = new Date().toISOString();
   if (!snap.get('bugDrugUtm') && utm) patch.bugDrugUtm = utm;
-  await ref.set(patch, { merge: true });
+  if (snap.get('email') !== patch.email || Object.keys(patch).length > 1) await ref.set(patch, { merge: true });
 
-  const jar = await cookies();
   const opts = { maxAge: DAYS * 86_400, path: '/', sameSite: 'lax' as const, secure: process.env.NODE_ENV === 'production' };
   jar.set(SESSION_COOKIE, cookie, { ...opts, httpOnly: true });
   jar.set(SIGNED_IN_FLAG, '1', opts);

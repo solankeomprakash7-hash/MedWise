@@ -1,11 +1,11 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { Button } from '../ui';
+import { withBase } from '@/lib/base';
 import { EMAIL_KEY, startSession } from './SignIn';
 
 export function FinishSignIn() {
-  const router = useRouter();
   const next = useSearchParams().get('next') || '/account';
   const [needEmail, setNeedEmail] = useState(false);
   const [email, setEmail] = useState('');
@@ -19,7 +19,7 @@ export function FinishSignIn() {
       const cred = await signInWithEmailLink(auth, addr, location.href);
       localStorage.removeItem(EMAIL_KEY);
       await startSession(await cred.user.getIdToken());
-      router.replace(next.startsWith('/') ? next : '/account'); router.refresh();
+      location.replace(withBase(next.startsWith('/') ? next : '/account'));
     } catch (e) {
       setMsg((e as { code?: string }).code === 'auth/invalid-action-code' ? 'This link has expired or was already used. Please ask for a new one.' : 'Could not sign you in. Please ask for a new link.');
     }
