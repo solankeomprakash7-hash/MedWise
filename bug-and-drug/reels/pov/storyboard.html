@@ -1,0 +1,43 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:B;src:url(../48-hours/bricolage.woff2);font-weight:200 800}
+*{box-sizing:border-box;margin:0}body{width:1560px;background:#e9e6df;color:#17181b;font-family:B,sans-serif;padding:52px 48px 56px}
+h1{font-size:64px;font-weight:800;letter-spacing:-.025em;line-height:1}.sub{font-size:27px;color:#55534d;margin:12px 0 36px;font-weight:500}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 36px}
+.v{position:relative;width:464px;height:825px;border-radius:18px;overflow:hidden;background:#121315}.w{position:absolute;width:360px;height:640px;transform:scale(1.289);transform-origin:0 0;color:#f4f2ec}
+.w:before{content:"";position:absolute;width:520px;height:520px;left:-80px;top:220px;border-radius:50%;background:radial-gradient(#5b47d650,#5b47d600 68%)}
+.w>*{position:absolute}.t{left:24px;width:316px;font-weight:800;letter-spacing:-.025em;line-height:1.02}
+.k{color:#a796ff}.no{color:#ff8b7e}.ok{color:#6fd3a0}.s{color:#c9c6d2;font-weight:600;letter-spacing:-.005em}
+
+.wd{left:0;top:0;width:360px;height:640px;background:linear-gradient(#14181c,#0d0f12 45%,#1b130d 46%,#100b08)}
+.lamp{left:150px;top:-60px;width:330px;height:330px;border-radius:50%;background:radial-gradient(#ffcf8738,#ffcf8700 70%)}
+.cap{left:20px;width:320px;top:92px;text-align:center;font-weight:700;font-size:19px;line-height:1.2;color:#fff;text-shadow:0 1px 5px #000}
+.lt{left:-26px;top:176px;width:412px;height:420px;perspective:900px}.sc{position:absolute;left:28px;top:0;width:356px;height:224px;background:#050507;border:7px solid #1f2024;border-radius:13px 13px 0 0;transform:rotateY(9deg) rotateZ(-4deg);overflow:hidden;box-shadow:0 0 70px #5b47d640}
+.kb{position:absolute;left:16px;top:226px;width:384px;height:170px;transform:rotateZ(-4deg) perspective(600px) rotateX(38deg);transform-origin:50% 0;background:#2a2c31;border-radius:4px 4px 16px 16px;padding:12px 20px}.kb i{display:inline-block;width:25px;height:19px;margin:2px;border-radius:4px;background:#0c0d10}.kb b{display:block;margin:7px auto 0;width:130px;height:40px;border-radius:6px;background:#33353b}
+.sc span{position:absolute;white-space:nowrap;font-weight:600;font-style:italic;color:#f4f2ec;letter-spacing:-.01em}.sc svg{position:absolute;inset:0}
+.ap{left:0;width:360px;background-size:360px auto;overflow:hidden}
+.m{display:flex;justify-content:space-between;font-size:23px;font-weight:700;margin-top:14px;color:#5b47d6}.a{font-size:23px;line-height:1.3;margin-top:4px;color:#3d3b37;font-weight:500}
+</style><h1>pov: you built the app</h1><div class=sub>Storyboard, 36 seconds, vertical. Same rhythm as your reference, with your app and your story.</div><div class=g id=g></div><script>
+const T=(y,z,h,c='')=>`<div class="t ${c}" style="top:${y}px;font-size:${z}px">${h}</div>`;
+const kb='<div class=kb>'+('<i></i>'.repeat(11)+'<br>').repeat(4)+'<b></b></div>';
+const lap=(sc,cap=1)=>`<div class=wd></div><div class=lamp></div>${cap?'<div class=cap>pov: you were so tired of guessing antibiotics on night duty<br>you built an app</div>':''}<div class=lt><div class=sc>${sc}</div>${kb}</div>`;
+const th=[['is this ESBL?',20,20,21,1],['ceftriaxone again?',140,52,23,1],['dose in kidney failure?',26,86,15,.55],['does it cover MRSA?',170,100,16,.9],['who do i call at 3 am?',34,124,18,.8],['IV or oral?',226,132,14,.5],['how many days?',60,160,14,.45],['does he even need one?',132,176,18,1],['safe with his statin?',180,20,13,.45]].map(a=>`<span style="left:${a[1]}px;top:${a[2]}px;font-size:${a[3]}px;opacity:${a[4]}">${a[0]}</span>`).join('');
+// a capsule woven from fine lines
+let L='';for(let k=0;k<30;k++){let p='';for(let i=0;i<=120;i++){const a=i/120*6.2832,w=Math.sin(a*5+k*.24)*7*Math.sin(k*.1),r=42+k*1.05+w*.55,cx=Math.cos(a)>0?62:-62;p+=(i?'L':'M')+(171+cx*Math.min(1,Math.abs(Math.cos(a))*6)+Math.cos(a)*r).toFixed(1)+' '+(105+Math.sin(a)*r).toFixed(1)}L+=`<path d="${p}Z" fill=none stroke="${k%5?'#7c68f0':'#d6ceff'}" stroke-width=.7 opacity=${.35+k%4*.15} />`}
+const caps=`<svg viewBox="0 0 342 210">${L}</svg><span style="left:0;width:342px;top:87px;text-align:center;font-size:16px;line-height:1.15;white-space:normal;padding:0 92px">a common cold does not need ceftriaxone.</span>`;
+const N=['Home','Learn','Look up','Ward','Interactions','Paediatrics'];
+const pol=(r,a)=>[171+Math.cos(a)*r,105+Math.sin(a)*r].map(v=>v.toFixed(1)).join(' ');
+const wheel=`<svg viewBox="0 0 342 210">${N.map((n,i)=>{const a=-Math.PI/2+(i-.5)*Math.PI/3+.025,b=a+Math.PI/3-.05,m=(a+b)/2;return `<path d="M${pol(99,a)}A99 99 0 0 1 ${pol(99,b)}L${pol(46,b)}A46 46 0 0 0 ${pol(46,a)}Z" fill="${i==2?'#a796ff':'#2a2450'}"/><text x=${171+Math.cos(m)*73} y=${108+Math.sin(m)*73} text-anchor=middle font-size=${n.length>8?8.5:11} font-weight=700 font-family=B fill="${i==2?'#121315':'#f4f2ec'}">${n}</text>`}).join('')}<circle cx=171 cy=105 r=34 fill="#fff"/><image href="../../public/brand/logo-mark.png" x=150 y=84 width=42 height=42 /></svg>`;
+const app=(n,off,q,h)=>`<div class=ap style="top:150px;height:490px;background-image:url(${n}.jpg);background-position:0 ${-off}px"></div>`+T(44,17,q,'s')+T(70,30,h);
+const dark=(t)=>`<span style="left:0;width:342px;top:80px;text-align:center;font-size:17px;line-height:1.2;white-space:normal;padding:0 40px">${t}</span>`;
+const F=[
+['0–3 s','<b>Live shot, laptop.</b> Duty-room thoughts pile up on the screen until it is full. The caption stays on.',lap(th)],
+['3–5.5 s','The thoughts get sucked into a capsule drawn in fine moving lines. One calm sentence. This is the joke.',lap(caps)],
+['5.5–7.5 s','Your logo. It opens into a wheel of the app. The cursor picks Look up.',lap(wheel)],
+['7.5–12 s','The real app opens. The camera moves into the laptop until the screen fills the frame.',`<div class=wd></div><div class=cap style="top:58px">pov: you were so tired of guessing antibiotics on night duty<br>you built an app</div><div style="left:-60px;top:140px;width:640px;height:400px;border:12px solid #1f2024;border-radius:18px;transform:rotate(-3deg);background:url(lap-home.jpg) 0 0/616px auto;box-shadow:0 0 90px #5b47d650"></div>`],
+['12–17 s','<b>Full screen.</b> Discs drop on the culture plate. Ceftriaxone: nothing. Meropenem: a clear zone opens with a pop.',app('p-plate',56,'ESBL E. coli on the plate','Which one covers it?')],
+['17–21 s','Hundreds of tiny squares fly in and snap into the coverage chart, one click per row.',app('p-matrix',54,'Every drug against every bug','See it all at once.')],
+['21–26 s','Two strips slide towards each other, hit, and bounce apart. The real warning card drops between them.',app('p-inter',80,'Clarithromycin + simvastatin','These two don’t mix.')],
+['26–30 s','Pneumonia opens like a folder. The guideline answer scrolls up and stops.',app('p-ward',58,'The ICMR guideline, at the bedside','What do I give?')],
+['30–36 s','<b>Live shot, laptop.</b> Lights go down. The joke returns. A hand closes the lid. Last second: your link.',lap(dark('a common cold <b style="color:#a796ff">still</b> does not need ceftriaxone.<br><br>go to sleep.'),0)+'<div class="t k" style="top:92px;font-size:21px;text-align:center">medwisee.in/bug-and-drug</div><div style="left:30px;top:600px;width:300px;font-size:10.5px;line-height:1.3;text-align:center;color:#a5a2ae">For education only. Follow your local antibiogram, hospital policy and treating consultant.</div>']];
+document.querySelector('#g').innerHTML=F.map((f,i)=>`<div><div class=v><div class=w>${f[2]}</div></div><div class=m><span>${i+1}</span><span>${f[0]}</span></div><div class=a>${f[1]}</div></div>`).join('')
+</script>

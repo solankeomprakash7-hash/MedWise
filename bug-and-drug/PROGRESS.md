@@ -422,3 +422,7 @@ Read this first in any new session. It records what is done, what is next, and e
 
 ## 153. "Sensitive. But does it get there?": storyboard, awaiting approval (31 Dec 2026)
 - Owner rejected the drawn film (152); its folder is removed. Now a 45 s motion-graphics video in the style of 151. Storyboard `reels/reach/storyboard.html`; do not render before the owner approves. All drug lines are the live drug summaries (nitrofurantoin, daptomycin, tigecycline).
+
+## 154. "pov: you built the app": storyboard, awaiting approval (1 Jan 2027)
+- Owner sent a new reference (38 s: laptop in a cafe, thoughts, one funny line, app tour, line returns, lid closes) and asked for a similar, modified video. Storyboard `reels/pov/storyboard.html`, 36 s. Do not render before approval. None of the reference's footage, design or audio is used. Supersedes 153 unless the owner asks for it.
+- The `reverse-any-video` skill makes exact copies and needs a paid HyperFrames Pro account, so its method was used but not its service.
