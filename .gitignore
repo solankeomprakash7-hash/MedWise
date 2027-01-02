@@ -10,3 +10,4 @@ coverage/
 shots/
 __pycache__/
 .netlify
+film/*/out/
