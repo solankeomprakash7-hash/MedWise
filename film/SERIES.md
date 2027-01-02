@@ -49,14 +49,16 @@ Episode 2's fact needs a guideline reference before its script is final.
 
 `film/ep1/episode.json` holds the script, shots and prompts. Each step prints its price and stops unless `--yes` is added:
 
+    film/studio.sh                                 # leave running in the background
     python3 film/make.py film/ep1 estimate
     python3 film/make.py film/ep1 stills --yes     # cast portraits, then one picture per shot
     python3 film/make.py film/ep1 clips --yes      # each picture becomes a moving shot
     python3 film/make.py film/ep1 voice --yes
     python3 film/make.py film/ep1 cut              # free; missing shots show as text
 
-- It calls Higgsfield's own API (api.higgsfield.ai). The Open Higgsfield project is a screen over that same paid API, with no licence file, so none of its code is used.
+- Pictures and clips go through the Open-Higgsfield studio the owner chose (github.com/TechBeme/open-higgsfield, MIT), pinned to one version. It is not part of this repo.
+- Inside it, Google AI Studio is used: Gemini 3 Pro Image for stills, Gemini Omni Flash for clips (720p). It takes our pictures as files. The studio normally sends them through an outside image host first; `studio-local-references.patch` removes that step, for Google only.
+- The studio cannot set a clip's length with Google, so `cut` trims each clip to its shot. Google bills the full clip.
 - The "public-apis" list is a directory, not a key. PubMed and openFDA are free; no key from it is needed.
-- Higgsfield deletes files after 7 days and this workspace is temporary: send finished files to the owner the same day.
-- Higgsfield's download address must be allowed in the environment once the first picture shows what it is.
-- Tested against a stand-in server, not yet against the real service.
+- This workspace is temporary: send finished files to the owner the same day.
+- Tested against a stand-in for Google, not yet Google itself. The stand-in returned each video inside its reply; Google may return a download link instead, and that route is untested.

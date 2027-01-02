@@ -1,0 +1,45 @@
+diff --git a/src/server/media/input-upload.ts b/src/server/media/input-upload.ts
+index ea6bf15..0aa86f4 100644
+--- a/src/server/media/input-upload.ts
++++ b/src/server/media/input-upload.ts
+@@ -34,7 +34,7 @@ export async function processImageUpload(buffer: Buffer, options: TransferOption
+     const jpeg = await toJpeg(buffer, { signal });
+     const localUrl = objectStorageMode() ? `/api/uploaded/${inputObjectKey(jpeg, "image/jpeg").split("/").at(-1)}`
+         : await saveInputLocally(jpeg, ".jpg", { signal });
+-    const remoteUrl = await uploadToTmpfiles(jpeg, "image.jpg", "image/jpeg", { signal });
++    const remoteUrl = process.env.FILM_LOCAL_REFERENCES === "true" ? localUrl : await uploadToTmpfiles(jpeg, "image.jpg", "image/jpeg", { signal });
+     return { remoteUrl, localUrl };
+ }
+ 
+@@ -45,7 +45,7 @@ export async function processFileUpload(buffer: Buffer, _filename: string, mimeT
+     const ext = mediaExtension(mime);
+     const localUrl = objectStorageMode() ? `/api/uploaded/${inputObjectKey(buffer, mime).split("/").at(-1)}`
+         : await saveInputLocally(buffer, ext, { signal });
+-    const remoteUrl = await uploadToTmpfiles(buffer, `file${ext}`, mime, { signal });
++    const remoteUrl = process.env.FILM_LOCAL_REFERENCES === "true" ? localUrl : await uploadToTmpfiles(buffer, `file${ext}`, mime, { signal });
+     return { remoteUrl, localUrl };
+ }
+ 
+diff --git a/src/server/providers/utils.ts b/src/server/providers/utils.ts
+index 99264cc..a62eafb 100644
+--- a/src/server/providers/utils.ts
++++ b/src/server/providers/utils.ts
+@@ -1,5 +1,7 @@
+ import "server-only";
+ 
++import { readLocalUpload } from "@/server/media/storage";
++import { detectMediaMime } from "@/server/media/transfer";
+ import type { CanonicalMediaInputs } from "@/models/canonical";
+ import { fetchRemoteMedia, type TransferOptions } from "@/server/media/transfer";
+ 
+@@ -33,6 +35,10 @@ export function getImageUrl(media: CanonicalMediaInputs, ...keys: string[]): str
+ }
+ 
+ export async function fetchMedia(url: string, options: TransferOptions = {}): Promise<{ data: Uint8Array; mimeType: string }> {
++    if (process.env.FILM_LOCAL_REFERENCES === "true" && url.startsWith("/api/uploaded/")) {
++        const data = await readLocalUpload(url.slice("/api/uploaded/".length), options);
++        return { data, mimeType: detectMediaMime(data) };
++    }
+     return fetchRemoteMedia(url, options);
+ }
+ 

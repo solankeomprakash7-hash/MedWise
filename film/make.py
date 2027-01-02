@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """Make one episode: film/make.py film/ep1 <estimate|stills|clips|voice|cut> [--only 03,05] [--redo] [--yes]
 
+Pictures and clips go through the Open-Higgsfield studio, so start film/studio.sh first.
 Nothing is generated (or paid for) without --yes. Files land in <episode>/out (not committed).
 Keys are never read here: the cloud environment adds them to requests on the way out.
 """
 import argparse, json, os, subprocess, sys, time, urllib.error, urllib.request, uuid
 from pathlib import Path
 
-API = os.environ.get("HIGGSFIELD_URL", "https://api.higgsfield.ai")
-STILL, CLIP = "xai/grok-imagine-image-2.0", "kling-video/v3.0/pro/image-to-video"
+STUDIO = os.environ.get("STUDIO_URL", "http://127.0.0.1:3111")  # started by film/studio.sh
+STILL, CLIP = "google-ai-studio__gemini-3-pro-image", "google-ai-studio__gemini-omni-1.1-flash"
+# Google's list prices, January 2027. The studio cannot set a clip's length, so a clip is counted at the 15 s maximum.
+STILL_USD, CLIP_USD = 0.134, 15 * 0.07
 FONTS = Path(__file__).resolve().parent / "fonts"
 W, H, FPS = 1080, 1920, 30
 
@@ -23,7 +26,19 @@ def call(url, body=None, headers=None):
         sys.exit(f"{url} answered {e.code}: {e.read().decode(errors='replace')[:400]}")
 
 
-AUTH = {"Authorization": "Key placeholder:placeholder"}  # replaced by the environment's proxy
+def form(url, fields, files):
+    """Send a form with pictures attached, the way the studio's own page does."""
+    mark = uuid.uuid4().hex
+    parts = [f'--{mark}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode() for k, v in fields.items()]
+    for name, path in files:
+        parts.append(f'--{mark}\r\nContent-Disposition: form-data; name="{name}"; filename="{path.name}"\r\nContent-Type: image/png\r\n\r\n'.encode()
+                     + path.read_bytes() + b"\r\n")
+    req = urllib.request.Request(url, b"".join(parts) + f"--{mark}--\r\n".encode(), {"Content-Type": f"multipart/form-data; boundary={mark}", "Origin": STUDIO})
+    try:
+        with urllib.request.urlopen(req, timeout=300) as r:
+            return json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        return json.loads(e.read() or b"{}")
 
 
 class Episode:
@@ -38,76 +53,71 @@ class Episode:
     def save(self):
         self.state_file.write_text(json.dumps(self.state, indent=1))
 
-    def still_body(self, prompt, refs=()):
-        body = {"prompt": prompt, "aspect_ratio": "9:16", "resolution": "2k", "quality": "medium"}
-        return {**body, "image_urls": list(refs)} if refs else body
-
     def jobs(self, kind, only):
-        """(key, model, body, file ending). Cast portraits come first: every shot refers back to them."""
+        """(key, prompt, pictures it needs). Cast portraits come first: every shot refers back to them."""
         ep = self.ep
         if kind == "cast":
             for name, look in ep["cast"].items():
-                yield f"cast-{name}", STILL, self.still_body(
-                    f"{look}. Neutral expression, facing camera, chest up, plain grey wall, soft even light. {ep['style']}"), "png"
-        for s in ep["shots"] if kind in ("still", "clip") else []:
+                yield f"cast-{name}", f"{look}. Neutral expression, facing camera, chest up, plain grey wall, soft even light. {ep['style']}", []
+            return
+        for s in ep["shots"]:
             if only and s["id"] not in only:
                 continue
             if kind == "still":
-                refs = [self.url(f"cast-{c}") for c in s["cast"]]
                 who = " ".join(f"Person {i + 1}, same face as reference image {i + 1}: {ep['cast'][c]}." for i, c in enumerate(s["cast"]))
-                yield f"still-{s['id']}", STILL, self.still_body(
-                    f"{who} Scene: {s['still']}. {ep['grade'][s['grade']]} {ep['style']}", refs), "png"
+                yield (f"still-{s['id']}", f"{who} Scene: {s['still']}. {ep['grade'][s['grade']]} {ep['style']}".strip(),
+                       [self.out / f"cast-{c}.png" for c in s["cast"]])
             else:
-                yield f"clip-{s['id']}", CLIP, {"prompt": s["move"], "image_url": self.url(f"still-{s['id']}"),
-                                                "duration": s["sec"], "sound": "off"}, "mp4"
-
-    def url(self, key):
-        return self.state.get(key, {}).get("url") or "https://example.com/not-made-yet.png"
+                yield (f"clip-{s['id']}", f"{s['move']} One continuous shot, no cuts. The main action happens in the first {s['sec']} seconds. "
+                       "No speech, no music, no text on screen.", [self.out / f"still-{s['id']}.png"])
 
     def run(self, kind, only, redo, yes):
-        todo = [j for j in self.jobs(kind, only) if redo or not (self.out / f"{j[0]}.{j[3]}").exists()]
+        ext = "mp4" if kind == "clip" else "png"
+        todo = [j for j in self.jobs(kind, only) if redo or not (self.out / f"{j[0]}.{ext}").exists()]
         if not todo:
             return print(f"{kind}: nothing to make")
-        total = sum(float(json.loads(call(f"{API}/estimate/{m}", b, AUTH))["usd"]) for _, m, b, _ in todo)
-        print(f"{kind}: {len(todo)} to make, ${total:.2f}")
+        print(f"{kind}: {len(todo)} to make, at most ${len(todo) * (CLIP_USD if kind == 'clip' else STILL_USD):.2f}")
         if not yes:
             return
-        for key, _, body, _ in todo:
-            if "not-made-yet" in json.dumps(body):
-                sys.exit(f"{key} needs an earlier picture that has not been made")
-        for key, model, body, _ in todo:
-            old = self.state.get(key, {})
-            # A request already sent but not yet downloaded is picked up again, never paid for twice.
-            if old.get("pending") and old.get("body") == body:
-                if old.get("status_url"):
-                    continue
+        for key, _, needs in todo:
+            for p in needs:
+                if not p.exists():
+                    sys.exit(f"{key} needs {p.name}, which has not been made yet")
+        for key, prompt, needs in todo:
+            if self.state.get(key, {}).get("pending"):  # already sent: collect it, never pay twice
+                continue
+            if kind == "clip":
+                fields = {"model_id": CLIP, "prompt": prompt, "variant_id": "720p",
+                          "settings": json.dumps({"aspectRatio": "9:16", "fieldValues": {"task": "image_to_video"}})}
+                r = form(f"{STUDIO}/api/generate", fields, [("file_start_image", p) for p in needs])
             else:
-                old = {"pending": True, "body": body, "idem": str(uuid.uuid4())}
-                self.state[key] = old
-                self.save()
-            r = json.loads(call(f"{API}/{model}", body, {**AUTH, "Idempotency-Key": old["idem"]}))
-            old["status_url"] = f"{API}/requests/{r['request_id']}/status"
+                fields = {"model_id": STILL, "prompt": prompt, "size_aspect": "9:16", "size_resolution": "2K", "field_values": "{}"}
+                r = form(f"{STUDIO}/api/generate-image", fields, [("slot_reference_images", p) for p in needs])
+            if not r.get("task_id") or not (r.get("accepted") or r.get("recovery_required")):
+                sys.exit(f"{key}: the studio refused it ({r.get('error')})")
+            self.state[key] = {"pending": True, "task": r["task_id"], "prompt": prompt}
             self.save()
-        for key, _, _, ext in todo:
+        for key, _, _ in todo:
             self.fetch(key, ext)
 
     def fetch(self, key, ext):
         job = self.state[key]
+        kind = "tasks" if ext == "mp4" else "image-tasks"
         for _ in range(240):
-            r = json.loads(call(job["status_url"], headers=AUTH))
-            if r["status"] in ("completed", "failed", "nsfw", "canceled"):
+            r = json.loads(call(f"{STUDIO}/api/{kind}/{job['task']}"))
+            if r.get("_done") or r["status"] == "COMPLETED":
                 break
-            time.sleep(5)
+            time.sleep(3)
         else:
             return print(f"{key}: still running, run the same command again later")
-        if r["status"] != "completed":
+        if r["status"] != "COMPLETED":
+            if r.get("recovery_required"):
+                return print(f"{key}: unclear whether Google made it ({r.get('error_message')}); check before sending it again")
             job["pending"] = False
             self.save()
-            return print(f"{key}: {r['status']} (not charged)")
-        job["url"] = r["video"]["url"] if ext == "mp4" else r["images"][0]["url"]
-        self.save()
+            return print(f"{key}: failed ({r.get('error_message')})")
         tmp = self.out / f"{key}.part"
-        tmp.write_bytes(call(job["url"]))
+        tmp.write_bytes(call(f"{STUDIO}/api/download/{job['task']}?index=0"))
         tmp.rename(self.out / f"{key}.{ext}")
         job["pending"] = False
         self.save()
